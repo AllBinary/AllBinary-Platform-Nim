@@ -77,6 +77,34 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Nim s19: the dependency modules moved into this project's check by a real cycle (AllBinaryJ2ME's
+        DisplayInfoSingleton and MyCanvas, BaseSystem's SystemHardwareFactory) import modules of their own optional
+        dependencies (AllBinaryJ2ME pom precedent: NoSystem, GameConfiguration, TouchJ2MENone; NoHardware for HardwareFactory) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoHardwareJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>ThreadJ2MELibraryNim</artifactId>
