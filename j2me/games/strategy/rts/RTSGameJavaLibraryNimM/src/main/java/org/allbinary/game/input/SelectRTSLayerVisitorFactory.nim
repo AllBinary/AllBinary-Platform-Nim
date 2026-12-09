@@ -37,10 +37,17 @@ export SelectRTSLayerVisitorModule
 
 var SelectRTSLayerVisitorFactory_instanceValue: SelectRTSLayerVisitorFactory
 var SelectRTSLayerVisitorFactory_instanceSet = false
+var SelectRTSLayerVisitorFactory_instanceFailed = false
 proc instance*(t: typedesc[SelectRTSLayerVisitorFactory]): SelectRTSLayerVisitorFactory =
     if not SelectRTSLayerVisitorFactory_instanceSet:
         SelectRTSLayerVisitorFactory_instanceSet = true
-        SelectRTSLayerVisitorFactory_instanceValue = newSelectRTSLayerVisitorFactory()
+        try:
+            SelectRTSLayerVisitorFactory_instanceValue = newSelectRTSLayerVisitorFactory()
+        except JException:
+            SelectRTSLayerVisitorFactory_instanceFailed = true
+            raise
+    elif SelectRTSLayerVisitorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SelectRTSLayerVisitorFactory")
     SelectRTSLayerVisitorFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method create*(this: SelectRTSLayerVisitorFactory, selectedRTSLayersPlayerGameIn
 when defined(jStaticCheck):
     proc jStaticCheckSelectRTSLayerVisitorFactory() {.used.} =
         discard SelectRTSLayerVisitorFactory.getInstance()
+        discard SelectRTSLayerVisitorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSelectRTSLayerVisitorFactory*() =
         discard SelectRTSLayerVisitorFactory.instance
 
 

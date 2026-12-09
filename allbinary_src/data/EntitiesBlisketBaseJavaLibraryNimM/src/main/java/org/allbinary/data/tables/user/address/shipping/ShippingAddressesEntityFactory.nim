@@ -42,10 +42,17 @@ export ShippingAddressesEntityModule
 
 var ShippingAddressesEntityFactory_instanceValue: ShippingAddressesEntityFactory
 var ShippingAddressesEntityFactory_instanceSet = false
+var ShippingAddressesEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[ShippingAddressesEntityFactory]): ShippingAddressesEntityFactory =
     if not ShippingAddressesEntityFactory_instanceSet:
         ShippingAddressesEntityFactory_instanceSet = true
-        ShippingAddressesEntityFactory_instanceValue = newShippingAddressesEntityFactory()
+        try:
+            ShippingAddressesEntityFactory_instanceValue = newShippingAddressesEntityFactory()
+        except JException:
+            ShippingAddressesEntityFactory_instanceFailed = true
+            raise
+    elif ShippingAddressesEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingAddressesEntityFactory")
     ShippingAddressesEntityFactory_instanceValue
 
 
@@ -78,6 +85,11 @@ method getInstance*(this: ShippingAddressesEntityFactory, userName: string): Str
 when defined(jStaticCheck):
     proc jStaticCheckShippingAddressesEntityFactory() {.used.} =
         discard ShippingAddressesEntityFactory.getInstance()
+        discard ShippingAddressesEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitShippingAddressesEntityFactory*() =
         discard ShippingAddressesEntityFactory.instance
 
 

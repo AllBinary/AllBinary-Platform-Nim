@@ -15,10 +15,17 @@ proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.}
 
 var OpenGLStrings_instanceValue: OpenGLStrings
 var OpenGLStrings_instanceSet = false
+var OpenGLStrings_instanceFailed = false
 proc instance*(t: typedesc[OpenGLStrings]): OpenGLStrings =
     if not OpenGLStrings_instanceSet:
         OpenGLStrings_instanceSet = true
-        OpenGLStrings_instanceValue = newOpenGLStrings()
+        try:
+            OpenGLStrings_instanceValue = newOpenGLStrings()
+        except JException:
+            OpenGLStrings_instanceFailed = true
+            raise
+    elif OpenGLStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLStrings")
     OpenGLStrings_instanceValue
 
 
@@ -41,6 +48,11 @@ proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLStrings() {.used.} =
         discard OpenGLStrings.getInstance()
+        discard OpenGLStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLStrings*() =
         discard OpenGLStrings.instance
 
 

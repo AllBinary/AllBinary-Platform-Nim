@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -30,9 +30,9 @@ type
     AllBinaryHTMLImageRotationAnimationFactory* = ref object of BaseImageAnimationFactory
         angleIncrement*: int16
 
-proc newAllBinaryHTMLImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory
-proc initAllBinaryHTMLImageRotationAnimationFactory*(this: AllBinaryHTMLImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory)
-proc createFactoryADXY*(t: typedesc[AllBinaryHTMLImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory {.discardable.}
+proc newAllBinaryHTMLImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory
+proc initAllBinaryHTMLImageRotationAnimationFactory*(this: AllBinaryHTMLImageRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory)
+proc createFactoryADXY*(t: typedesc[AllBinaryHTMLImageRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory {.discardable.}
 method init*(this: AllBinaryHTMLImageRotationAnimationFactory, dx: int32, dy: int32) {.base.}
 method getInstance*(this: AllBinaryHTMLImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getAngleIncrement*(this: AllBinaryHTMLImageRotationAnimationFactory): int16 {.base, discardable.}
@@ -56,17 +56,17 @@ proc initFieldsAllBinaryHTMLImageRotationAnimationFactory(this: AllBinaryHTMLIma
     
     discard
 
-proc createFactoryADXY*(t: typedesc[AllBinaryHTMLImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory {.discardable.} =
+proc createFactoryADXY*(t: typedesc[AllBinaryHTMLImageRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory {.discardable.} =
         let htmlImageRotationAnimationFactory: AllBinaryHTMLImageRotationAnimationFactory = newAllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)
         htmlImageRotationAnimationFactory.init(dx, dy)
         return htmlImageRotationAnimationFactory
 
-proc initAllBinaryHTMLImageRotationAnimationFactory*(this: AllBinaryHTMLImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initAllBinaryHTMLImageRotationAnimationFactory*(this: AllBinaryHTMLImageRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
         this.initFieldsAllBinaryHTMLImageRotationAnimationFactory()
         this.angleIncrement = angleIncrement
 
-proc newAllBinaryHTMLImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory =
+proc newAllBinaryHTMLImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory =
     result = AllBinaryHTMLImageRotationAnimationFactory()
     initAllBinaryHTMLImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory)
 
@@ -77,8 +77,8 @@ method init*(this: AllBinaryHTMLImageRotationAnimationFactory, dx: int32, dy: in
         this.animationFactoryInitializationVisitor.originalDy = dy
 
 method getInstance*(this: AllBinaryHTMLImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
-        let scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
-        let copyOfScaledImage: Image = ImageCopyUtil.getInstance().createImage(scaledImage)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let copyOfScaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = ImageCopyUtil.getInstance().createImage(scaledImage)
         if this.animationFactoryInitializationVisitor.dx != 0 or this.animationFactoryInitializationVisitor.dy != 0:
             this.animationFactoryImageScaleUtil.processAdjust(this)
             return newAllBinaryAdjustedHTMLImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(this.getAngleIncrement()), AngleFactory.getInstance().TOTAL_ANGLE, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
@@ -90,9 +90,9 @@ method getAngleIncrement*(this: AllBinaryHTMLImageRotationAnimationFactory): int
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryHTMLImageRotationAnimationFactory() {.used.} =
-        discard AllBinaryHTMLImageRotationAnimationFactory.createFactoryADXY(default(Image), default(int32), default(int32), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory))
+        discard AllBinaryHTMLImageRotationAnimationFactory.createFactoryADXY(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(int32), default(int32), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory))
 
 
 when declared(newAllBinaryHTMLImageRotationAnimationFactoryHook5):
-    newAllBinaryHTMLImageRotationAnimationFactoryHook5 = proc (image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)
+    newAllBinaryHTMLImageRotationAnimationFactoryHook5 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinaryHTMLImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory)
 

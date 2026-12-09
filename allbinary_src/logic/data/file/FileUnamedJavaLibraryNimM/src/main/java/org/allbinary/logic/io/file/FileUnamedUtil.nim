@@ -31,10 +31,17 @@ method process*(this: FileUnamedUtil, string: string): string {.base, discardabl
 
 var FileUnamedUtil_instanceValue: FileUnamedUtil
 var FileUnamedUtil_instanceSet = false
+var FileUnamedUtil_instanceFailed = false
 proc instance*(t: typedesc[FileUnamedUtil]): FileUnamedUtil =
     if not FileUnamedUtil_instanceSet:
         FileUnamedUtil_instanceSet = true
-        FileUnamedUtil_instanceValue = newFileUnamedUtil()
+        try:
+            FileUnamedUtil_instanceValue = newFileUnamedUtil()
+        except JException:
+            FileUnamedUtil_instanceFailed = true
+            raise
+    elif FileUnamedUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileUnamedUtil")
     FileUnamedUtil_instanceValue
 
 
@@ -62,6 +69,11 @@ method process*(this: FileUnamedUtil, string: string): string {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckFileUnamedUtil() {.used.} =
         discard FileUnamedUtil.getInstance()
+        discard FileUnamedUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFileUnamedUtil*() =
         discard FileUnamedUtil.instance
 
 

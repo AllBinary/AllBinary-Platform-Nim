@@ -69,26 +69,47 @@ method paint*(this: InputMappingHelpPaintable, graphics: Graphics)
 
 var InputMappingHelpPaintable_ANDValue: string
 var InputMappingHelpPaintable_ANDSet = false
+var InputMappingHelpPaintable_ANDFailed = false
 proc AND*(t: typedesc[InputMappingHelpPaintable]): string =
     if not InputMappingHelpPaintable_ANDSet:
         InputMappingHelpPaintable_ANDSet = true
-        InputMappingHelpPaintable_ANDValue = " and "
+        try:
+            InputMappingHelpPaintable_ANDValue = " and "
+        except JException:
+            InputMappingHelpPaintable_ANDFailed = true
+            raise
+    elif InputMappingHelpPaintable_ANDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputMappingHelpPaintable")
     InputMappingHelpPaintable_ANDValue
 
 var InputMappingHelpPaintable_SEPValue: string
 var InputMappingHelpPaintable_SEPSet = false
+var InputMappingHelpPaintable_SEPFailed = false
 proc SEP*(t: typedesc[InputMappingHelpPaintable]): string =
     if not InputMappingHelpPaintable_SEPSet:
         InputMappingHelpPaintable_SEPSet = true
-        InputMappingHelpPaintable_SEPValue = ", "
+        try:
+            InputMappingHelpPaintable_SEPValue = ", "
+        except JException:
+            InputMappingHelpPaintable_SEPFailed = true
+            raise
+    elif InputMappingHelpPaintable_SEPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputMappingHelpPaintable")
     InputMappingHelpPaintable_SEPValue
 
 var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue: string
 var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet = false
+var InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDFailed = false
 proc MORE_THAN_TWO_IN_LIST_ANDPrivate*(t: typedesc[InputMappingHelpPaintable]): string =
     if not InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet:
         InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDSet = true
-        InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue = ", and "
+        try:
+            InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue = ", and "
+        except JException:
+            InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDFailed = true
+            raise
+    elif InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputMappingHelpPaintable")
     InputMappingHelpPaintable_MORE_THAN_TWO_IN_LIST_ANDValue
 
 import javax/microedition/lcdui/Font as FontModule

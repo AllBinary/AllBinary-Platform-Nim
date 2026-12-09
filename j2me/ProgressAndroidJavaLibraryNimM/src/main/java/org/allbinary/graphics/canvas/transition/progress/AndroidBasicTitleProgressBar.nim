@@ -21,8 +21,8 @@ import java/lang/Integer as IntegerModule
 export IntegerModule
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import android/app/Activity as ActivityModule
 export ActivityModule
 import org/allbinary/animation/Animation as AnimationModule
@@ -48,8 +48,8 @@ type
         titleProgressDialogSetProgressRunnable*: ARunnable
         midletActivity*: Activity
         portion*: int32
-        IMAGE*: JArray[Image]
-        image*: Image
+        IMAGE*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         animation*: Animation
 
 converter jAsDisplayChangeEventListener*(value: AndroidBasicTitleProgressBar): DisplayChangeEventListener = cast[DisplayChangeEventListener](value)
@@ -73,7 +73,7 @@ method waitUntilDisplayed*(this: AndroidBasicTitleProgressBar) {.base.}
 method setImages*(this: AndroidBasicTitleProgressBar, index: int32, lastWidth: int32, lastHeight: int32) {.base.}
 method initOpenGL*(this: AndroidBasicTitleProgressBar, graphics: Graphics) {.base.}
 method update*(this: AndroidBasicTitleProgressBar, graphics: Graphics)
-method getImage*(this: AndroidBasicTitleProgressBar, index: int32): Image {.base, discardable.}
+method getImage*(this: AndroidBasicTitleProgressBar, index: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method paint2*(this: AndroidBasicTitleProgressBar, graphics: Graphics)
 proc setBackgroundResource*(t: typedesc[AndroidBasicTitleProgressBar], background: int32)
 method setBackground*(this: AndroidBasicTitleProgressBar, background: bool)
@@ -82,10 +82,17 @@ method getPortion*(this: AndroidBasicTitleProgressBar): int32 {.base, discardabl
 
 var AndroidBasicTitleProgressBar_RESOURCEValue: string
 var AndroidBasicTitleProgressBar_RESOURCESet = false
+var AndroidBasicTitleProgressBar_RESOURCEFailed = false
 proc RESOURCE*(t: typedesc[AndroidBasicTitleProgressBar]): string =
     if not AndroidBasicTitleProgressBar_RESOURCESet:
         AndroidBasicTitleProgressBar_RESOURCESet = true
-        AndroidBasicTitleProgressBar_RESOURCEValue = "ProgressImage"
+        try:
+            AndroidBasicTitleProgressBar_RESOURCEValue = "ProgressImage"
+        except JException:
+            AndroidBasicTitleProgressBar_RESOURCEFailed = true
+            raise
+    elif AndroidBasicTitleProgressBar_RESOURCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidBasicTitleProgressBar")
     AndroidBasicTitleProgressBar_RESOURCEValue
 
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -135,10 +142,17 @@ export TitleProgressBarPortionSetProgressRunnableModule
 
 var AndroidBasicTitleProgressBar_backgroundValue: int32
 var AndroidBasicTitleProgressBar_backgroundSet = false
+var AndroidBasicTitleProgressBar_backgroundFailed = false
 proc background*(t: typedesc[AndroidBasicTitleProgressBar]): int32 =
     if not AndroidBasicTitleProgressBar_backgroundSet:
         AndroidBasicTitleProgressBar_backgroundSet = true
-        AndroidBasicTitleProgressBar_backgroundValue = 0
+        try:
+            AndroidBasicTitleProgressBar_backgroundValue = 0
+        except JException:
+            AndroidBasicTitleProgressBar_backgroundFailed = true
+            raise
+    elif AndroidBasicTitleProgressBar_backgroundFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidBasicTitleProgressBar")
     AndroidBasicTitleProgressBar_backgroundValue
 proc `background=`*(t: typedesc[AndroidBasicTitleProgressBar], value: int32) =
     AndroidBasicTitleProgressBar_backgroundSet = true
@@ -153,7 +167,7 @@ proc initFieldsAndroidBasicTitleProgressBar(this: AndroidBasicTitleProgressBar) 
     this.titleProgressDialogSetProgressRunnable = NullRunnable.getInstance()
     this.midletActivity = AndroidUtil.NULL_ACTIVITY
     this.portion = 0
-    this.IMAGE = newJArray[Image](4, default(Image))
+    this.IMAGE = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](4, default(JQ_javax_microedition_lcdui_ImageModule.Image))
     this.image = NullImage.NULL_IMAGEStatic
     this.animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
     discard
@@ -205,7 +219,7 @@ method updateCurrent*(this: AndroidBasicTitleProgressBar) {.base.} =
                 discard
             elif AndroidBasicTitleProgressBar.background != 0:
                 var displayInfo: DisplayInfoSingleton = DisplayInfoSingleton.getInstance()
-                var currentImage: Image = nil
+                var currentImage: JQ_javax_microedition_lcdui_ImageModule.Image = nil
                 if displayInfo.isPortrait():
                     currentImage = this.getImage(0)
                     discard
@@ -317,7 +331,7 @@ method waitUntilDisplayed*(this: AndroidBasicTitleProgressBar) {.base.} =
         discard
 
 method setImages*(this: AndroidBasicTitleProgressBar, index: int32, lastWidth: int32, lastHeight: int32) {.base.} =
-        let image: Image = this.image
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.image
         if (not jSame(image, NullImage.NULL_IMAGEStatic)):
             if Features.getInstance().isFeature(MainFeatureFactory.getInstance().FULL_SCREEN):
                 if this.IMAGE[index] == NullImage.NULL_IMAGEStatic:
@@ -353,8 +367,8 @@ method update*(this: AndroidBasicTitleProgressBar, graphics: Graphics) =
                 if this.IMAGE[index] != NullImage.NULL_IMAGEStatic:
                     preResourceImageUtil.update(graphics, this.IMAGE[index])
 
-method getImage*(this: AndroidBasicTitleProgressBar, index: int32): Image {.base, discardable.} =
-        var image: Image = NullImage.NULL_IMAGEStatic
+method getImage*(this: AndroidBasicTitleProgressBar, index: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = NullImage.NULL_IMAGEStatic
         if Features.getInstance().isFeature(MainFeatureFactory.getInstance().FULL_SCREEN):
             image = this.IMAGE[index]
             discard
@@ -386,6 +400,11 @@ method getPortion*(this: AndroidBasicTitleProgressBar): int32 {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckAndroidBasicTitleProgressBar() {.used.} =
         AndroidBasicTitleProgressBar.setBackgroundResource(default(int32))
+        discard AndroidBasicTitleProgressBar.background
+
+
+when defined(jClinits):
+    proc jclinitAndroidBasicTitleProgressBar*() =
         discard AndroidBasicTitleProgressBar.background
 
 

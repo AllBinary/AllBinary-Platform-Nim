@@ -30,10 +30,17 @@ proc init*(t: typedesc[ImageCacheFactory])
 
 var ImageCacheFactory_IMAGE_CACHEValue: ImageCache
 var ImageCacheFactory_IMAGE_CACHESet = false
+var ImageCacheFactory_IMAGE_CACHEFailed = false
 proc IMAGE_CACHEPrivate*(t: typedesc[ImageCacheFactory]): ImageCache =
     if not ImageCacheFactory_IMAGE_CACHESet:
         ImageCacheFactory_IMAGE_CACHESet = true
-        ImageCacheFactory_IMAGE_CACHEValue = newImageCache()
+        try:
+            ImageCacheFactory_IMAGE_CACHEValue = newImageCache()
+        except JException:
+            ImageCacheFactory_IMAGE_CACHEFailed = true
+            raise
+    elif ImageCacheFactory_IMAGE_CACHEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCacheFactory")
     ImageCacheFactory_IMAGE_CACHEValue
 
 
@@ -54,6 +61,11 @@ when defined(jStaticCheck):
     proc jStaticCheckImageCacheFactory() {.used.} =
         discard ImageCacheFactory.getInstance()
         ImageCacheFactory.init()
+        discard ImageCacheFactory.IMAGE_CACHEPrivate
+
+
+when defined(jClinits):
+    proc jclinitImageCacheFactory*() =
         discard ImageCacheFactory.IMAGE_CACHEPrivate
 
 

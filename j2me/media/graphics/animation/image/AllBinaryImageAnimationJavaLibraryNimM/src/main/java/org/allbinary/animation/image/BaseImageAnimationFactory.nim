@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -35,17 +35,17 @@ export AnimationFactoryInitializationVisitorModule
 type
     BaseImageAnimationFactory* = ref object of AnimationInterfaceFactoryInterface
         animationFactoryImageScaleUtil*: AnimationFactoryImageScaleUtil
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         animationBehaviorFactory*: AnimationBehaviorFactory
         sequenceArray*: JArray[int32]
         animationFactoryInitializationVisitor*: AnimationFactoryInitializationVisitor
         scaleProperties*: ScaleProperties
 
-proc newBaseImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory
-proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
-proc createFactoryBase*(t: typedesc[BaseImageAnimationFactory], image: Image, sequenceArray: JArray[int32], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory {.discardable.}
+proc newBaseImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory
+proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc createFactoryBase*(t: typedesc[BaseImageAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory {.discardable.}
 method getInstance*(this: BaseImageAnimationFactory, instanceId: int32): Animation {.discardable.}
-method getImage*(this: BaseImageAnimationFactory): Image {.base, discardable.}
+method getImage*(this: BaseImageAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.base, discardable.}
 method setInitialScale*(this: BaseImageAnimationFactory, scaleProperties: ScaleProperties)
 method getAnimationFactoryInitializationVisitorP*(this: BaseImageAnimationFactory): AnimationFactoryInitializationVisitor {.base, discardable.}
@@ -72,10 +72,10 @@ proc initFieldsBaseImageAnimationFactory(this: BaseImageAnimationFactory) =
     this.scaleProperties = ScaleProperties.instance
     discard
 
-proc createFactoryBase*(t: typedesc[BaseImageAnimationFactory], image: Image, sequenceArray: JArray[int32], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory {.discardable.} =
+proc createFactoryBase*(t: typedesc[BaseImageAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory {.discardable.} =
         return newBaseImageAnimationFactory(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory)
 
-proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         this.initFieldsBaseImageAnimationFactory()
         this.animationFactoryInitializationVisitor = newAnimationFactoryInitializationVisitor()
         this.image = image
@@ -86,14 +86,14 @@ proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: Imag
         this.animationFactoryInitializationVisitor.dx = dx
         this.animationFactoryInitializationVisitor.dy = dy
 
-proc newBaseImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory =
+proc newBaseImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory =
     result = BaseImageAnimationFactory()
     initBaseImageAnimationFactory(result, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: BaseImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
         return NullAnimationFactory.getFactoryInstance().getInstance(instanceId)
 
-method getImage*(this: BaseImageAnimationFactory): Image {.base, discardable.} =
+method getImage*(this: BaseImageAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.image
 
 method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.base, discardable.} =
@@ -127,6 +127,6 @@ method toString*(this: BaseImageAnimationFactory): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckBaseImageAnimationFactory() {.used.} =
-        discard BaseImageAnimationFactory.createFactoryBase(default(Image), default(JArray[int32]), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard BaseImageAnimationFactory.createFactoryBase(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(JArray[int32]), default(int32), default(int32), default(AnimationBehaviorFactory))
 
 

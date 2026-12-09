@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[TouchFeatureFactory]): TouchFeatureFactory {.disca
 
 var TouchFeatureFactory_instanceValue: TouchFeatureFactory
 var TouchFeatureFactory_instanceSet = false
+var TouchFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[TouchFeatureFactory]): TouchFeatureFactory =
     if not TouchFeatureFactory_instanceSet:
         TouchFeatureFactory_instanceSet = true
-        TouchFeatureFactory_instanceValue = newTouchFeatureFactory()
+        try:
+            TouchFeatureFactory_instanceValue = newTouchFeatureFactory()
+        except JException:
+            TouchFeatureFactory_instanceFailed = true
+            raise
+    elif TouchFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchFeatureFactory")
     TouchFeatureFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ proc newTouchFeatureFactory*(): TouchFeatureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckTouchFeatureFactory() {.used.} =
         discard TouchFeatureFactory.getInstance()
+        discard TouchFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchFeatureFactory*() =
         discard TouchFeatureFactory.instance
 
 

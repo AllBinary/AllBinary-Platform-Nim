@@ -21,8 +21,8 @@ import javax/microedition/khronos/opengles/GL as GLModule
 export GLModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
@@ -46,7 +46,7 @@ export OpenGLESImagePropertiesModule
 
 #OpenGLESSWTJOGLImageJavaLibrary
 type
-    OpenGLESImage* = ref object of Image
+    OpenGLESImage* = ref object of JQ_javax_microedition_lcdui_ImageModule.Image
         logUtil*: LogUtil
         commonStrings*: CommonStrings
         textureFactory*: PlatformTextureBaseFactory
@@ -56,8 +56,8 @@ type
         openGLESImageProperties*: OpenGLESImageProperties
 
 converter jAsOpenGLSurfaceChangedInterface*(value: OpenGLESImage): OpenGLSurfaceChangedInterface = cast[OpenGLSurfaceChangedInterface](value)
-proc newOpenGLESImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage
-proc initOpenGLESImage*(this: OpenGLESImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
+proc newOpenGLESImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage
+proc initOpenGLESImage*(this: OpenGLESImage, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
 method getHeight*(this: OpenGLESImage): int32 {.discardable.}
 method getWidth*(this: OpenGLESImage): int32 {.discardable.}
 method set*(this: OpenGLESImage, gl: GL) {.base.}
@@ -69,10 +69,17 @@ method toString*(this: OpenGLESImage): string {.discardable.}
 
 var OpenGLESImage_TYPEValue: int32
 var OpenGLESImage_TYPESet = false
+var OpenGLESImage_TYPEFailed = false
 proc TYPE*(t: typedesc[OpenGLESImage]): int32 =
     if not OpenGLESImage_TYPESet:
         OpenGLESImage_TYPESet = true
-        OpenGLESImage_TYPEValue = 4
+        try:
+            OpenGLESImage_TYPEValue = 4
+        except JException:
+            OpenGLESImage_TYPEFailed = true
+            raise
+    elif OpenGLESImage_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImage")
     OpenGLESImage_TYPEValue
 
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -92,18 +99,32 @@ export OpenGLImageCacheFactoryModule
 
 var OpenGLESImage_NULL_OPENGL_IMAGEValue: OpenGLESImage
 var OpenGLESImage_NULL_OPENGL_IMAGESet = false
+var OpenGLESImage_NULL_OPENGL_IMAGEFailed = false
 proc NULL_OPENGL_IMAGE*(t: typedesc[OpenGLESImage]): OpenGLESImage =
     if not OpenGLESImage_NULL_OPENGL_IMAGESet:
         OpenGLESImage_NULL_OPENGL_IMAGESet = true
-        OpenGLESImage_NULL_OPENGL_IMAGEValue = newOpenGLESImage(NullImage.NULL_IMAGEStatic, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
+        try:
+            OpenGLESImage_NULL_OPENGL_IMAGEValue = newOpenGLESImage(NullImage.NULL_IMAGEStatic, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY)
+        except JException:
+            OpenGLESImage_NULL_OPENGL_IMAGEFailed = true
+            raise
+    elif OpenGLESImage_NULL_OPENGL_IMAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImage")
     OpenGLESImage_NULL_OPENGL_IMAGEValue
 
 var OpenGLESImage_texture2dListValue: BasicArrayList
 var OpenGLESImage_texture2dListSet = false
+var OpenGLESImage_texture2dListFailed = false
 proc texture2dList*(t: typedesc[OpenGLESImage]): BasicArrayList =
     if not OpenGLESImage_texture2dListSet:
         OpenGLESImage_texture2dListSet = true
-        OpenGLESImage_texture2dListValue = newBasicArrayListD()
+        try:
+            OpenGLESImage_texture2dListValue = newBasicArrayListD()
+        except JException:
+            OpenGLESImage_texture2dListFailed = true
+            raise
+    elif OpenGLESImage_texture2dListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImage")
     OpenGLESImage_texture2dListValue
 
 
@@ -118,7 +139,7 @@ proc initFieldsOpenGLESImage(this: OpenGLESImage) =
     this.openGLESImageProperties = newOpenGLESImageProperties()
     discard
 
-proc initOpenGLESImage*(this: OpenGLESImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
+proc initOpenGLESImage*(this: OpenGLESImage, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
         initImage(this, image.getName(), PostLoadImageProcessor.NULL_POST_LOAD_IMAGE_PROCESSOR)
         this.initFieldsOpenGLESImage()
         this.openGLBitmap = bitmapFactory.createBitmap(image)
@@ -126,7 +147,7 @@ proc initOpenGLESImage*(this: OpenGLESImage, image: Image, bitmapFactory: Platfo
         OpenGLImageCacheFactory.getInstance().init(this)
         this.platformImage = OpenGLESPostLoadPlatformImage.getInstance()
 
-proc newOpenGLESImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage =
+proc newOpenGLESImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage =
     result = OpenGLESImage()
     initOpenGLESImage(result, image, bitmapFactory, textureFactory)
 
@@ -175,6 +196,12 @@ when defined(jStaticCheck):
         discard OpenGLESImage.texture2dList
 
 
+when defined(jClinits):
+    proc jclinitOpenGLESImage*() =
+        discard OpenGLESImage.NULL_OPENGL_IMAGE
+        discard OpenGLESImage.texture2dList
+
+
 when declared(newOpenGLESImageHook3):
-    newOpenGLESImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image = newOpenGLESImage(image, bitmapFactory, textureFactory)
+    newOpenGLESImageHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image = newOpenGLESImage(image, bitmapFactory, textureFactory)
 

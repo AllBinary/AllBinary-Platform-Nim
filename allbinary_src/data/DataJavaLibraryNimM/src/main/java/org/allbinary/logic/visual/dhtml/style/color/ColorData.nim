@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[ColorData]): ColorData {.discardable.}
 
 var ColorData_instanceValue: ColorData
 var ColorData_instanceSet = false
+var ColorData_instanceFailed = false
 proc instance*(t: typedesc[ColorData]): ColorData =
     if not ColorData_instanceSet:
         ColorData_instanceSet = true
-        ColorData_instanceValue = newColorData()
+        try:
+            ColorData_instanceValue = newColorData()
+        except JException:
+            ColorData_instanceFailed = true
+            raise
+    elif ColorData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorData")
     ColorData_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newColorData*(): ColorData =
 when defined(jStaticCheck):
     proc jStaticCheckColorData() {.used.} =
         discard ColorData.getInstance()
+        discard ColorData.instance
+
+
+when defined(jClinits):
+    proc jclinitColorData*() =
         discard ColorData.instance
 
 

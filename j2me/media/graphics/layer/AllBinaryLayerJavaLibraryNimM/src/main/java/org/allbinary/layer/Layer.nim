@@ -63,10 +63,17 @@ export CommonStringsModule
 
 var Layer_IDValue: int32
 var Layer_IDSet = false
+var Layer_IDFailed = false
 proc ID*(t: typedesc[Layer]): int32 =
     if not Layer_IDSet:
         Layer_IDSet = true
-        Layer_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        try:
+            Layer_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        except JException:
+            Layer_IDFailed = true
+            raise
+    elif Layer_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Layer")
     Layer_IDValue
 
 
@@ -148,6 +155,11 @@ method toStringAppend*(this: Layer, stringBuffer: StringMaker) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckLayer() {.used.} =
+        discard Layer.ID
+
+
+when defined(jClinits):
+    proc jclinitLayer*() =
         discard Layer.ID
 
 

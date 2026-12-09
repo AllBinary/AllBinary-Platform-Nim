@@ -26,10 +26,17 @@ proc initDynamicObjectData*(this: DynamicObjectData)
 
 var DynamicObjectData_NAMEValue: string
 var DynamicObjectData_NAMESet = false
+var DynamicObjectData_NAMEFailed = false
 proc NAME*(t: typedesc[DynamicObjectData]): string =
     if not DynamicObjectData_NAMESet:
         DynamicObjectData_NAMESet = true
-        DynamicObjectData_NAMEValue = "DYNAMICCOMPONENT_NAME"
+        try:
+            DynamicObjectData_NAMEValue = "DYNAMICCOMPONENT_NAME"
+        except JException:
+            DynamicObjectData_NAMEFailed = true
+            raise
+    elif DynamicObjectData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DynamicObjectData")
     DynamicObjectData_NAMEValue
 
 

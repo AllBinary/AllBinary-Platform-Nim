@@ -40,10 +40,17 @@ export NoPlayerGameInputModule
 
 var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue: NullPlayerGameInputComposite
 var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticSet = false
+var NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticFailed = false
 proc NULL_PLAYER_GAME_INPUT_COMPOSITEStatic*(t: typedesc[NullPlayerGameInputComposite]): NullPlayerGameInputComposite =
     if not NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticSet:
         NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticSet = true
-        NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue = newNullPlayerGameInputComposite()
+        try:
+            NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue = newNullPlayerGameInputComposite()
+        except JException:
+            NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticFailed = true
+            raise
+    elif NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullPlayerGameInputComposite")
     NullPlayerGameInputComposite_NULL_PLAYER_GAME_INPUT_COMPOSITEStaticValue
 
 
@@ -68,6 +75,11 @@ method getPlayerGameInput*(this: NullPlayerGameInputComposite): PlayerGameInput 
 
 when defined(jStaticCheck):
     proc jStaticCheckNullPlayerGameInputComposite() {.used.} =
+        discard NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITEStatic
+
+
+when defined(jClinits):
+    proc jclinitNullPlayerGameInputComposite*() =
         discard NullPlayerGameInputComposite.NULL_PLAYER_GAME_INPUT_COMPOSITEStatic
 
 

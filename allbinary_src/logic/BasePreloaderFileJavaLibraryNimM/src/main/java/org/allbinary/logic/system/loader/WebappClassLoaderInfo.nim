@@ -33,10 +33,17 @@ export NullUtilModule
 
 var WebappClassLoaderInfo_classLoaderValue: JObject
 var WebappClassLoaderInfo_classLoaderSet = false
+var WebappClassLoaderInfo_classLoaderFailed = false
 proc classLoader*(t: typedesc[WebappClassLoaderInfo]): JObject =
     if not WebappClassLoaderInfo_classLoaderSet:
         WebappClassLoaderInfo_classLoaderSet = true
-        WebappClassLoaderInfo_classLoaderValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            WebappClassLoaderInfo_classLoaderValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            WebappClassLoaderInfo_classLoaderFailed = true
+            raise
+    elif WebappClassLoaderInfo_classLoaderFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WebappClassLoaderInfo")
     WebappClassLoaderInfo_classLoaderValue
 proc `classLoader=`*(t: typedesc[WebappClassLoaderInfo], value: JObject) =
     WebappClassLoaderInfo_classLoaderSet = true
@@ -61,6 +68,11 @@ when defined(jStaticCheck):
     proc jStaticCheckWebappClassLoaderInfo() {.used.} =
         WebappClassLoaderInfo.setLoader(default(ClassLoader))
         discard WebappClassLoaderInfo.getLoader()
+        discard WebappClassLoaderInfo.classLoader
+
+
+when defined(jClinits):
+    proc jclinitWebappClassLoaderInfo*() =
         discard WebappClassLoaderInfo.classLoader
 
 

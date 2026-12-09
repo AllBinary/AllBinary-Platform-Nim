@@ -26,10 +26,17 @@ proc initUserEmailConfigurationData*(this: UserEmailConfigurationData)
 
 var UserEmailConfigurationData_NAMEValue: string
 var UserEmailConfigurationData_NAMESet = false
+var UserEmailConfigurationData_NAMEFailed = false
 proc NAME*(t: typedesc[UserEmailConfigurationData]): string =
     if not UserEmailConfigurationData_NAMESet:
         UserEmailConfigurationData_NAMESet = true
-        UserEmailConfigurationData_NAMEValue = "USER_EMAIL_CONFIGURATION_NAME"
+        try:
+            UserEmailConfigurationData_NAMEValue = "USER_EMAIL_CONFIGURATION_NAME"
+        except JException:
+            UserEmailConfigurationData_NAMEFailed = true
+            raise
+    elif UserEmailConfigurationData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserEmailConfigurationData")
     UserEmailConfigurationData_NAMEValue
 
 

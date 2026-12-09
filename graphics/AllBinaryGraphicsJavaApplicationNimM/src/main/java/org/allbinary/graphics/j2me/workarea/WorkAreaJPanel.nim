@@ -145,10 +145,17 @@ export GridBagLayoutModule
 
 var WorkAreaJPanel_documentValue: Document
 var WorkAreaJPanel_documentSet = false
+var WorkAreaJPanel_documentFailed = false
 proc document*(t: typedesc[WorkAreaJPanel]): Document =
     if not WorkAreaJPanel_documentSet:
         WorkAreaJPanel_documentSet = true
-        WorkAreaJPanel_documentValue = nil
+        try:
+            WorkAreaJPanel_documentValue = nil
+        except JException:
+            WorkAreaJPanel_documentFailed = true
+            raise
+    elif WorkAreaJPanel_documentFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkAreaJPanel")
     WorkAreaJPanel_documentValue
 proc `document=`*(t: typedesc[WorkAreaJPanel], value: Document) =
     WorkAreaJPanel_documentSet = true
@@ -478,6 +485,11 @@ method run*(this: WorkAreaJPanel) =
 when defined(jStaticCheck):
     proc jStaticCheckWorkAreaJPanel() {.used.} =
         discard WorkAreaJPanel.getDocument()
+        discard WorkAreaJPanel.document
+
+
+when defined(jClinits):
+    proc jclinitWorkAreaJPanel*() =
         discard WorkAreaJPanel.document
 
 

@@ -49,10 +49,17 @@ export XmlDocumentHelperModule
 
 var XslHelper_instanceValue: XslHelper
 var XslHelper_instanceSet = false
+var XslHelper_instanceFailed = false
 proc instance*(t: typedesc[XslHelper]): XslHelper =
     if not XslHelper_instanceSet:
         XslHelper_instanceSet = true
-        XslHelper_instanceValue = newXslHelper()
+        try:
+            XslHelper_instanceValue = newXslHelper()
+        except JException:
+            XslHelper_instanceFailed = true
+            raise
+    elif XslHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XslHelper")
     XslHelper_instanceValue
 
 
@@ -133,6 +140,11 @@ method `export`*(this: XslHelper, outputFile: JFile, xsltFilePath: string, xmlDo
 when defined(jStaticCheck):
     proc jStaticCheckXslHelper() {.used.} =
         discard XslHelper.getInstance()
+        discard XslHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitXslHelper*() =
         discard XslHelper.instance
 
 

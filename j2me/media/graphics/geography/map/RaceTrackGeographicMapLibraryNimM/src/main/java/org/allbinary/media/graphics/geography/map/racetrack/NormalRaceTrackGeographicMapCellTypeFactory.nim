@@ -32,10 +32,17 @@ export EmptyRaceRaceTrackGeographicMapCellTypeFactoryModule
 
 var NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue: NormalRaceTrackGeographicMapCellTypeFactory
 var NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+var NormalRaceTrackGeographicMapCellTypeFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[NormalRaceTrackGeographicMapCellTypeFactory]): NormalRaceTrackGeographicMapCellTypeFactory =
     if not NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet:
         NormalRaceTrackGeographicMapCellTypeFactory_instanceCSet = true
-        NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue = newNormalRaceTrackGeographicMapCellTypeFactory()
+        try:
+            NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue = newNormalRaceTrackGeographicMapCellTypeFactory()
+        except JException:
+            NormalRaceTrackGeographicMapCellTypeFactory_instanceCFailed = true
+            raise
+    elif NormalRaceTrackGeographicMapCellTypeFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NormalRaceTrackGeographicMapCellTypeFactory")
     NormalRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
 
@@ -55,6 +62,11 @@ proc newNormalRaceTrackGeographicMapCellTypeFactory*(): NormalRaceTrackGeographi
 when defined(jStaticCheck):
     proc jStaticCheckNormalRaceTrackGeographicMapCellTypeFactory() {.used.} =
         discard NormalRaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard NormalRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitNormalRaceTrackGeographicMapCellTypeFactory*() =
         discard NormalRaceTrackGeographicMapCellTypeFactory.instanceC
 
 

@@ -48,10 +48,17 @@ method createSpriteImage*(this: ImageJ2SERotationUtil, bufferedImageArray: JArra
 
 var ImageJ2SERotationUtil_instanceValue: ImageJ2SERotationUtil
 var ImageJ2SERotationUtil_instanceSet = false
+var ImageJ2SERotationUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageJ2SERotationUtil]): ImageJ2SERotationUtil =
     if not ImageJ2SERotationUtil_instanceSet:
         ImageJ2SERotationUtil_instanceSet = true
-        ImageJ2SERotationUtil_instanceValue = newImageJ2SERotationUtil()
+        try:
+            ImageJ2SERotationUtil_instanceValue = newImageJ2SERotationUtil()
+        except JException:
+            ImageJ2SERotationUtil_instanceFailed = true
+            raise
+    elif ImageJ2SERotationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageJ2SERotationUtil")
     ImageJ2SERotationUtil_instanceValue
 
 
@@ -139,6 +146,11 @@ method createSpriteImage*(this: ImageJ2SERotationUtil, bufferedImageArray: JArra
 when defined(jStaticCheck):
     proc jStaticCheckImageJ2SERotationUtil() {.used.} =
         discard ImageJ2SERotationUtil.getInstance()
+        discard ImageJ2SERotationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageJ2SERotationUtil*() =
         discard ImageJ2SERotationUtil.instance
 
 

@@ -40,10 +40,17 @@ export GameKeyFactoryModule
 
 var PlatformFormInputMappingFactory_instanceValue: JObject
 var PlatformFormInputMappingFactory_instanceSet = false
+var PlatformFormInputMappingFactory_instanceFailed = false
 proc instance*(t: typedesc[PlatformFormInputMappingFactory]): JObject =
     if not PlatformFormInputMappingFactory_instanceSet:
         PlatformFormInputMappingFactory_instanceSet = true
-        PlatformFormInputMappingFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            PlatformFormInputMappingFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            PlatformFormInputMappingFactory_instanceFailed = true
+            raise
+    elif PlatformFormInputMappingFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlatformFormInputMappingFactory")
     PlatformFormInputMappingFactory_instanceValue
 proc `instance=`*(t: typedesc[PlatformFormInputMappingFactory], value: JObject) =
     PlatformFormInputMappingFactory_instanceSet = true
@@ -88,6 +95,11 @@ method getOrCreate*(this: PlatformFormInputMappingFactory): InputToGameKeyMappin
 when defined(jStaticCheck):
     proc jStaticCheckPlatformFormInputMappingFactory() {.used.} =
         discard PlatformFormInputMappingFactory.getInstance()
+        discard PlatformFormInputMappingFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPlatformFormInputMappingFactory*() =
         discard PlatformFormInputMappingFactory.instance
 
 

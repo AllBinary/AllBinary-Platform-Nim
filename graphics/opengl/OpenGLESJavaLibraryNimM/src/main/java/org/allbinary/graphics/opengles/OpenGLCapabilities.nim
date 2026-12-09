@@ -111,10 +111,17 @@ export OpenGLFeatureFactoryModule
 
 var OpenGLCapabilities_instanceValue: OpenGLCapabilities
 var OpenGLCapabilities_instanceSet = false
+var OpenGLCapabilities_instanceFailed = false
 proc instance*(t: typedesc[OpenGLCapabilities]): OpenGLCapabilities =
     if not OpenGLCapabilities_instanceSet:
         OpenGLCapabilities_instanceSet = true
-        OpenGLCapabilities_instanceValue = newOpenGLCapabilities()
+        try:
+            OpenGLCapabilities_instanceValue = newOpenGLCapabilities()
+        except JException:
+            OpenGLCapabilities_instanceFailed = true
+            raise
+    elif OpenGLCapabilities_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLCapabilities")
     OpenGLCapabilities_instanceValue
 
 
@@ -357,6 +364,11 @@ method toString*(this: OpenGLCapabilities): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLCapabilities() {.used.} =
         discard OpenGLCapabilities.getInstance()
+        discard OpenGLCapabilities.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLCapabilities*() =
         discard OpenGLCapabilities.instance
 
 

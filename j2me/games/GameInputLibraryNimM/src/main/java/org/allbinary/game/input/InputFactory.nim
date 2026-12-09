@@ -49,10 +49,17 @@ export StringMakerModule
 
 var InputFactory_instanceValue: JObject
 var InputFactory_instanceSet = false
+var InputFactory_instanceFailed = false
 proc instance*(t: typedesc[InputFactory]): JObject =
     if not InputFactory_instanceSet:
         InputFactory_instanceSet = true
-        InputFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            InputFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            InputFactory_instanceFailed = true
+            raise
+    elif InputFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputFactory")
     InputFactory_instanceValue
 proc `instance=`*(t: typedesc[InputFactory], value: JObject) =
     InputFactory_instanceSet = true
@@ -103,6 +110,11 @@ method getInstanceById*(this: InputFactory, id: int32): Input {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckInputFactory() {.used.} =
         discard InputFactory.getInstance()
+        discard InputFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInputFactory*() =
         discard InputFactory.instance
 
 

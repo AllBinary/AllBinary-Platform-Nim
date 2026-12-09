@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonFireResource]): TouchButtonResource {.d
 
 var TouchButtonFireResource_instanceValue: TouchButtonResource
 var TouchButtonFireResource_instanceSet = false
+var TouchButtonFireResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonFireResource]): TouchButtonResource =
     if not TouchButtonFireResource_instanceSet:
         TouchButtonFireResource_instanceSet = true
-        TouchButtonFireResource_instanceValue = newTouchButtonFireResource()
+        try:
+            TouchButtonFireResource_instanceValue = newTouchButtonFireResource()
+        except JException:
+            TouchButtonFireResource_instanceFailed = true
+            raise
+    elif TouchButtonFireResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonFireResource")
     TouchButtonFireResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonFireResource*(): TouchButtonFireResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonFireResource() {.used.} =
         discard TouchButtonFireResource.getInstance()
+        discard TouchButtonFireResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonFireResource*() =
         discard TouchButtonFireResource.instance
 
 

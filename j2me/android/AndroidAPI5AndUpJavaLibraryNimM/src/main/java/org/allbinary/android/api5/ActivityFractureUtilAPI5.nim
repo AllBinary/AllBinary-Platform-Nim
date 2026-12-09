@@ -47,10 +47,17 @@ export TouchScreenFactoryModule
 
 var ActivityFractureUtilAPI5_instance5Value: ActivityFractureUtilAPI5
 var ActivityFractureUtilAPI5_instance5Set = false
+var ActivityFractureUtilAPI5_instance5Failed = false
 proc instance5*(t: typedesc[ActivityFractureUtilAPI5]): ActivityFractureUtilAPI5 =
     if not ActivityFractureUtilAPI5_instance5Set:
         ActivityFractureUtilAPI5_instance5Set = true
-        ActivityFractureUtilAPI5_instance5Value = newActivityFractureUtilAPI5()
+        try:
+            ActivityFractureUtilAPI5_instance5Value = newActivityFractureUtilAPI5()
+        except JException:
+            ActivityFractureUtilAPI5_instance5Failed = true
+            raise
+    elif ActivityFractureUtilAPI5_instance5Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ActivityFractureUtilAPI5")
     ActivityFractureUtilAPI5_instance5Value
 
 
@@ -97,6 +104,11 @@ method isFeature*(this: ActivityFractureUtilAPI5, activity: Activity, property: 
 when defined(jStaticCheck):
     proc jStaticCheckActivityFractureUtilAPI5() {.used.} =
         discard ActivityFractureUtilAPI5.getInstance()
+        discard ActivityFractureUtilAPI5.instance5
+
+
+when defined(jClinits):
+    proc jclinitActivityFractureUtilAPI5*() =
         discard ActivityFractureUtilAPI5.instance5
 
 

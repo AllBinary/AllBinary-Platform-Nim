@@ -40,10 +40,17 @@ export BasicGeographicMapModule
 
 var ColorFromEventUtil_instanceValue: ColorFromEventUtil
 var ColorFromEventUtil_instanceSet = false
+var ColorFromEventUtil_instanceFailed = false
 proc instance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil =
     if not ColorFromEventUtil_instanceSet:
         ColorFromEventUtil_instanceSet = true
-        ColorFromEventUtil_instanceValue = newColorFromEventUtil()
+        try:
+            ColorFromEventUtil_instanceValue = newColorFromEventUtil()
+        except JException:
+            ColorFromEventUtil_instanceFailed = true
+            raise
+    elif ColorFromEventUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorFromEventUtil")
     ColorFromEventUtil_instanceValue
 
 
@@ -75,6 +82,11 @@ method getForegroundColor*(this: ColorFromEventUtil, gameCanvasInterface: AllBin
 when defined(jStaticCheck):
     proc jStaticCheckColorFromEventUtil() {.used.} =
         discard ColorFromEventUtil.getInstance()
+        discard ColorFromEventUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitColorFromEventUtil*() =
         discard ColorFromEventUtil.instance
 
 

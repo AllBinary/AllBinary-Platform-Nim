@@ -39,10 +39,17 @@ export MotionGestureEventModule
 
 var BasicMotionGesturesHandler_SINGLETONValue: BasicMotionGesturesHandler
 var BasicMotionGesturesHandler_SINGLETONSet = false
+var BasicMotionGesturesHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[BasicMotionGesturesHandler]): BasicMotionGesturesHandler =
     if not BasicMotionGesturesHandler_SINGLETONSet:
         BasicMotionGesturesHandler_SINGLETONSet = true
-        BasicMotionGesturesHandler_SINGLETONValue = newBasicMotionGesturesHandler()
+        try:
+            BasicMotionGesturesHandler_SINGLETONValue = newBasicMotionGesturesHandler()
+        except JException:
+            BasicMotionGesturesHandler_SINGLETONFailed = true
+            raise
+    elif BasicMotionGesturesHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicMotionGesturesHandler")
     BasicMotionGesturesHandler_SINGLETONValue
 
 
@@ -65,6 +72,11 @@ method process*(this: BasicMotionGesturesHandler, eventObject: AllBinaryEventObj
 when defined(jStaticCheck):
     proc jStaticCheckBasicMotionGesturesHandler() {.used.} =
         discard BasicMotionGesturesHandler.getInstance()
+        discard BasicMotionGesturesHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitBasicMotionGesturesHandler*() =
         discard BasicMotionGesturesHandler.SINGLETON
 
 

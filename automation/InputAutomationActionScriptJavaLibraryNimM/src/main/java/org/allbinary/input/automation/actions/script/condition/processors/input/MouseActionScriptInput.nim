@@ -70,10 +70,17 @@ method log*(this: MouseActionScriptInput)
 
 var MouseActionScriptInput_NAMEValue: string
 var MouseActionScriptInput_NAMESet = false
+var MouseActionScriptInput_NAMEFailed = false
 proc NAME*(t: typedesc[MouseActionScriptInput]): string =
     if not MouseActionScriptInput_NAMESet:
         MouseActionScriptInput_NAMESet = true
-        MouseActionScriptInput_NAMEValue = "Mouse"
+        try:
+            MouseActionScriptInput_NAMEValue = "Mouse"
+        except JException:
+            MouseActionScriptInput_NAMEFailed = true
+            raise
+    elif MouseActionScriptInput_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MouseActionScriptInput")
     MouseActionScriptInput_NAMEValue
 
 import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule

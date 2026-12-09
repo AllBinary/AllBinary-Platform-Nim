@@ -33,10 +33,17 @@ export NullOpenGLProcessorFactoryModule
 
 var OrthogonalLightingOpenGLProcessorFactory_instanceValue: OrthogonalLightingOpenGLProcessorFactory
 var OrthogonalLightingOpenGLProcessorFactory_instanceSet = false
+var OrthogonalLightingOpenGLProcessorFactory_instanceFailed = false
 proc instance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory =
     if not OrthogonalLightingOpenGLProcessorFactory_instanceSet:
         OrthogonalLightingOpenGLProcessorFactory_instanceSet = true
-        OrthogonalLightingOpenGLProcessorFactory_instanceValue = newOrthogonalLightingOpenGLProcessorFactory()
+        try:
+            OrthogonalLightingOpenGLProcessorFactory_instanceValue = newOrthogonalLightingOpenGLProcessorFactory()
+        except JException:
+            OrthogonalLightingOpenGLProcessorFactory_instanceFailed = true
+            raise
+    elif OrthogonalLightingOpenGLProcessorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrthogonalLightingOpenGLProcessorFactory")
     OrthogonalLightingOpenGLProcessorFactory_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): Orthog
 when defined(jStaticCheck):
     proc jStaticCheckOrthogonalLightingOpenGLProcessorFactory() {.used.} =
         discard OrthogonalLightingOpenGLProcessorFactory.getInstance()
+        discard OrthogonalLightingOpenGLProcessorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOrthogonalLightingOpenGLProcessorFactory*() =
         discard OrthogonalLightingOpenGLProcessorFactory.instance
 
 

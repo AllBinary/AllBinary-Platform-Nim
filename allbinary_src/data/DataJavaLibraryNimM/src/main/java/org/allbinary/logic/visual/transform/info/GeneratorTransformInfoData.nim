@@ -26,10 +26,17 @@ proc initGeneratorTransformInfoData*(this: GeneratorTransformInfoData)
 
 var GeneratorTransformInfoData_NAMEValue: string
 var GeneratorTransformInfoData_NAMESet = false
+var GeneratorTransformInfoData_NAMEFailed = false
 proc NAME*(t: typedesc[GeneratorTransformInfoData]): string =
     if not GeneratorTransformInfoData_NAMESet:
         GeneratorTransformInfoData_NAMESet = true
-        GeneratorTransformInfoData_NAMEValue = "GENERATOR_TRANSFORM_INFO_NAME"
+        try:
+            GeneratorTransformInfoData_NAMEValue = "GENERATOR_TRANSFORM_INFO_NAME"
+        except JException:
+            GeneratorTransformInfoData_NAMEFailed = true
+            raise
+    elif GeneratorTransformInfoData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeneratorTransformInfoData")
     GeneratorTransformInfoData_NAMEValue
 
 

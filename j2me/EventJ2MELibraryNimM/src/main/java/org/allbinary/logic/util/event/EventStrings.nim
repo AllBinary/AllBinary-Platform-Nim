@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[EventStrings]): EventStrings {.discardable.}
 
 var EventStrings_instanceValue: EventStrings
 var EventStrings_instanceSet = false
+var EventStrings_instanceFailed = false
 proc instance*(t: typedesc[EventStrings]): EventStrings =
     if not EventStrings_instanceSet:
         EventStrings_instanceSet = true
-        EventStrings_instanceValue = newEventStrings()
+        try:
+            EventStrings_instanceValue = newEventStrings()
+        except JException:
+            EventStrings_instanceFailed = true
+            raise
+    elif EventStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EventStrings")
     EventStrings_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[EventStrings]): EventStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckEventStrings() {.used.} =
         discard EventStrings.getInstance()
+        discard EventStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitEventStrings*() =
         discard EventStrings.instance
 
 

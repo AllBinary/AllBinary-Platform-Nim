@@ -121,10 +121,17 @@ method toString*(this: CollidableDestroyableDamageableLayer): string {.discardab
 
 var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue: string
 var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet = false
+var CollidableDestroyableDamageableLayer_READYFOREXPLOSIONFailed = false
 proc READYFOREXPLOSION*(t: typedesc[CollidableDestroyableDamageableLayer]): string =
     if not CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet:
         CollidableDestroyableDamageableLayer_READYFOREXPLOSIONSet = true
-        CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue = "ReadyForExplosion: "
+        try:
+            CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue = "ReadyForExplosion: "
+        except JException:
+            CollidableDestroyableDamageableLayer_READYFOREXPLOSIONFailed = true
+            raise
+    elif CollidableDestroyableDamageableLayer_READYFOREXPLOSIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollidableDestroyableDamageableLayer")
     CollidableDestroyableDamageableLayer_READYFOREXPLOSIONValue
 
 import org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory as CollidableNeverCollideBehaviorFactoryModule
@@ -146,10 +153,17 @@ export CommonSepsModule
 
 var CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue: JObject
 var CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERSet = false
+var CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERFailed = false
 proc NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER*(t: typedesc[CollidableDestroyableDamageableLayer]): JObject =
     if not CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERSet:
         CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERSet = true
-        CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERFailed = true
+            raise
+    elif CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollidableDestroyableDamageableLayer")
     CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue
 proc `NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER=`*(t: typedesc[CollidableDestroyableDamageableLayer], value: JObject) =
     CollidableDestroyableDamageableLayer_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERSet = true
@@ -349,6 +363,11 @@ method toString*(this: CollidableDestroyableDamageableLayer): string {.discardab
 when defined(jStaticCheck):
     proc jStaticCheckCollidableDestroyableDamageableLayer() {.used.} =
         discard CollidableDestroyableDamageableLayer.getNullInstance()
+        discard CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
+
+
+when defined(jClinits):
+    proc jclinitCollidableDestroyableDamageableLayer*() =
         discard CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
 
 

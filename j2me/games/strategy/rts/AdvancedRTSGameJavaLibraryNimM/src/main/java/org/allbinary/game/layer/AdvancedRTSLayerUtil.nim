@@ -37,10 +37,17 @@ export RTSLayerUtilModule
 
 var AdvancedRTSLayerUtil_instanceValue: AdvancedRTSLayerUtil
 var AdvancedRTSLayerUtil_instanceSet = false
+var AdvancedRTSLayerUtil_instanceFailed = false
 proc instance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil =
     if not AdvancedRTSLayerUtil_instanceSet:
         AdvancedRTSLayerUtil_instanceSet = true
-        AdvancedRTSLayerUtil_instanceValue = newAdvancedRTSLayerUtil()
+        try:
+            AdvancedRTSLayerUtil_instanceValue = newAdvancedRTSLayerUtil()
+        except JException:
+            AdvancedRTSLayerUtil_instanceFailed = true
+            raise
+    elif AdvancedRTSLayerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdvancedRTSLayerUtil")
     AdvancedRTSLayerUtil_instanceValue
 
 
@@ -62,6 +69,11 @@ method createFakeRTSLayerHashtable*(this: AdvancedRTSLayerUtil, baseRaceTrackGeo
 when defined(jStaticCheck):
     proc jStaticCheckAdvancedRTSLayerUtil() {.used.} =
         discard AdvancedRTSLayerUtil.getInstance()
+        discard AdvancedRTSLayerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAdvancedRTSLayerUtil*() =
         discard AdvancedRTSLayerUtil.instance
 
 

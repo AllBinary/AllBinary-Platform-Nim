@@ -46,10 +46,17 @@ method view*(this: GenericBodyCustomizerView): string {.discardable.}
 
 var GenericBodyCustomizerView_NAMEValue: string
 var GenericBodyCustomizerView_NAMESet = false
+var GenericBodyCustomizerView_NAMEFailed = false
 proc NAME*(t: typedesc[GenericBodyCustomizerView]): string =
     if not GenericBodyCustomizerView_NAMESet:
         GenericBodyCustomizerView_NAMESet = true
-        GenericBodyCustomizerView_NAMEValue = "None"
+        try:
+            GenericBodyCustomizerView_NAMEValue = "None"
+        except JException:
+            GenericBodyCustomizerView_NAMEFailed = true
+            raise
+    elif GenericBodyCustomizerView_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericBodyCustomizerView")
     GenericBodyCustomizerView_NAMEValue
 
 import org/allbinary/business/page/PageData as PageDataModule

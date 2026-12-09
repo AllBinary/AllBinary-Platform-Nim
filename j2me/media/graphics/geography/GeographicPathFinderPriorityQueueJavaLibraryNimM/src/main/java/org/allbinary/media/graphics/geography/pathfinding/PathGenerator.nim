@@ -48,10 +48,17 @@ export GeographicPathFinderBaseModule
 
 var PathGenerator_SINGLETONValue: PathGenerator
 var PathGenerator_SINGLETONSet = false
+var PathGenerator_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PathGenerator]): PathGenerator =
     if not PathGenerator_SINGLETONSet:
         PathGenerator_SINGLETONSet = true
-        PathGenerator_SINGLETONValue = newPathGenerator()
+        try:
+            PathGenerator_SINGLETONValue = newPathGenerator()
+        except JException:
+            PathGenerator_SINGLETONFailed = true
+            raise
+    elif PathGenerator_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathGenerator")
     PathGenerator_SINGLETONValue
 
 
@@ -96,6 +103,11 @@ method isValid*(this: PathGenerator, pathList: BasicArrayList, geographicMapCell
 when defined(jStaticCheck):
     proc jStaticCheckPathGenerator() {.used.} =
         discard PathGenerator.getInstance()
+        discard PathGenerator.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPathGenerator*() =
         discard PathGenerator.SINGLETON
 
 

@@ -37,10 +37,17 @@ method initAt*(this: OnDemandResources, imageCache: ImageCache, resourceAnimatio
 
 var OnDemandResources_NULL_ON_DEMAND_RESOURCESValue: OnDemandResources
 var OnDemandResources_NULL_ON_DEMAND_RESOURCESSet = false
+var OnDemandResources_NULL_ON_DEMAND_RESOURCESFailed = false
 proc NULL_ON_DEMAND_RESOURCES*(t: typedesc[OnDemandResources]): OnDemandResources =
     if not OnDemandResources_NULL_ON_DEMAND_RESOURCESSet:
         OnDemandResources_NULL_ON_DEMAND_RESOURCESSet = true
-        OnDemandResources_NULL_ON_DEMAND_RESOURCESValue = newOnDemandResources()
+        try:
+            OnDemandResources_NULL_ON_DEMAND_RESOURCESValue = newOnDemandResources()
+        except JException:
+            OnDemandResources_NULL_ON_DEMAND_RESOURCESFailed = true
+            raise
+    elif OnDemandResources_NULL_ON_DEMAND_RESOURCESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OnDemandResources")
     OnDemandResources_NULL_ON_DEMAND_RESOURCESValue
 
 
@@ -68,6 +75,11 @@ method initAt*(this: OnDemandResources, imageCache: ImageCache, resourceAnimatio
 
 when defined(jStaticCheck):
     proc jStaticCheckOnDemandResources() {.used.} =
+        discard OnDemandResources.NULL_ON_DEMAND_RESOURCES
+
+
+when defined(jClinits):
+    proc jclinitOnDemandResources*() =
         discard OnDemandResources.NULL_ON_DEMAND_RESOURCES
 
 

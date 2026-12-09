@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[HtmlMetaData]): HtmlMetaData {.discardable.}
 
 var HtmlMetaData_instanceValue: HtmlMetaData
 var HtmlMetaData_instanceSet = false
+var HtmlMetaData_instanceFailed = false
 proc instance*(t: typedesc[HtmlMetaData]): HtmlMetaData =
     if not HtmlMetaData_instanceSet:
         HtmlMetaData_instanceSet = true
-        HtmlMetaData_instanceValue = newHtmlMetaData()
+        try:
+            HtmlMetaData_instanceValue = newHtmlMetaData()
+        except JException:
+            HtmlMetaData_instanceFailed = true
+            raise
+    elif HtmlMetaData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HtmlMetaData")
     HtmlMetaData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[HtmlMetaData]): HtmlMetaData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckHtmlMetaData() {.used.} =
         discard HtmlMetaData.getInstance()
+        discard HtmlMetaData.instance
+
+
+when defined(jClinits):
+    proc jclinitHtmlMetaData*() =
         discard HtmlMetaData.instance
 
 

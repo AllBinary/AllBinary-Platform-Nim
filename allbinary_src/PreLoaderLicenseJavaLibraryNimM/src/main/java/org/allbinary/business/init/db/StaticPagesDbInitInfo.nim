@@ -30,10 +30,17 @@ proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo, read: bool)
 
 var StaticPagesDbInitInfo_INITFILEValue: string
 var StaticPagesDbInitInfo_INITFILESet = false
+var StaticPagesDbInitInfo_INITFILEFailed = false
 proc INITFILE*(t: typedesc[StaticPagesDbInitInfo]): string =
     if not StaticPagesDbInitInfo_INITFILESet:
         StaticPagesDbInitInfo_INITFILESet = true
-        StaticPagesDbInitInfo_INITFILEValue = "staticpagesbinitdata.dat"
+        try:
+            StaticPagesDbInitInfo_INITFILEValue = "staticpagesbinitdata.dat"
+        except JException:
+            StaticPagesDbInitInfo_INITFILEFailed = true
+            raise
+    elif StaticPagesDbInitInfo_INITFILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StaticPagesDbInitInfo")
     StaticPagesDbInitInfo_INITFILEValue
 
 

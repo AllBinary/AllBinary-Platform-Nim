@@ -32,10 +32,17 @@ export NullUtilModule
 
 var AllBinaryEventObject_NULL_EVENTValue: AllBinaryEventObject
 var AllBinaryEventObject_NULL_EVENTSet = false
+var AllBinaryEventObject_NULL_EVENTFailed = false
 proc NULL_EVENT*(t: typedesc[AllBinaryEventObject]): AllBinaryEventObject =
     if not AllBinaryEventObject_NULL_EVENTSet:
         AllBinaryEventObject_NULL_EVENTSet = true
-        AllBinaryEventObject_NULL_EVENTValue = newAllBinaryEventObject(NullUtil.getInstance().NULL_OBJECT)
+        try:
+            AllBinaryEventObject_NULL_EVENTValue = newAllBinaryEventObject(NullUtil.getInstance().NULL_OBJECT)
+        except JException:
+            AllBinaryEventObject_NULL_EVENTFailed = true
+            raise
+    elif AllBinaryEventObject_NULL_EVENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryEventObject")
     AllBinaryEventObject_NULL_EVENTValue
 
 
@@ -60,6 +67,11 @@ method setSource*(this: AllBinaryEventObject, source: JObject) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryEventObject() {.used.} =
+        discard AllBinaryEventObject.NULL_EVENT
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryEventObject*() =
         discard AllBinaryEventObject.NULL_EVENT
 
 

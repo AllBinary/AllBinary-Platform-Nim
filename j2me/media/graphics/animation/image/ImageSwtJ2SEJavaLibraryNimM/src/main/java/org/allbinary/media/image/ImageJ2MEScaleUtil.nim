@@ -34,10 +34,17 @@ export ImageCopyUtilModule
 
 var ImageJ2MEScaleUtil_instanceValue: ImageJ2MEScaleUtil
 var ImageJ2MEScaleUtil_instanceSet = false
+var ImageJ2MEScaleUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageJ2MEScaleUtil]): ImageJ2MEScaleUtil =
     if not ImageJ2MEScaleUtil_instanceSet:
         ImageJ2MEScaleUtil_instanceSet = true
-        ImageJ2MEScaleUtil_instanceValue = newImageJ2MEScaleUtil()
+        try:
+            ImageJ2MEScaleUtil_instanceValue = newImageJ2MEScaleUtil()
+        except JException:
+            ImageJ2MEScaleUtil_instanceFailed = true
+            raise
+    elif ImageJ2MEScaleUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageJ2MEScaleUtil")
     ImageJ2MEScaleUtil_instanceValue
 
 
@@ -67,6 +74,11 @@ method scale*(this: ImageJ2MEScaleUtil, image: JQ_javax_microedition_lcdui_Image
 when defined(jStaticCheck):
     proc jStaticCheckImageJ2MEScaleUtil() {.used.} =
         discard ImageJ2MEScaleUtil.getInstance()
+        discard ImageJ2MEScaleUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageJ2MEScaleUtil*() =
         discard ImageJ2MEScaleUtil.instance
 
 

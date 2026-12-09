@@ -46,10 +46,17 @@ export CommonStringsModule
 
 var ReleaseTouchInputToGameKeyEventAction_instanceValue: JObject
 var ReleaseTouchInputToGameKeyEventAction_instanceSet = false
+var ReleaseTouchInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[ReleaseTouchInputToGameKeyEventAction]): JObject =
     if not ReleaseTouchInputToGameKeyEventAction_instanceSet:
         ReleaseTouchInputToGameKeyEventAction_instanceSet = true
-        ReleaseTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ReleaseTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ReleaseTouchInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif ReleaseTouchInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ReleaseTouchInputToGameKeyEventAction")
     ReleaseTouchInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[ReleaseTouchInputToGameKeyEventAction], value: JObject) =
     ReleaseTouchInputToGameKeyEventAction_instanceSet = true
@@ -87,6 +94,11 @@ method update*(this: ReleaseTouchInputToGameKeyEventAction) =
 when defined(jStaticCheck):
     proc jStaticCheckReleaseTouchInputToGameKeyEventAction() {.used.} =
         discard ReleaseTouchInputToGameKeyEventAction.getInstance()
+        discard ReleaseTouchInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitReleaseTouchInputToGameKeyEventAction*() =
         discard ReleaseTouchInputToGameKeyEventAction.instance
 
 

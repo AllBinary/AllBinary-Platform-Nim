@@ -34,26 +34,47 @@ method append*(this: FlagGameResources, ROOT: string, sizeString: string)
 
 var FlagGameResources_ICONValue: string
 var FlagGameResources_ICONSet = false
+var FlagGameResources_ICONFailed = false
 proc ICON*(t: typedesc[FlagGameResources]): string =
     if not FlagGameResources_ICONSet:
         FlagGameResources_ICONSet = true
-        FlagGameResources_ICONValue = "_icon"
+        try:
+            FlagGameResources_ICONValue = "_icon"
+        except JException:
+            FlagGameResources_ICONFailed = true
+            raise
+    elif FlagGameResources_ICONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FlagGameResources")
     FlagGameResources_ICONValue
 
 var FlagGameResources_BUILDValue: string
 var FlagGameResources_BUILDSet = false
+var FlagGameResources_BUILDFailed = false
 proc BUILD*(t: typedesc[FlagGameResources]): string =
     if not FlagGameResources_BUILDSet:
         FlagGameResources_BUILDSet = true
-        FlagGameResources_BUILDValue = "_build"
+        try:
+            FlagGameResources_BUILDValue = "_build"
+        except JException:
+            FlagGameResources_BUILDFailed = true
+            raise
+    elif FlagGameResources_BUILDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FlagGameResources")
     FlagGameResources_BUILDValue
 
 var FlagGameResources_DESTROYValue: string
 var FlagGameResources_DESTROYSet = false
+var FlagGameResources_DESTROYFailed = false
 proc DESTROY*(t: typedesc[FlagGameResources]): string =
     if not FlagGameResources_DESTROYSet:
         FlagGameResources_DESTROYSet = true
-        FlagGameResources_DESTROYValue = "_destroy"
+        try:
+            FlagGameResources_DESTROYValue = "_destroy"
+        except JException:
+            FlagGameResources_DESTROYFailed = true
+            raise
+    elif FlagGameResources_DESTROYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FlagGameResources")
     FlagGameResources_DESTROYValue
 
 import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
@@ -63,10 +84,17 @@ export StringUtilModule
 
 var FlagGameResources_ICON_BUILDValue: string
 var FlagGameResources_ICON_BUILDSet = false
+var FlagGameResources_ICON_BUILDFailed = false
 proc ICON_BUILDPrivate*(t: typedesc[FlagGameResources]): string =
     if not FlagGameResources_ICON_BUILDSet:
         FlagGameResources_ICON_BUILDSet = true
-        FlagGameResources_ICON_BUILDValue = jstr("_icon") & jstr(FlagGameResources.BUILD)
+        try:
+            FlagGameResources_ICON_BUILDValue = jstr("_icon") & jstr(FlagGameResources.BUILD)
+        except JException:
+            FlagGameResources_ICON_BUILDFailed = true
+            raise
+    elif FlagGameResources_ICON_BUILDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FlagGameResources")
     FlagGameResources_ICON_BUILDValue
 
 
@@ -116,6 +144,11 @@ method append*(this: FlagGameResources, ROOT: string, sizeString: string) =
 
 when defined(jStaticCheck):
     proc jStaticCheckFlagGameResources() {.used.} =
+        discard FlagGameResources.ICON_BUILDPrivate
+
+
+when defined(jClinits):
+    proc jclinitFlagGameResources*() =
         discard FlagGameResources.ICON_BUILDPrivate
 
 

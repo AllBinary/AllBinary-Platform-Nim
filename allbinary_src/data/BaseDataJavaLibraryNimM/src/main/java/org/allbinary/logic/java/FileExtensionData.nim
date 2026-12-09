@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[FileExtensionData]): FileExtensionData {.discardab
 
 var FileExtensionData_instanceValue: FileExtensionData
 var FileExtensionData_instanceSet = false
+var FileExtensionData_instanceFailed = false
 proc instance*(t: typedesc[FileExtensionData]): FileExtensionData =
     if not FileExtensionData_instanceSet:
         FileExtensionData_instanceSet = true
-        FileExtensionData_instanceValue = newFileExtensionData()
+        try:
+            FileExtensionData_instanceValue = newFileExtensionData()
+        except JException:
+            FileExtensionData_instanceFailed = true
+            raise
+    elif FileExtensionData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileExtensionData")
     FileExtensionData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newFileExtensionData*(): FileExtensionData =
 when defined(jStaticCheck):
     proc jStaticCheckFileExtensionData() {.used.} =
         discard FileExtensionData.getInstance()
+        discard FileExtensionData.instance
+
+
+when defined(jClinits):
+    proc jclinitFileExtensionData*() =
         discard FileExtensionData.instance
 
 

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage {.d
 
 var PostLoadPlatformImage_instanceValue: PostLoadPlatformImage
 var PostLoadPlatformImage_instanceSet = false
+var PostLoadPlatformImage_instanceFailed = false
 proc instance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage =
     if not PostLoadPlatformImage_instanceSet:
         PostLoadPlatformImage_instanceSet = true
-        PostLoadPlatformImage_instanceValue = newPostLoadPlatformImage()
+        try:
+            PostLoadPlatformImage_instanceValue = newPostLoadPlatformImage()
+        except JException:
+            PostLoadPlatformImage_instanceFailed = true
+            raise
+    elif PostLoadPlatformImage_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PostLoadPlatformImage")
     PostLoadPlatformImage_instanceValue
 
 
@@ -50,6 +57,11 @@ proc getInstance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage {.d
 when defined(jStaticCheck):
     proc jStaticCheckPostLoadPlatformImage() {.used.} =
         discard PostLoadPlatformImage.getInstance()
+        discard PostLoadPlatformImage.instance
+
+
+when defined(jClinits):
+    proc jclinitPostLoadPlatformImage*() =
         discard PostLoadPlatformImage.instance
 
 

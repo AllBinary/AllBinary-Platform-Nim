@@ -40,10 +40,17 @@ export EventStringsModule
 
 var NoCompleteMotionGestureInputEventListener_instanceValue: NoCompleteMotionGestureInputEventListener
 var NoCompleteMotionGestureInputEventListener_instanceSet = false
+var NoCompleteMotionGestureInputEventListener_instanceFailed = false
 proc instance*(t: typedesc[NoCompleteMotionGestureInputEventListener]): NoCompleteMotionGestureInputEventListener =
     if not NoCompleteMotionGestureInputEventListener_instanceSet:
         NoCompleteMotionGestureInputEventListener_instanceSet = true
-        NoCompleteMotionGestureInputEventListener_instanceValue = newNoCompleteMotionGestureInputEventListener()
+        try:
+            NoCompleteMotionGestureInputEventListener_instanceValue = newNoCompleteMotionGestureInputEventListener()
+        except JException:
+            NoCompleteMotionGestureInputEventListener_instanceFailed = true
+            raise
+    elif NoCompleteMotionGestureInputEventListener_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoCompleteMotionGestureInputEventListener")
     NoCompleteMotionGestureInputEventListener_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[NoCompleteMotionGestureInputEventListener]): NoCom
 when defined(jStaticCheck):
     proc jStaticCheckNoCompleteMotionGestureInputEventListener() {.used.} =
         discard NoCompleteMotionGestureInputEventListener.getInstance()
+        discard NoCompleteMotionGestureInputEventListener.instance
+
+
+when defined(jClinits):
+    proc jclinitNoCompleteMotionGestureInputEventListener*() =
         discard NoCompleteMotionGestureInputEventListener.instance
 
 

@@ -52,10 +52,17 @@ export ViewPositionEventListenerInterfaceModule
 
 var ViewPositionEventHandler_SINGLETONValue: ViewPositionEventHandler
 var ViewPositionEventHandler_SINGLETONSet = false
+var ViewPositionEventHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[ViewPositionEventHandler]): ViewPositionEventHandler =
     if not ViewPositionEventHandler_SINGLETONSet:
         ViewPositionEventHandler_SINGLETONSet = true
-        ViewPositionEventHandler_SINGLETONValue = newViewPositionEventHandler()
+        try:
+            ViewPositionEventHandler_SINGLETONValue = newViewPositionEventHandler()
+        except JException:
+            ViewPositionEventHandler_SINGLETONFailed = true
+            raise
+    elif ViewPositionEventHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ViewPositionEventHandler")
     ViewPositionEventHandler_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[ViewPositionEventHandler], value: ViewPositionEventHandler) =
     ViewPositionEventHandler_SINGLETONSet = true
@@ -110,6 +117,11 @@ method process*(this: ViewPositionEventHandler, eventObject: AllBinaryEventObjec
 when defined(jStaticCheck):
     proc jStaticCheckViewPositionEventHandler() {.used.} =
         discard ViewPositionEventHandler.getInstance()
+        discard ViewPositionEventHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitViewPositionEventHandler*() =
         discard ViewPositionEventHandler.SINGLETON
 
 

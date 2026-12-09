@@ -44,10 +44,17 @@ export ImageIOUtilModule
 
 var MediaUtil_instanceValue: MediaUtil
 var MediaUtil_instanceSet = false
+var MediaUtil_instanceFailed = false
 proc instance*(t: typedesc[MediaUtil]): MediaUtil =
     if not MediaUtil_instanceSet:
         MediaUtil_instanceSet = true
-        MediaUtil_instanceValue = newMediaUtil()
+        try:
+            MediaUtil_instanceValue = newMediaUtil()
+        except JException:
+            MediaUtil_instanceFailed = true
+            raise
+    elif MediaUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MediaUtil")
     MediaUtil_instanceValue
 
 
@@ -120,6 +127,11 @@ when defined(jStaticCheck):
     proc jStaticCheckMediaUtil() {.used.} =
         discard MediaUtil.getInstance()
         discard MediaUtil.getImageBufferPropertyHashMap(default(BufferedImage))
+        discard MediaUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMediaUtil*() =
         discard MediaUtil.instance
 
 

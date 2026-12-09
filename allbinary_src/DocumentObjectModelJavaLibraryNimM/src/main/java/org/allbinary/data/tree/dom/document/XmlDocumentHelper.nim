@@ -57,10 +57,17 @@ export InputSourceModule
 
 var XmlDocumentHelper_instanceValue: XmlDocumentHelper
 var XmlDocumentHelper_instanceSet = false
+var XmlDocumentHelper_instanceFailed = false
 proc instance*(t: typedesc[XmlDocumentHelper]): XmlDocumentHelper =
     if not XmlDocumentHelper_instanceSet:
         XmlDocumentHelper_instanceSet = true
-        XmlDocumentHelper_instanceValue = newXmlDocumentHelper()
+        try:
+            XmlDocumentHelper_instanceValue = newXmlDocumentHelper()
+        except JException:
+            XmlDocumentHelper_instanceFailed = true
+            raise
+    elif XmlDocumentHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlDocumentHelper")
     XmlDocumentHelper_instanceValue
 
 
@@ -132,6 +139,11 @@ when defined(jStaticCheck):
     proc jStaticCheckXmlDocumentHelper() {.used.} =
         discard XmlDocumentHelper.getInstance()
         discard XmlDocumentHelper.toString(default(Document))
+        discard XmlDocumentHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitXmlDocumentHelper*() =
         discard XmlDocumentHelper.instance
 
 

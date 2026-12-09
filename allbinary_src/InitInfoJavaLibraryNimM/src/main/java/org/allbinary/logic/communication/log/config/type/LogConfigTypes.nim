@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[LogConfigTypes], node: Node): LogConfigType {.disc
 
 var LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue: string
 var LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet = false
+var LogConfigTypes_JSP_ERROR_NO_FUNCTIONFailed = false
 proc JSP_ERROR_NO_FUNCTION*(t: typedesc[LogConfigTypes]): string =
     if not LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet:
         LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet = true
-        LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue = "in JSP Not In Function"
+        try:
+            LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue = "in JSP Not In Function"
+        except JException:
+            LogConfigTypes_JSP_ERROR_NO_FUNCTIONFailed = true
+            raise
+    elif LogConfigTypes_JSP_ERROR_NO_FUNCTIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigTypes")
     LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue
 
 import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule
@@ -57,10 +64,17 @@ export LogConfigTypeDataModule
 
 var LogConfigTypes_LOGGINGValue: BasicArrayList
 var LogConfigTypes_LOGGINGSet = false
+var LogConfigTypes_LOGGINGFailed = false
 proc LOGGING*(t: typedesc[LogConfigTypes]): BasicArrayList =
     if not LogConfigTypes_LOGGINGSet:
         LogConfigTypes_LOGGINGSet = true
-        LogConfigTypes_LOGGINGValue = newBasicArrayListD()
+        try:
+            LogConfigTypes_LOGGINGValue = newBasicArrayListD()
+        except JException:
+            LogConfigTypes_LOGGINGFailed = true
+            raise
+    elif LogConfigTypes_LOGGINGFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigTypes")
     LogConfigTypes_LOGGINGValue
 proc `LOGGING=`*(t: typedesc[LogConfigTypes], value: BasicArrayList) =
     LogConfigTypes_LOGGINGSet = true
@@ -70,7 +84,8 @@ proc `LOGGING=`*(t: typedesc[LogConfigTypes], value: BasicArrayList) =
 # Java initializer: call it from the static field getters or the init proc
 proc staticInitializerLogConfigTypes() =
         LogConfigTypes.init()
-staticInitializerLogConfigTypes()
+jStaticBlock("LogConfigTypes"):
+    staticInitializerLogConfigTypes()
 
 
 proc initLogConfigTypes*(this: LogConfigTypes) =
@@ -117,6 +132,11 @@ when defined(jStaticCheck):
     proc jStaticCheckLogConfigTypes() {.used.} =
         LogConfigTypes.init()
         discard LogConfigTypes.getInstance(default(Node))
+        discard LogConfigTypes.LOGGING
+
+
+when defined(jClinits):
+    proc jclinitLogConfigTypes*() =
         discard LogConfigTypes.LOGGING
 
 

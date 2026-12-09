@@ -34,10 +34,17 @@ method paint*(this: LinePathAnimation, graphics: Graphics, point: GPoint, nextPo
 
 var LinePathAnimation_instanceValue: LinePathAnimation
 var LinePathAnimation_instanceSet = false
+var LinePathAnimation_instanceFailed = false
 proc instance*(t: typedesc[LinePathAnimation]): LinePathAnimation =
     if not LinePathAnimation_instanceSet:
         LinePathAnimation_instanceSet = true
-        LinePathAnimation_instanceValue = newLinePathAnimation()
+        try:
+            LinePathAnimation_instanceValue = newLinePathAnimation()
+        except JException:
+            LinePathAnimation_instanceFailed = true
+            raise
+    elif LinePathAnimation_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinePathAnimation")
     LinePathAnimation_instanceValue
 
 
@@ -57,6 +64,11 @@ method paint*(this: LinePathAnimation, graphics: Graphics, point: GPoint, nextPo
 when defined(jStaticCheck):
     proc jStaticCheckLinePathAnimation() {.used.} =
         discard LinePathAnimation.getInstance()
+        discard LinePathAnimation.instance
+
+
+when defined(jClinits):
+    proc jclinitLinePathAnimation*() =
         discard LinePathAnimation.instance
 
 

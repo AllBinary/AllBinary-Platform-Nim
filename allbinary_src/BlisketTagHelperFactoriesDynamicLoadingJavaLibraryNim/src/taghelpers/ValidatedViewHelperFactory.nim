@@ -31,18 +31,32 @@ method getInstance*(this: ValidatedViewHelperFactory, hashMap: HashMap, pageCont
 
 var ValidatedViewHelperFactory_CLASSNAMEValue: string
 var ValidatedViewHelperFactory_CLASSNAMESet = false
+var ValidatedViewHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[ValidatedViewHelperFactory]): string =
     if not ValidatedViewHelperFactory_CLASSNAMESet:
         ValidatedViewHelperFactory_CLASSNAMESet = true
-        ValidatedViewHelperFactory_CLASSNAMEValue = "taghelpers.ValidationViewHelper"
+        try:
+            ValidatedViewHelperFactory_CLASSNAMEValue = "taghelpers.ValidationViewHelper"
+        except JException:
+            ValidatedViewHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif ValidatedViewHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ValidatedViewHelperFactory")
     ValidatedViewHelperFactory_CLASSNAMEValue
 
 var ValidatedViewHelperFactory_FACTORYNAMEValue: string
 var ValidatedViewHelperFactory_FACTORYNAMESet = false
+var ValidatedViewHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[ValidatedViewHelperFactory]): string =
     if not ValidatedViewHelperFactory_FACTORYNAMESet:
         ValidatedViewHelperFactory_FACTORYNAMESet = true
-        ValidatedViewHelperFactory_FACTORYNAMEValue = "taghelpers.ValidationViewHelperFactory"
+        try:
+            ValidatedViewHelperFactory_FACTORYNAMEValue = "taghelpers.ValidationViewHelperFactory"
+        except JException:
+            ValidatedViewHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif ValidatedViewHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ValidatedViewHelperFactory")
     ValidatedViewHelperFactory_FACTORYNAMEValue
 
 import admin/taghelpers/HelperFactory as HelperFactoryModule

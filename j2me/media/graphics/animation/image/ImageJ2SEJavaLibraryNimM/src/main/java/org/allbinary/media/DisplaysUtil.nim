@@ -43,10 +43,17 @@ export PointFactoryModule
 
 var DisplaysUtil_instanceValue: DisplaysUtil
 var DisplaysUtil_instanceSet = false
+var DisplaysUtil_instanceFailed = false
 proc instance*(t: typedesc[DisplaysUtil]): DisplaysUtil =
     if not DisplaysUtil_instanceSet:
         DisplaysUtil_instanceSet = true
-        DisplaysUtil_instanceValue = newDisplaysUtil()
+        try:
+            DisplaysUtil_instanceValue = newDisplaysUtil()
+        except JException:
+            DisplaysUtil_instanceFailed = true
+            raise
+    elif DisplaysUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplaysUtil")
     DisplaysUtil_instanceValue
 
 
@@ -85,6 +92,11 @@ method getScreenSizesAsRectangleArray*(this: DisplaysUtil): JArray[Rectangle] {.
 when defined(jStaticCheck):
     proc jStaticCheckDisplaysUtil() {.used.} =
         discard DisplaysUtil.getInstance()
+        discard DisplaysUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDisplaysUtil*() =
         discard DisplaysUtil.instance
 
 

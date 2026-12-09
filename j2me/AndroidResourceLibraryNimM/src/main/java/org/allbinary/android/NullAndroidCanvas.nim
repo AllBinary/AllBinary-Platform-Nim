@@ -30,18 +30,32 @@ proc newNullAndroidCanvas*(): NullAndroidCanvas
 
 var NullAndroidCanvas_NULL_CANVASValue: Canvas
 var NullAndroidCanvas_NULL_CANVASSet = false
+var NullAndroidCanvas_NULL_CANVASFailed = false
 proc NULL_CANVAS*(t: typedesc[NullAndroidCanvas]): Canvas =
     if not NullAndroidCanvas_NULL_CANVASSet:
         NullAndroidCanvas_NULL_CANVASSet = true
-        NullAndroidCanvas_NULL_CANVASValue = newCanvas()
+        try:
+            NullAndroidCanvas_NULL_CANVASValue = newCanvas()
+        except JException:
+            NullAndroidCanvas_NULL_CANVASFailed = true
+            raise
+    elif NullAndroidCanvas_NULL_CANVASFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAndroidCanvas")
     NullAndroidCanvas_NULL_CANVASValue
 
 var NullAndroidCanvas_NULL_MEDIA_PLAYERValue: MediaPlayer
 var NullAndroidCanvas_NULL_MEDIA_PLAYERSet = false
+var NullAndroidCanvas_NULL_MEDIA_PLAYERFailed = false
 proc NULL_MEDIA_PLAYER*(t: typedesc[NullAndroidCanvas]): MediaPlayer =
     if not NullAndroidCanvas_NULL_MEDIA_PLAYERSet:
         NullAndroidCanvas_NULL_MEDIA_PLAYERSet = true
-        NullAndroidCanvas_NULL_MEDIA_PLAYERValue = newMediaPlayer()
+        try:
+            NullAndroidCanvas_NULL_MEDIA_PLAYERValue = newMediaPlayer()
+        except JException:
+            NullAndroidCanvas_NULL_MEDIA_PLAYERFailed = true
+            raise
+    elif NullAndroidCanvas_NULL_MEDIA_PLAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAndroidCanvas")
     NullAndroidCanvas_NULL_MEDIA_PLAYERValue
 
 
@@ -54,6 +68,12 @@ proc newNullAndroidCanvas*(): NullAndroidCanvas =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullAndroidCanvas() {.used.} =
+        discard NullAndroidCanvas.NULL_CANVAS
+        discard NullAndroidCanvas.NULL_MEDIA_PLAYER
+
+
+when defined(jClinits):
+    proc jclinitNullAndroidCanvas*() =
         discard NullAndroidCanvas.NULL_CANVAS
         discard NullAndroidCanvas.NULL_MEDIA_PLAYER
 

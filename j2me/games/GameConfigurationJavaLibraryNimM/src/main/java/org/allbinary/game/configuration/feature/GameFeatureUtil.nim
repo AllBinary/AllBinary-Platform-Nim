@@ -64,10 +64,17 @@ export GameFeatureChoiceGroupsModule
 
 var GameFeatureUtil_instanceValue: GameFeatureUtil
 var GameFeatureUtil_instanceSet = false
+var GameFeatureUtil_instanceFailed = false
 proc instance*(t: typedesc[GameFeatureUtil]): GameFeatureUtil =
     if not GameFeatureUtil_instanceSet:
         GameFeatureUtil_instanceSet = true
-        GameFeatureUtil_instanceValue = newGameFeatureUtil()
+        try:
+            GameFeatureUtil_instanceValue = newGameFeatureUtil()
+        except JException:
+            GameFeatureUtil_instanceFailed = true
+            raise
+    elif GameFeatureUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameFeatureUtil")
     GameFeatureUtil_instanceValue
 
 
@@ -220,6 +227,11 @@ method updateExclusiveList*(this: GameFeatureUtil, gameFeature: Feature, list: B
 when defined(jStaticCheck):
     proc jStaticCheckGameFeatureUtil() {.used.} =
         discard GameFeatureUtil.getInstance()
+        discard GameFeatureUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGameFeatureUtil*() =
         discard GameFeatureUtil.instance
 
 

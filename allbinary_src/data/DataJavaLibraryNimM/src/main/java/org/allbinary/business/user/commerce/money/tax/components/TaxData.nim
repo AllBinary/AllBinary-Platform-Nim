@@ -26,18 +26,32 @@ proc initTaxData*(this: TaxData)
 
 var TaxData_NAMEValue: string
 var TaxData_NAMESet = false
+var TaxData_NAMEFailed = false
 proc NAME*(t: typedesc[TaxData]): string =
     if not TaxData_NAMESet:
         TaxData_NAMESet = true
-        TaxData_NAMEValue = "TAX_NAME"
+        try:
+            TaxData_NAMEValue = "TAX_NAME"
+        except JException:
+            TaxData_NAMEFailed = true
+            raise
+    elif TaxData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TaxData")
     TaxData_NAMEValue
 
 var TaxData_RATEValue: string
 var TaxData_RATESet = false
+var TaxData_RATEFailed = false
 proc RATE*(t: typedesc[TaxData]): string =
     if not TaxData_RATESet:
         TaxData_RATESet = true
-        TaxData_RATEValue = "TAX_RATE"
+        try:
+            TaxData_RATEValue = "TAX_RATE"
+        except JException:
+            TaxData_RATEFailed = true
+            raise
+    elif TaxData_RATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TaxData")
     TaxData_RATEValue
 
 

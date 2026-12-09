@@ -56,10 +56,17 @@ method addVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, o
 
 var VelocityProperties_NULL_VELOCITY_PROPERTIESValue: VelocityProperties
 var VelocityProperties_NULL_VELOCITY_PROPERTIESSet = false
+var VelocityProperties_NULL_VELOCITY_PROPERTIESFailed = false
 proc NULL_VELOCITY_PROPERTIES*(t: typedesc[VelocityProperties]): VelocityProperties =
     if not VelocityProperties_NULL_VELOCITY_PROPERTIESSet:
         VelocityProperties_NULL_VELOCITY_PROPERTIESSet = true
-        VelocityProperties_NULL_VELOCITY_PROPERTIESValue = newVelocityProperties(0, 0)
+        try:
+            VelocityProperties_NULL_VELOCITY_PROPERTIESValue = newVelocityProperties(0, 0)
+        except JException:
+            VelocityProperties_NULL_VELOCITY_PROPERTIESFailed = true
+            raise
+    elif VelocityProperties_NULL_VELOCITY_PROPERTIESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VelocityProperties")
     VelocityProperties_NULL_VELOCITY_PROPERTIESValue
 
 
@@ -162,6 +169,11 @@ method addVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, o
 
 when defined(jStaticCheck):
     proc jStaticCheckVelocityProperties() {.used.} =
+        discard VelocityProperties.NULL_VELOCITY_PROPERTIES
+
+
+when defined(jClinits):
+    proc jclinitVelocityProperties*() =
         discard VelocityProperties.NULL_VELOCITY_PROPERTIES
 
 

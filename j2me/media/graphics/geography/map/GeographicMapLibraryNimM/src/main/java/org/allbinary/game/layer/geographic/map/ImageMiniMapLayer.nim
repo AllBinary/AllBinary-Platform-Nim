@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/media/graphics/geography/map/BasicGeographicMap as BasicGeographicMapModule
 export BasicGeographicMapModule
 import org/allbinary/view/ViewPositionBase as ViewPositionBaseModule
@@ -30,7 +30,7 @@ export MiniMapLayerModule
 
 type
     ImageMiniMapLayer* = ref object of MiniMapLayer
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         anchor*: int32
 
 proc newImageMiniMapLayer*(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase): ImageMiniMapLayer

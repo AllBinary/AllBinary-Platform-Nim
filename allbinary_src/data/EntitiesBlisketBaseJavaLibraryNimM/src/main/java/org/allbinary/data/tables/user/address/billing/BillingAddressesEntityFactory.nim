@@ -42,10 +42,17 @@ export BillingAddressesEntityModule
 
 var BillingAddressesEntityFactory_instanceValue: BillingAddressesEntityFactory
 var BillingAddressesEntityFactory_instanceSet = false
+var BillingAddressesEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[BillingAddressesEntityFactory]): BillingAddressesEntityFactory =
     if not BillingAddressesEntityFactory_instanceSet:
         BillingAddressesEntityFactory_instanceSet = true
-        BillingAddressesEntityFactory_instanceValue = newBillingAddressesEntityFactory()
+        try:
+            BillingAddressesEntityFactory_instanceValue = newBillingAddressesEntityFactory()
+        except JException:
+            BillingAddressesEntityFactory_instanceFailed = true
+            raise
+    elif BillingAddressesEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BillingAddressesEntityFactory")
     BillingAddressesEntityFactory_instanceValue
 
 
@@ -78,6 +85,11 @@ method getInstance*(this: BillingAddressesEntityFactory, userName: string): Stre
 when defined(jStaticCheck):
     proc jStaticCheckBillingAddressesEntityFactory() {.used.} =
         discard BillingAddressesEntityFactory.getInstance()
+        discard BillingAddressesEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBillingAddressesEntityFactory*() =
         discard BillingAddressesEntityFactory.instance
 
 

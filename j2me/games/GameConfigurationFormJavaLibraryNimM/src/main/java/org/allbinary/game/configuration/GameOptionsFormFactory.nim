@@ -42,10 +42,17 @@ export GameOptionsFormModule
 
 var GameOptionsFormFactory_instanceValue: GameOptionsFormFactory
 var GameOptionsFormFactory_instanceSet = false
+var GameOptionsFormFactory_instanceFailed = false
 proc instance*(t: typedesc[GameOptionsFormFactory]): GameOptionsFormFactory =
     if not GameOptionsFormFactory_instanceSet:
         GameOptionsFormFactory_instanceSet = true
-        GameOptionsFormFactory_instanceValue = newGameOptionsFormFactory()
+        try:
+            GameOptionsFormFactory_instanceValue = newGameOptionsFormFactory()
+        except JException:
+            GameOptionsFormFactory_instanceFailed = true
+            raise
+    elif GameOptionsFormFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameOptionsFormFactory")
     GameOptionsFormFactory_instanceValue
 
 
@@ -77,6 +84,11 @@ method init*(this: GameOptionsFormFactory, commandListener: CommandListener, tit
 when defined(jStaticCheck):
     proc jStaticCheckGameOptionsFormFactory() {.used.} =
         discard GameOptionsFormFactory.getInstance()
+        discard GameOptionsFormFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameOptionsFormFactory*() =
         discard GameOptionsFormFactory.instance
 
 

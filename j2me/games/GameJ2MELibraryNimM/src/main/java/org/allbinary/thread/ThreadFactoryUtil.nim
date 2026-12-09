@@ -64,10 +64,17 @@ export ThreadPoolModule
 
 var ThreadFactoryUtil_instanceValue: ThreadFactoryUtil
 var ThreadFactoryUtil_instanceSet = false
+var ThreadFactoryUtil_instanceFailed = false
 proc instance*(t: typedesc[ThreadFactoryUtil]): ThreadFactoryUtil =
     if not ThreadFactoryUtil_instanceSet:
         ThreadFactoryUtil_instanceSet = true
-        ThreadFactoryUtil_instanceValue = newThreadFactoryUtil()
+        try:
+            ThreadFactoryUtil_instanceValue = newThreadFactoryUtil()
+        except JException:
+            ThreadFactoryUtil_instanceFailed = true
+            raise
+    elif ThreadFactoryUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadFactoryUtil")
     ThreadFactoryUtil_instanceValue
 
 
@@ -115,6 +122,11 @@ method start*(this: ThreadFactoryUtil, thread: JThread) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckThreadFactoryUtil() {.used.} =
         discard ThreadFactoryUtil.getInstance()
+        discard ThreadFactoryUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitThreadFactoryUtil*() =
         discard ThreadFactoryUtil.instance
 
 

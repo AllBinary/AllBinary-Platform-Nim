@@ -28,10 +28,17 @@ method onMeasure*(this: TextChangeListener) {.base.}
 
 var TextChangeListener_instanceValue: TextChangeListener
 var TextChangeListener_instanceSet = false
+var TextChangeListener_instanceFailed = false
 proc instance*(t: typedesc[TextChangeListener]): TextChangeListener =
     if not TextChangeListener_instanceSet:
         TextChangeListener_instanceSet = true
-        TextChangeListener_instanceValue = newTextChangeListener()
+        try:
+            TextChangeListener_instanceValue = newTextChangeListener()
+        except JException:
+            TextChangeListener_instanceFailed = true
+            raise
+    elif TextChangeListener_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TextChangeListener")
     TextChangeListener_instanceValue
 
 
@@ -51,6 +58,11 @@ method onMeasure*(this: TextChangeListener) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckTextChangeListener() {.used.} =
         discard TextChangeListener.getInstance()
+        discard TextChangeListener.instance
+
+
+when defined(jClinits):
+    proc jclinitTextChangeListener*() =
         discard TextChangeListener.instance
 
 

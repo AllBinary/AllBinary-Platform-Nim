@@ -43,10 +43,17 @@ method setStartLives*(this: Life, startLives: int16) {.base.}
 
 var Life_NO_LIFEValue: Life
 var Life_NO_LIFESet = false
+var Life_NO_LIFEFailed = false
 proc NO_LIFE*(t: typedesc[Life]): Life =
     if not Life_NO_LIFESet:
         Life_NO_LIFESet = true
-        Life_NO_LIFEValue = Life.createLife()
+        try:
+            Life_NO_LIFEValue = Life.createLife()
+        except JException:
+            Life_NO_LIFEFailed = true
+            raise
+    elif Life_NO_LIFEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Life")
     Life_NO_LIFEValue
 
 
@@ -125,6 +132,11 @@ method setStartLives*(this: Life, startLives: int16) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckLife() {.used.} =
         discard Life.createLife()
+        discard Life.NO_LIFE
+
+
+when defined(jClinits):
+    proc jclinitLife*() =
         discard Life.NO_LIFE
 
 

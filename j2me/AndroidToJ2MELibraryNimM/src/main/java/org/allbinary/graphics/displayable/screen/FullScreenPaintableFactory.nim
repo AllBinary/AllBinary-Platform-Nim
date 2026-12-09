@@ -32,10 +32,17 @@ export NullPaintableModule
 
 var FullScreenPaintableFactory_instanceValue: FullScreenPaintableFactory
 var FullScreenPaintableFactory_instanceSet = false
+var FullScreenPaintableFactory_instanceFailed = false
 proc instance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFactory =
     if not FullScreenPaintableFactory_instanceSet:
         FullScreenPaintableFactory_instanceSet = true
-        FullScreenPaintableFactory_instanceValue = newFullScreenPaintableFactory()
+        try:
+            FullScreenPaintableFactory_instanceValue = newFullScreenPaintableFactory()
+        except JException:
+            FullScreenPaintableFactory_instanceFailed = true
+            raise
+    elif FullScreenPaintableFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FullScreenPaintableFactory")
     FullScreenPaintableFactory_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableF
 when defined(jStaticCheck):
     proc jStaticCheckFullScreenPaintableFactory() {.used.} =
         discard FullScreenPaintableFactory.getInstance()
+        discard FullScreenPaintableFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitFullScreenPaintableFactory*() =
         discard FullScreenPaintableFactory.instance
 
 

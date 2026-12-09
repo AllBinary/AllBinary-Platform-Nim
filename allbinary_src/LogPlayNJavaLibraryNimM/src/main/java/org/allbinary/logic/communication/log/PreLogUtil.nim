@@ -33,10 +33,17 @@ proc getClassName*(t: typedesc[PreLogUtil], anyType: JObject): string {.discarda
 
 var PreLogUtil_LOG_SUCCESSValue: string
 var PreLogUtil_LOG_SUCCESSSet = false
+var PreLogUtil_LOG_SUCCESSFailed = false
 proc LOG_SUCCESSPrivate*(t: typedesc[PreLogUtil]): string =
     if not PreLogUtil_LOG_SUCCESSSet:
         PreLogUtil_LOG_SUCCESSSet = true
-        PreLogUtil_LOG_SUCCESSValue = "org.allbinary: "
+        try:
+            PreLogUtil_LOG_SUCCESSValue = "org.allbinary: "
+        except JException:
+            PreLogUtil_LOG_SUCCESSFailed = true
+            raise
+    elif PreLogUtil_LOG_SUCCESSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PreLogUtil")
     PreLogUtil_LOG_SUCCESSValue
 
 import org/allbinary/string/CommonSeps as CommonSepsModule

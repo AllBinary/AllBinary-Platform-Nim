@@ -80,10 +80,17 @@ export LogConfigTypesModule
 
 var TaxFactory_instanceValue: TaxFactory
 var TaxFactory_instanceSet = false
+var TaxFactory_instanceFailed = false
 proc instance*(t: typedesc[TaxFactory]): TaxFactory =
     if not TaxFactory_instanceSet:
         TaxFactory_instanceSet = true
-        TaxFactory_instanceValue = newTaxFactory()
+        try:
+            TaxFactory_instanceValue = newTaxFactory()
+        except JException:
+            TaxFactory_instanceFailed = true
+            raise
+    elif TaxFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TaxFactory")
     TaxFactory_instanceValue
 
 
@@ -142,6 +149,11 @@ method getInstance*(this: TaxFactory, abeClientInformation: AbeClientInformation
 when defined(jStaticCheck):
     proc jStaticCheckTaxFactory() {.used.} =
         discard TaxFactory.getInstance()
+        discard TaxFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTaxFactory*() =
         discard TaxFactory.instance
 
 

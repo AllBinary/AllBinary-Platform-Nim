@@ -73,10 +73,17 @@ method setImageTypes*(this: ImageActionScriptOutput, imageTypes: ImageTypes)
 
 var ImageActionScriptOutput_NAMEValue: string
 var ImageActionScriptOutput_NAMESet = false
+var ImageActionScriptOutput_NAMEFailed = false
 proc NAME*(t: typedesc[ImageActionScriptOutput]): string =
     if not ImageActionScriptOutput_NAMESet:
         ImageActionScriptOutput_NAMESet = true
-        ImageActionScriptOutput_NAMEValue = "Captures"
+        try:
+            ImageActionScriptOutput_NAMEValue = "Captures"
+        except JException:
+            ImageActionScriptOutput_NAMEFailed = true
+            raise
+    elif ImageActionScriptOutput_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageActionScriptOutput")
     ImageActionScriptOutput_NAMEValue
 
 import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule

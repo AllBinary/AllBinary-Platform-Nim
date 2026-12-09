@@ -31,18 +31,32 @@ method getInstance*(this: StaticPagesHelperFactory, hashMap: HashMap, pageContex
 
 var StaticPagesHelperFactory_CLASSNAMEValue: string
 var StaticPagesHelperFactory_CLASSNAMESet = false
+var StaticPagesHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[StaticPagesHelperFactory]): string =
     if not StaticPagesHelperFactory_CLASSNAMESet:
         StaticPagesHelperFactory_CLASSNAMESet = true
-        StaticPagesHelperFactory_CLASSNAMEValue = "admin.taghelpers.StaticPagesHelper"
+        try:
+            StaticPagesHelperFactory_CLASSNAMEValue = "admin.taghelpers.StaticPagesHelper"
+        except JException:
+            StaticPagesHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif StaticPagesHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StaticPagesHelperFactory")
     StaticPagesHelperFactory_CLASSNAMEValue
 
 var StaticPagesHelperFactory_FACTORYNAMEValue: string
 var StaticPagesHelperFactory_FACTORYNAMESet = false
+var StaticPagesHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[StaticPagesHelperFactory]): string =
     if not StaticPagesHelperFactory_FACTORYNAMESet:
         StaticPagesHelperFactory_FACTORYNAMESet = true
-        StaticPagesHelperFactory_FACTORYNAMEValue = "StaticPagesHelperFactory"
+        try:
+            StaticPagesHelperFactory_FACTORYNAMEValue = "StaticPagesHelperFactory"
+        except JException:
+            StaticPagesHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif StaticPagesHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StaticPagesHelperFactory")
     StaticPagesHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

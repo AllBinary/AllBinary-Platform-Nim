@@ -31,10 +31,17 @@ method `end`*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFi
 
 var WaypointRunnableLogHelper_instanceValue: WaypointRunnableLogHelper
 var WaypointRunnableLogHelper_instanceSet = false
+var WaypointRunnableLogHelper_instanceFailed = false
 proc instance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelper =
     if not WaypointRunnableLogHelper_instanceSet:
         WaypointRunnableLogHelper_instanceSet = true
-        WaypointRunnableLogHelper_instanceValue = newWaypointRunnableLogHelper()
+        try:
+            WaypointRunnableLogHelper_instanceValue = newWaypointRunnableLogHelper()
+        except JException:
+            WaypointRunnableLogHelper_instanceFailed = true
+            raise
+    elif WaypointRunnableLogHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointRunnableLogHelper")
     WaypointRunnableLogHelper_instanceValue
 
 
@@ -57,6 +64,11 @@ method `end`*(this: WaypointRunnableLogHelper, pathFindingLayerInterface: PathFi
 when defined(jStaticCheck):
     proc jStaticCheckWaypointRunnableLogHelper() {.used.} =
         discard WaypointRunnableLogHelper.getInstance()
+        discard WaypointRunnableLogHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitWaypointRunnableLogHelper*() =
         discard WaypointRunnableLogHelper.instance
 
 

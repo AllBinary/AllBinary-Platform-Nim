@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var BasicGroupItemsEntityFactory_instanceValue: BasicGroupItemsEntityFactory
 var BasicGroupItemsEntityFactory_instanceSet = false
+var BasicGroupItemsEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicGroupItemsEntityFactory]): BasicGroupItemsEntityFactory =
     if not BasicGroupItemsEntityFactory_instanceSet:
         BasicGroupItemsEntityFactory_instanceSet = true
-        BasicGroupItemsEntityFactory_instanceValue = newBasicGroupItemsEntityFactory()
+        try:
+            BasicGroupItemsEntityFactory_instanceValue = newBasicGroupItemsEntityFactory()
+        except JException:
+            BasicGroupItemsEntityFactory_instanceFailed = true
+            raise
+    elif BasicGroupItemsEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGroupItemsEntityFactory")
     BasicGroupItemsEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getBasicGroupItemsEntityInstance*(this: BasicGroupItemsEntityFactory): Ba
 when defined(jStaticCheck):
     proc jStaticCheckBasicGroupItemsEntityFactory() {.used.} =
         discard BasicGroupItemsEntityFactory.getInstance()
+        discard BasicGroupItemsEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicGroupItemsEntityFactory*() =
         discard BasicGroupItemsEntityFactory.instance
 
 

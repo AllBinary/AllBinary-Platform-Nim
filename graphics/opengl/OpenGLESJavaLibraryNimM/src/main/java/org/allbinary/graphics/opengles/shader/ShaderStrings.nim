@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[ShaderStrings]): ShaderStrings {.discardable.}
 
 var ShaderStrings_instanceValue: ShaderStrings
 var ShaderStrings_instanceSet = false
+var ShaderStrings_instanceFailed = false
 proc instance*(t: typedesc[ShaderStrings]): ShaderStrings =
     if not ShaderStrings_instanceSet:
         ShaderStrings_instanceSet = true
-        ShaderStrings_instanceValue = newShaderStrings()
+        try:
+            ShaderStrings_instanceValue = newShaderStrings()
+        except JException:
+            ShaderStrings_instanceFailed = true
+            raise
+    elif ShaderStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShaderStrings")
     ShaderStrings_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[ShaderStrings]): ShaderStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckShaderStrings() {.used.} =
         discard ShaderStrings.getInstance()
+        discard ShaderStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitShaderStrings*() =
         discard ShaderStrings.instance
 
 

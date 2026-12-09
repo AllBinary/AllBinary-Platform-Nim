@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[CustomItemUtil]): CustomItemUtil {.discardable.}
 
 var CustomItemUtil_instanceValue: CustomItemUtil
 var CustomItemUtil_instanceSet = false
+var CustomItemUtil_instanceFailed = false
 proc instance*(t: typedesc[CustomItemUtil]): CustomItemUtil =
     if not CustomItemUtil_instanceSet:
         CustomItemUtil_instanceSet = true
-        CustomItemUtil_instanceValue = newCustomItemUtil()
+        try:
+            CustomItemUtil_instanceValue = newCustomItemUtil()
+        except JException:
+            CustomItemUtil_instanceFailed = true
+            raise
+    elif CustomItemUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemUtil")
     CustomItemUtil_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[CustomItemUtil]): CustomItemUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCustomItemUtil() {.used.} =
         discard CustomItemUtil.getInstance()
+        discard CustomItemUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCustomItemUtil*() =
         discard CustomItemUtil.instance
 
 

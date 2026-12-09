@@ -48,10 +48,17 @@ export GenericInputAutomationWorkerModule
 
 var GenericModuleFactory_NAMEValue: string
 var GenericModuleFactory_NAMESet = false
+var GenericModuleFactory_NAMEFailed = false
 proc NAME*(t: typedesc[GenericModuleFactory]): string =
     if not GenericModuleFactory_NAMESet:
         GenericModuleFactory_NAMESet = true
-        GenericModuleFactory_NAMEValue = jstr("Generic") & jstr(InputAutomationModuleData.MODULE_NAME_END)
+        try:
+            GenericModuleFactory_NAMEValue = jstr("Generic") & jstr(InputAutomationModuleData.MODULE_NAME_END)
+        except JException:
+            GenericModuleFactory_NAMEFailed = true
+            raise
+    elif GenericModuleFactory_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericModuleFactory")
     GenericModuleFactory_NAMEValue
 proc `NAME=`*(t: typedesc[GenericModuleFactory], value: string) =
     GenericModuleFactory_NAMESet = true
@@ -72,6 +79,11 @@ method getInstance*(this: GenericModuleFactory): RunnableInterface {.discardable
 
 when defined(jStaticCheck):
     proc jStaticCheckGenericModuleFactory() {.used.} =
+        discard GenericModuleFactory.NAME
+
+
+when defined(jClinits):
+    proc jclinitGenericModuleFactory*() =
         discard GenericModuleFactory.NAME
 
 

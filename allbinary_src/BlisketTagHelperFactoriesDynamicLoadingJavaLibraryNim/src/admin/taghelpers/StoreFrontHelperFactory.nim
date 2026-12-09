@@ -31,18 +31,32 @@ method getInstance*(this: StoreFrontHelperFactory, hashMap: HashMap, pageContext
 
 var StoreFrontHelperFactory_CLASSNAMEValue: string
 var StoreFrontHelperFactory_CLASSNAMESet = false
+var StoreFrontHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[StoreFrontHelperFactory]): string =
     if not StoreFrontHelperFactory_CLASSNAMESet:
         StoreFrontHelperFactory_CLASSNAMESet = true
-        StoreFrontHelperFactory_CLASSNAMEValue = "admin.taghelpers.StoreFrontHelper"
+        try:
+            StoreFrontHelperFactory_CLASSNAMEValue = "admin.taghelpers.StoreFrontHelper"
+        except JException:
+            StoreFrontHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif StoreFrontHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontHelperFactory")
     StoreFrontHelperFactory_CLASSNAMEValue
 
 var StoreFrontHelperFactory_FACTORYNAMEValue: string
 var StoreFrontHelperFactory_FACTORYNAMESet = false
+var StoreFrontHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[StoreFrontHelperFactory]): string =
     if not StoreFrontHelperFactory_FACTORYNAMESet:
         StoreFrontHelperFactory_FACTORYNAMESet = true
-        StoreFrontHelperFactory_FACTORYNAMEValue = "StoreFrontHelperFactory"
+        try:
+            StoreFrontHelperFactory_FACTORYNAMEValue = "StoreFrontHelperFactory"
+        except JException:
+            StoreFrontHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif StoreFrontHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontHelperFactory")
     StoreFrontHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

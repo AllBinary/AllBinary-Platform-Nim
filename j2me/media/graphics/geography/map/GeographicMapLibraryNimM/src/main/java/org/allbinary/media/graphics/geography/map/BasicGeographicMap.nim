@@ -82,10 +82,17 @@ export SimpleGeographicMapCellPositionFactoryModule
 
 var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue: JArray[BasicGeographicMap]
 var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet = false
+var BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYFailed = false
 proc NULL_BASIC_GEOGRAPHIC_MAP_ARRAY*(t: typedesc[BasicGeographicMap]): JArray[BasicGeographicMap] =
     if not BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet:
         BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYSet = true
-        BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue = newJArray[BasicGeographicMap](0, default(BasicGeographicMap))
+        try:
+            BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue = newJArray[BasicGeographicMap](0, default(BasicGeographicMap))
+        except JException:
+            BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYFailed = true
+            raise
+    elif BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGeographicMap")
     BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAYValue
 
 
@@ -262,6 +269,11 @@ method getBackgroundBasicColor*(this: BasicGeographicMap): BasicColor {.discarda
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicGeographicMap() {.used.} =
+        discard BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
+
+
+when defined(jClinits):
+    proc jclinitBasicGeographicMap*() =
         discard BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
 
 

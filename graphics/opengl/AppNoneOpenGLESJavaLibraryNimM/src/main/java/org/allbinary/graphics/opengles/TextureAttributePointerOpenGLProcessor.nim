@@ -33,10 +33,17 @@ method process*(this: TextureAttributePointerOpenGLProcessor, gl: GL10, anyType:
 
 var TextureAttributePointerOpenGLProcessor_instanceValue: TextureAttributePointerOpenGLProcessor
 var TextureAttributePointerOpenGLProcessor_instanceSet = false
+var TextureAttributePointerOpenGLProcessor_instanceFailed = false
 proc instance*(t: typedesc[TextureAttributePointerOpenGLProcessor]): TextureAttributePointerOpenGLProcessor =
     if not TextureAttributePointerOpenGLProcessor_instanceSet:
         TextureAttributePointerOpenGLProcessor_instanceSet = true
-        TextureAttributePointerOpenGLProcessor_instanceValue = newTextureAttributePointerOpenGLProcessor()
+        try:
+            TextureAttributePointerOpenGLProcessor_instanceValue = newTextureAttributePointerOpenGLProcessor()
+        except JException:
+            TextureAttributePointerOpenGLProcessor_instanceFailed = true
+            raise
+    elif TextureAttributePointerOpenGLProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TextureAttributePointerOpenGLProcessor")
     TextureAttributePointerOpenGLProcessor_instanceValue
 
 
@@ -58,6 +65,11 @@ method process*(this: TextureAttributePointerOpenGLProcessor, gl: GL10, anyType:
 when defined(jStaticCheck):
     proc jStaticCheckTextureAttributePointerOpenGLProcessor() {.used.} =
         discard TextureAttributePointerOpenGLProcessor.getInstance()
+        discard TextureAttributePointerOpenGLProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitTextureAttributePointerOpenGLProcessor*() =
         discard TextureAttributePointerOpenGLProcessor.instance
 
 

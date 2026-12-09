@@ -31,18 +31,32 @@ method getInstance*(this: ShippingAddressHelperFactory, hashMap: HashMap, pageCo
 
 var ShippingAddressHelperFactory_CLASSNAMEValue: string
 var ShippingAddressHelperFactory_CLASSNAMESet = false
+var ShippingAddressHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[ShippingAddressHelperFactory]): string =
     if not ShippingAddressHelperFactory_CLASSNAMESet:
         ShippingAddressHelperFactory_CLASSNAMESet = true
-        ShippingAddressHelperFactory_CLASSNAMEValue = "admin.taghelpers.ShippingAddressHelper"
+        try:
+            ShippingAddressHelperFactory_CLASSNAMEValue = "admin.taghelpers.ShippingAddressHelper"
+        except JException:
+            ShippingAddressHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif ShippingAddressHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingAddressHelperFactory")
     ShippingAddressHelperFactory_CLASSNAMEValue
 
 var ShippingAddressHelperFactory_FACTORYNAMEValue: string
 var ShippingAddressHelperFactory_FACTORYNAMESet = false
+var ShippingAddressHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[ShippingAddressHelperFactory]): string =
     if not ShippingAddressHelperFactory_FACTORYNAMESet:
         ShippingAddressHelperFactory_FACTORYNAMESet = true
-        ShippingAddressHelperFactory_FACTORYNAMEValue = "ShippingAddressHelperFactory"
+        try:
+            ShippingAddressHelperFactory_FACTORYNAMEValue = "ShippingAddressHelperFactory"
+        except JException:
+            ShippingAddressHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif ShippingAddressHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingAddressHelperFactory")
     ShippingAddressHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

@@ -53,10 +53,17 @@ export GenericProfileDataWorkerDataModule
 
 var GenericProfileDataWorkerType_hashMapValue: HashMap
 var GenericProfileDataWorkerType_hashMapSet = false
+var GenericProfileDataWorkerType_hashMapFailed = false
 proc hashMap*(t: typedesc[GenericProfileDataWorkerType]): HashMap =
     if not GenericProfileDataWorkerType_hashMapSet:
         GenericProfileDataWorkerType_hashMapSet = true
-        GenericProfileDataWorkerType_hashMapValue = StdUtil.getInstance().createHashMap()
+        try:
+            GenericProfileDataWorkerType_hashMapValue = StdUtil.getInstance().createHashMap()
+        except JException:
+            GenericProfileDataWorkerType_hashMapFailed = true
+            raise
+    elif GenericProfileDataWorkerType_hashMapFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileDataWorkerType")
     GenericProfileDataWorkerType_hashMapValue
 proc `hashMap=`*(t: typedesc[GenericProfileDataWorkerType], value: HashMap) =
     GenericProfileDataWorkerType_hashMapSet = true
@@ -64,10 +71,17 @@ proc `hashMap=`*(t: typedesc[GenericProfileDataWorkerType], value: HashMap) =
 
 var GenericProfileDataWorkerType_SAVED_CAPTUREValue: GenericProfileDataWorkerType
 var GenericProfileDataWorkerType_SAVED_CAPTURESet = false
+var GenericProfileDataWorkerType_SAVED_CAPTUREFailed = false
 proc SAVED_CAPTURE*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
     if not GenericProfileDataWorkerType_SAVED_CAPTURESet:
         GenericProfileDataWorkerType_SAVED_CAPTURESet = true
-        GenericProfileDataWorkerType_SAVED_CAPTUREValue = SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
+        try:
+            GenericProfileDataWorkerType_SAVED_CAPTUREValue = SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
+        except JException:
+            GenericProfileDataWorkerType_SAVED_CAPTUREFailed = true
+            raise
+    elif GenericProfileDataWorkerType_SAVED_CAPTUREFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileDataWorkerType")
     GenericProfileDataWorkerType_SAVED_CAPTUREValue
 proc `SAVED_CAPTURE=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
     GenericProfileDataWorkerType_SAVED_CAPTURESet = true
@@ -75,10 +89,17 @@ proc `SAVED_CAPTURE=`*(t: typedesc[GenericProfileDataWorkerType], value: Generic
 
 var GenericProfileDataWorkerType_SCREEN_CAPTUREValue: GenericProfileDataWorkerType
 var GenericProfileDataWorkerType_SCREEN_CAPTURESet = false
+var GenericProfileDataWorkerType_SCREEN_CAPTUREFailed = false
 proc SCREEN_CAPTURE*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
     if not GenericProfileDataWorkerType_SCREEN_CAPTURESet:
         GenericProfileDataWorkerType_SCREEN_CAPTURESet = true
-        GenericProfileDataWorkerType_SCREEN_CAPTUREValue = newGenericProfileDataWorkerType(jstr("Screen ") & jstr(InputImageType.CAPTURE.getName()))
+        try:
+            GenericProfileDataWorkerType_SCREEN_CAPTUREValue = newGenericProfileDataWorkerType(jstr("Screen ") & jstr(InputImageType.CAPTURE.getName()))
+        except JException:
+            GenericProfileDataWorkerType_SCREEN_CAPTUREFailed = true
+            raise
+    elif GenericProfileDataWorkerType_SCREEN_CAPTUREFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileDataWorkerType")
     GenericProfileDataWorkerType_SCREEN_CAPTUREValue
 proc `SCREEN_CAPTURE=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
     GenericProfileDataWorkerType_SCREEN_CAPTURESet = true
@@ -86,10 +107,17 @@ proc `SCREEN_CAPTURE=`*(t: typedesc[GenericProfileDataWorkerType], value: Generi
 
 var GenericProfileDataWorkerType_COMPARISONValue: GenericProfileDataWorkerType
 var GenericProfileDataWorkerType_COMPARISONSet = false
+var GenericProfileDataWorkerType_COMPARISONFailed = false
 proc COMPARISON*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
     if not GenericProfileDataWorkerType_COMPARISONSet:
         GenericProfileDataWorkerType_COMPARISONSet = true
-        GenericProfileDataWorkerType_COMPARISONValue = newGenericProfileDataWorkerType(InputImageType.COMPARISON.getName())
+        try:
+            GenericProfileDataWorkerType_COMPARISONValue = newGenericProfileDataWorkerType(InputImageType.COMPARISON.getName())
+        except JException:
+            GenericProfileDataWorkerType_COMPARISONFailed = true
+            raise
+    elif GenericProfileDataWorkerType_COMPARISONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileDataWorkerType")
     GenericProfileDataWorkerType_COMPARISONValue
 proc `COMPARISON=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
     GenericProfileDataWorkerType_COMPARISONSet = true
@@ -97,10 +125,17 @@ proc `COMPARISON=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericPro
 
 var GenericProfileDataWorkerType_MOTIONValue: GenericProfileDataWorkerType
 var GenericProfileDataWorkerType_MOTIONSet = false
+var GenericProfileDataWorkerType_MOTIONFailed = false
 proc MOTION*(t: typedesc[GenericProfileDataWorkerType]): GenericProfileDataWorkerType =
     if not GenericProfileDataWorkerType_MOTIONSet:
         GenericProfileDataWorkerType_MOTIONSet = true
-        GenericProfileDataWorkerType_MOTIONValue = newGenericProfileDataWorkerType(InputImageType.MOTION.getName())
+        try:
+            GenericProfileDataWorkerType_MOTIONValue = newGenericProfileDataWorkerType(InputImageType.MOTION.getName())
+        except JException:
+            GenericProfileDataWorkerType_MOTIONFailed = true
+            raise
+    elif GenericProfileDataWorkerType_MOTIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileDataWorkerType")
     GenericProfileDataWorkerType_MOTIONValue
 proc `MOTION=`*(t: typedesc[GenericProfileDataWorkerType], value: GenericProfileDataWorkerType) =
     GenericProfileDataWorkerType_MOTIONSet = true
@@ -141,6 +176,15 @@ proc getInstance*(t: typedesc[GenericProfileDataWorkerType], node: Node): Generi
 when defined(jStaticCheck):
     proc jStaticCheckGenericProfileDataWorkerType() {.used.} =
         discard GenericProfileDataWorkerType.getInstance(default(Node))
+        discard GenericProfileDataWorkerType.hashMap
+        discard GenericProfileDataWorkerType.SAVED_CAPTURE
+        discard GenericProfileDataWorkerType.SCREEN_CAPTURE
+        discard GenericProfileDataWorkerType.COMPARISON
+        discard GenericProfileDataWorkerType.MOTION
+
+
+when defined(jClinits):
+    proc jclinitGenericProfileDataWorkerType*() =
         discard GenericProfileDataWorkerType.hashMap
         discard GenericProfileDataWorkerType.SAVED_CAPTURE
         discard GenericProfileDataWorkerType.SCREEN_CAPTURE

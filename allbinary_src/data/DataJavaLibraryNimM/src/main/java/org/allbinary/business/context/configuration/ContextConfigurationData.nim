@@ -33,10 +33,17 @@ export CommonDataFileStringsModule
 
 var ContextConfigurationData_instanceValue: ContextConfigurationData
 var ContextConfigurationData_instanceSet = false
+var ContextConfigurationData_instanceFailed = false
 proc instance*(t: typedesc[ContextConfigurationData]): ContextConfigurationData =
     if not ContextConfigurationData_instanceSet:
         ContextConfigurationData_instanceSet = true
-        ContextConfigurationData_instanceValue = newContextConfigurationData()
+        try:
+            ContextConfigurationData_instanceValue = newContextConfigurationData()
+        except JException:
+            ContextConfigurationData_instanceFailed = true
+            raise
+    elif ContextConfigurationData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ContextConfigurationData")
     ContextConfigurationData_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newContextConfigurationData*(): ContextConfigurationData =
 when defined(jStaticCheck):
     proc jStaticCheckContextConfigurationData() {.used.} =
         discard ContextConfigurationData.getInstance()
+        discard ContextConfigurationData.instance
+
+
+when defined(jClinits):
+    proc jclinitContextConfigurationData*() =
         discard ContextConfigurationData.instance
 
 

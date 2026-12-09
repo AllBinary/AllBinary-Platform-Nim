@@ -31,18 +31,32 @@ method getInstance*(this: InitHelperFactory, hashMap: HashMap, pageContext: Page
 
 var InitHelperFactory_CLASSNAMEValue: string
 var InitHelperFactory_CLASSNAMESet = false
+var InitHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[InitHelperFactory]): string =
     if not InitHelperFactory_CLASSNAMESet:
         InitHelperFactory_CLASSNAMESet = true
-        InitHelperFactory_CLASSNAMEValue = "admin.taghelpers.InitHelper"
+        try:
+            InitHelperFactory_CLASSNAMEValue = "admin.taghelpers.InitHelper"
+        except JException:
+            InitHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif InitHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitHelperFactory")
     InitHelperFactory_CLASSNAMEValue
 
 var InitHelperFactory_FACTORYNAMEValue: string
 var InitHelperFactory_FACTORYNAMESet = false
+var InitHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[InitHelperFactory]): string =
     if not InitHelperFactory_FACTORYNAMESet:
         InitHelperFactory_FACTORYNAMESet = true
-        InitHelperFactory_FACTORYNAMEValue = "InitHelperFactory"
+        try:
+            InitHelperFactory_FACTORYNAMEValue = "InitHelperFactory"
+        except JException:
+            InitHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif InitHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitHelperFactory")
     InitHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

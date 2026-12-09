@@ -7,8 +7,8 @@ import java/io/IOException as IOExceptionModule
 export IOExceptionModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
 export PlatformBitmapBaseModule
 import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
@@ -26,17 +26,24 @@ proc newOpenGLBitmapFactory*(): OpenGLBitmapFactory
 proc getInstance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory {.discardable.}
 method createBitmap*(this: OpenGLBitmapFactory, width: int32, height: int32, config: OpenGLBitmapConfig): OpenGLBitmap {.base, discardable.}
 method decodeStream*(this: OpenGLBitmapFactory, inputStream: InputStream): OpenGLBitmap {.base, discardable.}
-method createBitmap*(this: OpenGLBitmapFactory, image: Image): PlatformBitmapBase {.discardable.}
+method createBitmap*(this: OpenGLBitmapFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image): PlatformBitmapBase {.discardable.}
 
 import org/allbinary/logic/NullUtil as NullUtilModule
 export NullUtilModule
 
 var OpenGLBitmapFactory_instanceValue: OpenGLBitmapFactory
 var OpenGLBitmapFactory_instanceSet = false
+var OpenGLBitmapFactory_instanceFailed = false
 proc instance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory =
     if not OpenGLBitmapFactory_instanceSet:
         OpenGLBitmapFactory_instanceSet = true
-        OpenGLBitmapFactory_instanceValue = newOpenGLBitmapFactory()
+        try:
+            OpenGLBitmapFactory_instanceValue = newOpenGLBitmapFactory()
+        except JException:
+            OpenGLBitmapFactory_instanceFailed = true
+            raise
+    elif OpenGLBitmapFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLBitmapFactory")
     OpenGLBitmapFactory_instanceValue
 
 
@@ -62,12 +69,17 @@ method createBitmap*(this: OpenGLBitmapFactory, width: int32, height: int32, con
 method decodeStream*(this: OpenGLBitmapFactory, inputStream: InputStream): OpenGLBitmap {.base, discardable.} =
         return newOpenGLBitmap(NullUtil.getInstance().NULL_OBJECT)
 
-method createBitmap*(this: OpenGLBitmapFactory, image: Image): PlatformBitmapBase {.discardable.} =
+method createBitmap*(this: OpenGLBitmapFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image): PlatformBitmapBase {.discardable.} =
         return newOpenGLBitmap(NullUtil.getInstance().NULL_OBJECT)
 
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLBitmapFactory() {.used.} =
         discard OpenGLBitmapFactory.getInstance()
+        discard OpenGLBitmapFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLBitmapFactory*() =
         discard OpenGLBitmapFactory.instance
 
 

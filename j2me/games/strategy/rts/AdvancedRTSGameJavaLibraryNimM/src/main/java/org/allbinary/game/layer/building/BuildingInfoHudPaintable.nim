@@ -71,10 +71,17 @@ export BuildingLayerModule
 
 var BuildingInfoHudPaintable_instanceValue: BuildingInfoHudPaintable
 var BuildingInfoHudPaintable_instanceSet = false
+var BuildingInfoHudPaintable_instanceFailed = false
 proc instance*(t: typedesc[BuildingInfoHudPaintable]): BuildingInfoHudPaintable =
     if not BuildingInfoHudPaintable_instanceSet:
         BuildingInfoHudPaintable_instanceSet = true
-        BuildingInfoHudPaintable_instanceValue = newBuildingInfoHudPaintable()
+        try:
+            BuildingInfoHudPaintable_instanceValue = newBuildingInfoHudPaintable()
+        except JException:
+            BuildingInfoHudPaintable_instanceFailed = true
+            raise
+    elif BuildingInfoHudPaintable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BuildingInfoHudPaintable")
     BuildingInfoHudPaintable_instanceValue
 
 
@@ -162,6 +169,11 @@ method setRtsLayer*(this: BuildingInfoHudPaintable, rtsLayer: PathFindingLayerIn
 when defined(jStaticCheck):
     proc jStaticCheckBuildingInfoHudPaintable() {.used.} =
         discard BuildingInfoHudPaintable.getInstance()
+        discard BuildingInfoHudPaintable.instance
+
+
+when defined(jClinits):
+    proc jclinitBuildingInfoHudPaintable*() =
         discard BuildingInfoHudPaintable.instance
 
 

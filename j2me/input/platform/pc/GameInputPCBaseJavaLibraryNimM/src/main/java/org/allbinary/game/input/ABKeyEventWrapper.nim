@@ -218,10 +218,17 @@ proc getInstance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper {.discardab
 
 var ABKeyEventWrapper_instanceValue: ABKeyEventWrapper
 var ABKeyEventWrapper_instanceSet = false
+var ABKeyEventWrapper_instanceFailed = false
 proc instance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper =
     if not ABKeyEventWrapper_instanceSet:
         ABKeyEventWrapper_instanceSet = true
-        ABKeyEventWrapper_instanceValue = newABKeyEventWrapper()
+        try:
+            ABKeyEventWrapper_instanceValue = newABKeyEventWrapper()
+        except JException:
+            ABKeyEventWrapper_instanceFailed = true
+            raise
+    elif ABKeyEventWrapper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ABKeyEventWrapper")
     ABKeyEventWrapper_instanceValue
 
 
@@ -431,6 +438,11 @@ proc getInstance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper {.discardab
 when defined(jStaticCheck):
     proc jStaticCheckABKeyEventWrapper() {.used.} =
         discard ABKeyEventWrapper.getInstance()
+        discard ABKeyEventWrapper.instance
+
+
+when defined(jClinits):
+    proc jclinitABKeyEventWrapper*() =
         discard ABKeyEventWrapper.instance
 
 

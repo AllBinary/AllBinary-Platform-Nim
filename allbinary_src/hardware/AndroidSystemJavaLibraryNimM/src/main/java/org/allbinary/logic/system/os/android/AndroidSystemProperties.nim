@@ -66,10 +66,17 @@ export StringUtilModule
 
 var AndroidSystemProperties_SINGLETONValue: AndroidSystemProperties
 var AndroidSystemProperties_SINGLETONSet = false
+var AndroidSystemProperties_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[AndroidSystemProperties]): AndroidSystemProperties =
     if not AndroidSystemProperties_SINGLETONSet:
         AndroidSystemProperties_SINGLETONSet = true
-        AndroidSystemProperties_SINGLETONValue = newAndroidSystemProperties(ResourceUtil.getInstance().getContext())
+        try:
+            AndroidSystemProperties_SINGLETONValue = newAndroidSystemProperties(ResourceUtil.getInstance().getContext())
+        except JException:
+            AndroidSystemProperties_SINGLETONFailed = true
+            raise
+    elif AndroidSystemProperties_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidSystemProperties")
     AndroidSystemProperties_SINGLETONValue
 
 
@@ -173,6 +180,11 @@ method getUser*(this: AndroidSystemProperties): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAndroidSystemProperties() {.used.} =
         discard AndroidSystemProperties.getInstance()
+        discard AndroidSystemProperties.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitAndroidSystemProperties*() =
         discard AndroidSystemProperties.SINGLETON
 
 

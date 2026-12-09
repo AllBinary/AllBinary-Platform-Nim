@@ -40,10 +40,17 @@ export BasicArrayListDModule
 
 var LogConfigType_availableLogConfigTypesValue: BasicArrayList
 var LogConfigType_availableLogConfigTypesSet = false
+var LogConfigType_availableLogConfigTypesFailed = false
 proc availableLogConfigTypes*(t: typedesc[LogConfigType]): BasicArrayList =
     if not LogConfigType_availableLogConfigTypesSet:
         LogConfigType_availableLogConfigTypesSet = true
-        LogConfigType_availableLogConfigTypesValue = newBasicArrayListD()
+        try:
+            LogConfigType_availableLogConfigTypesValue = newBasicArrayListD()
+        except JException:
+            LogConfigType_availableLogConfigTypesFailed = true
+            raise
+    elif LogConfigType_availableLogConfigTypesFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigType")
     LogConfigType_availableLogConfigTypesValue
 proc `availableLogConfigTypes=`*(t: typedesc[LogConfigType], value: BasicArrayList) =
     LogConfigType_availableLogConfigTypesSet = true
@@ -81,6 +88,11 @@ method setDescription*(this: LogConfigType, value: string) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckLogConfigType() {.used.} =
+        discard LogConfigType.availableLogConfigTypes
+
+
+when defined(jClinits):
+    proc jclinitLogConfigType*() =
         discard LogConfigType.availableLogConfigTypes
 
 

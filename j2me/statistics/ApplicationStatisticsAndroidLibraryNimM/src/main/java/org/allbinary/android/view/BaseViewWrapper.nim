@@ -28,10 +28,17 @@ method postInvalidate*(this: BaseViewWrapper) {.base.}
 
 var BaseViewWrapper_NULL_VIEW_WRAPPERValue: BaseViewWrapper
 var BaseViewWrapper_NULL_VIEW_WRAPPERSet = false
+var BaseViewWrapper_NULL_VIEW_WRAPPERFailed = false
 proc NULL_VIEW_WRAPPER*(t: typedesc[BaseViewWrapper]): BaseViewWrapper =
     if not BaseViewWrapper_NULL_VIEW_WRAPPERSet:
         BaseViewWrapper_NULL_VIEW_WRAPPERSet = true
-        BaseViewWrapper_NULL_VIEW_WRAPPERValue = newBaseViewWrapper()
+        try:
+            BaseViewWrapper_NULL_VIEW_WRAPPERValue = newBaseViewWrapper()
+        except JException:
+            BaseViewWrapper_NULL_VIEW_WRAPPERFailed = true
+            raise
+    elif BaseViewWrapper_NULL_VIEW_WRAPPERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BaseViewWrapper")
     BaseViewWrapper_NULL_VIEW_WRAPPERValue
 
 
@@ -50,6 +57,11 @@ method postInvalidate*(this: BaseViewWrapper) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckBaseViewWrapper() {.used.} =
+        discard BaseViewWrapper.NULL_VIEW_WRAPPER
+
+
+when defined(jClinits):
+    proc jclinitBaseViewWrapper*() =
         discard BaseViewWrapper.NULL_VIEW_WRAPPER
 
 

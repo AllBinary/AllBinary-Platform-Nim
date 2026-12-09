@@ -50,10 +50,17 @@ export TimeFiredInterfaceModule
 
 var TimedFireAI_TIMEValue: int32
 var TimedFireAI_TIMESet = false
+var TimedFireAI_TIMEFailed = false
 proc TIME*(t: typedesc[TimedFireAI]): int32 =
     if not TimedFireAI_TIMESet:
         TimedFireAI_TIMESet = true
-        TimedFireAI_TIMEValue = SmallIntegerSingletonFactory.getInstance().getAt(1)
+        try:
+            TimedFireAI_TIMEValue = SmallIntegerSingletonFactory.getInstance().getAt(1)
+        except JException:
+            TimedFireAI_TIMEFailed = true
+            raise
+    elif TimedFireAI_TIMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimedFireAI")
     TimedFireAI_TIMEValue
 
 
@@ -80,6 +87,11 @@ method processAI*(this: TimedFireAI, allBinaryLayerManager: AllBinaryLayerManage
 
 when defined(jStaticCheck):
     proc jStaticCheckTimedFireAI() {.used.} =
+        discard TimedFireAI.TIME
+
+
+when defined(jClinits):
+    proc jclinitTimedFireAI*() =
         discard TimedFireAI.TIME
 
 

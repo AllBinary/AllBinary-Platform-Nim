@@ -40,10 +40,17 @@ export CommonDataFileStringsModule
 
 var CategoryData_instanceValue: CategoryData
 var CategoryData_instanceSet = false
+var CategoryData_instanceFailed = false
 proc instance*(t: typedesc[CategoryData]): CategoryData =
     if not CategoryData_instanceSet:
         CategoryData_instanceSet = true
-        CategoryData_instanceValue = newCategoryData()
+        try:
+            CategoryData_instanceValue = newCategoryData()
+        except JException:
+            CategoryData_instanceFailed = true
+            raise
+    elif CategoryData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CategoryData")
     CategoryData_instanceValue
 
 
@@ -75,6 +82,11 @@ proc newCategoryData*(): CategoryData =
 when defined(jStaticCheck):
     proc jStaticCheckCategoryData() {.used.} =
         discard CategoryData.getInstance()
+        discard CategoryData.instance
+
+
+when defined(jClinits):
+    proc jclinitCategoryData*() =
         discard CategoryData.instance
 
 

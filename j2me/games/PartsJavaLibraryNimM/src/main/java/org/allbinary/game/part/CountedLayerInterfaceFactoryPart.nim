@@ -76,10 +76,17 @@ export NullUtilModule
 
 var CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYValue: CountedLayerInterfaceFactoryPart
 var CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYSet = false
+var CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYFailed = false
 proc NULL_COUNTED_LAYER_INTERFACE_FACTORY*(t: typedesc[CountedLayerInterfaceFactoryPart]): CountedLayerInterfaceFactoryPart =
     if not CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYSet:
         CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYSet = true
-        CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYValue = newCountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY)
+        try:
+            CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYValue = newCountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY)
+        except JException:
+            CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYFailed = true
+            raise
+    elif CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CountedLayerInterfaceFactoryPart")
     CountedLayerInterfaceFactoryPart_NULL_COUNTED_LAYER_INTERFACE_FACTORYValue
 
 
@@ -157,6 +164,11 @@ method setCountedPickedUpLayerInterfaceFactory*(this: CountedLayerInterfaceFacto
 
 when defined(jStaticCheck):
     proc jStaticCheckCountedLayerInterfaceFactoryPart() {.used.} =
+        discard CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY
+
+
+when defined(jClinits):
+    proc jclinitCountedLayerInterfaceFactoryPart*() =
         discard CountedLayerInterfaceFactoryPart.NULL_COUNTED_LAYER_INTERFACE_FACTORY
 
 

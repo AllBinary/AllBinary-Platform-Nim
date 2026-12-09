@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable
 
 var LoadedShaderManager_instanceValue: ShaderManager
 var LoadedShaderManager_instanceSet = false
+var LoadedShaderManager_instanceFailed = false
 proc instance*(t: typedesc[LoadedShaderManager]): ShaderManager =
     if not LoadedShaderManager_instanceSet:
         LoadedShaderManager_instanceSet = true
-        LoadedShaderManager_instanceValue = newShaderManager(-1, -1)
+        try:
+            LoadedShaderManager_instanceValue = newShaderManager(-1, -1)
+        except JException:
+            LoadedShaderManager_instanceFailed = true
+            raise
+    elif LoadedShaderManager_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LoadedShaderManager")
     LoadedShaderManager_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckLoadedShaderManager() {.used.} =
         discard LoadedShaderManager.getInstance()
+        discard LoadedShaderManager.instance
+
+
+when defined(jClinits):
+    proc jclinitLoadedShaderManager*() =
         discard LoadedShaderManager.instance
 
 

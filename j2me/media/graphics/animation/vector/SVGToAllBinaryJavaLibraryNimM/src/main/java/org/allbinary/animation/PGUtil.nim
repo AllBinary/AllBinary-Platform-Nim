@@ -16,10 +16,17 @@ export FixedPointModule
 
 var PGUtil_instanceValue: PGUtil
 var PGUtil_instanceSet = false
+var PGUtil_instanceFailed = false
 proc instance*(t: typedesc[PGUtil]): PGUtil =
     if not PGUtil_instanceSet:
         PGUtil_instanceSet = true
-        PGUtil_instanceValue = newPGUtil()
+        try:
+            PGUtil_instanceValue = newPGUtil()
+        except JException:
+            PGUtil_instanceFailed = true
+            raise
+    elif PGUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PGUtil")
     PGUtil_instanceValue
 
 
@@ -56,6 +63,11 @@ method flattenCubicBezier*(this: PGUtil, x0: int32, y0: int32, x1: int32, y1: in
 when defined(jStaticCheck):
     proc jStaticCheckPGUtil() {.used.} =
         discard PGUtil.getInstance()
+        discard PGUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPGUtil*() =
         discard PGUtil.instance
 
 

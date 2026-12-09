@@ -32,10 +32,17 @@ method getDamage*(this: DamageableBaseBehavior, damageType: int32): int32 {.disc
 
 var DamageableBaseBehavior_instanceValue: DamageableBaseBehavior
 var DamageableBaseBehavior_instanceSet = false
+var DamageableBaseBehavior_instanceFailed = false
 proc instance*(t: typedesc[DamageableBaseBehavior]): DamageableBaseBehavior =
     if not DamageableBaseBehavior_instanceSet:
         DamageableBaseBehavior_instanceSet = true
-        DamageableBaseBehavior_instanceValue = newDamageableBaseBehavior()
+        try:
+            DamageableBaseBehavior_instanceValue = newDamageableBaseBehavior()
+        except JException:
+            DamageableBaseBehavior_instanceFailed = true
+            raise
+    elif DamageableBaseBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DamageableBaseBehavior")
     DamageableBaseBehavior_instanceValue
 
 
@@ -61,6 +68,11 @@ method getDamage*(this: DamageableBaseBehavior, damageType: int32): int32 {.disc
 when defined(jStaticCheck):
     proc jStaticCheckDamageableBaseBehavior() {.used.} =
         discard DamageableBaseBehavior.getInstance()
+        discard DamageableBaseBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitDamageableBaseBehavior*() =
         discard DamageableBaseBehavior.instance
 
 

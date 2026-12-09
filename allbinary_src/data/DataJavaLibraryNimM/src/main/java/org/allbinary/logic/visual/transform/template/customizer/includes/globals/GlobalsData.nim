@@ -26,10 +26,17 @@ proc initGlobalsData*(this: GlobalsData)
 
 var GlobalsData_NAMEValue: string
 var GlobalsData_NAMESet = false
+var GlobalsData_NAMEFailed = false
 proc NAME*(t: typedesc[GlobalsData]): string =
     if not GlobalsData_NAMESet:
         GlobalsData_NAMESet = true
-        GlobalsData_NAMEValue = "GLOBALS_NAME"
+        try:
+            GlobalsData_NAMEValue = "GLOBALS_NAME"
+        except JException:
+            GlobalsData_NAMEFailed = true
+            raise
+    elif GlobalsData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GlobalsData")
     GlobalsData_NAMEValue
 
 

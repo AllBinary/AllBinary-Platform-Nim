@@ -59,10 +59,17 @@ export ProcessModule
 
 var GitProcessHelper_instanceValue: GitProcessHelper
 var GitProcessHelper_instanceSet = false
+var GitProcessHelper_instanceFailed = false
 proc instance*(t: typedesc[GitProcessHelper]): GitProcessHelper =
     if not GitProcessHelper_instanceSet:
         GitProcessHelper_instanceSet = true
-        GitProcessHelper_instanceValue = newGitProcessHelper()
+        try:
+            GitProcessHelper_instanceValue = newGitProcessHelper()
+        except JException:
+            GitProcessHelper_instanceFailed = true
+            raise
+    elif GitProcessHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GitProcessHelper")
     GitProcessHelper_instanceValue
 
 
@@ -122,6 +129,11 @@ method isTracked*(this: GitProcessHelper, file: AbFile): bool {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckGitProcessHelper() {.used.} =
         discard GitProcessHelper.getInstance()
+        discard GitProcessHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitGitProcessHelper*() =
         discard GitProcessHelper.instance
 
 

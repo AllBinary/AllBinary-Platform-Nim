@@ -43,10 +43,17 @@ proc getSupportedProtocols*(t: typedesc[AllBinaryMediaManager], content_type: st
 
 var AllBinaryMediaManager_THISValue: string
 var AllBinaryMediaManager_THISSet = false
+var AllBinaryMediaManager_THISFailed = false
 proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
     if not AllBinaryMediaManager_THISSet:
         AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerNoMediaMIDP1"
+        try:
+            AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerNoMediaMIDP1"
+        except JException:
+            AllBinaryMediaManager_THISFailed = true
+            raise
+    elif AllBinaryMediaManager_THISFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMediaManager")
     AllBinaryMediaManager_THISValue
 
 import org/allbinary/TsUtil as TsUtilModule

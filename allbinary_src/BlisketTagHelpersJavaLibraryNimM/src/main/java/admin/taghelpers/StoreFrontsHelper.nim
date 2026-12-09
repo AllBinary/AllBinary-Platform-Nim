@@ -44,18 +44,32 @@ method generateSelect*(this: StoreFrontsHelper): string {.base, discardable.}
 
 var StoreFrontsHelper_CLASSValue: string
 var StoreFrontsHelper_CLASSSet = false
+var StoreFrontsHelper_CLASSFailed = false
 proc CLASS*(t: typedesc[StoreFrontsHelper]): string =
     if not StoreFrontsHelper_CLASSSet:
         StoreFrontsHelper_CLASSSet = true
-        StoreFrontsHelper_CLASSValue = "class"
+        try:
+            StoreFrontsHelper_CLASSValue = "class"
+        except JException:
+            StoreFrontsHelper_CLASSFailed = true
+            raise
+    elif StoreFrontsHelper_CLASSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontsHelper")
     StoreFrontsHelper_CLASSValue
 
 var StoreFrontsHelper_TEXTValue: string
 var StoreFrontsHelper_TEXTSet = false
+var StoreFrontsHelper_TEXTFailed = false
 proc TEXT*(t: typedesc[StoreFrontsHelper]): string =
     if not StoreFrontsHelper_TEXTSet:
         StoreFrontsHelper_TEXTSet = true
-        StoreFrontsHelper_TEXTValue = "text"
+        try:
+            StoreFrontsHelper_TEXTValue = "text"
+        except JException:
+            StoreFrontsHelper_TEXTFailed = true
+            raise
+    elif StoreFrontsHelper_TEXTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontsHelper")
     StoreFrontsHelper_TEXTValue
 
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

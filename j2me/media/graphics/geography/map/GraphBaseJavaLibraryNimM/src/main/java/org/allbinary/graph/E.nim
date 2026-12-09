@@ -13,10 +13,17 @@ method newInstance*(this: E): E {.base, discardable.}
 
 var E_eValue: E
 var E_eSet = false
+var E_eFailed = false
 proc e*(t: typedesc[E]): E =
     if not E_eSet:
         E_eSet = true
-        E_eValue = newE()
+        try:
+            E_eValue = newE()
+        except JException:
+            E_eFailed = true
+            raise
+    elif E_eFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class E")
     E_eValue
 
 
@@ -32,6 +39,11 @@ method newInstance*(this: E): E {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckE() {.used.} =
+        discard E.e
+
+
+when defined(jClinits):
+    proc jclinitE*() =
         discard E.e
 
 

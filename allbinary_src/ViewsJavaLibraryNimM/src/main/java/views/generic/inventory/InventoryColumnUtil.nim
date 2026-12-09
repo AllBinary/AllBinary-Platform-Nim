@@ -44,10 +44,17 @@ export StringValidationUtilModule
 
 var InventoryColumnUtil_instanceValue: InventoryColumnUtil
 var InventoryColumnUtil_instanceSet = false
+var InventoryColumnUtil_instanceFailed = false
 proc instance*(t: typedesc[InventoryColumnUtil]): InventoryColumnUtil =
     if not InventoryColumnUtil_instanceSet:
         InventoryColumnUtil_instanceSet = true
-        InventoryColumnUtil_instanceValue = newInventoryColumnUtil()
+        try:
+            InventoryColumnUtil_instanceValue = newInventoryColumnUtil()
+        except JException:
+            InventoryColumnUtil_instanceFailed = true
+            raise
+    elif InventoryColumnUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryColumnUtil")
     InventoryColumnUtil_instanceValue
 
 
@@ -85,6 +92,11 @@ method getColumnWhereLike*(this: InventoryColumnUtil, inventoryEntity: Inventory
 when defined(jStaticCheck):
     proc jStaticCheckInventoryColumnUtil() {.used.} =
         discard InventoryColumnUtil.getInstance()
+        discard InventoryColumnUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitInventoryColumnUtil*() =
         discard InventoryColumnUtil.instance
 
 

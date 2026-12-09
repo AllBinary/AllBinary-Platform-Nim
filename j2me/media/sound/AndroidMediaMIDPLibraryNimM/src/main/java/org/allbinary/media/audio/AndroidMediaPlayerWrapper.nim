@@ -64,10 +64,17 @@ export StringUtilModule
 
 var AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue: AndroidMediaPlayerWrapper
 var AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERSet = false
+var AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERFailed = false
 proc NULL_ANDROID_MEDIA_PLAYER_WRAPPER*(t: typedesc[AndroidMediaPlayerWrapper]): AndroidMediaPlayerWrapper =
     if not AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERSet:
         AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERSet = true
-        AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue = AndroidMediaPlayerWrapper.createPlayerWrapper()
+        try:
+            AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue = AndroidMediaPlayerWrapper.createPlayerWrapper()
+        except JException:
+            AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERFailed = true
+            raise
+    elif AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidMediaPlayerWrapper")
     AndroidMediaPlayerWrapper_NULL_ANDROID_MEDIA_PLAYER_WRAPPERValue
 
 
@@ -180,6 +187,11 @@ method getMediaPlayer*(this: AndroidMediaPlayerWrapper): MediaPlayer {.base, dis
 when defined(jStaticCheck):
     proc jStaticCheckAndroidMediaPlayerWrapper() {.used.} =
         discard AndroidMediaPlayerWrapper.createPlayerWrapper()
+        discard AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
+
+
+when defined(jClinits):
+    proc jclinitAndroidMediaPlayerWrapper*() =
         discard AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
 
 

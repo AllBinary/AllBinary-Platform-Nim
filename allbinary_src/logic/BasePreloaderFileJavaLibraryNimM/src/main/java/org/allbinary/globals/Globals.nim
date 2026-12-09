@@ -48,10 +48,17 @@ export URLGLOBALSModule
 
 var Globals_instanceValue: Globals
 var Globals_instanceSet = false
+var Globals_instanceFailed = false
 proc instance*(t: typedesc[Globals]): Globals =
     if not Globals_instanceSet:
         Globals_instanceSet = true
-        Globals_instanceValue = newGlobals()
+        try:
+            Globals_instanceValue = newGlobals()
+        except JException:
+            Globals_instanceFailed = true
+            raise
+    elif Globals_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Globals")
     Globals_instanceValue
 
 
@@ -101,6 +108,11 @@ method init*(this: Globals, classLoader: ClassLoader, pathString: string) {.base
 when defined(jStaticCheck):
     proc jStaticCheckGlobals() {.used.} =
         discard Globals.getInstance()
+        discard Globals.instance
+
+
+when defined(jClinits):
+    proc jclinitGlobals*() =
         discard Globals.instance
 
 

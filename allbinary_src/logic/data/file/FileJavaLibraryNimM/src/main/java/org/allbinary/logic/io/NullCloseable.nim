@@ -31,10 +31,17 @@ method close*(this: NullCloseable)
 
 var NullCloseable_NULL_CLOSEABLEStaticValue: NullCloseable
 var NullCloseable_NULL_CLOSEABLEStaticSet = false
+var NullCloseable_NULL_CLOSEABLEStaticFailed = false
 proc NULL_CLOSEABLEStatic*(t: typedesc[NullCloseable]): NullCloseable =
     if not NullCloseable_NULL_CLOSEABLEStaticSet:
         NullCloseable_NULL_CLOSEABLEStaticSet = true
-        NullCloseable_NULL_CLOSEABLEStaticValue = newNullCloseable()
+        try:
+            NullCloseable_NULL_CLOSEABLEStaticValue = newNullCloseable()
+        except JException:
+            NullCloseable_NULL_CLOSEABLEStaticFailed = true
+            raise
+    elif NullCloseable_NULL_CLOSEABLEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullCloseable")
     NullCloseable_NULL_CLOSEABLEStaticValue
 
 
@@ -50,6 +57,11 @@ method close*(this: NullCloseable) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullCloseable() {.used.} =
+        discard NullCloseable.NULL_CLOSEABLEStatic
+
+
+when defined(jClinits):
+    proc jclinitNullCloseable*() =
         discard NullCloseable.NULL_CLOSEABLEStatic
 
 

@@ -54,10 +54,17 @@ export OpenGLFeatureFactoryModule
 
 var BaseGameBehavior_instanceCValue: BaseGameBehavior
 var BaseGameBehavior_instanceCSet = false
+var BaseGameBehavior_instanceCFailed = false
 proc instanceC*(t: typedesc[BaseGameBehavior]): BaseGameBehavior =
     if not BaseGameBehavior_instanceCSet:
         BaseGameBehavior_instanceCSet = true
-        BaseGameBehavior_instanceCValue = newBaseGameBehavior()
+        try:
+            BaseGameBehavior_instanceCValue = newBaseGameBehavior()
+        except JException:
+            BaseGameBehavior_instanceCFailed = true
+            raise
+    elif BaseGameBehavior_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BaseGameBehavior")
     BaseGameBehavior_instanceCValue
 
 
@@ -114,6 +121,11 @@ method setHighScore*(this: BaseGameBehavior, abeClientInformation: AbeClientInfo
 when defined(jStaticCheck):
     proc jStaticCheckBaseGameBehavior() {.used.} =
         discard BaseGameBehavior.getInstance()
+        discard BaseGameBehavior.instanceC
+
+
+when defined(jClinits):
+    proc jclinitBaseGameBehavior*() =
         discard BaseGameBehavior.instanceC
 
 

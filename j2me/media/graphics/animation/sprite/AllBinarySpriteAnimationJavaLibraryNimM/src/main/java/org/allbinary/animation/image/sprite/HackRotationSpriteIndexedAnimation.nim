@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
@@ -33,10 +33,10 @@ export AngleInfoModule
 type
     HackRotationSpriteIndexedAnimation* = ref object of RotationAnimation
         sprite*: Sprite
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
 
-proc newHackRotationSpriteIndexedAnimation*(sprite: Sprite, image: Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation
-proc initHackRotationSpriteIndexedAnimation*(this: HackRotationSpriteIndexedAnimation, sprite: Sprite, image: Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior)
+proc newHackRotationSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation
+proc initHackRotationSpriteIndexedAnimation*(this: HackRotationSpriteIndexedAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior)
 method getAnimationSize*(this: HackRotationSpriteIndexedAnimation): int32 {.discardable.}
 method paintFrame*(this: HackRotationSpriteIndexedAnimation, g: Graphics, frame: int32, x: int32, y: int32) {.base.}
 method paintXY*(this: HackRotationSpriteIndexedAnimation, g: Graphics, x: int32, y: int32)
@@ -61,13 +61,13 @@ proc initFieldsHackRotationSpriteIndexedAnimation(this: HackRotationSpriteIndexe
     
     discard
 
-proc initHackRotationSpriteIndexedAnimation*(this: HackRotationSpriteIndexedAnimation, sprite: Sprite, image: Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior) =
+proc initHackRotationSpriteIndexedAnimation*(this: HackRotationSpriteIndexedAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior) =
         initRotationAnimation(this, angleInfo, CircularIndexUtil.createInstance(360 div int32(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
         this.initFieldsHackRotationSpriteIndexedAnimation()
         this.sprite = sprite
         this.image = image
 
-proc newHackRotationSpriteIndexedAnimation*(sprite: Sprite, image: Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation =
+proc newHackRotationSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation =
     result = HackRotationSpriteIndexedAnimation()
     initHackRotationSpriteIndexedAnimation(result, sprite, image, angleInfo, animationBehavior)
 
@@ -107,5 +107,5 @@ method getSequence*(this: HackRotationSpriteIndexedAnimation): JArray[int32] {.d
         return PrimitiveIntUtil.getArrayInstance()
 
 when declared(newHackRotationSpriteIndexedAnimationHook4):
-    newHackRotationSpriteIndexedAnimationHook4 = proc (sprite: Sprite, image: Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): RotationAnimation = newHackRotationSpriteIndexedAnimation(sprite, image, angleInfo, animationBehavior)
+    newHackRotationSpriteIndexedAnimationHook4 = proc (sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): RotationAnimation = newHackRotationSpriteIndexedAnimation(sprite, image, angleInfo, animationBehavior)
 

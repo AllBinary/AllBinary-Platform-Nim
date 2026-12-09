@@ -34,10 +34,17 @@ method setBasicColorP3*(this: BasicColorSetUtil, graphics: Graphics, basicColor:
 
 var BasicColorSetUtil_instanceValue: BasicColorSetUtil
 var BasicColorSetUtil_instanceSet = false
+var BasicColorSetUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicColorSetUtil]): BasicColorSetUtil =
     if not BasicColorSetUtil_instanceSet:
         BasicColorSetUtil_instanceSet = true
-        BasicColorSetUtil_instanceValue = newBasicColorSetUtil()
+        try:
+            BasicColorSetUtil_instanceValue = newBasicColorSetUtil()
+        except JException:
+            BasicColorSetUtil_instanceFailed = true
+            raise
+    elif BasicColorSetUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicColorSetUtil")
     BasicColorSetUtil_instanceValue
 
 
@@ -61,6 +68,11 @@ method setBasicColorP3*(this: BasicColorSetUtil, graphics: Graphics, basicColor:
 when defined(jStaticCheck):
     proc jStaticCheckBasicColorSetUtil() {.used.} =
         discard BasicColorSetUtil.getInstance()
+        discard BasicColorSetUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicColorSetUtil*() =
         discard BasicColorSetUtil.instance
 
 

@@ -36,10 +36,17 @@ export NullUtilModule
 
 var DownTrackballInputToGameKeyEventAction_instanceValue: JObject
 var DownTrackballInputToGameKeyEventAction_instanceSet = false
+var DownTrackballInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[DownTrackballInputToGameKeyEventAction]): JObject =
     if not DownTrackballInputToGameKeyEventAction_instanceSet:
         DownTrackballInputToGameKeyEventAction_instanceSet = true
-        DownTrackballInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            DownTrackballInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            DownTrackballInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif DownTrackballInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownTrackballInputToGameKeyEventAction")
     DownTrackballInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[DownTrackballInputToGameKeyEventAction], value: JObject) =
     DownTrackballInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newDownTrackballInputToGameKeyEventAction*(): DownTrackballInputToGameKeyEv
 when defined(jStaticCheck):
     proc jStaticCheckDownTrackballInputToGameKeyEventAction() {.used.} =
         discard DownTrackballInputToGameKeyEventAction.getInstance()
+        discard DownTrackballInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitDownTrackballInputToGameKeyEventAction*() =
         discard DownTrackballInputToGameKeyEventAction.instance
 
 

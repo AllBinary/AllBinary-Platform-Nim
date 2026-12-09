@@ -57,10 +57,17 @@ export ColorAverageModule
 
 var ImageAnalysis_instanceValue: ImageAnalysis
 var ImageAnalysis_instanceSet = false
+var ImageAnalysis_instanceFailed = false
 proc instance*(t: typedesc[ImageAnalysis]): ImageAnalysis =
     if not ImageAnalysis_instanceSet:
         ImageAnalysis_instanceSet = true
-        ImageAnalysis_instanceValue = newImageAnalysis()
+        try:
+            ImageAnalysis_instanceValue = newImageAnalysis()
+        except JException:
+            ImageAnalysis_instanceFailed = true
+            raise
+    elif ImageAnalysis_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageAnalysis")
     ImageAnalysis_instanceValue
 
 
@@ -147,6 +154,11 @@ when defined(jStaticCheck):
         discard ImageAnalysis.process(default(BufferedImage), default(ColorRangeInterface))
         ImageAnalysis.processColorRangeResults(default(ImageAnalysisResults), default(ColorRangeInterface), default(Color))
         ImageAnalysis.processImageColorResults(default(ImageColorResults), default(ColorRangeInterface), default(Color))
+        discard ImageAnalysis.instance
+
+
+when defined(jClinits):
+    proc jclinitImageAnalysis*() =
         discard ImageAnalysis.instance
 
 

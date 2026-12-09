@@ -53,10 +53,17 @@ export WaypointInfoHudPaintableModule
 
 var WorkWaypoint_IDValue: int32
 var WorkWaypoint_IDSet = false
+var WorkWaypoint_IDFailed = false
 proc ID*(t: typedesc[WorkWaypoint]): int32 =
     if not WorkWaypoint_IDSet:
         WorkWaypoint_IDSet = true
-        WorkWaypoint_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(25)
+        try:
+            WorkWaypoint_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(25)
+        except JException:
+            WorkWaypoint_IDFailed = true
+            raise
+    elif WorkWaypoint_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkWaypoint")
     WorkWaypoint_IDValue
 
 
@@ -106,6 +113,11 @@ method getType*(this: WorkWaypoint): int32 {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckWorkWaypoint() {.used.} =
+        discard WorkWaypoint.ID
+
+
+when defined(jClinits):
+    proc jclinitWorkWaypoint*() =
         discard WorkWaypoint.ID
 
 

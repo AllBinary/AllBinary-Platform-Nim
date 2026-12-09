@@ -28,10 +28,17 @@ method runTask*(this: BaseImageLoadingProcessor) {.base.}
 
 var BaseImageLoadingProcessor_instanceValue: BaseImageLoadingProcessor
 var BaseImageLoadingProcessor_instanceSet = false
+var BaseImageLoadingProcessor_instanceFailed = false
 proc instance*(t: typedesc[BaseImageLoadingProcessor]): BaseImageLoadingProcessor =
     if not BaseImageLoadingProcessor_instanceSet:
         BaseImageLoadingProcessor_instanceSet = true
-        BaseImageLoadingProcessor_instanceValue = newBaseImageLoadingProcessor()
+        try:
+            BaseImageLoadingProcessor_instanceValue = newBaseImageLoadingProcessor()
+        except JException:
+            BaseImageLoadingProcessor_instanceFailed = true
+            raise
+    elif BaseImageLoadingProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BaseImageLoadingProcessor")
     BaseImageLoadingProcessor_instanceValue
 
 
@@ -51,6 +58,11 @@ method runTask*(this: BaseImageLoadingProcessor) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckBaseImageLoadingProcessor() {.used.} =
         discard BaseImageLoadingProcessor.getInstance()
+        discard BaseImageLoadingProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitBaseImageLoadingProcessor*() =
         discard BaseImageLoadingProcessor.instance
 
 

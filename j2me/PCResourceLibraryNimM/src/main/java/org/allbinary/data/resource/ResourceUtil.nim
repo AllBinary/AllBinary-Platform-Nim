@@ -57,10 +57,17 @@ export StringUtilModule
 
 var ResourceUtil_instanceValue: ResourceUtil
 var ResourceUtil_instanceSet = false
+var ResourceUtil_instanceFailed = false
 proc instance*(t: typedesc[ResourceUtil]): ResourceUtil =
     if not ResourceUtil_instanceSet:
         ResourceUtil_instanceSet = true
-        ResourceUtil_instanceValue = newResourceUtil()
+        try:
+            ResourceUtil_instanceValue = newResourceUtil()
+        except JException:
+            ResourceUtil_instanceFailed = true
+            raise
+    elif ResourceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ResourceUtil")
     ResourceUtil_instanceValue
 
 
@@ -111,6 +118,11 @@ method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.}
 when defined(jStaticCheck):
     proc jStaticCheckResourceUtil() {.used.} =
         discard ResourceUtil.getInstance()
+        discard ResourceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitResourceUtil*() =
         discard ResourceUtil.instance
 
 

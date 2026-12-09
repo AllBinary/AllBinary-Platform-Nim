@@ -45,10 +45,17 @@ export BasicArrayListSModule
 
 var PathFindingInfoFactory_instanceValue: PathFindingInfoFactory
 var PathFindingInfoFactory_instanceSet = false
+var PathFindingInfoFactory_instanceFailed = false
 proc instance*(t: typedesc[PathFindingInfoFactory]): PathFindingInfoFactory =
     if not PathFindingInfoFactory_instanceSet:
         PathFindingInfoFactory_instanceSet = true
-        PathFindingInfoFactory_instanceValue = newPathFindingInfoFactory()
+        try:
+            PathFindingInfoFactory_instanceValue = newPathFindingInfoFactory()
+        except JException:
+            PathFindingInfoFactory_instanceFailed = true
+            raise
+    elif PathFindingInfoFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingInfoFactory")
     PathFindingInfoFactory_instanceValue
 
 
@@ -75,6 +82,11 @@ method getInstancePathFindingInfo*(this: PathFindingInfoFactory, geographicMapIn
 when defined(jStaticCheck):
     proc jStaticCheckPathFindingInfoFactory() {.used.} =
         discard PathFindingInfoFactory.getInstance()
+        discard PathFindingInfoFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPathFindingInfoFactory*() =
         discard PathFindingInfoFactory.instance
 
 

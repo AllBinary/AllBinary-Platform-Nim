@@ -50,10 +50,17 @@ export BasicGeneratorModule
 
 var TransformInfoObjectConfigGeneratorFactory_instanceValue: TransformInfoObjectConfigGeneratorFactory
 var TransformInfoObjectConfigGeneratorFactory_instanceSet = false
+var TransformInfoObjectConfigGeneratorFactory_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoObjectConfigGeneratorFactory]): TransformInfoObjectConfigGeneratorFactory =
     if not TransformInfoObjectConfigGeneratorFactory_instanceSet:
         TransformInfoObjectConfigGeneratorFactory_instanceSet = true
-        TransformInfoObjectConfigGeneratorFactory_instanceValue = newTransformInfoObjectConfigGeneratorFactory()
+        try:
+            TransformInfoObjectConfigGeneratorFactory_instanceValue = newTransformInfoObjectConfigGeneratorFactory()
+        except JException:
+            TransformInfoObjectConfigGeneratorFactory_instanceFailed = true
+            raise
+    elif TransformInfoObjectConfigGeneratorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoObjectConfigGeneratorFactory")
     TransformInfoObjectConfigGeneratorFactory_instanceValue
 
 
@@ -88,6 +95,11 @@ method getInstance*(this: TransformInfoObjectConfigGeneratorFactory, transformIn
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoObjectConfigGeneratorFactory() {.used.} =
         discard TransformInfoObjectConfigGeneratorFactory.getInstance()
+        discard TransformInfoObjectConfigGeneratorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoObjectConfigGeneratorFactory*() =
         discard TransformInfoObjectConfigGeneratorFactory.instance
 
 

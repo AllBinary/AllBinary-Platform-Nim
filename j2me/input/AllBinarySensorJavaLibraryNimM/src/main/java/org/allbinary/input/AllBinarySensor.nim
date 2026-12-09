@@ -41,10 +41,17 @@ method onSensorChange*(this: AllBinarySensor)
 
 var AllBinarySensor_maxValue: int32
 var AllBinarySensor_maxSet = false
+var AllBinarySensor_maxFailed = false
 proc max*(t: typedesc[AllBinarySensor]): int32 =
     if not AllBinarySensor_maxSet:
         AllBinarySensor_maxSet = true
-        AllBinarySensor_maxValue = 100
+        try:
+            AllBinarySensor_maxValue = 100
+        except JException:
+            AllBinarySensor_maxFailed = true
+            raise
+    elif AllBinarySensor_maxFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinarySensor")
     AllBinarySensor_maxValue
 proc `max=`*(t: typedesc[AllBinarySensor], value: int32) =
     AllBinarySensor_maxSet = true
@@ -55,10 +62,17 @@ export ForcedLogUtilModule
 
 var AllBinarySensor_NULL_ALLBINARY_SENSORValue: AllBinarySensor
 var AllBinarySensor_NULL_ALLBINARY_SENSORSet = false
+var AllBinarySensor_NULL_ALLBINARY_SENSORFailed = false
 proc NULL_ALLBINARY_SENSOR*(t: typedesc[AllBinarySensor]): AllBinarySensor =
     if not AllBinarySensor_NULL_ALLBINARY_SENSORSet:
         AllBinarySensor_NULL_ALLBINARY_SENSORSet = true
-        AllBinarySensor_NULL_ALLBINARY_SENSORValue = newAllBinarySensor()
+        try:
+            AllBinarySensor_NULL_ALLBINARY_SENSORValue = newAllBinarySensor()
+        except JException:
+            AllBinarySensor_NULL_ALLBINARY_SENSORFailed = true
+            raise
+    elif AllBinarySensor_NULL_ALLBINARY_SENSORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinarySensor")
     AllBinarySensor_NULL_ALLBINARY_SENSORValue
 
 
@@ -101,6 +115,11 @@ when defined(jStaticCheck):
     proc jStaticCheckAllBinarySensor() {.used.} =
         AllBinarySensor.setMax(default(int32))
         discard AllBinarySensor.getMax()
+        discard AllBinarySensor.NULL_ALLBINARY_SENSOR
+
+
+when defined(jClinits):
+    proc jclinitAllBinarySensor*() =
         discard AllBinarySensor.NULL_ALLBINARY_SENSOR
 
 

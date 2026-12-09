@@ -82,10 +82,17 @@ export GameInputProcessorUtilModule
 
 var TestingInputSingleton_instanceValue: TestingInputSingleton
 var TestingInputSingleton_instanceSet = false
+var TestingInputSingleton_instanceFailed = false
 proc instance*(t: typedesc[TestingInputSingleton]): TestingInputSingleton =
     if not TestingInputSingleton_instanceSet:
         TestingInputSingleton_instanceSet = true
-        TestingInputSingleton_instanceValue = newTestingInputSingleton()
+        try:
+            TestingInputSingleton_instanceValue = newTestingInputSingleton()
+        except JException:
+            TestingInputSingleton_instanceFailed = true
+            raise
+    elif TestingInputSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TestingInputSingleton")
     TestingInputSingleton_instanceValue
 
 
@@ -146,6 +153,11 @@ method implmentsGameInputInterface*(this: TestingInputSingleton): bool {.discard
 when defined(jStaticCheck):
     proc jStaticCheckTestingInputSingleton() {.used.} =
         discard TestingInputSingleton.getInstance()
+        discard TestingInputSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitTestingInputSingleton*() =
         discard TestingInputSingleton.instance
 
 

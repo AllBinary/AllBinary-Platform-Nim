@@ -43,10 +43,17 @@ method pointerReleased*(this: NullCanvas, x: int32, y: int32)
 
 var NullCanvas_NULL_CANVASStaticValue: NullCanvas
 var NullCanvas_NULL_CANVASStaticSet = false
+var NullCanvas_NULL_CANVASStaticFailed = false
 proc NULL_CANVASStatic*(t: typedesc[NullCanvas]): NullCanvas =
     if not NullCanvas_NULL_CANVASStaticSet:
         NullCanvas_NULL_CANVASStaticSet = true
-        NullCanvas_NULL_CANVASStaticValue = newNullCanvas()
+        try:
+            NullCanvas_NULL_CANVASStaticValue = newNullCanvas()
+        except JException:
+            NullCanvas_NULL_CANVASStaticFailed = true
+            raise
+    elif NullCanvas_NULL_CANVASStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullCanvas")
     NullCanvas_NULL_CANVASStaticValue
 
 
@@ -121,6 +128,11 @@ method pointerReleased*(this: NullCanvas, x: int32, y: int32) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullCanvas() {.used.} =
+        discard NullCanvas.NULL_CANVASStatic
+
+
+when defined(jClinits):
+    proc jclinitNullCanvas*() =
         discard NullCanvas.NULL_CANVASStatic
 
 

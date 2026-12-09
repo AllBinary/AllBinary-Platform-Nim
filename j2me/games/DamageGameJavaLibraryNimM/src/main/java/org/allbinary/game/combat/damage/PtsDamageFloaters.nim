@@ -61,10 +61,17 @@ export ViewPositionBaseModule
 
 var PtsDamageFloaters_basicColorArrayIndexerValue: BasicColorArrayIndexer
 var PtsDamageFloaters_basicColorArrayIndexerSet = false
+var PtsDamageFloaters_basicColorArrayIndexerFailed = false
 proc basicColorArrayIndexer*(t: typedesc[PtsDamageFloaters]): BasicColorArrayIndexer =
     if not PtsDamageFloaters_basicColorArrayIndexerSet:
         PtsDamageFloaters_basicColorArrayIndexerSet = true
-        PtsDamageFloaters_basicColorArrayIndexerValue = newBasicColorArrayIndexer(newJArrayFromRefs[BasicColor](BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE))
+        try:
+            PtsDamageFloaters_basicColorArrayIndexerValue = newBasicColorArrayIndexer(newJArrayFromRefs[BasicColor](BasicColorFactory.getInstance().WHITE, BasicColorFactory.getInstance().RED, BasicColorFactory.getInstance().YELLOW, BasicColorFactory.getInstance().BLUE))
+        except JException:
+            PtsDamageFloaters_basicColorArrayIndexerFailed = true
+            raise
+    elif PtsDamageFloaters_basicColorArrayIndexerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PtsDamageFloaters")
     PtsDamageFloaters_basicColorArrayIndexerValue
 
 
@@ -120,6 +127,11 @@ method paint*(this: PtsDamageFloaters, graphics: Graphics) =
 
 when defined(jStaticCheck):
     proc jStaticCheckPtsDamageFloaters() {.used.} =
+        discard PtsDamageFloaters.basicColorArrayIndexer
+
+
+when defined(jClinits):
+    proc jclinitPtsDamageFloaters*() =
         discard PtsDamageFloaters.basicColorArrayIndexer
 
 

@@ -65,10 +65,17 @@ export GameConfigurationSingletonModule
 
 var GameConfiguration_MIN_VALUEValue: int32
 var GameConfiguration_MIN_VALUESet = false
+var GameConfiguration_MIN_VALUEFailed = false
 proc MIN_VALUEPrivate*(t: typedesc[GameConfiguration]): int32 =
     if not GameConfiguration_MIN_VALUESet:
         GameConfiguration_MIN_VALUESet = true
-        GameConfiguration_MIN_VALUEValue = Integer.MIN_VALUE
+        try:
+            GameConfiguration_MIN_VALUEValue = Integer.MIN_VALUE
+        except JException:
+            GameConfiguration_MIN_VALUEFailed = true
+            raise
+    elif GameConfiguration_MIN_VALUEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfiguration")
     GameConfiguration_MIN_VALUEValue
 
 
@@ -155,6 +162,11 @@ method isModifiable*(this: GameConfiguration): bool {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameConfiguration() {.used.} =
+        discard GameConfiguration.MIN_VALUEPrivate
+
+
+when defined(jClinits):
+    proc jclinitGameConfiguration*() =
         discard GameConfiguration.MIN_VALUEPrivate
 
 

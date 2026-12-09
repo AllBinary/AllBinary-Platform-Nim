@@ -33,10 +33,17 @@ method toHashtable*(this: MobileClientInformation): ABHashtable {.discardable.}
 
 var MobileClientInformation_DESCValue: string
 var MobileClientInformation_DESCSet = false
+var MobileClientInformation_DESCFailed = false
 proc DESC*(t: typedesc[MobileClientInformation]): string =
     if not MobileClientInformation_DESCSet:
         MobileClientInformation_DESCSet = true
-        MobileClientInformation_DESCValue = "Mobile"
+        try:
+            MobileClientInformation_DESCValue = "Mobile"
+        except JException:
+            MobileClientInformation_DESCFailed = true
+            raise
+    elif MobileClientInformation_DESCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MobileClientInformation")
     MobileClientInformation_DESCValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -52,10 +59,17 @@ export PartnerIdentifierFileUtilModule
 
 var MobileClientInformation_ANDROID_DESCValue: string
 var MobileClientInformation_ANDROID_DESCSet = false
+var MobileClientInformation_ANDROID_DESCFailed = false
 proc ANDROID_DESC*(t: typedesc[MobileClientInformation]): string =
     if not MobileClientInformation_ANDROID_DESCSet:
         MobileClientInformation_ANDROID_DESCSet = true
-        MobileClientInformation_ANDROID_DESCValue = jstr("Android") & jstr(MobileClientInformation.DESC)
+        try:
+            MobileClientInformation_ANDROID_DESCValue = jstr("Android") & jstr(MobileClientInformation.DESC)
+        except JException:
+            MobileClientInformation_ANDROID_DESCFailed = true
+            raise
+    elif MobileClientInformation_ANDROID_DESCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MobileClientInformation")
     MobileClientInformation_ANDROID_DESCValue
 
 
@@ -84,6 +98,11 @@ method toHashtable*(this: MobileClientInformation): ABHashtable {.discardable.} 
 
 when defined(jStaticCheck):
     proc jStaticCheckMobileClientInformation() {.used.} =
+        discard MobileClientInformation.ANDROID_DESC
+
+
+when defined(jClinits):
+    proc jclinitMobileClientInformation*() =
         discard MobileClientInformation.ANDROID_DESC
 
 

@@ -38,10 +38,17 @@ method setReadyForExplosion*(this: CombatBaseBehavior, readyForExplosion: bool) 
 
 var CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue: CombatBaseBehavior
 var CombatBaseBehavior_NULL_COMBAT_BEHAVIORSet = false
+var CombatBaseBehavior_NULL_COMBAT_BEHAVIORFailed = false
 proc NULL_COMBAT_BEHAVIOR*(t: typedesc[CombatBaseBehavior]): CombatBaseBehavior =
     if not CombatBaseBehavior_NULL_COMBAT_BEHAVIORSet:
         CombatBaseBehavior_NULL_COMBAT_BEHAVIORSet = true
-        CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue = newCombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance())
+        try:
+            CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue = newCombatBaseBehavior(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance())
+        except JException:
+            CombatBaseBehavior_NULL_COMBAT_BEHAVIORFailed = true
+            raise
+    elif CombatBaseBehavior_NULL_COMBAT_BEHAVIORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CombatBaseBehavior")
     CombatBaseBehavior_NULL_COMBAT_BEHAVIORValue
 
 
@@ -75,6 +82,11 @@ method setReadyForExplosion*(this: CombatBaseBehavior, readyForExplosion: bool) 
 
 when defined(jStaticCheck):
     proc jStaticCheckCombatBaseBehavior() {.used.} =
+        discard CombatBaseBehavior.NULL_COMBAT_BEHAVIOR
+
+
+when defined(jClinits):
+    proc jclinitCombatBaseBehavior*() =
         discard CombatBaseBehavior.NULL_COMBAT_BEHAVIOR
 
 

@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[BackgroundColorData]): BackgroundColorData {.disca
 
 var BackgroundColorData_instanceValue: BackgroundColorData
 var BackgroundColorData_instanceSet = false
+var BackgroundColorData_instanceFailed = false
 proc instance*(t: typedesc[BackgroundColorData]): BackgroundColorData =
     if not BackgroundColorData_instanceSet:
         BackgroundColorData_instanceSet = true
-        BackgroundColorData_instanceValue = newBackgroundColorData()
+        try:
+            BackgroundColorData_instanceValue = newBackgroundColorData()
+        except JException:
+            BackgroundColorData_instanceFailed = true
+            raise
+    elif BackgroundColorData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BackgroundColorData")
     BackgroundColorData_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newBackgroundColorData*(): BackgroundColorData =
 when defined(jStaticCheck):
     proc jStaticCheckBackgroundColorData() {.used.} =
         discard BackgroundColorData.getInstance()
+        discard BackgroundColorData.instance
+
+
+when defined(jClinits):
+    proc jclinitBackgroundColorData*() =
         discard BackgroundColorData.instance
 
 

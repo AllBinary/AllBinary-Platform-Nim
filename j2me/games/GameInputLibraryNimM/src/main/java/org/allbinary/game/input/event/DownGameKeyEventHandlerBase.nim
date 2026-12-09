@@ -44,18 +44,32 @@ method toString*(this: DownGameKeyEventHandlerBase): string {.discardable.}
 
 var DownGameKeyEventHandlerBase_TOTAL_LISTENERSValue: string
 var DownGameKeyEventHandlerBase_TOTAL_LISTENERSSet = false
+var DownGameKeyEventHandlerBase_TOTAL_LISTENERSFailed = false
 proc TOTAL_LISTENERSPrivate*(t: typedesc[DownGameKeyEventHandlerBase]): string =
     if not DownGameKeyEventHandlerBase_TOTAL_LISTENERSSet:
         DownGameKeyEventHandlerBase_TOTAL_LISTENERSSet = true
-        DownGameKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
+        try:
+            DownGameKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
+        except JException:
+            DownGameKeyEventHandlerBase_TOTAL_LISTENERSFailed = true
+            raise
+    elif DownGameKeyEventHandlerBase_TOTAL_LISTENERSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownGameKeyEventHandlerBase")
     DownGameKeyEventHandlerBase_TOTAL_LISTENERSValue
 
 var DownGameKeyEventHandlerBase_LISTENER_LABELValue: string
 var DownGameKeyEventHandlerBase_LISTENER_LABELSet = false
+var DownGameKeyEventHandlerBase_LISTENER_LABELFailed = false
 proc LISTENER_LABELPrivate*(t: typedesc[DownGameKeyEventHandlerBase]): string =
     if not DownGameKeyEventHandlerBase_LISTENER_LABELSet:
         DownGameKeyEventHandlerBase_LISTENER_LABELSet = true
-        DownGameKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
+        try:
+            DownGameKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
+        except JException:
+            DownGameKeyEventHandlerBase_LISTENER_LABELFailed = true
+            raise
+    elif DownGameKeyEventHandlerBase_LISTENER_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownGameKeyEventHandlerBase")
     DownGameKeyEventHandlerBase_LISTENER_LABELValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule

@@ -46,10 +46,17 @@ export UpdateMyFontProcessorModule
 
 var CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGValue: CanvasDrawLineString
 var CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGSet = false
+var CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGFailed = false
 proc NULL_CANVAS_DRAW_LINE_STRING*(t: typedesc[CanvasDrawLineString]): CanvasDrawLineString =
     if not CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGSet:
         CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGSet = true
-        CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGValue = newCanvasDrawLineString(0, 0)
+        try:
+            CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGValue = newCanvasDrawLineString(0, 0)
+        except JException:
+            CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGFailed = true
+            raise
+    elif CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDrawLineString")
     CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRINGValue
 
 
@@ -82,6 +89,11 @@ method paint*(this: CanvasDrawLineString, graphics: Graphics, string: string, li
 
 when defined(jStaticCheck):
     proc jStaticCheckCanvasDrawLineString() {.used.} =
+        discard CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING
+
+
+when defined(jClinits):
+    proc jclinitCanvasDrawLineString*() =
         discard CanvasDrawLineString.NULL_CANVAS_DRAW_LINE_STRING
 
 

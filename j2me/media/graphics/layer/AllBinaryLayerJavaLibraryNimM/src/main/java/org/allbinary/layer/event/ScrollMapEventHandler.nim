@@ -39,10 +39,17 @@ export ScrollMapEventModule
 
 var ScrollMapEventHandler_SINGLETONValue: ScrollMapEventHandler
 var ScrollMapEventHandler_SINGLETONSet = false
+var ScrollMapEventHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[ScrollMapEventHandler]): ScrollMapEventHandler =
     if not ScrollMapEventHandler_SINGLETONSet:
         ScrollMapEventHandler_SINGLETONSet = true
-        ScrollMapEventHandler_SINGLETONValue = newScrollMapEventHandler()
+        try:
+            ScrollMapEventHandler_SINGLETONValue = newScrollMapEventHandler()
+        except JException:
+            ScrollMapEventHandler_SINGLETONFailed = true
+            raise
+    elif ScrollMapEventHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrollMapEventHandler")
     ScrollMapEventHandler_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[ScrollMapEventHandler], value: ScrollMapEventHandler) =
     ScrollMapEventHandler_SINGLETONSet = true
@@ -68,6 +75,11 @@ method process*(this: ScrollMapEventHandler, eventObject: AllBinaryEventObject, 
 when defined(jStaticCheck):
     proc jStaticCheckScrollMapEventHandler() {.used.} =
         discard ScrollMapEventHandler.getInstance()
+        discard ScrollMapEventHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitScrollMapEventHandler*() =
         discard ScrollMapEventHandler.SINGLETON
 
 

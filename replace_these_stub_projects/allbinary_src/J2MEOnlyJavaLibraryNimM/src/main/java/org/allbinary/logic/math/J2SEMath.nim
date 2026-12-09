@@ -30,10 +30,17 @@ method absdouble*(this: J2SEMath, value: float64): float64 {.base, discardable.}
 
 var J2SEMath_instanceValue: J2SEMath
 var J2SEMath_instanceSet = false
+var J2SEMath_instanceFailed = false
 proc instance*(t: typedesc[J2SEMath]): J2SEMath =
     if not J2SEMath_instanceSet:
         J2SEMath_instanceSet = true
-        J2SEMath_instanceValue = newJ2SEMath()
+        try:
+            J2SEMath_instanceValue = newJ2SEMath()
+        except JException:
+            J2SEMath_instanceFailed = true
+            raise
+    elif J2SEMath_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class J2SEMath")
     J2SEMath_instanceValue
 
 
@@ -59,6 +66,11 @@ method absdouble*(this: J2SEMath, value: float64): float64 {.base, discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckJ2SEMath() {.used.} =
         discard J2SEMath.getInstance()
+        discard J2SEMath.instance
+
+
+when defined(jClinits):
+    proc jclinitJ2SEMath*() =
         discard J2SEMath.instance
 
 

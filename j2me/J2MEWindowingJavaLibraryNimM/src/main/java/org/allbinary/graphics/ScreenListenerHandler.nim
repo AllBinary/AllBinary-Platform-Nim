@@ -35,10 +35,17 @@ export ScreenEmptyListenerModule
 
 var ScreenListenerHandler_instanceValue: ScreenListenerHandler
 var ScreenListenerHandler_instanceSet = false
+var ScreenListenerHandler_instanceFailed = false
 proc instance*(t: typedesc[ScreenListenerHandler]): ScreenListenerHandler =
     if not ScreenListenerHandler_instanceSet:
         ScreenListenerHandler_instanceSet = true
-        ScreenListenerHandler_instanceValue = newScreenListenerHandler()
+        try:
+            ScreenListenerHandler_instanceValue = newScreenListenerHandler()
+        except JException:
+            ScreenListenerHandler_instanceFailed = true
+            raise
+    elif ScreenListenerHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScreenListenerHandler")
     ScreenListenerHandler_instanceValue
 
 
@@ -69,6 +76,11 @@ method fire*(this: ScreenListenerHandler) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckScreenListenerHandler() {.used.} =
         discard ScreenListenerHandler.getInstance()
+        discard ScreenListenerHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitScreenListenerHandler*() =
         discard ScreenListenerHandler.instance
 
 

@@ -28,10 +28,17 @@ proc getInstance*(t: typedesc[TagStrings]): TagStrings {.discardable.}
 
 var TagStrings_instanceValue: TagStrings
 var TagStrings_instanceSet = false
+var TagStrings_instanceFailed = false
 proc instance*(t: typedesc[TagStrings]): TagStrings =
     if not TagStrings_instanceSet:
         TagStrings_instanceSet = true
-        TagStrings_instanceValue = newTagStrings()
+        try:
+            TagStrings_instanceValue = newTagStrings()
+        except JException:
+            TagStrings_instanceFailed = true
+            raise
+    elif TagStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TagStrings")
     TagStrings_instanceValue
 
 
@@ -53,6 +60,11 @@ proc getInstance*(t: typedesc[TagStrings]): TagStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckTagStrings() {.used.} =
         discard TagStrings.getInstance()
+        discard TagStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitTagStrings*() =
         discard TagStrings.instance
 
 

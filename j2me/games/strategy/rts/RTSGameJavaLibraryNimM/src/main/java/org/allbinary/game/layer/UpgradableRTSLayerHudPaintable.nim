@@ -69,10 +69,17 @@ export UpgradableWideRTSLayerPaintableModule
 
 var UpgradableRTSLayerHudPaintable_instanceValue: UpgradableRTSLayerHudPaintable
 var UpgradableRTSLayerHudPaintable_instanceSet = false
+var UpgradableRTSLayerHudPaintable_instanceFailed = false
 proc instance*(t: typedesc[UpgradableRTSLayerHudPaintable]): UpgradableRTSLayerHudPaintable =
     if not UpgradableRTSLayerHudPaintable_instanceSet:
         UpgradableRTSLayerHudPaintable_instanceSet = true
-        UpgradableRTSLayerHudPaintable_instanceValue = newUpgradableRTSLayerHudPaintable()
+        try:
+            UpgradableRTSLayerHudPaintable_instanceValue = newUpgradableRTSLayerHudPaintable()
+        except JException:
+            UpgradableRTSLayerHudPaintable_instanceFailed = true
+            raise
+    elif UpgradableRTSLayerHudPaintable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpgradableRTSLayerHudPaintable")
     UpgradableRTSLayerHudPaintable_instanceValue
 
 
@@ -159,6 +166,11 @@ method getRtsLayer*(this: UpgradableRTSLayerHudPaintable): CollidableDestroyable
 when defined(jStaticCheck):
     proc jStaticCheckUpgradableRTSLayerHudPaintable() {.used.} =
         discard UpgradableRTSLayerHudPaintable.getInstance()
+        discard UpgradableRTSLayerHudPaintable.instance
+
+
+when defined(jClinits):
+    proc jclinitUpgradableRTSLayerHudPaintable*() =
         discard UpgradableRTSLayerHudPaintable.instance
 
 

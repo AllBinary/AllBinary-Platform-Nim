@@ -41,10 +41,17 @@ method getInstance*(this: BasicWeaponPartCircularPool, sourceLayerInterface: All
 
 var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue: BasicWeaponPartCircularPool
 var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet = false
+var BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLFailed = false
 proc NULL_BASIC_WEAPON_PART_CIRCULAR_POOL*(t: typedesc[BasicWeaponPartCircularPool]): BasicWeaponPartCircularPool =
     if not BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet:
         BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLSet = true
-        BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue = newBasicWeaponPartCircularPool()
+        try:
+            BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue = newBasicWeaponPartCircularPool()
+        except JException:
+            BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLFailed = true
+            raise
+    elif BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicWeaponPartCircularPool")
     BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue
 
 
@@ -69,6 +76,11 @@ method getInstance*(this: BasicWeaponPartCircularPool, sourceLayerInterface: All
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicWeaponPartCircularPool() {.used.} =
+        discard BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL
+
+
+when defined(jClinits):
+    proc jclinitBasicWeaponPartCircularPool*() =
         discard BasicWeaponPartCircularPool.NULL_BASIC_WEAPON_PART_CIRCULAR_POOL
 
 

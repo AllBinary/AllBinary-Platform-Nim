@@ -30,10 +30,17 @@ proc initUserDbInitInfo*(this: UserDbInitInfo, read: bool)
 
 var UserDbInitInfo_INITFILEValue: string
 var UserDbInitInfo_INITFILESet = false
+var UserDbInitInfo_INITFILEFailed = false
 proc INITFILE*(t: typedesc[UserDbInitInfo]): string =
     if not UserDbInitInfo_INITFILESet:
         UserDbInitInfo_INITFILESet = true
-        UserDbInitInfo_INITFILEValue = "userdbinitdata.dat"
+        try:
+            UserDbInitInfo_INITFILEValue = "userdbinitdata.dat"
+        except JException:
+            UserDbInitInfo_INITFILEFailed = true
+            raise
+    elif UserDbInitInfo_INITFILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserDbInitInfo")
     UserDbInitInfo_INITFILEValue
 
 

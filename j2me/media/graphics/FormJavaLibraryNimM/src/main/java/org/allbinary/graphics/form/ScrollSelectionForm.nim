@@ -82,26 +82,47 @@ method getButtonBasicColor*(this: ScrollSelectionForm): BasicColor {.base, disca
 
 var ScrollSelectionForm_INSIDE_FORMValue: string
 var ScrollSelectionForm_INSIDE_FORMSet = false
+var ScrollSelectionForm_INSIDE_FORMFailed = false
 proc INSIDE_FORMPrivate*(t: typedesc[ScrollSelectionForm]): string =
     if not ScrollSelectionForm_INSIDE_FORMSet:
         ScrollSelectionForm_INSIDE_FORMSet = true
-        ScrollSelectionForm_INSIDE_FORMValue = " inside form"
+        try:
+            ScrollSelectionForm_INSIDE_FORMValue = " inside form"
+        except JException:
+            ScrollSelectionForm_INSIDE_FORMFailed = true
+            raise
+    elif ScrollSelectionForm_INSIDE_FORMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrollSelectionForm")
     ScrollSelectionForm_INSIDE_FORMValue
 
 var ScrollSelectionForm_IS_IN_FORMValue: string
 var ScrollSelectionForm_IS_IN_FORMSet = false
+var ScrollSelectionForm_IS_IN_FORMFailed = false
 proc IS_IN_FORMPrivate*(t: typedesc[ScrollSelectionForm]): string =
     if not ScrollSelectionForm_IS_IN_FORMSet:
         ScrollSelectionForm_IS_IN_FORMSet = true
-        ScrollSelectionForm_IS_IN_FORMValue = "isInForm"
+        try:
+            ScrollSelectionForm_IS_IN_FORMValue = "isInForm"
+        except JException:
+            ScrollSelectionForm_IS_IN_FORMFailed = true
+            raise
+    elif ScrollSelectionForm_IS_IN_FORMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrollSelectionForm")
     ScrollSelectionForm_IS_IN_FORMValue
 
 var ScrollSelectionForm_GET_SELECTED_INDEXValue: string
 var ScrollSelectionForm_GET_SELECTED_INDEXSet = false
+var ScrollSelectionForm_GET_SELECTED_INDEXFailed = false
 proc GET_SELECTED_INDEXPrivate*(t: typedesc[ScrollSelectionForm]): string =
     if not ScrollSelectionForm_GET_SELECTED_INDEXSet:
         ScrollSelectionForm_GET_SELECTED_INDEXSet = true
-        ScrollSelectionForm_GET_SELECTED_INDEXValue = "getSelectedIndexForPoint"
+        try:
+            ScrollSelectionForm_GET_SELECTED_INDEXValue = "getSelectedIndexForPoint"
+        except JException:
+            ScrollSelectionForm_GET_SELECTED_INDEXFailed = true
+            raise
+    elif ScrollSelectionForm_GET_SELECTED_INDEXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrollSelectionForm")
     ScrollSelectionForm_GET_SELECTED_INDEXValue
 
 import javax/microedition/lcdui/Canvas as CanvasModule
@@ -139,10 +160,17 @@ export ScrollSelectionFormHorizontalDxModule
 
 var ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMValue: JObject
 var ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMSet = false
+var ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMFailed = false
 proc NULL_SCROLL_SELECTION_FORM*(t: typedesc[ScrollSelectionForm]): JObject =
     if not ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMSet:
         ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMSet = true
-        ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMFailed = true
+            raise
+    elif ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrollSelectionForm")
     ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMValue
 proc `NULL_SCROLL_SELECTION_FORM=`*(t: typedesc[ScrollSelectionForm], value: JObject) =
     ScrollSelectionForm_NULL_SCROLL_SELECTION_FORMSet = true
@@ -150,10 +178,17 @@ proc `NULL_SCROLL_SELECTION_FORM=`*(t: typedesc[ScrollSelectionForm], value: JOb
 
 var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMValue: JObject
 var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMSet = false
+var ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMFailed = false
 proc NULL_SCROLL_SELECTION_HORIZONTAL_FORM*(t: typedesc[ScrollSelectionForm]): JObject =
     if not ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMSet:
         ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMSet = true
-        ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMFailed = true
+            raise
+    elif ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrollSelectionForm")
     ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMValue
 proc `NULL_SCROLL_SELECTION_HORIZONTAL_FORM=`*(t: typedesc[ScrollSelectionForm], value: JObject) =
     ScrollSelectionForm_NULL_SCROLL_SELECTION_HORIZONTAL_FORMSet = true
@@ -397,6 +432,12 @@ when defined(jStaticCheck):
         discard ScrollSelectionForm.createForm(default(string), default(JArray[ABCustomItem]), default(ItemPaintableFactory), default(int32), default(BasicColor), default(BasicColor))
         discard ScrollSelectionForm.getNullScrollSelectionForm()
         discard ScrollSelectionForm.getNullScrollSelectionFormHorizontal()
+        discard ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM
+        discard ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM
+
+
+when defined(jClinits):
+    proc jclinitScrollSelectionForm*() =
         discard ScrollSelectionForm.NULL_SCROLL_SELECTION_FORM
         discard ScrollSelectionForm.NULL_SCROLL_SELECTION_HORIZONTAL_FORM
 

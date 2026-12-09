@@ -56,10 +56,17 @@ export LogConfigTypesModule
 
 var AdminUserEmailEventHandlerSingletons_instanceValue: AdminUserEmailEventHandlerSingletons
 var AdminUserEmailEventHandlerSingletons_instanceSet = false
+var AdminUserEmailEventHandlerSingletons_instanceFailed = false
 proc instance*(t: typedesc[AdminUserEmailEventHandlerSingletons]): AdminUserEmailEventHandlerSingletons =
     if not AdminUserEmailEventHandlerSingletons_instanceSet:
         AdminUserEmailEventHandlerSingletons_instanceSet = true
-        AdminUserEmailEventHandlerSingletons_instanceValue = newAdminUserEmailEventHandlerSingletons()
+        try:
+            AdminUserEmailEventHandlerSingletons_instanceValue = newAdminUserEmailEventHandlerSingletons()
+        except JException:
+            AdminUserEmailEventHandlerSingletons_instanceFailed = true
+            raise
+    elif AdminUserEmailEventHandlerSingletons_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdminUserEmailEventHandlerSingletons")
     AdminUserEmailEventHandlerSingletons_instanceValue
 
 
@@ -101,6 +108,11 @@ method getInstance*(this: AdminUserEmailEventHandlerSingletons, abeClientInforma
 when defined(jStaticCheck):
     proc jStaticCheckAdminUserEmailEventHandlerSingletons() {.used.} =
         discard AdminUserEmailEventHandlerSingletons.getInstance()
+        discard AdminUserEmailEventHandlerSingletons.instance
+
+
+when defined(jClinits):
+    proc jclinitAdminUserEmailEventHandlerSingletons*() =
         discard AdminUserEmailEventHandlerSingletons.instance
 
 

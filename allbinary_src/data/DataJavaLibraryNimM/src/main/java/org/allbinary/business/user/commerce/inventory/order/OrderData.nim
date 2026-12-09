@@ -25,58 +25,107 @@ proc newOrderData*(): OrderData
 
 var OrderData_ORDERSValue: string
 var OrderData_ORDERSSet = false
+var OrderData_ORDERSFailed = false
 proc ORDERS*(t: typedesc[OrderData]): string =
     if not OrderData_ORDERSSet:
         OrderData_ORDERSSet = true
-        OrderData_ORDERSValue = "ORDERS"
+        try:
+            OrderData_ORDERSValue = "ORDERS"
+        except JException:
+            OrderData_ORDERSFailed = true
+            raise
+    elif OrderData_ORDERSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_ORDERSValue
 
 var OrderData_ORDERValue: string
 var OrderData_ORDERSet = false
+var OrderData_ORDERFailed = false
 proc ORDER*(t: typedesc[OrderData]): string =
     if not OrderData_ORDERSet:
         OrderData_ORDERSet = true
-        OrderData_ORDERValue = "ORDER"
+        try:
+            OrderData_ORDERValue = "ORDER"
+        except JException:
+            OrderData_ORDERFailed = true
+            raise
+    elif OrderData_ORDERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_ORDERValue
 
 var OrderData_IDValue: string
 var OrderData_IDSet = false
+var OrderData_IDFailed = false
 proc ID*(t: typedesc[OrderData]): string =
     if not OrderData_IDSet:
         OrderData_IDSet = true
-        OrderData_IDValue = "ORDER_ID"
+        try:
+            OrderData_IDValue = "ORDER_ID"
+        except JException:
+            OrderData_IDFailed = true
+            raise
+    elif OrderData_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_IDValue
 
 var OrderData_CUSTOMERCOMMENTValue: string
 var OrderData_CUSTOMERCOMMENTSet = false
+var OrderData_CUSTOMERCOMMENTFailed = false
 proc CUSTOMERCOMMENT*(t: typedesc[OrderData]): string =
     if not OrderData_CUSTOMERCOMMENTSet:
         OrderData_CUSTOMERCOMMENTSet = true
-        OrderData_CUSTOMERCOMMENTValue = "ORDER_CUSTOMER_COMMENT"
+        try:
+            OrderData_CUSTOMERCOMMENTValue = "ORDER_CUSTOMER_COMMENT"
+        except JException:
+            OrderData_CUSTOMERCOMMENTFailed = true
+            raise
+    elif OrderData_CUSTOMERCOMMENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_CUSTOMERCOMMENTValue
 
 var OrderData_CUSTOMERCANCELCOMMENTValue: string
 var OrderData_CUSTOMERCANCELCOMMENTSet = false
+var OrderData_CUSTOMERCANCELCOMMENTFailed = false
 proc CUSTOMERCANCELCOMMENT*(t: typedesc[OrderData]): string =
     if not OrderData_CUSTOMERCANCELCOMMENTSet:
         OrderData_CUSTOMERCANCELCOMMENTSet = true
-        OrderData_CUSTOMERCANCELCOMMENTValue = "ORDER_CUSTOMER_CANCEL_COMMENT"
+        try:
+            OrderData_CUSTOMERCANCELCOMMENTValue = "ORDER_CUSTOMER_CANCEL_COMMENT"
+        except JException:
+            OrderData_CUSTOMERCANCELCOMMENTFailed = true
+            raise
+    elif OrderData_CUSTOMERCANCELCOMMENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_CUSTOMERCANCELCOMMENTValue
 
 var OrderData_STORECOMMENTValue: string
 var OrderData_STORECOMMENTSet = false
+var OrderData_STORECOMMENTFailed = false
 proc STORECOMMENT*(t: typedesc[OrderData]): string =
     if not OrderData_STORECOMMENTSet:
         OrderData_STORECOMMENTSet = true
-        OrderData_STORECOMMENTValue = "ORDER_STORE_COMMENT"
+        try:
+            OrderData_STORECOMMENTValue = "ORDER_STORE_COMMENT"
+        except JException:
+            OrderData_STORECOMMENTFailed = true
+            raise
+    elif OrderData_STORECOMMENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_STORECOMMENTValue
 
 var OrderData_STORECANCELCOMMENTValue: string
 var OrderData_STORECANCELCOMMENTSet = false
+var OrderData_STORECANCELCOMMENTFailed = false
 proc STORECANCELCOMMENT*(t: typedesc[OrderData]): string =
     if not OrderData_STORECANCELCOMMENTSet:
         OrderData_STORECANCELCOMMENTSet = true
-        OrderData_STORECANCELCOMMENTValue = "ORDER_STORE_CANCEL_COMMENT"
+        try:
+            OrderData_STORECANCELCOMMENTValue = "ORDER_STORE_CANCEL_COMMENT"
+        except JException:
+            OrderData_STORECANCELCOMMENTFailed = true
+            raise
+    elif OrderData_STORECANCELCOMMENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderData")
     OrderData_STORECANCELCOMMENTValue
 
 

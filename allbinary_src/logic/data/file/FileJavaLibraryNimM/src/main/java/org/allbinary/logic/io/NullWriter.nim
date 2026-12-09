@@ -36,10 +36,17 @@ method close*(this: NullWriter)
 
 var NullWriter_NULL_WRITERStaticValue: NullWriter
 var NullWriter_NULL_WRITERStaticSet = false
+var NullWriter_NULL_WRITERStaticFailed = false
 proc NULL_WRITERStatic*(t: typedesc[NullWriter]): NullWriter =
     if not NullWriter_NULL_WRITERStaticSet:
         NullWriter_NULL_WRITERStaticSet = true
-        NullWriter_NULL_WRITERStaticValue = newNullWriter()
+        try:
+            NullWriter_NULL_WRITERStaticValue = newNullWriter()
+        except JException:
+            NullWriter_NULL_WRITERStaticFailed = true
+            raise
+    elif NullWriter_NULL_WRITERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullWriter")
     NullWriter_NULL_WRITERStaticValue
 
 
@@ -70,6 +77,11 @@ method close*(this: NullWriter) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullWriter() {.used.} =
+        discard NullWriter.NULL_WRITERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullWriter*() =
         discard NullWriter.NULL_WRITERStatic
 
 

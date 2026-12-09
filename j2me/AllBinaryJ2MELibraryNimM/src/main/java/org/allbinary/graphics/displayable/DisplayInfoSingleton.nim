@@ -139,10 +139,17 @@ export BasicArrayListDModule
 
 var DisplayInfoSingleton_SINGLETONValue: DisplayInfoSingleton
 var DisplayInfoSingleton_SINGLETONSet = false
+var DisplayInfoSingleton_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[DisplayInfoSingleton]): DisplayInfoSingleton =
     if not DisplayInfoSingleton_SINGLETONSet:
         DisplayInfoSingleton_SINGLETONSet = true
-        DisplayInfoSingleton_SINGLETONValue = newDisplayInfoSingleton()
+        try:
+            DisplayInfoSingleton_SINGLETONValue = newDisplayInfoSingleton()
+        except JException:
+            DisplayInfoSingleton_SINGLETONFailed = true
+            raise
+    elif DisplayInfoSingleton_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayInfoSingleton")
     DisplayInfoSingleton_SINGLETONValue
 
 
@@ -473,6 +480,11 @@ method getyOffset*(this: DisplayInfoSingleton): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckDisplayInfoSingleton() {.used.} =
         discard DisplayInfoSingleton.getInstance()
+        discard DisplayInfoSingleton.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitDisplayInfoSingleton*() =
         discard DisplayInfoSingleton.SINGLETON
 
 

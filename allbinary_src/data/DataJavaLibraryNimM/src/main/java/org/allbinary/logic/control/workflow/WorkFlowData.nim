@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[WorkFlowData]): WorkFlowData {.discardable.}
 
 var WorkFlowData_instanceValue: WorkFlowData
 var WorkFlowData_instanceSet = false
+var WorkFlowData_instanceFailed = false
 proc instance*(t: typedesc[WorkFlowData]): WorkFlowData =
     if not WorkFlowData_instanceSet:
         WorkFlowData_instanceSet = true
-        WorkFlowData_instanceValue = newWorkFlowData()
+        try:
+            WorkFlowData_instanceValue = newWorkFlowData()
+        except JException:
+            WorkFlowData_instanceFailed = true
+            raise
+    elif WorkFlowData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkFlowData")
     WorkFlowData_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newWorkFlowData*(): WorkFlowData =
 when defined(jStaticCheck):
     proc jStaticCheckWorkFlowData() {.used.} =
         discard WorkFlowData.getInstance()
+        discard WorkFlowData.instance
+
+
+when defined(jClinits):
+    proc jclinitWorkFlowData*() =
         discard WorkFlowData.instance
 
 

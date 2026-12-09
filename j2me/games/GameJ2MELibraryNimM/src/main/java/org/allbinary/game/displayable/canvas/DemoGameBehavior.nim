@@ -51,10 +51,17 @@ export CommonStringsModule
 
 var DemoGameBehavior_instanceValue: DemoGameBehavior
 var DemoGameBehavior_instanceSet = false
+var DemoGameBehavior_instanceFailed = false
 proc instance*(t: typedesc[DemoGameBehavior]): DemoGameBehavior =
     if not DemoGameBehavior_instanceSet:
         DemoGameBehavior_instanceSet = true
-        DemoGameBehavior_instanceValue = newDemoGameBehavior()
+        try:
+            DemoGameBehavior_instanceValue = newDemoGameBehavior()
+        except JException:
+            DemoGameBehavior_instanceFailed = true
+            raise
+    elif DemoGameBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoGameBehavior")
     DemoGameBehavior_instanceValue
 
 
@@ -110,6 +117,11 @@ method setHighScore*(this: DemoGameBehavior, abeClientInformation: AbeClientInfo
 when defined(jStaticCheck):
     proc jStaticCheckDemoGameBehavior() {.used.} =
         discard DemoGameBehavior.getInstance()
+        discard DemoGameBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitDemoGameBehavior*() =
         discard DemoGameBehavior.instance
 
 

@@ -38,10 +38,17 @@ export EventStringsModule
 
 var VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue: VirtualKeyboard
 var VirtualKeyboard_NULL_VIRTUAL_KEYBOARDSet = false
+var VirtualKeyboard_NULL_VIRTUAL_KEYBOARDFailed = false
 proc NULL_VIRTUAL_KEYBOARD*(t: typedesc[VirtualKeyboard]): VirtualKeyboard =
     if not VirtualKeyboard_NULL_VIRTUAL_KEYBOARDSet:
         VirtualKeyboard_NULL_VIRTUAL_KEYBOARDSet = true
-        VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue = newVirtualKeyboard()
+        try:
+            VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue = newVirtualKeyboard()
+        except JException:
+            VirtualKeyboard_NULL_VIRTUAL_KEYBOARDFailed = true
+            raise
+    elif VirtualKeyboard_NULL_VIRTUAL_KEYBOARDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboard")
     VirtualKeyboard_NULL_VIRTUAL_KEYBOARDValue
 
 
@@ -66,6 +73,11 @@ method hide*(this: VirtualKeyboard) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckVirtualKeyboard() {.used.} =
+        discard VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
+
+
+when defined(jClinits):
+    proc jclinitVirtualKeyboard*() =
         discard VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
 
 

@@ -15,10 +15,17 @@ method getWriterFormatNames*(this: MediaIOUtil): JArray[string] {.base, discarda
 
 var MediaIOUtil_instanceValue: MediaIOUtil
 var MediaIOUtil_instanceSet = false
+var MediaIOUtil_instanceFailed = false
 proc instance*(t: typedesc[MediaIOUtil]): MediaIOUtil =
     if not MediaIOUtil_instanceSet:
         MediaIOUtil_instanceSet = true
-        MediaIOUtil_instanceValue = newMediaIOUtil()
+        try:
+            MediaIOUtil_instanceValue = newMediaIOUtil()
+        except JException:
+            MediaIOUtil_instanceFailed = true
+            raise
+    elif MediaIOUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MediaIOUtil")
     MediaIOUtil_instanceValue
 
 
@@ -41,6 +48,11 @@ method getWriterFormatNames*(this: MediaIOUtil): JArray[string] {.base, discarda
 when defined(jStaticCheck):
     proc jStaticCheckMediaIOUtil() {.used.} =
         discard MediaIOUtil.getInstance()
+        discard MediaIOUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMediaIOUtil*() =
         discard MediaIOUtil.instance
 
 

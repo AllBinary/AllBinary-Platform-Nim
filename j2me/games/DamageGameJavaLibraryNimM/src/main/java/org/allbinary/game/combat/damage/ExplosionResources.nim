@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[ExplosionResources]): ExplosionResources {.discard
 
 var ExplosionResources_instanceValue: ExplosionResources
 var ExplosionResources_instanceSet = false
+var ExplosionResources_instanceFailed = false
 proc instance*(t: typedesc[ExplosionResources]): ExplosionResources =
     if not ExplosionResources_instanceSet:
         ExplosionResources_instanceSet = true
-        ExplosionResources_instanceValue = newExplosionResources()
+        try:
+            ExplosionResources_instanceValue = newExplosionResources()
+        except JException:
+            ExplosionResources_instanceFailed = true
+            raise
+    elif ExplosionResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ExplosionResources")
     ExplosionResources_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newExplosionResources*(): ExplosionResources =
 when defined(jStaticCheck):
     proc jStaticCheckExplosionResources() {.used.} =
         discard ExplosionResources.getInstance()
+        discard ExplosionResources.instance
+
+
+when defined(jClinits):
+    proc jclinitExplosionResources*() =
         discard ExplosionResources.instance
 
 

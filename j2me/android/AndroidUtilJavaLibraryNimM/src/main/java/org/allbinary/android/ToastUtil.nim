@@ -29,10 +29,17 @@ export CommonStringsModule
 
 var ToastUtil_instanceValue: ToastUtil
 var ToastUtil_instanceSet = false
+var ToastUtil_instanceFailed = false
 proc instance*(t: typedesc[ToastUtil]): ToastUtil =
     if not ToastUtil_instanceSet:
         ToastUtil_instanceSet = true
-        ToastUtil_instanceValue = newToastUtil()
+        try:
+            ToastUtil_instanceValue = newToastUtil()
+        except JException:
+            ToastUtil_instanceFailed = true
+            raise
+    elif ToastUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ToastUtil")
     ToastUtil_instanceValue
 
 
@@ -57,6 +64,11 @@ method makeToast*(this: ToastUtil, view: View, context: Context, message: string
 when defined(jStaticCheck):
     proc jStaticCheckToastUtil() {.used.} =
         discard ToastUtil.getInstance()
+        discard ToastUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitToastUtil*() =
         discard ToastUtil.instance
 
 

@@ -57,34 +57,62 @@ export SmallIntegerSingletonFactoryModule
 
 var BasePatrolAI_MAX_DISTANCEValue: int32
 var BasePatrolAI_MAX_DISTANCESet = false
+var BasePatrolAI_MAX_DISTANCEFailed = false
 proc MAX_DISTANCE*(t: typedesc[BasePatrolAI]): int32 =
     if not BasePatrolAI_MAX_DISTANCESet:
         BasePatrolAI_MAX_DISTANCESet = true
-        BasePatrolAI_MAX_DISTANCEValue = SmallIntegerSingletonFactory.getInstance().getAt(2)
+        try:
+            BasePatrolAI_MAX_DISTANCEValue = SmallIntegerSingletonFactory.getInstance().getAt(2)
+        except JException:
+            BasePatrolAI_MAX_DISTANCEFailed = true
+            raise
+    elif BasePatrolAI_MAX_DISTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasePatrolAI")
     BasePatrolAI_MAX_DISTANCEValue
 
 var BasePatrolAI_DIRECTION_ARRAYValue: int32
 var BasePatrolAI_DIRECTION_ARRAYSet = false
+var BasePatrolAI_DIRECTION_ARRAYFailed = false
 proc DIRECTION_ARRAY*(t: typedesc[BasePatrolAI]): int32 =
     if not BasePatrolAI_DIRECTION_ARRAYSet:
         BasePatrolAI_DIRECTION_ARRAYSet = true
-        BasePatrolAI_DIRECTION_ARRAYValue = SmallIntegerSingletonFactory.getInstance().getAt(3)
+        try:
+            BasePatrolAI_DIRECTION_ARRAYValue = SmallIntegerSingletonFactory.getInstance().getAt(3)
+        except JException:
+            BasePatrolAI_DIRECTION_ARRAYFailed = true
+            raise
+    elif BasePatrolAI_DIRECTION_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasePatrolAI")
     BasePatrolAI_DIRECTION_ARRAYValue
 
 var BasePatrolAI_FIRING_DISTANCEValue: int32
 var BasePatrolAI_FIRING_DISTANCESet = false
+var BasePatrolAI_FIRING_DISTANCEFailed = false
 proc FIRING_DISTANCE*(t: typedesc[BasePatrolAI]): int32 =
     if not BasePatrolAI_FIRING_DISTANCESet:
         BasePatrolAI_FIRING_DISTANCESet = true
-        BasePatrolAI_FIRING_DISTANCEValue = SmallIntegerSingletonFactory.getInstance().getAt(4)
+        try:
+            BasePatrolAI_FIRING_DISTANCEValue = SmallIntegerSingletonFactory.getInstance().getAt(4)
+        except JException:
+            BasePatrolAI_FIRING_DISTANCEFailed = true
+            raise
+    elif BasePatrolAI_FIRING_DISTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasePatrolAI")
     BasePatrolAI_FIRING_DISTANCEValue
 
 var BasePatrolAI_SPEEDValue: int32
 var BasePatrolAI_SPEEDSet = false
+var BasePatrolAI_SPEEDFailed = false
 proc SPEED*(t: typedesc[BasePatrolAI]): int32 =
     if not BasePatrolAI_SPEEDSet:
         BasePatrolAI_SPEEDSet = true
-        BasePatrolAI_SPEEDValue = SmallIntegerSingletonFactory.getInstance().getAt(5)
+        try:
+            BasePatrolAI_SPEEDValue = SmallIntegerSingletonFactory.getInstance().getAt(5)
+        except JException:
+            BasePatrolAI_SPEEDFailed = true
+            raise
+    elif BasePatrolAI_SPEEDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasePatrolAI")
     BasePatrolAI_SPEEDValue
 proc `SPEED=`*(t: typedesc[BasePatrolAI], value: int32) =
     BasePatrolAI_SPEEDSet = true
@@ -141,6 +169,14 @@ method disable*(this: BasePatrolAI) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckBasePatrolAI() {.used.} =
+        discard BasePatrolAI.MAX_DISTANCE
+        discard BasePatrolAI.DIRECTION_ARRAY
+        discard BasePatrolAI.FIRING_DISTANCE
+        discard BasePatrolAI.SPEED
+
+
+when defined(jClinits):
+    proc jclinitBasePatrolAI*() =
         discard BasePatrolAI.MAX_DISTANCE
         discard BasePatrolAI.DIRECTION_ARRAY
         discard BasePatrolAI.FIRING_DISTANCE

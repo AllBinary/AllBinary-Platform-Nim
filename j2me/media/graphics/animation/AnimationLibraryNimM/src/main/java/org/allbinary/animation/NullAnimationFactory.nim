@@ -46,10 +46,17 @@ export GraphicsModule
 
 var NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYValue: NullAnimationFactory
 var NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYSet = false
+var NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYFailed = false
 proc NULL_NOT_FOR_USE_ANIMATION_FACTORY*(t: typedesc[NullAnimationFactory]): NullAnimationFactory =
     if not NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYSet:
         NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYSet = true
-        NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYValue = newNullAnimationFactory()
+        try:
+            NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYValue = newNullAnimationFactory()
+        except JException:
+            NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYFailed = true
+            raise
+    elif NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAnimationFactory")
     NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYValue
 proc `NULL_NOT_FOR_USE_ANIMATION_FACTORY=`*(t: typedesc[NullAnimationFactory], value: NullAnimationFactory) =
     NullAnimationFactory_NULL_NOT_FOR_USE_ANIMATION_FACTORYSet = true
@@ -57,10 +64,17 @@ proc `NULL_NOT_FOR_USE_ANIMATION_FACTORY=`*(t: typedesc[NullAnimationFactory], v
 
 var NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue: NullAnimationFactory
 var NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet = false
+var NullAnimationFactory_NULL_ANIMATION_FACTORYStaticFailed = false
 proc NULL_ANIMATION_FACTORYStatic*(t: typedesc[NullAnimationFactory]): NullAnimationFactory =
     if not NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet:
         NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet = true
-        NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue = newNullAnimationFactory()
+        try:
+            NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue = newNullAnimationFactory()
+        except JException:
+            NullAnimationFactory_NULL_ANIMATION_FACTORYStaticFailed = true
+            raise
+    elif NullAnimationFactory_NULL_ANIMATION_FACTORYStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAnimationFactory")
     NullAnimationFactory_NULL_ANIMATION_FACTORYStaticValue
 proc `NULL_ANIMATION_FACTORYStatic=`*(t: typedesc[NullAnimationFactory], value: NullAnimationFactory) =
     NullAnimationFactory_NULL_ANIMATION_FACTORYStaticSet = true
@@ -96,6 +110,12 @@ method setInitialScale*(this: NullAnimationFactory, scaleProperties: ScaleProper
 when defined(jStaticCheck):
     proc jStaticCheckNullAnimationFactory() {.used.} =
         discard NullAnimationFactory.getFactoryInstance()
+        discard NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY
+        discard NullAnimationFactory.NULL_ANIMATION_FACTORYStatic
+
+
+when defined(jClinits):
+    proc jclinitNullAnimationFactory*() =
         discard NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY
         discard NullAnimationFactory.NULL_ANIMATION_FACTORYStatic
 

@@ -35,10 +35,17 @@ export NullCanvasModule
 
 var ABToGBUtil_instanceValue: ABToGBUtil
 var ABToGBUtil_instanceSet = false
+var ABToGBUtil_instanceFailed = false
 proc instance*(t: typedesc[ABToGBUtil]): ABToGBUtil =
     if not ABToGBUtil_instanceSet:
         ABToGBUtil_instanceSet = true
-        ABToGBUtil_instanceValue = newABToGBUtil()
+        try:
+            ABToGBUtil_instanceValue = newABToGBUtil()
+        except JException:
+            ABToGBUtil_instanceFailed = true
+            raise
+    elif ABToGBUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ABToGBUtil")
     ABToGBUtil_instanceValue
 
 
@@ -61,6 +68,11 @@ proc getInstance*(t: typedesc[ABToGBUtil]): ABToGBUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckABToGBUtil() {.used.} =
         discard ABToGBUtil.getInstance()
+        discard ABToGBUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitABToGBUtil*() =
         discard ABToGBUtil.instance
 
 

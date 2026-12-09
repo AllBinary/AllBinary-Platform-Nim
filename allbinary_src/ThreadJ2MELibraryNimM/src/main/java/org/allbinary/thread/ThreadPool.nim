@@ -70,10 +70,17 @@ method createName*(this: ThreadPool): string {.base, discardable.}
 
 var ThreadPool_ROOT_NAMEValue: string
 var ThreadPool_ROOT_NAMESet = false
+var ThreadPool_ROOT_NAMEFailed = false
 proc ROOT_NAMEPrivate*(t: typedesc[ThreadPool]): string =
     if not ThreadPool_ROOT_NAMESet:
         ThreadPool_ROOT_NAMESet = true
-        ThreadPool_ROOT_NAMEValue = "-PooledThread-"
+        try:
+            ThreadPool_ROOT_NAMEValue = "-PooledThread-"
+        except JException:
+            ThreadPool_ROOT_NAMEFailed = true
+            raise
+    elif ThreadPool_ROOT_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadPool")
     ThreadPool_ROOT_NAMEValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -87,10 +94,17 @@ export PooledThreadModule
 
 var ThreadPool_NORMAL_PRIORITYValue: int32
 var ThreadPool_NORMAL_PRIORITYSet = false
+var ThreadPool_NORMAL_PRIORITYFailed = false
 proc NORMAL_PRIORITY*(t: typedesc[ThreadPool]): int32 =
     if not ThreadPool_NORMAL_PRIORITYSet:
         ThreadPool_NORMAL_PRIORITYSet = true
-        ThreadPool_NORMAL_PRIORITYValue = JThread.NORM_PRIORITY
+        try:
+            ThreadPool_NORMAL_PRIORITYValue = JThread.NORM_PRIORITY
+        except JException:
+            ThreadPool_NORMAL_PRIORITYFailed = true
+            raise
+    elif ThreadPool_NORMAL_PRIORITYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadPool")
     ThreadPool_NORMAL_PRIORITYValue
 
 
@@ -222,6 +236,11 @@ method createName*(this: ThreadPool): string {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckThreadPool() {.used.} =
+        discard ThreadPool.NORMAL_PRIORITY
+
+
+when defined(jClinits):
+    proc jclinitThreadPool*() =
         discard ThreadPool.NORMAL_PRIORITY
 
 

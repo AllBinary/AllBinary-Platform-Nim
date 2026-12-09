@@ -37,10 +37,17 @@ method processDraggedMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y
 
 var GestureOnlyMotionRecognizer_indexValue: int32
 var GestureOnlyMotionRecognizer_indexSet = false
+var GestureOnlyMotionRecognizer_indexFailed = false
 proc index*(t: typedesc[GestureOnlyMotionRecognizer]): int32 =
     if not GestureOnlyMotionRecognizer_indexSet:
         GestureOnlyMotionRecognizer_indexSet = true
-        GestureOnlyMotionRecognizer_indexValue = 0
+        try:
+            GestureOnlyMotionRecognizer_indexValue = 0
+        except JException:
+            GestureOnlyMotionRecognizer_indexFailed = true
+            raise
+    elif GestureOnlyMotionRecognizer_indexFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GestureOnlyMotionRecognizer")
     GestureOnlyMotionRecognizer_indexValue
 proc `index=`*(t: typedesc[GestureOnlyMotionRecognizer], value: int32) =
     GestureOnlyMotionRecognizer_indexSet = true
@@ -51,10 +58,17 @@ export CustomGPointModule
 
 var GestureOnlyMotionRecognizer_pointCircularPoolValue: GPointCircularPool
 var GestureOnlyMotionRecognizer_pointCircularPoolSet = false
+var GestureOnlyMotionRecognizer_pointCircularPoolFailed = false
 proc pointCircularPool*(t: typedesc[GestureOnlyMotionRecognizer]): GPointCircularPool =
     if not GestureOnlyMotionRecognizer_pointCircularPoolSet:
         GestureOnlyMotionRecognizer_pointCircularPoolSet = true
-        GestureOnlyMotionRecognizer_pointCircularPoolValue = newGPointCircularPool(40)
+        try:
+            GestureOnlyMotionRecognizer_pointCircularPoolValue = newGPointCircularPool(40)
+        except JException:
+            GestureOnlyMotionRecognizer_pointCircularPoolFailed = true
+            raise
+    elif GestureOnlyMotionRecognizer_pointCircularPoolFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GestureOnlyMotionRecognizer")
     GestureOnlyMotionRecognizer_pointCircularPoolValue
 
 
@@ -94,6 +108,11 @@ method processDraggedMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y
 
 when defined(jStaticCheck):
     proc jStaticCheckGestureOnlyMotionRecognizer() {.used.} =
+        discard GestureOnlyMotionRecognizer.pointCircularPool
+
+
+when defined(jClinits):
+    proc jclinitGestureOnlyMotionRecognizer*() =
         discard GestureOnlyMotionRecognizer.pointCircularPool
 
 

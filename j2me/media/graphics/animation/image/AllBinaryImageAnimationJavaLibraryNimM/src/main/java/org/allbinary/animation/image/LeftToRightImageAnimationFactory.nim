@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -29,8 +29,8 @@ export BaseImageAnimationFactoryModule
 type
     LeftToRightImageAnimationFactory* = ref object of BaseImageAnimationFactory
 
-proc newLeftToRightImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): LeftToRightImageAnimationFactory
-proc initLeftToRightImageAnimationFactory*(this: LeftToRightImageAnimationFactory, image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc newLeftToRightImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): LeftToRightImageAnimationFactory
+proc initLeftToRightImageAnimationFactory*(this: LeftToRightImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: LeftToRightImageAnimationFactory, instanceId: int32): Animation {.discardable.}
 
 import org/allbinary/animation/image/LeftToRightImageAnimation as LeftToRightImageAnimationModule
@@ -39,15 +39,15 @@ import org/allbinary/animation/image/AdjustedLeftToRightImageAnimation as Adjust
 export AdjustedLeftToRightImageAnimationModule
 
 
-proc initLeftToRightImageAnimationFactory*(this: LeftToRightImageAnimationFactory, image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initLeftToRightImageAnimationFactory*(this: LeftToRightImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, sequenceArray, image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory)
 
-proc newLeftToRightImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): LeftToRightImageAnimationFactory =
+proc newLeftToRightImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): LeftToRightImageAnimationFactory =
     result = LeftToRightImageAnimationFactory()
     initLeftToRightImageAnimationFactory(result, image, sequenceArray, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: LeftToRightImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
-        let scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         if this.animationFactoryInitializationVisitor.dx != 0 or this.animationFactoryInitializationVisitor.dy != 0:
             this.animationFactoryImageScaleUtil.processAdjust(this)
             return newAdjustedLeftToRightImageAnimation(scaledImage, this.getSequenceArray(), this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
@@ -55,5 +55,5 @@ method getInstance*(this: LeftToRightImageAnimationFactory, instanceId: int32): 
             return newLeftToRightImageAnimation(scaledImage, this.getSequenceArray(), this.animationBehaviorFactory.getOrCreateInstance())
 
 when declared(newLeftToRightImageAnimationFactoryHook5):
-    newLeftToRightImageAnimationFactoryHook5 = proc (image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newLeftToRightImageAnimationFactory(image, sequenceArray, dx, dy, animationBehaviorFactory)
+    newLeftToRightImageAnimationFactoryHook5 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newLeftToRightImageAnimationFactory(image, sequenceArray, dx, dy, animationBehaviorFactory)
 

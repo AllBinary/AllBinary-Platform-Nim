@@ -80,10 +80,17 @@ method paintThreed*(this: NullVehicleLayer, graphics: Graphics)
 
 var NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue: NullVehicleLayer
 var NullVehicleLayer_NULL_VEHICLE_LAYERStaticSet = false
+var NullVehicleLayer_NULL_VEHICLE_LAYERStaticFailed = false
 proc NULL_VEHICLE_LAYERStatic*(t: typedesc[NullVehicleLayer]): NullVehicleLayer =
     if not NullVehicleLayer_NULL_VEHICLE_LAYERStaticSet:
         NullVehicleLayer_NULL_VEHICLE_LAYERStaticSet = true
-        NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue = newNullVehicleLayer()
+        try:
+            NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue = newNullVehicleLayer()
+        except JException:
+            NullVehicleLayer_NULL_VEHICLE_LAYERStaticFailed = true
+            raise
+    elif NullVehicleLayer_NULL_VEHICLE_LAYERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullVehicleLayer")
     NullVehicleLayer_NULL_VEHICLE_LAYERStaticValue
 
 
@@ -204,6 +211,11 @@ method paintThreed*(this: NullVehicleLayer, graphics: Graphics) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullVehicleLayer() {.used.} =
+        discard NullVehicleLayer.NULL_VEHICLE_LAYERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullVehicleLayer*() =
         discard NullVehicleLayer.NULL_VEHICLE_LAYERStatic
 
 

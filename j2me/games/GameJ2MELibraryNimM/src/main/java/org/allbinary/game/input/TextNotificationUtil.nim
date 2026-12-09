@@ -54,10 +54,17 @@ export SelectSoundModule
 
 var TextNotificationUtil_instanceValue: TextNotificationUtil
 var TextNotificationUtil_instanceSet = false
+var TextNotificationUtil_instanceFailed = false
 proc instance*(t: typedesc[TextNotificationUtil]): TextNotificationUtil =
     if not TextNotificationUtil_instanceSet:
         TextNotificationUtil_instanceSet = true
-        TextNotificationUtil_instanceValue = newTextNotificationUtil()
+        try:
+            TextNotificationUtil_instanceValue = newTextNotificationUtil()
+        except JException:
+            TextNotificationUtil_instanceFailed = true
+            raise
+    elif TextNotificationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TextNotificationUtil")
     TextNotificationUtil_instanceValue
 
 
@@ -97,6 +104,11 @@ method fire*(this: TextNotificationUtil, message: string) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckTextNotificationUtil() {.used.} =
         discard TextNotificationUtil.getInstance()
+        discard TextNotificationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTextNotificationUtil*() =
         discard TextNotificationUtil.instance
 
 

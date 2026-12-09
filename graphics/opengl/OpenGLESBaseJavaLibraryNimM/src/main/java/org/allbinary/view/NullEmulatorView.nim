@@ -35,10 +35,17 @@ method onSetDisplayable*(this: NullEmulatorView, displayable: Displayable)
 
 var NullEmulatorView_NULL_EMULATOR_VIEWStaticValue: NullEmulatorView
 var NullEmulatorView_NULL_EMULATOR_VIEWStaticSet = false
+var NullEmulatorView_NULL_EMULATOR_VIEWStaticFailed = false
 proc NULL_EMULATOR_VIEWStatic*(t: typedesc[NullEmulatorView]): NullEmulatorView =
     if not NullEmulatorView_NULL_EMULATOR_VIEWStaticSet:
         NullEmulatorView_NULL_EMULATOR_VIEWStaticSet = true
-        NullEmulatorView_NULL_EMULATOR_VIEWStaticValue = newNullEmulatorView()
+        try:
+            NullEmulatorView_NULL_EMULATOR_VIEWStaticValue = newNullEmulatorView()
+        except JException:
+            NullEmulatorView_NULL_EMULATOR_VIEWStaticFailed = true
+            raise
+    elif NullEmulatorView_NULL_EMULATOR_VIEWStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullEmulatorView")
     NullEmulatorView_NULL_EMULATOR_VIEWStaticValue
 
 
@@ -60,6 +67,11 @@ method onSetDisplayable*(this: NullEmulatorView, displayable: Displayable) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullEmulatorView() {.used.} =
+        discard NullEmulatorView.NULL_EMULATOR_VIEWStatic
+
+
+when defined(jClinits):
+    proc jclinitNullEmulatorView*() =
         discard NullEmulatorView.NULL_EMULATOR_VIEWStatic
 
 

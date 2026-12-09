@@ -47,10 +47,17 @@ method getEventListenerInterfaceListP*(this: BasicEventHandler): BasicArrayList 
 
 var BasicEventHandler_PERFORMANCE_MESSAGEValue: string
 var BasicEventHandler_PERFORMANCE_MESSAGESet = false
+var BasicEventHandler_PERFORMANCE_MESSAGEFailed = false
 proc PERFORMANCE_MESSAGE*(t: typedesc[BasicEventHandler]): string =
     if not BasicEventHandler_PERFORMANCE_MESSAGESet:
         BasicEventHandler_PERFORMANCE_MESSAGESet = true
-        BasicEventHandler_PERFORMANCE_MESSAGEValue = "Use Custom onEvent Methods for needed optimization"
+        try:
+            BasicEventHandler_PERFORMANCE_MESSAGEValue = "Use Custom onEvent Methods for needed optimization"
+        except JException:
+            BasicEventHandler_PERFORMANCE_MESSAGEFailed = true
+            raise
+    elif BasicEventHandler_PERFORMANCE_MESSAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicEventHandler")
     BasicEventHandler_PERFORMANCE_MESSAGEValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule

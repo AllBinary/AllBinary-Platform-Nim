@@ -35,10 +35,17 @@ proc getInstance*(t: typedesc[UserConfigurationInterfaceFactory]): UserConfigura
 
 var UserConfigurationInterfaceFactory_configurationNameValue: string
 var UserConfigurationInterfaceFactory_configurationNameSet = false
+var UserConfigurationInterfaceFactory_configurationNameFailed = false
 proc configurationName*(t: typedesc[UserConfigurationInterfaceFactory]): string =
     if not UserConfigurationInterfaceFactory_configurationNameSet:
         UserConfigurationInterfaceFactory_configurationNameSet = true
-        UserConfigurationInterfaceFactory_configurationNameValue = "DefaultUserConfiguration"
+        try:
+            UserConfigurationInterfaceFactory_configurationNameValue = "DefaultUserConfiguration"
+        except JException:
+            UserConfigurationInterfaceFactory_configurationNameFailed = true
+            raise
+    elif UserConfigurationInterfaceFactory_configurationNameFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserConfigurationInterfaceFactory")
     UserConfigurationInterfaceFactory_configurationNameValue
 
 import org/allbinary/data/tree/dom/DomSearchHelper as DomSearchHelperModule

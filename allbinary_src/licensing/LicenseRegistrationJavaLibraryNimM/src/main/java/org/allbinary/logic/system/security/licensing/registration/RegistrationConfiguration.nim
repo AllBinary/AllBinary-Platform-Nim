@@ -61,10 +61,17 @@ export PreLogUtilModule
 
 var RegistrationConfiguration_SINGLETONValue: RegistrationConfiguration
 var RegistrationConfiguration_SINGLETONSet = false
+var RegistrationConfiguration_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RegistrationConfiguration]): RegistrationConfiguration =
     if not RegistrationConfiguration_SINGLETONSet:
         RegistrationConfiguration_SINGLETONSet = true
-        RegistrationConfiguration_SINGLETONValue = newRegistrationConfiguration()
+        try:
+            RegistrationConfiguration_SINGLETONValue = newRegistrationConfiguration()
+        except JException:
+            RegistrationConfiguration_SINGLETONFailed = true
+            raise
+    elif RegistrationConfiguration_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RegistrationConfiguration")
     RegistrationConfiguration_SINGLETONValue
 
 
@@ -127,6 +134,11 @@ method getRegistrationCode*(this: RegistrationConfiguration): string {.base, dis
 when defined(jStaticCheck):
     proc jStaticCheckRegistrationConfiguration() {.used.} =
         discard RegistrationConfiguration.getInstance()
+        discard RegistrationConfiguration.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitRegistrationConfiguration*() =
         discard RegistrationConfiguration.SINGLETON
 
 

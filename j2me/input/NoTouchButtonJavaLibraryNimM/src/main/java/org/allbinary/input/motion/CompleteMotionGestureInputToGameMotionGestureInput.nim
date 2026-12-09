@@ -33,10 +33,17 @@ export PreLogUtilModule
 
 var CompleteMotionGestureInputToGameMotionGestureInput_instanceValue: CompleteMotionGestureInputToGameMotionGestureInput
 var CompleteMotionGestureInputToGameMotionGestureInput_instanceSet = false
+var CompleteMotionGestureInputToGameMotionGestureInput_instanceFailed = false
 proc instance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput]): CompleteMotionGestureInputToGameMotionGestureInput =
     if not CompleteMotionGestureInputToGameMotionGestureInput_instanceSet:
         CompleteMotionGestureInputToGameMotionGestureInput_instanceSet = true
-        CompleteMotionGestureInputToGameMotionGestureInput_instanceValue = newCompleteMotionGestureInputToGameMotionGestureInput()
+        try:
+            CompleteMotionGestureInputToGameMotionGestureInput_instanceValue = newCompleteMotionGestureInputToGameMotionGestureInput()
+        except JException:
+            CompleteMotionGestureInputToGameMotionGestureInput_instanceFailed = true
+            raise
+    elif CompleteMotionGestureInputToGameMotionGestureInput_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CompleteMotionGestureInputToGameMotionGestureInput")
     CompleteMotionGestureInputToGameMotionGestureInput_instanceValue
 
 
@@ -61,6 +68,11 @@ method init*(this: CompleteMotionGestureInputToGameMotionGestureInput) {.base.} 
 when defined(jStaticCheck):
     proc jStaticCheckCompleteMotionGestureInputToGameMotionGestureInput() {.used.} =
         discard CompleteMotionGestureInputToGameMotionGestureInput.getInstance()
+        discard CompleteMotionGestureInputToGameMotionGestureInput.instance
+
+
+when defined(jClinits):
+    proc jclinitCompleteMotionGestureInputToGameMotionGestureInput*() =
         discard CompleteMotionGestureInputToGameMotionGestureInput.instance
 
 

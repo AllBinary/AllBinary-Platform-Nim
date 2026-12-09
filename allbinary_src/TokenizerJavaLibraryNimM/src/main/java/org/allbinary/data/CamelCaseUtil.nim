@@ -43,10 +43,17 @@ export BasicArrayListDModule
 
 var CamelCaseUtil_instanceValue: CamelCaseUtil
 var CamelCaseUtil_instanceSet = false
+var CamelCaseUtil_instanceFailed = false
 proc instance*(t: typedesc[CamelCaseUtil]): CamelCaseUtil =
     if not CamelCaseUtil_instanceSet:
         CamelCaseUtil_instanceSet = true
-        CamelCaseUtil_instanceValue = newCamelCaseUtil()
+        try:
+            CamelCaseUtil_instanceValue = newCamelCaseUtil()
+        except JException:
+            CamelCaseUtil_instanceFailed = true
+            raise
+    elif CamelCaseUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CamelCaseUtil")
     CamelCaseUtil_instanceValue
 
 
@@ -85,6 +92,11 @@ method getAsCamelCase*(this: CamelCaseUtil, string: string, stringBuilder: Strin
 when defined(jStaticCheck):
     proc jStaticCheckCamelCaseUtil() {.used.} =
         discard CamelCaseUtil.getInstance()
+        discard CamelCaseUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCamelCaseUtil*() =
         discard CamelCaseUtil.instance
 
 

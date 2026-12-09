@@ -28,18 +28,32 @@ proc newNullImage*(): NullImage
 
 var NullImage_NULL_IMAGE_ARRAYValue: JArray[Image]
 var NullImage_NULL_IMAGE_ARRAYSet = false
+var NullImage_NULL_IMAGE_ARRAYFailed = false
 proc NULL_IMAGE_ARRAY*(t: typedesc[NullImage]): JArray[Image] =
     if not NullImage_NULL_IMAGE_ARRAYSet:
         NullImage_NULL_IMAGE_ARRAYSet = true
-        NullImage_NULL_IMAGE_ARRAYValue = newJArray[Image](0, default(Image))
+        try:
+            NullImage_NULL_IMAGE_ARRAYValue = newJArray[Image](0, default(Image))
+        except JException:
+            NullImage_NULL_IMAGE_ARRAYFailed = true
+            raise
+    elif NullImage_NULL_IMAGE_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullImage")
     NullImage_NULL_IMAGE_ARRAYValue
 
 var NullImage_NULL_IMAGEStaticValue: Image
 var NullImage_NULL_IMAGEStaticSet = false
+var NullImage_NULL_IMAGEStaticFailed = false
 proc NULL_IMAGEStatic*(t: typedesc[NullImage]): Image =
     if not NullImage_NULL_IMAGEStaticSet:
         NullImage_NULL_IMAGEStaticSet = true
-        NullImage_NULL_IMAGEStaticValue = newImage()
+        try:
+            NullImage_NULL_IMAGEStaticValue = newImage()
+        except JException:
+            NullImage_NULL_IMAGEStaticFailed = true
+            raise
+    elif NullImage_NULL_IMAGEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullImage")
     NullImage_NULL_IMAGEStaticValue
 
 
@@ -52,6 +66,12 @@ proc newNullImage*(): NullImage =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullImage() {.used.} =
+        discard NullImage.NULL_IMAGE_ARRAY
+        discard NullImage.NULL_IMAGEStatic
+
+
+when defined(jClinits):
+    proc jclinitNullImage*() =
         discard NullImage.NULL_IMAGE_ARRAY
         discard NullImage.NULL_IMAGEStatic
 

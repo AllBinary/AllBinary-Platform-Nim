@@ -50,10 +50,17 @@ export CountedLayerInterfaceFactoryPartModule
 
 var MakeCountedPartsSingletonArrayFactory_instanceValue: MakeCountedPartsSingletonArrayFactory
 var MakeCountedPartsSingletonArrayFactory_instanceSet = false
+var MakeCountedPartsSingletonArrayFactory_instanceFailed = false
 proc instance*(t: typedesc[MakeCountedPartsSingletonArrayFactory]): MakeCountedPartsSingletonArrayFactory =
     if not MakeCountedPartsSingletonArrayFactory_instanceSet:
         MakeCountedPartsSingletonArrayFactory_instanceSet = true
-        MakeCountedPartsSingletonArrayFactory_instanceValue = newMakeCountedPartsSingletonArrayFactory()
+        try:
+            MakeCountedPartsSingletonArrayFactory_instanceValue = newMakeCountedPartsSingletonArrayFactory()
+        except JException:
+            MakeCountedPartsSingletonArrayFactory_instanceFailed = true
+            raise
+    elif MakeCountedPartsSingletonArrayFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MakeCountedPartsSingletonArrayFactory")
     MakeCountedPartsSingletonArrayFactory_instanceValue
 
 
@@ -108,6 +115,11 @@ method getUpdated*(this: MakeCountedPartsSingletonArrayFactory, partInterfaceArr
 when defined(jStaticCheck):
     proc jStaticCheckMakeCountedPartsSingletonArrayFactory() {.used.} =
         discard MakeCountedPartsSingletonArrayFactory.getInstance()
+        discard MakeCountedPartsSingletonArrayFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitMakeCountedPartsSingletonArrayFactory*() =
         discard MakeCountedPartsSingletonArrayFactory.instance
 
 

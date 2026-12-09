@@ -31,18 +31,32 @@ method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discar
 
 var ExceptionUtil_instanceValue: ExceptionUtil
 var ExceptionUtil_instanceSet = false
+var ExceptionUtil_instanceFailed = false
 proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
     if not ExceptionUtil_instanceSet:
         ExceptionUtil_instanceSet = true
-        ExceptionUtil_instanceValue = newExceptionUtil()
+        try:
+            ExceptionUtil_instanceValue = newExceptionUtil()
+        except JException:
+            ExceptionUtil_instanceFailed = true
+            raise
+    elif ExceptionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ExceptionUtil")
     ExceptionUtil_instanceValue
 
 var ExceptionUtil_PRETEND_EXCEPTIONValue: JException
 var ExceptionUtil_PRETEND_EXCEPTIONSet = false
+var ExceptionUtil_PRETEND_EXCEPTIONFailed = false
 proc PRETEND_EXCEPTION*(t: typedesc[ExceptionUtil]): JException =
     if not ExceptionUtil_PRETEND_EXCEPTIONSet:
         ExceptionUtil_PRETEND_EXCEPTIONSet = true
-        ExceptionUtil_PRETEND_EXCEPTIONValue = newJException("Exception", "Not Really An Exception")
+        try:
+            ExceptionUtil_PRETEND_EXCEPTIONValue = newJException("Exception", "Not Really An Exception")
+        except JException:
+            ExceptionUtil_PRETEND_EXCEPTIONFailed = true
+            raise
+    elif ExceptionUtil_PRETEND_EXCEPTIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ExceptionUtil")
     ExceptionUtil_PRETEND_EXCEPTIONValue
 
 
@@ -69,6 +83,12 @@ method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discar
 when defined(jStaticCheck):
     proc jStaticCheckExceptionUtil() {.used.} =
         discard ExceptionUtil.getInstance()
+        discard ExceptionUtil.instance
+        discard ExceptionUtil.PRETEND_EXCEPTION
+
+
+when defined(jClinits):
+    proc jclinitExceptionUtil*() =
         discard ExceptionUtil.instance
         discard ExceptionUtil.PRETEND_EXCEPTION
 

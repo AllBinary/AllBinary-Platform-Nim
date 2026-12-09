@@ -45,10 +45,17 @@ proc main*(t: typedesc[WeblisketFinder], args: JArray[string])
 
 var WeblisketFinder_KEYValue: string
 var WeblisketFinder_KEYSet = false
+var WeblisketFinder_KEYFailed = false
 proc KEY*(t: typedesc[WeblisketFinder]): string =
     if not WeblisketFinder_KEYSet:
         WeblisketFinder_KEYSet = true
-        WeblisketFinder_KEYValue = "installerdata.dat"
+        try:
+            WeblisketFinder_KEYValue = "installerdata.dat"
+        except JException:
+            WeblisketFinder_KEYFailed = true
+            raise
+    elif WeblisketFinder_KEYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeblisketFinder")
     WeblisketFinder_KEYValue
 
 import org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory as LogConfigTypeFactoryModule
@@ -60,10 +67,17 @@ export StringUtilModule
 
 var WeblisketFinder_instanceValue: WeblisketFinder
 var WeblisketFinder_instanceSet = false
+var WeblisketFinder_instanceFailed = false
 proc instance*(t: typedesc[WeblisketFinder]): WeblisketFinder =
     if not WeblisketFinder_instanceSet:
         WeblisketFinder_instanceSet = true
-        WeblisketFinder_instanceValue = newWeblisketFinder()
+        try:
+            WeblisketFinder_instanceValue = newWeblisketFinder()
+        except JException:
+            WeblisketFinder_instanceFailed = true
+            raise
+    elif WeblisketFinder_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeblisketFinder")
     WeblisketFinder_instanceValue
 
 
@@ -118,6 +132,11 @@ when defined(jStaticCheck):
     proc jStaticCheckWeblisketFinder() {.used.} =
         discard WeblisketFinder.getInstance()
         WeblisketFinder.main(default(JArray[string]))
+        discard WeblisketFinder.instance
+
+
+when defined(jClinits):
+    proc jclinitWeblisketFinder*() =
         discard WeblisketFinder.instance
 
 

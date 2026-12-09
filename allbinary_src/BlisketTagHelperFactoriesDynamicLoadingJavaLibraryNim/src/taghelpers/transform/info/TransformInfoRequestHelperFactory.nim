@@ -31,18 +31,32 @@ method getInstance*(this: TransformInfoRequestHelperFactory, hashMap: HashMap, p
 
 var TransformInfoRequestHelperFactory_CLASSNAMEValue: string
 var TransformInfoRequestHelperFactory_CLASSNAMESet = false
+var TransformInfoRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[TransformInfoRequestHelperFactory]): string =
     if not TransformInfoRequestHelperFactory_CLASSNAMESet:
         TransformInfoRequestHelperFactory_CLASSNAMESet = true
-        TransformInfoRequestHelperFactory_CLASSNAMEValue = "taghelpers.transform.info.TransformInfoRequestHelper"
+        try:
+            TransformInfoRequestHelperFactory_CLASSNAMEValue = "taghelpers.transform.info.TransformInfoRequestHelper"
+        except JException:
+            TransformInfoRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif TransformInfoRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoRequestHelperFactory")
     TransformInfoRequestHelperFactory_CLASSNAMEValue
 
 var TransformInfoRequestHelperFactory_FACTORYNAMEValue: string
 var TransformInfoRequestHelperFactory_FACTORYNAMESet = false
+var TransformInfoRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[TransformInfoRequestHelperFactory]): string =
     if not TransformInfoRequestHelperFactory_FACTORYNAMESet:
         TransformInfoRequestHelperFactory_FACTORYNAMESet = true
-        TransformInfoRequestHelperFactory_FACTORYNAMEValue = "TransformInfoRequestHelperFactory"
+        try:
+            TransformInfoRequestHelperFactory_FACTORYNAMEValue = "TransformInfoRequestHelperFactory"
+        except JException:
+            TransformInfoRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif TransformInfoRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoRequestHelperFactory")
     TransformInfoRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

@@ -20,10 +20,17 @@ method howManyLeft*(this: BasicGameInfoFactory): int32 {.base, discardable.}
 
 var BasicGameInfoFactory_SINGLETONValue: BasicGameInfoFactory
 var BasicGameInfoFactory_SINGLETONSet = false
+var BasicGameInfoFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[BasicGameInfoFactory]): BasicGameInfoFactory =
     if not BasicGameInfoFactory_SINGLETONSet:
         BasicGameInfoFactory_SINGLETONSet = true
-        BasicGameInfoFactory_SINGLETONValue = newBasicGameInfoFactory()
+        try:
+            BasicGameInfoFactory_SINGLETONValue = newBasicGameInfoFactory()
+        except JException:
+            BasicGameInfoFactory_SINGLETONFailed = true
+            raise
+    elif BasicGameInfoFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGameInfoFactory")
     BasicGameInfoFactory_SINGLETONValue
 
 
@@ -62,6 +69,11 @@ method howManyLeft*(this: BasicGameInfoFactory): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckBasicGameInfoFactory() {.used.} =
         discard BasicGameInfoFactory.getInstance()
+        discard BasicGameInfoFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitBasicGameInfoFactory*() =
         discard BasicGameInfoFactory.SINGLETON
 
 

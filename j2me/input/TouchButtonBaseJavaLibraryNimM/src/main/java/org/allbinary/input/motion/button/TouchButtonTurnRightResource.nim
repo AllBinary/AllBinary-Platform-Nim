@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonTurnRightResource]): TouchButtonResourc
 
 var TouchButtonTurnRightResource_instanceValue: TouchButtonResource
 var TouchButtonTurnRightResource_instanceSet = false
+var TouchButtonTurnRightResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonTurnRightResource]): TouchButtonResource =
     if not TouchButtonTurnRightResource_instanceSet:
         TouchButtonTurnRightResource_instanceSet = true
-        TouchButtonTurnRightResource_instanceValue = newTouchButtonTurnRightResource()
+        try:
+            TouchButtonTurnRightResource_instanceValue = newTouchButtonTurnRightResource()
+        except JException:
+            TouchButtonTurnRightResource_instanceFailed = true
+            raise
+    elif TouchButtonTurnRightResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonTurnRightResource")
     TouchButtonTurnRightResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonTurnRightResource*(): TouchButtonTurnRightResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonTurnRightResource() {.used.} =
         discard TouchButtonTurnRightResource.getInstance()
+        discard TouchButtonTurnRightResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonTurnRightResource*() =
         discard TouchButtonTurnRightResource.instance
 
 

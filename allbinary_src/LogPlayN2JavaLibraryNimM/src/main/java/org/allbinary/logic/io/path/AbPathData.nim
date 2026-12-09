@@ -43,10 +43,17 @@ export CommonSepsModule
 
 var AbPathData_instanceValue: AbPathData
 var AbPathData_instanceSet = false
+var AbPathData_instanceFailed = false
 proc instance*(t: typedesc[AbPathData]): AbPathData =
     if not AbPathData_instanceSet:
         AbPathData_instanceSet = true
-        AbPathData_instanceValue = newAbPathData()
+        try:
+            AbPathData_instanceValue = newAbPathData()
+        except JException:
+            AbPathData_instanceFailed = true
+            raise
+    elif AbPathData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbPathData")
     AbPathData_instanceValue
 
 
@@ -119,6 +126,11 @@ method removeNameFromPath*(this: AbPathData, path: string): string {.base, disca
 when defined(jStaticCheck):
     proc jStaticCheckAbPathData() {.used.} =
         discard AbPathData.getInstance()
+        discard AbPathData.instance
+
+
+when defined(jClinits):
+    proc jclinitAbPathData*() =
         discard AbPathData.instance
 
 

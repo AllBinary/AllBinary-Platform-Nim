@@ -71,10 +71,17 @@ export StringMakerModule
 
 var InitializerData_instanceValue: InitializerData
 var InitializerData_instanceSet = false
+var InitializerData_instanceFailed = false
 proc instance*(t: typedesc[InitializerData]): InitializerData =
     if not InitializerData_instanceSet:
         InitializerData_instanceSet = true
-        InitializerData_instanceValue = newInitializerData()
+        try:
+            InitializerData_instanceValue = newInitializerData()
+        except JException:
+            InitializerData_instanceFailed = true
+            raise
+    elif InitializerData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializerData")
     InitializerData_instanceValue
 
 
@@ -149,6 +156,11 @@ method getJdbcDriverSolutionInfo*(this: InitializerData): string {.base, discard
 when defined(jStaticCheck):
     proc jStaticCheckInitializerData() {.used.} =
         discard InitializerData.getInstance()
+        discard InitializerData.instance
+
+
+when defined(jClinits):
+    proc jclinitInitializerData*() =
         discard InitializerData.instance
 
 

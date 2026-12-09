@@ -66,10 +66,17 @@ method completedTask*(this: ThreadPool, task: Runnable) {.base.}
 
 var ThreadPool_NORMAL_PRIORITYValue: int32
 var ThreadPool_NORMAL_PRIORITYSet = false
+var ThreadPool_NORMAL_PRIORITYFailed = false
 proc NORMAL_PRIORITY*(t: typedesc[ThreadPool]): int32 =
     if not ThreadPool_NORMAL_PRIORITYSet:
         ThreadPool_NORMAL_PRIORITYSet = true
-        ThreadPool_NORMAL_PRIORITYValue = 5
+        try:
+            ThreadPool_NORMAL_PRIORITYValue = 5
+        except JException:
+            ThreadPool_NORMAL_PRIORITYFailed = true
+            raise
+    elif ThreadPool_NORMAL_PRIORITYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadPool")
     ThreadPool_NORMAL_PRIORITYValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

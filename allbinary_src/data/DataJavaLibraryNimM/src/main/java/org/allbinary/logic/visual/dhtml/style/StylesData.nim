@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[StylesData]): StylesData {.discardable.}
 
 var StylesData_instanceValue: StylesData
 var StylesData_instanceSet = false
+var StylesData_instanceFailed = false
 proc instance*(t: typedesc[StylesData]): StylesData =
     if not StylesData_instanceSet:
         StylesData_instanceSet = true
-        StylesData_instanceValue = newStylesData()
+        try:
+            StylesData_instanceValue = newStylesData()
+        except JException:
+            StylesData_instanceFailed = true
+            raise
+    elif StylesData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StylesData")
     StylesData_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newStylesData*(): StylesData =
 when defined(jStaticCheck):
     proc jStaticCheckStylesData() {.used.} =
         discard StylesData.getInstance()
+        discard StylesData.instance
+
+
+when defined(jClinits):
+    proc jclinitStylesData*() =
         discard StylesData.instance
 
 

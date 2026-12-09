@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPosit
 
 var NullDropCellPositionGenerator_instanceValue: NullDropCellPositionGenerator
 var NullDropCellPositionGenerator_instanceSet = false
+var NullDropCellPositionGenerator_instanceFailed = false
 proc instance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator =
     if not NullDropCellPositionGenerator_instanceSet:
         NullDropCellPositionGenerator_instanceSet = true
-        NullDropCellPositionGenerator_instanceValue = newNullDropCellPositionGenerator()
+        try:
+            NullDropCellPositionGenerator_instanceValue = newNullDropCellPositionGenerator()
+        except JException:
+            NullDropCellPositionGenerator_instanceFailed = true
+            raise
+    elif NullDropCellPositionGenerator_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullDropCellPositionGenerator")
     NullDropCellPositionGenerator_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPosit
 when defined(jStaticCheck):
     proc jStaticCheckNullDropCellPositionGenerator() {.used.} =
         discard NullDropCellPositionGenerator.getInstance()
+        discard NullDropCellPositionGenerator.instance
+
+
+when defined(jClinits):
+    proc jclinitNullDropCellPositionGenerator*() =
         discard NullDropCellPositionGenerator.instance
 
 

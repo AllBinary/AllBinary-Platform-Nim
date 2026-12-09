@@ -41,10 +41,17 @@ export BasicArrayListUtilModule
 
 var NoMenuInputProcessor_SINGLETONValue: NoMenuInputProcessor
 var NoMenuInputProcessor_SINGLETONSet = false
+var NoMenuInputProcessor_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NoMenuInputProcessor]): NoMenuInputProcessor =
     if not NoMenuInputProcessor_SINGLETONSet:
         NoMenuInputProcessor_SINGLETONSet = true
-        NoMenuInputProcessor_SINGLETONValue = newNoMenuInputProcessor()
+        try:
+            NoMenuInputProcessor_SINGLETONValue = newNoMenuInputProcessor()
+        except JException:
+            NoMenuInputProcessor_SINGLETONFailed = true
+            raise
+    elif NoMenuInputProcessor_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoMenuInputProcessor")
     NoMenuInputProcessor_SINGLETONValue
 
 
@@ -70,6 +77,11 @@ method onMotionGestureEvent*(this: NoMenuInputProcessor, motionGestureEvent: Mot
 when defined(jStaticCheck):
     proc jStaticCheckNoMenuInputProcessor() {.used.} =
         discard NoMenuInputProcessor.getInstance()
+        discard NoMenuInputProcessor.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNoMenuInputProcessor*() =
         discard NoMenuInputProcessor.SINGLETON
 
 

@@ -26,10 +26,17 @@ proc initPaymentTransactionData*(this: PaymentTransactionData)
 
 var PaymentTransactionData_NAMEValue: string
 var PaymentTransactionData_NAMESet = false
+var PaymentTransactionData_NAMEFailed = false
 proc NAME*(t: typedesc[PaymentTransactionData]): string =
     if not PaymentTransactionData_NAMESet:
         PaymentTransactionData_NAMESet = true
-        PaymentTransactionData_NAMEValue = "PAYMENTTRANSACTION_NAME"
+        try:
+            PaymentTransactionData_NAMEValue = "PAYMENTTRANSACTION_NAME"
+        except JException:
+            PaymentTransactionData_NAMEFailed = true
+            raise
+    elif PaymentTransactionData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentTransactionData")
     PaymentTransactionData_NAMEValue
 proc `NAME=`*(t: typedesc[PaymentTransactionData], value: string) =
     PaymentTransactionData_NAMESet = true

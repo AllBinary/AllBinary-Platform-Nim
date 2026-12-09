@@ -69,10 +69,17 @@ export BasicArrayListDModule
 
 var SimpleFileUtil_instanceValue: SimpleFileUtil
 var SimpleFileUtil_instanceSet = false
+var SimpleFileUtil_instanceFailed = false
 proc instance*(t: typedesc[SimpleFileUtil]): SimpleFileUtil =
     if not SimpleFileUtil_instanceSet:
         SimpleFileUtil_instanceSet = true
-        SimpleFileUtil_instanceValue = newSimpleFileUtil()
+        try:
+            SimpleFileUtil_instanceValue = newSimpleFileUtil()
+        except JException:
+            SimpleFileUtil_instanceFailed = true
+            raise
+    elif SimpleFileUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SimpleFileUtil")
     SimpleFileUtil_instanceValue
 
 
@@ -158,6 +165,11 @@ when defined(jStaticCheck):
         discard SimpleFileUtil.nullOutputStream()
         discard SimpleFileUtil.nullWriter()
         discard SimpleFileUtil.nullReader()
+        discard SimpleFileUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitSimpleFileUtil*() =
         discard SimpleFileUtil.instance
 
 

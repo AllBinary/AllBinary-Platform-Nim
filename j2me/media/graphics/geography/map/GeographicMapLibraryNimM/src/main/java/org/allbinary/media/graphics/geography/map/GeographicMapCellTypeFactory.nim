@@ -39,10 +39,17 @@ method isPath*(this: GeographicMapCellTypeFactory, cellType: GeographicMapCellTy
 
 var GeographicMapCellTypeFactory_instanceValue: GeographicMapCellTypeFactory
 var GeographicMapCellTypeFactory_instanceSet = false
+var GeographicMapCellTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellTypeFactory =
     if not GeographicMapCellTypeFactory_instanceSet:
         GeographicMapCellTypeFactory_instanceSet = true
-        GeographicMapCellTypeFactory_instanceValue = newGeographicMapCellTypeFactory()
+        try:
+            GeographicMapCellTypeFactory_instanceValue = newGeographicMapCellTypeFactory()
+        except JException:
+            GeographicMapCellTypeFactory_instanceFailed = true
+            raise
+    elif GeographicMapCellTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellTypeFactory")
     GeographicMapCellTypeFactory_instanceValue
 
 
@@ -83,6 +90,11 @@ method isPath*(this: GeographicMapCellTypeFactory, cellType: GeographicMapCellTy
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellTypeFactory() {.used.} =
         discard GeographicMapCellTypeFactory.getInstance()
+        discard GeographicMapCellTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellTypeFactory*() =
         discard GeographicMapCellTypeFactory.instance
 
 

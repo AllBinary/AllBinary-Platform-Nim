@@ -37,10 +37,17 @@ export DisplayInfoSingletonModule
 
 var CommonButtons_instanceValue: CommonButtons
 var CommonButtons_instanceSet = false
+var CommonButtons_instanceFailed = false
 proc instance*(t: typedesc[CommonButtons]): CommonButtons =
     if not CommonButtons_instanceSet:
         CommonButtons_instanceSet = true
-        CommonButtons_instanceValue = newCommonButtons()
+        try:
+            CommonButtons_instanceValue = newCommonButtons()
+        except JException:
+            CommonButtons_instanceFailed = true
+            raise
+    elif CommonButtons_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommonButtons")
     CommonButtons_instanceValue
 
 
@@ -78,6 +85,11 @@ proc newCommonButtons*(): CommonButtons =
 when defined(jStaticCheck):
     proc jStaticCheckCommonButtons() {.used.} =
         discard CommonButtons.getInstance()
+        discard CommonButtons.instance
+
+
+when defined(jClinits):
+    proc jclinitCommonButtons*() =
         discard CommonButtons.instance
 
 

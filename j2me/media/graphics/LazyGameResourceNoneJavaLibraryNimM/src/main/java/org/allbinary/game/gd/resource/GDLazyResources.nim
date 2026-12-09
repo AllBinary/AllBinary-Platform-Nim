@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.}
 
 var GDLazyResources_instanceValue: GDLazyResources
 var GDLazyResources_instanceSet = false
+var GDLazyResources_instanceFailed = false
 proc instance*(t: typedesc[GDLazyResources]): GDLazyResources =
     if not GDLazyResources_instanceSet:
         GDLazyResources_instanceSet = true
-        GDLazyResources_instanceValue = newGDLazyResources()
+        try:
+            GDLazyResources_instanceValue = newGDLazyResources()
+        except JException:
+            GDLazyResources_instanceFailed = true
+            raise
+    elif GDLazyResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GDLazyResources")
     GDLazyResources_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckGDLazyResources() {.used.} =
         discard GDLazyResources.getInstance()
+        discard GDLazyResources.instance
+
+
+when defined(jClinits):
+    proc jclinitGDLazyResources*() =
         discard GDLazyResources.instance
 
 

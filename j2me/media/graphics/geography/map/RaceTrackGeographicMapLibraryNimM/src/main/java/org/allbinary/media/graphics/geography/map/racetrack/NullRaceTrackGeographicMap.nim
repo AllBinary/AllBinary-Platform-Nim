@@ -66,10 +66,17 @@ method setRaceTrackData*(this: NullRaceTrackGeographicMap, raceTrackData: RaceTr
 
 var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue: NullRaceTrackGeographicMap
 var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticSet = false
+var NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticFailed = false
 proc NULL_RACE_TRACK_GEOGRAPHIC_MAPStatic*(t: typedesc[NullRaceTrackGeographicMap]): NullRaceTrackGeographicMap =
     if not NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticSet:
         NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticSet = true
-        NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue = newNullRaceTrackGeographicMap()
+        try:
+            NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue = newNullRaceTrackGeographicMap()
+        except JException:
+            NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticFailed = true
+            raise
+    elif NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRaceTrackGeographicMap")
     NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAPStaticValue
 
 
@@ -136,6 +143,11 @@ method setRaceTrackData*(this: NullRaceTrackGeographicMap, raceTrackData: RaceTr
 
 when defined(jStaticCheck):
     proc jStaticCheckNullRaceTrackGeographicMap() {.used.} =
+        discard NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAPStatic
+
+
+when defined(jClinits):
+    proc jclinitNullRaceTrackGeographicMap*() =
         discard NullRaceTrackGeographicMap.NULL_RACE_TRACK_GEOGRAPHIC_MAPStatic
 
 

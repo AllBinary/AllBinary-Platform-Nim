@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[AbPathUtil]): AbPathUtil {.discardable.}
 
 var AbPathUtil_instanceValue: AbPathUtil
 var AbPathUtil_instanceSet = false
+var AbPathUtil_instanceFailed = false
 proc instance*(t: typedesc[AbPathUtil]): AbPathUtil =
     if not AbPathUtil_instanceSet:
         AbPathUtil_instanceSet = true
-        AbPathUtil_instanceValue = newAbPathUtil()
+        try:
+            AbPathUtil_instanceValue = newAbPathUtil()
+        except JException:
+            AbPathUtil_instanceFailed = true
+            raise
+    elif AbPathUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbPathUtil")
     AbPathUtil_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[AbPathUtil]): AbPathUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAbPathUtil() {.used.} =
         discard AbPathUtil.getInstance()
+        discard AbPathUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAbPathUtil*() =
         discard AbPathUtil.instance
 
 

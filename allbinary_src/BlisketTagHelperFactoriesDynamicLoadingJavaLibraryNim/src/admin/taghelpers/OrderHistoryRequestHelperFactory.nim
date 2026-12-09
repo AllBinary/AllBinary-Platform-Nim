@@ -31,18 +31,32 @@ method getInstance*(this: OrderHistoryRequestHelperFactory, hashMap: HashMap, pa
 
 var OrderHistoryRequestHelperFactory_CLASSNAMEValue: string
 var OrderHistoryRequestHelperFactory_CLASSNAMESet = false
+var OrderHistoryRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[OrderHistoryRequestHelperFactory]): string =
     if not OrderHistoryRequestHelperFactory_CLASSNAMESet:
         OrderHistoryRequestHelperFactory_CLASSNAMESet = true
-        OrderHistoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.OrderHistoryRequestHelper"
+        try:
+            OrderHistoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.OrderHistoryRequestHelper"
+        except JException:
+            OrderHistoryRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif OrderHistoryRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderHistoryRequestHelperFactory")
     OrderHistoryRequestHelperFactory_CLASSNAMEValue
 
 var OrderHistoryRequestHelperFactory_FACTORYNAMEValue: string
 var OrderHistoryRequestHelperFactory_FACTORYNAMESet = false
+var OrderHistoryRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[OrderHistoryRequestHelperFactory]): string =
     if not OrderHistoryRequestHelperFactory_FACTORYNAMESet:
         OrderHistoryRequestHelperFactory_FACTORYNAMESet = true
-        OrderHistoryRequestHelperFactory_FACTORYNAMEValue = "OrderHistoryRequestHelperFactory"
+        try:
+            OrderHistoryRequestHelperFactory_FACTORYNAMEValue = "OrderHistoryRequestHelperFactory"
+        except JException:
+            OrderHistoryRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif OrderHistoryRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderHistoryRequestHelperFactory")
     OrderHistoryRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

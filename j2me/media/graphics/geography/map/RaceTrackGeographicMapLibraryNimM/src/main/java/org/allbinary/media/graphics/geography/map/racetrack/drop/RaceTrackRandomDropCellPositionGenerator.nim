@@ -61,10 +61,17 @@ export GeographicMapCellPositionModule
 
 var RaceTrackRandomDropCellPositionGenerator_SINGLETONValue: RaceTrackRandomDropCellPositionGenerator
 var RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = false
+var RaceTrackRandomDropCellPositionGenerator_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RaceTrackRandomDropCellPositionGenerator]): RaceTrackRandomDropCellPositionGenerator =
     if not RaceTrackRandomDropCellPositionGenerator_SINGLETONSet:
         RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = true
-        RaceTrackRandomDropCellPositionGenerator_SINGLETONValue = newRaceTrackRandomDropCellPositionGenerator()
+        try:
+            RaceTrackRandomDropCellPositionGenerator_SINGLETONValue = newRaceTrackRandomDropCellPositionGenerator()
+        except JException:
+            RaceTrackRandomDropCellPositionGenerator_SINGLETONFailed = true
+            raise
+    elif RaceTrackRandomDropCellPositionGenerator_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackRandomDropCellPositionGenerator")
     RaceTrackRandomDropCellPositionGenerator_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[RaceTrackRandomDropCellPositionGenerator], value: RaceTrackRandomDropCellPositionGenerator) =
     RaceTrackRandomDropCellPositionGenerator_SINGLETONSet = true
@@ -117,6 +124,11 @@ method drop*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryLayerManag
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackRandomDropCellPositionGenerator() {.used.} =
         discard RaceTrackRandomDropCellPositionGenerator.getInstance()
+        discard RaceTrackRandomDropCellPositionGenerator.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackRandomDropCellPositionGenerator*() =
         discard RaceTrackRandomDropCellPositionGenerator.SINGLETON
 
 

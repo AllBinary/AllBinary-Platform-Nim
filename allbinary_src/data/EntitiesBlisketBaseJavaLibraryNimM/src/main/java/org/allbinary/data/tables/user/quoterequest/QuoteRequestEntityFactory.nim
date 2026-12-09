@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var QuoteRequestEntityFactory_instanceValue: QuoteRequestEntityFactory
 var QuoteRequestEntityFactory_instanceSet = false
+var QuoteRequestEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[QuoteRequestEntityFactory]): QuoteRequestEntityFactory =
     if not QuoteRequestEntityFactory_instanceSet:
         QuoteRequestEntityFactory_instanceSet = true
-        QuoteRequestEntityFactory_instanceValue = newQuoteRequestEntityFactory()
+        try:
+            QuoteRequestEntityFactory_instanceValue = newQuoteRequestEntityFactory()
+        except JException:
+            QuoteRequestEntityFactory_instanceFailed = true
+            raise
+    elif QuoteRequestEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class QuoteRequestEntityFactory")
     QuoteRequestEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getQuoteRequestEntityInstance*(this: QuoteRequestEntityFactory): QuoteReq
 when defined(jStaticCheck):
     proc jStaticCheckQuoteRequestEntityFactory() {.used.} =
         discard QuoteRequestEntityFactory.getInstance()
+        discard QuoteRequestEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitQuoteRequestEntityFactory*() =
         discard QuoteRequestEntityFactory.instance
 
 

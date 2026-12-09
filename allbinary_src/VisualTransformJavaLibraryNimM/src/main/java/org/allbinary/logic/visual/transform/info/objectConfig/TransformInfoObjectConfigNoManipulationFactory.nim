@@ -52,10 +52,17 @@ export TransformInfoObjectConfigModule
 
 var TransformInfoObjectConfigNoManipulationFactory_instanceValue: TransformInfoObjectConfigNoManipulationFactory
 var TransformInfoObjectConfigNoManipulationFactory_instanceSet = false
+var TransformInfoObjectConfigNoManipulationFactory_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoObjectConfigNoManipulationFactory]): TransformInfoObjectConfigNoManipulationFactory =
     if not TransformInfoObjectConfigNoManipulationFactory_instanceSet:
         TransformInfoObjectConfigNoManipulationFactory_instanceSet = true
-        TransformInfoObjectConfigNoManipulationFactory_instanceValue = newTransformInfoObjectConfigNoManipulationFactory()
+        try:
+            TransformInfoObjectConfigNoManipulationFactory_instanceValue = newTransformInfoObjectConfigNoManipulationFactory()
+        except JException:
+            TransformInfoObjectConfigNoManipulationFactory_instanceFailed = true
+            raise
+    elif TransformInfoObjectConfigNoManipulationFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoObjectConfigNoManipulationFactory")
     TransformInfoObjectConfigNoManipulationFactory_instanceValue
 
 
@@ -90,6 +97,11 @@ method getInstance*(this: TransformInfoObjectConfigNoManipulationFactory, transf
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoObjectConfigNoManipulationFactory() {.used.} =
         discard TransformInfoObjectConfigNoManipulationFactory.getInstance()
+        discard TransformInfoObjectConfigNoManipulationFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoObjectConfigNoManipulationFactory*() =
         discard TransformInfoObjectConfigNoManipulationFactory.instance
 
 

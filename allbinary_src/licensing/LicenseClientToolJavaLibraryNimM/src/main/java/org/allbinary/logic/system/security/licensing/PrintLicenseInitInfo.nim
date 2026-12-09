@@ -33,10 +33,17 @@ proc main*(t: typedesc[PrintLicenseInitInfo], args: JArray[string])
 
 var PrintLicenseInitInfo_PATHValue: string
 var PrintLicenseInitInfo_PATHSet = false
+var PrintLicenseInitInfo_PATHFailed = false
 proc PATH*(t: typedesc[PrintLicenseInitInfo]): string =
     if not PrintLicenseInitInfo_PATHSet:
         PrintLicenseInitInfo_PATHSet = true
-        PrintLicenseInitInfo_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        try:
+            PrintLicenseInitInfo_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        except JException:
+            PrintLicenseInitInfo_PATHFailed = true
+            raise
+    elif PrintLicenseInitInfo_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PrintLicenseInitInfo")
     PrintLicenseInitInfo_PATHValue
 
 import org/allbinary/business/init/LicenseInitInfoUtil as LicenseInitInfoUtilModule

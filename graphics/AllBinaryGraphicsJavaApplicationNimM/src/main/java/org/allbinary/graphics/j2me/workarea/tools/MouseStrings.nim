@@ -39,10 +39,17 @@ export CommonSepsModule
 
 var MouseStrings_instanceValue: MouseStrings
 var MouseStrings_instanceSet = false
+var MouseStrings_instanceFailed = false
 proc instance*(t: typedesc[MouseStrings]): MouseStrings =
     if not MouseStrings_instanceSet:
         MouseStrings_instanceSet = true
-        MouseStrings_instanceValue = newMouseStrings()
+        try:
+            MouseStrings_instanceValue = newMouseStrings()
+        except JException:
+            MouseStrings_instanceFailed = true
+            raise
+    elif MouseStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MouseStrings")
     MouseStrings_instanceValue
 
 
@@ -73,6 +80,11 @@ proc getInstance*(t: typedesc[MouseStrings]): MouseStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckMouseStrings() {.used.} =
         discard MouseStrings.getInstance()
+        discard MouseStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitMouseStrings*() =
         discard MouseStrings.instance
 
 

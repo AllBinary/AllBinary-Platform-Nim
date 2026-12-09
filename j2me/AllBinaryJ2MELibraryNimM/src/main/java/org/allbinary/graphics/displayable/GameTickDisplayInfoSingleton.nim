@@ -39,10 +39,17 @@ method getLastHalfHeight*(this: GameTickDisplayInfoSingleton): int32 {.base, dis
 
 var GameTickDisplayInfoSingleton_instanceValue: GameTickDisplayInfoSingleton
 var GameTickDisplayInfoSingleton_instanceSet = false
+var GameTickDisplayInfoSingleton_instanceFailed = false
 proc instance*(t: typedesc[GameTickDisplayInfoSingleton]): GameTickDisplayInfoSingleton =
     if not GameTickDisplayInfoSingleton_instanceSet:
         GameTickDisplayInfoSingleton_instanceSet = true
-        GameTickDisplayInfoSingleton_instanceValue = newGameTickDisplayInfoSingleton()
+        try:
+            GameTickDisplayInfoSingleton_instanceValue = newGameTickDisplayInfoSingleton()
+        except JException:
+            GameTickDisplayInfoSingleton_instanceFailed = true
+            raise
+    elif GameTickDisplayInfoSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameTickDisplayInfoSingleton")
     GameTickDisplayInfoSingleton_instanceValue
 
 
@@ -86,6 +93,11 @@ method getLastHalfHeight*(this: GameTickDisplayInfoSingleton): int32 {.base, dis
 when defined(jStaticCheck):
     proc jStaticCheckGameTickDisplayInfoSingleton() {.used.} =
         discard GameTickDisplayInfoSingleton.getInstance()
+        discard GameTickDisplayInfoSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitGameTickDisplayInfoSingleton*() =
         discard GameTickDisplayInfoSingleton.instance
 
 

@@ -54,10 +54,17 @@ export PaymentProcessorInterfaceFactoryInterfaceModule
 
 var PaymentProcessorInterfaceFactory_instanceValue: PaymentProcessorInterfaceFactory
 var PaymentProcessorInterfaceFactory_instanceSet = false
+var PaymentProcessorInterfaceFactory_instanceFailed = false
 proc instance*(t: typedesc[PaymentProcessorInterfaceFactory]): PaymentProcessorInterfaceFactory =
     if not PaymentProcessorInterfaceFactory_instanceSet:
         PaymentProcessorInterfaceFactory_instanceSet = true
-        PaymentProcessorInterfaceFactory_instanceValue = newPaymentProcessorInterfaceFactory()
+        try:
+            PaymentProcessorInterfaceFactory_instanceValue = newPaymentProcessorInterfaceFactory()
+        except JException:
+            PaymentProcessorInterfaceFactory_instanceFailed = true
+            raise
+    elif PaymentProcessorInterfaceFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentProcessorInterfaceFactory")
     PaymentProcessorInterfaceFactory_instanceValue
 
 
@@ -96,6 +103,11 @@ method getInstance*(this: PaymentProcessorInterfaceFactory, transformInfoInterfa
 when defined(jStaticCheck):
     proc jStaticCheckPaymentProcessorInterfaceFactory() {.used.} =
         discard PaymentProcessorInterfaceFactory.getInstance()
+        discard PaymentProcessorInterfaceFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPaymentProcessorInterfaceFactory*() =
         discard PaymentProcessorInterfaceFactory.instance
 
 

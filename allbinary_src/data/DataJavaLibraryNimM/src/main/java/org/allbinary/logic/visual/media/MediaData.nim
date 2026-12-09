@@ -46,10 +46,17 @@ export MediaDataFactoryModule
 
 var MediaData_hashMapValue: HashMap
 var MediaData_hashMapSet = false
+var MediaData_hashMapFailed = false
 proc hashMap*(t: typedesc[MediaData]): HashMap =
     if not MediaData_hashMapSet:
         MediaData_hashMapSet = true
-        MediaData_hashMapValue = StdUtil.getInstance().createHashMap()
+        try:
+            MediaData_hashMapValue = StdUtil.getInstance().createHashMap()
+        except JException:
+            MediaData_hashMapFailed = true
+            raise
+    elif MediaData_hashMapFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MediaData")
     MediaData_hashMapValue
 proc `hashMap=`*(t: typedesc[MediaData], value: HashMap) =
     MediaData_hashMapSet = true
@@ -109,6 +116,11 @@ when defined(jStaticCheck):
         discard MediaData.get(default(string))
         discard MediaData.getDefault()
         discard MediaData.toHashMap()
+        discard MediaData.hashMap
+
+
+when defined(jClinits):
+    proc jclinitMediaData*() =
         discard MediaData.hashMap
 
 

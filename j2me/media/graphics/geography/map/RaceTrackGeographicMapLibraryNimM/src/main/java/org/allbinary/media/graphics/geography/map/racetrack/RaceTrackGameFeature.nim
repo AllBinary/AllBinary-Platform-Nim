@@ -29,18 +29,32 @@ proc initRaceTrackGameFeature*(this: RaceTrackGameFeature, name: string)
 
 var RaceTrackGameFeature_MINI_MAPValue: GameFeature
 var RaceTrackGameFeature_MINI_MAPSet = false
+var RaceTrackGameFeature_MINI_MAPFailed = false
 proc MINI_MAP*(t: typedesc[RaceTrackGameFeature]): GameFeature =
     if not RaceTrackGameFeature_MINI_MAPSet:
         RaceTrackGameFeature_MINI_MAPSet = true
-        RaceTrackGameFeature_MINI_MAPValue = newRaceTrackGameFeature("Mini Map")
+        try:
+            RaceTrackGameFeature_MINI_MAPValue = newRaceTrackGameFeature("Mini Map")
+        except JException:
+            RaceTrackGameFeature_MINI_MAPFailed = true
+            raise
+    elif RaceTrackGameFeature_MINI_MAPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackGameFeature")
     RaceTrackGameFeature_MINI_MAPValue
 
 var RaceTrackGameFeature_AUTO_FINISH_AIValue: GameFeature
 var RaceTrackGameFeature_AUTO_FINISH_AISet = false
+var RaceTrackGameFeature_AUTO_FINISH_AIFailed = false
 proc AUTO_FINISH_AI*(t: typedesc[RaceTrackGameFeature]): GameFeature =
     if not RaceTrackGameFeature_AUTO_FINISH_AISet:
         RaceTrackGameFeature_AUTO_FINISH_AISet = true
-        RaceTrackGameFeature_AUTO_FINISH_AIValue = newRaceTrackGameFeature("Auto Finish AI")
+        try:
+            RaceTrackGameFeature_AUTO_FINISH_AIValue = newRaceTrackGameFeature("Auto Finish AI")
+        except JException:
+            RaceTrackGameFeature_AUTO_FINISH_AIFailed = true
+            raise
+    elif RaceTrackGameFeature_AUTO_FINISH_AIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackGameFeature")
     RaceTrackGameFeature_AUTO_FINISH_AIValue
 
 
@@ -53,6 +67,12 @@ proc newRaceTrackGameFeature*(name: string): RaceTrackGameFeature =
 
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackGameFeature() {.used.} =
+        discard RaceTrackGameFeature.MINI_MAP
+        discard RaceTrackGameFeature.AUTO_FINISH_AI
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackGameFeature*() =
         discard RaceTrackGameFeature.MINI_MAP
         discard RaceTrackGameFeature.AUTO_FINISH_AI
 

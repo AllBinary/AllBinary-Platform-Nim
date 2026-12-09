@@ -45,10 +45,17 @@ export GameGraphicsResourceUtilModule
 
 var BasicGameResources_stringBufferValue: StringMaker
 var BasicGameResources_stringBufferSet = false
+var BasicGameResources_stringBufferFailed = false
 proc stringBuffer*(t: typedesc[BasicGameResources]): StringMaker =
     if not BasicGameResources_stringBufferSet:
         BasicGameResources_stringBufferSet = true
-        BasicGameResources_stringBufferValue = newStringMaker()
+        try:
+            BasicGameResources_stringBufferValue = newStringMaker()
+        except JException:
+            BasicGameResources_stringBufferFailed = true
+            raise
+    elif BasicGameResources_stringBufferFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGameResources")
     BasicGameResources_stringBufferValue
 
 
@@ -100,6 +107,11 @@ method getString*(this: BasicGameResources): string {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicGameResources() {.used.} =
+        discard BasicGameResources.stringBuffer
+
+
+when defined(jClinits):
+    proc jclinitBasicGameResources*() =
         discard BasicGameResources.stringBuffer
 
 

@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoH
 
 var WaypointInfoHudPaintableSingleton_instanceValue: WaypointInfoHudPaintable
 var WaypointInfoHudPaintableSingleton_instanceSet = false
+var WaypointInfoHudPaintableSingleton_instanceFailed = false
 proc instance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoHudPaintable =
     if not WaypointInfoHudPaintableSingleton_instanceSet:
         WaypointInfoHudPaintableSingleton_instanceSet = true
-        WaypointInfoHudPaintableSingleton_instanceValue = newWaypointInfoHudPaintable()
+        try:
+            WaypointInfoHudPaintableSingleton_instanceValue = newWaypointInfoHudPaintable()
+        except JException:
+            WaypointInfoHudPaintableSingleton_instanceFailed = true
+            raise
+    elif WaypointInfoHudPaintableSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointInfoHudPaintableSingleton")
     WaypointInfoHudPaintableSingleton_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoH
 when defined(jStaticCheck):
     proc jStaticCheckWaypointInfoHudPaintableSingleton() {.used.} =
         discard WaypointInfoHudPaintableSingleton.getInstance()
+        discard WaypointInfoHudPaintableSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitWaypointInfoHudPaintableSingleton*() =
         discard WaypointInfoHudPaintableSingleton.instance
 
 

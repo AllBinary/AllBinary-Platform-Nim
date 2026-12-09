@@ -39,10 +39,17 @@ export DemoGameMidletEventModule
 
 var DemoGameMidletEventHandler_gameKeyEventHandlerValue: DemoGameMidletEventHandler
 var DemoGameMidletEventHandler_gameKeyEventHandlerSet = false
+var DemoGameMidletEventHandler_gameKeyEventHandlerFailed = false
 proc gameKeyEventHandler*(t: typedesc[DemoGameMidletEventHandler]): DemoGameMidletEventHandler =
     if not DemoGameMidletEventHandler_gameKeyEventHandlerSet:
         DemoGameMidletEventHandler_gameKeyEventHandlerSet = true
-        DemoGameMidletEventHandler_gameKeyEventHandlerValue = newDemoGameMidletEventHandler()
+        try:
+            DemoGameMidletEventHandler_gameKeyEventHandlerValue = newDemoGameMidletEventHandler()
+        except JException:
+            DemoGameMidletEventHandler_gameKeyEventHandlerFailed = true
+            raise
+    elif DemoGameMidletEventHandler_gameKeyEventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoGameMidletEventHandler")
     DemoGameMidletEventHandler_gameKeyEventHandlerValue
 
 
@@ -65,6 +72,11 @@ method process*(this: DemoGameMidletEventHandler, eventObject: AllBinaryEventObj
 when defined(jStaticCheck):
     proc jStaticCheckDemoGameMidletEventHandler() {.used.} =
         discard DemoGameMidletEventHandler.getInstance()
+        discard DemoGameMidletEventHandler.gameKeyEventHandler
+
+
+when defined(jClinits):
+    proc jclinitDemoGameMidletEventHandler*() =
         discard DemoGameMidletEventHandler.gameKeyEventHandler
 
 

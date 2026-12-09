@@ -42,10 +42,17 @@ method getNext*(this: UniqueIdGenerator): string {.discardable.}
 
 var UniqueIdGenerator_EXTValue: string
 var UniqueIdGenerator_EXTSet = false
+var UniqueIdGenerator_EXTFailed = false
 proc EXT*(t: typedesc[UniqueIdGenerator]): string =
     if not UniqueIdGenerator_EXTSet:
         UniqueIdGenerator_EXTSet = true
-        UniqueIdGenerator_EXTValue = ".unq"
+        try:
+            UniqueIdGenerator_EXTValue = ".unq"
+        except JException:
+            UniqueIdGenerator_EXTFailed = true
+            raise
+    elif UniqueIdGenerator_EXTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UniqueIdGenerator")
     UniqueIdGenerator_EXTValue
 
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

@@ -44,26 +44,47 @@ method toString*(this: Health): string {.discardable.}
 
 var Health_NAMEValue: string
 var Health_NAMESet = false
+var Health_NAMEFailed = false
 proc NAME*(t: typedesc[Health]): string =
     if not Health_NAMESet:
         Health_NAMESet = true
-        Health_NAMEValue = "Health Resource"
+        try:
+            Health_NAMEValue = "Health Resource"
+        except JException:
+            Health_NAMEFailed = true
+            raise
+    elif Health_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Health")
     Health_NAMEValue
 
 var Health_HEALTH_LABELValue: string
 var Health_HEALTH_LABELSet = false
+var Health_HEALTH_LABELFailed = false
 proc HEALTH_LABELPrivate*(t: typedesc[Health]): string =
     if not Health_HEALTH_LABELSet:
         Health_HEALTH_LABELSet = true
-        Health_HEALTH_LABELValue = "Health: "
+        try:
+            Health_HEALTH_LABELValue = "Health: "
+        except JException:
+            Health_HEALTH_LABELFailed = true
+            raise
+    elif Health_HEALTH_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Health")
     Health_HEALTH_LABELValue
 
 var Health_MAX_HEALTH_LABELValue: string
 var Health_MAX_HEALTH_LABELSet = false
+var Health_MAX_HEALTH_LABELFailed = false
 proc MAX_HEALTH_LABELPrivate*(t: typedesc[Health]): string =
     if not Health_MAX_HEALTH_LABELSet:
         Health_MAX_HEALTH_LABELSet = true
-        Health_MAX_HEALTH_LABELValue = " Max: "
+        try:
+            Health_MAX_HEALTH_LABELValue = " Max: "
+        except JException:
+            Health_MAX_HEALTH_LABELFailed = true
+            raise
+    elif Health_MAX_HEALTH_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Health")
     Health_MAX_HEALTH_LABELValue
 
 import org/allbinary/logic/communication/log/ForcedLogUtil as ForcedLogUtilModule
@@ -77,10 +98,17 @@ export NullHealthListenerModule
 
 var Health_NULL_HEALTHValue: Health
 var Health_NULL_HEALTHSet = false
+var Health_NULL_HEALTHFailed = false
 proc NULL_HEALTH*(t: typedesc[Health]): Health =
     if not Health_NULL_HEALTHSet:
         Health_NULL_HEALTHSet = true
-        Health_NULL_HEALTHValue = newHealth(0)
+        try:
+            Health_NULL_HEALTHValue = newHealth(0)
+        except JException:
+            Health_NULL_HEALTHFailed = true
+            raise
+    elif Health_NULL_HEALTHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Health")
     Health_NULL_HEALTHValue
 
 
@@ -169,6 +197,11 @@ method toString*(this: Health): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckHealth() {.used.} =
+        discard Health.NULL_HEALTH
+
+
+when defined(jClinits):
+    proc jclinitHealth*() =
         discard Health.NULL_HEALTH
 
 

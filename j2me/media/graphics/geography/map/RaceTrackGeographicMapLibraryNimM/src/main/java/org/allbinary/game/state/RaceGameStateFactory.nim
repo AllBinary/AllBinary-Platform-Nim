@@ -36,10 +36,17 @@ export GameStateFactoryModule
 
 var RaceGameStateFactory_instanceValue: JObject
 var RaceGameStateFactory_instanceSet = false
+var RaceGameStateFactory_instanceFailed = false
 proc instance*(t: typedesc[RaceGameStateFactory]): JObject =
     if not RaceGameStateFactory_instanceSet:
         RaceGameStateFactory_instanceSet = true
-        RaceGameStateFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            RaceGameStateFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            RaceGameStateFactory_instanceFailed = true
+            raise
+    elif RaceGameStateFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceGameStateFactory")
     RaceGameStateFactory_instanceValue
 proc `instance=`*(t: typedesc[RaceGameStateFactory], value: JObject) =
     RaceGameStateFactory_instanceSet = true
@@ -68,6 +75,11 @@ proc getInstance*(t: typedesc[RaceGameStateFactory]): RaceGameStateFactory {.dis
 when defined(jStaticCheck):
     proc jStaticCheckRaceGameStateFactory() {.used.} =
         discard RaceGameStateFactory.getInstance()
+        discard RaceGameStateFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitRaceGameStateFactory*() =
         discard RaceGameStateFactory.instance
 
 

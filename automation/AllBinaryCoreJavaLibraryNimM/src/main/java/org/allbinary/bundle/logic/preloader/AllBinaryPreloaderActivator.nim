@@ -40,10 +40,17 @@ method stop*(this: AllBinaryPreloaderActivator, context: BundleContext) {.base.}
 
 var AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue: string
 var AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMESet = false
+var AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEFailed = false
 proc CRYPT_REGISTRY_NAMEPrivate*(t: typedesc[AllBinaryPreloaderActivator]): string =
     if not AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMESet:
         AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMESet = true
-        AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue = "bundle.abcs.logic.system.loader.CryptService"
+        try:
+            AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue = "bundle.abcs.logic.system.loader.CryptService"
+        except JException:
+            AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEFailed = true
+            raise
+    elif AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryPreloaderActivator")
     AllBinaryPreloaderActivator_CRYPT_REGISTRY_NAMEValue
 
 import org/osgi/framework/ServiceReference as ServiceReferenceModule
@@ -59,10 +66,17 @@ export ABHashtableModule
 
 var AllBinaryPreloaderActivator_contextValue: BundleContext
 var AllBinaryPreloaderActivator_contextSet = false
+var AllBinaryPreloaderActivator_contextFailed = false
 proc context*(t: typedesc[AllBinaryPreloaderActivator]): BundleContext =
     if not AllBinaryPreloaderActivator_contextSet:
         AllBinaryPreloaderActivator_contextSet = true
-        AllBinaryPreloaderActivator_contextValue = nil
+        try:
+            AllBinaryPreloaderActivator_contextValue = nil
+        except JException:
+            AllBinaryPreloaderActivator_contextFailed = true
+            raise
+    elif AllBinaryPreloaderActivator_contextFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryPreloaderActivator")
     AllBinaryPreloaderActivator_contextValue
 proc `context=`*(t: typedesc[AllBinaryPreloaderActivator], value: BundleContext) =
     AllBinaryPreloaderActivator_contextSet = true
@@ -110,6 +124,11 @@ method stop*(this: AllBinaryPreloaderActivator, context: BundleContext) {.base.}
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryPreloaderActivator() {.used.} =
         discard AllBinaryPreloaderActivator.getBundleContext()
+        discard AllBinaryPreloaderActivator.context
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryPreloaderActivator*() =
         discard AllBinaryPreloaderActivator.context
 
 

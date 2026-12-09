@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     ImageCreationUtil* = ref object of JObject
@@ -26,18 +26,25 @@ type
 proc newImageCreationUtil*(): ImageCreationUtil
 proc initImageCreationUtil*(this: ImageCreationUtil)
 proc getInstance*(t: typedesc[ImageCreationUtil]): ImageCreationUtil {.discardable.}
-method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): Image {.base, discardable.}
-method createImage*(this: ImageCreationUtil, width: int32, height: int32, maxScaleX: float32, maxScaleY: float32): Image {.base, discardable.}
+method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageCreationUtil, width: int32, height: int32, maxScaleX: float32, maxScaleY: float32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
 export GameFeatureImageCacheFactoryModule
 
 var ImageCreationUtil_instanceValue: ImageCreationUtil
 var ImageCreationUtil_instanceSet = false
+var ImageCreationUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCreationUtil]): ImageCreationUtil =
     if not ImageCreationUtil_instanceSet:
         ImageCreationUtil_instanceSet = true
-        ImageCreationUtil_instanceValue = newImageCreationUtil()
+        try:
+            ImageCreationUtil_instanceValue = newImageCreationUtil()
+        except JException:
+            ImageCreationUtil_instanceFailed = true
+            raise
+    elif ImageCreationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCreationUtil")
     ImageCreationUtil_instanceValue
 
 
@@ -52,17 +59,22 @@ proc newImageCreationUtil*(): ImageCreationUtil =
     result = ImageCreationUtil()
     initImageCreationUtil(result)
 
-method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): Image {.base, discardable.} =
-        let image: Image = GameFeatureImageCacheFactory.getInstance().get(jClassName(this), width, height)
+method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = GameFeatureImageCacheFactory.getInstance().get(jClassName(this), width, height)
         return image
 
-method createImage*(this: ImageCreationUtil, width: int32, height: int32, maxScaleX: float32, maxScaleY: float32): Image {.base, discardable.} =
-        let image: Image = GameFeatureImageCacheFactory.getInstance().get(jClassName(this), jToInt32(float64((float32(float32(width)) * maxScaleX))) +% 1, jToInt32(float64((float32(float32(height)) * maxScaleY))) +% 1)
+method createImage*(this: ImageCreationUtil, width: int32, height: int32, maxScaleX: float32, maxScaleY: float32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = GameFeatureImageCacheFactory.getInstance().get(jClassName(this), jToInt32(float64((float32(float32(width)) * maxScaleX))) +% 1, jToInt32(float64((float32(float32(height)) * maxScaleY))) +% 1)
         return image
 
 when defined(jStaticCheck):
     proc jStaticCheckImageCreationUtil() {.used.} =
         discard ImageCreationUtil.getInstance()
+        discard ImageCreationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCreationUtil*() =
         discard ImageCreationUtil.instance
 
 

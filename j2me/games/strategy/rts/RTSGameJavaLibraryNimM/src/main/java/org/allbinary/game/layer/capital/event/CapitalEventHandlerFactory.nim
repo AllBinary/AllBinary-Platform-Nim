@@ -32,10 +32,17 @@ proc removeAll*(t: typedesc[CapitalEventHandlerFactory])
 
 var CapitalEventHandlerFactory_capitalEventHandlerArrayValue: JArray[CapitalEventHandler]
 var CapitalEventHandlerFactory_capitalEventHandlerArraySet = false
+var CapitalEventHandlerFactory_capitalEventHandlerArrayFailed = false
 proc capitalEventHandlerArray*(t: typedesc[CapitalEventHandlerFactory]): JArray[CapitalEventHandler] =
     if not CapitalEventHandlerFactory_capitalEventHandlerArraySet:
         CapitalEventHandlerFactory_capitalEventHandlerArraySet = true
-        CapitalEventHandlerFactory_capitalEventHandlerArrayValue = newJArray[CapitalEventHandler](10, default(CapitalEventHandler))
+        try:
+            CapitalEventHandlerFactory_capitalEventHandlerArrayValue = newJArray[CapitalEventHandler](10, default(CapitalEventHandler))
+        except JException:
+            CapitalEventHandlerFactory_capitalEventHandlerArrayFailed = true
+            raise
+    elif CapitalEventHandlerFactory_capitalEventHandlerArrayFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CapitalEventHandlerFactory")
     CapitalEventHandlerFactory_capitalEventHandlerArrayValue
 
 
@@ -53,7 +60,8 @@ proc staticInitializerCapitalEventHandlerFactory() =
             while index >= 0:
                 defer: index = index -% 1
                 CapitalEventHandlerFactory.capitalEventHandlerArray[index] = newCapitalEventHandler()
-staticInitializerCapitalEventHandlerFactory()
+jStaticBlock("CapitalEventHandlerFactory"):
+    staticInitializerCapitalEventHandlerFactory()
 
 
 proc getInstance*(t: typedesc[CapitalEventHandlerFactory], groupInterface: Group): CapitalEventHandler {.discardable.} =
@@ -71,6 +79,11 @@ when defined(jStaticCheck):
     proc jStaticCheckCapitalEventHandlerFactory() {.used.} =
         discard CapitalEventHandlerFactory.getInstance(default(Group))
         CapitalEventHandlerFactory.removeAll()
+        discard CapitalEventHandlerFactory.capitalEventHandlerArray
+
+
+when defined(jClinits):
+    proc jclinitCapitalEventHandlerFactory*() =
         discard CapitalEventHandlerFactory.capitalEventHandlerArray
 
 

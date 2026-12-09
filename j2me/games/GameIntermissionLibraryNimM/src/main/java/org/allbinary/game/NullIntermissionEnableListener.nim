@@ -31,10 +31,17 @@ method notifyIntermission*(this: NullIntermissionEnableListener, enable: bool)
 
 var NullIntermissionEnableListener_SINGLETONValue: IntermissionEnableListenerInterface
 var NullIntermissionEnableListener_SINGLETONSet = false
+var NullIntermissionEnableListener_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NullIntermissionEnableListener]): IntermissionEnableListenerInterface =
     if not NullIntermissionEnableListener_SINGLETONSet:
         NullIntermissionEnableListener_SINGLETONSet = true
-        NullIntermissionEnableListener_SINGLETONValue = newNullIntermissionEnableListener()
+        try:
+            NullIntermissionEnableListener_SINGLETONValue = newNullIntermissionEnableListener()
+        except JException:
+            NullIntermissionEnableListener_SINGLETONFailed = true
+            raise
+    elif NullIntermissionEnableListener_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullIntermissionEnableListener")
     NullIntermissionEnableListener_SINGLETONValue
 
 
@@ -55,6 +62,11 @@ method notifyIntermission*(this: NullIntermissionEnableListener, enable: bool) =
 when defined(jStaticCheck):
     proc jStaticCheckNullIntermissionEnableListener() {.used.} =
         discard NullIntermissionEnableListener.getInstance()
+        discard NullIntermissionEnableListener.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNullIntermissionEnableListener*() =
         discard NullIntermissionEnableListener.SINGLETON
 
 

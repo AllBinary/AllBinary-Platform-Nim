@@ -34,10 +34,17 @@ method process*(this: AboutCommandProcessor, midletCommandListener: CommandListe
 
 var AboutCommandProcessor_instanceValue: AboutCommandProcessor
 var AboutCommandProcessor_instanceSet = false
+var AboutCommandProcessor_instanceFailed = false
 proc instance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor =
     if not AboutCommandProcessor_instanceSet:
         AboutCommandProcessor_instanceSet = true
-        AboutCommandProcessor_instanceValue = newAboutCommandProcessor()
+        try:
+            AboutCommandProcessor_instanceValue = newAboutCommandProcessor()
+        except JException:
+            AboutCommandProcessor_instanceFailed = true
+            raise
+    elif AboutCommandProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AboutCommandProcessor")
     AboutCommandProcessor_instanceValue
 
 
@@ -57,6 +64,11 @@ method process*(this: AboutCommandProcessor, midletCommandListener: CommandListe
 when defined(jStaticCheck):
     proc jStaticCheckAboutCommandProcessor() {.used.} =
         discard AboutCommandProcessor.getInstance()
+        discard AboutCommandProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitAboutCommandProcessor*() =
         discard AboutCommandProcessor.instance
 
 

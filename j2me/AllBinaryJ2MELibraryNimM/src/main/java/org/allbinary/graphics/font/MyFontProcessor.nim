@@ -34,10 +34,17 @@ method process*(this: MyFontProcessor, graphics: Graphics) {.base.}
 
 var MyFontProcessor_instanceValue: MyFontProcessor
 var MyFontProcessor_instanceSet = false
+var MyFontProcessor_instanceFailed = false
 proc instance*(t: typedesc[MyFontProcessor]): MyFontProcessor =
     if not MyFontProcessor_instanceSet:
         MyFontProcessor_instanceSet = true
-        MyFontProcessor_instanceValue = newMyFontProcessor()
+        try:
+            MyFontProcessor_instanceValue = newMyFontProcessor()
+        except JException:
+            MyFontProcessor_instanceFailed = true
+            raise
+    elif MyFontProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFontProcessor")
     MyFontProcessor_instanceValue
 
 
@@ -65,6 +72,11 @@ when defined(jStaticCheck):
         discard MyFontProcessor.defaultCharWidth(default(Font))
         discard MyFontProcessor.defaultStringWidth(default(Font), default(int32))
         discard MyFontProcessor.getInstance()
+        discard MyFontProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitMyFontProcessor*() =
         discard MyFontProcessor.instance
 
 

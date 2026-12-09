@@ -34,18 +34,32 @@ export BuildModule
 
 var AndroidUtil_NULL_ACTIVITYValue: Activity
 var AndroidUtil_NULL_ACTIVITYSet = false
+var AndroidUtil_NULL_ACTIVITYFailed = false
 proc NULL_ACTIVITY*(t: typedesc[AndroidUtil]): Activity =
     if not AndroidUtil_NULL_ACTIVITYSet:
         AndroidUtil_NULL_ACTIVITYSet = true
-        AndroidUtil_NULL_ACTIVITYValue = newActivity()
+        try:
+            AndroidUtil_NULL_ACTIVITYValue = newActivity()
+        except JException:
+            AndroidUtil_NULL_ACTIVITYFailed = true
+            raise
+    elif AndroidUtil_NULL_ACTIVITYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidUtil")
     AndroidUtil_NULL_ACTIVITYValue
 
 var AndroidUtil_versionValue: int32
 var AndroidUtil_versionSet = false
+var AndroidUtil_versionFailed = false
 proc version*(t: typedesc[AndroidUtil]): int32 =
     if not AndroidUtil_versionSet:
         AndroidUtil_versionSet = true
-        AndroidUtil_versionValue = jParseInt(Build.VERSION.SDK)
+        try:
+            AndroidUtil_versionValue = jParseInt(Build.VERSION.SDK)
+        except JException:
+            AndroidUtil_versionFailed = true
+            raise
+    elif AndroidUtil_versionFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidUtil")
     AndroidUtil_versionValue
 
 
@@ -68,6 +82,12 @@ when defined(jStaticCheck):
     proc jStaticCheckAndroidUtil() {.used.} =
         discard AndroidUtil.isMemoryRestrictive()
         discard AndroidUtil.isAndroid()
+        discard AndroidUtil.NULL_ACTIVITY
+        discard AndroidUtil.version
+
+
+when defined(jClinits):
+    proc jclinitAndroidUtil*() =
         discard AndroidUtil.NULL_ACTIVITY
         discard AndroidUtil.version
 

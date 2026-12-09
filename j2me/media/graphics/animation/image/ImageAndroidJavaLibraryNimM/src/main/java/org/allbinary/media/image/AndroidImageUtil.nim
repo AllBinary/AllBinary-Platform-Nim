@@ -23,8 +23,8 @@ import android/graphics/Matrix as MatrixModule
 export MatrixModule
 import android/graphics/Paint as PaintModule
 export PaintModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     AndroidImageUtil* = ref object of JObject
@@ -32,8 +32,8 @@ type
 proc newAndroidImageUtil*(): AndroidImageUtil
 proc getInstance*(t: typedesc[AndroidImageUtil]): AndroidImageUtil {.discardable.}
 method paintBitmap*(this: AndroidImageUtil, bitmap: Bitmap, originalBitmap: Bitmap, paint: Paint) {.base.}
-method paint*(this: AndroidImageUtil, image: Image, originalImage: Image, paint: Paint) {.base.}
-method rotate*(this: AndroidImageUtil, image: Image, originalImage: Image, matrix: Matrix, paint: Paint) {.base.}
+method paint*(this: AndroidImageUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, paint: Paint) {.base.}
+method rotate*(this: AndroidImageUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, matrix: Matrix, paint: Paint) {.base.}
 
 import android/graphics/Canvas as CanvasModule
 export CanvasModule
@@ -44,10 +44,17 @@ export AndroidImageInterfaceModule
 
 var AndroidImageUtil_instanceValue: AndroidImageUtil
 var AndroidImageUtil_instanceSet = false
+var AndroidImageUtil_instanceFailed = false
 proc instance*(t: typedesc[AndroidImageUtil]): AndroidImageUtil =
     if not AndroidImageUtil_instanceSet:
         AndroidImageUtil_instanceSet = true
-        AndroidImageUtil_instanceValue = newAndroidImageUtil()
+        try:
+            AndroidImageUtil_instanceValue = newAndroidImageUtil()
+        except JException:
+            AndroidImageUtil_instanceFailed = true
+            raise
+    elif AndroidImageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidImageUtil")
     AndroidImageUtil_instanceValue
 
 
@@ -67,14 +74,14 @@ method paintBitmap*(this: AndroidImageUtil, bitmap: Bitmap, originalBitmap: Bitm
         canvas.setBitmap(bitmap)
         canvas.drawBitmap(originalBitmap, 0.0'f32, 0.0'f32, paint)
 
-method paint*(this: AndroidImageUtil, image: Image, originalImage: Image, paint: Paint) {.base.} =
+method paint*(this: AndroidImageUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, paint: Paint) {.base.} =
         let androidImage: AndroidImageInterface = AndroidImageInterface(JObject(image))
         androidImage.getBitmap().eraseColor(Color.TRANSPARENT)
         let canvas: Canvas = androidImage.getCanvas()
         let originalAndroidImage: AndroidImageInterface = AndroidImageInterface(JObject(originalImage))
         canvas.drawBitmap(originalAndroidImage.getBitmap(), 0.0'f32, 0.0'f32, paint)
 
-method rotate*(this: AndroidImageUtil, image: Image, originalImage: Image, matrix: Matrix, paint: Paint) {.base.} =
+method rotate*(this: AndroidImageUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, matrix: Matrix, paint: Paint) {.base.} =
         let androidImage: AndroidImageInterface = AndroidImageInterface(JObject(image))
         androidImage.getBitmap().eraseColor(Color.TRANSPARENT)
         let canvas: Canvas = androidImage.getCanvas()
@@ -85,6 +92,11 @@ method rotate*(this: AndroidImageUtil, image: Image, originalImage: Image, matri
 when defined(jStaticCheck):
     proc jStaticCheckAndroidImageUtil() {.used.} =
         discard AndroidImageUtil.getInstance()
+        discard AndroidImageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAndroidImageUtil*() =
         discard AndroidImageUtil.instance
 
 

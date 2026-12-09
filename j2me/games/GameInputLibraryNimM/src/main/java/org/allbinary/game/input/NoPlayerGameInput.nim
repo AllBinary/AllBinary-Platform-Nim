@@ -36,10 +36,17 @@ export BasicArrayListDModule
 
 var NoPlayerGameInput_SINGLETONValue: NoPlayerGameInput
 var NoPlayerGameInput_SINGLETONSet = false
+var NoPlayerGameInput_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NoPlayerGameInput]): NoPlayerGameInput =
     if not NoPlayerGameInput_SINGLETONSet:
         NoPlayerGameInput_SINGLETONSet = true
-        NoPlayerGameInput_SINGLETONValue = newNoPlayerGameInput()
+        try:
+            NoPlayerGameInput_SINGLETONValue = newNoPlayerGameInput()
+        except JException:
+            NoPlayerGameInput_SINGLETONFailed = true
+            raise
+    elif NoPlayerGameInput_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoPlayerGameInput")
     NoPlayerGameInput_SINGLETONValue
 
 
@@ -62,6 +69,11 @@ method onUpGameKeyEvent*(this: NoPlayerGameInput, gameKeyEvent: GameKeyEvent) =
 when defined(jStaticCheck):
     proc jStaticCheckNoPlayerGameInput() {.used.} =
         discard NoPlayerGameInput.getInstance()
+        discard NoPlayerGameInput.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNoPlayerGameInput*() =
         discard NoPlayerGameInput.SINGLETON
 
 

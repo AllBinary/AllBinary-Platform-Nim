@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[RaceTrackGeographicMapCellTypes]): RaceTrackGeogra
 
 var RaceTrackGeographicMapCellTypes_instanceValue: RaceTrackGeographicMapCellTypes
 var RaceTrackGeographicMapCellTypes_instanceSet = false
+var RaceTrackGeographicMapCellTypes_instanceFailed = false
 proc instance*(t: typedesc[RaceTrackGeographicMapCellTypes]): RaceTrackGeographicMapCellTypes =
     if not RaceTrackGeographicMapCellTypes_instanceSet:
         RaceTrackGeographicMapCellTypes_instanceSet = true
-        RaceTrackGeographicMapCellTypes_instanceValue = newRaceTrackGeographicMapCellTypes()
+        try:
+            RaceTrackGeographicMapCellTypes_instanceValue = newRaceTrackGeographicMapCellTypes()
+        except JException:
+            RaceTrackGeographicMapCellTypes_instanceFailed = true
+            raise
+    elif RaceTrackGeographicMapCellTypes_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackGeographicMapCellTypes")
     RaceTrackGeographicMapCellTypes_instanceValue
 
 
@@ -78,6 +85,11 @@ proc newRaceTrackGeographicMapCellTypes*(): RaceTrackGeographicMapCellTypes =
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackGeographicMapCellTypes() {.used.} =
         discard RaceTrackGeographicMapCellTypes.getInstance()
+        discard RaceTrackGeographicMapCellTypes.instance
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackGeographicMapCellTypes*() =
         discard RaceTrackGeographicMapCellTypes.instance
 
 

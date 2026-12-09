@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[QuoteRequestData]): QuoteRequestData {.discardable
 
 var QuoteRequestData_instanceValue: QuoteRequestData
 var QuoteRequestData_instanceSet = false
+var QuoteRequestData_instanceFailed = false
 proc instance*(t: typedesc[QuoteRequestData]): QuoteRequestData =
     if not QuoteRequestData_instanceSet:
         QuoteRequestData_instanceSet = true
-        QuoteRequestData_instanceValue = newQuoteRequestData()
+        try:
+            QuoteRequestData_instanceValue = newQuoteRequestData()
+        except JException:
+            QuoteRequestData_instanceFailed = true
+            raise
+    elif QuoteRequestData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class QuoteRequestData")
     QuoteRequestData_instanceValue
 
 
@@ -65,6 +72,11 @@ proc newQuoteRequestData*(): QuoteRequestData =
 when defined(jStaticCheck):
     proc jStaticCheckQuoteRequestData() {.used.} =
         discard QuoteRequestData.getInstance()
+        discard QuoteRequestData.instance
+
+
+when defined(jClinits):
+    proc jclinitQuoteRequestData*() =
         discard QuoteRequestData.instance
 
 

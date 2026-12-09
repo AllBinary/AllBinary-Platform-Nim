@@ -88,10 +88,17 @@ export RaceTrackAdjacentDropLayerFactoryModule
 
 var RaceTrackAdjacentDropCellPositionGenerator_SINGLETONValue: RaceTrackAdjacentDropCellPositionGenerator
 var RaceTrackAdjacentDropCellPositionGenerator_SINGLETONSet = false
+var RaceTrackAdjacentDropCellPositionGenerator_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RaceTrackAdjacentDropCellPositionGenerator]): RaceTrackAdjacentDropCellPositionGenerator =
     if not RaceTrackAdjacentDropCellPositionGenerator_SINGLETONSet:
         RaceTrackAdjacentDropCellPositionGenerator_SINGLETONSet = true
-        RaceTrackAdjacentDropCellPositionGenerator_SINGLETONValue = newRaceTrackAdjacentDropCellPositionGenerator()
+        try:
+            RaceTrackAdjacentDropCellPositionGenerator_SINGLETONValue = newRaceTrackAdjacentDropCellPositionGenerator()
+        except JException:
+            RaceTrackAdjacentDropCellPositionGenerator_SINGLETONFailed = true
+            raise
+    elif RaceTrackAdjacentDropCellPositionGenerator_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackAdjacentDropCellPositionGenerator")
     RaceTrackAdjacentDropCellPositionGenerator_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[RaceTrackAdjacentDropCellPositionGenerator], value: RaceTrackAdjacentDropCellPositionGenerator) =
     RaceTrackAdjacentDropCellPositionGenerator_SINGLETONSet = true
@@ -180,6 +187,11 @@ method drop*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryLayerMan
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackAdjacentDropCellPositionGenerator() {.used.} =
         discard RaceTrackAdjacentDropCellPositionGenerator.getInstance()
+        discard RaceTrackAdjacentDropCellPositionGenerator.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackAdjacentDropCellPositionGenerator*() =
         discard RaceTrackAdjacentDropCellPositionGenerator.SINGLETON
 
 

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TransformInfoTemplateData]): TransformInfoTemplate
 
 var TransformInfoTemplateData_instanceValue: TransformInfoTemplateData
 var TransformInfoTemplateData_instanceSet = false
+var TransformInfoTemplateData_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoTemplateData]): TransformInfoTemplateData =
     if not TransformInfoTemplateData_instanceSet:
         TransformInfoTemplateData_instanceSet = true
-        TransformInfoTemplateData_instanceValue = newTransformInfoTemplateData()
+        try:
+            TransformInfoTemplateData_instanceValue = newTransformInfoTemplateData()
+        except JException:
+            TransformInfoTemplateData_instanceFailed = true
+            raise
+    elif TransformInfoTemplateData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoTemplateData")
     TransformInfoTemplateData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newTransformInfoTemplateData*(): TransformInfoTemplateData =
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoTemplateData() {.used.} =
         discard TransformInfoTemplateData.getInstance()
+        discard TransformInfoTemplateData.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoTemplateData*() =
         discard TransformInfoTemplateData.instance
 
 

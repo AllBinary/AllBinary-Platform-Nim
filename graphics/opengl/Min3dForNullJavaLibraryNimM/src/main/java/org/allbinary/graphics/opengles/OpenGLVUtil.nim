@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.}
 
 var OpenGLVUtil_instanceValue: OpenGLVUtil
 var OpenGLVUtil_instanceSet = false
+var OpenGLVUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil =
     if not OpenGLVUtil_instanceSet:
         OpenGLVUtil_instanceSet = true
-        OpenGLVUtil_instanceValue = newOpenGLVUtil()
+        try:
+            OpenGLVUtil_instanceValue = newOpenGLVUtil()
+        except JException:
+            OpenGLVUtil_instanceFailed = true
+            raise
+    elif OpenGLVUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLVUtil")
     OpenGLVUtil_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLVUtil() {.used.} =
         discard OpenGLVUtil.getInstance()
+        discard OpenGLVUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLVUtil*() =
         discard OpenGLVUtil.instance
 
 

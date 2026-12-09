@@ -33,10 +33,17 @@ method paint*(this: NullLayer, graphics: Graphics)
 
 var NullLayer_instanceValue: NullLayer
 var NullLayer_instanceSet = false
+var NullLayer_instanceFailed = false
 proc instance*(t: typedesc[NullLayer]): NullLayer =
     if not NullLayer_instanceSet:
         NullLayer_instanceSet = true
-        NullLayer_instanceValue = newNullLayer()
+        try:
+            NullLayer_instanceValue = newNullLayer()
+        except JException:
+            NullLayer_instanceFailed = true
+            raise
+    elif NullLayer_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullLayer")
     NullLayer_instanceValue
 
 
@@ -56,6 +63,11 @@ method paint*(this: NullLayer, graphics: Graphics) =
 when defined(jStaticCheck):
     proc jStaticCheckNullLayer() {.used.} =
         discard NullLayer.getInstance()
+        discard NullLayer.instance
+
+
+when defined(jClinits):
+    proc jclinitNullLayer*() =
         discard NullLayer.instance
 
 

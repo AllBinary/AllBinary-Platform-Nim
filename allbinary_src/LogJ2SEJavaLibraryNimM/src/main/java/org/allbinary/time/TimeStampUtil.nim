@@ -37,10 +37,17 @@ method getAsString*(this: TimeStampUtil): string {.base, discardable.}
 
 var TimeStampUtil_instanceValue: TimeStampUtil
 var TimeStampUtil_instanceSet = false
+var TimeStampUtil_instanceFailed = false
 proc instance*(t: typedesc[TimeStampUtil]): TimeStampUtil =
     if not TimeStampUtil_instanceSet:
         TimeStampUtil_instanceSet = true
-        TimeStampUtil_instanceValue = newTimeStampUtil()
+        try:
+            TimeStampUtil_instanceValue = newTimeStampUtil()
+        except JException:
+            TimeStampUtil_instanceFailed = true
+            raise
+    elif TimeStampUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeStampUtil")
     TimeStampUtil_instanceValue
 
 
@@ -68,6 +75,11 @@ method getAsString*(this: TimeStampUtil): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckTimeStampUtil() {.used.} =
         discard TimeStampUtil.getInstance()
+        discard TimeStampUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTimeStampUtil*() =
         discard TimeStampUtil.instance
 
 

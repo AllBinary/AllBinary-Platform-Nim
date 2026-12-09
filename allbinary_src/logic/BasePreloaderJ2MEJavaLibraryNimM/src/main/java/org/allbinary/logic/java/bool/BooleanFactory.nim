@@ -36,10 +36,17 @@ method toStringb*(this: BooleanFactory, bool: bool): string {.base, discardable.
 
 var BooleanFactory_instanceValue: BooleanFactory
 var BooleanFactory_instanceSet = false
+var BooleanFactory_instanceFailed = false
 proc instance*(t: typedesc[BooleanFactory]): BooleanFactory =
     if not BooleanFactory_instanceSet:
         BooleanFactory_instanceSet = true
-        BooleanFactory_instanceValue = newBooleanFactory()
+        try:
+            BooleanFactory_instanceValue = newBooleanFactory()
+        except JException:
+            BooleanFactory_instanceFailed = true
+            raise
+    elif BooleanFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BooleanFactory")
     BooleanFactory_instanceValue
 
 
@@ -72,6 +79,11 @@ method toStringb*(this: BooleanFactory, bool: bool): string {.base, discardable.
 when defined(jStaticCheck):
     proc jStaticCheckBooleanFactory() {.used.} =
         discard BooleanFactory.getInstance()
+        discard BooleanFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBooleanFactory*() =
         discard BooleanFactory.instance
 
 

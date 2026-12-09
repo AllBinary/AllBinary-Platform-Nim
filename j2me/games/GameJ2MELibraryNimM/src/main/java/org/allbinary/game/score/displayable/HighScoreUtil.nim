@@ -70,10 +70,17 @@ export StringUtilModule
 
 var HighScoreUtil_SUBMIT_TEXTBOX_COMMANDValue: Command
 var HighScoreUtil_SUBMIT_TEXTBOX_COMMANDSet = false
+var HighScoreUtil_SUBMIT_TEXTBOX_COMMANDFailed = false
 proc SUBMIT_TEXTBOX_COMMAND*(t: typedesc[HighScoreUtil]): Command =
     if not HighScoreUtil_SUBMIT_TEXTBOX_COMMANDSet:
         HighScoreUtil_SUBMIT_TEXTBOX_COMMANDSet = true
-        HighScoreUtil_SUBMIT_TEXTBOX_COMMANDValue = newCommand("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        try:
+            HighScoreUtil_SUBMIT_TEXTBOX_COMMANDValue = newCommand("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        except JException:
+            HighScoreUtil_SUBMIT_TEXTBOX_COMMANDFailed = true
+            raise
+    elif HighScoreUtil_SUBMIT_TEXTBOX_COMMANDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HighScoreUtil")
     HighScoreUtil_SUBMIT_TEXTBOX_COMMANDValue
 
 
@@ -137,6 +144,11 @@ method submit*(this: HighScoreUtil, myCanvas: MyCanvas) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckHighScoreUtil() {.used.} =
+        discard HighScoreUtil.SUBMIT_TEXTBOX_COMMAND
+
+
+when defined(jClinits):
+    proc jclinitHighScoreUtil*() =
         discard HighScoreUtil.SUBMIT_TEXTBOX_COMMAND
 
 

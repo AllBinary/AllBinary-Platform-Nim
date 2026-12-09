@@ -48,10 +48,17 @@ export BasicArrayListUtilModule
 
 var ValidatorBase_instanceValue: ValidatorBase
 var ValidatorBase_instanceSet = false
+var ValidatorBase_instanceFailed = false
 proc instance*(t: typedesc[ValidatorBase]): ValidatorBase =
     if not ValidatorBase_instanceSet:
         ValidatorBase_instanceSet = true
-        ValidatorBase_instanceValue = newValidatorBase()
+        try:
+            ValidatorBase_instanceValue = newValidatorBase()
+        except JException:
+            ValidatorBase_instanceFailed = true
+            raise
+    elif ValidatorBase_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ValidatorBase")
     ValidatorBase_instanceValue
 
 
@@ -81,6 +88,11 @@ method toList*(this: ValidatorBase): BasicArrayList {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckValidatorBase() {.used.} =
         discard ValidatorBase.getInstance()
+        discard ValidatorBase.instance
+
+
+when defined(jClinits):
+    proc jclinitValidatorBase*() =
         discard ValidatorBase.instance
 
 

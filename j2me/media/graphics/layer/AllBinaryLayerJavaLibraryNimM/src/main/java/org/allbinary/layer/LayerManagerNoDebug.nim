@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug {.disca
 
 var LayerManagerNoDebug_instanceValue: LayerManagerNoDebug
 var LayerManagerNoDebug_instanceSet = false
+var LayerManagerNoDebug_instanceFailed = false
 proc instance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug =
     if not LayerManagerNoDebug_instanceSet:
         LayerManagerNoDebug_instanceSet = true
-        LayerManagerNoDebug_instanceValue = newLayerManagerNoDebug()
+        try:
+            LayerManagerNoDebug_instanceValue = newLayerManagerNoDebug()
+        except JException:
+            LayerManagerNoDebug_instanceFailed = true
+            raise
+    elif LayerManagerNoDebug_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerManagerNoDebug")
     LayerManagerNoDebug_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug {.disca
 when defined(jStaticCheck):
     proc jStaticCheckLayerManagerNoDebug() {.used.} =
         discard LayerManagerNoDebug.getInstance()
+        discard LayerManagerNoDebug.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerManagerNoDebug*() =
         discard LayerManagerNoDebug.instance
 
 

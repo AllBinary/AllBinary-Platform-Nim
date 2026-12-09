@@ -63,10 +63,17 @@ export CommonStringsModule
 
 var ApplicationConfiguration_instanceValue: JObject
 var ApplicationConfiguration_instanceSet = false
+var ApplicationConfiguration_instanceFailed = false
 proc instance*(t: typedesc[ApplicationConfiguration]): JObject =
     if not ApplicationConfiguration_instanceSet:
         ApplicationConfiguration_instanceSet = true
-        ApplicationConfiguration_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ApplicationConfiguration_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ApplicationConfiguration_instanceFailed = true
+            raise
+    elif ApplicationConfiguration_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ApplicationConfiguration")
     ApplicationConfiguration_instanceValue
 proc `instance=`*(t: typedesc[ApplicationConfiguration], value: JObject) =
     ApplicationConfiguration_instanceSet = true
@@ -210,6 +217,11 @@ method toString*(this: ApplicationConfiguration): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckApplicationConfiguration() {.used.} =
         discard ApplicationConfiguration.getInstance()
+        discard ApplicationConfiguration.instance
+
+
+when defined(jClinits):
+    proc jclinitApplicationConfiguration*() =
         discard ApplicationConfiguration.instance
 
 

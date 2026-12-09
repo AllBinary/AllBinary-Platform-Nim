@@ -40,10 +40,17 @@ export BooleanFactoryModule
 
 var BooleanUtil_instanceValue: BooleanUtil
 var BooleanUtil_instanceSet = false
+var BooleanUtil_instanceFailed = false
 proc instance*(t: typedesc[BooleanUtil]): BooleanUtil =
     if not BooleanUtil_instanceSet:
         BooleanUtil_instanceSet = true
-        BooleanUtil_instanceValue = newBooleanUtil()
+        try:
+            BooleanUtil_instanceValue = newBooleanUtil()
+        except JException:
+            BooleanUtil_instanceFailed = true
+            raise
+    elif BooleanUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BooleanUtil")
     BooleanUtil_instanceValue
 
 
@@ -96,6 +103,11 @@ method toStringFromBooleanArray*(this: BooleanUtil, booleanArray: JArray[bool]):
 when defined(jStaticCheck):
     proc jStaticCheckBooleanUtil() {.used.} =
         discard BooleanUtil.getInstance()
+        discard BooleanUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBooleanUtil*() =
         discard BooleanUtil.instance
 
 

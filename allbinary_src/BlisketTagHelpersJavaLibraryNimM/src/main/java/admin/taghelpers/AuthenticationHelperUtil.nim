@@ -55,10 +55,17 @@ export LogConfigTypesModule
 
 var AuthenticationHelperUtil_instanceValue: AuthenticationHelperUtil
 var AuthenticationHelperUtil_instanceSet = false
+var AuthenticationHelperUtil_instanceFailed = false
 proc instance*(t: typedesc[AuthenticationHelperUtil]): AuthenticationHelperUtil =
     if not AuthenticationHelperUtil_instanceSet:
         AuthenticationHelperUtil_instanceSet = true
-        AuthenticationHelperUtil_instanceValue = newAuthenticationHelperUtil()
+        try:
+            AuthenticationHelperUtil_instanceValue = newAuthenticationHelperUtil()
+        except JException:
+            AuthenticationHelperUtil_instanceFailed = true
+            raise
+    elif AuthenticationHelperUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AuthenticationHelperUtil")
     AuthenticationHelperUtil_instanceValue
 
 
@@ -98,6 +105,11 @@ method isAuthorized*(this: AuthenticationHelperUtil, authenticationHelper: Authe
 when defined(jStaticCheck):
     proc jStaticCheckAuthenticationHelperUtil() {.used.} =
         discard AuthenticationHelperUtil.getInstance()
+        discard AuthenticationHelperUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAuthenticationHelperUtil*() =
         discard AuthenticationHelperUtil.instance
 
 

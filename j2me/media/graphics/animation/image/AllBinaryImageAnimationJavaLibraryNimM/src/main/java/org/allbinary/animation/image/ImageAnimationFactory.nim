@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -29,9 +29,9 @@ export BaseImageAnimationFactoryModule
 type
     ImageAnimationFactory* = ref object of BaseImageAnimationFactory
 
-proc newImageAnimationFactory*(image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageAnimationFactory
-proc initImageAnimationFactory*(this: ImageAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
-proc createFactory*(t: typedesc[ImageAnimationFactory], image: Image): ImageAnimationFactory {.discardable.}
+proc newImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageAnimationFactory
+proc initImageAnimationFactory*(this: ImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc createFactory*(t: typedesc[ImageAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image): ImageAnimationFactory {.discardable.}
 method getInstance*(this: ImageAnimationFactory, instanceId: int32): Animation {.discardable.}
 
 import org/allbinary/graphics/opengles/OpenGLUtil as OpenGLUtilModule
@@ -44,18 +44,18 @@ import org/allbinary/animation/image/AdjustedImageAnimation as AdjustedImageAnim
 export AdjustedImageAnimationModule
 
 
-proc createFactory*(t: typedesc[ImageAnimationFactory], image: Image): ImageAnimationFactory {.discardable.} =
+proc createFactory*(t: typedesc[ImageAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image): ImageAnimationFactory {.discardable.} =
         return newImageAnimationFactory(image, image.getWidth(), image.getHeight(), 0, 0, AnimationBehaviorFactory.getInstance())
 
-proc initImageAnimationFactory*(this: ImageAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initImageAnimationFactory*(this: ImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, dx, dy, animationBehaviorFactory)
 
-proc newImageAnimationFactory*(image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageAnimationFactory =
+proc newImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageAnimationFactory =
     result = ImageAnimationFactory()
     initImageAnimationFactory(result, image, width, height, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: ImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
-        var scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        var scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         let openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()
         scaledImage = openGLUtil.addImage(scaledImage)
         if this.animationFactoryInitializationVisitor.dx != 0 or this.animationFactoryInitializationVisitor.dy != 0:
@@ -66,9 +66,9 @@ method getInstance*(this: ImageAnimationFactory, instanceId: int32): Animation {
 
 when defined(jStaticCheck):
     proc jStaticCheckImageAnimationFactory() {.used.} =
-        discard ImageAnimationFactory.createFactory(default(Image))
+        discard ImageAnimationFactory.createFactory(default(JQ_javax_microedition_lcdui_ImageModule.Image))
 
 
 when declared(newImageAnimationFactoryHook6):
-    newImageAnimationFactoryHook6 = proc (image: Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newImageAnimationFactory(image, width, height, dx, dy, animationBehaviorFactory)
+    newImageAnimationFactoryHook6 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newImageAnimationFactory(image, width, height, dx, dy, animationBehaviorFactory)
 

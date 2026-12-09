@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[DowngradeSound]): Sound {.discardable.}
 
 var DowngradeSound_soundInterfaceValue: Sound
 var DowngradeSound_soundInterfaceSet = false
+var DowngradeSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[DowngradeSound]): Sound =
     if not DowngradeSound_soundInterfaceSet:
         DowngradeSound_soundInterfaceSet = true
-        DowngradeSound_soundInterfaceValue = newDowngradeSound()
+        try:
+            DowngradeSound_soundInterfaceValue = newDowngradeSound()
+        except JException:
+            DowngradeSound_soundInterfaceFailed = true
+            raise
+    elif DowngradeSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DowngradeSound")
     DowngradeSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[DowngradeSound], value: Sound) =
     DowngradeSound_soundInterfaceSet = true
@@ -54,6 +61,11 @@ proc getInstance*(t: typedesc[DowngradeSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckDowngradeSound() {.used.} =
         discard DowngradeSound.getInstance()
+        discard DowngradeSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitDowngradeSound*() =
         discard DowngradeSound.soundInterface
 
 

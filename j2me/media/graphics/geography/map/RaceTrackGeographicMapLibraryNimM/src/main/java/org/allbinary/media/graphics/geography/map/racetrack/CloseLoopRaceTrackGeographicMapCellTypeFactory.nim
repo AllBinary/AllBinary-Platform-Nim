@@ -32,10 +32,17 @@ export EmptyRaceRaceTrackGeographicMapCellTypeFactoryModule
 
 var CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue: CloseLoopRaceTrackGeographicMapCellTypeFactory
 var CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+var CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[CloseLoopRaceTrackGeographicMapCellTypeFactory]): CloseLoopRaceTrackGeographicMapCellTypeFactory =
     if not CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCSet:
         CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCSet = true
-        CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue = newCloseLoopRaceTrackGeographicMapCellTypeFactory()
+        try:
+            CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue = newCloseLoopRaceTrackGeographicMapCellTypeFactory()
+        except JException:
+            CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCFailed = true
+            raise
+    elif CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CloseLoopRaceTrackGeographicMapCellTypeFactory")
     CloseLoopRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
 
@@ -55,6 +62,11 @@ proc newCloseLoopRaceTrackGeographicMapCellTypeFactory*(): CloseLoopRaceTrackGeo
 when defined(jStaticCheck):
     proc jStaticCheckCloseLoopRaceTrackGeographicMapCellTypeFactory() {.used.} =
         discard CloseLoopRaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard CloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitCloseLoopRaceTrackGeographicMapCellTypeFactory*() =
         discard CloseLoopRaceTrackGeographicMapCellTypeFactory.instanceC
 
 

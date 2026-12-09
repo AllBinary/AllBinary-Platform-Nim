@@ -58,10 +58,17 @@ method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInt
 
 var AddFileValidationView_ADDPRODUCTValue: string
 var AddFileValidationView_ADDPRODUCTSet = false
+var AddFileValidationView_ADDPRODUCTFailed = false
 proc ADDPRODUCT*(t: typedesc[AddFileValidationView]): string =
     if not AddFileValidationView_ADDPRODUCTSet:
         AddFileValidationView_ADDPRODUCTSet = true
-        AddFileValidationView_ADDPRODUCTValue = "Add Product"
+        try:
+            AddFileValidationView_ADDPRODUCTValue = "Add Product"
+        except JException:
+            AddFileValidationView_ADDPRODUCTFailed = true
+            raise
+    elif AddFileValidationView_ADDPRODUCTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AddFileValidationView")
     AddFileValidationView_ADDPRODUCTValue
 
 import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule
@@ -103,10 +110,17 @@ export LogConfigTypesModule
 
 var AddFileValidationView_NEXTSTEPValue: string
 var AddFileValidationView_NEXTSTEPSet = false
+var AddFileValidationView_NEXTSTEPFailed = false
 proc NEXTSTEP*(t: typedesc[AddFileValidationView]): string =
     if not AddFileValidationView_NEXTSTEPSet:
         AddFileValidationView_NEXTSTEPSet = true
-        AddFileValidationView_NEXTSTEPValue = jstr(CommonLabels.getInstance().NEXT) & jstr(" Step")
+        try:
+            AddFileValidationView_NEXTSTEPValue = jstr(CommonLabels.getInstance().NEXT) & jstr(" Step")
+        except JException:
+            AddFileValidationView_NEXTSTEPFailed = true
+            raise
+    elif AddFileValidationView_NEXTSTEPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AddFileValidationView")
     AddFileValidationView_NEXTSTEPValue
 
 
@@ -292,6 +306,11 @@ method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInt
 
 when defined(jStaticCheck):
     proc jStaticCheckAddFileValidationView() {.used.} =
+        discard AddFileValidationView.NEXTSTEP
+
+
+when defined(jClinits):
+    proc jclinitAddFileValidationView*() =
         discard AddFileValidationView.NEXTSTEP
 
 

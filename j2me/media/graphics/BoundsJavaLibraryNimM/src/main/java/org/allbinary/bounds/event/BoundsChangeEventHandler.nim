@@ -39,10 +39,17 @@ export BoundsChangeEventModule
 
 var BoundsChangeEventHandler_SINGLETONValue: BasicEventHandler
 var BoundsChangeEventHandler_SINGLETONSet = false
+var BoundsChangeEventHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[BoundsChangeEventHandler]): BasicEventHandler =
     if not BoundsChangeEventHandler_SINGLETONSet:
         BoundsChangeEventHandler_SINGLETONSet = true
-        BoundsChangeEventHandler_SINGLETONValue = newBoundsChangeEventHandler()
+        try:
+            BoundsChangeEventHandler_SINGLETONValue = newBoundsChangeEventHandler()
+        except JException:
+            BoundsChangeEventHandler_SINGLETONFailed = true
+            raise
+    elif BoundsChangeEventHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BoundsChangeEventHandler")
     BoundsChangeEventHandler_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[BoundsChangeEventHandler], value: BasicEventHandler) =
     BoundsChangeEventHandler_SINGLETONSet = true
@@ -68,6 +75,11 @@ method process*(this: BoundsChangeEventHandler, eventObject: AllBinaryEventObjec
 when defined(jStaticCheck):
     proc jStaticCheckBoundsChangeEventHandler() {.used.} =
         discard BoundsChangeEventHandler.getInstance()
+        discard BoundsChangeEventHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitBoundsChangeEventHandler*() =
         discard BoundsChangeEventHandler.SINGLETON
 
 

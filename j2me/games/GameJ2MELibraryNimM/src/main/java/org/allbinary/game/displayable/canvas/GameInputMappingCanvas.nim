@@ -83,10 +83,17 @@ method paint*(this: GameInputMappingCanvas, graphics: Graphics)
 
 var GameInputMappingCanvas_NAMEValue: string
 var GameInputMappingCanvas_NAMESet = false
+var GameInputMappingCanvas_NAMEFailed = false
 proc NAME*(t: typedesc[GameInputMappingCanvas]): string =
     if not GameInputMappingCanvas_NAMESet:
         GameInputMappingCanvas_NAMESet = true
-        GameInputMappingCanvas_NAMEValue = "GameInputMappingCanvas"
+        try:
+            GameInputMappingCanvas_NAMEValue = "GameInputMappingCanvas"
+        except JException:
+            GameInputMappingCanvas_NAMEFailed = true
+            raise
+    elif GameInputMappingCanvas_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMappingCanvas")
     GameInputMappingCanvas_NAMEValue
 
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule
@@ -108,18 +115,32 @@ export GameInputMappingInstructionsCanvasModule
 
 var GameInputMappingCanvas_DISPLAYValue: Command
 var GameInputMappingCanvas_DISPLAYSet = false
+var GameInputMappingCanvas_DISPLAYFailed = false
 proc DISPLAY*(t: typedesc[GameInputMappingCanvas]): Command =
     if not GameInputMappingCanvas_DISPLAYSet:
         GameInputMappingCanvas_DISPLAYSet = true
-        GameInputMappingCanvas_DISPLAYValue = newCommand("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
+        try:
+            GameInputMappingCanvas_DISPLAYValue = newCommand("Controls", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
+        except JException:
+            GameInputMappingCanvas_DISPLAYFailed = true
+            raise
+    elif GameInputMappingCanvas_DISPLAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMappingCanvas")
     GameInputMappingCanvas_DISPLAYValue
 
 var GameInputMappingCanvas_DEFAULTValue: Command
 var GameInputMappingCanvas_DEFAULTSet = false
+var GameInputMappingCanvas_DEFAULTFailed = false
 proc DEFAULT*(t: typedesc[GameInputMappingCanvas]): Command =
     if not GameInputMappingCanvas_DEFAULTSet:
         GameInputMappingCanvas_DEFAULTSet = true
-        GameInputMappingCanvas_DEFAULTValue = newCommand("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
+        try:
+            GameInputMappingCanvas_DEFAULTValue = newCommand("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 2)
+        except JException:
+            GameInputMappingCanvas_DEFAULTFailed = true
+            raise
+    elif GameInputMappingCanvas_DEFAULTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMappingCanvas")
     GameInputMappingCanvas_DEFAULTValue
 
 
@@ -288,6 +309,12 @@ method paint*(this: GameInputMappingCanvas, graphics: Graphics) =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameInputMappingCanvas() {.used.} =
+        discard GameInputMappingCanvas.DISPLAY
+        discard GameInputMappingCanvas.DEFAULT
+
+
+when defined(jClinits):
+    proc jclinitGameInputMappingCanvas*() =
         discard GameInputMappingCanvas.DISPLAY
         discard GameInputMappingCanvas.DEFAULT
 

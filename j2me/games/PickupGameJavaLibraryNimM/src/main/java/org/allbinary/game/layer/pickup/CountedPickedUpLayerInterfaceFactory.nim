@@ -58,10 +58,17 @@ export CountedPickedUpLayerInterfaceFactoryPoolModule
 
 var CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYValue: CountedPickedUpLayerInterfaceFactory
 var CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYSet = false
+var CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYFailed = false
 proc NULL_COUNTED_PICKUP_LAYER_FACTORY*(t: typedesc[CountedPickedUpLayerInterfaceFactory]): CountedPickedUpLayerInterfaceFactory =
     if not CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYSet:
         CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYSet = true
-        CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYValue = newCountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory.getInstance().NONE, IconLayer.NULL_ICON_LAYER, NullAnimationFactory.getFactoryInstance().getInstance(0))
+        try:
+            CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYValue = newCountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory.getInstance().NONE, IconLayer.NULL_ICON_LAYER, NullAnimationFactory.getFactoryInstance().getInstance(0))
+        except JException:
+            CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYFailed = true
+            raise
+    elif CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CountedPickedUpLayerInterfaceFactory")
     CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORYValue
 
 
@@ -92,6 +99,11 @@ method getId*(this: CountedPickedUpLayerInterfaceFactory): int32 {.discardable.}
 
 when defined(jStaticCheck):
     proc jStaticCheckCountedPickedUpLayerInterfaceFactory() {.used.} =
+        discard CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+
+
+when defined(jClinits):
+    proc jclinitCountedPickedUpLayerInterfaceFactory*() =
         discard CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
 
 

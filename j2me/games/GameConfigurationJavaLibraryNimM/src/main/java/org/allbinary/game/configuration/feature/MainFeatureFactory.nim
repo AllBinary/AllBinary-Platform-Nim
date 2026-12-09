@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory {.discard
 
 var MainFeatureFactory_instanceValue: MainFeatureFactory
 var MainFeatureFactory_instanceSet = false
+var MainFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory =
     if not MainFeatureFactory_instanceSet:
         MainFeatureFactory_instanceSet = true
-        MainFeatureFactory_instanceValue = newMainFeatureFactory()
+        try:
+            MainFeatureFactory_instanceValue = newMainFeatureFactory()
+        except JException:
+            MainFeatureFactory_instanceFailed = true
+            raise
+    elif MainFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MainFeatureFactory")
     MainFeatureFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckMainFeatureFactory() {.used.} =
         discard MainFeatureFactory.getInstance()
+        discard MainFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitMainFeatureFactory*() =
         discard MainFeatureFactory.instance
 
 

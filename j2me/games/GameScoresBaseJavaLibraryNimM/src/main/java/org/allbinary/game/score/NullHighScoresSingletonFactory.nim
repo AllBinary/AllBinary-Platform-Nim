@@ -31,10 +31,17 @@ export CommonStringsModule
 
 var NullHighScoresSingletonFactory_SINGLETONValue: HighScores
 var NullHighScoresSingletonFactory_SINGLETONSet = false
+var NullHighScoresSingletonFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NullHighScoresSingletonFactory]): HighScores =
     if not NullHighScoresSingletonFactory_SINGLETONSet:
         NullHighScoresSingletonFactory_SINGLETONSet = true
-        NullHighScoresSingletonFactory_SINGLETONValue = newHighScores(CommonStrings.getInstance().LOADING, "High Scores Not Loaded", CommonStrings.getInstance().PERIODS)
+        try:
+            NullHighScoresSingletonFactory_SINGLETONValue = newHighScores(CommonStrings.getInstance().LOADING, "High Scores Not Loaded", CommonStrings.getInstance().PERIODS)
+        except JException:
+            NullHighScoresSingletonFactory_SINGLETONFailed = true
+            raise
+    elif NullHighScoresSingletonFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullHighScoresSingletonFactory")
     NullHighScoresSingletonFactory_SINGLETONValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[NullHighScoresSingletonFactory]): HighScores {.dis
 when defined(jStaticCheck):
     proc jStaticCheckNullHighScoresSingletonFactory() {.used.} =
         discard NullHighScoresSingletonFactory.getInstance()
+        discard NullHighScoresSingletonFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNullHighScoresSingletonFactory*() =
         discard NullHighScoresSingletonFactory.SINGLETON
 
 

@@ -20,10 +20,17 @@ method paint*(this: NullDisplayable, graphics: Graphics)
 
 var NullDisplayable_SINGLETONValue: NullDisplayable
 var NullDisplayable_SINGLETONSet = false
+var NullDisplayable_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NullDisplayable]): NullDisplayable =
     if not NullDisplayable_SINGLETONSet:
         NullDisplayable_SINGLETONSet = true
-        NullDisplayable_SINGLETONValue = newNullDisplayable()
+        try:
+            NullDisplayable_SINGLETONValue = newNullDisplayable()
+        except JException:
+            NullDisplayable_SINGLETONFailed = true
+            raise
+    elif NullDisplayable_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullDisplayable")
     NullDisplayable_SINGLETONValue
 
 
@@ -45,6 +52,11 @@ method paint*(this: NullDisplayable, graphics: Graphics) =
 when defined(jStaticCheck):
     proc jStaticCheckNullDisplayable() {.used.} =
         discard NullDisplayable.getInstance()
+        discard NullDisplayable.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNullDisplayable*() =
         discard NullDisplayable.SINGLETON
 
 

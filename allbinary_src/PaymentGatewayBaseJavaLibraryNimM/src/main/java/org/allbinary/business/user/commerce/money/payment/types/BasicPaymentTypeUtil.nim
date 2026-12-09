@@ -39,10 +39,17 @@ export BasicArrayListDModule
 
 var BasicPaymentTypeUtil_instanceValue: BasicPaymentTypeUtil
 var BasicPaymentTypeUtil_instanceSet = false
+var BasicPaymentTypeUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicPaymentTypeUtil]): BasicPaymentTypeUtil =
     if not BasicPaymentTypeUtil_instanceSet:
         BasicPaymentTypeUtil_instanceSet = true
-        BasicPaymentTypeUtil_instanceValue = newBasicPaymentTypeUtil()
+        try:
+            BasicPaymentTypeUtil_instanceValue = newBasicPaymentTypeUtil()
+        except JException:
+            BasicPaymentTypeUtil_instanceFailed = true
+            raise
+    elif BasicPaymentTypeUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicPaymentTypeUtil")
     BasicPaymentTypeUtil_instanceValue
 
 
@@ -54,7 +61,8 @@ proc initFieldsBasicPaymentTypeUtil(this: BasicPaymentTypeUtil) =
 # Java initializer: call it from the static field getters or the init proc
 proc staticInitializerBasicPaymentTypeUtil() =
         discard
-staticInitializerBasicPaymentTypeUtil()
+jStaticBlock("BasicPaymentTypeUtil"):
+    staticInitializerBasicPaymentTypeUtil()
 
 
 proc getInstance*(t: typedesc[BasicPaymentTypeUtil]): BasicPaymentTypeUtil {.discardable.} =
@@ -100,6 +108,11 @@ method difference*(this: BasicPaymentTypeUtil, a_PaymentTypeVector: BasicArrayLi
 when defined(jStaticCheck):
     proc jStaticCheckBasicPaymentTypeUtil() {.used.} =
         discard BasicPaymentTypeUtil.getInstance()
+        discard BasicPaymentTypeUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicPaymentTypeUtil*() =
         discard BasicPaymentTypeUtil.instance
 
 

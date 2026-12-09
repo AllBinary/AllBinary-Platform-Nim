@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[NoAllBinarySensor]): NoAllBinarySensor {.discardab
 
 var NoAllBinarySensor_instanceValue: NoAllBinarySensor
 var NoAllBinarySensor_instanceSet = false
+var NoAllBinarySensor_instanceFailed = false
 proc instance*(t: typedesc[NoAllBinarySensor]): NoAllBinarySensor =
     if not NoAllBinarySensor_instanceSet:
         NoAllBinarySensor_instanceSet = true
-        NoAllBinarySensor_instanceValue = newNoAllBinarySensor()
+        try:
+            NoAllBinarySensor_instanceValue = newNoAllBinarySensor()
+        except JException:
+            NoAllBinarySensor_instanceFailed = true
+            raise
+    elif NoAllBinarySensor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoAllBinarySensor")
     NoAllBinarySensor_instanceValue
 
 
@@ -52,6 +59,11 @@ proc newNoAllBinarySensor*(): NoAllBinarySensor =
 when defined(jStaticCheck):
     proc jStaticCheckNoAllBinarySensor() {.used.} =
         discard NoAllBinarySensor.getInstance()
+        discard NoAllBinarySensor.instance
+
+
+when defined(jClinits):
+    proc jclinitNoAllBinarySensor*() =
         discard NoAllBinarySensor.instance
 
 

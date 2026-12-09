@@ -44,10 +44,17 @@ export CollisionThreedProcessorModule
 
 var LayerCollisionUtil_instanceValue: LayerCollisionUtil
 var LayerCollisionUtil_instanceSet = false
+var LayerCollisionUtil_instanceFailed = false
 proc instance*(t: typedesc[LayerCollisionUtil]): LayerCollisionUtil =
     if not LayerCollisionUtil_instanceSet:
         LayerCollisionUtil_instanceSet = true
-        LayerCollisionUtil_instanceValue = newLayerCollisionUtil()
+        try:
+            LayerCollisionUtil_instanceValue = newLayerCollisionUtil()
+        except JException:
+            LayerCollisionUtil_instanceFailed = true
+            raise
+    elif LayerCollisionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerCollisionUtil")
     LayerCollisionUtil_instanceValue
 
 
@@ -79,6 +86,11 @@ method isCollision*(this: LayerCollisionUtil, myLayer: AllBinaryLayer, myLayer2:
 when defined(jStaticCheck):
     proc jStaticCheckLayerCollisionUtil() {.used.} =
         discard LayerCollisionUtil.getInstance()
+        discard LayerCollisionUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerCollisionUtil*() =
         discard LayerCollisionUtil.instance
 
 

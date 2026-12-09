@@ -18,26 +18,47 @@ proc newlayout*(): layout
 
 var layout_testgamedemo_ad_overlay_layoutValue: int32
 var layout_testgamedemo_ad_overlay_layoutSet = false
+var layout_testgamedemo_ad_overlay_layoutFailed = false
 proc testgamedemo_ad_overlay_layout*(t: typedesc[layout]): int32 =
     if not layout_testgamedemo_ad_overlay_layoutSet:
         layout_testgamedemo_ad_overlay_layoutSet = true
-        layout_testgamedemo_ad_overlay_layoutValue = 0x7f030000
+        try:
+            layout_testgamedemo_ad_overlay_layoutValue = 0x7f030000
+        except JException:
+            layout_testgamedemo_ad_overlay_layoutFailed = true
+            raise
+    elif layout_testgamedemo_ad_overlay_layoutFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class layout")
     layout_testgamedemo_ad_overlay_layoutValue
 
 var layout_testgamedemo_gl_layoutValue: int32
 var layout_testgamedemo_gl_layoutSet = false
+var layout_testgamedemo_gl_layoutFailed = false
 proc testgamedemo_gl_layout*(t: typedesc[layout]): int32 =
     if not layout_testgamedemo_gl_layoutSet:
         layout_testgamedemo_gl_layoutSet = true
-        layout_testgamedemo_gl_layoutValue = 0x7f030001
+        try:
+            layout_testgamedemo_gl_layoutValue = 0x7f030001
+        except JException:
+            layout_testgamedemo_gl_layoutFailed = true
+            raise
+    elif layout_testgamedemo_gl_layoutFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class layout")
     layout_testgamedemo_gl_layoutValue
 
 var layout_testgamedemo_layoutValue: int32
 var layout_testgamedemo_layoutSet = false
+var layout_testgamedemo_layoutFailed = false
 proc testgamedemo_layout*(t: typedesc[layout]): int32 =
     if not layout_testgamedemo_layoutSet:
         layout_testgamedemo_layoutSet = true
-        layout_testgamedemo_layoutValue = 0x7f030002
+        try:
+            layout_testgamedemo_layoutValue = 0x7f030002
+        except JException:
+            layout_testgamedemo_layoutFailed = true
+            raise
+    elif layout_testgamedemo_layoutFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class layout")
     layout_testgamedemo_layoutValue
 
 

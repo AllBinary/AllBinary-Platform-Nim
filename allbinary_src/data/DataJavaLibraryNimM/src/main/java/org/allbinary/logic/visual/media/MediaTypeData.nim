@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[MediaTypeData]): MediaTypeData {.discardable.}
 
 var MediaTypeData_instanceValue: MediaTypeData
 var MediaTypeData_instanceSet = false
+var MediaTypeData_instanceFailed = false
 proc instance*(t: typedesc[MediaTypeData]): MediaTypeData =
     if not MediaTypeData_instanceSet:
         MediaTypeData_instanceSet = true
-        MediaTypeData_instanceValue = newMediaTypeData()
+        try:
+            MediaTypeData_instanceValue = newMediaTypeData()
+        except JException:
+            MediaTypeData_instanceFailed = true
+            raise
+    elif MediaTypeData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MediaTypeData")
     MediaTypeData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newMediaTypeData*(): MediaTypeData =
 when defined(jStaticCheck):
     proc jStaticCheckMediaTypeData() {.used.} =
         discard MediaTypeData.getInstance()
+        discard MediaTypeData.instance
+
+
+when defined(jClinits):
+    proc jclinitMediaTypeData*() =
         discard MediaTypeData.instance
 
 

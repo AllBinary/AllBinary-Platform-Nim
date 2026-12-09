@@ -23,10 +23,17 @@ method getNightOrDay*(this: TimeTypeUtil, timeInMillis: int64): string {.base, d
 
 var TimeTypeUtil_instanceValue: TimeTypeUtil
 var TimeTypeUtil_instanceSet = false
+var TimeTypeUtil_instanceFailed = false
 proc instance*(t: typedesc[TimeTypeUtil]): TimeTypeUtil =
     if not TimeTypeUtil_instanceSet:
         TimeTypeUtil_instanceSet = true
-        TimeTypeUtil_instanceValue = newTimeTypeUtil()
+        try:
+            TimeTypeUtil_instanceValue = newTimeTypeUtil()
+        except JException:
+            TimeTypeUtil_instanceFailed = true
+            raise
+    elif TimeTypeUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeTypeUtil")
     TimeTypeUtil_instanceValue
 
 
@@ -72,6 +79,11 @@ method getNightOrDay*(this: TimeTypeUtil, timeInMillis: int64): string {.base, d
 when defined(jStaticCheck):
     proc jStaticCheckTimeTypeUtil() {.used.} =
         discard TimeTypeUtil.getInstance()
+        discard TimeTypeUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTimeTypeUtil*() =
         discard TimeTypeUtil.instance
 
 

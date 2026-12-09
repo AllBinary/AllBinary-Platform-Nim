@@ -32,10 +32,17 @@ export CommonDataFileStringsModule
 
 var TransformInfoDataData_instanceValue: TransformInfoDataData
 var TransformInfoDataData_instanceSet = false
+var TransformInfoDataData_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoDataData]): TransformInfoDataData =
     if not TransformInfoDataData_instanceSet:
         TransformInfoDataData_instanceSet = true
-        TransformInfoDataData_instanceValue = newTransformInfoDataData()
+        try:
+            TransformInfoDataData_instanceValue = newTransformInfoDataData()
+        except JException:
+            TransformInfoDataData_instanceFailed = true
+            raise
+    elif TransformInfoDataData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoDataData")
     TransformInfoDataData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc newTransformInfoDataData*(): TransformInfoDataData =
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoDataData() {.used.} =
         discard TransformInfoDataData.getInstance()
+        discard TransformInfoDataData.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoDataData*() =
         discard TransformInfoDataData.instance
 
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
-# Checks the Nim modules the Nim converter generated with nim check. A module that imports every module of this project
-# is checked with the hand written runtime and the Nim sources of the dependencies (META-INF/nim/src of their jars) on
-# the path. This project's sources are written to <output>/src for dependent projects.
+# Builds and runs the Nim modules the Nim converter generated (check strength 12-09: was nim check only). A module that
+# imports every module of this project, with a main that runs the static initializer of every class, is compiled with
+# nim c (the hand written runtime and the Nim sources of the dependencies, META-INF/nim/src of their jars, on the path),
+# linked and run. This project's sources are written to <output>/src for dependent projects.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
 
 set -uo pipefail
@@ -87,10 +88,6 @@ fi
 source_dir="$object_dir/src"
 cp -R "$source_dir/." "$output_dir/src/"
 
-# Nim module names must be identifiers so the aggregate module is allmodules
-aggregate="$object_dir/allmodules.nim"
-: > "$aggregate"
-count=0
 # Modules that import each other are in one group (above), so the only order the aggregate module needs is the
 # members with superclasses before their subclasses (tsort of NimCycleTypes "superclassMember member" pairs).
 edges="$object_dir/order-edges-all.txt"
@@ -101,21 +98,17 @@ while IFS= read -r -d '' file; do
     echo "$module $module" >> "$edges"
 done < <(find "$source_dir" -type f -name '*.nim' -print0 | sort -z)
 cat "$order_edges" >> "$edges"
-while IFS= read -r module; do
-    printf 'import %s as Module%d\n' "$module" "$count" >> "$aggregate"
-    count=$((count + 1))
-done < <(tsort "$edges" 2>/dev/null)
-echo "Nim modules: $count"
+ordered="$object_dir/modules-ordered.txt"
+tsort "$edges" > "$ordered" 2>/dev/null
+echo "Nim modules: $(wc -l < "$ordered")"
 
 # A Windows program can not open a path over 260 characters, which a deep project folder plus a deep package reaches,
-# so the check runs on short temporary copies of the runtime, the dependencies, and this project
+# so the build runs on short temporary copies of the runtime, the dependencies, and this project
 short_root="$(mktemp -d /tmp/nimXXXXXX)"
 trap 'rm -rf "$short_root"' EXIT
 mkdir -p "$short_root/r" "$short_root/d" "$short_root/s"
 cp -R "$runtime_dir/." "$short_root/r/"
 cp -R "$source_dir/." "$short_root/s/"
-cp "$aggregate" "$short_root/allmodules.nim"
-aggregate="$short_root/allmodules.nim"
 paths=(--path:"$(cygpath -w "$short_root/r")" --path:"$(cygpath -w "$short_root/s")")
 if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$short_root/d/"
@@ -127,44 +120,148 @@ if [ -d "$dependency_dir/src" ]; then
     paths+=(--path:"$(cygpath -w "$short_root/d")")
 fi
 
+# Nim check strength 12-09 (Teal/C3/Hare precedent): nim check only type checked the modules, and a project whose only
+# errors were in dependency modules passed ("Nim dependency errors only"). Now the modules are compiled to C, linked into
+# a program (nim c, a MinGW gcc) whose main runs the static initializer of every class of the project, and run: every
+# error fails the project wherever it is (a dependency error is fixed in the dependency, its pom or the converter), and so
+# do a link error, a crash, a non-zero exit, a timeout, and a missing or wrong "Nim static initializers run" line. An
+# exception a static initializer leaves is reported and counted and the run goes on (Java: ExceptionInInitializerError for
+# the class's first user only).
 # Nim s17: -d:jStaticCheck turns on each module's jStaticCheck<Class> proc (converter): it calls every static method and
-# static field getter, so the bodies of these implicitly generic typedesc procs are checked even when nothing calls them
-output="$("$compiler" check --hints:off --warning:UnusedImport:off -d:jStaticCheck "${compiler_flags[@]}" "${paths[@]}" "$(cygpath -w "$aggregate")" 2>&1)"
-status=$?
-echo "$output"
-if [ "$status" = "0" ]; then
+# static field getter, so the bodies of these implicitly generic typedesc procs are checked even when nothing calls them.
+# -d:jClinits turns on the jclinit<Class> procs (converter nimClinitProc) and the runtime's static initializer reporting
+# (allbinary_java.nim jClinitLeft / jStaticBlock; java/lang/Thread.nim does not run started threads, C3 precedent).
+# NIM_GCC overrides the C compiler (a native MinGW gcc: Cygwin's gcc makes no Windows program Nim can use),
+# NIM_PARALLEL_BUILD the number of gcc processes, NIM_RUN_TIMEOUT a program's run timeout in seconds.
+# Off by default (Nim s9 swt): NIM_CHECK_GROUPS="prefixA+prefixB prefixC ..." builds one program per group, one nim
+# process after the other, so no single nim process holds the whole project (swt: about 8 GB in one process). A group is
+# module path prefixes joined by '+'; a prefix ending in '*' matches modules directly in that folder whose name starts
+# with it; <folder>/J matches the modules directly in <folder>. A module is in the first group that matches it, and every
+# module must be in one. NIM_CHECK_ERRORMAX="<group>=N ..." adds --errorMax:N to a group, NIM_CHECK_WRAPPER is a command
+# prefix for each nim process (a memory watchdog). Precedent: Lean LEAN_JOIN_LINES, Teal split run parts.
+gcc_exe="${NIM_GCC:-C:/AIOGnuCOBOL/mingw64/bin/gcc.exe}"
+parallel_build="${NIM_PARALLEL_BUILD:-4}"
+run_timeout="${NIM_RUN_TIMEOUT:-300}"
+case "$run_timeout" in ''|*[!0-9]*) run_timeout=300;; esac
+groups="${NIM_CHECK_GROUPS:-}"
+[ -n "$groups" ] || groups="ALL"
+# module -> group index (first matching group)
+group_of="$object_dir/module-groups.txt"
+: > "$group_of"
+unassigned=0
+while IFS= read -r module; do
+    group_index=0
+    found=""
+    for group in $groups; do
+        for prefix in ${group//+/ }; do
+            case "$prefix" in
+                ALL) found=1 ;;
+                *'*') base="${prefix%\*}"; rest="${module#"$base"}"; [ "$rest" != "$module" ] && [ "${rest#*/}" = "$rest" ] && found=1 ;;
+                */J) folder="${prefix%/J}/"; rest="${module#"$folder"}"; [ "$rest" != "$module" ] && [ "${rest#*/}" = "$rest" ] && found=1 ;;
+                *) [ "${module#"$prefix"/}" != "$module" ] && found=1 ;;
+            esac
+            [ -n "$found" ] && break
+        done
+        [ -n "$found" ] && break
+        group_index=$((group_index + 1))
+    done
+    if [ -n "$found" ]; then
+        echo "$group_index $module" >> "$group_of"
+    else
+        unassigned=$((unassigned + 1))
+    fi
+done < "$ordered"
+status=0
+run_status=0
+error_count=0
+clinits_total=0
+run_total=0
+left_total=0
+group_index=0
+for group in $groups; do
+    # the group's modules in the import order, the group program with its main
+    aggregate="$short_root/allmodules$group_index.nim"
+    : > "$aggregate"
+    clinit_calls="$short_root/clinit-calls$group_index.txt"
+    : > "$clinit_calls"
+    count=0
+    clinits=0
+    while IFS= read -r line; do
+        [ "${line%% *}" = "$group_index" ] || continue
+        module="${line#* }"
+        printf 'import %s as Module%d\n' "$module" "$count" >> "$aggregate"
+        # the static initializer procs of the module's classes (converter nimClinitProc)
+        while IFS= read -r clinit; do
+            clinit="${clinit#    proc }"
+            clinit="${clinit%%\**}"
+            printf 'jrunClinit("%s.%s", Module%d.%s)\n' "$module" "${clinit#jclinit}" "$count" "$clinit" >> "$clinit_calls"
+            clinits=$((clinits + 1))
+        done < <(grep -E '^    proc jclinit[A-Za-z0-9_]+\*\(\) =' "$source_dir/$module.nim")
+        count=$((count + 1))
+    done < "$group_of"
+    {
+        echo 'import allbinary_java'
+        echo 'var jclinitsRun = 0'
+        echo 'proc jrunClinit(name: string, clinit: proc () {.nimcall.}) ='
+        echo '    jGuardedClinit(name, clinit)'
+        echo '    inc jclinitsRun'
+        cat "$clinit_calls"
+        echo 'stdout.writeLine("Nim static initializers run: " & $jclinitsRun & " (" & $jClinitLeftCount & " left an exception)")'
+        echo 'stdout.flushFile()'
+        # Coordinator 12-09: only a Java throwable is report-and-continue; a Nim error/defect or a crash in a static
+        # initializer (allbinary_java.nim jClinitFailedCount) fails the program, so the module fails
+        echo 'if jClinitFailedCount > 0:'
+        echo '    stdout.writeLine("Nim static initializers failed: " & $jClinitFailedCount)'
+        echo '    stdout.flushFile()'
+        echo '    quit(1)'
+    } >> "$aggregate"
+    cp "$aggregate" "$object_dir/"
+    group_index=$((group_index + 1))
+    [ "$count" -gt 0 ] || continue
+    clinits_total=$((clinits_total + clinits))
+    [ "$groups" = "ALL" ] || echo "Nim group $group_index: $group ($count modules, $clinits static initializers)"
+    echo "Nim static initializers: $clinits"
+    group_flags=()
+    for group_errormax in ${NIM_CHECK_ERRORMAX:-}; do
+        [ "${group_errormax%%=*}" = "$group" ] && group_flags=(--errorMax:"${group_errormax#*=}")
+    done
+    program="$short_root/allbinary_nim_${artifact}_clinits$group_index.exe"
+    output="$(${NIM_CHECK_WRAPPER:-} "$compiler" c --hints:off --warning:UnusedImport:off -d:jStaticCheck -d:jClinits "${compiler_flags[@]}" "${group_flags[@]}" "${paths[@]}" --nimcache:"$(cygpath -w "$short_root/nc$group_index")" --cc:gcc --gcc.exe:"$gcc_exe" --gcc.linkerexe:"$gcc_exe" --passL:-static --parallelBuild:"$parallel_build" -o:"$(cygpath -w "$program")" "$(cygpath -w "$aggregate")" 2>&1)"
+    group_status=$?
+    echo "$output"
+    error_count=$((error_count + $(echo "$output" | grep -c -E '\.nim\([0-9]+, [0-9]+\) Error|^Error: ')))
+    if [ "$group_status" = "0" ] && [ -f "$program" ]; then
+        echo "Nim compiled: $artifact"
+        run="$(cd "$short_root" && timeout "$run_timeout" "$program" 2>&1 | tr -d '\r')"
+        group_run_status=$?
+        echo "$run" | grep -E '^Nim static initializer .* (left exception |FAILED )' | head -50
+        echo "$run" | grep -v -E '^Nim static initializer .* (left exception |FAILED )' | tail -20
+        count_line="$(echo "$run" | grep -E "^Nim static initializers run: $clinits \([0-9]+ left an exception\)$" | tail -1)"
+        if [ "$group_run_status" = "0" ] && [ -z "$count_line" ]; then
+            echo "Nim static initializer count line missing or not $clinits"
+            group_run_status=1
+        fi
+        if [ -n "$count_line" ]; then
+            run_total=$((run_total + clinits))
+            left="${count_line#*(}"
+            left_total=$((left_total + ${left%% *}))
+        fi
+        [ "$group_run_status" != "0" ] && echo "Nim run failed: exit $group_run_status" && run_status=$group_run_status
+    else
+        [ "$group_status" = "0" ] && group_status=1
+        status=$group_status
+    fi
+done
+if [ "$unassigned" != "0" ]; then
+    echo "NIM_CHECK_GROUPS leaves $unassigned modules out"
+    [ "$status" = "0" ] && status=1
+fi
+[ "$groups" = "ALL" ] || echo "Nim static initializers run (all groups): $run_total of $clinits_total ($left_total left an exception)"
+if [ "$status" = "0" ] && [ "$run_status" = "0" ] && [ "$run_total" = "$clinits_total" ]; then
     echo "Nim checked: $artifact"
     exit 0
 fi
-# Like Java, a dependency is not checked again here: its own optional dependencies (TsUtil and LogFormatUtil for
-# LogUtil) are not transitive so they are missing. Only errors in this project's modules and the runtime fail the build.
-# An error in the Nim standard library (illformed AST in seqs_v2.nim) is reported at the library line after the
-# "template/generic instantiation ... from here" chain that led to it: it is a dependency error when the outermost link of
-# that chain is in a dependency (NullImage.nim of a dependency that can not see Image). The same holds for an error in a
-# generic of the runtime (newJArray of allbinary_java.nim made with a type a dependency can not see).
-dependency_path="$(cygpath -w "$short_root/d")"
-runtime_path="$(cygpath -w "$short_root/r")"
-library_path="$(cygpath -w "$(dirname "$(dirname "$compiler")")/lib")"
-# The paths go through the environment: awk -v would read the backslashes of a Windows path as escapes
-project_errors="$(echo "$output" | NIM_DEPENDENCY_PATH="$dependency_path" NIM_RUNTIME_PATH="$runtime_path" NIM_LIBRARY_PATH="$library_path" awk '
-    BEGIN { dependency = ENVIRON["NIM_DEPENDENCY_PATH"]; runtime = ENVIRON["NIM_RUNTIME_PATH"]; library = ENVIRON["NIM_LIBRARY_PATH"] }
-    /\.nim\([0-9]+, [0-9]+\) template\/generic instantiation/ {
-        if (origin == "" && index($0, library) != 1 && index($0, runtime) != 1) { origin = $0 }
-        next
-    }
-    /\.nim\([0-9]+, [0-9]+\) Error/ {
-        if (index($0, dependency) > 0) { origin = ""; next }
-        if ((index($0, library) == 1 || index($0, runtime) == 1) && origin != "" && index(origin, dependency) > 0) { origin = ""; next }
-        print
-        origin = ""
-    }')"
-# grep -c reads all of the output: grep -q stops at the first match, and with pipefail the echo it cut off (SIGPIPE on a
-# long output of dependency errors) made this test false
-error_count="$(echo "$output" | grep -c -E '\.nim\([0-9]+, [0-9]+\) Error')"
-if [ -z "$project_errors" ] && [ "$error_count" -gt 0 ]; then
-    echo "Nim dependency errors only: $artifact"
-    exit 0
-fi
+echo "Nim errors: $error_count (nim c exit $status, run exit $run_status)"
 echo "Nim build failed: $artifact" >&2
 if [ "$fail_on_error" = "true" ]; then
     exit 1

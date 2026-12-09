@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/IndexedAnimation as IndexedAnimationModule
@@ -30,15 +30,15 @@ export CircularIndexUtilModule
 
 type
     TweenedImageAnimation* = ref object of IndexedAnimation
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         dx*: int32
         dy*: int32
         totalFrames*: int32
         circularIndexUtil*: CircularIndexUtil
         anchor*: int32
 
-proc newTweenedImageAnimation*(image: Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): TweenedImageAnimation
-proc initTweenedImageAnimation*(this: TweenedImageAnimation, image: Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior)
+proc newTweenedImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): TweenedImageAnimation
+proc initTweenedImageAnimation*(this: TweenedImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior)
 method getAnimationSize*(this: TweenedImageAnimation): int32 {.discardable.}
 method nextFrame*(this: TweenedImageAnimation)
 method previousFrame*(this: TweenedImageAnimation)
@@ -69,7 +69,7 @@ proc initFieldsTweenedImageAnimation(this: TweenedImageAnimation) =
     this.anchor = Anchor.TOP_LEFT
     discard
 
-proc initTweenedImageAnimation*(this: TweenedImageAnimation, image: Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior) =
+proc initTweenedImageAnimation*(this: TweenedImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior) =
         initIndexedAnimation(this, animationBehavior)
         this.initFieldsTweenedImageAnimation()
         this.image = image
@@ -78,7 +78,7 @@ proc initTweenedImageAnimation*(this: TweenedImageAnimation, image: Image, dx: i
         this.totalFrames = totalFrames
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames)
 
-proc newTweenedImageAnimation*(image: Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): TweenedImageAnimation =
+proc newTweenedImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): TweenedImageAnimation =
     result = TweenedImageAnimation()
     initTweenedImageAnimation(result, image, dx, dy, totalFrames, animationBehavior)
 
@@ -119,5 +119,5 @@ method finalize*(this: TweenedImageAnimation) =
         DisposalUtil.getInstance().disposeImage(this.image)
 
 when declared(newTweenedImageAnimationHook5):
-    newTweenedImageAnimationHook5 = proc (image: Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): IndexedAnimation = newTweenedImageAnimation(image, dx, dy, totalFrames, animationBehavior)
+    newTweenedImageAnimationHook5 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): IndexedAnimation = newTweenedImageAnimation(image, dx, dy, totalFrames, animationBehavior)
 

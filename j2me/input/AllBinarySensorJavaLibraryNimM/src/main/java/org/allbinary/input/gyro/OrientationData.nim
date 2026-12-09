@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[OrientationData]): OrientationData {.discardable.}
 
 var OrientationData_SINGLETONValue: OrientationData
 var OrientationData_SINGLETONSet = false
+var OrientationData_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[OrientationData]): OrientationData =
     if not OrientationData_SINGLETONSet:
         OrientationData_SINGLETONSet = true
-        OrientationData_SINGLETONValue = newOrientationData()
+        try:
+            OrientationData_SINGLETONValue = newOrientationData()
+        except JException:
+            OrientationData_SINGLETONFailed = true
+            raise
+    elif OrientationData_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrientationData")
     OrientationData_SINGLETONValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[OrientationData]): OrientationData {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckOrientationData() {.used.} =
         discard OrientationData.getInstance()
+        discard OrientationData.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitOrientationData*() =
         discard OrientationData.SINGLETON
 
 

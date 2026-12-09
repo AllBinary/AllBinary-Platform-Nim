@@ -40,10 +40,17 @@ method getZ*(this: CustomGPoint): int32 {.discardable.}
 
 var CustomGPoint_NULL_CUSTOM_POINTValue: CustomGPoint
 var CustomGPoint_NULL_CUSTOM_POINTSet = false
+var CustomGPoint_NULL_CUSTOM_POINTFailed = false
 proc NULL_CUSTOM_POINT*(t: typedesc[CustomGPoint]): CustomGPoint =
     if not CustomGPoint_NULL_CUSTOM_POINTSet:
         CustomGPoint_NULL_CUSTOM_POINTSet = true
-        CustomGPoint_NULL_CUSTOM_POINTValue = newCustomGPoint(0, 0, 0)
+        try:
+            CustomGPoint_NULL_CUSTOM_POINTValue = newCustomGPoint(0, 0, 0)
+        except JException:
+            CustomGPoint_NULL_CUSTOM_POINTFailed = true
+            raise
+    elif CustomGPoint_NULL_CUSTOM_POINTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomGPoint")
     CustomGPoint_NULL_CUSTOM_POINTValue
 
 
@@ -90,6 +97,11 @@ when defined(jStaticCheck):
     proc jStaticCheckCustomGPoint() {.used.} =
         discard CustomGPoint.getInstance(default(GPoint))
         discard CustomGPoint.getInstance3(default(int32), default(int32))
+        discard CustomGPoint.NULL_CUSTOM_POINT
+
+
+when defined(jClinits):
+    proc jclinitCustomGPoint*() =
         discard CustomGPoint.NULL_CUSTOM_POINT
 
 

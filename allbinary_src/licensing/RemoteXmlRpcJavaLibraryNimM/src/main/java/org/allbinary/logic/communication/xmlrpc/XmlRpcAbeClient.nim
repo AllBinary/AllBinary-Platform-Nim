@@ -74,10 +74,17 @@ method getRemoteMethod*(this: XmlRpcAbeClient): string {.base, discardable.}
 
 var XmlRpcAbeClient_isOnlineValue: bool
 var XmlRpcAbeClient_isOnlineSet = false
+var XmlRpcAbeClient_isOnlineFailed = false
 proc isOnline*(t: typedesc[XmlRpcAbeClient]): bool =
     if not XmlRpcAbeClient_isOnlineSet:
         XmlRpcAbeClient_isOnlineSet = true
-        XmlRpcAbeClient_isOnlineValue = true
+        try:
+            XmlRpcAbeClient_isOnlineValue = true
+        except JException:
+            XmlRpcAbeClient_isOnlineFailed = true
+            raise
+    elif XmlRpcAbeClient_isOnlineFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlRpcAbeClient")
     XmlRpcAbeClient_isOnlineValue
 proc `isOnline=`*(t: typedesc[XmlRpcAbeClient], value: bool) =
     XmlRpcAbeClient_isOnlineSet = true

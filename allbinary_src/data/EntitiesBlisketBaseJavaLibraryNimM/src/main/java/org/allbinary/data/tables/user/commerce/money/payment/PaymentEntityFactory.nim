@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var PaymentEntityFactory_instanceValue: PaymentEntityFactory
 var PaymentEntityFactory_instanceSet = false
+var PaymentEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[PaymentEntityFactory]): PaymentEntityFactory =
     if not PaymentEntityFactory_instanceSet:
         PaymentEntityFactory_instanceSet = true
-        PaymentEntityFactory_instanceValue = newPaymentEntityFactory()
+        try:
+            PaymentEntityFactory_instanceValue = newPaymentEntityFactory()
+        except JException:
+            PaymentEntityFactory_instanceFailed = true
+            raise
+    elif PaymentEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentEntityFactory")
     PaymentEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getPaymentEntityInstance*(this: PaymentEntityFactory): PaymentEntity {.ba
 when defined(jStaticCheck):
     proc jStaticCheckPaymentEntityFactory() {.used.} =
         discard PaymentEntityFactory.getInstance()
+        discard PaymentEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPaymentEntityFactory*() =
         discard PaymentEntityFactory.instance
 
 

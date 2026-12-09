@@ -30,10 +30,17 @@ method getOrCreateInstance*(this: AnimationBehaviorFactory): AnimationBehavior {
 
 var AnimationBehaviorFactory_instanceValue: AnimationBehaviorFactory
 var AnimationBehaviorFactory_instanceSet = false
+var AnimationBehaviorFactory_instanceFailed = false
 proc instance*(t: typedesc[AnimationBehaviorFactory]): AnimationBehaviorFactory =
     if not AnimationBehaviorFactory_instanceSet:
         AnimationBehaviorFactory_instanceSet = true
-        AnimationBehaviorFactory_instanceValue = newAnimationBehaviorFactory()
+        try:
+            AnimationBehaviorFactory_instanceValue = newAnimationBehaviorFactory()
+        except JException:
+            AnimationBehaviorFactory_instanceFailed = true
+            raise
+    elif AnimationBehaviorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnimationBehaviorFactory")
     AnimationBehaviorFactory_instanceValue
 
 
@@ -53,6 +60,11 @@ method getOrCreateInstance*(this: AnimationBehaviorFactory): AnimationBehavior {
 when defined(jStaticCheck):
     proc jStaticCheckAnimationBehaviorFactory() {.used.} =
         discard AnimationBehaviorFactory.getInstance()
+        discard AnimationBehaviorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAnimationBehaviorFactory*() =
         discard AnimationBehaviorFactory.instance
 
 

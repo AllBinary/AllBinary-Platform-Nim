@@ -46,10 +46,17 @@ export CommonSepsModule
 
 var SubDirectory_instanceValue: SubDirectory
 var SubDirectory_instanceSet = false
+var SubDirectory_instanceFailed = false
 proc instance*(t: typedesc[SubDirectory]): SubDirectory =
     if not SubDirectory_instanceSet:
         SubDirectory_instanceSet = true
-        SubDirectory_instanceValue = newSubDirectory()
+        try:
+            SubDirectory_instanceValue = newSubDirectory()
+        except JException:
+            SubDirectory_instanceFailed = true
+            raise
+    elif SubDirectory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SubDirectory")
     SubDirectory_instanceValue
 
 
@@ -98,6 +105,11 @@ when defined(jStaticCheck):
     proc jStaticCheckSubDirectory() {.used.} =
         discard SubDirectory.getInstance()
         discard SubDirectory.toString(default(BasicArrayList))
+        discard SubDirectory.instance
+
+
+when defined(jClinits):
+    proc jclinitSubDirectory*() =
         discard SubDirectory.instance
 
 

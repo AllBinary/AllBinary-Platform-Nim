@@ -44,10 +44,17 @@ proc getInstance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings {.discard
 
 var CommonPhoneStrings_instanceValue: CommonPhoneStrings
 var CommonPhoneStrings_instanceSet = false
+var CommonPhoneStrings_instanceFailed = false
 proc instance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings =
     if not CommonPhoneStrings_instanceSet:
         CommonPhoneStrings_instanceSet = true
-        CommonPhoneStrings_instanceValue = newCommonPhoneStrings()
+        try:
+            CommonPhoneStrings_instanceValue = newCommonPhoneStrings()
+        except JException:
+            CommonPhoneStrings_instanceFailed = true
+            raise
+    elif CommonPhoneStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommonPhoneStrings")
     CommonPhoneStrings_instanceValue
 
 
@@ -85,6 +92,11 @@ proc getInstance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings {.discard
 when defined(jStaticCheck):
     proc jStaticCheckCommonPhoneStrings() {.used.} =
         discard CommonPhoneStrings.getInstance()
+        discard CommonPhoneStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitCommonPhoneStrings*() =
         discard CommonPhoneStrings.instance
 
 

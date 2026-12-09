@@ -55,10 +55,17 @@ export BasicArrayListDModule
 
 var DomHelper_instanceValue: DomHelper
 var DomHelper_instanceSet = false
+var DomHelper_instanceFailed = false
 proc instance*(t: typedesc[DomHelper]): DomHelper =
     if not DomHelper_instanceSet:
         DomHelper_instanceSet = true
-        DomHelper_instanceValue = newDomHelper()
+        try:
+            DomHelper_instanceValue = newDomHelper()
+        except JException:
+            DomHelper_instanceFailed = true
+            raise
+    elif DomHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DomHelper")
     DomHelper_instanceValue
 
 
@@ -186,6 +193,11 @@ method searchNodeList*(this: DomHelper, nodeName: string, nodeList: BasicArrayLi
 when defined(jStaticCheck):
     proc jStaticCheckDomHelper() {.used.} =
         discard DomHelper.getInstance()
+        discard DomHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitDomHelper*() =
         discard DomHelper.instance
 
 

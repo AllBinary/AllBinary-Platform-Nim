@@ -32,10 +32,17 @@ method toString*(this: GameSkillType): string {.discardable.}
 
 var GameSkillType_MANAValue: GameSkillType
 var GameSkillType_MANASet = false
+var GameSkillType_MANAFailed = false
 proc MANA*(t: typedesc[GameSkillType]): GameSkillType =
     if not GameSkillType_MANASet:
         GameSkillType_MANASet = true
-        GameSkillType_MANAValue = newGameSkillType("Mana")
+        try:
+            GameSkillType_MANAValue = newGameSkillType("Mana")
+        except JException:
+            GameSkillType_MANAFailed = true
+            raise
+    elif GameSkillType_MANAFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSkillType")
     GameSkillType_MANAValue
 proc `MANA=`*(t: typedesc[GameSkillType], value: GameSkillType) =
     GameSkillType_MANASet = true
@@ -43,10 +50,17 @@ proc `MANA=`*(t: typedesc[GameSkillType], value: GameSkillType) =
 
 var GameSkillType_REPLENISHValue: GameSkillType
 var GameSkillType_REPLENISHSet = false
+var GameSkillType_REPLENISHFailed = false
 proc REPLENISH*(t: typedesc[GameSkillType]): GameSkillType =
     if not GameSkillType_REPLENISHSet:
         GameSkillType_REPLENISHSet = true
-        GameSkillType_REPLENISHValue = newGameSkillType("Replenish")
+        try:
+            GameSkillType_REPLENISHValue = newGameSkillType("Replenish")
+        except JException:
+            GameSkillType_REPLENISHFailed = true
+            raise
+    elif GameSkillType_REPLENISHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSkillType")
     GameSkillType_REPLENISHValue
 proc `REPLENISH=`*(t: typedesc[GameSkillType], value: GameSkillType) =
     GameSkillType_REPLENISHSet = true
@@ -54,10 +68,17 @@ proc `REPLENISH=`*(t: typedesc[GameSkillType], value: GameSkillType) =
 
 var GameSkillType_TIMEDValue: GameSkillType
 var GameSkillType_TIMEDSet = false
+var GameSkillType_TIMEDFailed = false
 proc TIMED*(t: typedesc[GameSkillType]): GameSkillType =
     if not GameSkillType_TIMEDSet:
         GameSkillType_TIMEDSet = true
-        GameSkillType_TIMEDValue = newGameSkillType("Timed")
+        try:
+            GameSkillType_TIMEDValue = newGameSkillType("Timed")
+        except JException:
+            GameSkillType_TIMEDFailed = true
+            raise
+    elif GameSkillType_TIMEDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSkillType")
     GameSkillType_TIMEDValue
 proc `TIMED=`*(t: typedesc[GameSkillType], value: GameSkillType) =
     GameSkillType_TIMEDSet = true
@@ -65,10 +86,17 @@ proc `TIMED=`*(t: typedesc[GameSkillType], value: GameSkillType) =
 
 var GameSkillType_ATTACKValue: GameSkillType
 var GameSkillType_ATTACKSet = false
+var GameSkillType_ATTACKFailed = false
 proc ATTACK*(t: typedesc[GameSkillType]): GameSkillType =
     if not GameSkillType_ATTACKSet:
         GameSkillType_ATTACKSet = true
-        GameSkillType_ATTACKValue = newGameSkillType("Attack")
+        try:
+            GameSkillType_ATTACKValue = newGameSkillType("Attack")
+        except JException:
+            GameSkillType_ATTACKFailed = true
+            raise
+    elif GameSkillType_ATTACKFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSkillType")
     GameSkillType_ATTACKValue
 proc `ATTACK=`*(t: typedesc[GameSkillType], value: GameSkillType) =
     GameSkillType_ATTACKSet = true
@@ -76,10 +104,17 @@ proc `ATTACK=`*(t: typedesc[GameSkillType], value: GameSkillType) =
 
 var GameSkillType_TRANSPORTValue: GameSkillType
 var GameSkillType_TRANSPORTSet = false
+var GameSkillType_TRANSPORTFailed = false
 proc TRANSPORT*(t: typedesc[GameSkillType]): GameSkillType =
     if not GameSkillType_TRANSPORTSet:
         GameSkillType_TRANSPORTSet = true
-        GameSkillType_TRANSPORTValue = newGameSkillType("Transport")
+        try:
+            GameSkillType_TRANSPORTValue = newGameSkillType("Transport")
+        except JException:
+            GameSkillType_TRANSPORTFailed = true
+            raise
+    elif GameSkillType_TRANSPORTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSkillType")
     GameSkillType_TRANSPORTValue
 proc `TRANSPORT=`*(t: typedesc[GameSkillType], value: GameSkillType) =
     GameSkillType_TRANSPORTSet = true
@@ -111,6 +146,15 @@ method toString*(this: GameSkillType): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameSkillType() {.used.} =
+        discard GameSkillType.MANA
+        discard GameSkillType.REPLENISH
+        discard GameSkillType.TIMED
+        discard GameSkillType.ATTACK
+        discard GameSkillType.TRANSPORT
+
+
+when defined(jClinits):
+    proc jclinitGameSkillType*() =
         discard GameSkillType.MANA
         discard GameSkillType.REPLENISH
         discard GameSkillType.TIMED

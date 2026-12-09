@@ -33,10 +33,17 @@ export BaseGameInitializationModule
 
 var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue: BasicBuildGameInitializerFactory
 var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet = false
+var BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYFailed = false
 proc NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY*(t: typedesc[BasicBuildGameInitializerFactory]): BasicBuildGameInitializerFactory =
     if not BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet:
         BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet = true
-        BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue = newBasicBuildGameInitializerFactory()
+        try:
+            BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue = newBasicBuildGameInitializerFactory()
+        except JException:
+            BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYFailed = true
+            raise
+    elif BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicBuildGameInitializerFactory")
     BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue
 proc `NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY=`*(t: typedesc[BasicBuildGameInitializerFactory], value: BasicBuildGameInitializerFactory) =
     BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYSet = true
@@ -55,6 +62,11 @@ method getInstance*(this: BasicBuildGameInitializerFactory): GameInitializationI
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicBuildGameInitializerFactory() {.used.} =
+        discard BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
+
+
+when defined(jClinits):
+    proc jclinitBasicBuildGameInitializerFactory*() =
         discard BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
 
 

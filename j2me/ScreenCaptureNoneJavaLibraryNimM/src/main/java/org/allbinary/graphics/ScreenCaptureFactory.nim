@@ -31,10 +31,17 @@ export ScreenCaptureNoneFactoryModule
 
 var ScreenCaptureFactory_instanceValue: ScreenCapture
 var ScreenCaptureFactory_instanceSet = false
+var ScreenCaptureFactory_instanceFailed = false
 proc instance*(t: typedesc[ScreenCaptureFactory]): ScreenCapture =
     if not ScreenCaptureFactory_instanceSet:
         ScreenCaptureFactory_instanceSet = true
-        ScreenCaptureFactory_instanceValue = ScreenCaptureNoneFactory.getInstance()
+        try:
+            ScreenCaptureFactory_instanceValue = ScreenCaptureNoneFactory.getInstance()
+        except JException:
+            ScreenCaptureFactory_instanceFailed = true
+            raise
+    elif ScreenCaptureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScreenCaptureFactory")
     ScreenCaptureFactory_instanceValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[ScreenCaptureFactory]): ScreenCapture {.discardabl
 when defined(jStaticCheck):
     proc jStaticCheckScreenCaptureFactory() {.used.} =
         discard ScreenCaptureFactory.getInstance()
+        discard ScreenCaptureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitScreenCaptureFactory*() =
         discard ScreenCaptureFactory.instance
 
 

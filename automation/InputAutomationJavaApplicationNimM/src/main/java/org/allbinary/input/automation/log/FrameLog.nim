@@ -51,10 +51,17 @@ export CommonSepsModule
 
 var FrameLog_frameBytesValue: JArray[int8]
 var FrameLog_frameBytesSet = false
+var FrameLog_frameBytesFailed = false
 proc frameBytes*(t: typedesc[FrameLog]): JArray[int8] =
     if not FrameLog_frameBytesSet:
         FrameLog_frameBytesSet = true
-        FrameLog_frameBytesValue = jGetBytes(jNewString("Frame: "))
+        try:
+            FrameLog_frameBytesValue = jGetBytes(jNewString("Frame: "))
+        except JException:
+            FrameLog_frameBytesFailed = true
+            raise
+    elif FrameLog_frameBytesFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FrameLog")
     FrameLog_frameBytesValue
 proc `frameBytes=`*(t: typedesc[FrameLog], value: JArray[int8]) =
     FrameLog_frameBytesSet = true
@@ -62,10 +69,17 @@ proc `frameBytes=`*(t: typedesc[FrameLog], value: JArray[int8]) =
 
 var FrameLog_infoValue: JArray[int8]
 var FrameLog_infoSet = false
+var FrameLog_infoFailed = false
 proc info*(t: typedesc[FrameLog]): JArray[int8] =
     if not FrameLog_infoSet:
         FrameLog_infoSet = true
-        FrameLog_infoValue = jGetBytes(jNewString("Info: \n"))
+        try:
+            FrameLog_infoValue = jGetBytes(jNewString("Info: \n"))
+        except JException:
+            FrameLog_infoFailed = true
+            raise
+    elif FrameLog_infoFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FrameLog")
     FrameLog_infoValue
 proc `info=`*(t: typedesc[FrameLog], value: JArray[int8]) =
     FrameLog_infoSet = true
@@ -73,10 +87,17 @@ proc `info=`*(t: typedesc[FrameLog], value: JArray[int8]) =
 
 var FrameLog_actionsValue: JArray[int8]
 var FrameLog_actionsSet = false
+var FrameLog_actionsFailed = false
 proc actions*(t: typedesc[FrameLog]): JArray[int8] =
     if not FrameLog_actionsSet:
         FrameLog_actionsSet = true
-        FrameLog_actionsValue = jGetBytes(jNewString("Actions: \n"))
+        try:
+            FrameLog_actionsValue = jGetBytes(jNewString("Actions: \n"))
+        except JException:
+            FrameLog_actionsFailed = true
+            raise
+    elif FrameLog_actionsFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FrameLog")
     FrameLog_actionsValue
 proc `actions=`*(t: typedesc[FrameLog], value: JArray[int8]) =
     FrameLog_actionsSet = true
@@ -135,6 +156,13 @@ method getFrame*(this: FrameLog): int64 {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckFrameLog() {.used.} =
+        discard FrameLog.frameBytes
+        discard FrameLog.info
+        discard FrameLog.actions
+
+
+when defined(jClinits):
+    proc jclinitFrameLog*() =
         discard FrameLog.frameBytes
         discard FrameLog.info
         discard FrameLog.actions

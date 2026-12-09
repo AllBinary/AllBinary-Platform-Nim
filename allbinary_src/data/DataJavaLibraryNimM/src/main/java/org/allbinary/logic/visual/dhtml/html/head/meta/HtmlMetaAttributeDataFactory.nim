@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[HtmlMetaAttributeDataFactory]): HtmlMetaAttributeD
 
 var HtmlMetaAttributeDataFactory_instanceValue: HtmlMetaAttributeDataFactory
 var HtmlMetaAttributeDataFactory_instanceSet = false
+var HtmlMetaAttributeDataFactory_instanceFailed = false
 proc instance*(t: typedesc[HtmlMetaAttributeDataFactory]): HtmlMetaAttributeDataFactory =
     if not HtmlMetaAttributeDataFactory_instanceSet:
         HtmlMetaAttributeDataFactory_instanceSet = true
-        HtmlMetaAttributeDataFactory_instanceValue = newHtmlMetaAttributeDataFactory()
+        try:
+            HtmlMetaAttributeDataFactory_instanceValue = newHtmlMetaAttributeDataFactory()
+        except JException:
+            HtmlMetaAttributeDataFactory_instanceFailed = true
+            raise
+    elif HtmlMetaAttributeDataFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HtmlMetaAttributeDataFactory")
     HtmlMetaAttributeDataFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newHtmlMetaAttributeDataFactory*(): HtmlMetaAttributeDataFactory =
 when defined(jStaticCheck):
     proc jStaticCheckHtmlMetaAttributeDataFactory() {.used.} =
         discard HtmlMetaAttributeDataFactory.getInstance()
+        discard HtmlMetaAttributeDataFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitHtmlMetaAttributeDataFactory*() =
         discard HtmlMetaAttributeDataFactory.instance
 
 

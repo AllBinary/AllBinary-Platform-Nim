@@ -45,10 +45,17 @@ export PreLogUtilModule
 
 var LogUtil_instanceValue: LogUtil
 var LogUtil_instanceSet = false
+var LogUtil_instanceFailed = false
 proc instance*(t: typedesc[LogUtil]): LogUtil =
     if not LogUtil_instanceSet:
         LogUtil_instanceSet = true
-        LogUtil_instanceValue = newLogUtil()
+        try:
+            LogUtil_instanceValue = newLogUtil()
+        except JException:
+            LogUtil_instanceFailed = true
+            raise
+    elif LogUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogUtil")
     LogUtil_instanceValue
 
 
@@ -101,6 +108,11 @@ method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionNam
 when defined(jStaticCheck):
     proc jStaticCheckLogUtil() {.used.} =
         discard LogUtil.getInstance()
+        discard LogUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLogUtil*() =
         discard LogUtil.instance
 
 

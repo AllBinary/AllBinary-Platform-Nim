@@ -26,42 +26,77 @@ proc initShippingMethodData*(this: ShippingMethodData)
 
 var ShippingMethodData_DESCRIPTIONValue: string
 var ShippingMethodData_DESCRIPTIONSet = false
+var ShippingMethodData_DESCRIPTIONFailed = false
 proc DESCRIPTION*(t: typedesc[ShippingMethodData]): string =
     if not ShippingMethodData_DESCRIPTIONSet:
         ShippingMethodData_DESCRIPTIONSet = true
-        ShippingMethodData_DESCRIPTIONValue = "SHIPPINGMETHOD_DESCRIPTION"
+        try:
+            ShippingMethodData_DESCRIPTIONValue = "SHIPPINGMETHOD_DESCRIPTION"
+        except JException:
+            ShippingMethodData_DESCRIPTIONFailed = true
+            raise
+    elif ShippingMethodData_DESCRIPTIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodData")
     ShippingMethodData_DESCRIPTIONValue
 
 var ShippingMethodData_DEFAULTValue: string
 var ShippingMethodData_DEFAULTSet = false
+var ShippingMethodData_DEFAULTFailed = false
 proc DEFAULT*(t: typedesc[ShippingMethodData]): string =
     if not ShippingMethodData_DEFAULTSet:
         ShippingMethodData_DEFAULTSet = true
-        ShippingMethodData_DEFAULTValue = "SHIPPINGMETHOD_DEFAULT"
+        try:
+            ShippingMethodData_DEFAULTValue = "SHIPPINGMETHOD_DEFAULT"
+        except JException:
+            ShippingMethodData_DEFAULTFailed = true
+            raise
+    elif ShippingMethodData_DEFAULTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodData")
     ShippingMethodData_DEFAULTValue
 
 var ShippingMethodData_NAMEValue: string
 var ShippingMethodData_NAMESet = false
+var ShippingMethodData_NAMEFailed = false
 proc NAME*(t: typedesc[ShippingMethodData]): string =
     if not ShippingMethodData_NAMESet:
         ShippingMethodData_NAMESet = true
-        ShippingMethodData_NAMEValue = "SHIPPINGMETHOD_NAME"
+        try:
+            ShippingMethodData_NAMEValue = "SHIPPINGMETHOD_NAME"
+        except JException:
+            ShippingMethodData_NAMEFailed = true
+            raise
+    elif ShippingMethodData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodData")
     ShippingMethodData_NAMEValue
 
 var ShippingMethodData_GROUPValue: string
 var ShippingMethodData_GROUPSet = false
+var ShippingMethodData_GROUPFailed = false
 proc GROUP*(t: typedesc[ShippingMethodData]): string =
     if not ShippingMethodData_GROUPSet:
         ShippingMethodData_GROUPSet = true
-        ShippingMethodData_GROUPValue = "SHIPPINGMETHOD_GROUP"
+        try:
+            ShippingMethodData_GROUPValue = "SHIPPINGMETHOD_GROUP"
+        except JException:
+            ShippingMethodData_GROUPFailed = true
+            raise
+    elif ShippingMethodData_GROUPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodData")
     ShippingMethodData_GROUPValue
 
 var ShippingMethodData_COSTValue: string
 var ShippingMethodData_COSTSet = false
+var ShippingMethodData_COSTFailed = false
 proc COST*(t: typedesc[ShippingMethodData]): string =
     if not ShippingMethodData_COSTSet:
         ShippingMethodData_COSTSet = true
-        ShippingMethodData_COSTValue = "SHIPPINGMETHOD_COST"
+        try:
+            ShippingMethodData_COSTValue = "SHIPPINGMETHOD_COST"
+        except JException:
+            ShippingMethodData_COSTFailed = true
+            raise
+    elif ShippingMethodData_COSTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodData")
     ShippingMethodData_COSTValue
 
 

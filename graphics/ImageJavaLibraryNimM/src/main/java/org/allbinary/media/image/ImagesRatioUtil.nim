@@ -46,10 +46,17 @@ export Graphics2DModule
 
 var ImagesRatioUtil_instanceValue: ImagesRatioUtil
 var ImagesRatioUtil_instanceSet = false
+var ImagesRatioUtil_instanceFailed = false
 proc instance*(t: typedesc[ImagesRatioUtil]): ImagesRatioUtil =
     if not ImagesRatioUtil_instanceSet:
         ImagesRatioUtil_instanceSet = true
-        ImagesRatioUtil_instanceValue = newImagesRatioUtil()
+        try:
+            ImagesRatioUtil_instanceValue = newImagesRatioUtil()
+        except JException:
+            ImagesRatioUtil_instanceFailed = true
+            raise
+    elif ImagesRatioUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImagesRatioUtil")
     ImagesRatioUtil_instanceValue
 
 
@@ -149,6 +156,11 @@ method fudge*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], 
 when defined(jStaticCheck):
     proc jStaticCheckImagesRatioUtil() {.used.} =
         discard ImagesRatioUtil.getInstance()
+        discard ImagesRatioUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImagesRatioUtil*() =
         discard ImagesRatioUtil.instance
 
 

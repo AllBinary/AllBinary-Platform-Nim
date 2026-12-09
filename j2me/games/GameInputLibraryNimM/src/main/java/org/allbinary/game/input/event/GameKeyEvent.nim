@@ -49,10 +49,17 @@ export StringMakerModule
 
 var GameKeyEvent_NONEValue: GameKeyEvent
 var GameKeyEvent_NONESet = false
+var GameKeyEvent_NONEFailed = false
 proc NONE*(t: typedesc[GameKeyEvent]): GameKeyEvent =
     if not GameKeyEvent_NONESet:
         GameKeyEvent_NONESet = true
-        GameKeyEvent_NONEValue = newGameKeyEvent(NullUtil.getInstance().NULL_OBJECT, -1, -1, -1, -1, false)
+        try:
+            GameKeyEvent_NONEValue = newGameKeyEvent(NullUtil.getInstance().NULL_OBJECT, -1, -1, -1, -1, false)
+        except JException:
+            GameKeyEvent_NONEFailed = true
+            raise
+    elif GameKeyEvent_NONEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKeyEvent")
     GameKeyEvent_NONEValue
 
 
@@ -117,6 +124,11 @@ method getSourceId*(this: GameKeyEvent): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameKeyEvent() {.used.} =
         discard GameKeyEvent.createEvent(default(JObject), default(int32), default(int32))
+        discard GameKeyEvent.NONE
+
+
+when defined(jClinits):
+    proc jclinitGameKeyEvent*() =
         discard GameKeyEvent.NONE
 
 

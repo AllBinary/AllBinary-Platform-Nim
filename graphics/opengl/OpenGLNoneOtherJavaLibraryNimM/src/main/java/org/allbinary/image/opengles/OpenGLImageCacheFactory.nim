@@ -31,10 +31,17 @@ proc init*(t: typedesc[OpenGLImageCacheFactory])
 
 var OpenGLImageCacheFactory_IMAGE_CACHEValue: ImageCache
 var OpenGLImageCacheFactory_IMAGE_CACHESet = false
+var OpenGLImageCacheFactory_IMAGE_CACHEFailed = false
 proc IMAGE_CACHE*(t: typedesc[OpenGLImageCacheFactory]): ImageCache =
     if not OpenGLImageCacheFactory_IMAGE_CACHESet:
         OpenGLImageCacheFactory_IMAGE_CACHESet = true
-        OpenGLImageCacheFactory_IMAGE_CACHEValue = ImageCache.NULL_IMAGE_CACHE
+        try:
+            OpenGLImageCacheFactory_IMAGE_CACHEValue = ImageCache.NULL_IMAGE_CACHE
+        except JException:
+            OpenGLImageCacheFactory_IMAGE_CACHEFailed = true
+            raise
+    elif OpenGLImageCacheFactory_IMAGE_CACHEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLImageCacheFactory")
     OpenGLImageCacheFactory_IMAGE_CACHEValue
 proc `IMAGE_CACHE=`*(t: typedesc[OpenGLImageCacheFactory], value: ImageCache) =
     OpenGLImageCacheFactory_IMAGE_CACHESet = true
@@ -59,6 +66,11 @@ when defined(jStaticCheck):
     proc jStaticCheckOpenGLImageCacheFactory() {.used.} =
         discard OpenGLImageCacheFactory.getInstance()
         OpenGLImageCacheFactory.init()
+        discard OpenGLImageCacheFactory.IMAGE_CACHE
+
+
+when defined(jClinits):
+    proc jclinitOpenGLImageCacheFactory*() =
         discard OpenGLImageCacheFactory.IMAGE_CACHE
 
 

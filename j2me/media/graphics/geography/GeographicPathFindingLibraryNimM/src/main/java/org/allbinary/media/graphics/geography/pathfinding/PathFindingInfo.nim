@@ -50,10 +50,17 @@ export BasicArrayListUtilModule
 
 var PathFindingInfo_NULL_PATH_FINDING_INFOValue: PathFindingInfo
 var PathFindingInfo_NULL_PATH_FINDING_INFOSet = false
+var PathFindingInfo_NULL_PATH_FINDING_INFOFailed = false
 proc NULL_PATH_FINDING_INFO*(t: typedesc[PathFindingInfo]): PathFindingInfo =
     if not PathFindingInfo_NULL_PATH_FINDING_INFOSet:
         PathFindingInfo_NULL_PATH_FINDING_INFOSet = true
-        PathFindingInfo_NULL_PATH_FINDING_INFOValue = newPathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance())
+        try:
+            PathFindingInfo_NULL_PATH_FINDING_INFOValue = newPathFindingInfo(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance())
+        except JException:
+            PathFindingInfo_NULL_PATH_FINDING_INFOFailed = true
+            raise
+    elif PathFindingInfo_NULL_PATH_FINDING_INFOFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingInfo")
     PathFindingInfo_NULL_PATH_FINDING_INFOValue
 
 
@@ -98,6 +105,11 @@ method getPathFindingNodeCostInfoFactoryInterface*(this: PathFindingInfo): PathF
 
 when defined(jStaticCheck):
     proc jStaticCheckPathFindingInfo() {.used.} =
+        discard PathFindingInfo.NULL_PATH_FINDING_INFO
+
+
+when defined(jClinits):
+    proc jclinitPathFindingInfo*() =
         discard PathFindingInfo.NULL_PATH_FINDING_INFO
 
 

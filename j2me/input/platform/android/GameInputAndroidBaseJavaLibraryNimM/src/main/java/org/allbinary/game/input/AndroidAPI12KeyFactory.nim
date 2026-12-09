@@ -22,10 +22,17 @@ export AndroidGameKeyModule
 
 var AndroidAPI12KeyFactory_instance12Value: JObject
 var AndroidAPI12KeyFactory_instance12Set = false
+var AndroidAPI12KeyFactory_instance12Failed = false
 proc instance12*(t: typedesc[AndroidAPI12KeyFactory]): JObject =
     if not AndroidAPI12KeyFactory_instance12Set:
         AndroidAPI12KeyFactory_instance12Set = true
-        AndroidAPI12KeyFactory_instance12Value = NullUtil.getInstance().NULL_OBJECT
+        try:
+            AndroidAPI12KeyFactory_instance12Value = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            AndroidAPI12KeyFactory_instance12Failed = true
+            raise
+    elif AndroidAPI12KeyFactory_instance12Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidAPI12KeyFactory")
     AndroidAPI12KeyFactory_instance12Value
 proc `instance12=`*(t: typedesc[AndroidAPI12KeyFactory], value: JObject) =
     AndroidAPI12KeyFactory_instance12Set = true
@@ -63,6 +70,11 @@ proc newAndroidAPI12KeyFactory*(): AndroidAPI12KeyFactory =
 when defined(jStaticCheck):
     proc jStaticCheckAndroidAPI12KeyFactory() {.used.} =
         discard AndroidAPI12KeyFactory.getAPI12Instance()
+        discard AndroidAPI12KeyFactory.instance12
+
+
+when defined(jClinits):
+    proc jclinitAndroidAPI12KeyFactory*() =
         discard AndroidAPI12KeyFactory.instance12
 
 

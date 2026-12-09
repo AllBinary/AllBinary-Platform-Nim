@@ -31,10 +31,17 @@ method clearRunnable*(this: AllBinaryRenderer) {.base.}
 
 var AllBinaryRenderer_instanceValue: AllBinaryRenderer
 var AllBinaryRenderer_instanceSet = false
+var AllBinaryRenderer_instanceFailed = false
 proc instance*(t: typedesc[AllBinaryRenderer]): AllBinaryRenderer =
     if not AllBinaryRenderer_instanceSet:
         AllBinaryRenderer_instanceSet = true
-        AllBinaryRenderer_instanceValue = newAllBinaryRenderer()
+        try:
+            AllBinaryRenderer_instanceValue = newAllBinaryRenderer()
+        except JException:
+            AllBinaryRenderer_instanceFailed = true
+            raise
+    elif AllBinaryRenderer_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryRenderer")
     AllBinaryRenderer_instanceValue
 
 
@@ -57,6 +64,11 @@ method clearRunnable*(this: AllBinaryRenderer) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryRenderer() {.used.} =
         discard AllBinaryRenderer.getInstance()
+        discard AllBinaryRenderer.instance
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryRenderer*() =
         discard AllBinaryRenderer.instance
 
 

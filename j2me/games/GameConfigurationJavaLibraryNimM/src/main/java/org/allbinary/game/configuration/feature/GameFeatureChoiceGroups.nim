@@ -38,10 +38,17 @@ export StdUtilModule
 
 var GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue: GameFeatureChoiceGroups
 var GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet = false
+var GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveFailed = false
 proc gameFeatureChoiceGroupsExclusive*(t: typedesc[GameFeatureChoiceGroups]): GameFeatureChoiceGroups =
     if not GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet:
         GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet = true
-        GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue = newGameFeatureChoiceGroups()
+        try:
+            GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue = newGameFeatureChoiceGroups()
+        except JException:
+            GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveFailed = true
+            raise
+    elif GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameFeatureChoiceGroups")
     GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveValue
 proc `gameFeatureChoiceGroupsExclusive=`*(t: typedesc[GameFeatureChoiceGroups], value: GameFeatureChoiceGroups) =
     GameFeatureChoiceGroups_gameFeatureChoiceGroupsExclusiveSet = true
@@ -49,10 +56,17 @@ proc `gameFeatureChoiceGroupsExclusive=`*(t: typedesc[GameFeatureChoiceGroups], 
 
 var GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue: GameFeatureChoiceGroups
 var GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet = false
+var GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleFailed = false
 proc gameFeatureChoiceGroupsMultiple*(t: typedesc[GameFeatureChoiceGroups]): GameFeatureChoiceGroups =
     if not GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet:
         GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet = true
-        GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue = newGameFeatureChoiceGroups()
+        try:
+            GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue = newGameFeatureChoiceGroups()
+        except JException:
+            GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleFailed = true
+            raise
+    elif GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameFeatureChoiceGroups")
     GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleValue
 proc `gameFeatureChoiceGroupsMultiple=`*(t: typedesc[GameFeatureChoiceGroups], value: GameFeatureChoiceGroups) =
     GameFeatureChoiceGroups_gameFeatureChoiceGroupsMultipleSet = true
@@ -88,6 +102,12 @@ when defined(jStaticCheck):
     proc jStaticCheckGameFeatureChoiceGroups() {.used.} =
         discard GameFeatureChoiceGroups.getExclusiveInstance()
         discard GameFeatureChoiceGroups.getMultipleInstance()
+        discard GameFeatureChoiceGroups.gameFeatureChoiceGroupsExclusive
+        discard GameFeatureChoiceGroups.gameFeatureChoiceGroupsMultiple
+
+
+when defined(jClinits):
+    proc jclinitGameFeatureChoiceGroups*() =
         discard GameFeatureChoiceGroups.gameFeatureChoiceGroupsExclusive
         discard GameFeatureChoiceGroups.gameFeatureChoiceGroupsMultiple
 

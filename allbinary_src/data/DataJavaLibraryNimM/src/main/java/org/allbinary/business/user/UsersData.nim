@@ -26,10 +26,17 @@ proc initUsersData*(this: UsersData)
 
 var UsersData_NAMEValue: string
 var UsersData_NAMESet = false
+var UsersData_NAMEFailed = false
 proc NAME*(t: typedesc[UsersData]): string =
     if not UsersData_NAMESet:
         UsersData_NAMESet = true
-        UsersData_NAMEValue = "USERS_NAME"
+        try:
+            UsersData_NAMEValue = "USERS_NAME"
+        except JException:
+            UsersData_NAMEFailed = true
+            raise
+    elif UsersData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UsersData")
     UsersData_NAMEValue
 
 

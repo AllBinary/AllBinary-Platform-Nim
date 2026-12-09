@@ -35,10 +35,17 @@ export StringMakerModule
 
 var PlatformRecordIdUtil_instanceValue: PlatformRecordIdUtil
 var PlatformRecordIdUtil_instanceSet = false
+var PlatformRecordIdUtil_instanceFailed = false
 proc instance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil =
     if not PlatformRecordIdUtil_instanceSet:
         PlatformRecordIdUtil_instanceSet = true
-        PlatformRecordIdUtil_instanceValue = newPlatformRecordIdUtil()
+        try:
+            PlatformRecordIdUtil_instanceValue = newPlatformRecordIdUtil()
+        except JException:
+            PlatformRecordIdUtil_instanceFailed = true
+            raise
+    elif PlatformRecordIdUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlatformRecordIdUtil")
     PlatformRecordIdUtil_instanceValue
 
 
@@ -63,6 +70,11 @@ method getRecordId*(this: PlatformRecordIdUtil, abeClientInformation: AbeClientI
 when defined(jStaticCheck):
     proc jStaticCheckPlatformRecordIdUtil() {.used.} =
         discard PlatformRecordIdUtil.getInstance()
+        discard PlatformRecordIdUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPlatformRecordIdUtil*() =
         discard PlatformRecordIdUtil.instance
 
 

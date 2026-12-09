@@ -45,18 +45,32 @@ export NullIndexedAnimationInnerModule
 
 var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue: JArray[IndexedAnimation]
 var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet = false
+var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYFailed = false
 proc NULL_INDEXED_ANIMATION_ARRAY*(t: typedesc[NullIndexedAnimationFactory]): JArray[IndexedAnimation] =
     if not NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet:
         NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYSet = true
-        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue = newJArray[IndexedAnimation](0, default(IndexedAnimation))
+        try:
+            NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue = newJArray[IndexedAnimation](0, default(IndexedAnimation))
+        except JException:
+            NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYFailed = true
+            raise
+    elif NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullIndexedAnimationFactory")
     NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAYValue
 
 var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue: NullIndexedAnimationFactory
 var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet = false
+var NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticFailed = false
 proc NULL_INDEXED_ANIMATION_FACTORYStatic*(t: typedesc[NullIndexedAnimationFactory]): NullIndexedAnimationFactory =
     if not NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet:
         NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet = true
-        NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue = newNullIndexedAnimationFactory()
+        try:
+            NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue = newNullIndexedAnimationFactory()
+        except JException:
+            NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticFailed = true
+            raise
+    elif NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullIndexedAnimationFactory")
     NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticValue
 proc `NULL_INDEXED_ANIMATION_FACTORYStatic=`*(t: typedesc[NullIndexedAnimationFactory], value: NullIndexedAnimationFactory) =
     NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_FACTORYStaticSet = true
@@ -91,6 +105,12 @@ method setInitialScale*(this: NullIndexedAnimationFactory, scaleProperties: Scal
 when defined(jStaticCheck):
     proc jStaticCheckNullIndexedAnimationFactory() {.used.} =
         discard NullIndexedAnimationFactory.getFactoryInstance()
+        discard NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY
+        discard NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORYStatic
+
+
+when defined(jClinits):
+    proc jclinitNullIndexedAnimationFactory*() =
         discard NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_ARRAY
         discard NullIndexedAnimationFactory.NULL_INDEXED_ANIMATION_FACTORYStatic
 

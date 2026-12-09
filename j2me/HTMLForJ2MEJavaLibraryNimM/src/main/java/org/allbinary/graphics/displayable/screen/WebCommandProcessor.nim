@@ -49,10 +49,17 @@ export PlayNModule
 
 var WebCommandProcessor_instanceValue: WebCommandProcessor
 var WebCommandProcessor_instanceSet = false
+var WebCommandProcessor_instanceFailed = false
 proc instance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor =
     if not WebCommandProcessor_instanceSet:
         WebCommandProcessor_instanceSet = true
-        WebCommandProcessor_instanceValue = newWebCommandProcessor()
+        try:
+            WebCommandProcessor_instanceValue = newWebCommandProcessor()
+        except JException:
+            WebCommandProcessor_instanceFailed = true
+            raise
+    elif WebCommandProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WebCommandProcessor")
     WebCommandProcessor_instanceValue
 
 
@@ -84,6 +91,11 @@ method process*(this: WebCommandProcessor, midletCommandListener: CommandListene
 when defined(jStaticCheck):
     proc jStaticCheckWebCommandProcessor() {.used.} =
         discard WebCommandProcessor.getInstance()
+        discard WebCommandProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitWebCommandProcessor*() =
         discard WebCommandProcessor.instance
 
 

@@ -44,10 +44,17 @@ method toString*(this: SequenceAI): string {.discardable.}
 
 var SequenceAI_SEQUENCE_AIValue: string
 var SequenceAI_SEQUENCE_AISet = false
+var SequenceAI_SEQUENCE_AIFailed = false
 proc SEQUENCE_AIPrivate*(t: typedesc[SequenceAI]): string =
     if not SequenceAI_SEQUENCE_AISet:
         SequenceAI_SEQUENCE_AISet = true
-        SequenceAI_SEQUENCE_AIValue = "Sequence AI"
+        try:
+            SequenceAI_SEQUENCE_AIValue = "Sequence AI"
+        except JException:
+            SequenceAI_SEQUENCE_AIFailed = true
+            raise
+    elif SequenceAI_SEQUENCE_AIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SequenceAI")
     SequenceAI_SEQUENCE_AIValue
 
 import org/allbinary/ai/ArtificialIntelligence as ArtificialIntelligenceModule

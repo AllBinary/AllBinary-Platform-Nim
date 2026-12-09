@@ -29,10 +29,17 @@ method vibrate*(this: AllBinaryNoVibration, duration: int32, `type`: int32, volu
 
 var AllBinaryNoVibration_NO_VIBRATIONValue: AllBinaryVibrationME
 var AllBinaryNoVibration_NO_VIBRATIONSet = false
+var AllBinaryNoVibration_NO_VIBRATIONFailed = false
 proc NO_VIBRATION*(t: typedesc[AllBinaryNoVibration]): AllBinaryVibrationME =
     if not AllBinaryNoVibration_NO_VIBRATIONSet:
         AllBinaryNoVibration_NO_VIBRATIONSet = true
-        AllBinaryNoVibration_NO_VIBRATIONValue = newAllBinaryNoVibration()
+        try:
+            AllBinaryNoVibration_NO_VIBRATIONValue = newAllBinaryNoVibration()
+        except JException:
+            AllBinaryNoVibration_NO_VIBRATIONFailed = true
+            raise
+    elif AllBinaryNoVibration_NO_VIBRATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryNoVibration")
     AllBinaryNoVibration_NO_VIBRATIONValue
 proc `NO_VIBRATION=`*(t: typedesc[AllBinaryNoVibration], value: AllBinaryVibrationME) =
     AllBinaryNoVibration_NO_VIBRATIONSet = true
@@ -51,6 +58,11 @@ method vibrate*(this: AllBinaryNoVibration, duration: int32, `type`: int32, volu
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryNoVibration() {.used.} =
+        discard AllBinaryNoVibration.NO_VIBRATION
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryNoVibration*() =
         discard AllBinaryNoVibration.NO_VIBRATION
 
 

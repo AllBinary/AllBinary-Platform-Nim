@@ -33,10 +33,17 @@ export StringUtilModule
 
 var NoHardwareComponent_instanceValue: NoHardwareComponent
 var NoHardwareComponent_instanceSet = false
+var NoHardwareComponent_instanceFailed = false
 proc instance*(t: typedesc[NoHardwareComponent]): NoHardwareComponent =
     if not NoHardwareComponent_instanceSet:
         NoHardwareComponent_instanceSet = true
-        NoHardwareComponent_instanceValue = newNoHardwareComponent()
+        try:
+            NoHardwareComponent_instanceValue = newNoHardwareComponent()
+        except JException:
+            NoHardwareComponent_instanceFailed = true
+            raise
+    elif NoHardwareComponent_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoHardwareComponent")
     NoHardwareComponent_instanceValue
 
 
@@ -61,6 +68,11 @@ method toString*(this: NoHardwareComponent): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckNoHardwareComponent() {.used.} =
         discard NoHardwareComponent.getInstance()
+        discard NoHardwareComponent.instance
+
+
+when defined(jClinits):
+    proc jclinitNoHardwareComponent*() =
         discard NoHardwareComponent.instance
 
 

@@ -110,10 +110,17 @@ proc getInstance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactio
 
 var PaymentTransactionKeysFactory_instanceValue: PaymentTransactionKeysFactory
 var PaymentTransactionKeysFactory_instanceSet = false
+var PaymentTransactionKeysFactory_instanceFailed = false
 proc instance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactionKeysFactory =
     if not PaymentTransactionKeysFactory_instanceSet:
         PaymentTransactionKeysFactory_instanceSet = true
-        PaymentTransactionKeysFactory_instanceValue = newPaymentTransactionKeysFactory()
+        try:
+            PaymentTransactionKeysFactory_instanceValue = newPaymentTransactionKeysFactory()
+        except JException:
+            PaymentTransactionKeysFactory_instanceFailed = true
+            raise
+    elif PaymentTransactionKeysFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentTransactionKeysFactory")
     PaymentTransactionKeysFactory_instanceValue
 
 
@@ -215,6 +222,11 @@ proc getInstance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactio
 when defined(jStaticCheck):
     proc jStaticCheckPaymentTransactionKeysFactory() {.used.} =
         discard PaymentTransactionKeysFactory.getInstance()
+        discard PaymentTransactionKeysFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPaymentTransactionKeysFactory*() =
         discard PaymentTransactionKeysFactory.instance
 
 

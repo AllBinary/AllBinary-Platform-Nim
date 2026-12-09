@@ -59,10 +59,17 @@ export AbeClassLoaderModule
 
 var AbeFactory_instanceValue: AbeFactory
 var AbeFactory_instanceSet = false
+var AbeFactory_instanceFailed = false
 proc instance*(t: typedesc[AbeFactory]): AbeFactory =
     if not AbeFactory_instanceSet:
         AbeFactory_instanceSet = true
-        AbeFactory_instanceValue = newAbeFactory()
+        try:
+            AbeFactory_instanceValue = newAbeFactory()
+        except JException:
+            AbeFactory_instanceFailed = true
+            raise
+    elif AbeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbeFactory")
     AbeFactory_instanceValue
 
 
@@ -161,6 +168,11 @@ method getClass*(this: AbeFactory, abeClientInformation: AbeClientInformationInt
 when defined(jStaticCheck):
     proc jStaticCheckAbeFactory() {.used.} =
         discard AbeFactory.getInstance()
+        discard AbeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAbeFactory*() =
         discard AbeFactory.instance
 
 

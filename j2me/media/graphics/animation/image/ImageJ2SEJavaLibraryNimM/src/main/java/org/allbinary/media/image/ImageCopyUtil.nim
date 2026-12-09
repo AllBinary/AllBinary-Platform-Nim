@@ -19,8 +19,8 @@
 import allbinary_java
 import java/awt/image/BufferedImage as BufferedImageModule
 export BufferedImageModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/media/image/ImageUtil as ImageUtilModule
@@ -38,9 +38,9 @@ type
 proc newImageCopyUtil*(): ImageCopyUtil
 proc initImageCopyUtil*(this: ImageCopyUtil)
 proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.}
-method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
-method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
-method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, canvasScale: float32, resize: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
@@ -49,10 +49,17 @@ export J2SEImmutableImageModule
 
 var ImageCopyUtil_instanceValue: ImageCopyUtil
 var ImageCopyUtil_instanceSet = false
+var ImageCopyUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
     if not ImageCopyUtil_instanceSet:
         ImageCopyUtil_instanceSet = true
-        ImageCopyUtil_instanceValue = newImageCopyUtil()
+        try:
+            ImageCopyUtil_instanceValue = newImageCopyUtil()
+        except JException:
+            ImageCopyUtil_instanceFailed = true
+            raise
+    elif ImageCopyUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCopyUtil")
     ImageCopyUtil_instanceValue
 
 
@@ -75,18 +82,18 @@ proc newImageCopyUtil*(): ImageCopyUtil =
     result = ImageCopyUtil()
     initImageCopyUtil(result)
 
-method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.createImage(originalImage)
 
-method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
-        let image: Image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
+method createImage*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
         if image.isMutable():
             image.getGraphics().drawImage(originalImage, 0, 0, this.anchor)
             return image
         else:
             raise newJException("Exception", "Not Mutable")
 
-method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.} =
+method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, canvasScale: float32, resize: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         var newWidth: int32 = jToInt32(float64((float32(float32(originalImage.getWidth())) * canvasScale)))
         var newHeight: int32 = jToInt32(float64((float32(float32(originalImage.getHeight())) * canvasScale)))
         if resize:
@@ -102,6 +109,11 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
 when defined(jStaticCheck):
     proc jStaticCheckImageCopyUtil() {.used.} =
         discard ImageCopyUtil.getInstance()
+        discard ImageCopyUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCopyUtil*() =
         discard ImageCopyUtil.instance
 
 

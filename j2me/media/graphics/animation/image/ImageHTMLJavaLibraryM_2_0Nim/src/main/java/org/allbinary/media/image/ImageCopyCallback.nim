@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import playn/core/Callback as CallbackModule
 export CallbackModule
 import playn/core/CoreImage as CoreImageModule
@@ -31,13 +31,13 @@ type
     ImageCopyCallback* = ref object of Callback
         jouter*: ImageModifierUtil
         imageModifierUtil*: ImageModifierUtil
-        imageArray*: JArray[Image]
+        imageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
         index*: int32
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         image3*: CoreImage
 
-proc newImageCopyCallback*(jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image, image3: CoreImage): ImageCopyCallback
-proc initImageCopyCallback*(this: ImageCopyCallback, jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image, image3: CoreImage)
+proc newImageCopyCallback*(jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, image3: CoreImage): ImageCopyCallback
+proc initImageCopyCallback*(this: ImageCopyCallback, jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, image3: CoreImage)
 method onSuccess*(this: ImageCopyCallback, resource: JObject)
 method onFailure*(this: ImageCopyCallback, e: JException)
 
@@ -59,7 +59,7 @@ proc initFieldsImageCopyCallback(this: ImageCopyCallback) =
     
     discard
 
-proc initImageCopyCallback*(this: ImageCopyCallback, jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image, image3: CoreImage) =
+proc initImageCopyCallback*(this: ImageCopyCallback, jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, image3: CoreImage) =
         this.jouter = jouter
         this.initFieldsImageCopyCallback()
         this.imageModifierUtil = imageModifierUtil
@@ -68,7 +68,7 @@ proc initImageCopyCallback*(this: ImageCopyCallback, jouter: ImageModifierUtil, 
         this.image = image
         this.image3 = image3
 
-proc newImageCopyCallback*(jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image, image3: CoreImage): ImageCopyCallback =
+proc newImageCopyCallback*(jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, image3: CoreImage): ImageCopyCallback =
     result = ImageCopyCallback()
     initImageCopyCallback(result, jouter, imageModifierUtil, imageArray, index, image, image3)
 

@@ -34,10 +34,17 @@ export CommonSepsModule
 
 var HttpData_instanceValue: HttpData
 var HttpData_instanceSet = false
+var HttpData_instanceFailed = false
 proc instance*(t: typedesc[HttpData]): HttpData =
     if not HttpData_instanceSet:
         HttpData_instanceSet = true
-        HttpData_instanceValue = newHttpData()
+        try:
+            HttpData_instanceValue = newHttpData()
+        except JException:
+            HttpData_instanceFailed = true
+            raise
+    elif HttpData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HttpData")
     HttpData_instanceValue
 
 
@@ -66,6 +73,11 @@ proc newHttpData*(): HttpData =
 when defined(jStaticCheck):
     proc jStaticCheckHttpData() {.used.} =
         discard HttpData.getInstance()
+        discard HttpData.instance
+
+
+when defined(jClinits):
+    proc jclinitHttpData*() =
         discard HttpData.instance
 
 

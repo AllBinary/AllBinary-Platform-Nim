@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import playn/core/util/Callback as CallbackModule
 export CallbackModule
 import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
@@ -26,14 +26,14 @@ export ImageModifierUtilModule
 
 type
     ImageModifierUtil_Anon_handleImage_1* = ref object of Callback
-        image*: Image
-        imageArray*: JArray[Image]
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
+        imageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
         index*: int32
         image3*: Image
         jouter*: ImageModifierUtil
 
-proc newImageModifierUtil_Anon_handleImage_1*(image: Image, imageArray: JArray[Image], index: int32, image3: Image, jouter: ImageModifierUtil): ImageModifierUtil_Anon_handleImage_1
-proc initImageModifierUtil_Anon_handleImage_1*(this: ImageModifierUtil_Anon_handleImage_1, image: Image, imageArray: JArray[Image], index: int32, image3: Image, jouter: ImageModifierUtil)
+proc newImageModifierUtil_Anon_handleImage_1*(image: JQ_javax_microedition_lcdui_ImageModule.Image, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image3: Image, jouter: ImageModifierUtil): ImageModifierUtil_Anon_handleImage_1
+proc initImageModifierUtil_Anon_handleImage_1*(this: ImageModifierUtil_Anon_handleImage_1, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image3: Image, jouter: ImageModifierUtil)
 method onSuccess*(this: ImageModifierUtil_Anon_handleImage_1, resource: JObject)
 method onFailure*(this: ImageModifierUtil_Anon_handleImage_1, e: JException)
 
@@ -53,7 +53,7 @@ proc initFieldsImageModifierUtil_Anon_handleImage_1(this: ImageModifierUtil_Anon
     
     discard
 
-proc initImageModifierUtil_Anon_handleImage_1*(this: ImageModifierUtil_Anon_handleImage_1, image: Image, imageArray: JArray[Image], index: int32, image3: Image, jouter: ImageModifierUtil) =
+proc initImageModifierUtil_Anon_handleImage_1*(this: ImageModifierUtil_Anon_handleImage_1, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image3: Image, jouter: ImageModifierUtil) =
         when declared(initCallback): initCallback(this)
         this.initFieldsImageModifierUtil_Anon_handleImage_1()
         this.image = image
@@ -62,7 +62,7 @@ proc initImageModifierUtil_Anon_handleImage_1*(this: ImageModifierUtil_Anon_hand
         this.image3 = image3
         this.jouter = jouter
 
-proc newImageModifierUtil_Anon_handleImage_1*(image: Image, imageArray: JArray[Image], index: int32, image3: Image, jouter: ImageModifierUtil): ImageModifierUtil_Anon_handleImage_1 =
+proc newImageModifierUtil_Anon_handleImage_1*(image: JQ_javax_microedition_lcdui_ImageModule.Image, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image3: Image, jouter: ImageModifierUtil): ImageModifierUtil_Anon_handleImage_1 =
     result = ImageModifierUtil_Anon_handleImage_1()
     initImageModifierUtil_Anon_handleImage_1(result, image, imageArray, index, image3, jouter)
 
@@ -76,5 +76,5 @@ method onFailure*(this: ImageModifierUtil_Anon_handleImage_1, e: JException) =
         logUtil.putF(newStringMaker().append(this.jouter.commonStrings.EXCEPTION_LABEL).append(this.jouter.resourceCallbackStrings.ERROR).append(this.image.getName()).toString(), this, this.jouter.resourceCallbackStrings.HANDLE_IMAGE)
 
 when declared(newImageModifierUtil_Anon_handleImage_1Hook5):
-    newImageModifierUtil_Anon_handleImage_1Hook5 = proc (image: Image, imageArray: JArray[Image], index: int32, image3: Image, jouter: ImageModifierUtil): Callback = newImageModifierUtil_Anon_handleImage_1(image, imageArray, index, image3, jouter)
+    newImageModifierUtil_Anon_handleImage_1Hook5 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image3: Image, jouter: ImageModifierUtil): Callback = newImageModifierUtil_Anon_handleImage_1(image, imageArray, index, image3, jouter)
 

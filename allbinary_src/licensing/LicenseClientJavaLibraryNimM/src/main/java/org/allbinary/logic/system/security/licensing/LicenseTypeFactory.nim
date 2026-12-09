@@ -35,10 +35,17 @@ export CommonStringsModule
 
 var LicenseTypeFactory_instanceValue: LicenseTypeFactory
 var LicenseTypeFactory_instanceSet = false
+var LicenseTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[LicenseTypeFactory]): LicenseTypeFactory =
     if not LicenseTypeFactory_instanceSet:
         LicenseTypeFactory_instanceSet = true
-        LicenseTypeFactory_instanceValue = newLicenseTypeFactory()
+        try:
+            LicenseTypeFactory_instanceValue = newLicenseTypeFactory()
+        except JException:
+            LicenseTypeFactory_instanceFailed = true
+            raise
+    elif LicenseTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseTypeFactory")
     LicenseTypeFactory_instanceValue
 
 
@@ -69,6 +76,11 @@ method getInstance*(this: LicenseTypeFactory, name: string): LicenseType {.base,
 when defined(jStaticCheck):
     proc jStaticCheckLicenseTypeFactory() {.used.} =
         discard LicenseTypeFactory.getInstance()
+        discard LicenseTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseTypeFactory*() =
         discard LicenseTypeFactory.instance
 
 

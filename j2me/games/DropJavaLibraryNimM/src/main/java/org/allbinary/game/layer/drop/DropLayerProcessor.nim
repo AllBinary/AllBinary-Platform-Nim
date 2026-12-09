@@ -39,10 +39,17 @@ export DropLayerInterfaceModule
 
 var DropLayerProcessor_LAYER_PROCESSORValue: BasicLayerProcessor
 var DropLayerProcessor_LAYER_PROCESSORSet = false
+var DropLayerProcessor_LAYER_PROCESSORFailed = false
 proc LAYER_PROCESSORPrivate*(t: typedesc[DropLayerProcessor]): BasicLayerProcessor =
     if not DropLayerProcessor_LAYER_PROCESSORSet:
         DropLayerProcessor_LAYER_PROCESSORSet = true
-        DropLayerProcessor_LAYER_PROCESSORValue = newDropLayerProcessor()
+        try:
+            DropLayerProcessor_LAYER_PROCESSORValue = newDropLayerProcessor()
+        except JException:
+            DropLayerProcessor_LAYER_PROCESSORFailed = true
+            raise
+    elif DropLayerProcessor_LAYER_PROCESSORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DropLayerProcessor")
     DropLayerProcessor_LAYER_PROCESSORValue
 
 
@@ -76,6 +83,11 @@ method process*(this: DropLayerProcessor, allBinaryLayerManager: AllBinaryLayerM
 when defined(jStaticCheck):
     proc jStaticCheckDropLayerProcessor() {.used.} =
         discard DropLayerProcessor.getInstance()
+        discard DropLayerProcessor.LAYER_PROCESSORPrivate
+
+
+when defined(jClinits):
+    proc jclinitDropLayerProcessor*() =
         discard DropLayerProcessor.LAYER_PROCESSORPrivate
 
 

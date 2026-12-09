@@ -42,10 +42,17 @@ proc getInstance*(t: typedesc[OperatingSystems]): OperatingSystems {.discardable
 
 var OperatingSystems_instanceValue: OperatingSystems
 var OperatingSystems_instanceSet = false
+var OperatingSystems_instanceFailed = false
 proc instance*(t: typedesc[OperatingSystems]): OperatingSystems =
     if not OperatingSystems_instanceSet:
         OperatingSystems_instanceSet = true
-        OperatingSystems_instanceValue = newOperatingSystems()
+        try:
+            OperatingSystems_instanceValue = newOperatingSystems()
+        except JException:
+            OperatingSystems_instanceFailed = true
+            raise
+    elif OperatingSystems_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OperatingSystems")
     OperatingSystems_instanceValue
 
 
@@ -85,6 +92,11 @@ proc getInstance*(t: typedesc[OperatingSystems]): OperatingSystems {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckOperatingSystems() {.used.} =
         discard OperatingSystems.getInstance()
+        discard OperatingSystems.instance
+
+
+when defined(jClinits):
+    proc jclinitOperatingSystems*() =
         discard OperatingSystems.instance
 
 

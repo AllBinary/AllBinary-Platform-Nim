@@ -69,10 +69,17 @@ export BasicArrayListDModule
 
 var BlisketBackupFactory_instanceValue: BlisketBackupFactory
 var BlisketBackupFactory_instanceSet = false
+var BlisketBackupFactory_instanceFailed = false
 proc instance*(t: typedesc[BlisketBackupFactory]): BlisketBackupFactory =
     if not BlisketBackupFactory_instanceSet:
         BlisketBackupFactory_instanceSet = true
-        BlisketBackupFactory_instanceValue = newBlisketBackupFactory()
+        try:
+            BlisketBackupFactory_instanceValue = newBlisketBackupFactory()
+        except JException:
+            BlisketBackupFactory_instanceFailed = true
+            raise
+    elif BlisketBackupFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BlisketBackupFactory")
     BlisketBackupFactory_instanceValue
 
 
@@ -233,6 +240,11 @@ method backup*(this: BlisketBackupFactory, fileBasicArrayList: BasicArrayList, z
 when defined(jStaticCheck):
     proc jStaticCheckBlisketBackupFactory() {.used.} =
         discard BlisketBackupFactory.getInstance()
+        discard BlisketBackupFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBlisketBackupFactory*() =
         discard BlisketBackupFactory.instance
 
 

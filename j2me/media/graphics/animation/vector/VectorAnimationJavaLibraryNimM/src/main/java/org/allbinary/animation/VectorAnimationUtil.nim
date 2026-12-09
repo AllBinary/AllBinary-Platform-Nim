@@ -35,10 +35,17 @@ export GPointModule
 
 var VectorAnimationUtil_instanceValue: VectorAnimationUtil
 var VectorAnimationUtil_instanceSet = false
+var VectorAnimationUtil_instanceFailed = false
 proc instance*(t: typedesc[VectorAnimationUtil]): VectorAnimationUtil =
     if not VectorAnimationUtil_instanceSet:
         VectorAnimationUtil_instanceSet = true
-        VectorAnimationUtil_instanceValue = newVectorAnimationUtil()
+        try:
+            VectorAnimationUtil_instanceValue = newVectorAnimationUtil()
+        except JException:
+            VectorAnimationUtil_instanceFailed = true
+            raise
+    elif VectorAnimationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VectorAnimationUtil")
     VectorAnimationUtil_instanceValue
 
 
@@ -107,6 +114,11 @@ method toFrameArrayFromPointBasicArrayList*(this: VectorAnimationUtil, list: Bas
 when defined(jStaticCheck):
     proc jStaticCheckVectorAnimationUtil() {.used.} =
         discard VectorAnimationUtil.getInstance()
+        discard VectorAnimationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitVectorAnimationUtil*() =
         discard VectorAnimationUtil.instance
 
 

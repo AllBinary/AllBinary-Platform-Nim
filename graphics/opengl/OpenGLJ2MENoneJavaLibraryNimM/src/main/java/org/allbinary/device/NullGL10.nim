@@ -28,10 +28,17 @@ proc newNullGL10*(): NullGL10
 
 var NullGL10_NULL_GL10StaticValue: NullGL10
 var NullGL10_NULL_GL10StaticSet = false
+var NullGL10_NULL_GL10StaticFailed = false
 proc NULL_GL10Static*(t: typedesc[NullGL10]): NullGL10 =
     if not NullGL10_NULL_GL10StaticSet:
         NullGL10_NULL_GL10StaticSet = true
-        NullGL10_NULL_GL10StaticValue = newNullGL10()
+        try:
+            NullGL10_NULL_GL10StaticValue = newNullGL10()
+        except JException:
+            NullGL10_NULL_GL10StaticFailed = true
+            raise
+    elif NullGL10_NULL_GL10StaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullGL10")
     NullGL10_NULL_GL10StaticValue
 
 
@@ -44,6 +51,11 @@ proc newNullGL10*(): NullGL10 =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullGL10() {.used.} =
+        discard NullGL10.NULL_GL10Static
+
+
+when defined(jClinits):
+    proc jclinitNullGL10*() =
         discard NullGL10.NULL_GL10Static
 
 

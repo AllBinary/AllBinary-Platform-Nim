@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.}
 
 var UpgradeSound_soundInterfaceValue: Sound
 var UpgradeSound_soundInterfaceSet = false
+var UpgradeSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[UpgradeSound]): Sound =
     if not UpgradeSound_soundInterfaceSet:
         UpgradeSound_soundInterfaceSet = true
-        UpgradeSound_soundInterfaceValue = newUpgradeSound()
+        try:
+            UpgradeSound_soundInterfaceValue = newUpgradeSound()
+        except JException:
+            UpgradeSound_soundInterfaceFailed = true
+            raise
+    elif UpgradeSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpgradeSound")
     UpgradeSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[UpgradeSound], value: Sound) =
     UpgradeSound_soundInterfaceSet = true
@@ -54,6 +61,11 @@ proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckUpgradeSound() {.used.} =
         discard UpgradeSound.getInstance()
+        discard UpgradeSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitUpgradeSound*() =
         discard UpgradeSound.soundInterface
 
 

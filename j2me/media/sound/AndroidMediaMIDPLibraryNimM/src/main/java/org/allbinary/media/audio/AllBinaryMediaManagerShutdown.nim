@@ -31,10 +31,17 @@ export LogUtilModule
 
 var AllBinaryMediaManagerShutdown_instanceValue: AllBinaryMediaManagerShutdown
 var AllBinaryMediaManagerShutdown_instanceSet = false
+var AllBinaryMediaManagerShutdown_instanceFailed = false
 proc instance*(t: typedesc[AllBinaryMediaManagerShutdown]): AllBinaryMediaManagerShutdown =
     if not AllBinaryMediaManagerShutdown_instanceSet:
         AllBinaryMediaManagerShutdown_instanceSet = true
-        AllBinaryMediaManagerShutdown_instanceValue = newAllBinaryMediaManagerShutdown()
+        try:
+            AllBinaryMediaManagerShutdown_instanceValue = newAllBinaryMediaManagerShutdown()
+        except JException:
+            AllBinaryMediaManagerShutdown_instanceFailed = true
+            raise
+    elif AllBinaryMediaManagerShutdown_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMediaManagerShutdown")
     AllBinaryMediaManagerShutdown_instanceValue
 
 
@@ -52,6 +59,11 @@ proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterfac
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryMediaManagerShutdown() {.used.} =
         AllBinaryMediaManagerShutdown.shutdown(default(SoundsFactoryInterface))
+        discard AllBinaryMediaManagerShutdown.instance
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryMediaManagerShutdown*() =
         discard AllBinaryMediaManagerShutdown.instance
 
 

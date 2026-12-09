@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var CustomItemsEntityFactory_instanceValue: CustomItemsEntityFactory
 var CustomItemsEntityFactory_instanceSet = false
+var CustomItemsEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[CustomItemsEntityFactory]): CustomItemsEntityFactory =
     if not CustomItemsEntityFactory_instanceSet:
         CustomItemsEntityFactory_instanceSet = true
-        CustomItemsEntityFactory_instanceValue = newCustomItemsEntityFactory()
+        try:
+            CustomItemsEntityFactory_instanceValue = newCustomItemsEntityFactory()
+        except JException:
+            CustomItemsEntityFactory_instanceFailed = true
+            raise
+    elif CustomItemsEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemsEntityFactory")
     CustomItemsEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getCustomItemsEntityInstance*(this: CustomItemsEntityFactory): CustomItem
 when defined(jStaticCheck):
     proc jStaticCheckCustomItemsEntityFactory() {.used.} =
         discard CustomItemsEntityFactory.getInstance()
+        discard CustomItemsEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCustomItemsEntityFactory*() =
         discard CustomItemsEntityFactory.instance
 
 

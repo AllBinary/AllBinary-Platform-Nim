@@ -32,10 +32,17 @@ method writeToParcel*(this: NullParcelable, dest: Parcel, flags: int32)
 
 var NullParcelable_NULL_PARCELABLEStaticValue: NullParcelable
 var NullParcelable_NULL_PARCELABLEStaticSet = false
+var NullParcelable_NULL_PARCELABLEStaticFailed = false
 proc NULL_PARCELABLEStatic*(t: typedesc[NullParcelable]): NullParcelable =
     if not NullParcelable_NULL_PARCELABLEStaticSet:
         NullParcelable_NULL_PARCELABLEStaticSet = true
-        NullParcelable_NULL_PARCELABLEStaticValue = newNullParcelable()
+        try:
+            NullParcelable_NULL_PARCELABLEStaticValue = newNullParcelable()
+        except JException:
+            NullParcelable_NULL_PARCELABLEStaticFailed = true
+            raise
+    elif NullParcelable_NULL_PARCELABLEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullParcelable")
     NullParcelable_NULL_PARCELABLEStaticValue
 
 
@@ -54,6 +61,11 @@ method writeToParcel*(this: NullParcelable, dest: Parcel, flags: int32) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullParcelable() {.used.} =
+        discard NullParcelable.NULL_PARCELABLEStatic
+
+
+when defined(jClinits):
+    proc jclinitNullParcelable*() =
         discard NullParcelable.NULL_PARCELABLEStatic
 
 

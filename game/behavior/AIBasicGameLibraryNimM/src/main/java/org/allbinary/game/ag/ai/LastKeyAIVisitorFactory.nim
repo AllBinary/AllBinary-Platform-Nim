@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor {.disc
 
 var LastKeyAIVisitorFactory_instanceValue: LastKeyAIVisitor
 var LastKeyAIVisitorFactory_instanceSet = false
+var LastKeyAIVisitorFactory_instanceFailed = false
 proc instance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor =
     if not LastKeyAIVisitorFactory_instanceSet:
         LastKeyAIVisitorFactory_instanceSet = true
-        LastKeyAIVisitorFactory_instanceValue = newLastKeyAIVisitor()
+        try:
+            LastKeyAIVisitorFactory_instanceValue = newLastKeyAIVisitor()
+        except JException:
+            LastKeyAIVisitorFactory_instanceFailed = true
+            raise
+    elif LastKeyAIVisitorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LastKeyAIVisitorFactory")
     LastKeyAIVisitorFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor {.disc
 when defined(jStaticCheck):
     proc jStaticCheckLastKeyAIVisitorFactory() {.used.} =
         discard LastKeyAIVisitorFactory.getInstance()
+        discard LastKeyAIVisitorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLastKeyAIVisitorFactory*() =
         discard LastKeyAIVisitorFactory.instance
 
 

@@ -38,10 +38,17 @@ method setShaderComposite*(this: AppRendererShaderUpdaterFactory, object3d: JObj
 
 var AppRendererShaderUpdaterFactory_instanceCValue: AppRendererShaderUpdaterFactory
 var AppRendererShaderUpdaterFactory_instanceCSet = false
+var AppRendererShaderUpdaterFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[AppRendererShaderUpdaterFactory]): AppRendererShaderUpdaterFactory =
     if not AppRendererShaderUpdaterFactory_instanceCSet:
         AppRendererShaderUpdaterFactory_instanceCSet = true
-        AppRendererShaderUpdaterFactory_instanceCValue = newAppRendererShaderUpdaterFactory()
+        try:
+            AppRendererShaderUpdaterFactory_instanceCValue = newAppRendererShaderUpdaterFactory()
+        except JException:
+            AppRendererShaderUpdaterFactory_instanceCFailed = true
+            raise
+    elif AppRendererShaderUpdaterFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AppRendererShaderUpdaterFactory")
     AppRendererShaderUpdaterFactory_instanceCValue
 
 
@@ -72,6 +79,11 @@ method setShaderComposite*(this: AppRendererShaderUpdaterFactory, object3d: JObj
 when defined(jStaticCheck):
     proc jStaticCheckAppRendererShaderUpdaterFactory() {.used.} =
         discard AppRendererShaderUpdaterFactory.getInstance()
+        discard AppRendererShaderUpdaterFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitAppRendererShaderUpdaterFactory*() =
         discard AppRendererShaderUpdaterFactory.instanceC
 
 

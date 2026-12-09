@@ -50,10 +50,17 @@ export BasicArrayListDModule
 
 var AllBinarySensorManager_instanceValue: JObject
 var AllBinarySensorManager_instanceSet = false
+var AllBinarySensorManager_instanceFailed = false
 proc instance*(t: typedesc[AllBinarySensorManager]): JObject =
     if not AllBinarySensorManager_instanceSet:
         AllBinarySensorManager_instanceSet = true
-        AllBinarySensorManager_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            AllBinarySensorManager_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            AllBinarySensorManager_instanceFailed = true
+            raise
+    elif AllBinarySensorManager_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinarySensorManager")
     AllBinarySensorManager_instanceValue
 proc `instance=`*(t: typedesc[AllBinarySensorManager], value: JObject) =
     AllBinarySensorManager_instanceSet = true
@@ -99,6 +106,11 @@ method shutdown*(this: AllBinarySensorManager) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckAllBinarySensorManager() {.used.} =
         discard AllBinarySensorManager.getInstance()
+        discard AllBinarySensorManager.instance
+
+
+when defined(jClinits):
+    proc jclinitAllBinarySensorManager*() =
         discard AllBinarySensorManager.instance
 
 

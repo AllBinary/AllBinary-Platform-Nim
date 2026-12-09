@@ -43,10 +43,17 @@ export LogConfigTypesModule
 
 var ValidationOnlyTempUtil_instanceValue: ValidationOnlyTempUtil
 var ValidationOnlyTempUtil_instanceSet = false
+var ValidationOnlyTempUtil_instanceFailed = false
 proc instance*(t: typedesc[ValidationOnlyTempUtil]): ValidationOnlyTempUtil =
     if not ValidationOnlyTempUtil_instanceSet:
         ValidationOnlyTempUtil_instanceSet = true
-        ValidationOnlyTempUtil_instanceValue = newValidationOnlyTempUtil()
+        try:
+            ValidationOnlyTempUtil_instanceValue = newValidationOnlyTempUtil()
+        except JException:
+            ValidationOnlyTempUtil_instanceFailed = true
+            raise
+    elif ValidationOnlyTempUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ValidationOnlyTempUtil")
     ValidationOnlyTempUtil_instanceValue
 
 
@@ -81,6 +88,11 @@ method view*(this: ValidationOnlyTempUtil, validationComponentInterface: Validat
 when defined(jStaticCheck):
     proc jStaticCheckValidationOnlyTempUtil() {.used.} =
         discard ValidationOnlyTempUtil.getInstance()
+        discard ValidationOnlyTempUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitValidationOnlyTempUtil*() =
         discard ValidationOnlyTempUtil.instance
 
 

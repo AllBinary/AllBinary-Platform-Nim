@@ -50,10 +50,17 @@ export AnalogControllerConfigurationEventModule
 
 var AnalogControllerConfigurationEventHandler_instanceValue: AnalogControllerConfigurationEventHandler
 var AnalogControllerConfigurationEventHandler_instanceSet = false
+var AnalogControllerConfigurationEventHandler_instanceFailed = false
 proc instance*(t: typedesc[AnalogControllerConfigurationEventHandler]): AnalogControllerConfigurationEventHandler =
     if not AnalogControllerConfigurationEventHandler_instanceSet:
         AnalogControllerConfigurationEventHandler_instanceSet = true
-        AnalogControllerConfigurationEventHandler_instanceValue = newAnalogControllerConfigurationEventHandler()
+        try:
+            AnalogControllerConfigurationEventHandler_instanceValue = newAnalogControllerConfigurationEventHandler()
+        except JException:
+            AnalogControllerConfigurationEventHandler_instanceFailed = true
+            raise
+    elif AnalogControllerConfigurationEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnalogControllerConfigurationEventHandler")
     AnalogControllerConfigurationEventHandler_instanceValue
 
 
@@ -105,6 +112,11 @@ method process*(this: AnalogControllerConfigurationEventHandler, eventObject: Al
 when defined(jStaticCheck):
     proc jStaticCheckAnalogControllerConfigurationEventHandler() {.used.} =
         discard AnalogControllerConfigurationEventHandler.getInstance()
+        discard AnalogControllerConfigurationEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitAnalogControllerConfigurationEventHandler*() =
         discard AnalogControllerConfigurationEventHandler.instance
 
 

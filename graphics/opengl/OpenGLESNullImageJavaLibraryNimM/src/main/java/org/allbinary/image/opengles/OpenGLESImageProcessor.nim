@@ -33,10 +33,17 @@ method colorMask*(this: OpenGLESImageProcessor, gl: GL10, red: float32, green: f
 
 var OpenGLESImageProcessor_instanceValue: OpenGLESImageProcessor
 var OpenGLESImageProcessor_instanceSet = false
+var OpenGLESImageProcessor_instanceFailed = false
 proc instance*(t: typedesc[OpenGLESImageProcessor]): OpenGLESImageProcessor =
     if not OpenGLESImageProcessor_instanceSet:
         OpenGLESImageProcessor_instanceSet = true
-        OpenGLESImageProcessor_instanceValue = newOpenGLESImageProcessor()
+        try:
+            OpenGLESImageProcessor_instanceValue = newOpenGLESImageProcessor()
+        except JException:
+            OpenGLESImageProcessor_instanceFailed = true
+            raise
+    elif OpenGLESImageProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImageProcessor")
     OpenGLESImageProcessor_instanceValue
 
 
@@ -65,6 +72,11 @@ method colorMask*(this: OpenGLESImageProcessor, gl: GL10, red: float32, green: f
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESImageProcessor() {.used.} =
         discard OpenGLESImageProcessor.getInstance()
+        discard OpenGLESImageProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLESImageProcessor*() =
         discard OpenGLESImageProcessor.instance
 
 

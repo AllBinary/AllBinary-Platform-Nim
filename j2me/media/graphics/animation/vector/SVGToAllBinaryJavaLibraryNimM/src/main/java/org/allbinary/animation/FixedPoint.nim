@@ -19,10 +19,17 @@ method toInt*(this: FixedPoint, fixed: int32): int32 {.base, discardable.}
 
 var FixedPoint_instanceValue: FixedPoint
 var FixedPoint_instanceSet = false
+var FixedPoint_instanceFailed = false
 proc instance*(t: typedesc[FixedPoint]): FixedPoint =
     if not FixedPoint_instanceSet:
         FixedPoint_instanceSet = true
-        FixedPoint_instanceValue = newFixedPoint()
+        try:
+            FixedPoint_instanceValue = newFixedPoint()
+        except JException:
+            FixedPoint_instanceFailed = true
+            raise
+    elif FixedPoint_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FixedPoint")
     FixedPoint_instanceValue
 
 
@@ -59,6 +66,11 @@ method toInt*(this: FixedPoint, fixed: int32): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckFixedPoint() {.used.} =
         discard FixedPoint.getInstance()
+        discard FixedPoint.instance
+
+
+when defined(jClinits):
+    proc jclinitFixedPoint*() =
         discard FixedPoint.instance
 
 

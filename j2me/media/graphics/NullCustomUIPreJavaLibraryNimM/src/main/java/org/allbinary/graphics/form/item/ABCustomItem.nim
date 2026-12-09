@@ -39,10 +39,17 @@ export StringUtilModule
 
 var ABCustomItem_NULL_CUSTOM_ITEMValue: JObject
 var ABCustomItem_NULL_CUSTOM_ITEMSet = false
+var ABCustomItem_NULL_CUSTOM_ITEMFailed = false
 proc NULL_CUSTOM_ITEM*(t: typedesc[ABCustomItem]): JObject =
     if not ABCustomItem_NULL_CUSTOM_ITEMSet:
         ABCustomItem_NULL_CUSTOM_ITEMSet = true
-        ABCustomItem_NULL_CUSTOM_ITEMValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ABCustomItem_NULL_CUSTOM_ITEMValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ABCustomItem_NULL_CUSTOM_ITEMFailed = true
+            raise
+    elif ABCustomItem_NULL_CUSTOM_ITEMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ABCustomItem")
     ABCustomItem_NULL_CUSTOM_ITEMValue
 proc `NULL_CUSTOM_ITEM=`*(t: typedesc[ABCustomItem], value: JObject) =
     ABCustomItem_NULL_CUSTOM_ITEMSet = true
@@ -104,6 +111,11 @@ method preMeasurement*(this: ABCustomItem, graphics: Graphics) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckABCustomItem() {.used.} =
         discard ABCustomItem.getNullInstance()
+        discard ABCustomItem.NULL_CUSTOM_ITEM
+
+
+when defined(jClinits):
+    proc jclinitABCustomItem*() =
         discard ABCustomItem.NULL_CUSTOM_ITEM
 
 

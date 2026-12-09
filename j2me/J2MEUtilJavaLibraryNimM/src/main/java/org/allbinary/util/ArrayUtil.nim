@@ -39,10 +39,17 @@ export CommonSepsModule
 
 var ArrayUtil_instanceValue: ArrayUtil
 var ArrayUtil_instanceSet = false
+var ArrayUtil_instanceFailed = false
 proc instance*(t: typedesc[ArrayUtil]): ArrayUtil =
     if not ArrayUtil_instanceSet:
         ArrayUtil_instanceSet = true
-        ArrayUtil_instanceValue = newArrayUtil()
+        try:
+            ArrayUtil_instanceValue = newArrayUtil()
+        except JException:
+            ArrayUtil_instanceFailed = true
+            raise
+    elif ArrayUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ArrayUtil")
     ArrayUtil_instanceValue
 
 
@@ -185,6 +192,11 @@ method toStringFromByteArray*(this: ArrayUtil, byteArray: JArray[int8]): string 
 when defined(jStaticCheck):
     proc jStaticCheckArrayUtil() {.used.} =
         discard ArrayUtil.getInstance()
+        discard ArrayUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitArrayUtil*() =
         discard ArrayUtil.instance
 
 

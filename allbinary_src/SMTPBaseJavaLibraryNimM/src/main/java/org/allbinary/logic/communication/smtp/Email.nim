@@ -60,50 +60,92 @@ method toXmlDoc*(this: Email): Document {.base, discardable.}
 
 var Email_DEBUGValue: string
 var Email_DEBUGSet = false
+var Email_DEBUGFailed = false
 proc DEBUG*(t: typedesc[Email]): string =
     if not Email_DEBUGSet:
         Email_DEBUGSet = true
-        Email_DEBUGValue = "mail.debug"
+        try:
+            Email_DEBUGValue = "mail.debug"
+        except JException:
+            Email_DEBUGFailed = true
+            raise
+    elif Email_DEBUGFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Email")
     Email_DEBUGValue
 
 var Email_SMTP_HOSTValue: string
 var Email_SMTP_HOSTSet = false
+var Email_SMTP_HOSTFailed = false
 proc SMTP_HOSTPrivate*(t: typedesc[Email]): string =
     if not Email_SMTP_HOSTSet:
         Email_SMTP_HOSTSet = true
-        Email_SMTP_HOSTValue = "mail.smtp.host"
+        try:
+            Email_SMTP_HOSTValue = "mail.smtp.host"
+        except JException:
+            Email_SMTP_HOSTFailed = true
+            raise
+    elif Email_SMTP_HOSTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Email")
     Email_SMTP_HOSTValue
 
 var Email_SMTP_PORTValue: string
 var Email_SMTP_PORTSet = false
+var Email_SMTP_PORTFailed = false
 proc SMTP_PORTPrivate*(t: typedesc[Email]): string =
     if not Email_SMTP_PORTSet:
         Email_SMTP_PORTSet = true
-        Email_SMTP_PORTValue = "mail.smtp.port"
+        try:
+            Email_SMTP_PORTValue = "mail.smtp.port"
+        except JException:
+            Email_SMTP_PORTFailed = true
+            raise
+    elif Email_SMTP_PORTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Email")
     Email_SMTP_PORTValue
 
 var Email_SMTP_USERValue: string
 var Email_SMTP_USERSet = false
+var Email_SMTP_USERFailed = false
 proc SMTP_USERPrivate*(t: typedesc[Email]): string =
     if not Email_SMTP_USERSet:
         Email_SMTP_USERSet = true
-        Email_SMTP_USERValue = "mail.smtp.user"
+        try:
+            Email_SMTP_USERValue = "mail.smtp.user"
+        except JException:
+            Email_SMTP_USERFailed = true
+            raise
+    elif Email_SMTP_USERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Email")
     Email_SMTP_USERValue
 
 var Email_SMTP_RETURN_ADDRESSValue: string
 var Email_SMTP_RETURN_ADDRESSSet = false
+var Email_SMTP_RETURN_ADDRESSFailed = false
 proc SMTP_RETURN_ADDRESSPrivate*(t: typedesc[Email]): string =
     if not Email_SMTP_RETURN_ADDRESSSet:
         Email_SMTP_RETURN_ADDRESSSet = true
-        Email_SMTP_RETURN_ADDRESSValue = "mail.from"
+        try:
+            Email_SMTP_RETURN_ADDRESSValue = "mail.from"
+        except JException:
+            Email_SMTP_RETURN_ADDRESSFailed = true
+            raise
+    elif Email_SMTP_RETURN_ADDRESSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Email")
     Email_SMTP_RETURN_ADDRESSValue
 
 var Email_SMTP_LOCAL_HOSTValue: string
 var Email_SMTP_LOCAL_HOSTSet = false
+var Email_SMTP_LOCAL_HOSTFailed = false
 proc SMTP_LOCAL_HOSTPrivate*(t: typedesc[Email]): string =
     if not Email_SMTP_LOCAL_HOSTSet:
         Email_SMTP_LOCAL_HOSTSet = true
-        Email_SMTP_LOCAL_HOSTValue = "mail.smtp.localhost"
+        try:
+            Email_SMTP_LOCAL_HOSTValue = "mail.smtp.localhost"
+        except JException:
+            Email_SMTP_LOCAL_HOSTFailed = true
+            raise
+    elif Email_SMTP_LOCAL_HOSTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Email")
     Email_SMTP_LOCAL_HOSTValue
 
 import org/allbinary/data/tree/dom/ModDomHelper as ModDomHelperModule

@@ -35,10 +35,17 @@ export WindowManagerModule
 
 var ActivityFractureUtilAPI1_instanceValue: ActivityFractureUtilAPI1
 var ActivityFractureUtilAPI1_instanceSet = false
+var ActivityFractureUtilAPI1_instanceFailed = false
 proc instance*(t: typedesc[ActivityFractureUtilAPI1]): ActivityFractureUtilAPI1 =
     if not ActivityFractureUtilAPI1_instanceSet:
         ActivityFractureUtilAPI1_instanceSet = true
-        ActivityFractureUtilAPI1_instanceValue = newActivityFractureUtilAPI1()
+        try:
+            ActivityFractureUtilAPI1_instanceValue = newActivityFractureUtilAPI1()
+        except JException:
+            ActivityFractureUtilAPI1_instanceFailed = true
+            raise
+    elif ActivityFractureUtilAPI1_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ActivityFractureUtilAPI1")
     ActivityFractureUtilAPI1_instanceValue
 
 
@@ -61,6 +68,11 @@ method setFullScreen*(this: ActivityFractureUtilAPI1, activity: Activity) =
 when defined(jStaticCheck):
     proc jStaticCheckActivityFractureUtilAPI1() {.used.} =
         discard ActivityFractureUtilAPI1.getInstance()
+        discard ActivityFractureUtilAPI1.instance
+
+
+when defined(jClinits):
+    proc jclinitActivityFractureUtilAPI1*() =
         discard ActivityFractureUtilAPI1.instance
 
 

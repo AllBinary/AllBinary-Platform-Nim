@@ -23,8 +23,8 @@ import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import javax/microedition/lcdui/Form as FormModule
 export FormModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/Item as ItemModule
 export ItemModule
 import javax/microedition/media/Player as PlayerModule
@@ -36,9 +36,9 @@ type
 
 proc newMIDPUtil*(): MIDPUtil
 proc getInstance*(t: typedesc[MIDPUtil]): MIDPUtil {.discardable.}
-method createImageWH*(this: MIDPUtil, width: int32, height: int32): Image {.base, discardable.}
-method createImageFromByteArray*(this: MIDPUtil, imageData: JArray[int8], imageOffset: int32, imageLength: int32): Image {.base, discardable.}
-method createImageFromInputStream*(this: MIDPUtil, inputStream: InputStream): Image {.base, discardable.}
+method createImageWH*(this: MIDPUtil, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageFromByteArray*(this: MIDPUtil, imageData: JArray[int8], imageOffset: int32, imageLength: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageFromInputStream*(this: MIDPUtil, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method createPlayerFromInputStream*(this: MIDPUtil, inputStream: InputStream, `type`: string): Player {.base, discardable.}
 method appendItem*(this: MIDPUtil, form: Form, item: Item): int32 {.base, discardable.}
 
@@ -49,10 +49,17 @@ export MediaExceptionModule
 
 var MIDPUtil_instanceValue: MIDPUtil
 var MIDPUtil_instanceSet = false
+var MIDPUtil_instanceFailed = false
 proc instance*(t: typedesc[MIDPUtil]): MIDPUtil =
     if not MIDPUtil_instanceSet:
         MIDPUtil_instanceSet = true
-        MIDPUtil_instanceValue = newMIDPUtil()
+        try:
+            MIDPUtil_instanceValue = newMIDPUtil()
+        except JException:
+            MIDPUtil_instanceFailed = true
+            raise
+    elif MIDPUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MIDPUtil")
     MIDPUtil_instanceValue
 
 
@@ -66,13 +73,13 @@ proc newMIDPUtil*(): MIDPUtil =
 proc getInstance*(t: typedesc[MIDPUtil]): MIDPUtil {.discardable.} =
         return MIDPUtil.instance
 
-method createImageWH*(this: MIDPUtil, width: int32, height: int32): Image {.base, discardable.} =
+method createImageWH*(this: MIDPUtil, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return Image.createImageWH(width, height)
 
-method createImageFromByteArray*(this: MIDPUtil, imageData: JArray[int8], imageOffset: int32, imageLength: int32): Image {.base, discardable.} =
+method createImageFromByteArray*(this: MIDPUtil, imageData: JArray[int8], imageOffset: int32, imageLength: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return Image.createImageFromByteArray(imageData, imageOffset, imageLength)
 
-method createImageFromInputStream*(this: MIDPUtil, inputStream: InputStream): Image {.base, discardable.} =
+method createImageFromInputStream*(this: MIDPUtil, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return Image.createImageFromInputStream(inputStream)
 
 method createPlayerFromInputStream*(this: MIDPUtil, inputStream: InputStream, `type`: string): Player {.base, discardable.} =
@@ -84,6 +91,11 @@ method appendItem*(this: MIDPUtil, form: Form, item: Item): int32 {.base, discar
 when defined(jStaticCheck):
     proc jStaticCheckMIDPUtil() {.used.} =
         discard MIDPUtil.getInstance()
+        discard MIDPUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMIDPUtil*() =
         discard MIDPUtil.instance
 
 

@@ -31,18 +31,32 @@ method getInstance*(this: XmlOptionItemsRequestHelperFactory, hashMap: HashMap, 
 
 var XmlOptionItemsRequestHelperFactory_CLASSNAMEValue: string
 var XmlOptionItemsRequestHelperFactory_CLASSNAMESet = false
+var XmlOptionItemsRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[XmlOptionItemsRequestHelperFactory]): string =
     if not XmlOptionItemsRequestHelperFactory_CLASSNAMESet:
         XmlOptionItemsRequestHelperFactory_CLASSNAMESet = true
-        XmlOptionItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.XmlOptionItemsRequestHelper"
+        try:
+            XmlOptionItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.XmlOptionItemsRequestHelper"
+        except JException:
+            XmlOptionItemsRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif XmlOptionItemsRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemsRequestHelperFactory")
     XmlOptionItemsRequestHelperFactory_CLASSNAMEValue
 
 var XmlOptionItemsRequestHelperFactory_FACTORYNAMEValue: string
 var XmlOptionItemsRequestHelperFactory_FACTORYNAMESet = false
+var XmlOptionItemsRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[XmlOptionItemsRequestHelperFactory]): string =
     if not XmlOptionItemsRequestHelperFactory_FACTORYNAMESet:
         XmlOptionItemsRequestHelperFactory_FACTORYNAMESet = true
-        XmlOptionItemsRequestHelperFactory_FACTORYNAMEValue = "XmlOptionHelperFactory"
+        try:
+            XmlOptionItemsRequestHelperFactory_FACTORYNAMEValue = "XmlOptionHelperFactory"
+        except JException:
+            XmlOptionItemsRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif XmlOptionItemsRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemsRequestHelperFactory")
     XmlOptionItemsRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

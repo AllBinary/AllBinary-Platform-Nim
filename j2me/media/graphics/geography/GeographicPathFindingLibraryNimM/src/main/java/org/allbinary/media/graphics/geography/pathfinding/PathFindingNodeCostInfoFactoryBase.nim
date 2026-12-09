@@ -34,10 +34,17 @@ method getTotalCost*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInte
 
 var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue: PathFindingNodeCostInfoFactoryBase
 var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet = false
+var PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEFailed = false
 proc NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE*(t: typedesc[PathFindingNodeCostInfoFactoryBase]): PathFindingNodeCostInfoFactoryBase =
     if not PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet:
         PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet = true
-        PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue = newPathFindingNodeCostInfoFactoryBase()
+        try:
+            PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue = newPathFindingNodeCostInfoFactoryBase()
+        except JException:
+            PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEFailed = true
+            raise
+    elif PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingNodeCostInfoFactoryBase")
     PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue
 
 
@@ -56,6 +63,11 @@ method getTotalCost*(this: PathFindingNodeCostInfoFactoryBase, geographicMapInte
 
 when defined(jStaticCheck):
     proc jStaticCheckPathFindingNodeCostInfoFactoryBase() {.used.} =
+        discard PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE
+
+
+when defined(jClinits):
+    proc jclinitPathFindingNodeCostInfoFactoryBase*() =
         discard PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE
 
 

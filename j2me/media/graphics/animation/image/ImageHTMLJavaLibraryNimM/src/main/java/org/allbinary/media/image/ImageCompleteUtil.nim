@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
 export TimeDelayHelperModule
 
@@ -29,9 +29,9 @@ type
 
 proc newImageCompleteUtil*(): ImageCompleteUtil
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.}
-method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.}
-method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.}
-method waitForATime*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper) {.base.}
+method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) {.base.}
+method isReady*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.}
+method waitForATime*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper) {.base.}
 method waitForAll*(this: ImageCompleteUtil) {.base.}
 
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
@@ -47,10 +47,17 @@ export HashtableModule
 
 var ImageCompleteUtil_instanceValue: ImageCompleteUtil
 var ImageCompleteUtil_instanceSet = false
+var ImageCompleteUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =
     if not ImageCompleteUtil_instanceSet:
         ImageCompleteUtil_instanceSet = true
-        ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+        try:
+            ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+        except JException:
+            ImageCompleteUtil_instanceFailed = true
+            raise
+    elif ImageCompleteUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCompleteUtil")
     ImageCompleteUtil_instanceValue
 
 
@@ -70,11 +77,11 @@ proc newImageCompleteUtil*(): ImageCompleteUtil =
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =
         return ImageCompleteUtil.instance
 
-method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.} =
+method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) {.base.} =
         this.timeDelayHelper.setStartTime()
         this.waitForATime(image, name, this.timeDelayHelper)
 
-method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.} =
+method isReady*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.} =
         var playnImage: PlaynImage = PlaynImage(JObject(image))
         if (not playnImage.getImage().isReady()) and playnImage.getImage().width() + playnImage.getImage().height() == 0:
             if timeDelayHelper.isTime():
@@ -82,7 +89,7 @@ method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHe
             return false
         return true
 
-method waitForATime*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper) {.base.} =
+method waitForATime*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper) {.base.} =
         var playnImage: PlaynImage = PlaynImage(JObject(image))
         while (not playnImage.getImage().isReady()) and playnImage.getImage().width() + playnImage.getImage().height() == 0:
             if timeDelayHelper.isTime():
@@ -98,11 +105,16 @@ method waitForAll*(this: ImageCompleteUtil) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                this.waitForATime(Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelper)
+                this.waitForATime(JQ_javax_microedition_lcdui_ImageModule.Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelper)
 
 when defined(jStaticCheck):
     proc jStaticCheckImageCompleteUtil() {.used.} =
         discard ImageCompleteUtil.getInstance()
+        discard ImageCompleteUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCompleteUtil*() =
         discard ImageCompleteUtil.instance
 
 

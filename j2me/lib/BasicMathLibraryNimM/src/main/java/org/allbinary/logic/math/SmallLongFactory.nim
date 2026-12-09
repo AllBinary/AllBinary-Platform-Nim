@@ -41,10 +41,17 @@ method getString*(this: SmallLongFactory, index: int32): string {.base, discarda
 
 var SmallLongFactory_instanceValue: SmallLongFactory
 var SmallLongFactory_instanceSet = false
+var SmallLongFactory_instanceFailed = false
 proc instance*(t: typedesc[SmallLongFactory]): SmallLongFactory =
     if not SmallLongFactory_instanceSet:
         SmallLongFactory_instanceSet = true
-        SmallLongFactory_instanceValue = newSmallLongFactory()
+        try:
+            SmallLongFactory_instanceValue = newSmallLongFactory()
+        except JException:
+            SmallLongFactory_instanceFailed = true
+            raise
+    elif SmallLongFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SmallLongFactory")
     SmallLongFactory_instanceValue
 
 
@@ -117,6 +124,11 @@ method getString*(this: SmallLongFactory, index: int32): string {.base, discarda
 when defined(jStaticCheck):
     proc jStaticCheckSmallLongFactory() {.used.} =
         discard SmallLongFactory.getInstance()
+        discard SmallLongFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSmallLongFactory*() =
         discard SmallLongFactory.instance
 
 

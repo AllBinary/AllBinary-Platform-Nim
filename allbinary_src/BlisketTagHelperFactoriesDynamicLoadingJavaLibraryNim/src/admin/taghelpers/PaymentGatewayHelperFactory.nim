@@ -31,18 +31,32 @@ method getInstance*(this: PaymentGatewayHelperFactory, hashMap: HashMap, pageCon
 
 var PaymentGatewayHelperFactory_CLASSNAMEValue: string
 var PaymentGatewayHelperFactory_CLASSNAMESet = false
+var PaymentGatewayHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[PaymentGatewayHelperFactory]): string =
     if not PaymentGatewayHelperFactory_CLASSNAMESet:
         PaymentGatewayHelperFactory_CLASSNAMESet = true
-        PaymentGatewayHelperFactory_CLASSNAMEValue = "admin.taghelpers.PaymentGatewayHelper"
+        try:
+            PaymentGatewayHelperFactory_CLASSNAMEValue = "admin.taghelpers.PaymentGatewayHelper"
+        except JException:
+            PaymentGatewayHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif PaymentGatewayHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayHelperFactory")
     PaymentGatewayHelperFactory_CLASSNAMEValue
 
 var PaymentGatewayHelperFactory_FACTORYNAMEValue: string
 var PaymentGatewayHelperFactory_FACTORYNAMESet = false
+var PaymentGatewayHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[PaymentGatewayHelperFactory]): string =
     if not PaymentGatewayHelperFactory_FACTORYNAMESet:
         PaymentGatewayHelperFactory_FACTORYNAMESet = true
-        PaymentGatewayHelperFactory_FACTORYNAMEValue = "PaymentGatewayFactory"
+        try:
+            PaymentGatewayHelperFactory_FACTORYNAMEValue = "PaymentGatewayFactory"
+        except JException:
+            PaymentGatewayHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif PaymentGatewayHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayHelperFactory")
     PaymentGatewayHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

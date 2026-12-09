@@ -31,10 +31,17 @@ export NoButtonsTouchInputFactoryModule
 
 var TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue: TouchButtonsBuilderFactory
 var TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYSet = false
+var TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYFailed = false
 proc NO_TOUCH_BUTTON_BUILDER_FACTORY*(t: typedesc[TouchButtonsBuilderFactory]): TouchButtonsBuilderFactory =
     if not TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYSet:
         TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYSet = true
-        TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue = newTouchButtonsBuilderFactory()
+        try:
+            TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue = newTouchButtonsBuilderFactory()
+        except JException:
+            TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYFailed = true
+            raise
+    elif TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonsBuilderFactory")
     TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORYValue
 
 
@@ -50,6 +57,11 @@ method getInstance*(this: TouchButtonsBuilderFactory): BaseTouchInput {.base, di
 
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonsBuilderFactory() {.used.} =
+        discard TouchButtonsBuilderFactory.NO_TOUCH_BUTTON_BUILDER_FACTORY
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonsBuilderFactory*() =
         discard TouchButtonsBuilderFactory.NO_TOUCH_BUTTON_BUILDER_FACTORY
 
 

@@ -52,10 +52,17 @@ proc getInstance*(t: typedesc[OpenGLFeatureFactory]): OpenGLFeatureFactory {.dis
 
 var OpenGLFeatureFactory_instanceValue: OpenGLFeatureFactory
 var OpenGLFeatureFactory_instanceSet = false
+var OpenGLFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[OpenGLFeatureFactory]): OpenGLFeatureFactory =
     if not OpenGLFeatureFactory_instanceSet:
         OpenGLFeatureFactory_instanceSet = true
-        OpenGLFeatureFactory_instanceValue = newOpenGLFeatureFactory()
+        try:
+            OpenGLFeatureFactory_instanceValue = newOpenGLFeatureFactory()
+        except JException:
+            OpenGLFeatureFactory_instanceFailed = true
+            raise
+    elif OpenGLFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLFeatureFactory")
     OpenGLFeatureFactory_instanceValue
 
 
@@ -99,6 +106,11 @@ proc newOpenGLFeatureFactory*(): OpenGLFeatureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLFeatureFactory() {.used.} =
         discard OpenGLFeatureFactory.getInstance()
+        discard OpenGLFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLFeatureFactory*() =
         discard OpenGLFeatureFactory.instance
 
 

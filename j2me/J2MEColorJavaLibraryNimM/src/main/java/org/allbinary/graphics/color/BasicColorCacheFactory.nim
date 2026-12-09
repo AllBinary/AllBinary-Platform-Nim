@@ -41,10 +41,17 @@ export BasicColorFactoryModule
 
 var BasicColorCacheFactory_instanceValue: BasicColorCacheFactory
 var BasicColorCacheFactory_instanceSet = false
+var BasicColorCacheFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicColorCacheFactory]): BasicColorCacheFactory =
     if not BasicColorCacheFactory_instanceSet:
         BasicColorCacheFactory_instanceSet = true
-        BasicColorCacheFactory_instanceValue = newBasicColorCacheFactory()
+        try:
+            BasicColorCacheFactory_instanceValue = newBasicColorCacheFactory()
+        except JException:
+            BasicColorCacheFactory_instanceFailed = true
+            raise
+    elif BasicColorCacheFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicColorCacheFactory")
     BasicColorCacheFactory_instanceValue
 
 
@@ -77,6 +84,11 @@ method getAndOrCreate*(this: BasicColorCacheFactory, integer: int32): BasicColor
 when defined(jStaticCheck):
     proc jStaticCheckBasicColorCacheFactory() {.used.} =
         discard BasicColorCacheFactory.getInstance()
+        discard BasicColorCacheFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicColorCacheFactory*() =
         discard BasicColorCacheFactory.instance
 
 

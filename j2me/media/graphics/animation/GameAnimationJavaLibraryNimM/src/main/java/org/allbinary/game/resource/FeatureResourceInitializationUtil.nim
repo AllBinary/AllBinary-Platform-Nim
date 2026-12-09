@@ -39,10 +39,17 @@ export FeaturedResourceRelativeRelationshipFactoryModule
 
 var FeatureResourceInitializationUtil_instanceValue: FeatureResourceInitializationUtil
 var FeatureResourceInitializationUtil_instanceSet = false
+var FeatureResourceInitializationUtil_instanceFailed = false
 proc instance*(t: typedesc[FeatureResourceInitializationUtil]): FeatureResourceInitializationUtil =
     if not FeatureResourceInitializationUtil_instanceSet:
         FeatureResourceInitializationUtil_instanceSet = true
-        FeatureResourceInitializationUtil_instanceValue = newFeatureResourceInitializationUtil()
+        try:
+            FeatureResourceInitializationUtil_instanceValue = newFeatureResourceInitializationUtil()
+        except JException:
+            FeatureResourceInitializationUtil_instanceFailed = true
+            raise
+    elif FeatureResourceInitializationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FeatureResourceInitializationUtil")
     FeatureResourceInitializationUtil_instanceValue
 
 
@@ -71,6 +78,11 @@ method init*(this: FeatureResourceInitializationUtil, level: int32) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckFeatureResourceInitializationUtil() {.used.} =
         discard FeatureResourceInitializationUtil.getInstance()
+        discard FeatureResourceInitializationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFeatureResourceInitializationUtil*() =
         discard FeatureResourceInitializationUtil.instance
 
 

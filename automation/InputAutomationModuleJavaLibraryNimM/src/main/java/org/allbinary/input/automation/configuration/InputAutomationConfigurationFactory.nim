@@ -47,10 +47,17 @@ export CommonStringsModule
 
 var InputAutomationConfigurationFactory_instanceValue: InputAutomationConfigurationFactory
 var InputAutomationConfigurationFactory_instanceSet = false
+var InputAutomationConfigurationFactory_instanceFailed = false
 proc instance*(t: typedesc[InputAutomationConfigurationFactory]): InputAutomationConfigurationFactory =
     if not InputAutomationConfigurationFactory_instanceSet:
         InputAutomationConfigurationFactory_instanceSet = true
-        InputAutomationConfigurationFactory_instanceValue = newInputAutomationConfigurationFactory()
+        try:
+            InputAutomationConfigurationFactory_instanceValue = newInputAutomationConfigurationFactory()
+        except JException:
+            InputAutomationConfigurationFactory_instanceFailed = true
+            raise
+    elif InputAutomationConfigurationFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationConfigurationFactory")
     InputAutomationConfigurationFactory_instanceValue
 
 
@@ -102,6 +109,11 @@ method init*(this: InputAutomationConfigurationFactory, abeClientInformation: Ab
 when defined(jStaticCheck):
     proc jStaticCheckInputAutomationConfigurationFactory() {.used.} =
         discard InputAutomationConfigurationFactory.getInstance()
+        discard InputAutomationConfigurationFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInputAutomationConfigurationFactory*() =
         discard InputAutomationConfigurationFactory.instance
 
 

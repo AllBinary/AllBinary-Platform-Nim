@@ -33,10 +33,17 @@ export AngleFactoryModule
 
 var AngleIncrementInfoFactory_instanceValue: AngleIncrementInfoFactory
 var AngleIncrementInfoFactory_instanceSet = false
+var AngleIncrementInfoFactory_instanceFailed = false
 proc instance*(t: typedesc[AngleIncrementInfoFactory]): AngleIncrementInfoFactory =
     if not AngleIncrementInfoFactory_instanceSet:
         AngleIncrementInfoFactory_instanceSet = true
-        AngleIncrementInfoFactory_instanceValue = newAngleIncrementInfoFactory()
+        try:
+            AngleIncrementInfoFactory_instanceValue = newAngleIncrementInfoFactory()
+        except JException:
+            AngleIncrementInfoFactory_instanceFailed = true
+            raise
+    elif AngleIncrementInfoFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AngleIncrementInfoFactory")
     AngleIncrementInfoFactory_instanceValue
 
 
@@ -70,6 +77,11 @@ method getAt*(this: AngleIncrementInfoFactory, angleIncrement: int16): AngleIncr
 when defined(jStaticCheck):
     proc jStaticCheckAngleIncrementInfoFactory() {.used.} =
         discard AngleIncrementInfoFactory.getInstance()
+        discard AngleIncrementInfoFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAngleIncrementInfoFactory*() =
         discard AngleIncrementInfoFactory.instance
 
 

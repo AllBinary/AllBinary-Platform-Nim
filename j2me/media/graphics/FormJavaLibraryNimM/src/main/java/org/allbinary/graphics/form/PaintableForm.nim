@@ -45,10 +45,17 @@ export FormTypeFactoryModule
 
 var PaintableForm_NULL_PAINTABLE_FORMValue: JObject
 var PaintableForm_NULL_PAINTABLE_FORMSet = false
+var PaintableForm_NULL_PAINTABLE_FORMFailed = false
 proc NULL_PAINTABLE_FORM*(t: typedesc[PaintableForm]): JObject =
     if not PaintableForm_NULL_PAINTABLE_FORMSet:
         PaintableForm_NULL_PAINTABLE_FORMSet = true
-        PaintableForm_NULL_PAINTABLE_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            PaintableForm_NULL_PAINTABLE_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            PaintableForm_NULL_PAINTABLE_FORMFailed = true
+            raise
+    elif PaintableForm_NULL_PAINTABLE_FORMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaintableForm")
     PaintableForm_NULL_PAINTABLE_FORMValue
 proc `NULL_PAINTABLE_FORM=`*(t: typedesc[PaintableForm], value: JObject) =
     PaintableForm_NULL_PAINTABLE_FORMSet = true
@@ -91,6 +98,11 @@ method getWidth*(this: PaintableForm): int32 {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckPaintableForm() {.used.} =
         discard PaintableForm.getNullPaintableForm()
+        discard PaintableForm.NULL_PAINTABLE_FORM
+
+
+when defined(jClinits):
+    proc jclinitPaintableForm*() =
         discard PaintableForm.NULL_PAINTABLE_FORM
 
 

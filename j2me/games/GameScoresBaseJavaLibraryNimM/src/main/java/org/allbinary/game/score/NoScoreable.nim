@@ -32,10 +32,17 @@ method removePoints*(this: NoScoreable, points: int32)
 
 var NoScoreable_SINGLETONValue: NoScoreable
 var NoScoreable_SINGLETONSet = false
+var NoScoreable_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NoScoreable]): NoScoreable =
     if not NoScoreable_SINGLETONSet:
         NoScoreable_SINGLETONSet = true
-        NoScoreable_SINGLETONValue = newNoScoreable()
+        try:
+            NoScoreable_SINGLETONValue = newNoScoreable()
+        except JException:
+            NoScoreable_SINGLETONFailed = true
+            raise
+    elif NoScoreable_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoScoreable")
     NoScoreable_SINGLETONValue
 
 
@@ -58,6 +65,11 @@ method removePoints*(this: NoScoreable, points: int32) =
 when defined(jStaticCheck):
     proc jStaticCheckNoScoreable() {.used.} =
         discard NoScoreable.getInstance()
+        discard NoScoreable.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNoScoreable*() =
         discard NoScoreable.SINGLETON
 
 

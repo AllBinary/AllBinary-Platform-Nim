@@ -41,10 +41,17 @@ export GameCanvasNonBotPaintableModule
 
 var InGameMenuBehavior_instanceCValue: InGameMenuBehavior
 var InGameMenuBehavior_instanceCSet = false
+var InGameMenuBehavior_instanceCFailed = false
 proc instanceC*(t: typedesc[InGameMenuBehavior]): InGameMenuBehavior =
     if not InGameMenuBehavior_instanceCSet:
         InGameMenuBehavior_instanceCSet = true
-        InGameMenuBehavior_instanceCValue = newInGameMenuBehavior()
+        try:
+            InGameMenuBehavior_instanceCValue = newInGameMenuBehavior()
+        except JException:
+            InGameMenuBehavior_instanceCFailed = true
+            raise
+    elif InGameMenuBehavior_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InGameMenuBehavior")
     InGameMenuBehavior_instanceCValue
 
 
@@ -79,6 +86,11 @@ method closeMenu*(this: InGameMenuBehavior, allBinaryGameCanvas: AllBinaryGameCa
 when defined(jStaticCheck):
     proc jStaticCheckInGameMenuBehavior() {.used.} =
         discard InGameMenuBehavior.getInstance()
+        discard InGameMenuBehavior.instanceC
+
+
+when defined(jClinits):
+    proc jclinitInGameMenuBehavior*() =
         discard InGameMenuBehavior.instanceC
 
 

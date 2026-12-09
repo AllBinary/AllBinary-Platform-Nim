@@ -32,10 +32,17 @@ export StringUtilModule
 
 var MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue: MultiplayerBehavior
 var MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet = false
+var MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORFailed = false
 proc NULL_MULTIPLAYER_BEHAVIOR*(t: typedesc[MultiplayerBehavior]): MultiplayerBehavior =
     if not MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet:
         MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORSet = true
-        MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue = newMultiplayerBehavior(StringUtil.getInstance().EMPTY_STRING)
+        try:
+            MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue = newMultiplayerBehavior(StringUtil.getInstance().EMPTY_STRING)
+        except JException:
+            MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORFailed = true
+            raise
+    elif MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MultiplayerBehavior")
     MultiplayerBehavior_NULL_MULTIPLAYER_BEHAVIORValue
 
 
@@ -58,6 +65,11 @@ method getApproximateElapsed*(this: MultiplayerBehavior): int64 {.base, discarda
 
 when defined(jStaticCheck):
     proc jStaticCheckMultiplayerBehavior() {.used.} =
+        discard MultiplayerBehavior.NULL_MULTIPLAYER_BEHAVIOR
+
+
+when defined(jClinits):
+    proc jclinitMultiplayerBehavior*() =
         discard MultiplayerBehavior.NULL_MULTIPLAYER_BEHAVIOR
 
 

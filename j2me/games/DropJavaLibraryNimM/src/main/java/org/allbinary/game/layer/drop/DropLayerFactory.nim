@@ -43,10 +43,17 @@ export BasicArrayListDModule
 
 var DropLayerFactory_DROP_LAYER_FACTORYValue: DropLayerFactory
 var DropLayerFactory_DROP_LAYER_FACTORYSet = false
+var DropLayerFactory_DROP_LAYER_FACTORYFailed = false
 proc DROP_LAYER_FACTORYPrivate*(t: typedesc[DropLayerFactory]): DropLayerFactory =
     if not DropLayerFactory_DROP_LAYER_FACTORYSet:
         DropLayerFactory_DROP_LAYER_FACTORYSet = true
-        DropLayerFactory_DROP_LAYER_FACTORYValue = newDropLayerFactory()
+        try:
+            DropLayerFactory_DROP_LAYER_FACTORYValue = newDropLayerFactory()
+        except JException:
+            DropLayerFactory_DROP_LAYER_FACTORYFailed = true
+            raise
+    elif DropLayerFactory_DROP_LAYER_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DropLayerFactory")
     DropLayerFactory_DROP_LAYER_FACTORYValue
 
 
@@ -85,6 +92,11 @@ method getList*(this: DropLayerFactory): BasicArrayList {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckDropLayerFactory() {.used.} =
         discard DropLayerFactory.getInstance()
+        discard DropLayerFactory.DROP_LAYER_FACTORYPrivate
+
+
+when defined(jClinits):
+    proc jclinitDropLayerFactory*() =
         discard DropLayerFactory.DROP_LAYER_FACTORYPrivate
 
 

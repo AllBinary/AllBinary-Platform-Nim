@@ -36,10 +36,17 @@ export NullUtilModule
 
 var DownTouchInputToGameKeyEventAction_instanceValue: JObject
 var DownTouchInputToGameKeyEventAction_instanceSet = false
+var DownTouchInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[DownTouchInputToGameKeyEventAction]): JObject =
     if not DownTouchInputToGameKeyEventAction_instanceSet:
         DownTouchInputToGameKeyEventAction_instanceSet = true
-        DownTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            DownTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            DownTouchInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif DownTouchInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownTouchInputToGameKeyEventAction")
     DownTouchInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[DownTouchInputToGameKeyEventAction], value: JObject) =
     DownTouchInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newDownTouchInputToGameKeyEventAction*(): DownTouchInputToGameKeyEventActio
 when defined(jStaticCheck):
     proc jStaticCheckDownTouchInputToGameKeyEventAction() {.used.} =
         discard DownTouchInputToGameKeyEventAction.getInstance()
+        discard DownTouchInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitDownTouchInputToGameKeyEventAction*() =
         discard DownTouchInputToGameKeyEventAction.instance
 
 

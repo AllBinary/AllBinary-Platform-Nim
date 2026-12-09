@@ -26,10 +26,17 @@ proc initInputAutomationData*(this: InputAutomationData)
 
 var InputAutomationData_NAMEValue: string
 var InputAutomationData_NAMESet = false
+var InputAutomationData_NAMEFailed = false
 proc NAME*(t: typedesc[InputAutomationData]): string =
     if not InputAutomationData_NAMESet:
         InputAutomationData_NAMESet = true
-        InputAutomationData_NAMEValue = "INPUT_AUTOMATION"
+        try:
+            InputAutomationData_NAMEValue = "INPUT_AUTOMATION"
+        except JException:
+            InputAutomationData_NAMEFailed = true
+            raise
+    elif InputAutomationData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationData")
     InputAutomationData_NAMEValue
 proc `NAME=`*(t: typedesc[InputAutomationData], value: string) =
     InputAutomationData_NAMESet = true
@@ -37,10 +44,17 @@ proc `NAME=`*(t: typedesc[InputAutomationData], value: string) =
 
 var InputAutomationData_INSTALLATIONValue: string
 var InputAutomationData_INSTALLATIONSet = false
+var InputAutomationData_INSTALLATIONFailed = false
 proc INSTALLATION*(t: typedesc[InputAutomationData]): string =
     if not InputAutomationData_INSTALLATIONSet:
         InputAutomationData_INSTALLATIONSet = true
-        InputAutomationData_INSTALLATIONValue = "INPUT_AUTOMATION_INSTALLATION"
+        try:
+            InputAutomationData_INSTALLATIONValue = "INPUT_AUTOMATION_INSTALLATION"
+        except JException:
+            InputAutomationData_INSTALLATIONFailed = true
+            raise
+    elif InputAutomationData_INSTALLATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationData")
     InputAutomationData_INSTALLATIONValue
 proc `INSTALLATION=`*(t: typedesc[InputAutomationData], value: string) =
     InputAutomationData_INSTALLATIONSet = true

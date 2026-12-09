@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -29,25 +29,25 @@ export BaseImageAnimationFactoryModule
 type
     TopToBottomImageAnimationFactory* = ref object of BaseImageAnimationFactory
 
-proc newTopToBottomImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): TopToBottomImageAnimationFactory
-proc initTopToBottomImageAnimationFactory*(this: TopToBottomImageAnimationFactory, image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory)
+proc newTopToBottomImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): TopToBottomImageAnimationFactory
+proc initTopToBottomImageAnimationFactory*(this: TopToBottomImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: TopToBottomImageAnimationFactory, instanceId: int32): Animation {.discardable.}
 
 import org/allbinary/animation/image/TopToBottomImageAnimation as TopToBottomImageAnimationModule
 export TopToBottomImageAnimationModule
 
 
-proc initTopToBottomImageAnimationFactory*(this: TopToBottomImageAnimationFactory, image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initTopToBottomImageAnimationFactory*(this: TopToBottomImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, sequenceArray, image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory)
 
-proc newTopToBottomImageAnimationFactory*(image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): TopToBottomImageAnimationFactory =
+proc newTopToBottomImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): TopToBottomImageAnimationFactory =
     result = TopToBottomImageAnimationFactory()
     initTopToBottomImageAnimationFactory(result, image, sequenceArray, animationBehaviorFactory)
 
 method getInstance*(this: TopToBottomImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
-        let scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         return newTopToBottomImageAnimation(scaledImage, this.getSequenceArray(), this.animationBehaviorFactory.getOrCreateInstance())
 
 when declared(newTopToBottomImageAnimationFactoryHook3):
-    newTopToBottomImageAnimationFactoryHook3 = proc (image: Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newTopToBottomImageAnimationFactory(image, sequenceArray, animationBehaviorFactory)
+    newTopToBottomImageAnimationFactoryHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newTopToBottomImageAnimationFactory(image, sequenceArray, animationBehaviorFactory)
 

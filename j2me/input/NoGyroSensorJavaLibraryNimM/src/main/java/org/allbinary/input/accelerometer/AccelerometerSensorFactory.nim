@@ -36,10 +36,17 @@ export NoAccelerometerSensorModule
 
 var AccelerometerSensorFactory_allBinaryAccelerometerSensorValue: AllBinaryOrientationSensor
 var AccelerometerSensorFactory_allBinaryAccelerometerSensorSet = false
+var AccelerometerSensorFactory_allBinaryAccelerometerSensorFailed = false
 proc allBinaryAccelerometerSensor*(t: typedesc[AccelerometerSensorFactory]): AllBinaryOrientationSensor =
     if not AccelerometerSensorFactory_allBinaryAccelerometerSensorSet:
         AccelerometerSensorFactory_allBinaryAccelerometerSensorSet = true
-        AccelerometerSensorFactory_allBinaryAccelerometerSensorValue = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR
+        try:
+            AccelerometerSensorFactory_allBinaryAccelerometerSensorValue = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR
+        except JException:
+            AccelerometerSensorFactory_allBinaryAccelerometerSensorFailed = true
+            raise
+    elif AccelerometerSensorFactory_allBinaryAccelerometerSensorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AccelerometerSensorFactory")
     AccelerometerSensorFactory_allBinaryAccelerometerSensorValue
 proc `allBinaryAccelerometerSensor=`*(t: typedesc[AccelerometerSensorFactory], value: AllBinaryOrientationSensor) =
     AccelerometerSensorFactory_allBinaryAccelerometerSensorSet = true
@@ -73,6 +80,11 @@ when defined(jStaticCheck):
     proc jStaticCheckAccelerometerSensorFactory() {.used.} =
         AccelerometerSensorFactory.init()
         discard AccelerometerSensorFactory.getInstance()
+        discard AccelerometerSensorFactory.allBinaryAccelerometerSensor
+
+
+when defined(jClinits):
+    proc jclinitAccelerometerSensorFactory*() =
         discard AccelerometerSensorFactory.allBinaryAccelerometerSensor
 
 

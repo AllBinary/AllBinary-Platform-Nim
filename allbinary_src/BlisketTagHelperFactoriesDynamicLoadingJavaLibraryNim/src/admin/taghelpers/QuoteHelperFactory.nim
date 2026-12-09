@@ -31,18 +31,32 @@ method getInstance*(this: QuoteHelperFactory, hashMap: HashMap, pageContext: Pag
 
 var QuoteHelperFactory_CLASSNAMEValue: string
 var QuoteHelperFactory_CLASSNAMESet = false
+var QuoteHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[QuoteHelperFactory]): string =
     if not QuoteHelperFactory_CLASSNAMESet:
         QuoteHelperFactory_CLASSNAMESet = true
-        QuoteHelperFactory_CLASSNAMEValue = "admin.taghelpers.QuoteHelper"
+        try:
+            QuoteHelperFactory_CLASSNAMEValue = "admin.taghelpers.QuoteHelper"
+        except JException:
+            QuoteHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif QuoteHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class QuoteHelperFactory")
     QuoteHelperFactory_CLASSNAMEValue
 
 var QuoteHelperFactory_FACTORYNAMEValue: string
 var QuoteHelperFactory_FACTORYNAMESet = false
+var QuoteHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[QuoteHelperFactory]): string =
     if not QuoteHelperFactory_FACTORYNAMESet:
         QuoteHelperFactory_FACTORYNAMESet = true
-        QuoteHelperFactory_FACTORYNAMEValue = "QuoteHelperFactory"
+        try:
+            QuoteHelperFactory_FACTORYNAMEValue = "QuoteHelperFactory"
+        except JException:
+            QuoteHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif QuoteHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class QuoteHelperFactory")
     QuoteHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

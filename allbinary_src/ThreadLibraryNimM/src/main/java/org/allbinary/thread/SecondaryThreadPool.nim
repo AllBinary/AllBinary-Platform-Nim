@@ -42,10 +42,17 @@ export StringUtilModule
 
 var SecondaryThreadPool_instanceValue: ThreadPool
 var SecondaryThreadPool_instanceSet = false
+var SecondaryThreadPool_instanceFailed = false
 proc instance*(t: typedesc[SecondaryThreadPool]): ThreadPool =
     if not SecondaryThreadPool_instanceSet:
         SecondaryThreadPool_instanceSet = true
-        SecondaryThreadPool_instanceValue = newSecondaryThreadPool("Secondary", 1, ThreadPool.NORMAL_PRIORITY)
+        try:
+            SecondaryThreadPool_instanceValue = newSecondaryThreadPool("Secondary", 1, ThreadPool.NORMAL_PRIORITY)
+        except JException:
+            SecondaryThreadPool_instanceFailed = true
+            raise
+    elif SecondaryThreadPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SecondaryThreadPool")
     SecondaryThreadPool_instanceValue
 
 
@@ -72,6 +79,11 @@ method completedTask*(this: SecondaryThreadPool, task: Runnable) =
 when defined(jStaticCheck):
     proc jStaticCheckSecondaryThreadPool() {.used.} =
         discard SecondaryThreadPool.getInstance()
+        discard SecondaryThreadPool.instance
+
+
+when defined(jClinits):
+    proc jclinitSecondaryThreadPool*() =
         discard SecondaryThreadPool.instance
 
 

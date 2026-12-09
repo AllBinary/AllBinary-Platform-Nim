@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory {.d
 
 var CreditCardTypeFactory_instanceValue: CreditCardTypeFactory
 var CreditCardTypeFactory_instanceSet = false
+var CreditCardTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory =
     if not CreditCardTypeFactory_instanceSet:
         CreditCardTypeFactory_instanceSet = true
-        CreditCardTypeFactory_instanceValue = newCreditCardTypeFactory()
+        try:
+            CreditCardTypeFactory_instanceValue = newCreditCardTypeFactory()
+        except JException:
+            CreditCardTypeFactory_instanceFailed = true
+            raise
+    elif CreditCardTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CreditCardTypeFactory")
     CreditCardTypeFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ proc getInstance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory {.d
 when defined(jStaticCheck):
     proc jStaticCheckCreditCardTypeFactory() {.used.} =
         discard CreditCardTypeFactory.getInstance()
+        discard CreditCardTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCreditCardTypeFactory*() =
         discard CreditCardTypeFactory.instance
 
 

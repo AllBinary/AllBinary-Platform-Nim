@@ -19,8 +19,8 @@
 import allbinary_java
 import android/graphics/Paint as PaintModule
 export PaintModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 
@@ -30,11 +30,11 @@ type
 
 proc newImageModifierUtil*(): ImageModifierUtil
 proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
-method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
-method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
-method setAlpha*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.}
-method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
-method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, alphaInt: int32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method reset*(this: ImageModifierUtil) {.base.}
 
 import android/graphics/PorterDuff as PorterDuffModule
@@ -58,20 +58,20 @@ proc newImageModifierUtil*(): ImageModifierUtil =
 proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.} =
         return newImageModifierUtil()
 
-method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
         this.paint.setColorFilter(newPorterDuffColorFilter(basicColor.intValue(), PorterDuff.Mode.SRC_IN))
 
-method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
         this.paint.setColorFilter(newPorterDuffColorFilter(basicColor.intValue(), PorterDuff.Mode.SRC_IN))
 
-method setAlpha*(this: ImageModifierUtil, originalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.} =
+method setAlpha*(this: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, alphaInt: int32) {.base.} =
         if alphaInt != this.paint.getAlpha():
             this.paint.setAlpha(alphaInt)
 
-method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =
         return originalImageArray
 
-method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         discard
 
 method reset*(this: ImageModifierUtil) {.base.} =

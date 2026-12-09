@@ -61,10 +61,17 @@ export CommonSepsModule
 
 var CurrentlyPressedTouchButtonSingletonDebug_instanceCValue: CurrentlyPressedTouchButtonSingletonDebug
 var CurrentlyPressedTouchButtonSingletonDebug_instanceCSet = false
+var CurrentlyPressedTouchButtonSingletonDebug_instanceCFailed = false
 proc instanceC*(t: typedesc[CurrentlyPressedTouchButtonSingletonDebug]): CurrentlyPressedTouchButtonSingletonDebug =
     if not CurrentlyPressedTouchButtonSingletonDebug_instanceCSet:
         CurrentlyPressedTouchButtonSingletonDebug_instanceCSet = true
-        CurrentlyPressedTouchButtonSingletonDebug_instanceCValue = newCurrentlyPressedTouchButtonSingletonDebug()
+        try:
+            CurrentlyPressedTouchButtonSingletonDebug_instanceCValue = newCurrentlyPressedTouchButtonSingletonDebug()
+        except JException:
+            CurrentlyPressedTouchButtonSingletonDebug_instanceCFailed = true
+            raise
+    elif CurrentlyPressedTouchButtonSingletonDebug_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CurrentlyPressedTouchButtonSingletonDebug")
     CurrentlyPressedTouchButtonSingletonDebug_instanceCValue
 
 
@@ -149,6 +156,11 @@ method toString*(this: CurrentlyPressedTouchButtonSingletonDebug): string {.disc
 when defined(jStaticCheck):
     proc jStaticCheckCurrentlyPressedTouchButtonSingletonDebug() {.used.} =
         discard CurrentlyPressedTouchButtonSingletonDebug.getInstance()
+        discard CurrentlyPressedTouchButtonSingletonDebug.instanceC
+
+
+when defined(jClinits):
+    proc jclinitCurrentlyPressedTouchButtonSingletonDebug*() =
         discard CurrentlyPressedTouchButtonSingletonDebug.instanceC
 
 

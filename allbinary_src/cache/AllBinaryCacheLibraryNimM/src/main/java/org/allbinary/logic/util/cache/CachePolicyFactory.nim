@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory {.discard
 
 var CachePolicyFactory_instanceValue: CachePolicyFactory
 var CachePolicyFactory_instanceSet = false
+var CachePolicyFactory_instanceFailed = false
 proc instance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory =
     if not CachePolicyFactory_instanceSet:
         CachePolicyFactory_instanceSet = true
-        CachePolicyFactory_instanceValue = newCachePolicyFactory()
+        try:
+            CachePolicyFactory_instanceValue = newCachePolicyFactory()
+        except JException:
+            CachePolicyFactory_instanceFailed = true
+            raise
+    elif CachePolicyFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CachePolicyFactory")
     CachePolicyFactory_instanceValue
 
 
@@ -69,6 +76,11 @@ proc getInstance*(t: typedesc[CachePolicyFactory]): CachePolicyFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckCachePolicyFactory() {.used.} =
         discard CachePolicyFactory.getInstance()
+        discard CachePolicyFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCachePolicyFactory*() =
         discard CachePolicyFactory.instance
 
 

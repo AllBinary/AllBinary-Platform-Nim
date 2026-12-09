@@ -40,10 +40,17 @@ export BasicArrayListDModule
 
 var GameLevelDisplayChangeEventListenersFactory_instanceValue: GameLevelDisplayChangeEventListenersFactory
 var GameLevelDisplayChangeEventListenersFactory_instanceSet = false
+var GameLevelDisplayChangeEventListenersFactory_instanceFailed = false
 proc instance*(t: typedesc[GameLevelDisplayChangeEventListenersFactory]): GameLevelDisplayChangeEventListenersFactory =
     if not GameLevelDisplayChangeEventListenersFactory_instanceSet:
         GameLevelDisplayChangeEventListenersFactory_instanceSet = true
-        GameLevelDisplayChangeEventListenersFactory_instanceValue = newGameLevelDisplayChangeEventListenersFactory()
+        try:
+            GameLevelDisplayChangeEventListenersFactory_instanceValue = newGameLevelDisplayChangeEventListenersFactory()
+        except JException:
+            GameLevelDisplayChangeEventListenersFactory_instanceFailed = true
+            raise
+    elif GameLevelDisplayChangeEventListenersFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameLevelDisplayChangeEventListenersFactory")
     GameLevelDisplayChangeEventListenersFactory_instanceValue
 
 
@@ -79,6 +86,11 @@ method clear*(this: GameLevelDisplayChangeEventListenersFactory) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameLevelDisplayChangeEventListenersFactory() {.used.} =
         discard GameLevelDisplayChangeEventListenersFactory.getInstance()
+        discard GameLevelDisplayChangeEventListenersFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameLevelDisplayChangeEventListenersFactory*() =
         discard GameLevelDisplayChangeEventListenersFactory.instance
 
 

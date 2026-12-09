@@ -78,10 +78,17 @@ export EventStringsModule
 
 var VisibleCellPositionsSingleton_instanceValue: VisibleCellPositionsSingleton
 var VisibleCellPositionsSingleton_instanceSet = false
+var VisibleCellPositionsSingleton_instanceFailed = false
 proc instance*(t: typedesc[VisibleCellPositionsSingleton]): VisibleCellPositionsSingleton =
     if not VisibleCellPositionsSingleton_instanceSet:
         VisibleCellPositionsSingleton_instanceSet = true
-        VisibleCellPositionsSingleton_instanceValue = newVisibleCellPositionsSingleton()
+        try:
+            VisibleCellPositionsSingleton_instanceValue = newVisibleCellPositionsSingleton()
+        except JException:
+            VisibleCellPositionsSingleton_instanceFailed = true
+            raise
+    elif VisibleCellPositionsSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VisibleCellPositionsSingleton")
     VisibleCellPositionsSingleton_instanceValue
 
 
@@ -196,6 +203,11 @@ method getSimpleTiledLayer*(this: VisibleCellPositionsSingleton): SimpleTiledLay
 when defined(jStaticCheck):
     proc jStaticCheckVisibleCellPositionsSingleton() {.used.} =
         discard VisibleCellPositionsSingleton.getInstance()
+        discard VisibleCellPositionsSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitVisibleCellPositionsSingleton*() =
         discard VisibleCellPositionsSingleton.instance
 
 

@@ -34,10 +34,17 @@ method onTitleProgressBarSetProgress*(this: NullProgressActivity, value: int32)
 
 var NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticValue: NullProgressActivity
 var NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticSet = false
+var NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticFailed = false
 proc NULL_PROGRESS_ACTIVITYStatic*(t: typedesc[NullProgressActivity]): NullProgressActivity =
     if not NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticSet:
         NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticSet = true
-        NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticValue = newNullProgressActivity()
+        try:
+            NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticValue = newNullProgressActivity()
+        except JException:
+            NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticFailed = true
+            raise
+    elif NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullProgressActivity")
     NullProgressActivity_NULL_PROGRESS_ACTIVITYStaticValue
 
 
@@ -62,6 +69,11 @@ method onTitleProgressBarSetProgress*(this: NullProgressActivity, value: int32) 
 
 when defined(jStaticCheck):
     proc jStaticCheckNullProgressActivity() {.used.} =
+        discard NullProgressActivity.NULL_PROGRESS_ACTIVITYStatic
+
+
+when defined(jClinits):
+    proc jclinitNullProgressActivity*() =
         discard NullProgressActivity.NULL_PROGRESS_ACTIVITYStatic
 
 

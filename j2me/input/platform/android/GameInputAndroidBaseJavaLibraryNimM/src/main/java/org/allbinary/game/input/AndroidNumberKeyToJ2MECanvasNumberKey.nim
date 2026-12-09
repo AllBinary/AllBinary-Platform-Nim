@@ -19,10 +19,17 @@ export KeyEventModule
 
 var AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapValue: JArray[int32]
 var AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapSet = false
+var AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapFailed = false
 proc androidtoJavaMicroEditionKeyMap*(t: typedesc[AndroidNumberKeyToJ2MECanvasNumberKey]): JArray[int32] =
     if not AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapSet:
         AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapSet = true
-        AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapValue = newJArray[int32](17, default(int32))
+        try:
+            AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapValue = newJArray[int32](17, default(int32))
+        except JException:
+            AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapFailed = true
+            raise
+    elif AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidNumberKeyToJ2MECanvasNumberKey")
     AndroidNumberKeyToJ2MECanvasNumberKey_androidtoJavaMicroEditionKeyMapValue
 
 
@@ -57,6 +64,11 @@ when defined(jStaticCheck):
     proc jStaticCheckAndroidNumberKeyToJ2MECanvasNumberKey() {.used.} =
         AndroidNumberKeyToJ2MECanvasNumberKey.init()
         discard AndroidNumberKeyToJ2MECanvasNumberKey.getKey(default(int32))
+        discard AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap
+
+
+when defined(jClinits):
+    proc jclinitAndroidNumberKeyToJ2MECanvasNumberKey*() =
         discard AndroidNumberKeyToJ2MECanvasNumberKey.androidtoJavaMicroEditionKeyMap
 
 

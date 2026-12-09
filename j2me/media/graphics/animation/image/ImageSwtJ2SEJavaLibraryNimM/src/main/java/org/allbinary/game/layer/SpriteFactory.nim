@@ -37,10 +37,17 @@ method createSprite*(this: SpriteFactory, image: JQ_javax_microedition_lcdui_Ima
 
 var SpriteFactory_instanceValue: SpriteFactory
 var SpriteFactory_instanceSet = false
+var SpriteFactory_instanceFailed = false
 proc instance*(t: typedesc[SpriteFactory]): SpriteFactory =
     if not SpriteFactory_instanceSet:
         SpriteFactory_instanceSet = true
-        SpriteFactory_instanceValue = newSpriteFactory()
+        try:
+            SpriteFactory_instanceValue = newSpriteFactory()
+        except JException:
+            SpriteFactory_instanceFailed = true
+            raise
+    elif SpriteFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpriteFactory")
     SpriteFactory_instanceValue
 
 
@@ -65,6 +72,11 @@ method createSprite*(this: SpriteFactory, image: JQ_javax_microedition_lcdui_Ima
 when defined(jStaticCheck):
     proc jStaticCheckSpriteFactory() {.used.} =
         discard SpriteFactory.getInstance()
+        discard SpriteFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSpriteFactory*() =
         discard SpriteFactory.instance
 
 

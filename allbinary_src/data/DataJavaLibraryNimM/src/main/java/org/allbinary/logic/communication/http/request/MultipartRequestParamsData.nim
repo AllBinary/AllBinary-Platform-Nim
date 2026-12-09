@@ -26,10 +26,17 @@ proc initMultipartRequestParamsData*(this: MultipartRequestParamsData)
 
 var MultipartRequestParamsData_HASHMAPValue: string
 var MultipartRequestParamsData_HASHMAPSet = false
+var MultipartRequestParamsData_HASHMAPFailed = false
 proc HASHMAP*(t: typedesc[MultipartRequestParamsData]): string =
     if not MultipartRequestParamsData_HASHMAPSet:
         MultipartRequestParamsData_HASHMAPSet = true
-        MultipartRequestParamsData_HASHMAPValue = "MULTIPART_REQUEST_HASHMAP"
+        try:
+            MultipartRequestParamsData_HASHMAPValue = "MULTIPART_REQUEST_HASHMAP"
+        except JException:
+            MultipartRequestParamsData_HASHMAPFailed = true
+            raise
+    elif MultipartRequestParamsData_HASHMAPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MultipartRequestParamsData")
     MultipartRequestParamsData_HASHMAPValue
 
 

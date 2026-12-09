@@ -49,10 +49,17 @@ method toXmlNode*(this: TitleView, document: Document): Node {.discardable.}
 
 var TitleView_NAMEValue: string
 var TitleView_NAMESet = false
+var TitleView_NAMEFailed = false
 proc NAME*(t: typedesc[TitleView]): string =
     if not TitleView_NAMESet:
         TitleView_NAMESet = true
-        TitleView_NAMEValue = "None"
+        try:
+            TitleView_NAMEValue = "None"
+        except JException:
+            TitleView_NAMEFailed = true
+            raise
+    elif TitleView_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TitleView")
     TitleView_NAMEValue
 
 import org/allbinary/data/tree/dom/DomData as DomDataModule

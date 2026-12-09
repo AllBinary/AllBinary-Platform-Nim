@@ -43,10 +43,17 @@ export StringUtilModule
 
 var GameConfigurationTextInput_hashtableValue: ABHashtable
 var GameConfigurationTextInput_hashtableSet = false
+var GameConfigurationTextInput_hashtableFailed = false
 proc hashtable*(t: typedesc[GameConfigurationTextInput]): ABHashtable =
     if not GameConfigurationTextInput_hashtableSet:
         GameConfigurationTextInput_hashtableSet = true
-        GameConfigurationTextInput_hashtableValue = StdUtil.getInstance().createHashtable()
+        try:
+            GameConfigurationTextInput_hashtableValue = StdUtil.getInstance().createHashtable()
+        except JException:
+            GameConfigurationTextInput_hashtableFailed = true
+            raise
+    elif GameConfigurationTextInput_hashtableFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfigurationTextInput")
     GameConfigurationTextInput_hashtableValue
 proc `hashtable=`*(t: typedesc[GameConfigurationTextInput], value: ABHashtable) =
     GameConfigurationTextInput_hashtableSet = true
@@ -54,10 +61,17 @@ proc `hashtable=`*(t: typedesc[GameConfigurationTextInput], value: ABHashtable) 
 
 var GameConfigurationTextInput_SIMULATOR_IPValue: GameConfigurationTextInput
 var GameConfigurationTextInput_SIMULATOR_IPSet = false
+var GameConfigurationTextInput_SIMULATOR_IPFailed = false
 proc SIMULATOR_IP*(t: typedesc[GameConfigurationTextInput]): GameConfigurationTextInput =
     if not GameConfigurationTextInput_SIMULATOR_IPSet:
         GameConfigurationTextInput_SIMULATOR_IPSet = true
-        GameConfigurationTextInput_SIMULATOR_IPValue = newGameConfigurationTextInput("IP: ", "192.168.1.3")
+        try:
+            GameConfigurationTextInput_SIMULATOR_IPValue = newGameConfigurationTextInput("IP: ", "192.168.1.3")
+        except JException:
+            GameConfigurationTextInput_SIMULATOR_IPFailed = true
+            raise
+    elif GameConfigurationTextInput_SIMULATOR_IPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfigurationTextInput")
     GameConfigurationTextInput_SIMULATOR_IPValue
 proc `SIMULATOR_IP=`*(t: typedesc[GameConfigurationTextInput], value: GameConfigurationTextInput) =
     GameConfigurationTextInput_SIMULATOR_IPSet = true
@@ -65,10 +79,17 @@ proc `SIMULATOR_IP=`*(t: typedesc[GameConfigurationTextInput], value: GameConfig
 
 var GameConfigurationTextInput_SIMULATOR_PORTValue: GameConfigurationTextInput
 var GameConfigurationTextInput_SIMULATOR_PORTSet = false
+var GameConfigurationTextInput_SIMULATOR_PORTFailed = false
 proc SIMULATOR_PORT*(t: typedesc[GameConfigurationTextInput]): GameConfigurationTextInput =
     if not GameConfigurationTextInput_SIMULATOR_PORTSet:
         GameConfigurationTextInput_SIMULATOR_PORTSet = true
-        GameConfigurationTextInput_SIMULATOR_PORTValue = newGameConfigurationTextInput("Port: ", "8010")
+        try:
+            GameConfigurationTextInput_SIMULATOR_PORTValue = newGameConfigurationTextInput("Port: ", "8010")
+        except JException:
+            GameConfigurationTextInput_SIMULATOR_PORTFailed = true
+            raise
+    elif GameConfigurationTextInput_SIMULATOR_PORTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfigurationTextInput")
     GameConfigurationTextInput_SIMULATOR_PORTValue
 proc `SIMULATOR_PORT=`*(t: typedesc[GameConfigurationTextInput], value: GameConfigurationTextInput) =
     GameConfigurationTextInput_SIMULATOR_PORTSet = true
@@ -115,6 +136,13 @@ when defined(jStaticCheck):
     proc jStaticCheckGameConfigurationTextInput() {.used.} =
         GameConfigurationTextInput.update(default(TextField))
         discard GameConfigurationTextInput.getHashtable()
+        discard GameConfigurationTextInput.hashtable
+        discard GameConfigurationTextInput.SIMULATOR_IP
+        discard GameConfigurationTextInput.SIMULATOR_PORT
+
+
+when defined(jClinits):
+    proc jclinitGameConfigurationTextInput*() =
         discard GameConfigurationTextInput.hashtable
         discard GameConfigurationTextInput.SIMULATOR_IP
         discard GameConfigurationTextInput.SIMULATOR_PORT

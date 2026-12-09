@@ -33,10 +33,17 @@ export StringMakerModule
 
 var ImageOutputData_SAVE_PATHValue: string
 var ImageOutputData_SAVE_PATHSet = false
+var ImageOutputData_SAVE_PATHFailed = false
 proc SAVE_PATH*(t: typedesc[ImageOutputData]): string =
     if not ImageOutputData_SAVE_PATHSet:
         ImageOutputData_SAVE_PATHSet = true
-        ImageOutputData_SAVE_PATHValue = newStringMaker().append(System.getProperty("user.dir")).appendchar(FilePathData.getInstance().SEPARATORCHAR).append("saves").appendchar(FilePathData.getInstance().SEPARATORCHAR).toString()
+        try:
+            ImageOutputData_SAVE_PATHValue = newStringMaker().append(System.getProperty("user.dir")).appendchar(FilePathData.getInstance().SEPARATORCHAR).append("saves").appendchar(FilePathData.getInstance().SEPARATORCHAR).toString()
+        except JException:
+            ImageOutputData_SAVE_PATHFailed = true
+            raise
+    elif ImageOutputData_SAVE_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageOutputData")
     ImageOutputData_SAVE_PATHValue
 
 
@@ -50,6 +57,11 @@ proc newImageOutputData*(): ImageOutputData =
 
 when defined(jStaticCheck):
     proc jStaticCheckImageOutputData() {.used.} =
+        discard ImageOutputData.SAVE_PATH
+
+
+when defined(jClinits):
+    proc jclinitImageOutputData*() =
         discard ImageOutputData.SAVE_PATH
 
 

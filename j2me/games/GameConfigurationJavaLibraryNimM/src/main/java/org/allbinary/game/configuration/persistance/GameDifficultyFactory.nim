@@ -30,10 +30,17 @@ method getLevel*(this: GameDifficultyFactory): int32 {.base, discardable.}
 
 var GameDifficultyFactory_instanceValue: GameDifficultyFactory
 var GameDifficultyFactory_instanceSet = false
+var GameDifficultyFactory_instanceFailed = false
 proc instance*(t: typedesc[GameDifficultyFactory]): GameDifficultyFactory =
     if not GameDifficultyFactory_instanceSet:
         GameDifficultyFactory_instanceSet = true
-        GameDifficultyFactory_instanceValue = newGameDifficultyFactory()
+        try:
+            GameDifficultyFactory_instanceValue = newGameDifficultyFactory()
+        except JException:
+            GameDifficultyFactory_instanceFailed = true
+            raise
+    elif GameDifficultyFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameDifficultyFactory")
     GameDifficultyFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method getLevel*(this: GameDifficultyFactory): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameDifficultyFactory() {.used.} =
         discard GameDifficultyFactory.getInstance()
+        discard GameDifficultyFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameDifficultyFactory*() =
         discard GameDifficultyFactory.instance
 
 

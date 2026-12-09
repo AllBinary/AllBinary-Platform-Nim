@@ -44,18 +44,32 @@ proc isInitialized*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.}
 
 var AllBinaryMediaManager_THISValue: string
 var AllBinaryMediaManager_THISSet = false
+var AllBinaryMediaManager_THISFailed = false
 proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
     if not AllBinaryMediaManager_THISSet:
         AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerAndroid"
+        try:
+            AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerAndroid"
+        except JException:
+            AllBinaryMediaManager_THISFailed = true
+            raise
+    elif AllBinaryMediaManager_THISFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMediaManager")
     AllBinaryMediaManager_THISValue
 
 var AllBinaryMediaManager_mostUsedTotalValue: int32
 var AllBinaryMediaManager_mostUsedTotalSet = false
+var AllBinaryMediaManager_mostUsedTotalFailed = false
 proc mostUsedTotal*(t: typedesc[AllBinaryMediaManager]): int32 =
     if not AllBinaryMediaManager_mostUsedTotalSet:
         AllBinaryMediaManager_mostUsedTotalSet = true
-        AllBinaryMediaManager_mostUsedTotalValue = 0
+        try:
+            AllBinaryMediaManager_mostUsedTotalValue = 0
+        except JException:
+            AllBinaryMediaManager_mostUsedTotalFailed = true
+            raise
+    elif AllBinaryMediaManager_mostUsedTotalFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMediaManager")
     AllBinaryMediaManager_mostUsedTotalValue
 proc `mostUsedTotal=`*(t: typedesc[AllBinaryMediaManager], value: int32) =
     AllBinaryMediaManager_mostUsedTotalSet = true

@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 
@@ -29,6 +29,6 @@ proc newSpriteFactoryInterface*(): SpriteFactoryInterface = SpriteFactoryInterfa
 
 
 
-method createSprite*(this: SpriteFactoryInterface, image: Image, frameWidth: int32, frameHeight: int32): Sprite {.base, discardable.} =
+method createSprite*(this: SpriteFactoryInterface, image: JQ_javax_microedition_lcdui_ImageModule.Image, frameWidth: int32, frameHeight: int32): Sprite {.base, discardable.} =
         raise newJException("AbstractMethodError", "createSprite")
 

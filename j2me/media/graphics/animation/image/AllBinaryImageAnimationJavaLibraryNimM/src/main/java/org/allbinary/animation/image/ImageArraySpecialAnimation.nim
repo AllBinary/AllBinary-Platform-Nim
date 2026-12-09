@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/special/SpecialAnimationInterface as SpecialAnimationInterfaceModule
@@ -42,8 +42,8 @@ converter jAsSequentialAnimationInterface*(value: ImageArraySpecialAnimation): S
 converter jAsAnimationInterface*(value: ImageArraySpecialAnimation): AnimationInterface = cast[AnimationInterface](value)
 converter jAsLocationPaintableInterface*(value: ImageArraySpecialAnimation): LocationPaintableInterface = cast[LocationPaintableInterface](value)
 converter jAsSequenceInterface*(value: ImageArraySpecialAnimation): SequenceInterface = cast[SequenceInterface](value)
-proc newImageArraySpecialAnimation*(imageArray: JArray[Image], animationBehavior: AnimationBehavior): ImageArraySpecialAnimation
-proc initImageArraySpecialAnimation*(this: ImageArraySpecialAnimation, imageArray: JArray[Image], animationBehavior: AnimationBehavior)
+proc newImageArraySpecialAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArraySpecialAnimation
+proc initImageArraySpecialAnimation*(this: ImageArraySpecialAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior)
 method getLoopCount*(this: ImageArraySpecialAnimation): int32 {.base, discardable.}
 method setLastFrame*(this: ImageArraySpecialAnimation)
 method reset*(this: ImageArraySpecialAnimation)
@@ -64,12 +64,12 @@ proc initFieldsImageArraySpecialAnimation(this: ImageArraySpecialAnimation) =
     this.loopCountTotal = 1
     discard
 
-proc initImageArraySpecialAnimation*(this: ImageArraySpecialAnimation, imageArray: JArray[Image], animationBehavior: AnimationBehavior) =
+proc initImageArraySpecialAnimation*(this: ImageArraySpecialAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior) =
         initImageArrayAnimation(this, imageArray, animationBehavior)
         this.initFieldsImageArraySpecialAnimation()
         this.reset()
 
-proc newImageArraySpecialAnimation*(imageArray: JArray[Image], animationBehavior: AnimationBehavior): ImageArraySpecialAnimation =
+proc newImageArraySpecialAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArraySpecialAnimation =
     result = ImageArraySpecialAnimation()
     initImageArraySpecialAnimation(result, imageArray, animationBehavior)
 
@@ -104,5 +104,5 @@ method paintXY*(this: ImageArraySpecialAnimation, graphics: Graphics, x: int32, 
         jSuperStatement(procCall ImageArrayAnimation(this).paintXY(graphics, x, y))
 
 when declared(newImageArraySpecialAnimationHook2):
-    newImageArraySpecialAnimationHook2 = proc (imageArray: JArray[Image], animationBehavior: AnimationBehavior): ImageArrayAnimation = newImageArraySpecialAnimation(imageArray, animationBehavior)
+    newImageArraySpecialAnimationHook2 = proc (imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArrayAnimation = newImageArraySpecialAnimation(imageArray, animationBehavior)
 

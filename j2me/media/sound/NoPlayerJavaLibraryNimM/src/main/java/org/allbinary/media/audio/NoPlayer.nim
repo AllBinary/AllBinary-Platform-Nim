@@ -39,10 +39,17 @@ export NullControlModule
 
 var NoPlayer_NO_PLAYERStaticValue: NoPlayer
 var NoPlayer_NO_PLAYERStaticSet = false
+var NoPlayer_NO_PLAYERStaticFailed = false
 proc NO_PLAYERStatic*(t: typedesc[NoPlayer]): NoPlayer =
     if not NoPlayer_NO_PLAYERStaticSet:
         NoPlayer_NO_PLAYERStaticSet = true
-        NoPlayer_NO_PLAYERStaticValue = newNoPlayer()
+        try:
+            NoPlayer_NO_PLAYERStaticValue = newNoPlayer()
+        except JException:
+            NoPlayer_NO_PLAYERStaticFailed = true
+            raise
+    elif NoPlayer_NO_PLAYERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoPlayer")
     NoPlayer_NO_PLAYERStaticValue
 
 
@@ -69,6 +76,11 @@ method getControls*(this: NoPlayer): JArray[Control] {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckNoPlayer() {.used.} =
+        discard NoPlayer.NO_PLAYERStatic
+
+
+when defined(jClinits):
+    proc jclinitNoPlayer*() =
         discard NoPlayer.NO_PLAYERStatic
 
 

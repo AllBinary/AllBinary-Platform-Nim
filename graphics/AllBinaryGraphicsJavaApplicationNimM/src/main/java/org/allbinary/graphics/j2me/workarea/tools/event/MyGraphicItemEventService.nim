@@ -35,10 +35,17 @@ proc fire*(t: typedesc[MyGraphicItemEventService], evt: MyGraphicItemEvent)
 
 var MyGraphicItemEventService_DELETEValue: string
 var MyGraphicItemEventService_DELETESet = false
+var MyGraphicItemEventService_DELETEFailed = false
 proc DELETE*(t: typedesc[MyGraphicItemEventService]): string =
     if not MyGraphicItemEventService_DELETESet:
         MyGraphicItemEventService_DELETESet = true
-        MyGraphicItemEventService_DELETEValue = "delete"
+        try:
+            MyGraphicItemEventService_DELETEValue = "delete"
+        except JException:
+            MyGraphicItemEventService_DELETEFailed = true
+            raise
+    elif MyGraphicItemEventService_DELETEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyGraphicItemEventService")
     MyGraphicItemEventService_DELETEValue
 proc `DELETE=`*(t: typedesc[MyGraphicItemEventService], value: string) =
     MyGraphicItemEventService_DELETESet = true
@@ -46,10 +53,17 @@ proc `DELETE=`*(t: typedesc[MyGraphicItemEventService], value: string) =
 
 var MyGraphicItemEventService_DESELECTValue: string
 var MyGraphicItemEventService_DESELECTSet = false
+var MyGraphicItemEventService_DESELECTFailed = false
 proc DESELECT*(t: typedesc[MyGraphicItemEventService]): string =
     if not MyGraphicItemEventService_DESELECTSet:
         MyGraphicItemEventService_DESELECTSet = true
-        MyGraphicItemEventService_DESELECTValue = "deselect"
+        try:
+            MyGraphicItemEventService_DESELECTValue = "deselect"
+        except JException:
+            MyGraphicItemEventService_DESELECTFailed = true
+            raise
+    elif MyGraphicItemEventService_DESELECTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyGraphicItemEventService")
     MyGraphicItemEventService_DESELECTValue
 proc `DESELECT=`*(t: typedesc[MyGraphicItemEventService], value: string) =
     MyGraphicItemEventService_DESELECTSet = true
@@ -57,10 +71,17 @@ proc `DESELECT=`*(t: typedesc[MyGraphicItemEventService], value: string) =
 
 var MyGraphicItemEventService_SELECTValue: string
 var MyGraphicItemEventService_SELECTSet = false
+var MyGraphicItemEventService_SELECTFailed = false
 proc SELECT*(t: typedesc[MyGraphicItemEventService]): string =
     if not MyGraphicItemEventService_SELECTSet:
         MyGraphicItemEventService_SELECTSet = true
-        MyGraphicItemEventService_SELECTValue = "select"
+        try:
+            MyGraphicItemEventService_SELECTValue = "select"
+        except JException:
+            MyGraphicItemEventService_SELECTFailed = true
+            raise
+    elif MyGraphicItemEventService_SELECTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyGraphicItemEventService")
     MyGraphicItemEventService_SELECTValue
 proc `SELECT=`*(t: typedesc[MyGraphicItemEventService], value: string) =
     MyGraphicItemEventService_SELECTSet = true
@@ -68,10 +89,17 @@ proc `SELECT=`*(t: typedesc[MyGraphicItemEventService], value: string) =
 
 var MyGraphicItemEventService_DUPLICATEValue: string
 var MyGraphicItemEventService_DUPLICATESet = false
+var MyGraphicItemEventService_DUPLICATEFailed = false
 proc DUPLICATE*(t: typedesc[MyGraphicItemEventService]): string =
     if not MyGraphicItemEventService_DUPLICATESet:
         MyGraphicItemEventService_DUPLICATESet = true
-        MyGraphicItemEventService_DUPLICATEValue = "duplicate"
+        try:
+            MyGraphicItemEventService_DUPLICATEValue = "duplicate"
+        except JException:
+            MyGraphicItemEventService_DUPLICATEFailed = true
+            raise
+    elif MyGraphicItemEventService_DUPLICATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyGraphicItemEventService")
     MyGraphicItemEventService_DUPLICATEValue
 proc `DUPLICATE=`*(t: typedesc[MyGraphicItemEventService], value: string) =
     MyGraphicItemEventService_DUPLICATESet = true
@@ -79,10 +107,17 @@ proc `DUPLICATE=`*(t: typedesc[MyGraphicItemEventService], value: string) =
 
 var MyGraphicItemEventService_ROTATEValue: string
 var MyGraphicItemEventService_ROTATESet = false
+var MyGraphicItemEventService_ROTATEFailed = false
 proc ROTATE*(t: typedesc[MyGraphicItemEventService]): string =
     if not MyGraphicItemEventService_ROTATESet:
         MyGraphicItemEventService_ROTATESet = true
-        MyGraphicItemEventService_ROTATEValue = "rotate"
+        try:
+            MyGraphicItemEventService_ROTATEValue = "rotate"
+        except JException:
+            MyGraphicItemEventService_ROTATEFailed = true
+            raise
+    elif MyGraphicItemEventService_ROTATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyGraphicItemEventService")
     MyGraphicItemEventService_ROTATEValue
 proc `ROTATE=`*(t: typedesc[MyGraphicItemEventService], value: string) =
     MyGraphicItemEventService_ROTATESet = true
@@ -91,10 +126,17 @@ proc `ROTATE=`*(t: typedesc[MyGraphicItemEventService], value: string) =
 
 var MyGraphicItemEventService_listenerListValue: EventListenerList
 var MyGraphicItemEventService_listenerListSet = false
+var MyGraphicItemEventService_listenerListFailed = false
 proc listenerList*(t: typedesc[MyGraphicItemEventService]): EventListenerList =
     if not MyGraphicItemEventService_listenerListSet:
         MyGraphicItemEventService_listenerListSet = true
-        MyGraphicItemEventService_listenerListValue = newEventListenerList()
+        try:
+            MyGraphicItemEventService_listenerListValue = newEventListenerList()
+        except JException:
+            MyGraphicItemEventService_listenerListFailed = true
+            raise
+    elif MyGraphicItemEventService_listenerListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyGraphicItemEventService")
     MyGraphicItemEventService_listenerListValue
 proc `listenerList=`*(t: typedesc[MyGraphicItemEventService], value: EventListenerList) =
     MyGraphicItemEventService_listenerListSet = true
@@ -142,6 +184,11 @@ when defined(jStaticCheck):
         MyGraphicItemEventService.addListener(default(MyGraphicItemEventListener))
         MyGraphicItemEventService.removeListener(default(MyGraphicItemEventListener))
         MyGraphicItemEventService.fire(default(MyGraphicItemEvent))
+        discard MyGraphicItemEventService.listenerList
+
+
+when defined(jClinits):
+    proc jclinitMyGraphicItemEventService*() =
         discard MyGraphicItemEventService.listenerList
 
 

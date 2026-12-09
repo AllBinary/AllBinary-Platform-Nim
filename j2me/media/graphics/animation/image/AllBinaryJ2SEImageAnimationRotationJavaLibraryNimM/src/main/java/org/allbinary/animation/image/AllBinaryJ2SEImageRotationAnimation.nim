@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
@@ -42,10 +42,10 @@ type
     AllBinaryJ2SEImageRotationAnimation* = ref object of ImageBaseRotationAnimation
         imageRotationUtil*: ImageRotationUtil
         imageModifierUtil*: ImageModifierUtil
-        realOriginalImage*: Image
-        originalImageArray*: JArray[Image]
-        twoImages*: JArray[Image]
-        imageToShow*: Image
+        realOriginalImage*: JQ_javax_microedition_lcdui_ImageModule.Image
+        originalImageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        twoImages*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        imageToShow*: JQ_javax_microedition_lcdui_ImageModule.Image
         bufferedImageIndex*: int32
         lastScaleX*: float32
         lastScaleY*: float32
@@ -58,8 +58,8 @@ type
         changeColorProcessor*: ModifierBaseProcessor
         scaleProcessor*: ScaleBaseProcessor
 
-proc newAllBinaryJ2SEImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryJ2SEImageRotationAnimation
-proc initAllBinaryJ2SEImageRotationAnimation*(this: AllBinaryJ2SEImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
+proc newAllBinaryJ2SEImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryJ2SEImageRotationAnimation
+proc initAllBinaryJ2SEImageRotationAnimation*(this: AllBinaryJ2SEImageRotationAnimation, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
 method setBasicColorP*(this: AllBinaryJ2SEImageRotationAnimation, basicColor: BasicColor)
 method changeBasicColor*(this: AllBinaryJ2SEImageRotationAnimation, basicColor: BasicColor)
 method setAlpha*(this: AllBinaryJ2SEImageRotationAnimation, alpha: int32)
@@ -95,8 +95,8 @@ proc initFieldsAllBinaryJ2SEImageRotationAnimation(this: AllBinaryJ2SEImageRotat
     this.imageRotationUtil = ImageRotationUtil.getInstance()
     this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
     
-    this.originalImageArray = newJArray[Image](1, default(Image))
-    this.twoImages = newJArray[Image](2, default(Image))
+    this.originalImageArray = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](1, default(JQ_javax_microedition_lcdui_ImageModule.Image))
+    this.twoImages = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](2, default(JQ_javax_microedition_lcdui_ImageModule.Image))
     
     this.bufferedImageIndex = 0
     this.lastScaleX = 1.0'f32
@@ -111,7 +111,7 @@ proc initFieldsAllBinaryJ2SEImageRotationAnimation(this: AllBinaryJ2SEImageRotat
     this.scaleProcessor = ScaleProcessor.getInstance()
     discard
 
-proc initAllBinaryJ2SEImageRotationAnimation*(this: AllBinaryJ2SEImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
+proc initAllBinaryJ2SEImageRotationAnimation*(this: AllBinaryJ2SEImageRotationAnimation, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
         initImageBaseRotationAnimation(this, image, angleInfo, totalAngle, animationBehavior)
         this.initFieldsAllBinaryJ2SEImageRotationAnimation()
         this.realOriginalImage = originalImage
@@ -120,7 +120,7 @@ proc initAllBinaryJ2SEImageRotationAnimation*(this: AllBinaryJ2SEImageRotationAn
         this.twoImages[0] = image
         this.twoImages[1] = ImageCopyUtil.getInstance().createImageForRotation(image)
 
-proc newAllBinaryJ2SEImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryJ2SEImageRotationAnimation =
+proc newAllBinaryJ2SEImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryJ2SEImageRotationAnimation =
     result = AllBinaryJ2SEImageRotationAnimation()
     initAllBinaryJ2SEImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
 
@@ -233,5 +233,5 @@ method finalize*(this: AllBinaryJ2SEImageRotationAnimation) =
         disposalUtil.disposeImage(this.imageToShow)
 
 when declared(newAllBinaryJ2SEImageRotationAnimationHook5):
-    newAllBinaryJ2SEImageRotationAnimationHook5 = proc (originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryJ2SEImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
+    newAllBinaryJ2SEImageRotationAnimationHook5 = proc (originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryJ2SEImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
 

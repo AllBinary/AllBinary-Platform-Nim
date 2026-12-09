@@ -74,10 +74,17 @@ export BasicArrayListDModule
 
 var GroupLayerManagerListener_SINGLETONValue: GroupLayerManagerListener
 var GroupLayerManagerListener_SINGLETONSet = false
+var GroupLayerManagerListener_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[GroupLayerManagerListener]): GroupLayerManagerListener =
     if not GroupLayerManagerListener_SINGLETONSet:
         GroupLayerManagerListener_SINGLETONSet = true
-        GroupLayerManagerListener_SINGLETONValue = newGroupLayerManagerListener()
+        try:
+            GroupLayerManagerListener_SINGLETONValue = newGroupLayerManagerListener()
+        except JException:
+            GroupLayerManagerListener_SINGLETONFailed = true
+            raise
+    elif GroupLayerManagerListener_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GroupLayerManagerListener")
     GroupLayerManagerListener_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[GroupLayerManagerListener], value: GroupLayerManagerListener) =
     GroupLayerManagerListener_SINGLETONSet = true
@@ -243,6 +250,11 @@ method log*(this: GroupLayerManagerListener) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckGroupLayerManagerListener() {.used.} =
         discard GroupLayerManagerListener.getInstance()
+        discard GroupLayerManagerListener.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitGroupLayerManagerListener*() =
         discard GroupLayerManagerListener.SINGLETON
 
 

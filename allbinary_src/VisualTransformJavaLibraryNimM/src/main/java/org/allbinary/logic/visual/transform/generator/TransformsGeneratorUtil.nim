@@ -51,10 +51,17 @@ export TransformGeneratorUtilModule
 
 var TransformsGeneratorUtil_instanceValue: TransformsGeneratorUtil
 var TransformsGeneratorUtil_instanceSet = false
+var TransformsGeneratorUtil_instanceFailed = false
 proc instance*(t: typedesc[TransformsGeneratorUtil]): TransformsGeneratorUtil =
     if not TransformsGeneratorUtil_instanceSet:
         TransformsGeneratorUtil_instanceSet = true
-        TransformsGeneratorUtil_instanceValue = newTransformsGeneratorUtil()
+        try:
+            TransformsGeneratorUtil_instanceValue = newTransformsGeneratorUtil()
+        except JException:
+            TransformsGeneratorUtil_instanceFailed = true
+            raise
+    elif TransformsGeneratorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformsGeneratorUtil")
     TransformsGeneratorUtil_instanceValue
 
 
@@ -114,6 +121,11 @@ method generateComponentsFromObjectConfig*(this: TransformsGeneratorUtil, abeCli
 when defined(jStaticCheck):
     proc jStaticCheckTransformsGeneratorUtil() {.used.} =
         discard TransformsGeneratorUtil.getInstance()
+        discard TransformsGeneratorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformsGeneratorUtil*() =
         discard TransformsGeneratorUtil.instance
 
 

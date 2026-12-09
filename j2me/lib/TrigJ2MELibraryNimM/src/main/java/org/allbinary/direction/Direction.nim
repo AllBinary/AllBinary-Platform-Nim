@@ -39,10 +39,17 @@ export StringMakerModule
 
 var Direction_directionArrayValue: JArray[Direction]
 var Direction_directionArraySet = false
+var Direction_directionArrayFailed = false
 proc directionArray*(t: typedesc[Direction]): JArray[Direction] =
     if not Direction_directionArraySet:
         Direction_directionArraySet = true
-        Direction_directionArrayValue = newJArray[Direction](13, default(Direction))
+        try:
+            Direction_directionArrayValue = newJArray[Direction](13, default(Direction))
+        except JException:
+            Direction_directionArrayFailed = true
+            raise
+    elif Direction_directionArrayFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Direction")
     Direction_directionArrayValue
 proc `directionArray=`*(t: typedesc[Direction], value: JArray[Direction]) =
     Direction_directionArraySet = true
@@ -97,6 +104,11 @@ method toString*(this: Direction): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckDirection() {.used.} =
         discard Direction.getInstance(default(int32))
+        discard Direction.directionArray
+
+
+when defined(jClinits):
+    proc jclinitDirection*() =
         discard Direction.directionArray
 
 

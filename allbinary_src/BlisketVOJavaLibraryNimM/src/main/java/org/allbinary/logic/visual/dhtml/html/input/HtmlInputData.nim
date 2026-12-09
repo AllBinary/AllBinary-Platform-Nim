@@ -36,10 +36,17 @@ proc getInstance*(t: typedesc[HtmlInputData]): HtmlInputData {.discardable.}
 
 var HtmlInputData_instanceValue: HtmlInputData
 var HtmlInputData_instanceSet = false
+var HtmlInputData_instanceFailed = false
 proc instance*(t: typedesc[HtmlInputData]): HtmlInputData =
     if not HtmlInputData_instanceSet:
         HtmlInputData_instanceSet = true
-        HtmlInputData_instanceValue = newHtmlInputData()
+        try:
+            HtmlInputData_instanceValue = newHtmlInputData()
+        except JException:
+            HtmlInputData_instanceFailed = true
+            raise
+    elif HtmlInputData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HtmlInputData")
     HtmlInputData_instanceValue
 
 
@@ -69,6 +76,11 @@ proc getInstance*(t: typedesc[HtmlInputData]): HtmlInputData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckHtmlInputData() {.used.} =
         discard HtmlInputData.getInstance()
+        discard HtmlInputData.instance
+
+
+when defined(jClinits):
+    proc jclinitHtmlInputData*() =
         discard HtmlInputData.instance
 
 

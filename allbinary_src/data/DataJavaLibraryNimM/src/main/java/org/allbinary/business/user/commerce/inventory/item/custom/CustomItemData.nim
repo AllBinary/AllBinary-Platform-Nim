@@ -25,10 +25,17 @@ proc newCustomItemData*(): CustomItemData
 
 var CustomItemData_PACKAGEValue: string
 var CustomItemData_PACKAGESet = false
+var CustomItemData_PACKAGEFailed = false
 proc PACKAGE*(t: typedesc[CustomItemData]): string =
     if not CustomItemData_PACKAGESet:
         CustomItemData_PACKAGESet = true
-        CustomItemData_PACKAGEValue = "CUSTOMITEM_PACKAGE"
+        try:
+            CustomItemData_PACKAGEValue = "CUSTOMITEM_PACKAGE"
+        except JException:
+            CustomItemData_PACKAGEFailed = true
+            raise
+    elif CustomItemData_PACKAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemData")
     CustomItemData_PACKAGEValue
 
 

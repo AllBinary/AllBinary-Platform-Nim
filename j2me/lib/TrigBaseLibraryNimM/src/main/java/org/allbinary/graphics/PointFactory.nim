@@ -34,10 +34,17 @@ method createXYZ*(this: PointFactory, x: int32, y: int32, z: int32): GPoint {.ba
 
 var PointFactory_instanceValue: PointFactory
 var PointFactory_instanceSet = false
+var PointFactory_instanceFailed = false
 proc instance*(t: typedesc[PointFactory]): PointFactory =
     if not PointFactory_instanceSet:
         PointFactory_instanceSet = true
-        PointFactory_instanceValue = newPointFactory()
+        try:
+            PointFactory_instanceValue = newPointFactory()
+        except JException:
+            PointFactory_instanceFailed = true
+            raise
+    elif PointFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PointFactory")
     PointFactory_instanceValue
 
 
@@ -69,6 +76,11 @@ method createXYZ*(this: PointFactory, x: int32, y: int32, z: int32): GPoint {.ba
 when defined(jStaticCheck):
     proc jStaticCheckPointFactory() {.used.} =
         discard PointFactory.getInstance()
+        discard PointFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPointFactory*() =
         discard PointFactory.instance
 
 

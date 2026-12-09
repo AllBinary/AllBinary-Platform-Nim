@@ -22,10 +22,17 @@ method getPackageName*(this: OpenGLResources): string {.base, discardable.}
 
 var OpenGLResources_instanceValue: OpenGLResources
 var OpenGLResources_instanceSet = false
+var OpenGLResources_instanceFailed = false
 proc instance*(t: typedesc[OpenGLResources]): OpenGLResources =
     if not OpenGLResources_instanceSet:
         OpenGLResources_instanceSet = true
-        OpenGLResources_instanceValue = newOpenGLResources()
+        try:
+            OpenGLResources_instanceValue = newOpenGLResources()
+        except JException:
+            OpenGLResources_instanceFailed = true
+            raise
+    elif OpenGLResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLResources")
     OpenGLResources_instanceValue
 
 
@@ -63,6 +70,11 @@ method getPackageName*(this: OpenGLResources): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLResources() {.used.} =
         discard OpenGLResources.getInstance()
+        discard OpenGLResources.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLResources*() =
         discard OpenGLResources.instance
 
 

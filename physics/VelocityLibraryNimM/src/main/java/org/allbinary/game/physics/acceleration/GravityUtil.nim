@@ -32,10 +32,17 @@ method process*(this: GravityUtil, velocityProperties: BasicVelocityProperties, 
 
 var GravityUtil_instanceValue: GravityUtil
 var GravityUtil_instanceSet = false
+var GravityUtil_instanceFailed = false
 proc instance*(t: typedesc[GravityUtil]): GravityUtil =
     if not GravityUtil_instanceSet:
         GravityUtil_instanceSet = true
-        GravityUtil_instanceValue = newGravityUtil()
+        try:
+            GravityUtil_instanceValue = newGravityUtil()
+        except JException:
+            GravityUtil_instanceFailed = true
+            raise
+    elif GravityUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GravityUtil")
     GravityUtil_instanceValue
 
 
@@ -61,6 +68,11 @@ method process*(this: GravityUtil, velocityProperties: BasicVelocityProperties, 
 when defined(jStaticCheck):
     proc jStaticCheckGravityUtil() {.used.} =
         discard GravityUtil.getInstance()
+        discard GravityUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGravityUtil*() =
         discard GravityUtil.instance
 
 

@@ -36,10 +36,17 @@ export StringMakerModule
 
 var Orientation_NONEValue: Orientation
 var Orientation_NONESet = false
+var Orientation_NONEFailed = false
 proc NONE*(t: typedesc[Orientation]): Orientation =
     if not Orientation_NONESet:
         Orientation_NONESet = true
-        Orientation_NONEValue = newOrientation(0, 0, 0)
+        try:
+            Orientation_NONEValue = newOrientation(0, 0, 0)
+        except JException:
+            Orientation_NONEFailed = true
+            raise
+    elif Orientation_NONEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Orientation")
     Orientation_NONEValue
 proc `NONE=`*(t: typedesc[Orientation], value: Orientation) =
     Orientation_NONESet = true
@@ -47,10 +54,17 @@ proc `NONE=`*(t: typedesc[Orientation], value: Orientation) =
 
 var Orientation_SINGLETONValue: Orientation
 var Orientation_SINGLETONSet = false
+var Orientation_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[Orientation]): Orientation =
     if not Orientation_SINGLETONSet:
         Orientation_SINGLETONSet = true
-        Orientation_SINGLETONValue = newOrientation(0, 0, 0)
+        try:
+            Orientation_SINGLETONValue = newOrientation(0, 0, 0)
+        except JException:
+            Orientation_SINGLETONFailed = true
+            raise
+    elif Orientation_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Orientation")
     Orientation_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[Orientation], value: Orientation) =
     Orientation_SINGLETONSet = true
@@ -93,6 +107,12 @@ method toString*(this: Orientation): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOrientation() {.used.} =
         discard Orientation.getInstance(default(int32), default(int32), default(int32))
+        discard Orientation.NONE
+        discard Orientation.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitOrientation*() =
         discard Orientation.NONE
         discard Orientation.SINGLETON
 

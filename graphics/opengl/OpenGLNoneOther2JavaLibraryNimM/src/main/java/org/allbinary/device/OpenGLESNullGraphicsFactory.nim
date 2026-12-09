@@ -15,10 +15,17 @@ proc getInstance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics {.
 
 var OpenGLESNullGraphicsFactory_instanceValue: OpenGLESGraphics
 var OpenGLESNullGraphicsFactory_instanceSet = false
+var OpenGLESNullGraphicsFactory_instanceFailed = false
 proc instance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics =
     if not OpenGLESNullGraphicsFactory_instanceSet:
         OpenGLESNullGraphicsFactory_instanceSet = true
-        OpenGLESNullGraphicsFactory_instanceValue = newOpenGLESGraphics()
+        try:
+            OpenGLESNullGraphicsFactory_instanceValue = newOpenGLESGraphics()
+        except JException:
+            OpenGLESNullGraphicsFactory_instanceFailed = true
+            raise
+    elif OpenGLESNullGraphicsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESNullGraphicsFactory")
     OpenGLESNullGraphicsFactory_instanceValue
 
 
@@ -35,6 +42,11 @@ proc getInstance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics {.
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESNullGraphicsFactory() {.used.} =
         discard OpenGLESNullGraphicsFactory.getInstance()
+        discard OpenGLESNullGraphicsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLESNullGraphicsFactory*() =
         discard OpenGLESNullGraphicsFactory.instance
 
 

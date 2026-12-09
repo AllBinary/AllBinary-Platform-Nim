@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[CharacterSetData]): CharacterSetData {.discardable
 
 var CharacterSetData_instanceValue: CharacterSetData
 var CharacterSetData_instanceSet = false
+var CharacterSetData_instanceFailed = false
 proc instance*(t: typedesc[CharacterSetData]): CharacterSetData =
     if not CharacterSetData_instanceSet:
         CharacterSetData_instanceSet = true
-        CharacterSetData_instanceValue = newCharacterSetData()
+        try:
+            CharacterSetData_instanceValue = newCharacterSetData()
+        except JException:
+            CharacterSetData_instanceFailed = true
+            raise
+    elif CharacterSetData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CharacterSetData")
     CharacterSetData_instanceValue
 
 
@@ -65,6 +72,11 @@ proc newCharacterSetData*(): CharacterSetData =
 when defined(jStaticCheck):
     proc jStaticCheckCharacterSetData() {.used.} =
         discard CharacterSetData.getInstance()
+        discard CharacterSetData.instance
+
+
+when defined(jClinits):
+    proc jclinitCharacterSetData*() =
         discard CharacterSetData.instance
 
 

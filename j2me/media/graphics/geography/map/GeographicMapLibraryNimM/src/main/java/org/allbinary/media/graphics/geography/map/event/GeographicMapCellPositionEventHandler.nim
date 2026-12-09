@@ -53,10 +53,17 @@ export GeographicMapCellPositionEventListenerInterfaceModule
 
 var GeographicMapCellPositionEventHandler_instanceValue: GeographicMapCellPositionEventHandler
 var GeographicMapCellPositionEventHandler_instanceSet = false
+var GeographicMapCellPositionEventHandler_instanceFailed = false
 proc instance*(t: typedesc[GeographicMapCellPositionEventHandler]): GeographicMapCellPositionEventHandler =
     if not GeographicMapCellPositionEventHandler_instanceSet:
         GeographicMapCellPositionEventHandler_instanceSet = true
-        GeographicMapCellPositionEventHandler_instanceValue = newGeographicMapCellPositionEventHandler()
+        try:
+            GeographicMapCellPositionEventHandler_instanceValue = newGeographicMapCellPositionEventHandler()
+        except JException:
+            GeographicMapCellPositionEventHandler_instanceFailed = true
+            raise
+    elif GeographicMapCellPositionEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellPositionEventHandler")
     GeographicMapCellPositionEventHandler_instanceValue
 proc `instance=`*(t: typedesc[GeographicMapCellPositionEventHandler], value: GeographicMapCellPositionEventHandler) =
     GeographicMapCellPositionEventHandler_instanceSet = true
@@ -137,6 +144,11 @@ method process*(this: GeographicMapCellPositionEventHandler, eventObject: AllBin
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellPositionEventHandler() {.used.} =
         discard GeographicMapCellPositionEventHandler.getInstance()
+        discard GeographicMapCellPositionEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellPositionEventHandler*() =
         discard GeographicMapCellPositionEventHandler.instance
 
 

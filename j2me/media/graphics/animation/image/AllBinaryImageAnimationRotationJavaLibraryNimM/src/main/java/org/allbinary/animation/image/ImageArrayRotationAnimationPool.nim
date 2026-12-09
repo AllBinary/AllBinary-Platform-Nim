@@ -43,10 +43,17 @@ export ImageArrayRotationAnimationCacheableModule
 
 var ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLValue: PoolInterface
 var ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLSet = false
+var ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLFailed = false
 proc IMAGE_ROTATION_ANIMATION_POOL*(t: typedesc[ImageArrayRotationAnimationPool]): PoolInterface =
     if not ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLSet:
         ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLSet = true
-        ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLValue = newImageArrayRotationAnimationPool(newImageArrayRotationAnimationCacheableInterfaceFactory())
+        try:
+            ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLValue = newImageArrayRotationAnimationPool(newImageArrayRotationAnimationCacheableInterfaceFactory())
+        except JException:
+            ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLFailed = true
+            raise
+    elif ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageArrayRotationAnimationPool")
     ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLValue
 proc `IMAGE_ROTATION_ANIMATION_POOL=`*(t: typedesc[ImageArrayRotationAnimationPool], value: PoolInterface) =
     ImageArrayRotationAnimationPool_IMAGE_ROTATION_ANIMATION_POOLSet = true
@@ -73,6 +80,11 @@ method remove*(this: ImageArrayRotationAnimationPool, key: JObject): CacheableIn
 when defined(jStaticCheck):
     proc jStaticCheckImageArrayRotationAnimationPool() {.used.} =
         discard ImageArrayRotationAnimationPool.getInstance()
+        discard ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL
+
+
+when defined(jClinits):
+    proc jclinitImageArrayRotationAnimationPool*() =
         discard ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL
 
 

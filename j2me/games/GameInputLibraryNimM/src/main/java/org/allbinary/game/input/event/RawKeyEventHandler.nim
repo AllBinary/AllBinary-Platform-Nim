@@ -45,18 +45,32 @@ method toString*(this: RawKeyEventHandler): string {.discardable.}
 
 var RawKeyEventHandler_TOTAL_LISTENERSValue: string
 var RawKeyEventHandler_TOTAL_LISTENERSSet = false
+var RawKeyEventHandler_TOTAL_LISTENERSFailed = false
 proc TOTAL_LISTENERSPrivate*(t: typedesc[RawKeyEventHandler]): string =
     if not RawKeyEventHandler_TOTAL_LISTENERSSet:
         RawKeyEventHandler_TOTAL_LISTENERSSet = true
-        RawKeyEventHandler_TOTAL_LISTENERSValue = "Total Listeners: "
+        try:
+            RawKeyEventHandler_TOTAL_LISTENERSValue = "Total Listeners: "
+        except JException:
+            RawKeyEventHandler_TOTAL_LISTENERSFailed = true
+            raise
+    elif RawKeyEventHandler_TOTAL_LISTENERSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RawKeyEventHandler")
     RawKeyEventHandler_TOTAL_LISTENERSValue
 
 var RawKeyEventHandler_LISTENER_LABELValue: string
 var RawKeyEventHandler_LISTENER_LABELSet = false
+var RawKeyEventHandler_LISTENER_LABELFailed = false
 proc LISTENER_LABELPrivate*(t: typedesc[RawKeyEventHandler]): string =
     if not RawKeyEventHandler_LISTENER_LABELSet:
         RawKeyEventHandler_LISTENER_LABELSet = true
-        RawKeyEventHandler_LISTENER_LABELValue = " Listener: "
+        try:
+            RawKeyEventHandler_LISTENER_LABELValue = " Listener: "
+        except JException:
+            RawKeyEventHandler_LISTENER_LABELFailed = true
+            raise
+    elif RawKeyEventHandler_LISTENER_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RawKeyEventHandler")
     RawKeyEventHandler_LISTENER_LABELValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -70,10 +84,17 @@ export BasicArrayListDModule
 
 var RawKeyEventHandler_instanceValue: RawKeyEventHandler
 var RawKeyEventHandler_instanceSet = false
+var RawKeyEventHandler_instanceFailed = false
 proc instance*(t: typedesc[RawKeyEventHandler]): RawKeyEventHandler =
     if not RawKeyEventHandler_instanceSet:
         RawKeyEventHandler_instanceSet = true
-        RawKeyEventHandler_instanceValue = newRawKeyEventHandler()
+        try:
+            RawKeyEventHandler_instanceValue = newRawKeyEventHandler()
+        except JException:
+            RawKeyEventHandler_instanceFailed = true
+            raise
+    elif RawKeyEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RawKeyEventHandler")
     RawKeyEventHandler_instanceValue
 
 
@@ -161,6 +182,11 @@ method toString*(this: RawKeyEventHandler): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckRawKeyEventHandler() {.used.} =
         discard RawKeyEventHandler.getInstance()
+        discard RawKeyEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitRawKeyEventHandler*() =
         discard RawKeyEventHandler.instance
 
 

@@ -19,8 +19,8 @@
 import allbinary_java
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 #ImageCacheBaseJavaLibrary - J2ME
 type
@@ -28,20 +28,27 @@ type
 
 proc newImageFactory*(): ImageFactory
 proc getInstance*(t: typedesc[ImageFactory]): ImageFactory {.discardable.}
-method createImageUrl*(this: ImageFactory, url: string): Image {.base, discardable.}
-method createImage*(this: ImageFactory, caller: string, width: int32, height: int32): Image {.base, discardable.}
-method createImageFromInputStream*(this: ImageFactory, key: JObject, inputStream: InputStream): Image {.base, discardable.}
-method createImageFromInputStream*(this: ImageFactory, inputStream: InputStream): Image {.base, discardable.}
+method createImageUrl*(this: ImageFactory, url: string): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageFactory, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageFromInputStream*(this: ImageFactory, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageFromInputStream*(this: ImageFactory, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import org/allbinary/MIDPUtil as MIDPUtilModule
 export MIDPUtilModule
 
 var ImageFactory_instanceValue: ImageFactory
 var ImageFactory_instanceSet = false
+var ImageFactory_instanceFailed = false
 proc instance*(t: typedesc[ImageFactory]): ImageFactory =
     if not ImageFactory_instanceSet:
         ImageFactory_instanceSet = true
-        ImageFactory_instanceValue = newImageFactory()
+        try:
+            ImageFactory_instanceValue = newImageFactory()
+        except JException:
+            ImageFactory_instanceFailed = true
+            raise
+    elif ImageFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageFactory")
     ImageFactory_instanceValue
 
 
@@ -55,22 +62,27 @@ proc newImageFactory*(): ImageFactory =
 proc getInstance*(t: typedesc[ImageFactory]): ImageFactory {.discardable.} =
         return ImageFactory.instance
 
-method createImageUrl*(this: ImageFactory, url: string): Image {.base, discardable.} =
-        return Image.createImage(url)
+method createImageUrl*(this: ImageFactory, url: string): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        return JQ_javax_microedition_lcdui_ImageModule.Image.createImage(url)
 
-method createImage*(this: ImageFactory, caller: string, width: int32, height: int32): Image {.base, discardable.} =
+method createImage*(this: ImageFactory, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return MIDPUtil.getInstance().createImageWH(width, height)
 
-method createImageFromInputStream*(this: ImageFactory, key: JObject, inputStream: InputStream): Image {.base, discardable.} =
-        let image: Image = MIDPUtil.getInstance().createImageFromInputStream(inputStream)
+method createImageFromInputStream*(this: ImageFactory, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = MIDPUtil.getInstance().createImageFromInputStream(inputStream)
         return image
 
-method createImageFromInputStream*(this: ImageFactory, inputStream: InputStream): Image {.base, discardable.} =
+method createImageFromInputStream*(this: ImageFactory, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return MIDPUtil.getInstance().createImageFromInputStream(inputStream)
 
 when defined(jStaticCheck):
     proc jStaticCheckImageFactory() {.used.} =
         discard ImageFactory.getInstance()
+        discard ImageFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitImageFactory*() =
         discard ImageFactory.instance
 
 

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintab
 
 var ProcessPaintableSingletonFactory_SINGLETONValue: ProcessPaintable
 var ProcessPaintableSingletonFactory_SINGLETONSet = false
+var ProcessPaintableSingletonFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintable =
     if not ProcessPaintableSingletonFactory_SINGLETONSet:
         ProcessPaintableSingletonFactory_SINGLETONSet = true
-        ProcessPaintableSingletonFactory_SINGLETONValue = newProcessPaintable()
+        try:
+            ProcessPaintableSingletonFactory_SINGLETONValue = newProcessPaintable()
+        except JException:
+            ProcessPaintableSingletonFactory_SINGLETONFailed = true
+            raise
+    elif ProcessPaintableSingletonFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ProcessPaintableSingletonFactory")
     ProcessPaintableSingletonFactory_SINGLETONValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintab
 when defined(jStaticCheck):
     proc jStaticCheckProcessPaintableSingletonFactory() {.used.} =
         discard ProcessPaintableSingletonFactory.getInstance()
+        discard ProcessPaintableSingletonFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitProcessPaintableSingletonFactory*() =
         discard ProcessPaintableSingletonFactory.SINGLETON
 
 

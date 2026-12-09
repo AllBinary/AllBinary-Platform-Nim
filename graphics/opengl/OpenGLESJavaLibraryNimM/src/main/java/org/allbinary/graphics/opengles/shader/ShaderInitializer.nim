@@ -35,10 +35,17 @@ method init*(this: ShaderInitializer, gl: GL10, shader: JArray[Shader], attribut
 
 var ShaderInitializer_instanceValue: ShaderInitializer
 var ShaderInitializer_instanceSet = false
+var ShaderInitializer_instanceFailed = false
 proc instance*(t: typedesc[ShaderInitializer]): ShaderInitializer =
     if not ShaderInitializer_instanceSet:
         ShaderInitializer_instanceSet = true
-        ShaderInitializer_instanceValue = newShaderInitializer()
+        try:
+            ShaderInitializer_instanceValue = newShaderInitializer()
+        except JException:
+            ShaderInitializer_instanceFailed = true
+            raise
+    elif ShaderInitializer_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShaderInitializer")
     ShaderInitializer_instanceValue
 
 
@@ -63,6 +70,11 @@ method init*(this: ShaderInitializer, gl: GL10, shader: JArray[Shader], attribut
 when defined(jStaticCheck):
     proc jStaticCheckShaderInitializer() {.used.} =
         discard ShaderInitializer.getInstance()
+        discard ShaderInitializer.instance
+
+
+when defined(jClinits):
+    proc jclinitShaderInitializer*() =
         discard ShaderInitializer.instance
 
 

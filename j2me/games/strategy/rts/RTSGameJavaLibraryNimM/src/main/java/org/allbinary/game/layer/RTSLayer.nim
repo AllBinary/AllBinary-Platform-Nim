@@ -234,26 +234,47 @@ method setRotationAnimationInterface*(this: RTSLayer, rotationAnimationInterface
 
 var RTSLayer_idValue: int32
 var RTSLayer_idSet = false
+var RTSLayer_idFailed = false
 proc id*(t: typedesc[RTSLayer]): int32 =
     if not RTSLayer_idSet:
         RTSLayer_idSet = true
-        RTSLayer_idValue = 0
+        try:
+            RTSLayer_idValue = 0
+        except JException:
+            RTSLayer_idFailed = true
+            raise
+    elif RTSLayer_idFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayer")
     RTSLayer_idValue
 
 var RTSLayer_MAIN_INDEXValue: int32
 var RTSLayer_MAIN_INDEXSet = false
+var RTSLayer_MAIN_INDEXFailed = false
 proc MAIN_INDEX*(t: typedesc[RTSLayer]): int32 =
     if not RTSLayer_MAIN_INDEXSet:
         RTSLayer_MAIN_INDEXSet = true
-        RTSLayer_MAIN_INDEXValue = 0
+        try:
+            RTSLayer_MAIN_INDEXValue = 0
+        except JException:
+            RTSLayer_MAIN_INDEXFailed = true
+            raise
+    elif RTSLayer_MAIN_INDEXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayer")
     RTSLayer_MAIN_INDEXValue
 
 var RTSLayer_SECONDARY_INDEXValue: int32
 var RTSLayer_SECONDARY_INDEXSet = false
+var RTSLayer_SECONDARY_INDEXFailed = false
 proc SECONDARY_INDEX*(t: typedesc[RTSLayer]): int32 =
     if not RTSLayer_SECONDARY_INDEXSet:
         RTSLayer_SECONDARY_INDEXSet = true
-        RTSLayer_SECONDARY_INDEXValue = 1
+        try:
+            RTSLayer_SECONDARY_INDEXValue = 1
+        except JException:
+            RTSLayer_SECONDARY_INDEXFailed = true
+            raise
+    elif RTSLayer_SECONDARY_INDEXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayer")
     RTSLayer_SECONDARY_INDEXValue
 
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

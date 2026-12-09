@@ -17,23 +17,23 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/math/AngleInfo as AngleInfoModule
 export AngleInfoModule
 
 type
     ImageArrayRotationAnimationInfo* = ref object of JObject
-        imageArray*: JArray[Image]
+        imageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
         angleIncrement*: int32
         totalAngle*: int32
         dx*: int32
         dy*: int32
 
-proc newImageArrayRotationAnimationInfo*(imageArray: JArray[Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32): ImageArrayRotationAnimationInfo
-proc initImageArrayRotationAnimationInfo*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32)
-method setImageArray*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[Image]) {.base.}
-method getImageArray*(this: ImageArrayRotationAnimationInfo): JArray[Image] {.base, discardable.}
+proc newImageArrayRotationAnimationInfo*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32): ImageArrayRotationAnimationInfo
+proc initImageArrayRotationAnimationInfo*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32)
+method setImageArray*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.}
+method getImageArray*(this: ImageArrayRotationAnimationInfo): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.}
 method getAngleInfoP*(this: ImageArrayRotationAnimationInfo): AngleInfo {.base, discardable.}
 method setTotalAngle*(this: ImageArrayRotationAnimationInfo, totalAngle: int32) {.base.}
 method getTotalAngle*(this: ImageArrayRotationAnimationInfo): int32 {.base, discardable.}
@@ -53,7 +53,7 @@ proc initFieldsImageArrayRotationAnimationInfo(this: ImageArrayRotationAnimation
     
     discard
 
-proc initImageArrayRotationAnimationInfo*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32) =
+proc initImageArrayRotationAnimationInfo*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32) =
         this.initFieldsImageArrayRotationAnimationInfo()
         this.imageArray = imageArray
         this.angleIncrement = angleIncrement
@@ -61,14 +61,14 @@ proc initImageArrayRotationAnimationInfo*(this: ImageArrayRotationAnimationInfo,
         this.dx = dx
         this.dy = dy
 
-proc newImageArrayRotationAnimationInfo*(imageArray: JArray[Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32): ImageArrayRotationAnimationInfo =
+proc newImageArrayRotationAnimationInfo*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32): ImageArrayRotationAnimationInfo =
     result = ImageArrayRotationAnimationInfo()
     initImageArrayRotationAnimationInfo(result, imageArray, angleIncrement, totalAngle, dx, dy)
 
-method setImageArray*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[Image]) {.base.} =
+method setImageArray*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.} =
         this.imageArray = imageArray
 
-method getImageArray*(this: ImageArrayRotationAnimationInfo): JArray[Image] {.base, discardable.} =
+method getImageArray*(this: ImageArrayRotationAnimationInfo): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =
         return this.imageArray
 
 method getAngleInfoP*(this: ImageArrayRotationAnimationInfo): AngleInfo {.base, discardable.} =

@@ -82,10 +82,17 @@ export NullRTSFormInputFactoryModule
 
 var NullRTSLayer_NULL_RTS_LAYERStaticValue: NullRTSLayer
 var NullRTSLayer_NULL_RTS_LAYERStaticSet = false
+var NullRTSLayer_NULL_RTS_LAYERStaticFailed = false
 proc NULL_RTS_LAYERStatic*(t: typedesc[NullRTSLayer]): NullRTSLayer =
     if not NullRTSLayer_NULL_RTS_LAYERStaticSet:
         NullRTSLayer_NULL_RTS_LAYERStaticSet = true
-        NullRTSLayer_NULL_RTS_LAYERStaticValue = newNullRTSLayer()
+        try:
+            NullRTSLayer_NULL_RTS_LAYERStaticValue = newNullRTSLayer()
+        except JException:
+            NullRTSLayer_NULL_RTS_LAYERStaticFailed = true
+            raise
+    elif NullRTSLayer_NULL_RTS_LAYERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRTSLayer")
     NullRTSLayer_NULL_RTS_LAYERStaticValue
 
 
@@ -146,6 +153,11 @@ method implmentsArtificialIntelligenceCompositeInterface*(this: NullRTSLayer): b
 
 when defined(jStaticCheck):
     proc jStaticCheckNullRTSLayer() {.used.} =
+        discard NullRTSLayer.NULL_RTS_LAYERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullRTSLayer*() =
         discard NullRTSLayer.NULL_RTS_LAYERStatic
 
 

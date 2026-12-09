@@ -34,10 +34,17 @@ export NoPlayerModule
 
 var NoSound_instanceValue: NoSound
 var NoSound_instanceSet = false
+var NoSound_instanceFailed = false
 proc instance*(t: typedesc[NoSound]): NoSound =
     if not NoSound_instanceSet:
         NoSound_instanceSet = true
-        NoSound_instanceValue = newNoSound()
+        try:
+            NoSound_instanceValue = newNoSound()
+        except JException:
+            NoSound_instanceFailed = true
+            raise
+    elif NoSound_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoSound")
     NoSound_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newNoSound*(): NoSound =
 when defined(jStaticCheck):
     proc jStaticCheckNoSound() {.used.} =
         discard NoSound.getInstance()
+        discard NoSound.instance
+
+
+when defined(jClinits):
+    proc jclinitNoSound*() =
         discard NoSound.instance
 
 

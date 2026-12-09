@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -30,8 +30,8 @@ type
     ImageRotationAnimationFactory* = ref object of BaseImageAnimationFactory
         angleIncrement*: int16
 
-proc newImageRotationAnimationFactory*(image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): ImageRotationAnimationFactory
-proc initImageRotationAnimationFactory*(this: ImageRotationAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory)
+proc newImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): ImageRotationAnimationFactory
+proc initImageRotationAnimationFactory*(this: ImageRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getAngleIncrementP*(this: ImageRotationAnimationFactory): int16 {.base, discardable.}
 
@@ -52,14 +52,14 @@ proc initFieldsImageRotationAnimationFactory(this: ImageRotationAnimationFactory
     
     discard
 
-proc initImageRotationAnimationFactory*(this: ImageRotationAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initImageRotationAnimationFactory*(this: ImageRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
         this.initFieldsImageRotationAnimationFactory()
         this.angleIncrement = angleIncrement
         this.animationFactoryInitializationVisitor.dx = dx
         this.animationFactoryInitializationVisitor.dy = dy
 
-proc newImageRotationAnimationFactory*(image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): ImageRotationAnimationFactory =
+proc newImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): ImageRotationAnimationFactory =
     result = ImageRotationAnimationFactory()
     initImageRotationAnimationFactory(result, image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)
 
@@ -74,5 +74,5 @@ method getAngleIncrementP*(this: ImageRotationAnimationFactory): int16 {.base, d
         return this.angleIncrement
 
 when declared(newImageRotationAnimationFactoryHook7):
-    newImageRotationAnimationFactoryHook7 = proc (image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newImageRotationAnimationFactory(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)
+    newImageRotationAnimationFactoryHook7 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newImageRotationAnimationFactory(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)
 

@@ -88,10 +88,17 @@ export JSONExceptionModule
 
 var SVGAsJSONSimpleLoader_instanceValue: SVGAsJSONSimpleLoader
 var SVGAsJSONSimpleLoader_instanceSet = false
+var SVGAsJSONSimpleLoader_instanceFailed = false
 proc instance*(t: typedesc[SVGAsJSONSimpleLoader]): SVGAsJSONSimpleLoader =
     if not SVGAsJSONSimpleLoader_instanceSet:
         SVGAsJSONSimpleLoader_instanceSet = true
-        SVGAsJSONSimpleLoader_instanceValue = newSVGAsJSONSimpleLoader()
+        try:
+            SVGAsJSONSimpleLoader_instanceValue = newSVGAsJSONSimpleLoader()
+        except JException:
+            SVGAsJSONSimpleLoader_instanceFailed = true
+            raise
+    elif SVGAsJSONSimpleLoader_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SVGAsJSONSimpleLoader")
     SVGAsJSONSimpleLoader_instanceValue
 
 
@@ -283,6 +290,11 @@ when defined(jStaticCheck):
     proc jStaticCheckSVGAsJSONSimpleLoader() {.used.} =
         discard SVGAsJSONSimpleLoader.getInstance()
         SVGAsJSONSimpleLoader.main(default(JArray[string]))
+        discard SVGAsJSONSimpleLoader.instance
+
+
+when defined(jClinits):
+    proc jclinitSVGAsJSONSimpleLoader*() =
         discard SVGAsJSONSimpleLoader.instance
 
 

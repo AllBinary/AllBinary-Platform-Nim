@@ -42,10 +42,17 @@ export BasicStoreFrontsEntityModule
 
 var BasicStoreFrontFactory_instanceValue: BasicStoreFrontFactory
 var BasicStoreFrontFactory_instanceSet = false
+var BasicStoreFrontFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicStoreFrontFactory]): BasicStoreFrontFactory =
     if not BasicStoreFrontFactory_instanceSet:
         BasicStoreFrontFactory_instanceSet = true
-        BasicStoreFrontFactory_instanceValue = newBasicStoreFrontFactory()
+        try:
+            BasicStoreFrontFactory_instanceValue = newBasicStoreFrontFactory()
+        except JException:
+            BasicStoreFrontFactory_instanceFailed = true
+            raise
+    elif BasicStoreFrontFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicStoreFrontFactory")
     BasicStoreFrontFactory_instanceValue
 
 
@@ -79,6 +86,11 @@ method getInstance*(this: BasicStoreFrontFactory, storeName: string): BasicStore
 when defined(jStaticCheck):
     proc jStaticCheckBasicStoreFrontFactory() {.used.} =
         discard BasicStoreFrontFactory.getInstance()
+        discard BasicStoreFrontFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicStoreFrontFactory*() =
         discard BasicStoreFrontFactory.instance
 
 

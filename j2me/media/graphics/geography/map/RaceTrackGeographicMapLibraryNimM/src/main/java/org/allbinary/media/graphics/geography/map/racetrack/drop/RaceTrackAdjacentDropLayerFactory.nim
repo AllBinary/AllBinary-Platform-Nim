@@ -42,10 +42,17 @@ export BasicArrayListDModule
 
 var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue: RaceTrackAdjacentDropLayerFactory
 var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = false
+var RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYFailed = false
 proc DROP_LAYER_FACTORY*(t: typedesc[RaceTrackAdjacentDropLayerFactory]): RaceTrackAdjacentDropLayerFactory =
     if not RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet:
         RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = true
-        RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue = newRaceTrackAdjacentDropLayerFactory()
+        try:
+            RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue = newRaceTrackAdjacentDropLayerFactory()
+        except JException:
+            RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYFailed = true
+            raise
+    elif RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackAdjacentDropLayerFactory")
     RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYValue
 proc `DROP_LAYER_FACTORY=`*(t: typedesc[RaceTrackAdjacentDropLayerFactory], value: RaceTrackAdjacentDropLayerFactory) =
     RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORYSet = true
@@ -84,6 +91,11 @@ method add*(this: RaceTrackAdjacentDropLayerFactory, layerInterfaceFactoryInterf
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackAdjacentDropLayerFactory() {.used.} =
         discard RaceTrackAdjacentDropLayerFactory.getInstance()
+        discard RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackAdjacentDropLayerFactory*() =
         discard RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
 
 

@@ -52,10 +52,17 @@ export WorkFlowWrapperModule
 
 var DbWorkFlowFactory_instanceValue: DbWorkFlowFactory
 var DbWorkFlowFactory_instanceSet = false
+var DbWorkFlowFactory_instanceFailed = false
 proc instance*(t: typedesc[DbWorkFlowFactory]): DbWorkFlowFactory =
     if not DbWorkFlowFactory_instanceSet:
         DbWorkFlowFactory_instanceSet = true
-        DbWorkFlowFactory_instanceValue = newDbWorkFlowFactory()
+        try:
+            DbWorkFlowFactory_instanceValue = newDbWorkFlowFactory()
+        except JException:
+            DbWorkFlowFactory_instanceFailed = true
+            raise
+    elif DbWorkFlowFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DbWorkFlowFactory")
     DbWorkFlowFactory_instanceValue
 
 
@@ -102,6 +109,11 @@ method getInstance*(this: DbWorkFlowFactory, abeClientInformation: AbeClientInfo
 when defined(jStaticCheck):
     proc jStaticCheckDbWorkFlowFactory() {.used.} =
         discard DbWorkFlowFactory.getInstance()
+        discard DbWorkFlowFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitDbWorkFlowFactory*() =
         discard DbWorkFlowFactory.instance
 
 

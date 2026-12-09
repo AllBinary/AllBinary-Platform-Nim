@@ -45,10 +45,17 @@ export GameNotificationEventModule
 
 var GameNotificationEventHandler_instanceValue: GameNotificationEventHandler
 var GameNotificationEventHandler_instanceSet = false
+var GameNotificationEventHandler_instanceFailed = false
 proc instance*(t: typedesc[GameNotificationEventHandler]): GameNotificationEventHandler =
     if not GameNotificationEventHandler_instanceSet:
         GameNotificationEventHandler_instanceSet = true
-        GameNotificationEventHandler_instanceValue = newGameNotificationEventHandler()
+        try:
+            GameNotificationEventHandler_instanceValue = newGameNotificationEventHandler()
+        except JException:
+            GameNotificationEventHandler_instanceFailed = true
+            raise
+    elif GameNotificationEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameNotificationEventHandler")
     GameNotificationEventHandler_instanceValue
 
 
@@ -87,6 +94,11 @@ method process*(this: GameNotificationEventHandler, eventObject: AllBinaryEventO
 when defined(jStaticCheck):
     proc jStaticCheckGameNotificationEventHandler() {.used.} =
         discard GameNotificationEventHandler.getInstance()
+        discard GameNotificationEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitGameNotificationEventHandler*() =
         discard GameNotificationEventHandler.instance
 
 

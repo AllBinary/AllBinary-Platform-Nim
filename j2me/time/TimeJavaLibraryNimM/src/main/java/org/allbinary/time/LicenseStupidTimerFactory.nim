@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer {.discard
 
 var LicenseStupidTimerFactory_instanceValue: StupidTimer
 var LicenseStupidTimerFactory_instanceSet = false
+var LicenseStupidTimerFactory_instanceFailed = false
 proc instance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer =
     if not LicenseStupidTimerFactory_instanceSet:
         LicenseStupidTimerFactory_instanceSet = true
-        LicenseStupidTimerFactory_instanceValue = newStupidTimer()
+        try:
+            LicenseStupidTimerFactory_instanceValue = newStupidTimer()
+        except JException:
+            LicenseStupidTimerFactory_instanceFailed = true
+            raise
+    elif LicenseStupidTimerFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseStupidTimerFactory")
     LicenseStupidTimerFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer {.discard
 when defined(jStaticCheck):
     proc jStaticCheckLicenseStupidTimerFactory() {.used.} =
         discard LicenseStupidTimerFactory.getInstance()
+        discard LicenseStupidTimerFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseStupidTimerFactory*() =
         discard LicenseStupidTimerFactory.instance
 
 

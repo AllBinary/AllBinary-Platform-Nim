@@ -60,10 +60,17 @@ export CommonLabelsModule
 
 var LogFormatUtil_instanceValue: LogFormatUtil
 var LogFormatUtil_instanceSet = false
+var LogFormatUtil_instanceFailed = false
 proc instance*(t: typedesc[LogFormatUtil]): LogFormatUtil =
     if not LogFormatUtil_instanceSet:
         LogFormatUtil_instanceSet = true
-        LogFormatUtil_instanceValue = newLogFormatUtil()
+        try:
+            LogFormatUtil_instanceValue = newLogFormatUtil()
+        except JException:
+            LogFormatUtil_instanceFailed = true
+            raise
+    elif LogFormatUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogFormatUtil")
     LogFormatUtil_instanceValue
 
 
@@ -146,6 +153,11 @@ method getO*(this: LogFormatUtil, exception: JObject): string {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckLogFormatUtil() {.used.} =
         discard LogFormatUtil.getInstance()
+        discard LogFormatUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLogFormatUtil*() =
         discard LogFormatUtil.instance
 
 

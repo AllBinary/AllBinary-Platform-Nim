@@ -32,10 +32,17 @@ export AbFileModule
 
 var HttpFilePermissionsUtil_instanceValue: HttpFilePermissionsUtil
 var HttpFilePermissionsUtil_instanceSet = false
+var HttpFilePermissionsUtil_instanceFailed = false
 proc instance*(t: typedesc[HttpFilePermissionsUtil]): HttpFilePermissionsUtil =
     if not HttpFilePermissionsUtil_instanceSet:
         HttpFilePermissionsUtil_instanceSet = true
-        HttpFilePermissionsUtil_instanceValue = newHttpFilePermissionsUtil()
+        try:
+            HttpFilePermissionsUtil_instanceValue = newHttpFilePermissionsUtil()
+        except JException:
+            HttpFilePermissionsUtil_instanceFailed = true
+            raise
+    elif HttpFilePermissionsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HttpFilePermissionsUtil")
     HttpFilePermissionsUtil_instanceValue
 
 
@@ -57,6 +64,11 @@ method create*(this: HttpFilePermissionsUtil, path: AbPath) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckHttpFilePermissionsUtil() {.used.} =
         discard HttpFilePermissionsUtil.getInstance()
+        discard HttpFilePermissionsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitHttpFilePermissionsUtil*() =
         discard HttpFilePermissionsUtil.instance
 
 

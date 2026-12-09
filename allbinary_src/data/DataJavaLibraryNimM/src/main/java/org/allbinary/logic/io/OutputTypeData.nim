@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[OutputTypeData]): OutputTypeData {.discardable.}
 
 var OutputTypeData_instanceValue: OutputTypeData
 var OutputTypeData_instanceSet = false
+var OutputTypeData_instanceFailed = false
 proc instance*(t: typedesc[OutputTypeData]): OutputTypeData =
     if not OutputTypeData_instanceSet:
         OutputTypeData_instanceSet = true
-        OutputTypeData_instanceValue = newOutputTypeData()
+        try:
+            OutputTypeData_instanceValue = newOutputTypeData()
+        except JException:
+            OutputTypeData_instanceFailed = true
+            raise
+    elif OutputTypeData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OutputTypeData")
     OutputTypeData_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[OutputTypeData]): OutputTypeData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOutputTypeData() {.used.} =
         discard OutputTypeData.getInstance()
+        discard OutputTypeData.instance
+
+
+when defined(jClinits):
+    proc jclinitOutputTypeData*() =
         discard OutputTypeData.instance
 
 

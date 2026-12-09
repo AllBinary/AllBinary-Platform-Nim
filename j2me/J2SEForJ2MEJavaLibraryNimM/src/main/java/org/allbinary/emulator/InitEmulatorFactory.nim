@@ -30,10 +30,17 @@ method isInitEmulator*(this: InitEmulatorFactory): bool {.base, discardable.}
 
 var InitEmulatorFactory_instanceValue: InitEmulatorFactory
 var InitEmulatorFactory_instanceSet = false
+var InitEmulatorFactory_instanceFailed = false
 proc instance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory =
     if not InitEmulatorFactory_instanceSet:
         InitEmulatorFactory_instanceSet = true
-        InitEmulatorFactory_instanceValue = newInitEmulatorFactory()
+        try:
+            InitEmulatorFactory_instanceValue = newInitEmulatorFactory()
+        except JException:
+            InitEmulatorFactory_instanceFailed = true
+            raise
+    elif InitEmulatorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitEmulatorFactory")
     InitEmulatorFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method isInitEmulator*(this: InitEmulatorFactory): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckInitEmulatorFactory() {.used.} =
         discard InitEmulatorFactory.getInstance()
+        discard InitEmulatorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInitEmulatorFactory*() =
         discard InitEmulatorFactory.instance
 
 

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[AnimationEventHandler]): AnimationEventHandler {.d
 
 var AnimationEventHandler_eventHandlerValue: AnimationEventHandler
 var AnimationEventHandler_eventHandlerSet = false
+var AnimationEventHandler_eventHandlerFailed = false
 proc eventHandler*(t: typedesc[AnimationEventHandler]): AnimationEventHandler =
     if not AnimationEventHandler_eventHandlerSet:
         AnimationEventHandler_eventHandlerSet = true
-        AnimationEventHandler_eventHandlerValue = newAnimationEventHandler()
+        try:
+            AnimationEventHandler_eventHandlerValue = newAnimationEventHandler()
+        except JException:
+            AnimationEventHandler_eventHandlerFailed = true
+            raise
+    elif AnimationEventHandler_eventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnimationEventHandler")
     AnimationEventHandler_eventHandlerValue
 
 
@@ -52,6 +59,11 @@ proc getInstance*(t: typedesc[AnimationEventHandler]): AnimationEventHandler {.d
 when defined(jStaticCheck):
     proc jStaticCheckAnimationEventHandler() {.used.} =
         discard AnimationEventHandler.getInstance()
+        discard AnimationEventHandler.eventHandler
+
+
+when defined(jClinits):
+    proc jclinitAnimationEventHandler*() =
         discard AnimationEventHandler.eventHandler
 
 

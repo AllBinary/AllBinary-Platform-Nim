@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[InitDbHelperFactory], abeClientInformation: AbeCli
 
 var InitDbHelperFactory_CLASSNAMEValue: string
 var InitDbHelperFactory_CLASSNAMESet = false
+var InitDbHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[InitDbHelperFactory]): string =
     if not InitDbHelperFactory_CLASSNAMESet:
         InitDbHelperFactory_CLASSNAMESet = true
-        InitDbHelperFactory_CLASSNAMEValue = "org.allbinary.business.installer.InitDbCrypted"
+        try:
+            InitDbHelperFactory_CLASSNAMEValue = "org.allbinary.business.installer.InitDbCrypted"
+        except JException:
+            InitDbHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif InitDbHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitDbHelperFactory")
     InitDbHelperFactory_CLASSNAMEValue
 
 import org/allbinary/logic/system/loader/AbeFactory as AbeFactoryModule

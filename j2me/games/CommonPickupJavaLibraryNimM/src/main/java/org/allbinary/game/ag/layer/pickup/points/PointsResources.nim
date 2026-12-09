@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[PointsResources]): PointsResources {.discardable.}
 
 var PointsResources_SINGLETONValue: PointsResources
 var PointsResources_SINGLETONSet = false
+var PointsResources_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PointsResources]): PointsResources =
     if not PointsResources_SINGLETONSet:
         PointsResources_SINGLETONSet = true
-        PointsResources_SINGLETONValue = newPointsResources()
+        try:
+            PointsResources_SINGLETONValue = newPointsResources()
+        except JException:
+            PointsResources_SINGLETONFailed = true
+            raise
+    elif PointsResources_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PointsResources")
     PointsResources_SINGLETONValue
 
 
@@ -61,6 +68,11 @@ proc getInstance*(t: typedesc[PointsResources]): PointsResources {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckPointsResources() {.used.} =
         discard PointsResources.getInstance()
+        discard PointsResources.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPointsResources*() =
         discard PointsResources.SINGLETON
 
 

@@ -33,10 +33,17 @@ method compareWithStats*(this: ByteUtil, newByteArray: JArray[int8], newSize: in
 
 var ByteUtil_instanceValue: ByteUtil
 var ByteUtil_instanceSet = false
+var ByteUtil_instanceFailed = false
 proc instance*(t: typedesc[ByteUtil]): ByteUtil =
     if not ByteUtil_instanceSet:
         ByteUtil_instanceSet = true
-        ByteUtil_instanceValue = newByteUtil()
+        try:
+            ByteUtil_instanceValue = newByteUtil()
+        except JException:
+            ByteUtil_instanceFailed = true
+            raise
+    elif ByteUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ByteUtil")
     ByteUtil_instanceValue
 
 
@@ -127,6 +134,11 @@ method compareWithStats*(this: ByteUtil, newByteArray: JArray[int8], newSize: in
 when defined(jStaticCheck):
     proc jStaticCheckByteUtil() {.used.} =
         discard ByteUtil.getInstance()
+        discard ByteUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitByteUtil*() =
         discard ByteUtil.instance
 
 

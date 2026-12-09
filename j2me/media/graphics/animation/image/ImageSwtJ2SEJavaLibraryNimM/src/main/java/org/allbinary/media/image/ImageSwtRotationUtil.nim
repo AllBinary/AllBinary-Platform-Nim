@@ -58,10 +58,17 @@ export ImageDataModule
 
 var ImageSwtRotationUtil_instanceValue: ImageSwtRotationUtil
 var ImageSwtRotationUtil_instanceSet = false
+var ImageSwtRotationUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageSwtRotationUtil]): ImageSwtRotationUtil =
     if not ImageSwtRotationUtil_instanceSet:
         ImageSwtRotationUtil_instanceSet = true
-        ImageSwtRotationUtil_instanceValue = newImageSwtRotationUtil()
+        try:
+            ImageSwtRotationUtil_instanceValue = newImageSwtRotationUtil()
+        except JException:
+            ImageSwtRotationUtil_instanceFailed = true
+            raise
+    elif ImageSwtRotationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageSwtRotationUtil")
     ImageSwtRotationUtil_instanceValue
 
 
@@ -151,6 +158,11 @@ method createSpriteImage*(this: ImageSwtRotationUtil, bufferedImageArray: JArray
 when defined(jStaticCheck):
     proc jStaticCheckImageSwtRotationUtil() {.used.} =
         discard ImageSwtRotationUtil.getInstance()
+        discard ImageSwtRotationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageSwtRotationUtil*() =
         discard ImageSwtRotationUtil.instance
 
 

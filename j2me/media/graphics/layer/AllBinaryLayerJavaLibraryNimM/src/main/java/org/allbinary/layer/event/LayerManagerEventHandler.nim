@@ -55,10 +55,17 @@ export LayerManagerEventListenerInterfaceModule
 
 var LayerManagerEventHandler_instanceValue: LayerManagerEventHandler
 var LayerManagerEventHandler_instanceSet = false
+var LayerManagerEventHandler_instanceFailed = false
 proc instance*(t: typedesc[LayerManagerEventHandler]): LayerManagerEventHandler =
     if not LayerManagerEventHandler_instanceSet:
         LayerManagerEventHandler_instanceSet = true
-        LayerManagerEventHandler_instanceValue = newLayerManagerEventHandler()
+        try:
+            LayerManagerEventHandler_instanceValue = newLayerManagerEventHandler()
+        except JException:
+            LayerManagerEventHandler_instanceFailed = true
+            raise
+    elif LayerManagerEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerManagerEventHandler")
     LayerManagerEventHandler_instanceValue
 proc `instance=`*(t: typedesc[LayerManagerEventHandler], value: LayerManagerEventHandler) =
     LayerManagerEventHandler_instanceSet = true
@@ -139,6 +146,11 @@ method process*(this: LayerManagerEventHandler, eventObject: AllBinaryEventObjec
 when defined(jStaticCheck):
     proc jStaticCheckLayerManagerEventHandler() {.used.} =
         discard LayerManagerEventHandler.getInstance()
+        discard LayerManagerEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerManagerEventHandler*() =
         discard LayerManagerEventHandler.instance
 
 

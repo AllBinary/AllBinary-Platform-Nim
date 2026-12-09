@@ -31,10 +31,17 @@ proc getNominator*(t: typedesc[GraphicsAnalysisUtil], bufferedImage: BufferedIma
 
 var GraphicsAnalysisUtil_MAXValue: int32
 var GraphicsAnalysisUtil_MAXSet = false
+var GraphicsAnalysisUtil_MAXFailed = false
 proc MAX*(t: typedesc[GraphicsAnalysisUtil]): int32 =
     if not GraphicsAnalysisUtil_MAXSet:
         GraphicsAnalysisUtil_MAXSet = true
-        GraphicsAnalysisUtil_MAXValue = 122
+        try:
+            GraphicsAnalysisUtil_MAXValue = 122
+        except JException:
+            GraphicsAnalysisUtil_MAXFailed = true
+            raise
+    elif GraphicsAnalysisUtil_MAXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GraphicsAnalysisUtil")
     GraphicsAnalysisUtil_MAXValue
 
 import org/allbinary/graphics/color/ColorCacheFactory as ColorCacheFactoryModule

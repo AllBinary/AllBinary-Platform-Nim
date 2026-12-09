@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[GameInputMotionInfoAPI1]): GameInputMotionInfoAPI1
 
 var GameInputMotionInfoAPI1_instanceValue: GameInputMotionInfoAPI1
 var GameInputMotionInfoAPI1_instanceSet = false
+var GameInputMotionInfoAPI1_instanceFailed = false
 proc instance*(t: typedesc[GameInputMotionInfoAPI1]): GameInputMotionInfoAPI1 =
     if not GameInputMotionInfoAPI1_instanceSet:
         GameInputMotionInfoAPI1_instanceSet = true
-        GameInputMotionInfoAPI1_instanceValue = newGameInputMotionInfoAPI1()
+        try:
+            GameInputMotionInfoAPI1_instanceValue = newGameInputMotionInfoAPI1()
+        except JException:
+            GameInputMotionInfoAPI1_instanceFailed = true
+            raise
+    elif GameInputMotionInfoAPI1_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMotionInfoAPI1")
     GameInputMotionInfoAPI1_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newGameInputMotionInfoAPI1*(): GameInputMotionInfoAPI1 =
 when defined(jStaticCheck):
     proc jStaticCheckGameInputMotionInfoAPI1() {.used.} =
         discard GameInputMotionInfoAPI1.getInstance()
+        discard GameInputMotionInfoAPI1.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInputMotionInfoAPI1*() =
         discard GameInputMotionInfoAPI1.instance
 
 

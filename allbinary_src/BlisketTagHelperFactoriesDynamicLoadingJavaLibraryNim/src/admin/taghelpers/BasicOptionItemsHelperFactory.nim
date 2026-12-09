@@ -31,18 +31,32 @@ method getInstance*(this: BasicOptionItemsHelperFactory, hashMap: HashMap, pageC
 
 var BasicOptionItemsHelperFactory_CLASSNAMEValue: string
 var BasicOptionItemsHelperFactory_CLASSNAMESet = false
+var BasicOptionItemsHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[BasicOptionItemsHelperFactory]): string =
     if not BasicOptionItemsHelperFactory_CLASSNAMESet:
         BasicOptionItemsHelperFactory_CLASSNAMESet = true
-        BasicOptionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasicOptionItemsHelper"
+        try:
+            BasicOptionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasicOptionItemsHelper"
+        except JException:
+            BasicOptionItemsHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif BasicOptionItemsHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicOptionItemsHelperFactory")
     BasicOptionItemsHelperFactory_CLASSNAMEValue
 
 var BasicOptionItemsHelperFactory_FACTORYNAMEValue: string
 var BasicOptionItemsHelperFactory_FACTORYNAMESet = false
+var BasicOptionItemsHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[BasicOptionItemsHelperFactory]): string =
     if not BasicOptionItemsHelperFactory_FACTORYNAMESet:
         BasicOptionItemsHelperFactory_FACTORYNAMESet = true
-        BasicOptionItemsHelperFactory_FACTORYNAMEValue = "BasicOptionItemsHelperFactory"
+        try:
+            BasicOptionItemsHelperFactory_FACTORYNAMEValue = "BasicOptionItemsHelperFactory"
+        except JException:
+            BasicOptionItemsHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif BasicOptionItemsHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicOptionItemsHelperFactory")
     BasicOptionItemsHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

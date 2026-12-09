@@ -80,10 +80,17 @@ export NullAudioFormatModule
 
 var NullClip_NULL_CONTROLValue: NullJ2SEControl
 var NullClip_NULL_CONTROLSet = false
+var NullClip_NULL_CONTROLFailed = false
 proc NULL_CONTROL*(t: typedesc[NullClip]): NullJ2SEControl =
     if not NullClip_NULL_CONTROLSet:
         NullClip_NULL_CONTROLSet = true
-        NullClip_NULL_CONTROLValue = newNullJ2SEControl(BooleanControlType.MUTE)
+        try:
+            NullClip_NULL_CONTROLValue = newNullJ2SEControl(BooleanControlType.MUTE)
+        except JException:
+            NullClip_NULL_CONTROLFailed = true
+            raise
+    elif NullClip_NULL_CONTROLFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullClip")
     NullClip_NULL_CONTROLValue
 
 
@@ -186,6 +193,11 @@ method removeLineListener*(this: NullClip, listener: LineListener) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullClip() {.used.} =
+        discard NullClip.NULL_CONTROL
+
+
+when defined(jClinits):
+    proc jclinitNullClip*() =
         discard NullClip.NULL_CONTROL
 
 

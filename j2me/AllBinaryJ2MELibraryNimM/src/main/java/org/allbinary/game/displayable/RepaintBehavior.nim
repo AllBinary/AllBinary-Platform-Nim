@@ -45,10 +45,17 @@ export RepaintRunnableModule
 
 var RepaintBehavior_instanceValue: RepaintBehavior
 var RepaintBehavior_instanceSet = false
+var RepaintBehavior_instanceFailed = false
 proc instance*(t: typedesc[RepaintBehavior]): RepaintBehavior =
     if not RepaintBehavior_instanceSet:
         RepaintBehavior_instanceSet = true
-        RepaintBehavior_instanceValue = newRepaintBehavior()
+        try:
+            RepaintBehavior_instanceValue = newRepaintBehavior()
+        except JException:
+            RepaintBehavior_instanceFailed = true
+            raise
+    elif RepaintBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RepaintBehavior")
     RepaintBehavior_instanceValue
 
 
@@ -84,6 +91,11 @@ method onChangeRepaint*(this: RepaintBehavior, canvas: Canvas) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckRepaintBehavior() {.used.} =
         discard RepaintBehavior.getInstance()
+        discard RepaintBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitRepaintBehavior*() =
         discard RepaintBehavior.instance
 
 

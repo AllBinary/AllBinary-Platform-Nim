@@ -80,10 +80,17 @@ export RemoteHighScoresDataModule
 
 var RemoteHighScores_hashTableValue: ABHashtable
 var RemoteHighScores_hashTableSet = false
+var RemoteHighScores_hashTableFailed = false
 proc hashTable*(t: typedesc[RemoteHighScores]): ABHashtable =
     if not RemoteHighScores_hashTableSet:
         RemoteHighScores_hashTableSet = true
-        RemoteHighScores_hashTableValue = StdUtil.getInstance().createHashtable()
+        try:
+            RemoteHighScores_hashTableValue = StdUtil.getInstance().createHashtable()
+        except JException:
+            RemoteHighScores_hashTableFailed = true
+            raise
+    elif RemoteHighScores_hashTableFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RemoteHighScores")
     RemoteHighScores_hashTableValue
 
 
@@ -167,6 +174,11 @@ when defined(jStaticCheck):
     proc jStaticCheckRemoteHighScores() {.used.} =
         discard RemoteHighScores.getInstance(default(AbeClientInformationInterface), default(SoftwareInformation), default(GameInfo), default(string), default(string), default(bool))
         discard RemoteHighScores.getInstancePreload(default(AbeClientInformationInterface), default(SoftwareInformation), default(GameInfo), default(string), default(string), default(bool), default(bool))
+        discard RemoteHighScores.hashTable
+
+
+when defined(jClinits):
+    proc jclinitRemoteHighScores*() =
         discard RemoteHighScores.hashTable
 
 

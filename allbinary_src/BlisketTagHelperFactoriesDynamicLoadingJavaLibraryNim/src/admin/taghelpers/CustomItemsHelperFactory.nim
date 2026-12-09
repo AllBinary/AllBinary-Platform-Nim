@@ -31,18 +31,32 @@ method getInstance*(this: CustomItemsHelperFactory, hashMap: HashMap, pageContex
 
 var CustomItemsHelperFactory_CLASSNAMEValue: string
 var CustomItemsHelperFactory_CLASSNAMESet = false
+var CustomItemsHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[CustomItemsHelperFactory]): string =
     if not CustomItemsHelperFactory_CLASSNAMESet:
         CustomItemsHelperFactory_CLASSNAMESet = true
-        CustomItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomItemsHelper"
+        try:
+            CustomItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomItemsHelper"
+        except JException:
+            CustomItemsHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif CustomItemsHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemsHelperFactory")
     CustomItemsHelperFactory_CLASSNAMEValue
 
 var CustomItemsHelperFactory_FACTORYNAMEValue: string
 var CustomItemsHelperFactory_FACTORYNAMESet = false
+var CustomItemsHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[CustomItemsHelperFactory]): string =
     if not CustomItemsHelperFactory_FACTORYNAMESet:
         CustomItemsHelperFactory_FACTORYNAMESet = true
-        CustomItemsHelperFactory_FACTORYNAMEValue = "CustomItemselperFactory"
+        try:
+            CustomItemsHelperFactory_FACTORYNAMEValue = "CustomItemselperFactory"
+        except JException:
+            CustomItemsHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif CustomItemsHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemsHelperFactory")
     CustomItemsHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

@@ -32,10 +32,17 @@ method fireEvent*(this: ResizableListenerHandler, value: bool) {.base.}
 
 var ResizableListenerHandler_instanceValue: ResizableListenerHandler
 var ResizableListenerHandler_instanceSet = false
+var ResizableListenerHandler_instanceFailed = false
 proc instance*(t: typedesc[ResizableListenerHandler]): ResizableListenerHandler =
     if not ResizableListenerHandler_instanceSet:
         ResizableListenerHandler_instanceSet = true
-        ResizableListenerHandler_instanceValue = newResizableListenerHandler()
+        try:
+            ResizableListenerHandler_instanceValue = newResizableListenerHandler()
+        except JException:
+            ResizableListenerHandler_instanceFailed = true
+            raise
+    elif ResizableListenerHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ResizableListenerHandler")
     ResizableListenerHandler_instanceValue
 
 
@@ -61,6 +68,11 @@ method fireEvent*(this: ResizableListenerHandler, value: bool) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckResizableListenerHandler() {.used.} =
         discard ResizableListenerHandler.getInstance()
+        discard ResizableListenerHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitResizableListenerHandler*() =
         discard ResizableListenerHandler.instance
 
 

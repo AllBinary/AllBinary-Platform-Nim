@@ -42,18 +42,32 @@ method toString*(this: LoggingInitInfo): string {.discardable.}
 
 var LoggingInitInfo_INITFILENAMEValue: string
 var LoggingInitInfo_INITFILENAMESet = false
+var LoggingInitInfo_INITFILENAMEFailed = false
 proc INITFILENAME*(t: typedesc[LoggingInitInfo]): string =
     if not LoggingInitInfo_INITFILENAMESet:
         LoggingInitInfo_INITFILENAMESet = true
-        LoggingInitInfo_INITFILENAMEValue = "logConfig.xml"
+        try:
+            LoggingInitInfo_INITFILENAMEValue = "logConfig.xml"
+        except JException:
+            LoggingInitInfo_INITFILENAMEFailed = true
+            raise
+    elif LoggingInitInfo_INITFILENAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LoggingInitInfo")
     LoggingInitInfo_INITFILENAMEValue
 
 var LoggingInitInfo_hasReadValue: bool
 var LoggingInitInfo_hasReadSet = false
+var LoggingInitInfo_hasReadFailed = false
 proc hasRead*(t: typedesc[LoggingInitInfo]): bool =
     if not LoggingInitInfo_hasReadSet:
         LoggingInitInfo_hasReadSet = true
-        LoggingInitInfo_hasReadValue = false
+        try:
+            LoggingInitInfo_hasReadValue = false
+        except JException:
+            LoggingInitInfo_hasReadFailed = true
+            raise
+    elif LoggingInitInfo_hasReadFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LoggingInitInfo")
     LoggingInitInfo_hasReadValue
 proc `hasRead=`*(t: typedesc[LoggingInitInfo], value: bool) =
     LoggingInitInfo_hasReadSet = true
@@ -90,18 +104,32 @@ export LogConfigModule
 
 var LoggingInitInfo_PACKAGEValue: string
 var LoggingInitInfo_PACKAGESet = false
+var LoggingInitInfo_PACKAGEFailed = false
 proc PACKAGE*(t: typedesc[LoggingInitInfo]): string =
     if not LoggingInitInfo_PACKAGESet:
         LoggingInitInfo_PACKAGESet = true
-        LoggingInitInfo_PACKAGEValue = PATH_GLOBALS.getInstance().INIT_PATH
+        try:
+            LoggingInitInfo_PACKAGEValue = PATH_GLOBALS.getInstance().INIT_PATH
+        except JException:
+            LoggingInitInfo_PACKAGEFailed = true
+            raise
+    elif LoggingInitInfo_PACKAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LoggingInitInfo")
     LoggingInitInfo_PACKAGEValue
 
 var LoggingInitInfo_logConfigInfoListValue: BasicArrayList
 var LoggingInitInfo_logConfigInfoListSet = false
+var LoggingInitInfo_logConfigInfoListFailed = false
 proc logConfigInfoList*(t: typedesc[LoggingInitInfo]): BasicArrayList =
     if not LoggingInitInfo_logConfigInfoListSet:
         LoggingInitInfo_logConfigInfoListSet = true
-        LoggingInitInfo_logConfigInfoListValue = nil
+        try:
+            LoggingInitInfo_logConfigInfoListValue = nil
+        except JException:
+            LoggingInitInfo_logConfigInfoListFailed = true
+            raise
+    elif LoggingInitInfo_logConfigInfoListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LoggingInitInfo")
     LoggingInitInfo_logConfigInfoListValue
 proc `logConfigInfoList=`*(t: typedesc[LoggingInitInfo], value: BasicArrayList) =
     LoggingInitInfo_logConfigInfoListSet = true
@@ -223,6 +251,12 @@ when defined(jStaticCheck):
         discard LoggingInitInfo.get()
         discard LoggingInitInfo.getTypeNameList()
         discard LoggingInitInfo.getTypeList()
+        discard LoggingInitInfo.PACKAGE
+        discard LoggingInitInfo.logConfigInfoList
+
+
+when defined(jClinits):
+    proc jclinitLoggingInitInfo*() =
         discard LoggingInitInfo.PACKAGE
         discard LoggingInitInfo.logConfigInfoList
 

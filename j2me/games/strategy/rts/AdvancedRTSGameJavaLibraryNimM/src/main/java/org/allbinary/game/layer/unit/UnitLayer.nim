@@ -211,18 +211,32 @@ proc getPartialpositionlist*(t: typedesc[UnitLayer]): BasicArrayList {.discardab
 
 var UnitLayer_SENSOR_RANGE_MULTIPLIERValue: int32
 var UnitLayer_SENSOR_RANGE_MULTIPLIERSet = false
+var UnitLayer_SENSOR_RANGE_MULTIPLIERFailed = false
 proc SENSOR_RANGE_MULTIPLIERPrivate*(t: typedesc[UnitLayer]): int32 =
     if not UnitLayer_SENSOR_RANGE_MULTIPLIERSet:
         UnitLayer_SENSOR_RANGE_MULTIPLIERSet = true
-        UnitLayer_SENSOR_RANGE_MULTIPLIERValue = 6
+        try:
+            UnitLayer_SENSOR_RANGE_MULTIPLIERValue = 6
+        except JException:
+            UnitLayer_SENSOR_RANGE_MULTIPLIERFailed = true
+            raise
+    elif UnitLayer_SENSOR_RANGE_MULTIPLIERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitLayer")
     UnitLayer_SENSOR_RANGE_MULTIPLIERValue
 
 var UnitLayer_MOVEValue: string
 var UnitLayer_MOVESet = false
+var UnitLayer_MOVEFailed = false
 proc MOVE*(t: typedesc[UnitLayer]): string =
     if not UnitLayer_MOVESet:
         UnitLayer_MOVESet = true
-        UnitLayer_MOVEValue = "Moving"
+        try:
+            UnitLayer_MOVEValue = "Moving"
+        except JException:
+            UnitLayer_MOVEFailed = true
+            raise
+    elif UnitLayer_MOVEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitLayer")
     UnitLayer_MOVEValue
 
 import javax/microedition/lcdui/Canvas as CanvasModule
@@ -364,10 +378,17 @@ export UnitWaypointBehavior2Module
 
 var UnitLayer_partialPositionListValue: BasicArrayList
 var UnitLayer_partialPositionListSet = false
+var UnitLayer_partialPositionListFailed = false
 proc partialPositionList*(t: typedesc[UnitLayer]): BasicArrayList =
     if not UnitLayer_partialPositionListSet:
         UnitLayer_partialPositionListSet = true
-        UnitLayer_partialPositionListValue = newBasicArrayListS(4)
+        try:
+            UnitLayer_partialPositionListValue = newBasicArrayListS(4)
+        except JException:
+            UnitLayer_partialPositionListFailed = true
+            raise
+    elif UnitLayer_partialPositionListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitLayer")
     UnitLayer_partialPositionListValue
 
 
@@ -962,6 +983,11 @@ when defined(jStaticCheck):
     proc jStaticCheckUnitLayer() {.used.} =
         discard UnitLayer.getStaticType()
         discard UnitLayer.getPartialpositionlist()
+        discard UnitLayer.partialPositionList
+
+
+when defined(jClinits):
+    proc jclinitUnitLayer*() =
         discard UnitLayer.partialPositionList
 
 

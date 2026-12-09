@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateF
 
 var DemoGameMidletStateFactory_STATEValue: DemoGameMidletStateFactory
 var DemoGameMidletStateFactory_STATESet = false
+var DemoGameMidletStateFactory_STATEFailed = false
 proc STATE*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateFactory =
     if not DemoGameMidletStateFactory_STATESet:
         DemoGameMidletStateFactory_STATESet = true
-        DemoGameMidletStateFactory_STATEValue = newDemoGameMidletStateFactory()
+        try:
+            DemoGameMidletStateFactory_STATEValue = newDemoGameMidletStateFactory()
+        except JException:
+            DemoGameMidletStateFactory_STATEFailed = true
+            raise
+    elif DemoGameMidletStateFactory_STATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoGameMidletStateFactory")
     DemoGameMidletStateFactory_STATEValue
 proc `STATE=`*(t: typedesc[DemoGameMidletStateFactory], value: DemoGameMidletStateFactory) =
     DemoGameMidletStateFactory_STATESet = true
@@ -66,6 +73,11 @@ proc getInstance*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateF
 when defined(jStaticCheck):
     proc jStaticCheckDemoGameMidletStateFactory() {.used.} =
         discard DemoGameMidletStateFactory.getInstance()
+        discard DemoGameMidletStateFactory.STATE
+
+
+when defined(jClinits):
+    proc jclinitDemoGameMidletStateFactory*() =
         discard DemoGameMidletStateFactory.STATE
 
 

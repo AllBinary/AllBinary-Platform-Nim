@@ -26,10 +26,17 @@ proc initTimeIntervalActionScriptConditionData*(this: TimeIntervalActionScriptCo
 
 var TimeIntervalActionScriptConditionData_NAMEValue: string
 var TimeIntervalActionScriptConditionData_NAMESet = false
+var TimeIntervalActionScriptConditionData_NAMEFailed = false
 proc NAME*(t: typedesc[TimeIntervalActionScriptConditionData]): string =
     if not TimeIntervalActionScriptConditionData_NAMESet:
         TimeIntervalActionScriptConditionData_NAMESet = true
-        TimeIntervalActionScriptConditionData_NAMEValue = "TIME_INTERVAL_ACTION_CONDITION_NAME"
+        try:
+            TimeIntervalActionScriptConditionData_NAMEValue = "TIME_INTERVAL_ACTION_CONDITION_NAME"
+        except JException:
+            TimeIntervalActionScriptConditionData_NAMEFailed = true
+            raise
+    elif TimeIntervalActionScriptConditionData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeIntervalActionScriptConditionData")
     TimeIntervalActionScriptConditionData_NAMEValue
 proc `NAME=`*(t: typedesc[TimeIntervalActionScriptConditionData], value: string) =
     TimeIntervalActionScriptConditionData_NAMESet = true
@@ -37,10 +44,17 @@ proc `NAME=`*(t: typedesc[TimeIntervalActionScriptConditionData], value: string)
 
 var TimeIntervalActionScriptConditionData_TIMEValue: string
 var TimeIntervalActionScriptConditionData_TIMESet = false
+var TimeIntervalActionScriptConditionData_TIMEFailed = false
 proc TIME*(t: typedesc[TimeIntervalActionScriptConditionData]): string =
     if not TimeIntervalActionScriptConditionData_TIMESet:
         TimeIntervalActionScriptConditionData_TIMESet = true
-        TimeIntervalActionScriptConditionData_TIMEValue = "TIME_INTERVAL_ACTION_CONDITION_TIME"
+        try:
+            TimeIntervalActionScriptConditionData_TIMEValue = "TIME_INTERVAL_ACTION_CONDITION_TIME"
+        except JException:
+            TimeIntervalActionScriptConditionData_TIMEFailed = true
+            raise
+    elif TimeIntervalActionScriptConditionData_TIMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeIntervalActionScriptConditionData")
     TimeIntervalActionScriptConditionData_TIMEValue
 proc `TIME=`*(t: typedesc[TimeIntervalActionScriptConditionData], value: string) =
     TimeIntervalActionScriptConditionData_TIMESet = true

@@ -32,10 +32,17 @@ export GamePersistanceStringsModule
 
 var GamePersistanceSingleton_GAME_PERSISTANCEValue: GamePersistanceSingleton
 var GamePersistanceSingleton_GAME_PERSISTANCESet = false
+var GamePersistanceSingleton_GAME_PERSISTANCEFailed = false
 proc GAME_PERSISTANCE*(t: typedesc[GamePersistanceSingleton]): GamePersistanceSingleton =
     if not GamePersistanceSingleton_GAME_PERSISTANCESet:
         GamePersistanceSingleton_GAME_PERSISTANCESet = true
-        GamePersistanceSingleton_GAME_PERSISTANCEValue = newGamePersistanceSingleton()
+        try:
+            GamePersistanceSingleton_GAME_PERSISTANCEValue = newGamePersistanceSingleton()
+        except JException:
+            GamePersistanceSingleton_GAME_PERSISTANCEFailed = true
+            raise
+    elif GamePersistanceSingleton_GAME_PERSISTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GamePersistanceSingleton")
     GamePersistanceSingleton_GAME_PERSISTANCEValue
 proc `GAME_PERSISTANCE=`*(t: typedesc[GamePersistanceSingleton], value: GamePersistanceSingleton) =
     GamePersistanceSingleton_GAME_PERSISTANCESet = true
@@ -55,6 +62,11 @@ proc newGamePersistanceSingleton*(): GamePersistanceSingleton =
 when defined(jStaticCheck):
     proc jStaticCheckGamePersistanceSingleton() {.used.} =
         discard GamePersistanceSingleton.getInstance()
+        discard GamePersistanceSingleton.GAME_PERSISTANCE
+
+
+when defined(jClinits):
+    proc jclinitGamePersistanceSingleton*() =
         discard GamePersistanceSingleton.GAME_PERSISTANCE
 
 

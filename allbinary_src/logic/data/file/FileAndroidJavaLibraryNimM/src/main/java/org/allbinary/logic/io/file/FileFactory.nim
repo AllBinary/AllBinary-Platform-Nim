@@ -41,10 +41,17 @@ export ResourceUtilModule
 
 var FileFactory_SINGLETONValue: FileFactory
 var FileFactory_SINGLETONSet = false
+var FileFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[FileFactory]): FileFactory =
     if not FileFactory_SINGLETONSet:
         FileFactory_SINGLETONSet = true
-        FileFactory_SINGLETONValue = newFileFactory(ResourceUtil.getInstance().getContext())
+        try:
+            FileFactory_SINGLETONValue = newFileFactory(ResourceUtil.getInstance().getContext())
+        except JException:
+            FileFactory_SINGLETONFailed = true
+            raise
+    elif FileFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileFactory")
     FileFactory_SINGLETONValue
 
 
@@ -88,6 +95,11 @@ method getInstance*(this: FileFactory, file: AbFile, childFilePath: string): AbF
 when defined(jStaticCheck):
     proc jStaticCheckFileFactory() {.used.} =
         discard FileFactory.getInstance()
+        discard FileFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitFileFactory*() =
         discard FileFactory.SINGLETON
 
 

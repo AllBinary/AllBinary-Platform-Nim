@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[LogoData]): LogoData {.discardable.}
 
 var LogoData_instanceValue: LogoData
 var LogoData_instanceSet = false
+var LogoData_instanceFailed = false
 proc instance*(t: typedesc[LogoData]): LogoData =
     if not LogoData_instanceSet:
         LogoData_instanceSet = true
-        LogoData_instanceValue = newLogoData()
+        try:
+            LogoData_instanceValue = newLogoData()
+        except JException:
+            LogoData_instanceFailed = true
+            raise
+    elif LogoData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogoData")
     LogoData_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newLogoData*(): LogoData =
 when defined(jStaticCheck):
     proc jStaticCheckLogoData() {.used.} =
         discard LogoData.getInstance()
+        discard LogoData.instance
+
+
+when defined(jClinits):
+    proc jclinitLogoData*() =
         discard LogoData.instance
 
 

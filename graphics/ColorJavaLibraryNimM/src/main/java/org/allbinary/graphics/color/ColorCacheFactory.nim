@@ -42,10 +42,17 @@ export ColorCacheableFactoryModule
 
 var ColorCacheFactory_cacheInterfaceValue: AutomaticCacheInterface
 var ColorCacheFactory_cacheInterfaceSet = false
+var ColorCacheFactory_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface =
     if not ColorCacheFactory_cacheInterfaceSet:
         ColorCacheFactory_cacheInterfaceSet = true
-        ColorCacheFactory_cacheInterfaceValue = nil
+        try:
+            ColorCacheFactory_cacheInterfaceValue = nil
+        except JException:
+            ColorCacheFactory_cacheInterfaceFailed = true
+            raise
+    elif ColorCacheFactory_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorCacheFactory")
     ColorCacheFactory_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[ColorCacheFactory], value: AutomaticCacheInterface) =
     ColorCacheFactory_cacheInterfaceSet = true
@@ -64,7 +71,8 @@ proc staticInitializerColorCacheFactory() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, "ColorCacheFactory", STATIC_BLOCK, e)
-staticInitializerColorCacheFactory()
+jStaticBlock("ColorCacheFactory"):
+    staticInitializerColorCacheFactory()
 
 
 proc initColorCacheFactory*(this: ColorCacheFactory) =
@@ -81,6 +89,11 @@ proc getInstance*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface {.dis
 when defined(jStaticCheck):
     proc jStaticCheckColorCacheFactory() {.used.} =
         discard ColorCacheFactory.getInstance()
+        discard ColorCacheFactory.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitColorCacheFactory*() =
         discard ColorCacheFactory.cacheInterface
 
 

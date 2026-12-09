@@ -26,34 +26,62 @@ proc initEmailServerConfigurationData*(this: EmailServerConfigurationData)
 
 var EmailServerConfigurationData_NAMEValue: string
 var EmailServerConfigurationData_NAMESet = false
+var EmailServerConfigurationData_NAMEFailed = false
 proc NAME*(t: typedesc[EmailServerConfigurationData]): string =
     if not EmailServerConfigurationData_NAMESet:
         EmailServerConfigurationData_NAMESet = true
-        EmailServerConfigurationData_NAMEValue = "EMAIL_SERVER_CONFIGURATION_NAME"
+        try:
+            EmailServerConfigurationData_NAMEValue = "EMAIL_SERVER_CONFIGURATION_NAME"
+        except JException:
+            EmailServerConfigurationData_NAMEFailed = true
+            raise
+    elif EmailServerConfigurationData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmailServerConfigurationData")
     EmailServerConfigurationData_NAMEValue
 
 var EmailServerConfigurationData_SERVERValue: string
 var EmailServerConfigurationData_SERVERSet = false
+var EmailServerConfigurationData_SERVERFailed = false
 proc SERVER*(t: typedesc[EmailServerConfigurationData]): string =
     if not EmailServerConfigurationData_SERVERSet:
         EmailServerConfigurationData_SERVERSet = true
-        EmailServerConfigurationData_SERVERValue = "EMAIL_SERVER_CONFIGURATION_SERVER"
+        try:
+            EmailServerConfigurationData_SERVERValue = "EMAIL_SERVER_CONFIGURATION_SERVER"
+        except JException:
+            EmailServerConfigurationData_SERVERFailed = true
+            raise
+    elif EmailServerConfigurationData_SERVERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmailServerConfigurationData")
     EmailServerConfigurationData_SERVERValue
 
 var EmailServerConfigurationData_ACCOUNTValue: string
 var EmailServerConfigurationData_ACCOUNTSet = false
+var EmailServerConfigurationData_ACCOUNTFailed = false
 proc ACCOUNT*(t: typedesc[EmailServerConfigurationData]): string =
     if not EmailServerConfigurationData_ACCOUNTSet:
         EmailServerConfigurationData_ACCOUNTSet = true
-        EmailServerConfigurationData_ACCOUNTValue = "EMAIL_SERVER_CONFIGURATION_ACCOUNT"
+        try:
+            EmailServerConfigurationData_ACCOUNTValue = "EMAIL_SERVER_CONFIGURATION_ACCOUNT"
+        except JException:
+            EmailServerConfigurationData_ACCOUNTFailed = true
+            raise
+    elif EmailServerConfigurationData_ACCOUNTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmailServerConfigurationData")
     EmailServerConfigurationData_ACCOUNTValue
 
 var EmailServerConfigurationData_PASSWORDValue: string
 var EmailServerConfigurationData_PASSWORDSet = false
+var EmailServerConfigurationData_PASSWORDFailed = false
 proc PASSWORD*(t: typedesc[EmailServerConfigurationData]): string =
     if not EmailServerConfigurationData_PASSWORDSet:
         EmailServerConfigurationData_PASSWORDSet = true
-        EmailServerConfigurationData_PASSWORDValue = "EMAIL_SERVER_CONFIGURATION_PASSWORD"
+        try:
+            EmailServerConfigurationData_PASSWORDValue = "EMAIL_SERVER_CONFIGURATION_PASSWORD"
+        except JException:
+            EmailServerConfigurationData_PASSWORDFailed = true
+            raise
+    elif EmailServerConfigurationData_PASSWORDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmailServerConfigurationData")
     EmailServerConfigurationData_PASSWORDValue
 
 

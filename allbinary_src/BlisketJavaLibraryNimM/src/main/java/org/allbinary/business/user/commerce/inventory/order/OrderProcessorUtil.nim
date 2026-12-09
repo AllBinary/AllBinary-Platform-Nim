@@ -37,10 +37,17 @@ export OrderItemsEntityModule
 
 var OrderProcessorUtil_instanceValue: OrderProcessorUtil
 var OrderProcessorUtil_instanceSet = false
+var OrderProcessorUtil_instanceFailed = false
 proc instance*(t: typedesc[OrderProcessorUtil]): OrderProcessorUtil =
     if not OrderProcessorUtil_instanceSet:
         OrderProcessorUtil_instanceSet = true
-        OrderProcessorUtil_instanceValue = newOrderProcessorUtil()
+        try:
+            OrderProcessorUtil_instanceValue = newOrderProcessorUtil()
+        except JException:
+            OrderProcessorUtil_instanceFailed = true
+            raise
+    elif OrderProcessorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderProcessorUtil")
     OrderProcessorUtil_instanceValue
 
 
@@ -70,6 +77,11 @@ method process*(this: OrderProcessorUtil, userName: string, order: Order): strin
 when defined(jStaticCheck):
     proc jStaticCheckOrderProcessorUtil() {.used.} =
         discard OrderProcessorUtil.getInstance()
+        discard OrderProcessorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOrderProcessorUtil*() =
         discard OrderProcessorUtil.instance
 
 

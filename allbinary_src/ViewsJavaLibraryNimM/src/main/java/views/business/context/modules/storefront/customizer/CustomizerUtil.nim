@@ -66,10 +66,17 @@ export LogConfigTypesModule
 
 var CustomizerUtil_instanceValue: CustomizerUtil
 var CustomizerUtil_instanceSet = false
+var CustomizerUtil_instanceFailed = false
 proc instance*(t: typedesc[CustomizerUtil]): CustomizerUtil =
     if not CustomizerUtil_instanceSet:
         CustomizerUtil_instanceSet = true
-        CustomizerUtil_instanceValue = newCustomizerUtil()
+        try:
+            CustomizerUtil_instanceValue = newCustomizerUtil()
+        except JException:
+            CustomizerUtil_instanceFailed = true
+            raise
+    elif CustomizerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomizerUtil")
     CustomizerUtil_instanceValue
 
 
@@ -199,6 +206,11 @@ method getViewDataForComponentsInObjectConfig*(this: CustomizerUtil, transformIn
 when defined(jStaticCheck):
     proc jStaticCheckCustomizerUtil() {.used.} =
         discard CustomizerUtil.getInstance()
+        discard CustomizerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCustomizerUtil*() =
         discard CustomizerUtil.instance
 
 

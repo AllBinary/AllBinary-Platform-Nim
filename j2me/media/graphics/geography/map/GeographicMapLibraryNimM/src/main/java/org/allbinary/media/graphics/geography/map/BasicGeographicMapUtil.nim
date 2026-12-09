@@ -43,10 +43,17 @@ method setPosition*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: J
 
 var BasicGeographicMapUtil_instanceValue: BasicGeographicMapUtil
 var BasicGeographicMapUtil_instanceSet = false
+var BasicGeographicMapUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil =
     if not BasicGeographicMapUtil_instanceSet:
         BasicGeographicMapUtil_instanceSet = true
-        BasicGeographicMapUtil_instanceValue = newBasicGeographicMapUtil()
+        try:
+            BasicGeographicMapUtil_instanceValue = newBasicGeographicMapUtil()
+        except JException:
+            BasicGeographicMapUtil_instanceFailed = true
+            raise
+    elif BasicGeographicMapUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGeographicMapUtil")
     BasicGeographicMapUtil_instanceValue
 
 
@@ -139,6 +146,11 @@ method setPosition*(this: BasicGeographicMapUtil, geographicMapInterfaceArray: J
 when defined(jStaticCheck):
     proc jStaticCheckBasicGeographicMapUtil() {.used.} =
         discard BasicGeographicMapUtil.getInstance()
+        discard BasicGeographicMapUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicGeographicMapUtil*() =
         discard BasicGeographicMapUtil.instance
 
 

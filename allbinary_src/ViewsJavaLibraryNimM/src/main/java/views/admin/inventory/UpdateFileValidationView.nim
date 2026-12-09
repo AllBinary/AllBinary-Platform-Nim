@@ -90,10 +90,17 @@ export LogConfigTypesModule
 
 var UpdateFileValidationView_UPDATEPRODUCTValue: string
 var UpdateFileValidationView_UPDATEPRODUCTSet = false
+var UpdateFileValidationView_UPDATEPRODUCTFailed = false
 proc UPDATEPRODUCT*(t: typedesc[UpdateFileValidationView]): string =
     if not UpdateFileValidationView_UPDATEPRODUCTSet:
         UpdateFileValidationView_UPDATEPRODUCTSet = true
-        UpdateFileValidationView_UPDATEPRODUCTValue = CommonStrings.getInstance().UPDATE
+        try:
+            UpdateFileValidationView_UPDATEPRODUCTValue = CommonStrings.getInstance().UPDATE
+        except JException:
+            UpdateFileValidationView_UPDATEPRODUCTFailed = true
+            raise
+    elif UpdateFileValidationView_UPDATEPRODUCTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpdateFileValidationView")
     UpdateFileValidationView_UPDATEPRODUCTValue
 
 
@@ -227,6 +234,11 @@ method getTransformInfoInterface*(this: UpdateFileValidationView): TransformInfo
 
 when defined(jStaticCheck):
     proc jStaticCheckUpdateFileValidationView() {.used.} =
+        discard UpdateFileValidationView.UPDATEPRODUCT
+
+
+when defined(jClinits):
+    proc jclinitUpdateFileValidationView*() =
         discard UpdateFileValidationView.UPDATEPRODUCT
 
 

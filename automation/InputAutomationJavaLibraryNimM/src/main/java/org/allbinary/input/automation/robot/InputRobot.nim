@@ -70,10 +70,17 @@ method off*(this: InputRobot) {.base.}
 
 var InputRobot_NAMEValue: string
 var InputRobot_NAMESet = false
+var InputRobot_NAMEFailed = false
 proc NAME*(t: typedesc[InputRobot]): string =
     if not InputRobot_NAMESet:
         InputRobot_NAMESet = true
-        InputRobot_NAMEValue = "Java Robot"
+        try:
+            InputRobot_NAMEValue = "Java Robot"
+        except JException:
+            InputRobot_NAMEFailed = true
+            raise
+    elif InputRobot_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputRobot")
     InputRobot_NAMEValue
 
 import org/allbinary/input/automation/PointHelper as PointHelperModule

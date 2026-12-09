@@ -31,18 +31,32 @@ method getInstance*(this: AdminConfigurationRequestHelperFactory, hashMap: HashM
 
 var AdminConfigurationRequestHelperFactory_CLASSNAMEValue: string
 var AdminConfigurationRequestHelperFactory_CLASSNAMESet = false
+var AdminConfigurationRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[AdminConfigurationRequestHelperFactory]): string =
     if not AdminConfigurationRequestHelperFactory_CLASSNAMESet:
         AdminConfigurationRequestHelperFactory_CLASSNAMESet = true
-        AdminConfigurationRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.AdminConfigurationRequestHelper"
+        try:
+            AdminConfigurationRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.AdminConfigurationRequestHelper"
+        except JException:
+            AdminConfigurationRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif AdminConfigurationRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdminConfigurationRequestHelperFactory")
     AdminConfigurationRequestHelperFactory_CLASSNAMEValue
 
 var AdminConfigurationRequestHelperFactory_FACTORYNAMEValue: string
 var AdminConfigurationRequestHelperFactory_FACTORYNAMESet = false
+var AdminConfigurationRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[AdminConfigurationRequestHelperFactory]): string =
     if not AdminConfigurationRequestHelperFactory_FACTORYNAMESet:
         AdminConfigurationRequestHelperFactory_FACTORYNAMESet = true
-        AdminConfigurationRequestHelperFactory_FACTORYNAMEValue = "AdminConfigurationRequestHelperFactory"
+        try:
+            AdminConfigurationRequestHelperFactory_FACTORYNAMEValue = "AdminConfigurationRequestHelperFactory"
+        except JException:
+            AdminConfigurationRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif AdminConfigurationRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdminConfigurationRequestHelperFactory")
     AdminConfigurationRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

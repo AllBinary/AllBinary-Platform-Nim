@@ -37,10 +37,17 @@ export StringUtilModule
 
 var MyCommandsFactory_instanceValue: MyCommandsFactory
 var MyCommandsFactory_instanceSet = false
+var MyCommandsFactory_instanceFailed = false
 proc instance*(t: typedesc[MyCommandsFactory]): MyCommandsFactory =
     if not MyCommandsFactory_instanceSet:
         MyCommandsFactory_instanceSet = true
-        MyCommandsFactory_instanceValue = newMyCommandsFactory()
+        try:
+            MyCommandsFactory_instanceValue = newMyCommandsFactory()
+        except JException:
+            MyCommandsFactory_instanceFailed = true
+            raise
+    elif MyCommandsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCommandsFactory")
     MyCommandsFactory_instanceValue
 
 
@@ -67,6 +74,11 @@ proc newMyCommandsFactory*(): MyCommandsFactory =
 when defined(jStaticCheck):
     proc jStaticCheckMyCommandsFactory() {.used.} =
         discard MyCommandsFactory.getInstance()
+        discard MyCommandsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitMyCommandsFactory*() =
         discard MyCommandsFactory.instance
 
 

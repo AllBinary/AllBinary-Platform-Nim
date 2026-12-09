@@ -36,10 +36,17 @@ export BasicArrayListDModule
 
 var BasicUserRoles_instanceValue: BasicUserRoles
 var BasicUserRoles_instanceSet = false
+var BasicUserRoles_instanceFailed = false
 proc instance*(t: typedesc[BasicUserRoles]): BasicUserRoles =
     if not BasicUserRoles_instanceSet:
         BasicUserRoles_instanceSet = true
-        BasicUserRoles_instanceValue = newBasicUserRoles()
+        try:
+            BasicUserRoles_instanceValue = newBasicUserRoles()
+        except JException:
+            BasicUserRoles_instanceFailed = true
+            raise
+    elif BasicUserRoles_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicUserRoles")
     BasicUserRoles_instanceValue
 
 
@@ -76,6 +83,11 @@ method getAll*(this: BasicUserRoles): BasicArrayList {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckBasicUserRoles() {.used.} =
         discard BasicUserRoles.getInstance()
+        discard BasicUserRoles.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicUserRoles*() =
         discard BasicUserRoles.instance
 
 

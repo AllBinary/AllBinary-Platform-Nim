@@ -24,10 +24,17 @@ method getJTreeInterface*(this: JTreeInterfaceFactory): JTreeInterface {.base, d
 
 var JTreeInterfaceFactory_instanceValue: JTreeInterfaceFactory
 var JTreeInterfaceFactory_instanceSet = false
+var JTreeInterfaceFactory_instanceFailed = false
 proc instance*(t: typedesc[JTreeInterfaceFactory]): JTreeInterfaceFactory =
     if not JTreeInterfaceFactory_instanceSet:
         JTreeInterfaceFactory_instanceSet = true
-        JTreeInterfaceFactory_instanceValue = newJTreeInterfaceFactory()
+        try:
+            JTreeInterfaceFactory_instanceValue = newJTreeInterfaceFactory()
+        except JException:
+            JTreeInterfaceFactory_instanceFailed = true
+            raise
+    elif JTreeInterfaceFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class JTreeInterfaceFactory")
     JTreeInterfaceFactory_instanceValue
 
 
@@ -55,6 +62,11 @@ method getJTreeInterface*(this: JTreeInterfaceFactory): JTreeInterface {.base, d
 when defined(jStaticCheck):
     proc jStaticCheckJTreeInterfaceFactory() {.used.} =
         discard JTreeInterfaceFactory.getInstance()
+        discard JTreeInterfaceFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitJTreeInterfaceFactory*() =
         discard JTreeInterfaceFactory.instance
 
 

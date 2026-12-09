@@ -38,10 +38,17 @@ export BuildingEventListenerInterfaceModule
 
 var LocalPlayerBuildingEventHandler_eventHandlerValue: LocalPlayerBuildingEventHandler
 var LocalPlayerBuildingEventHandler_eventHandlerSet = false
+var LocalPlayerBuildingEventHandler_eventHandlerFailed = false
 proc eventHandler*(t: typedesc[LocalPlayerBuildingEventHandler]): LocalPlayerBuildingEventHandler =
     if not LocalPlayerBuildingEventHandler_eventHandlerSet:
         LocalPlayerBuildingEventHandler_eventHandlerSet = true
-        LocalPlayerBuildingEventHandler_eventHandlerValue = newLocalPlayerBuildingEventHandler()
+        try:
+            LocalPlayerBuildingEventHandler_eventHandlerValue = newLocalPlayerBuildingEventHandler()
+        except JException:
+            LocalPlayerBuildingEventHandler_eventHandlerFailed = true
+            raise
+    elif LocalPlayerBuildingEventHandler_eventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LocalPlayerBuildingEventHandler")
     LocalPlayerBuildingEventHandler_eventHandlerValue
 proc `eventHandler=`*(t: typedesc[LocalPlayerBuildingEventHandler], value: LocalPlayerBuildingEventHandler) =
     LocalPlayerBuildingEventHandler_eventHandlerSet = true
@@ -67,6 +74,11 @@ method process*(this: LocalPlayerBuildingEventHandler, eventObject: AllBinaryEve
 when defined(jStaticCheck):
     proc jStaticCheckLocalPlayerBuildingEventHandler() {.used.} =
         discard LocalPlayerBuildingEventHandler.getInstance()
+        discard LocalPlayerBuildingEventHandler.eventHandler
+
+
+when defined(jClinits):
+    proc jclinitLocalPlayerBuildingEventHandler*() =
         discard LocalPlayerBuildingEventHandler.eventHandler
 
 

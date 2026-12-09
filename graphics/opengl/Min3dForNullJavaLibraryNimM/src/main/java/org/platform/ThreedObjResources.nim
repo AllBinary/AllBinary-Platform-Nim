@@ -33,10 +33,17 @@ export StdUtilModule
 
 var ThreedObjResources_instanceValue: ThreedObjResources
 var ThreedObjResources_instanceSet = false
+var ThreedObjResources_instanceFailed = false
 proc instance*(t: typedesc[ThreedObjResources]): ThreedObjResources =
     if not ThreedObjResources_instanceSet:
         ThreedObjResources_instanceSet = true
-        ThreedObjResources_instanceValue = newThreedObjResources()
+        try:
+            ThreedObjResources_instanceValue = newThreedObjResources()
+        except JException:
+            ThreedObjResources_instanceFailed = true
+            raise
+    elif ThreedObjResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreedObjResources")
     ThreedObjResources_instanceValue
 
 
@@ -64,6 +71,11 @@ method get*(this: ThreedObjResources, resourceName: string): string {.base, disc
 when defined(jStaticCheck):
     proc jStaticCheckThreedObjResources() {.used.} =
         discard ThreedObjResources.getInstance()
+        discard ThreedObjResources.instance
+
+
+when defined(jClinits):
+    proc jclinitThreedObjResources*() =
         discard ThreedObjResources.instance
 
 

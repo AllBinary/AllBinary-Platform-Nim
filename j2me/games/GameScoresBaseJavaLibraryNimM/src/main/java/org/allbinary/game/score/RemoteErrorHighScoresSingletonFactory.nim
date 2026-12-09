@@ -31,10 +31,17 @@ export CommonStringsModule
 
 var RemoteErrorHighScoresSingletonFactory_SINGLETONValue: HighScores
 var RemoteErrorHighScoresSingletonFactory_SINGLETONSet = false
+var RemoteErrorHighScoresSingletonFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RemoteErrorHighScoresSingletonFactory]): HighScores =
     if not RemoteErrorHighScoresSingletonFactory_SINGLETONSet:
         RemoteErrorHighScoresSingletonFactory_SINGLETONSet = true
-        RemoteErrorHighScoresSingletonFactory_SINGLETONValue = newHighScores(CommonStrings.getInstance().LOADING, "Remote High Scores Did Not Load", CommonStrings.getInstance().PERIODS)
+        try:
+            RemoteErrorHighScoresSingletonFactory_SINGLETONValue = newHighScores(CommonStrings.getInstance().LOADING, "Remote High Scores Did Not Load", CommonStrings.getInstance().PERIODS)
+        except JException:
+            RemoteErrorHighScoresSingletonFactory_SINGLETONFailed = true
+            raise
+    elif RemoteErrorHighScoresSingletonFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RemoteErrorHighScoresSingletonFactory")
     RemoteErrorHighScoresSingletonFactory_SINGLETONValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[RemoteErrorHighScoresSingletonFactory]): HighScore
 when defined(jStaticCheck):
     proc jStaticCheckRemoteErrorHighScoresSingletonFactory() {.used.} =
         discard RemoteErrorHighScoresSingletonFactory.getInstance()
+        discard RemoteErrorHighScoresSingletonFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitRemoteErrorHighScoresSingletonFactory*() =
         discard RemoteErrorHighScoresSingletonFactory.SINGLETON
 
 

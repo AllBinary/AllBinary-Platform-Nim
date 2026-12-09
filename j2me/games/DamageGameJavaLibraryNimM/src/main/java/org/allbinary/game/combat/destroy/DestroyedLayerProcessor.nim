@@ -46,10 +46,17 @@ export BasicArrayListModule
 
 var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue: BasicLayerProcessor
 var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet = false
+var DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticFailed = false
 proc DESTROYED_LAYER_PROCESSORStatic*(t: typedesc[DestroyedLayerProcessor]): BasicLayerProcessor =
     if not DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet:
         DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet = true
-        DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue = BasicLayerProcessor.NULL_LAYER_PROCESSOR
+        try:
+            DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue = BasicLayerProcessor.NULL_LAYER_PROCESSOR
+        except JException:
+            DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticFailed = true
+            raise
+    elif DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DestroyedLayerProcessor")
     DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticValue
 proc `DESTROYED_LAYER_PROCESSORStatic=`*(t: typedesc[DestroyedLayerProcessor], value: BasicLayerProcessor) =
     DestroyedLayerProcessor_DESTROYED_LAYER_PROCESSORStaticSet = true
@@ -97,6 +104,11 @@ when defined(jStaticCheck):
     proc jStaticCheckDestroyedLayerProcessor() {.used.} =
         DestroyedLayerProcessor.init()
         discard DestroyedLayerProcessor.getInstance()
+        discard DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSORStatic
+
+
+when defined(jClinits):
+    proc jclinitDestroyedLayerProcessor*() =
         discard DestroyedLayerProcessor.DESTROYED_LAYER_PROCESSORStatic
 
 

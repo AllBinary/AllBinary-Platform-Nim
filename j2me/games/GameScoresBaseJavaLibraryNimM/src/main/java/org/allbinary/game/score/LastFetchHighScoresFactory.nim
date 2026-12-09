@@ -34,10 +34,17 @@ export NoHighScoresFactoryModule
 
 var LastFetchHighScoresFactory_instanceValue: JObject
 var LastFetchHighScoresFactory_instanceSet = false
+var LastFetchHighScoresFactory_instanceFailed = false
 proc instance*(t: typedesc[LastFetchHighScoresFactory]): JObject =
     if not LastFetchHighScoresFactory_instanceSet:
         LastFetchHighScoresFactory_instanceSet = true
-        LastFetchHighScoresFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            LastFetchHighScoresFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            LastFetchHighScoresFactory_instanceFailed = true
+            raise
+    elif LastFetchHighScoresFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LastFetchHighScoresFactory")
     LastFetchHighScoresFactory_instanceValue
 proc `instance=`*(t: typedesc[LastFetchHighScoresFactory], value: JObject) =
     LastFetchHighScoresFactory_instanceSet = true
@@ -64,6 +71,11 @@ proc getInstance*(t: typedesc[LastFetchHighScoresFactory]): LastFetchHighScoresF
 when defined(jStaticCheck):
     proc jStaticCheckLastFetchHighScoresFactory() {.used.} =
         discard LastFetchHighScoresFactory.getInstance()
+        discard LastFetchHighScoresFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLastFetchHighScoresFactory*() =
         discard LastFetchHighScoresFactory.instance
 
 

@@ -46,10 +46,17 @@ method view*(this: TitleBodyCustomizerView): string {.discardable.}
 
 var TitleBodyCustomizerView_NAMEValue: string
 var TitleBodyCustomizerView_NAMESet = false
+var TitleBodyCustomizerView_NAMEFailed = false
 proc NAME*(t: typedesc[TitleBodyCustomizerView]): string =
     if not TitleBodyCustomizerView_NAMESet:
         TitleBodyCustomizerView_NAMESet = true
-        TitleBodyCustomizerView_NAMEValue = "None"
+        try:
+            TitleBodyCustomizerView_NAMEValue = "None"
+        except JException:
+            TitleBodyCustomizerView_NAMEFailed = true
+            raise
+    elif TitleBodyCustomizerView_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TitleBodyCustomizerView")
     TitleBodyCustomizerView_NAMEValue
 
 import org/allbinary/business/page/PageData as PageDataModule

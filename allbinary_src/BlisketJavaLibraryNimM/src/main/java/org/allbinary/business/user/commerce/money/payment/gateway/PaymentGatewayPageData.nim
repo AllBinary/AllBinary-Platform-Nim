@@ -35,18 +35,32 @@ proc initPaymentGatewayPageData*(this: PaymentGatewayPageData, location: string,
 
 var PaymentGatewayPageData_EXTENSIONValue: string
 var PaymentGatewayPageData_EXTENSIONSet = false
+var PaymentGatewayPageData_EXTENSIONFailed = false
 proc EXTENSION*(t: typedesc[PaymentGatewayPageData]): string =
     if not PaymentGatewayPageData_EXTENSIONSet:
         PaymentGatewayPageData_EXTENSIONSet = true
-        PaymentGatewayPageData_EXTENSIONValue = ".jsp"
+        try:
+            PaymentGatewayPageData_EXTENSIONValue = ".jsp"
+        except JException:
+            PaymentGatewayPageData_EXTENSIONFailed = true
+            raise
+    elif PaymentGatewayPageData_EXTENSIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayPageData")
     PaymentGatewayPageData_EXTENSIONValue
 
 var PaymentGatewayPageData_FORWARDMAKEPAYMENTValue: string
 var PaymentGatewayPageData_FORWARDMAKEPAYMENTSet = false
+var PaymentGatewayPageData_FORWARDMAKEPAYMENTFailed = false
 proc FORWARDMAKEPAYMENT*(t: typedesc[PaymentGatewayPageData]): string =
     if not PaymentGatewayPageData_FORWARDMAKEPAYMENTSet:
         PaymentGatewayPageData_FORWARDMAKEPAYMENTSet = true
-        PaymentGatewayPageData_FORWARDMAKEPAYMENTValue = "MakePayment.jsp"
+        try:
+            PaymentGatewayPageData_FORWARDMAKEPAYMENTValue = "MakePayment.jsp"
+        except JException:
+            PaymentGatewayPageData_FORWARDMAKEPAYMENTFailed = true
+            raise
+    elif PaymentGatewayPageData_FORWARDMAKEPAYMENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayPageData")
     PaymentGatewayPageData_FORWARDMAKEPAYMENTValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -56,26 +70,47 @@ export StringUtilModule
 
 var PaymentGatewayPageData_NAMEValue: string
 var PaymentGatewayPageData_NAMESet = false
+var PaymentGatewayPageData_NAMEFailed = false
 proc NAME*(t: typedesc[PaymentGatewayPageData]): string =
     if not PaymentGatewayPageData_NAMESet:
         PaymentGatewayPageData_NAMESet = true
-        PaymentGatewayPageData_NAMEValue = StringUtil.getInstance().EMPTY_STRING
+        try:
+            PaymentGatewayPageData_NAMEValue = StringUtil.getInstance().EMPTY_STRING
+        except JException:
+            PaymentGatewayPageData_NAMEFailed = true
+            raise
+    elif PaymentGatewayPageData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayPageData")
     PaymentGatewayPageData_NAMEValue
 
 var PaymentGatewayPageData_PAYMENTOPTIONSValue: string
 var PaymentGatewayPageData_PAYMENTOPTIONSSet = false
+var PaymentGatewayPageData_PAYMENTOPTIONSFailed = false
 proc PAYMENTOPTIONS*(t: typedesc[PaymentGatewayPageData]): string =
     if not PaymentGatewayPageData_PAYMENTOPTIONSSet:
         PaymentGatewayPageData_PAYMENTOPTIONSSet = true
-        PaymentGatewayPageData_PAYMENTOPTIONSValue = jstr("PaymentOptions") & jstr(PaymentGatewayPageData.EXTENSION)
+        try:
+            PaymentGatewayPageData_PAYMENTOPTIONSValue = jstr("PaymentOptions") & jstr(PaymentGatewayPageData.EXTENSION)
+        except JException:
+            PaymentGatewayPageData_PAYMENTOPTIONSFailed = true
+            raise
+    elif PaymentGatewayPageData_PAYMENTOPTIONSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayPageData")
     PaymentGatewayPageData_PAYMENTOPTIONSValue
 
 var PaymentGatewayPageData_STARTCHECKOUTValue: string
 var PaymentGatewayPageData_STARTCHECKOUTSet = false
+var PaymentGatewayPageData_STARTCHECKOUTFailed = false
 proc STARTCHECKOUT*(t: typedesc[PaymentGatewayPageData]): string =
     if not PaymentGatewayPageData_STARTCHECKOUTSet:
         PaymentGatewayPageData_STARTCHECKOUTSet = true
-        PaymentGatewayPageData_STARTCHECKOUTValue = jstr("StartCheckout") & jstr(PaymentGatewayPageData.EXTENSION)
+        try:
+            PaymentGatewayPageData_STARTCHECKOUTValue = jstr("StartCheckout") & jstr(PaymentGatewayPageData.EXTENSION)
+        except JException:
+            PaymentGatewayPageData_STARTCHECKOUTFailed = true
+            raise
+    elif PaymentGatewayPageData_STARTCHECKOUTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentGatewayPageData")
     PaymentGatewayPageData_STARTCHECKOUTValue
 
 
@@ -147,6 +182,13 @@ proc newPaymentGatewayPageData*(location: string, paymentMethod: string): Paymen
 
 when defined(jStaticCheck):
     proc jStaticCheckPaymentGatewayPageData() {.used.} =
+        discard PaymentGatewayPageData.NAME
+        discard PaymentGatewayPageData.PAYMENTOPTIONS
+        discard PaymentGatewayPageData.STARTCHECKOUT
+
+
+when defined(jClinits):
+    proc jclinitPaymentGatewayPageData*() =
         discard PaymentGatewayPageData.NAME
         discard PaymentGatewayPageData.PAYMENTOPTIONS
         discard PaymentGatewayPageData.STARTCHECKOUT

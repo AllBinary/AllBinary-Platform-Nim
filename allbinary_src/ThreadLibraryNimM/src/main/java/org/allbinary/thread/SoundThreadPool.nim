@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[SoundThreadPool]): ThreadPool {.discardable.}
 
 var SoundThreadPool_instanceValue: ThreadPool
 var SoundThreadPool_instanceSet = false
+var SoundThreadPool_instanceFailed = false
 proc instance*(t: typedesc[SoundThreadPool]): ThreadPool =
     if not SoundThreadPool_instanceSet:
         SoundThreadPool_instanceSet = true
-        SoundThreadPool_instanceValue = newThreadPool("Sound", 1, ThreadPool.NORMAL_PRIORITY)
+        try:
+            SoundThreadPool_instanceValue = newThreadPool("Sound", 1, ThreadPool.NORMAL_PRIORITY)
+        except JException:
+            SoundThreadPool_instanceFailed = true
+            raise
+    elif SoundThreadPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SoundThreadPool")
     SoundThreadPool_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[SoundThreadPool]): ThreadPool {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckSoundThreadPool() {.used.} =
         discard SoundThreadPool.getInstance()
+        discard SoundThreadPool.instance
+
+
+when defined(jClinits):
+    proc jclinitSoundThreadPool*() =
         discard SoundThreadPool.instance
 
 

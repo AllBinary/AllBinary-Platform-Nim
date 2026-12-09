@@ -37,10 +37,17 @@ export InputImageTypeModule
 
 var SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue: SavedCaptureGenericProfileDataWorkerType
 var SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet = false
+var SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREFailed = false
 proc SAVED_CAPTURE*(t: typedesc[SavedCaptureGenericProfileDataWorkerType]): SavedCaptureGenericProfileDataWorkerType =
     if not SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet:
         SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet = true
-        SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue = newSavedCaptureGenericProfileDataWorkerType(jstr("Saved ") & jstr(InputImageType.CAPTURE.getName()), "c:\\share\\captures\\2\\", 100)
+        try:
+            SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue = newSavedCaptureGenericProfileDataWorkerType(jstr("Saved ") & jstr(InputImageType.CAPTURE.getName()), "c:\\share\\captures\\2\\", 100)
+        except JException:
+            SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREFailed = true
+            raise
+    elif SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SavedCaptureGenericProfileDataWorkerType")
     SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTUREValue
 proc `SAVED_CAPTURE=`*(t: typedesc[SavedCaptureGenericProfileDataWorkerType], value: SavedCaptureGenericProfileDataWorkerType) =
     SavedCaptureGenericProfileDataWorkerType_SAVED_CAPTURESet = true
@@ -77,6 +84,11 @@ method setLastFrame*(this: SavedCaptureGenericProfileDataWorkerType, lastFrame: 
 
 when defined(jStaticCheck):
     proc jStaticCheckSavedCaptureGenericProfileDataWorkerType() {.used.} =
+        discard SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
+
+
+when defined(jClinits):
+    proc jclinitSavedCaptureGenericProfileDataWorkerType*() =
         discard SavedCaptureGenericProfileDataWorkerType.SAVED_CAPTURE
 
 

@@ -40,10 +40,17 @@ export BasicUserRoleFactoryModule
 
 var StoreRoleFactory_instanceValue: StoreRoleFactory
 var StoreRoleFactory_instanceSet = false
+var StoreRoleFactory_instanceFailed = false
 proc instance*(t: typedesc[StoreRoleFactory]): StoreRoleFactory =
     if not StoreRoleFactory_instanceSet:
         StoreRoleFactory_instanceSet = true
-        StoreRoleFactory_instanceValue = newStoreRoleFactory()
+        try:
+            StoreRoleFactory_instanceValue = newStoreRoleFactory()
+        except JException:
+            StoreRoleFactory_instanceFailed = true
+            raise
+    elif StoreRoleFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreRoleFactory")
     StoreRoleFactory_instanceValue
 
 
@@ -82,6 +89,11 @@ method getWholesaleRoles*(this: StoreRoleFactory): BasicArrayList {.base, discar
 when defined(jStaticCheck):
     proc jStaticCheckStoreRoleFactory() {.used.} =
         discard StoreRoleFactory.getInstance()
+        discard StoreRoleFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStoreRoleFactory*() =
         discard StoreRoleFactory.instance
 
 

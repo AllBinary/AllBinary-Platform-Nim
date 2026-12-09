@@ -191,10 +191,17 @@ export InputAutomationClientInformationFactoryModule
 
 var InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue: InputAutomationJFrame
 var InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet = false
+var InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticFailed = false
 proc INPUTAUTOMATION_JFRAMEStatic*(t: typedesc[InputAutomationJFrame]): InputAutomationJFrame =
     if not InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet:
         InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet = true
-        InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue = nil
+        try:
+            InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue = nil
+        except JException:
+            InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticFailed = true
+            raise
+    elif InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationJFrame")
     InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticValue
 proc `INPUTAUTOMATION_JFRAMEStatic=`*(t: typedesc[InputAutomationJFrame], value: InputAutomationJFrame) =
     InputAutomationJFrame_INPUTAUTOMATION_JFRAMEStaticSet = true
@@ -524,6 +531,11 @@ when defined(jStaticCheck):
         InputAutomationJFrame.destroy()
         InputAutomationJFrame.create(default(InputAutomationBundleActivatorListenerInterface))
         InputAutomationJFrame.main(default(JArray[string]))
+        discard InputAutomationJFrame.INPUTAUTOMATION_JFRAMEStatic
+
+
+when defined(jClinits):
+    proc jclinitInputAutomationJFrame*() =
         discard InputAutomationJFrame.INPUTAUTOMATION_JFRAMEStatic
 
 

@@ -63,10 +63,17 @@ export ProgressCanvasFactoryModule
 
 var CombatGameCanvas_basicLayerProcessorValue: JArray[BasicLayerProcessor]
 var CombatGameCanvas_basicLayerProcessorSet = false
+var CombatGameCanvas_basicLayerProcessorFailed = false
 proc basicLayerProcessor*(t: typedesc[CombatGameCanvas]): JArray[BasicLayerProcessor] =
     if not CombatGameCanvas_basicLayerProcessorSet:
         CombatGameCanvas_basicLayerProcessorSet = true
-        CombatGameCanvas_basicLayerProcessorValue = newJArray[BasicLayerProcessor](0, default(BasicLayerProcessor))
+        try:
+            CombatGameCanvas_basicLayerProcessorValue = newJArray[BasicLayerProcessor](0, default(BasicLayerProcessor))
+        except JException:
+            CombatGameCanvas_basicLayerProcessorFailed = true
+            raise
+    elif CombatGameCanvas_basicLayerProcessorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CombatGameCanvas")
     CombatGameCanvas_basicLayerProcessorValue
 proc `basicLayerProcessor=`*(t: typedesc[CombatGameCanvas], value: JArray[BasicLayerProcessor]) =
     CombatGameCanvas_basicLayerProcessorSet = true
@@ -125,6 +132,11 @@ method cleanupManager*(this: CombatGameCanvas) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckCombatGameCanvas() {.used.} =
+        discard CombatGameCanvas.basicLayerProcessor
+
+
+when defined(jClinits):
+    proc jclinitCombatGameCanvas*() =
         discard CombatGameCanvas.basicLayerProcessor
 
 

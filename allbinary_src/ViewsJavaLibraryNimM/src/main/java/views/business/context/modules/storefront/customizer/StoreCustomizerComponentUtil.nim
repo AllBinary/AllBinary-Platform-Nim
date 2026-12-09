@@ -51,10 +51,17 @@ export CustomizerUtilModule
 
 var StoreCustomizerComponentUtil_instanceValue: StoreCustomizerComponentUtil
 var StoreCustomizerComponentUtil_instanceSet = false
+var StoreCustomizerComponentUtil_instanceFailed = false
 proc instance*(t: typedesc[StoreCustomizerComponentUtil]): StoreCustomizerComponentUtil =
     if not StoreCustomizerComponentUtil_instanceSet:
         StoreCustomizerComponentUtil_instanceSet = true
-        StoreCustomizerComponentUtil_instanceValue = newStoreCustomizerComponentUtil()
+        try:
+            StoreCustomizerComponentUtil_instanceValue = newStoreCustomizerComponentUtil()
+        except JException:
+            StoreCustomizerComponentUtil_instanceFailed = true
+            raise
+    elif StoreCustomizerComponentUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreCustomizerComponentUtil")
     StoreCustomizerComponentUtil_instanceValue
 
 
@@ -107,6 +114,11 @@ method generate*(this: StoreCustomizerComponentUtil, abeClientInformation: AbeCl
 when defined(jStaticCheck):
     proc jStaticCheckStoreCustomizerComponentUtil() {.used.} =
         discard StoreCustomizerComponentUtil.getInstance()
+        discard StoreCustomizerComponentUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitStoreCustomizerComponentUtil*() =
         discard StoreCustomizerComponentUtil.instance
 
 

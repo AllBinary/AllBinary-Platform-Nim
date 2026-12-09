@@ -30,10 +30,17 @@ method create*(this: ShaderManagerFactory): ShaderManager {.base, discardable.}
 
 var ShaderManagerFactory_instanceValue: ShaderManagerFactory
 var ShaderManagerFactory_instanceSet = false
+var ShaderManagerFactory_instanceFailed = false
 proc instance*(t: typedesc[ShaderManagerFactory]): ShaderManagerFactory =
     if not ShaderManagerFactory_instanceSet:
         ShaderManagerFactory_instanceSet = true
-        ShaderManagerFactory_instanceValue = newShaderManagerFactory()
+        try:
+            ShaderManagerFactory_instanceValue = newShaderManagerFactory()
+        except JException:
+            ShaderManagerFactory_instanceFailed = true
+            raise
+    elif ShaderManagerFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShaderManagerFactory")
     ShaderManagerFactory_instanceValue
 
 
@@ -53,6 +60,11 @@ method create*(this: ShaderManagerFactory): ShaderManager {.base, discardable.} 
 when defined(jStaticCheck):
     proc jStaticCheckShaderManagerFactory() {.used.} =
         discard ShaderManagerFactory.getInstance()
+        discard ShaderManagerFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitShaderManagerFactory*() =
         discard ShaderManagerFactory.instance
 
 

@@ -39,10 +39,17 @@ export InputMappingEventModule
 
 var InputMappingEventHandler_gameKeyEventHandlerValue: InputMappingEventHandler
 var InputMappingEventHandler_gameKeyEventHandlerSet = false
+var InputMappingEventHandler_gameKeyEventHandlerFailed = false
 proc gameKeyEventHandler*(t: typedesc[InputMappingEventHandler]): InputMappingEventHandler =
     if not InputMappingEventHandler_gameKeyEventHandlerSet:
         InputMappingEventHandler_gameKeyEventHandlerSet = true
-        InputMappingEventHandler_gameKeyEventHandlerValue = newInputMappingEventHandler()
+        try:
+            InputMappingEventHandler_gameKeyEventHandlerValue = newInputMappingEventHandler()
+        except JException:
+            InputMappingEventHandler_gameKeyEventHandlerFailed = true
+            raise
+    elif InputMappingEventHandler_gameKeyEventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputMappingEventHandler")
     InputMappingEventHandler_gameKeyEventHandlerValue
 
 
@@ -65,6 +72,11 @@ method process*(this: InputMappingEventHandler, eventObject: AllBinaryEventObjec
 when defined(jStaticCheck):
     proc jStaticCheckInputMappingEventHandler() {.used.} =
         discard InputMappingEventHandler.getInstance()
+        discard InputMappingEventHandler.gameKeyEventHandler
+
+
+when defined(jClinits):
+    proc jclinitInputMappingEventHandler*() =
         discard InputMappingEventHandler.gameKeyEventHandler
 
 

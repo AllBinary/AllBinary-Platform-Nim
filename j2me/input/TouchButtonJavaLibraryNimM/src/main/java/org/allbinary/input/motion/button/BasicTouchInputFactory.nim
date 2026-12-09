@@ -66,10 +66,17 @@ export BasicArrayListDModule
 
 var BasicTouchInputFactory_instanceValue: JObject
 var BasicTouchInputFactory_instanceSet = false
+var BasicTouchInputFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicTouchInputFactory]): JObject =
     if not BasicTouchInputFactory_instanceSet:
         BasicTouchInputFactory_instanceSet = true
-        BasicTouchInputFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            BasicTouchInputFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            BasicTouchInputFactory_instanceFailed = true
+            raise
+    elif BasicTouchInputFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicTouchInputFactory")
     BasicTouchInputFactory_instanceValue
 proc `instance=`*(t: typedesc[BasicTouchInputFactory], value: JObject) =
     BasicTouchInputFactory_instanceSet = true
@@ -159,6 +166,11 @@ method getList*(this: BasicTouchInputFactory): BasicArrayList {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckBasicTouchInputFactory() {.used.} =
         discard BasicTouchInputFactory.getInstance()
+        discard BasicTouchInputFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicTouchInputFactory*() =
         discard BasicTouchInputFactory.instance
 
 

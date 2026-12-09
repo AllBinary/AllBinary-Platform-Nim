@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[XslData]): XslData {.discardable.}
 
 var XslData_instanceValue: XslData
 var XslData_instanceSet = false
+var XslData_instanceFailed = false
 proc instance*(t: typedesc[XslData]): XslData =
     if not XslData_instanceSet:
         XslData_instanceSet = true
-        XslData_instanceValue = newXslData()
+        try:
+            XslData_instanceValue = newXslData()
+        except JException:
+            XslData_instanceFailed = true
+            raise
+    elif XslData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XslData")
     XslData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newXslData*(): XslData =
 when defined(jStaticCheck):
     proc jStaticCheckXslData() {.used.} =
         discard XslData.getInstance()
+        discard XslData.instance
+
+
+when defined(jClinits):
+    proc jclinitXslData*() =
         discard XslData.instance
 
 

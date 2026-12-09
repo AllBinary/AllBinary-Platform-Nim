@@ -74,10 +74,17 @@ export BasicArrayListDModule
 
 var InputToGameKeyMapping_instanceValue: JObject
 var InputToGameKeyMapping_instanceSet = false
+var InputToGameKeyMapping_instanceFailed = false
 proc instance*(t: typedesc[InputToGameKeyMapping]): JObject =
     if not InputToGameKeyMapping_instanceSet:
         InputToGameKeyMapping_instanceSet = true
-        InputToGameKeyMapping_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            InputToGameKeyMapping_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            InputToGameKeyMapping_instanceFailed = true
+            raise
+    elif InputToGameKeyMapping_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputToGameKeyMapping")
     InputToGameKeyMapping_instanceValue
 proc `instance=`*(t: typedesc[InputToGameKeyMapping], value: JObject) =
     InputToGameKeyMapping_instanceSet = true
@@ -228,6 +235,11 @@ method getInstance*(this: InputToGameKeyMapping, id: int32): GameKey {.base, dis
 when defined(jStaticCheck):
     proc jStaticCheckInputToGameKeyMapping() {.used.} =
         discard InputToGameKeyMapping.getNullInstance()
+        discard InputToGameKeyMapping.instance
+
+
+when defined(jClinits):
+    proc jclinitInputToGameKeyMapping*() =
         discard InputToGameKeyMapping.instance
 
 

@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.}
 
 var AttackSound_soundInterfaceValue: Sound
 var AttackSound_soundInterfaceSet = false
+var AttackSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[AttackSound]): Sound =
     if not AttackSound_soundInterfaceSet:
         AttackSound_soundInterfaceSet = true
-        AttackSound_soundInterfaceValue = newAttackSound()
+        try:
+            AttackSound_soundInterfaceValue = newAttackSound()
+        except JException:
+            AttackSound_soundInterfaceFailed = true
+            raise
+    elif AttackSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AttackSound")
     AttackSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[AttackSound], value: Sound) =
     AttackSound_soundInterfaceSet = true
@@ -54,6 +61,11 @@ proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAttackSound() {.used.} =
         discard AttackSound.getInstance()
+        discard AttackSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitAttackSound*() =
         discard AttackSound.soundInterface
 
 

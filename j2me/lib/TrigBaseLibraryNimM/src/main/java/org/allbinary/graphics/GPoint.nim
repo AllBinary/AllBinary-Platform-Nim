@@ -38,10 +38,17 @@ proc toStringStatic*(t: typedesc[GPoint], x: int32, y: int32, z: int32): string 
 
 var GPoint_POINT_LABELValue: string
 var GPoint_POINT_LABELSet = false
+var GPoint_POINT_LABELFailed = false
 proc POINT_LABELPrivate*(t: typedesc[GPoint]): string =
     if not GPoint_POINT_LABELSet:
         GPoint_POINT_LABELSet = true
-        GPoint_POINT_LABELValue = "Point: "
+        try:
+            GPoint_POINT_LABELValue = "Point: "
+        except JException:
+            GPoint_POINT_LABELFailed = true
+            raise
+    elif GPoint_POINT_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GPoint")
     GPoint_POINT_LABELValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule

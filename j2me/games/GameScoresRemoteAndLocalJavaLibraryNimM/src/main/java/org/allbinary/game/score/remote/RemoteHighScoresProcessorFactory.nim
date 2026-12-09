@@ -31,10 +31,17 @@ export RemoteHighScoresProcessorModule
 
 var RemoteHighScoresProcessorFactory_SINGLETONValue: RemoteHighScoresProcessorInterface
 var RemoteHighScoresProcessorFactory_SINGLETONSet = false
+var RemoteHighScoresProcessorFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RemoteHighScoresProcessorFactory]): RemoteHighScoresProcessorInterface =
     if not RemoteHighScoresProcessorFactory_SINGLETONSet:
         RemoteHighScoresProcessorFactory_SINGLETONSet = true
-        RemoteHighScoresProcessorFactory_SINGLETONValue = newRemoteHighScoresProcessor()
+        try:
+            RemoteHighScoresProcessorFactory_SINGLETONValue = newRemoteHighScoresProcessor()
+        except JException:
+            RemoteHighScoresProcessorFactory_SINGLETONFailed = true
+            raise
+    elif RemoteHighScoresProcessorFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RemoteHighScoresProcessorFactory")
     RemoteHighScoresProcessorFactory_SINGLETONValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[RemoteHighScoresProcessorFactory]): RemoteHighScor
 when defined(jStaticCheck):
     proc jStaticCheckRemoteHighScoresProcessorFactory() {.used.} =
         discard RemoteHighScoresProcessorFactory.getInstance()
+        discard RemoteHighScoresProcessorFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitRemoteHighScoresProcessorFactory*() =
         discard RemoteHighScoresProcessorFactory.SINGLETON
 
 

@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -28,10 +28,10 @@ export BaseImageAnimationFactoryModule
 
 type
     AllBinaryScreenRelationalImageAnimationInterfaceFactory* = ref object of BaseImageAnimationFactory
-        lastImage*: Image
+        lastImage*: JQ_javax_microedition_lcdui_ImageModule.Image
 
-proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory
-proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory)
+proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory
+proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.}
 
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -55,7 +55,7 @@ proc initFieldsAllBinaryScreenRelationalImageAnimationInterfaceFactory(this: All
     this.lastImage = NullImage.NULL_IMAGEStatic
     discard
 
-proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory)
         this.initFieldsAllBinaryScreenRelationalImageAnimationInterfaceFactory()
         if (not jSame(this.lastImage, NullImage.NULL_IMAGEStatic)):
@@ -64,7 +64,7 @@ proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinar
         var scale: float32 = ScreenRelationalUtil.getInstance().getScaleImage(image)
         this.lastImage = ImageScaleUtil.getInstance().createImage(GameFeatureImageCacheFactory.getInstance(), this.getImage(), scale, scale, false)
 
-proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory =
+proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory =
     result = AllBinaryScreenRelationalImageAnimationInterfaceFactory()
     initAllBinaryScreenRelationalImageAnimationInterfaceFactory(result, image, animationBehaviorFactory)
 
@@ -72,5 +72,5 @@ method getInstance*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactor
         return newImageAnimation(this.lastImage, this.animationBehaviorFactory.getOrCreateInstance())
 
 when declared(newAllBinaryScreenRelationalImageAnimationInterfaceFactoryHook2):
-    newAllBinaryScreenRelationalImageAnimationInterfaceFactoryHook2 = proc (image: Image, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinaryScreenRelationalImageAnimationInterfaceFactory(image, animationBehaviorFactory)
+    newAllBinaryScreenRelationalImageAnimationInterfaceFactoryHook2 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinaryScreenRelationalImageAnimationInterfaceFactory(image, animationBehaviorFactory)
 

@@ -412,18 +412,32 @@ method isPaused*(this: AllBinaryGameCanvas): bool {.discardable.}
 
 var AllBinaryGameCanvas_idValue: int32
 var AllBinaryGameCanvas_idSet = false
+var AllBinaryGameCanvas_idFailed = false
 proc id*(t: typedesc[AllBinaryGameCanvas]): int32 =
     if not AllBinaryGameCanvas_idSet:
         AllBinaryGameCanvas_idSet = true
-        AllBinaryGameCanvas_idValue = 0
+        try:
+            AllBinaryGameCanvas_idValue = 0
+        except JException:
+            AllBinaryGameCanvas_idFailed = true
+            raise
+    elif AllBinaryGameCanvas_idFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryGameCanvas")
     AllBinaryGameCanvas_idValue
 
 var AllBinaryGameCanvas_TYPEValue: int32
 var AllBinaryGameCanvas_TYPESet = false
+var AllBinaryGameCanvas_TYPEFailed = false
 proc TYPE*(t: typedesc[AllBinaryGameCanvas]): int32 =
     if not AllBinaryGameCanvas_TYPESet:
         AllBinaryGameCanvas_TYPESet = true
-        AllBinaryGameCanvas_TYPEValue = 2
+        try:
+            AllBinaryGameCanvas_TYPEValue = 2
+        except JException:
+            AllBinaryGameCanvas_TYPEFailed = true
+            raise
+    elif AllBinaryGameCanvas_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryGameCanvas")
     AllBinaryGameCanvas_TYPEValue
 
 import javax/microedition/lcdui/ChoiceGroup as ChoiceGroupModule

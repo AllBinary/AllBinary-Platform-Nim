@@ -40,10 +40,17 @@ export ScaleFactorFactoryModule
 
 var AnalogControllerConfigurationFactory_instanceValue: AnalogControllerConfigurationFactory
 var AnalogControllerConfigurationFactory_instanceSet = false
+var AnalogControllerConfigurationFactory_instanceFailed = false
 proc instance*(t: typedesc[AnalogControllerConfigurationFactory]): AnalogControllerConfigurationFactory =
     if not AnalogControllerConfigurationFactory_instanceSet:
         AnalogControllerConfigurationFactory_instanceSet = true
-        AnalogControllerConfigurationFactory_instanceValue = newAnalogControllerConfigurationFactory()
+        try:
+            AnalogControllerConfigurationFactory_instanceValue = newAnalogControllerConfigurationFactory()
+        except JException:
+            AnalogControllerConfigurationFactory_instanceFailed = true
+            raise
+    elif AnalogControllerConfigurationFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnalogControllerConfigurationFactory")
     AnalogControllerConfigurationFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method setAvailable*(this: AnalogControllerConfigurationFactory, available: bool
 when defined(jStaticCheck):
     proc jStaticCheckAnalogControllerConfigurationFactory() {.used.} =
         discard AnalogControllerConfigurationFactory.getInstance()
+        discard AnalogControllerConfigurationFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAnalogControllerConfigurationFactory*() =
         discard AnalogControllerConfigurationFactory.instance
 
 

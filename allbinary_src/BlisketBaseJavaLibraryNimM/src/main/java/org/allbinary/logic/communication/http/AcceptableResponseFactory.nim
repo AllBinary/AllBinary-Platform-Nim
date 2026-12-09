@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFac
 
 var AcceptableResponseFactory_instanceValue: AcceptableResponseFactory
 var AcceptableResponseFactory_instanceSet = false
+var AcceptableResponseFactory_instanceFailed = false
 proc instance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFactory =
     if not AcceptableResponseFactory_instanceSet:
         AcceptableResponseFactory_instanceSet = true
-        AcceptableResponseFactory_instanceValue = newAcceptableResponseFactory()
+        try:
+            AcceptableResponseFactory_instanceValue = newAcceptableResponseFactory()
+        except JException:
+            AcceptableResponseFactory_instanceFailed = true
+            raise
+    elif AcceptableResponseFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AcceptableResponseFactory")
     AcceptableResponseFactory_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFac
 when defined(jStaticCheck):
     proc jStaticCheckAcceptableResponseFactory() {.used.} =
         discard AcceptableResponseFactory.getInstance()
+        discard AcceptableResponseFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAcceptableResponseFactory*() =
         discard AcceptableResponseFactory.instance
 
 

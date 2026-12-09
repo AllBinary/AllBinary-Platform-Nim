@@ -48,10 +48,17 @@ export CommonSepsModule
 
 var SqlTypeStrings_instanceValue: SqlTypeStrings
 var SqlTypeStrings_instanceSet = false
+var SqlTypeStrings_instanceFailed = false
 proc instance*(t: typedesc[SqlTypeStrings]): SqlTypeStrings =
     if not SqlTypeStrings_instanceSet:
         SqlTypeStrings_instanceSet = true
-        SqlTypeStrings_instanceValue = newSqlTypeStrings()
+        try:
+            SqlTypeStrings_instanceValue = newSqlTypeStrings()
+        except JException:
+            SqlTypeStrings_instanceFailed = true
+            raise
+    elif SqlTypeStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SqlTypeStrings")
     SqlTypeStrings_instanceValue
 
 
@@ -103,6 +110,11 @@ proc getInstance*(t: typedesc[SqlTypeStrings]): SqlTypeStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckSqlTypeStrings() {.used.} =
         discard SqlTypeStrings.getInstance()
+        discard SqlTypeStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitSqlTypeStrings*() =
         discard SqlTypeStrings.instance
 
 

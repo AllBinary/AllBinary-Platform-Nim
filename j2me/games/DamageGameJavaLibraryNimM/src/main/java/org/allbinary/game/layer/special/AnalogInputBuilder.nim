@@ -59,10 +59,17 @@ export SpecialAnalogRightTriggerGameInputProcessorModule
 
 var AnalogInputBuilder_instanceValue: AnalogInputBuilder
 var AnalogInputBuilder_instanceSet = false
+var AnalogInputBuilder_instanceFailed = false
 proc instance*(t: typedesc[AnalogInputBuilder]): AnalogInputBuilder =
     if not AnalogInputBuilder_instanceSet:
         AnalogInputBuilder_instanceSet = true
-        AnalogInputBuilder_instanceValue = newAnalogInputBuilder()
+        try:
+            AnalogInputBuilder_instanceValue = newAnalogInputBuilder()
+        except JException:
+            AnalogInputBuilder_instanceFailed = true
+            raise
+    elif AnalogInputBuilder_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnalogInputBuilder")
     AnalogInputBuilder_instanceValue
 
 
@@ -95,6 +102,11 @@ method enable*(this: AnalogInputBuilder, inputProcessorArray: JArray[GameInputPr
 when defined(jStaticCheck):
     proc jStaticCheckAnalogInputBuilder() {.used.} =
         discard AnalogInputBuilder.getInstance()
+        discard AnalogInputBuilder.instance
+
+
+when defined(jClinits):
+    proc jclinitAnalogInputBuilder*() =
         discard AnalogInputBuilder.instance
 
 

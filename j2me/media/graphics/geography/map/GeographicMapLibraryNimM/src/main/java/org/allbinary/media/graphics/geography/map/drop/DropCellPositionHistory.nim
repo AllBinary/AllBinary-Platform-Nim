@@ -49,10 +49,17 @@ export BasicArrayListDModule
 
 var DropCellPositionHistory_SINGLETONValue: DropCellPositionHistory
 var DropCellPositionHistory_SINGLETONSet = false
+var DropCellPositionHistory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[DropCellPositionHistory]): DropCellPositionHistory =
     if not DropCellPositionHistory_SINGLETONSet:
         DropCellPositionHistory_SINGLETONSet = true
-        DropCellPositionHistory_SINGLETONValue = newDropCellPositionHistory()
+        try:
+            DropCellPositionHistory_SINGLETONValue = newDropCellPositionHistory()
+        except JException:
+            DropCellPositionHistory_SINGLETONFailed = true
+            raise
+    elif DropCellPositionHistory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DropCellPositionHistory")
     DropCellPositionHistory_SINGLETONValue
 
 
@@ -135,6 +142,11 @@ method getLayerInterface*(this: DropCellPositionHistory, cellPosition: CellPosit
 when defined(jStaticCheck):
     proc jStaticCheckDropCellPositionHistory() {.used.} =
         discard DropCellPositionHistory.getInstance()
+        discard DropCellPositionHistory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitDropCellPositionHistory*() =
         discard DropCellPositionHistory.SINGLETON
 
 

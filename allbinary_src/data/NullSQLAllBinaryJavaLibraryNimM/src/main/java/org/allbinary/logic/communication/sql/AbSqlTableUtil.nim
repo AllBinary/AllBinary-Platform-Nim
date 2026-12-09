@@ -48,10 +48,17 @@ export StringMakerModule
 
 var AbSqlTableUtil_instanceValue: AbSqlTableUtil
 var AbSqlTableUtil_instanceSet = false
+var AbSqlTableUtil_instanceFailed = false
 proc instance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil =
     if not AbSqlTableUtil_instanceSet:
         AbSqlTableUtil_instanceSet = true
-        AbSqlTableUtil_instanceValue = newAbSqlTableUtil()
+        try:
+            AbSqlTableUtil_instanceValue = newAbSqlTableUtil()
+        except JException:
+            AbSqlTableUtil_instanceFailed = true
+            raise
+    elif AbSqlTableUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbSqlTableUtil")
     AbSqlTableUtil_instanceValue
 
 
@@ -89,6 +96,11 @@ method restoreTable*(this: AbSqlTableUtil, abSqlTable: AbSqlTable, portion: Port
 when defined(jStaticCheck):
     proc jStaticCheckAbSqlTableUtil() {.used.} =
         discard AbSqlTableUtil.getInstance()
+        discard AbSqlTableUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAbSqlTableUtil*() =
         discard AbSqlTableUtil.instance
 
 

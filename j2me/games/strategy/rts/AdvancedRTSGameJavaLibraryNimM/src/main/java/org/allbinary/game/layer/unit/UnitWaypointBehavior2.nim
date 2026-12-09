@@ -105,18 +105,32 @@ method buildingChase*(this: UnitWaypointBehavior2, allbinaryLayer: AllBinaryLaye
 
 var UnitWaypointBehavior2_TARGET_DISTANCEValue: string
 var UnitWaypointBehavior2_TARGET_DISTANCESet = false
+var UnitWaypointBehavior2_TARGET_DISTANCEFailed = false
 proc TARGET_DISTANCE*(t: typedesc[UnitWaypointBehavior2]): string =
     if not UnitWaypointBehavior2_TARGET_DISTANCESet:
         UnitWaypointBehavior2_TARGET_DISTANCESet = true
-        UnitWaypointBehavior2_TARGET_DISTANCEValue = "Target Distance"
+        try:
+            UnitWaypointBehavior2_TARGET_DISTANCEValue = "Target Distance"
+        except JException:
+            UnitWaypointBehavior2_TARGET_DISTANCEFailed = true
+            raise
+    elif UnitWaypointBehavior2_TARGET_DISTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitWaypointBehavior2")
     UnitWaypointBehavior2_TARGET_DISTANCEValue
 
 var UnitWaypointBehavior2_TARGET_LAYERValue: string
 var UnitWaypointBehavior2_TARGET_LAYERSet = false
+var UnitWaypointBehavior2_TARGET_LAYERFailed = false
 proc TARGET_LAYER*(t: typedesc[UnitWaypointBehavior2]): string =
     if not UnitWaypointBehavior2_TARGET_LAYERSet:
         UnitWaypointBehavior2_TARGET_LAYERSet = true
-        UnitWaypointBehavior2_TARGET_LAYERValue = "Target Layer"
+        try:
+            UnitWaypointBehavior2_TARGET_LAYERValue = "Target Layer"
+        except JException:
+            UnitWaypointBehavior2_TARGET_LAYERFailed = true
+            raise
+    elif UnitWaypointBehavior2_TARGET_LAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitWaypointBehavior2")
     UnitWaypointBehavior2_TARGET_LAYERValue
 
 import org/allbinary/J2MEUtil as J2MEUtilModule
@@ -154,10 +168,17 @@ export PathFindingThreadPoolModule
 
 var UnitWaypointBehavior2_runningWaypointPathListValue: BasicArrayList
 var UnitWaypointBehavior2_runningWaypointPathListSet = false
+var UnitWaypointBehavior2_runningWaypointPathListFailed = false
 proc runningWaypointPathList*(t: typedesc[UnitWaypointBehavior2]): BasicArrayList =
     if not UnitWaypointBehavior2_runningWaypointPathListSet:
         UnitWaypointBehavior2_runningWaypointPathListSet = true
-        UnitWaypointBehavior2_runningWaypointPathListValue = newBasicArrayListD()
+        try:
+            UnitWaypointBehavior2_runningWaypointPathListValue = newBasicArrayListD()
+        except JException:
+            UnitWaypointBehavior2_runningWaypointPathListFailed = true
+            raise
+    elif UnitWaypointBehavior2_runningWaypointPathListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitWaypointBehavior2")
     UnitWaypointBehavior2_runningWaypointPathListValue
 
 
@@ -516,6 +537,11 @@ method buildingChase*(this: UnitWaypointBehavior2, allbinaryLayer: AllBinaryLaye
 
 when defined(jStaticCheck):
     proc jStaticCheckUnitWaypointBehavior2() {.used.} =
+        discard UnitWaypointBehavior2.runningWaypointPathList
+
+
+when defined(jClinits):
+    proc jclinitUnitWaypointBehavior2*() =
         discard UnitWaypointBehavior2.runningWaypointPathList
 
 

@@ -52,10 +52,17 @@ export SwtOpenGLESImageBridgeModule
 
 var ImageRotationUtil_instanceValue: ImageRotationUtil
 var ImageRotationUtil_instanceSet = false
+var ImageRotationUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
     if not ImageRotationUtil_instanceSet:
         ImageRotationUtil_instanceSet = true
-        ImageRotationUtil_instanceValue = newImageRotationUtil()
+        try:
+            ImageRotationUtil_instanceValue = newImageRotationUtil()
+        except JException:
+            ImageRotationUtil_instanceFailed = true
+            raise
+    elif ImageRotationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageRotationUtil")
     ImageRotationUtil_instanceValue
 
 
@@ -103,6 +110,11 @@ method createRotatedImage*(this: ImageRotationUtil, originalImage: JQ_javax_micr
 when defined(jStaticCheck):
     proc jStaticCheckImageRotationUtil() {.used.} =
         discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageRotationUtil*() =
         discard ImageRotationUtil.instance
 
 

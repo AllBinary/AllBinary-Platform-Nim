@@ -96,10 +96,17 @@ export OpenGLFeatureFactoryModule
 
 var OpenGLConfiguration_instanceValue: JObject
 var OpenGLConfiguration_instanceSet = false
+var OpenGLConfiguration_instanceFailed = false
 proc instance*(t: typedesc[OpenGLConfiguration]): JObject =
     if not OpenGLConfiguration_instanceSet:
         OpenGLConfiguration_instanceSet = true
-        OpenGLConfiguration_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            OpenGLConfiguration_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            OpenGLConfiguration_instanceFailed = true
+            raise
+    elif OpenGLConfiguration_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLConfiguration")
     OpenGLConfiguration_instanceValue
 proc `instance=`*(t: typedesc[OpenGLConfiguration], value: JObject) =
     OpenGLConfiguration_instanceSet = true
@@ -340,6 +347,11 @@ method toString*(this: OpenGLConfiguration): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLConfiguration() {.used.} =
         discard OpenGLConfiguration.getInstance()
+        discard OpenGLConfiguration.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLConfiguration*() =
         discard OpenGLConfiguration.instance
 
 

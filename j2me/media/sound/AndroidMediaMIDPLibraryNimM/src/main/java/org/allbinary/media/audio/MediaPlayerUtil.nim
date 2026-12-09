@@ -35,10 +35,17 @@ method waitForMediaPlayer*(this: MediaPlayerUtil, mediaPlayer: MediaPlayer) {.ba
 
 var MediaPlayerUtil_instanceValue: MediaPlayerUtil
 var MediaPlayerUtil_instanceSet = false
+var MediaPlayerUtil_instanceFailed = false
 proc instance*(t: typedesc[MediaPlayerUtil]): MediaPlayerUtil =
     if not MediaPlayerUtil_instanceSet:
         MediaPlayerUtil_instanceSet = true
-        MediaPlayerUtil_instanceValue = newMediaPlayerUtil()
+        try:
+            MediaPlayerUtil_instanceValue = newMediaPlayerUtil()
+        except JException:
+            MediaPlayerUtil_instanceFailed = true
+            raise
+    elif MediaPlayerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MediaPlayerUtil")
     MediaPlayerUtil_instanceValue
 
 
@@ -69,6 +76,11 @@ method waitForMediaPlayer*(this: MediaPlayerUtil, mediaPlayer: MediaPlayer) {.ba
 when defined(jStaticCheck):
     proc jStaticCheckMediaPlayerUtil() {.used.} =
         discard MediaPlayerUtil.getInstance()
+        discard MediaPlayerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMediaPlayerUtil*() =
         discard MediaPlayerUtil.instance
 
 

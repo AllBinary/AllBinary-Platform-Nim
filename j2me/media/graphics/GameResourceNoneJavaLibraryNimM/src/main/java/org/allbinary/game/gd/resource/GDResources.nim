@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[GDResources]): GDResources {.discardable.}
 
 var GDResources_instanceValue: GDResources
 var GDResources_instanceSet = false
+var GDResources_instanceFailed = false
 proc instance*(t: typedesc[GDResources]): GDResources =
     if not GDResources_instanceSet:
         GDResources_instanceSet = true
-        GDResources_instanceValue = newGDResources()
+        try:
+            GDResources_instanceValue = newGDResources()
+        except JException:
+            GDResources_instanceFailed = true
+            raise
+    elif GDResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GDResources")
     GDResources_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[GDResources]): GDResources {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGDResources() {.used.} =
         discard GDResources.getInstance()
+        discard GDResources.instance
+
+
+when defined(jClinits):
+    proc jclinitGDResources*() =
         discard GDResources.instance
 
 

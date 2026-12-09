@@ -39,10 +39,17 @@ method buildingRight*(this: RTSLayer2LogHelper) {.base.}
 
 var RTSLayer2LogHelper_instanceValue: RTSLayer2LogHelper
 var RTSLayer2LogHelper_instanceSet = false
+var RTSLayer2LogHelper_instanceFailed = false
 proc instance*(t: typedesc[RTSLayer2LogHelper]): RTSLayer2LogHelper =
     if not RTSLayer2LogHelper_instanceSet:
         RTSLayer2LogHelper_instanceSet = true
-        RTSLayer2LogHelper_instanceValue = newRTSLayer2LogHelper()
+        try:
+            RTSLayer2LogHelper_instanceValue = newRTSLayer2LogHelper()
+        except JException:
+            RTSLayer2LogHelper_instanceFailed = true
+            raise
+    elif RTSLayer2LogHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayer2LogHelper")
     RTSLayer2LogHelper_instanceValue
 
 
@@ -89,6 +96,11 @@ method buildingRight*(this: RTSLayer2LogHelper) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckRTSLayer2LogHelper() {.used.} =
         discard RTSLayer2LogHelper.getInstance()
+        discard RTSLayer2LogHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitRTSLayer2LogHelper*() =
         discard RTSLayer2LogHelper.instance
 
 

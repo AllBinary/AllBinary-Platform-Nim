@@ -24,10 +24,17 @@ export NullPriorityRunnableModule
 
 var ThreadObjectUtil_instanceValue: ThreadObjectUtil
 var ThreadObjectUtil_instanceSet = false
+var ThreadObjectUtil_instanceFailed = false
 proc instance*(t: typedesc[ThreadObjectUtil]): ThreadObjectUtil =
     if not ThreadObjectUtil_instanceSet:
         ThreadObjectUtil_instanceSet = true
-        ThreadObjectUtil_instanceValue = newThreadObjectUtil()
+        try:
+            ThreadObjectUtil_instanceValue = newThreadObjectUtil()
+        except JException:
+            ThreadObjectUtil_instanceFailed = true
+            raise
+    elif ThreadObjectUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadObjectUtil")
     ThreadObjectUtil_instanceValue
 
 
@@ -61,6 +68,11 @@ method processThread*(this: ThreadObjectUtil, runnable: Runnable) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckThreadObjectUtil() {.used.} =
         discard ThreadObjectUtil.getInstance()
+        discard ThreadObjectUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitThreadObjectUtil*() =
         discard ThreadObjectUtil.instance
 
 

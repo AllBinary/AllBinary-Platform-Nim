@@ -22,8 +22,8 @@ export ThreadModule
 import java/lang/ClassLoader as ClassLoaderModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/animation/image/LazyImageRotationAnimation as LazyImageRotationAnimationModule
@@ -90,14 +90,14 @@ method loadImageForAnimations*(this: ImageCache) {.base.}
 method loadRemainingAnimations*(this: ImageCache) {.base.}
 method loadImageForLazyAnimation*(this: ImageCache, lazyImageRotationAnimation: LazyImageRotationAnimation): bool {.base, discardable.}
 method loadNextImage*(this: ImageCache) {.base.}
-method loadImage*(this: ImageCache, image: Image): bool {.base, discardable.}
-method init*(this: ImageCache, image: Image, image2: Image) {.base.}
-method creatImage*(this: ImageCache, key: string): Image {.base, discardable.}
-method get*(this: ImageCache, caller: string, width: int32, height: int32): Image {.discardable.}
-method getWithKey*(this: ImageCache, key: JObject): Image {.discardable.}
+method loadImage*(this: ImageCache, image: JQ_javax_microedition_lcdui_ImageModule.Image): bool {.base, discardable.}
+method init*(this: ImageCache, image: JQ_javax_microedition_lcdui_ImageModule.Image, image2: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
+method creatImage*(this: ImageCache, key: string): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
+method getWithKey*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
 method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.}
-method createImageFromInputStream*(this: ImageCache, key: JObject, inputStream: InputStream): Image {.discardable.}
-method createImageLater*(this: ImageCache, key: string, width: int32, height: int32): Image {.base, discardable.}
+method createImageFromInputStream*(this: ImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
+method createImageLater*(this: ImageCache, key: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method getAssociated*(this: ImageCache, lazyImageRotationAnimation: LazyImageRotationAnimation): BasicArrayList {.base, discardable.}
 method add*(this: ImageCache, lazyImageRotationAnimation: LazyImageRotationAnimation) {.base.}
 method insertFirst*(this: ImageCache, lazyImageRotationAnimation: LazyImageRotationAnimation) {.base.}
@@ -137,10 +137,17 @@ export ImageFactoryModule
 
 var ImageCache_NULL_IMAGE_CACHEValue: ImageCache
 var ImageCache_NULL_IMAGE_CACHESet = false
+var ImageCache_NULL_IMAGE_CACHEFailed = false
 proc NULL_IMAGE_CACHE*(t: typedesc[ImageCache]): ImageCache =
     if not ImageCache_NULL_IMAGE_CACHESet:
         ImageCache_NULL_IMAGE_CACHESet = true
-        ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
+        try:
+            ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
+        except JException:
+            ImageCache_NULL_IMAGE_CACHEFailed = true
+            raise
+    elif ImageCache_NULL_IMAGE_CACHEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCache")
     ImageCache_NULL_IMAGE_CACHEValue
 
 
@@ -266,21 +273,21 @@ method loadRemainingAnimations*(this: ImageCache) {.base.} =
                 this.loadImageForLazyAnimation(lazyImageRotationAnimation)
 
 method loadImageForLazyAnimation*(this: ImageCache, lazyImageRotationAnimation: LazyImageRotationAnimation): bool {.base, discardable.} =
-        let image: Image = lazyImageRotationAnimation.animationInterfaceFactoryInterface.getImage()
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = lazyImageRotationAnimation.animationInterfaceFactoryInterface.getImage()
         if this.loadImage(image):
             lazyImageRotationAnimation.setRealAnimation()
             return true
         return false
 
 method loadNextImage*(this: ImageCache) {.base.} =
-        var image: Image = nil
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = nil
         block:
             if this.loadList.size() == 0:
                 return
-            image = Image(JObject(this.loadList.removeAt(0)))
+            image = JQ_javax_microedition_lcdui_ImageModule.Image(JObject(this.loadList.removeAt(0)))
         this.loadImage(image)
 
-method loadImage*(this: ImageCache, image: Image): bool {.base, discardable.} =
+method loadImage*(this: ImageCache, image: JQ_javax_microedition_lcdui_ImageModule.Image): bool {.base, discardable.} =
         if image.isReady():
             return true
         else:
@@ -291,7 +298,7 @@ method loadImage*(this: ImageCache, image: Image): bool {.base, discardable.} =
                         return true
             else:
                 let key: string = image.getName()
-                let image2: Image = this.creatImage(key)
+                let image2: JQ_javax_microedition_lcdui_ImageModule.Image = this.creatImage(key)
                 if image2.isReady():
                     this.init(image, image2)
                     return true
@@ -299,18 +306,18 @@ method loadImage*(this: ImageCache, image: Image): bool {.base, discardable.} =
                     image.setImage(image2.getImage())
         return false
 
-method init*(this: ImageCache, image: Image, image2: Image) {.base.} =
+method init*(this: ImageCache, image: JQ_javax_microedition_lcdui_ImageModule.Image, image2: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         image.init(image2.getImage())
 
-method creatImage*(this: ImageCache, key: string): Image {.base, discardable.} =
+method creatImage*(this: ImageCache, key: string): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let inputStream: InputStream = this.resourceUtil.getResourceAsStream(key)
-        let image: Image = ImageFactory.getInstance().createImageFromInputStream(inputStream)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = ImageFactory.getInstance().createImageFromInputStream(inputStream)
         image.setName(key)
         return image
 
-method get*(this: ImageCache, caller: string, width: int32, height: int32): Image {.discardable.} =
+method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         var foundIndex: int32 = this.getIndexWH(width, height)
-        var image: Image = this.getFromAvailable(foundIndex, width, height)
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getFromAvailable(foundIndex, width, height)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
             this.volume = this.volume + (width *% height)
             if this.volume > 32000:
@@ -326,8 +333,8 @@ method get*(this: ImageCache, caller: string, width: int32, height: int32): Imag
                 this.listOfList[foundIndex].add(image)
         return image
 
-method getWithKey*(this: ImageCache, key: JObject): Image {.discardable.} =
-        var image: Image = this.getImage(key)
+method getWithKey*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getImage(key)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
             let inputStream: InputStream = nil
             try:
@@ -357,7 +364,7 @@ method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.} =
         this.logUtil.putF(newStringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.RUN)
         raise newJException("RuntimeException", "")
 
-method createImageFromInputStream*(this: ImageCache, key: JObject, inputStream: InputStream): Image {.discardable.} =
+method createImageFromInputStream*(this: ImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         let gdLazyResources: GDLazyResources = GDLazyResources.getInstance()
         var resourceStringArray: JArray[string] = gdLazyResources.requiredResourcesBeforeLoadingArray
         let size: int32 = resourceStringArray.length
@@ -371,13 +378,13 @@ method createImageFromInputStream*(this: ImageCache, key: JObject, inputStream: 
         let index: int32 = this.getIndex(key)
         let width: int32 = gdLazyResources.imageResourceWidthArray[index]
         let height: int32 = gdLazyResources.imageResourceHeightArray[index]
-        let image: Image = this.createImageLater(jstr(key), width, height)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.createImageLater(jstr(key), width, height)
         block:
             this.loadList.add(image)
         return image
 
-method createImageLater*(this: ImageCache, key: string, width: int32, height: int32): Image {.base, discardable.} =
-        return Image.createImageLater(key, width, height)
+method createImageLater*(this: ImageCache, key: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        return JQ_javax_microedition_lcdui_ImageModule.Image.createImageLater(key, width, height)
 
 method getAssociated*(this: ImageCache, lazyImageRotationAnimation: LazyImageRotationAnimation): BasicArrayList {.base, discardable.} =
         let list: BasicArrayList = newBasicArrayListD()
@@ -427,6 +434,11 @@ method isLazy*(this: ImageCache): bool {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckImageCache() {.used.} =
+        discard ImageCache.NULL_IMAGE_CACHE
+
+
+when defined(jClinits):
+    proc jclinitImageCache*() =
         discard ImageCache.NULL_IMAGE_CACHE
 
 

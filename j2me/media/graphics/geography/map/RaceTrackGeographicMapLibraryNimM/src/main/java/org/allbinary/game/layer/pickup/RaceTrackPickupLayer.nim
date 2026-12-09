@@ -35,10 +35,17 @@ method setDestroyed*(this: RaceTrackPickupLayer, destroyed: bool)
 
 var RaceTrackPickupLayer_NAMEValue: string
 var RaceTrackPickupLayer_NAMESet = false
+var RaceTrackPickupLayer_NAMEFailed = false
 proc NAME*(t: typedesc[RaceTrackPickupLayer]): string =
     if not RaceTrackPickupLayer_NAMESet:
         RaceTrackPickupLayer_NAMESet = true
-        RaceTrackPickupLayer_NAMEValue = "RaceTrackPickupLayer"
+        try:
+            RaceTrackPickupLayer_NAMEValue = "RaceTrackPickupLayer"
+        except JException:
+            RaceTrackPickupLayer_NAMEFailed = true
+            raise
+    elif RaceTrackPickupLayer_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackPickupLayer")
     RaceTrackPickupLayer_NAMEValue
 
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

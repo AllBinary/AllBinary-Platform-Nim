@@ -45,10 +45,17 @@ export BasicArrayListDModule
 
 var GeographicMapEventHandler_instanceValue: GeographicMapEventHandler
 var GeographicMapEventHandler_instanceSet = false
+var GeographicMapEventHandler_instanceFailed = false
 proc instance*(t: typedesc[GeographicMapEventHandler]): GeographicMapEventHandler =
     if not GeographicMapEventHandler_instanceSet:
         GeographicMapEventHandler_instanceSet = true
-        GeographicMapEventHandler_instanceValue = newGeographicMapEventHandler()
+        try:
+            GeographicMapEventHandler_instanceValue = newGeographicMapEventHandler()
+        except JException:
+            GeographicMapEventHandler_instanceFailed = true
+            raise
+    elif GeographicMapEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapEventHandler")
     GeographicMapEventHandler_instanceValue
 proc `instance=`*(t: typedesc[GeographicMapEventHandler], value: GeographicMapEventHandler) =
     GeographicMapEventHandler_instanceSet = true
@@ -98,6 +105,11 @@ method fireEvent*(this: GeographicMapEventHandler) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapEventHandler() {.used.} =
         discard GeographicMapEventHandler.getInstance()
+        discard GeographicMapEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapEventHandler*() =
         discard GeographicMapEventHandler.instance
 
 

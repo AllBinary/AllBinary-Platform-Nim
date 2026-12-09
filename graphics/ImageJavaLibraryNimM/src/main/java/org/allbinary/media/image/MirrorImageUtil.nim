@@ -44,10 +44,17 @@ export Graphics2DModule
 
 var MirrorImageUtil_instanceValue: MirrorImageUtil
 var MirrorImageUtil_instanceSet = false
+var MirrorImageUtil_instanceFailed = false
 proc instance*(t: typedesc[MirrorImageUtil]): MirrorImageUtil =
     if not MirrorImageUtil_instanceSet:
         MirrorImageUtil_instanceSet = true
-        MirrorImageUtil_instanceValue = newMirrorImageUtil()
+        try:
+            MirrorImageUtil_instanceValue = newMirrorImageUtil()
+        except JException:
+            MirrorImageUtil_instanceFailed = true
+            raise
+    elif MirrorImageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MirrorImageUtil")
     MirrorImageUtil_instanceValue
 
 
@@ -117,6 +124,11 @@ method getImages*(this: MirrorImageUtil, bufferedImage: BufferedImage, verticle:
 when defined(jStaticCheck):
     proc jStaticCheckMirrorImageUtil() {.used.} =
         discard MirrorImageUtil.getInstance()
+        discard MirrorImageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMirrorImageUtil*() =
         discard MirrorImageUtil.instance
 
 

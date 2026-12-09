@@ -67,10 +67,17 @@ export BasicArrayListDModule
 
 var WaypointBase_NULL_WAYPOINT_BASEValue: WaypointBase
 var WaypointBase_NULL_WAYPOINT_BASESet = false
+var WaypointBase_NULL_WAYPOINT_BASEFailed = false
 proc NULL_WAYPOINT_BASE*(t: typedesc[WaypointBase]): WaypointBase =
     if not WaypointBase_NULL_WAYPOINT_BASESet:
         WaypointBase_NULL_WAYPOINT_BASESet = true
-        WaypointBase_NULL_WAYPOINT_BASEValue = newWaypointBase(NoSound.getInstance())
+        try:
+            WaypointBase_NULL_WAYPOINT_BASEValue = newWaypointBase(NoSound.getInstance())
+        except JException:
+            WaypointBase_NULL_WAYPOINT_BASEFailed = true
+            raise
+    elif WaypointBase_NULL_WAYPOINT_BASEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointBase")
     WaypointBase_NULL_WAYPOINT_BASEValue
 proc `NULL_WAYPOINT_BASE=`*(t: typedesc[WaypointBase], value: WaypointBase) =
     WaypointBase_NULL_WAYPOINT_BASESet = true
@@ -127,6 +134,11 @@ method getType*(this: WaypointBase): int32 {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckWaypointBase() {.used.} =
+        discard WaypointBase.NULL_WAYPOINT_BASE
+
+
+when defined(jClinits):
+    proc jclinitWaypointBase*() =
         discard WaypointBase.NULL_WAYPOINT_BASE
 
 

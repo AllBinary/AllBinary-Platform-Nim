@@ -35,10 +35,17 @@ method toString*(this: GameStatisticsFactory): string {.discardable.}
 
 var GameStatisticsFactory_SINGLETONValue: AndroidGameStatistics
 var GameStatisticsFactory_SINGLETONSet = false
+var GameStatisticsFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[GameStatisticsFactory]): AndroidGameStatistics =
     if not GameStatisticsFactory_SINGLETONSet:
         GameStatisticsFactory_SINGLETONSet = true
-        GameStatisticsFactory_SINGLETONValue = newGameStatisticsFactory()
+        try:
+            GameStatisticsFactory_SINGLETONValue = newGameStatisticsFactory()
+        except JException:
+            GameStatisticsFactory_SINGLETONFailed = true
+            raise
+    elif GameStatisticsFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameStatisticsFactory")
     GameStatisticsFactory_SINGLETONValue
 
 
@@ -70,6 +77,11 @@ method toString*(this: GameStatisticsFactory): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameStatisticsFactory() {.used.} =
         discard GameStatisticsFactory.getInstance()
+        discard GameStatisticsFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitGameStatisticsFactory*() =
         discard GameStatisticsFactory.SINGLETON
 
 

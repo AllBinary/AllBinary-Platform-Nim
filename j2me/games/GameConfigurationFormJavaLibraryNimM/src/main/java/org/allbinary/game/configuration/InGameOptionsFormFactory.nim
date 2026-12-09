@@ -47,10 +47,17 @@ export InGameOptionsFormModule
 
 var InGameOptionsFormFactory_instanceValue: JObject
 var InGameOptionsFormFactory_instanceSet = false
+var InGameOptionsFormFactory_instanceFailed = false
 proc instance*(t: typedesc[InGameOptionsFormFactory]): JObject =
     if not InGameOptionsFormFactory_instanceSet:
         InGameOptionsFormFactory_instanceSet = true
-        InGameOptionsFormFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            InGameOptionsFormFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            InGameOptionsFormFactory_instanceFailed = true
+            raise
+    elif InGameOptionsFormFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InGameOptionsFormFactory")
     InGameOptionsFormFactory_instanceValue
 proc `instance=`*(t: typedesc[InGameOptionsFormFactory], value: JObject) =
     InGameOptionsFormFactory_instanceSet = true
@@ -91,6 +98,11 @@ method get*(this: InGameOptionsFormFactory): CommandForm {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckInGameOptionsFormFactory() {.used.} =
         discard InGameOptionsFormFactory.getInstance()
+        discard InGameOptionsFormFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInGameOptionsFormFactory*() =
         discard InGameOptionsFormFactory.instance
 
 

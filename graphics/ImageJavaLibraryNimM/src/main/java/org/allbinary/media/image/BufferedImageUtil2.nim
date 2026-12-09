@@ -21,10 +21,17 @@ export Graphics2DModule
 
 var BufferedImageUtil2_instanceValue: BufferedImageUtil2
 var BufferedImageUtil2_instanceSet = false
+var BufferedImageUtil2_instanceFailed = false
 proc instance*(t: typedesc[BufferedImageUtil2]): BufferedImageUtil2 =
     if not BufferedImageUtil2_instanceSet:
         BufferedImageUtil2_instanceSet = true
-        BufferedImageUtil2_instanceValue = newBufferedImageUtil2()
+        try:
+            BufferedImageUtil2_instanceValue = newBufferedImageUtil2()
+        except JException:
+            BufferedImageUtil2_instanceFailed = true
+            raise
+    elif BufferedImageUtil2_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BufferedImageUtil2")
     BufferedImageUtil2_instanceValue
 
 
@@ -71,6 +78,11 @@ method createSpriteImage*(this: BufferedImageUtil2, bufferedImageArray: JArray[B
 when defined(jStaticCheck):
     proc jStaticCheckBufferedImageUtil2() {.used.} =
         discard BufferedImageUtil2.getInstance()
+        discard BufferedImageUtil2.instance
+
+
+when defined(jClinits):
+    proc jclinitBufferedImageUtil2*() =
         discard BufferedImageUtil2.instance
 
 

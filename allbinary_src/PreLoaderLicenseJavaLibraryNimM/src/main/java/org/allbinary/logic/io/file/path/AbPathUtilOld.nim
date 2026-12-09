@@ -55,10 +55,17 @@ method removeNameFromPath*(this: AbPathUtilOld, categoryPath: string): AbPath {.
 
 var AbPathUtilOld_MINValue: int32
 var AbPathUtilOld_MINSet = false
+var AbPathUtilOld_MINFailed = false
 proc MIN*(t: typedesc[AbPathUtilOld]): int32 =
     if not AbPathUtilOld_MINSet:
         AbPathUtilOld_MINSet = true
-        AbPathUtilOld_MINValue = 4
+        try:
+            AbPathUtilOld_MINValue = 4
+        except JException:
+            AbPathUtilOld_MINFailed = true
+            raise
+    elif AbPathUtilOld_MINFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbPathUtilOld")
     AbPathUtilOld_MINValue
 
 import org/allbinary/logic/string/StringUtil as StringUtilModule
@@ -72,10 +79,17 @@ export LogConfigTypesModule
 
 var AbPathUtilOld_instanceValue: AbPathUtilOld
 var AbPathUtilOld_instanceSet = false
+var AbPathUtilOld_instanceFailed = false
 proc instance*(t: typedesc[AbPathUtilOld]): AbPathUtilOld =
     if not AbPathUtilOld_instanceSet:
         AbPathUtilOld_instanceSet = true
-        AbPathUtilOld_instanceValue = newAbPathUtilOld()
+        try:
+            AbPathUtilOld_instanceValue = newAbPathUtilOld()
+        except JException:
+            AbPathUtilOld_instanceFailed = true
+            raise
+    elif AbPathUtilOld_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbPathUtilOld")
     AbPathUtilOld_instanceValue
 
 
@@ -195,6 +209,11 @@ method removeNameFromPath*(this: AbPathUtilOld, categoryPath: string): AbPath {.
 when defined(jStaticCheck):
     proc jStaticCheckAbPathUtilOld() {.used.} =
         discard AbPathUtilOld.getInstance()
+        discard AbPathUtilOld.instance
+
+
+when defined(jClinits):
+    proc jclinitAbPathUtilOld*() =
         discard AbPathUtilOld.instance
 
 

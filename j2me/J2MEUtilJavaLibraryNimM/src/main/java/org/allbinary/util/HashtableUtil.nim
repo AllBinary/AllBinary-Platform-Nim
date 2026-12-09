@@ -41,10 +41,17 @@ export BasicArrayListSModule
 
 var HashtableUtil_instanceValue: HashtableUtil
 var HashtableUtil_instanceSet = false
+var HashtableUtil_instanceFailed = false
 proc instance*(t: typedesc[HashtableUtil]): HashtableUtil =
     if not HashtableUtil_instanceSet:
         HashtableUtil_instanceSet = true
-        HashtableUtil_instanceValue = newHashtableUtil()
+        try:
+            HashtableUtil_instanceValue = newHashtableUtil()
+        except JException:
+            HashtableUtil_instanceFailed = true
+            raise
+    elif HashtableUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HashtableUtil")
     HashtableUtil_instanceValue
 
 
@@ -93,6 +100,11 @@ method getKeysAsList*(this: HashtableUtil, hashtable: ABHashtable): BasicArrayLi
 when defined(jStaticCheck):
     proc jStaticCheckHashtableUtil() {.used.} =
         discard HashtableUtil.getInstance()
+        discard HashtableUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitHashtableUtil*() =
         discard HashtableUtil.instance
 
 

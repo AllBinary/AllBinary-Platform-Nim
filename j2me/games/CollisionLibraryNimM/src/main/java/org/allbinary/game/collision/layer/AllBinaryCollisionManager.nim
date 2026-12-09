@@ -38,10 +38,17 @@ export CollidableCompositeLayerModule
 
 var AllBinaryCollisionManager_allBinaryCollisionManagerValue: AllBinaryCollisionManager
 var AllBinaryCollisionManager_allBinaryCollisionManagerSet = false
+var AllBinaryCollisionManager_allBinaryCollisionManagerFailed = false
 proc allBinaryCollisionManager*(t: typedesc[AllBinaryCollisionManager]): AllBinaryCollisionManager =
     if not AllBinaryCollisionManager_allBinaryCollisionManagerSet:
         AllBinaryCollisionManager_allBinaryCollisionManagerSet = true
-        AllBinaryCollisionManager_allBinaryCollisionManagerValue = newAllBinaryCollisionManager()
+        try:
+            AllBinaryCollisionManager_allBinaryCollisionManagerValue = newAllBinaryCollisionManager()
+        except JException:
+            AllBinaryCollisionManager_allBinaryCollisionManagerFailed = true
+            raise
+    elif AllBinaryCollisionManager_allBinaryCollisionManagerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryCollisionManager")
     AllBinaryCollisionManager_allBinaryCollisionManagerValue
 proc `allBinaryCollisionManager=`*(t: typedesc[AllBinaryCollisionManager], value: AllBinaryCollisionManager) =
     AllBinaryCollisionManager_allBinaryCollisionManagerSet = true
@@ -79,6 +86,11 @@ method collide*(this: AllBinaryCollisionManager, layerManager: LayerManager, col
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryCollisionManager() {.used.} =
         discard AllBinaryCollisionManager.getInstance()
+        discard AllBinaryCollisionManager.allBinaryCollisionManager
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryCollisionManager*() =
         discard AllBinaryCollisionManager.allBinaryCollisionManager
 
 

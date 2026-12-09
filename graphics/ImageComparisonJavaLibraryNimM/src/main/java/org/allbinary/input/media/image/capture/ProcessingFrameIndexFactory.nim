@@ -27,10 +27,17 @@ proc next*(t: typedesc[ProcessingFrameIndexFactory]): int64 {.discardable.}
 
 var ProcessingFrameIndexFactory_currentFrameValue: int64
 var ProcessingFrameIndexFactory_currentFrameSet = false
+var ProcessingFrameIndexFactory_currentFrameFailed = false
 proc currentFrame*(t: typedesc[ProcessingFrameIndexFactory]): int64 =
     if not ProcessingFrameIndexFactory_currentFrameSet:
         ProcessingFrameIndexFactory_currentFrameSet = true
-        ProcessingFrameIndexFactory_currentFrameValue = 0'i64
+        try:
+            ProcessingFrameIndexFactory_currentFrameValue = 0'i64
+        except JException:
+            ProcessingFrameIndexFactory_currentFrameFailed = true
+            raise
+    elif ProcessingFrameIndexFactory_currentFrameFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ProcessingFrameIndexFactory")
     ProcessingFrameIndexFactory_currentFrameValue
 proc `currentFrame=`*(t: typedesc[ProcessingFrameIndexFactory], value: int64) =
     ProcessingFrameIndexFactory_currentFrameSet = true

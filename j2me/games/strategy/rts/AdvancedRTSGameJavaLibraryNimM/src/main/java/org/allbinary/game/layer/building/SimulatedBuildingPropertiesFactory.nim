@@ -50,10 +50,17 @@ export StdUtilModule
 
 var SimulatedBuildingPropertiesFactory_instanceCValue: SimulatedBuildingPropertiesFactory
 var SimulatedBuildingPropertiesFactory_instanceCSet = false
+var SimulatedBuildingPropertiesFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[SimulatedBuildingPropertiesFactory]): SimulatedBuildingPropertiesFactory =
     if not SimulatedBuildingPropertiesFactory_instanceCSet:
         SimulatedBuildingPropertiesFactory_instanceCSet = true
-        SimulatedBuildingPropertiesFactory_instanceCValue = newSimulatedBuildingPropertiesFactory()
+        try:
+            SimulatedBuildingPropertiesFactory_instanceCValue = newSimulatedBuildingPropertiesFactory()
+        except JException:
+            SimulatedBuildingPropertiesFactory_instanceCFailed = true
+            raise
+    elif SimulatedBuildingPropertiesFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SimulatedBuildingPropertiesFactory")
     SimulatedBuildingPropertiesFactory_instanceCValue
 
 
@@ -87,6 +94,11 @@ method getTrackingEvent*(this: SimulatedBuildingPropertiesFactory, buildingLayer
 when defined(jStaticCheck):
     proc jStaticCheckSimulatedBuildingPropertiesFactory() {.used.} =
         discard SimulatedBuildingPropertiesFactory.getInstance()
+        discard SimulatedBuildingPropertiesFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitSimulatedBuildingPropertiesFactory*() =
         discard SimulatedBuildingPropertiesFactory.instanceC
 
 

@@ -36,10 +36,17 @@ export TechEventListenerInterfaceModule
 
 var TechEventHandler_eventHandlerValue: TechEventHandler
 var TechEventHandler_eventHandlerSet = false
+var TechEventHandler_eventHandlerFailed = false
 proc eventHandler*(t: typedesc[TechEventHandler]): TechEventHandler =
     if not TechEventHandler_eventHandlerSet:
         TechEventHandler_eventHandlerSet = true
-        TechEventHandler_eventHandlerValue = newTechEventHandler()
+        try:
+            TechEventHandler_eventHandlerValue = newTechEventHandler()
+        except JException:
+            TechEventHandler_eventHandlerFailed = true
+            raise
+    elif TechEventHandler_eventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TechEventHandler")
     TechEventHandler_eventHandlerValue
 
 
@@ -62,6 +69,11 @@ method process*(this: TechEventHandler, eventObject: AllBinaryEventObject, event
 when defined(jStaticCheck):
     proc jStaticCheckTechEventHandler() {.used.} =
         discard TechEventHandler.getInstance()
+        discard TechEventHandler.eventHandler
+
+
+when defined(jClinits):
+    proc jclinitTechEventHandler*() =
         discard TechEventHandler.eventHandler
 
 

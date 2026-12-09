@@ -40,10 +40,17 @@ method onEvent*(this: VirtualKeyboardAPI1, eventObject: AllBinaryEventObject)
 
 var VirtualKeyboardAPI1_MIN_APIValue: int32
 var VirtualKeyboardAPI1_MIN_APISet = false
+var VirtualKeyboardAPI1_MIN_APIFailed = false
 proc MIN_API*(t: typedesc[VirtualKeyboardAPI1]): int32 =
     if not VirtualKeyboardAPI1_MIN_APISet:
         VirtualKeyboardAPI1_MIN_APISet = true
-        VirtualKeyboardAPI1_MIN_APIValue = 1
+        try:
+            VirtualKeyboardAPI1_MIN_APIValue = 1
+        except JException:
+            VirtualKeyboardAPI1_MIN_APIFailed = true
+            raise
+    elif VirtualKeyboardAPI1_MIN_APIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboardAPI1")
     VirtualKeyboardAPI1_MIN_APIValue
 proc `MIN_API=`*(t: typedesc[VirtualKeyboardAPI1], value: int32) =
     VirtualKeyboardAPI1_MIN_APISet = true
@@ -51,10 +58,17 @@ proc `MIN_API=`*(t: typedesc[VirtualKeyboardAPI1], value: int32) =
 
 var VirtualKeyboardAPI1_MAX_APIValue: int32
 var VirtualKeyboardAPI1_MAX_APISet = false
+var VirtualKeyboardAPI1_MAX_APIFailed = false
 proc MAX_API*(t: typedesc[VirtualKeyboardAPI1]): int32 =
     if not VirtualKeyboardAPI1_MAX_APISet:
         VirtualKeyboardAPI1_MAX_APISet = true
-        VirtualKeyboardAPI1_MAX_APIValue = 2
+        try:
+            VirtualKeyboardAPI1_MAX_APIValue = 2
+        except JException:
+            VirtualKeyboardAPI1_MAX_APIFailed = true
+            raise
+    elif VirtualKeyboardAPI1_MAX_APIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboardAPI1")
     VirtualKeyboardAPI1_MAX_APIValue
 proc `MAX_API=`*(t: typedesc[VirtualKeyboardAPI1], value: int32) =
     VirtualKeyboardAPI1_MAX_APISet = true

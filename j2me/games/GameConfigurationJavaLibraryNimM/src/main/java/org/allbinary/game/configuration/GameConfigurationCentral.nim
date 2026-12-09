@@ -75,10 +75,17 @@ export BasicArrayListModule
 
 var GameConfigurationCentral_SINGLETONValue: JObject
 var GameConfigurationCentral_SINGLETONSet = false
+var GameConfigurationCentral_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[GameConfigurationCentral]): JObject =
     if not GameConfigurationCentral_SINGLETONSet:
         GameConfigurationCentral_SINGLETONSet = true
-        GameConfigurationCentral_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameConfigurationCentral_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameConfigurationCentral_SINGLETONFailed = true
+            raise
+    elif GameConfigurationCentral_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfigurationCentral")
     GameConfigurationCentral_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[GameConfigurationCentral], value: JObject) =
     GameConfigurationCentral_SINGLETONSet = true
@@ -220,6 +227,11 @@ method toString*(this: GameConfigurationCentral): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameConfigurationCentral() {.used.} =
         discard GameConfigurationCentral.getInstance()
+        discard GameConfigurationCentral.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitGameConfigurationCentral*() =
         discard GameConfigurationCentral.SINGLETON
 
 

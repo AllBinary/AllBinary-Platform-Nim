@@ -54,10 +54,17 @@ export GraphicItemInterfaceModule
 
 var GraphicItemFactory_instanceValue: GraphicItemFactory
 var GraphicItemFactory_instanceSet = false
+var GraphicItemFactory_instanceFailed = false
 proc instance*(t: typedesc[GraphicItemFactory]): GraphicItemFactory =
     if not GraphicItemFactory_instanceSet:
         GraphicItemFactory_instanceSet = true
-        GraphicItemFactory_instanceValue = newGraphicItemFactory()
+        try:
+            GraphicItemFactory_instanceValue = newGraphicItemFactory()
+        except JException:
+            GraphicItemFactory_instanceFailed = true
+            raise
+    elif GraphicItemFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GraphicItemFactory")
     GraphicItemFactory_instanceValue
 
 
@@ -101,6 +108,11 @@ method getInstance*(this: GraphicItemFactory, graphicItemNodeList: BasicArrayLis
 when defined(jStaticCheck):
     proc jStaticCheckGraphicItemFactory() {.used.} =
         discard GraphicItemFactory.getInstance()
+        discard GraphicItemFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGraphicItemFactory*() =
         discard GraphicItemFactory.instance
 
 

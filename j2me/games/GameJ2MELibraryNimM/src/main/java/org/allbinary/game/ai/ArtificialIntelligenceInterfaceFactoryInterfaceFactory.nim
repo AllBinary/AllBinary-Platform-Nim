@@ -45,10 +45,17 @@ export BasicAIModule
 
 var ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue: ArtificialIntelligenceInterfaceFactoryInterfaceFactory
 var ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet = false
+var ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[ArtificialIntelligenceInterfaceFactoryInterfaceFactory]): ArtificialIntelligenceInterfaceFactoryInterfaceFactory =
     if not ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet:
         ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet = true
-        ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue = newArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+        try:
+            ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue = newArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+        except JException:
+            ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONFailed = true
+            raise
+    elif ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ArtificialIntelligenceInterfaceFactoryInterfaceFactory")
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[ArtificialIntelligenceInterfaceFactoryInterfaceFactory], value: ArtificialIntelligenceInterfaceFactoryInterfaceFactory) =
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory_SINGLETONSet = true
@@ -85,6 +92,11 @@ method add*(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory, artifi
 when defined(jStaticCheck):
     proc jStaticCheckArtificialIntelligenceInterfaceFactoryInterfaceFactory() {.used.} =
         discard ArtificialIntelligenceInterfaceFactoryInterfaceFactory.getInstance()
+        discard ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitArtificialIntelligenceInterfaceFactoryInterfaceFactory*() =
         discard ArtificialIntelligenceInterfaceFactoryInterfaceFactory.SINGLETON
 
 

@@ -24,10 +24,17 @@ export BasicArrayListDModule
 
 var AnalogLocationInputFactory_instanceValue: AnalogLocationInputFactory
 var AnalogLocationInputFactory_instanceSet = false
+var AnalogLocationInputFactory_instanceFailed = false
 proc instance*(t: typedesc[AnalogLocationInputFactory]): AnalogLocationInputFactory =
     if not AnalogLocationInputFactory_instanceSet:
         AnalogLocationInputFactory_instanceSet = true
-        AnalogLocationInputFactory_instanceValue = newAnalogLocationInputFactory()
+        try:
+            AnalogLocationInputFactory_instanceValue = newAnalogLocationInputFactory()
+        except JException:
+            AnalogLocationInputFactory_instanceFailed = true
+            raise
+    elif AnalogLocationInputFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnalogLocationInputFactory")
     AnalogLocationInputFactory_instanceValue
 
 
@@ -64,6 +71,11 @@ method getList*(this: AnalogLocationInputFactory): BasicArrayList {.base, discar
 when defined(jStaticCheck):
     proc jStaticCheckAnalogLocationInputFactory() {.used.} =
         discard AnalogLocationInputFactory.getInstance()
+        discard AnalogLocationInputFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAnalogLocationInputFactory*() =
         discard AnalogLocationInputFactory.instance
 
 

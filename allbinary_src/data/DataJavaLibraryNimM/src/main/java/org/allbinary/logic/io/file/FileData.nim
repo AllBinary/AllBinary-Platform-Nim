@@ -44,10 +44,17 @@ proc getInstance*(t: typedesc[FileData]): FileData {.discardable.}
 
 var FileData_instanceValue: FileData
 var FileData_instanceSet = false
+var FileData_instanceFailed = false
 proc instance*(t: typedesc[FileData]): FileData =
     if not FileData_instanceSet:
         FileData_instanceSet = true
-        FileData_instanceValue = newFileData()
+        try:
+            FileData_instanceValue = newFileData()
+        except JException:
+            FileData_instanceFailed = true
+            raise
+    elif FileData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileData")
     FileData_instanceValue
 
 
@@ -85,6 +92,11 @@ proc newFileData*(): FileData =
 when defined(jStaticCheck):
     proc jStaticCheckFileData() {.used.} =
         discard FileData.getInstance()
+        discard FileData.instance
+
+
+when defined(jClinits):
+    proc jclinitFileData*() =
         discard FileData.instance
 
 

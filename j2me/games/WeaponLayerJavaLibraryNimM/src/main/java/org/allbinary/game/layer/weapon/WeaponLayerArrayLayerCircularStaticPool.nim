@@ -39,10 +39,17 @@ method getInstanceArray*(this: WeaponLayerArrayLayerCircularStaticPool, size: in
 
 var WeaponLayerArrayLayerCircularStaticPool_instanceValue: WeaponLayerArrayLayerCircularStaticPool
 var WeaponLayerArrayLayerCircularStaticPool_instanceSet = false
+var WeaponLayerArrayLayerCircularStaticPool_instanceFailed = false
 proc instance*(t: typedesc[WeaponLayerArrayLayerCircularStaticPool]): WeaponLayerArrayLayerCircularStaticPool =
     if not WeaponLayerArrayLayerCircularStaticPool_instanceSet:
         WeaponLayerArrayLayerCircularStaticPool_instanceSet = true
-        WeaponLayerArrayLayerCircularStaticPool_instanceValue = newWeaponLayerArrayLayerCircularStaticPool()
+        try:
+            WeaponLayerArrayLayerCircularStaticPool_instanceValue = newWeaponLayerArrayLayerCircularStaticPool()
+        except JException:
+            WeaponLayerArrayLayerCircularStaticPool_instanceFailed = true
+            raise
+    elif WeaponLayerArrayLayerCircularStaticPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeaponLayerArrayLayerCircularStaticPool")
     WeaponLayerArrayLayerCircularStaticPool_instanceValue
 
 
@@ -94,6 +101,11 @@ method getInstanceArray*(this: WeaponLayerArrayLayerCircularStaticPool, size: in
 when defined(jStaticCheck):
     proc jStaticCheckWeaponLayerArrayLayerCircularStaticPool() {.used.} =
         discard WeaponLayerArrayLayerCircularStaticPool.getInstance()
+        discard WeaponLayerArrayLayerCircularStaticPool.instance
+
+
+when defined(jClinits):
+    proc jclinitWeaponLayerArrayLayerCircularStaticPool*() =
         discard WeaponLayerArrayLayerCircularStaticPool.instance
 
 

@@ -18,258 +18,482 @@ proc newraw*(): raw
 
 var raw_aboutValue: int32
 var raw_aboutSet = false
+var raw_aboutFailed = false
 proc about*(t: typedesc[raw]): int32 =
     if not raw_aboutSet:
         raw_aboutSet = true
-        raw_aboutValue = 0x7f030000
+        try:
+            raw_aboutValue = 0x7f030000
+        except JException:
+            raw_aboutFailed = true
+            raise
+    elif raw_aboutFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_aboutValue
 
 var raw_privacy_policyValue: int32
 var raw_privacy_policySet = false
+var raw_privacy_policyFailed = false
 proc privacy_policy*(t: typedesc[raw]): int32 =
     if not raw_privacy_policySet:
         raw_privacy_policySet = true
-        raw_privacy_policyValue = 0x7f030001
+        try:
+            raw_privacy_policyValue = 0x7f030001
+        except JException:
+            raw_privacy_policyFailed = true
+            raise
+    elif raw_privacy_policyFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_privacy_policyValue
 
 var raw_errorValue: int32
 var raw_errorSet = false
+var raw_errorFailed = false
 proc error*(t: typedesc[raw]): int32 =
     if not raw_errorSet:
         raw_errorSet = true
-        raw_errorValue = 0x7f040000
+        try:
+            raw_errorValue = 0x7f040000
+        except JException:
+            raw_errorFailed = true
+            raise
+    elif raw_errorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_errorValue
 
 var raw_licenseinitdataValue: int32
 var raw_licenseinitdataSet = false
+var raw_licenseinitdataFailed = false
 proc licenseinitdata*(t: typedesc[raw]): int32 =
     if not raw_licenseinitdataSet:
         raw_licenseinitdataSet = true
-        raw_licenseinitdataValue = 0x7f040001
+        try:
+            raw_licenseinitdataValue = 0x7f040001
+        except JException:
+            raw_licenseinitdataFailed = true
+            raise
+    elif raw_licenseinitdataFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_licenseinitdataValue
 
 var raw_partnerValue: int32
 var raw_partnerSet = false
+var raw_partnerFailed = false
 proc partner*(t: typedesc[raw]): int32 =
     if not raw_partnerSet:
         raw_partnerSet = true
-        raw_partnerValue = 0x7f040002
+        try:
+            raw_partnerValue = 0x7f040002
+        except JException:
+            raw_partnerFailed = true
+            raise
+    elif raw_partnerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_partnerValue
 
 var raw_selectValue: int32
 var raw_selectSet = false
+var raw_selectFailed = false
 proc select*(t: typedesc[raw]): int32 =
     if not raw_selectSet:
         raw_selectSet = true
-        raw_selectValue = 0x7f040003
+        try:
+            raw_selectValue = 0x7f040003
+        except JException:
+            raw_selectFailed = true
+            raise
+    elif raw_selectFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_selectValue
 
 var raw_testValue: int32
 var raw_testSet = false
+var raw_testFailed = false
 proc test*(t: typedesc[raw]): int32 =
     if not raw_testSet:
         raw_testSet = true
-        raw_testValue = 0x7f040004
+        try:
+            raw_testValue = 0x7f040004
+        except JException:
+            raw_testFailed = true
+            raise
+    elif raw_testFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_testValue
 
 var raw_testgamedemo_wait_256_by_256Value: int32
 var raw_testgamedemo_wait_256_by_256Set = false
+var raw_testgamedemo_wait_256_by_256Failed = false
 proc testgamedemo_wait_256_by_256*(t: typedesc[raw]): int32 =
     if not raw_testgamedemo_wait_256_by_256Set:
         raw_testgamedemo_wait_256_by_256Set = true
-        raw_testgamedemo_wait_256_by_256Value = 0x7f040005
+        try:
+            raw_testgamedemo_wait_256_by_256Value = 0x7f040005
+        except JException:
+            raw_testgamedemo_wait_256_by_256Failed = true
+            raise
+    elif raw_testgamedemo_wait_256_by_256Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_testgamedemo_wait_256_by_256Value
 
 var raw_touch_button_128_by_128Value: int32
 var raw_touch_button_128_by_128Set = false
+var raw_touch_button_128_by_128Failed = false
 proc touch_button_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_128_by_128Set:
         raw_touch_button_128_by_128Set = true
-        raw_touch_button_128_by_128Value = 0x7f040026
+        try:
+            raw_touch_button_128_by_128Value = 0x7f040026
+        except JException:
+            raw_touch_button_128_by_128Failed = true
+            raise
+    elif raw_touch_button_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_128_by_128Value
 
 var raw_touch_button_64_by_64Value: int32
 var raw_touch_button_64_by_64Set = false
+var raw_touch_button_64_by_64Failed = false
 proc touch_button_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_64_by_64Set:
         raw_touch_button_64_by_64Set = true
-        raw_touch_button_64_by_64Value = 0x7f040027
+        try:
+            raw_touch_button_64_by_64Value = 0x7f040027
+        except JException:
+            raw_touch_button_64_by_64Failed = true
+            raise
+    elif raw_touch_button_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_64_by_64Value
 
 var raw_touch_button_down_arrow_128_by_128Value: int32
 var raw_touch_button_down_arrow_128_by_128Set = false
+var raw_touch_button_down_arrow_128_by_128Failed = false
 proc touch_button_down_arrow_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_down_arrow_128_by_128Set:
         raw_touch_button_down_arrow_128_by_128Set = true
-        raw_touch_button_down_arrow_128_by_128Value = 0x7f04002a
+        try:
+            raw_touch_button_down_arrow_128_by_128Value = 0x7f04002a
+        except JException:
+            raw_touch_button_down_arrow_128_by_128Failed = true
+            raise
+    elif raw_touch_button_down_arrow_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_down_arrow_128_by_128Value
 
 var raw_touch_button_down_arrow_64_by_64Value: int32
 var raw_touch_button_down_arrow_64_by_64Set = false
+var raw_touch_button_down_arrow_64_by_64Failed = false
 proc touch_button_down_arrow_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_down_arrow_64_by_64Set:
         raw_touch_button_down_arrow_64_by_64Set = true
-        raw_touch_button_down_arrow_64_by_64Value = 0x7f04002b
+        try:
+            raw_touch_button_down_arrow_64_by_64Value = 0x7f04002b
+        except JException:
+            raw_touch_button_down_arrow_64_by_64Failed = true
+            raise
+    elif raw_touch_button_down_arrow_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_down_arrow_64_by_64Value
 
 var raw_touch_button_generic_action_128_by_128Value: int32
 var raw_touch_button_generic_action_128_by_128Set = false
+var raw_touch_button_generic_action_128_by_128Failed = false
 proc touch_button_generic_action_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_generic_action_128_by_128Set:
         raw_touch_button_generic_action_128_by_128Set = true
-        raw_touch_button_generic_action_128_by_128Value = 0x7f04002c
+        try:
+            raw_touch_button_generic_action_128_by_128Value = 0x7f04002c
+        except JException:
+            raw_touch_button_generic_action_128_by_128Failed = true
+            raise
+    elif raw_touch_button_generic_action_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_generic_action_128_by_128Value
 
 var raw_touch_button_generic_action_64_by_64Value: int32
 var raw_touch_button_generic_action_64_by_64Set = false
+var raw_touch_button_generic_action_64_by_64Failed = false
 proc touch_button_generic_action_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_generic_action_64_by_64Set:
         raw_touch_button_generic_action_64_by_64Set = true
-        raw_touch_button_generic_action_64_by_64Value = 0x7f04002d
+        try:
+            raw_touch_button_generic_action_64_by_64Value = 0x7f04002d
+        except JException:
+            raw_touch_button_generic_action_64_by_64Failed = true
+            raise
+    elif raw_touch_button_generic_action_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_generic_action_64_by_64Value
 
 var raw_touch_button_start_128_by_128Value: int32
 var raw_touch_button_start_128_by_128Set = false
+var raw_touch_button_start_128_by_128Failed = false
 proc touch_button_start_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_start_128_by_128Set:
         raw_touch_button_start_128_by_128Set = true
-        raw_touch_button_start_128_by_128Value = 0x7f040038
+        try:
+            raw_touch_button_start_128_by_128Value = 0x7f040038
+        except JException:
+            raw_touch_button_start_128_by_128Failed = true
+            raise
+    elif raw_touch_button_start_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_start_128_by_128Value
 
 var raw_touch_button_start_64_by_64Value: int32
 var raw_touch_button_start_64_by_64Set = false
+var raw_touch_button_start_64_by_64Failed = false
 proc touch_button_start_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_start_64_by_64Set:
         raw_touch_button_start_64_by_64Set = true
-        raw_touch_button_start_64_by_64Value = 0x7f040039
+        try:
+            raw_touch_button_start_64_by_64Value = 0x7f040039
+        except JException:
+            raw_touch_button_start_64_by_64Failed = true
+            raise
+    elif raw_touch_button_start_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_start_64_by_64Value
 
 var raw_touch_button_strafe_left_arrow_128_by_128Value: int32
 var raw_touch_button_strafe_left_arrow_128_by_128Set = false
+var raw_touch_button_strafe_left_arrow_128_by_128Failed = false
 proc touch_button_strafe_left_arrow_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_strafe_left_arrow_128_by_128Set:
         raw_touch_button_strafe_left_arrow_128_by_128Set = true
-        raw_touch_button_strafe_left_arrow_128_by_128Value = 0x7f04003a
+        try:
+            raw_touch_button_strafe_left_arrow_128_by_128Value = 0x7f04003a
+        except JException:
+            raw_touch_button_strafe_left_arrow_128_by_128Failed = true
+            raise
+    elif raw_touch_button_strafe_left_arrow_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_strafe_left_arrow_128_by_128Value
 
 var raw_touch_button_strafe_left_arrow_64_by_64Value: int32
 var raw_touch_button_strafe_left_arrow_64_by_64Set = false
+var raw_touch_button_strafe_left_arrow_64_by_64Failed = false
 proc touch_button_strafe_left_arrow_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_strafe_left_arrow_64_by_64Set:
         raw_touch_button_strafe_left_arrow_64_by_64Set = true
-        raw_touch_button_strafe_left_arrow_64_by_64Value = 0x7f04003b
+        try:
+            raw_touch_button_strafe_left_arrow_64_by_64Value = 0x7f04003b
+        except JException:
+            raw_touch_button_strafe_left_arrow_64_by_64Failed = true
+            raise
+    elif raw_touch_button_strafe_left_arrow_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_strafe_left_arrow_64_by_64Value
 
 var raw_touch_button_strafe_right_arrow_128_by_128Value: int32
 var raw_touch_button_strafe_right_arrow_128_by_128Set = false
+var raw_touch_button_strafe_right_arrow_128_by_128Failed = false
 proc touch_button_strafe_right_arrow_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_strafe_right_arrow_128_by_128Set:
         raw_touch_button_strafe_right_arrow_128_by_128Set = true
-        raw_touch_button_strafe_right_arrow_128_by_128Value = 0x7f04003c
+        try:
+            raw_touch_button_strafe_right_arrow_128_by_128Value = 0x7f04003c
+        except JException:
+            raw_touch_button_strafe_right_arrow_128_by_128Failed = true
+            raise
+    elif raw_touch_button_strafe_right_arrow_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_strafe_right_arrow_128_by_128Value
 
 var raw_touch_button_strafe_right_arrow_64_by_64Value: int32
 var raw_touch_button_strafe_right_arrow_64_by_64Set = false
+var raw_touch_button_strafe_right_arrow_64_by_64Failed = false
 proc touch_button_strafe_right_arrow_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_strafe_right_arrow_64_by_64Set:
         raw_touch_button_strafe_right_arrow_64_by_64Set = true
-        raw_touch_button_strafe_right_arrow_64_by_64Value = 0x7f04003d
+        try:
+            raw_touch_button_strafe_right_arrow_64_by_64Value = 0x7f04003d
+        except JException:
+            raw_touch_button_strafe_right_arrow_64_by_64Failed = true
+            raise
+    elif raw_touch_button_strafe_right_arrow_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_strafe_right_arrow_64_by_64Value
 
 var raw_touch_button_turn_left_arrow_128_by_128Value: int32
 var raw_touch_button_turn_left_arrow_128_by_128Set = false
+var raw_touch_button_turn_left_arrow_128_by_128Failed = false
 proc touch_button_turn_left_arrow_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_turn_left_arrow_128_by_128Set:
         raw_touch_button_turn_left_arrow_128_by_128Set = true
-        raw_touch_button_turn_left_arrow_128_by_128Value = 0x7f04003e
+        try:
+            raw_touch_button_turn_left_arrow_128_by_128Value = 0x7f04003e
+        except JException:
+            raw_touch_button_turn_left_arrow_128_by_128Failed = true
+            raise
+    elif raw_touch_button_turn_left_arrow_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_turn_left_arrow_128_by_128Value
 
 var raw_touch_button_turn_left_arrow_64_by_64Value: int32
 var raw_touch_button_turn_left_arrow_64_by_64Set = false
+var raw_touch_button_turn_left_arrow_64_by_64Failed = false
 proc touch_button_turn_left_arrow_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_turn_left_arrow_64_by_64Set:
         raw_touch_button_turn_left_arrow_64_by_64Set = true
-        raw_touch_button_turn_left_arrow_64_by_64Value = 0x7f04003f
+        try:
+            raw_touch_button_turn_left_arrow_64_by_64Value = 0x7f04003f
+        except JException:
+            raw_touch_button_turn_left_arrow_64_by_64Failed = true
+            raise
+    elif raw_touch_button_turn_left_arrow_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_turn_left_arrow_64_by_64Value
 
 var raw_touch_button_turn_right_arrow_128_by_128Value: int32
 var raw_touch_button_turn_right_arrow_128_by_128Set = false
+var raw_touch_button_turn_right_arrow_128_by_128Failed = false
 proc touch_button_turn_right_arrow_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_turn_right_arrow_128_by_128Set:
         raw_touch_button_turn_right_arrow_128_by_128Set = true
-        raw_touch_button_turn_right_arrow_128_by_128Value = 0x7f040040
+        try:
+            raw_touch_button_turn_right_arrow_128_by_128Value = 0x7f040040
+        except JException:
+            raw_touch_button_turn_right_arrow_128_by_128Failed = true
+            raise
+    elif raw_touch_button_turn_right_arrow_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_turn_right_arrow_128_by_128Value
 
 var raw_touch_button_turn_right_arrow_64_by_64Value: int32
 var raw_touch_button_turn_right_arrow_64_by_64Set = false
+var raw_touch_button_turn_right_arrow_64_by_64Failed = false
 proc touch_button_turn_right_arrow_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_turn_right_arrow_64_by_64Set:
         raw_touch_button_turn_right_arrow_64_by_64Set = true
-        raw_touch_button_turn_right_arrow_64_by_64Value = 0x7f040041
+        try:
+            raw_touch_button_turn_right_arrow_64_by_64Value = 0x7f040041
+        except JException:
+            raw_touch_button_turn_right_arrow_64_by_64Failed = true
+            raise
+    elif raw_touch_button_turn_right_arrow_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_turn_right_arrow_64_by_64Value
 
 var raw_touch_button_up_arrow_128_by_128Value: int32
 var raw_touch_button_up_arrow_128_by_128Set = false
+var raw_touch_button_up_arrow_128_by_128Failed = false
 proc touch_button_up_arrow_128_by_128*(t: typedesc[raw]): int32 =
     if not raw_touch_button_up_arrow_128_by_128Set:
         raw_touch_button_up_arrow_128_by_128Set = true
-        raw_touch_button_up_arrow_128_by_128Value = 0x7f040042
+        try:
+            raw_touch_button_up_arrow_128_by_128Value = 0x7f040042
+        except JException:
+            raw_touch_button_up_arrow_128_by_128Failed = true
+            raise
+    elif raw_touch_button_up_arrow_128_by_128Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_up_arrow_128_by_128Value
 
 var raw_touch_button_up_arrow_64_by_64Value: int32
 var raw_touch_button_up_arrow_64_by_64Set = false
+var raw_touch_button_up_arrow_64_by_64Failed = false
 proc touch_button_up_arrow_64_by_64*(t: typedesc[raw]): int32 =
     if not raw_touch_button_up_arrow_64_by_64Set:
         raw_touch_button_up_arrow_64_by_64Set = true
-        raw_touch_button_up_arrow_64_by_64Value = 0x7f040043
+        try:
+            raw_touch_button_up_arrow_64_by_64Value = 0x7f040043
+        except JException:
+            raw_touch_button_up_arrow_64_by_64Failed = true
+            raise
+    elif raw_touch_button_up_arrow_64_by_64Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_touch_button_up_arrow_64_by_64Value
 
 var raw_ouya_aValue: int32
 var raw_ouya_aSet = false
+var raw_ouya_aFailed = false
 proc ouya_a*(t: typedesc[raw]): int32 =
     if not raw_ouya_aSet:
         raw_ouya_aSet = true
-        raw_ouya_aValue = 0x7f040012
+        try:
+            raw_ouya_aValue = 0x7f040012
+        except JException:
+            raw_ouya_aFailed = true
+            raise
+    elif raw_ouya_aFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_ouya_aValue
 
 var raw_ouya_oValue: int32
 var raw_ouya_oSet = false
+var raw_ouya_oFailed = false
 proc ouya_o*(t: typedesc[raw]): int32 =
     if not raw_ouya_oSet:
         raw_ouya_oSet = true
-        raw_ouya_oValue = 0x7f040014
+        try:
+            raw_ouya_oValue = 0x7f040014
+        except JException:
+            raw_ouya_oFailed = true
+            raise
+    elif raw_ouya_oFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_ouya_oValue
 
 var raw_ouya_uValue: int32
 var raw_ouya_uSet = false
+var raw_ouya_uFailed = false
 proc ouya_u*(t: typedesc[raw]): int32 =
     if not raw_ouya_uSet:
         raw_ouya_uSet = true
-        raw_ouya_uValue = 0x7f040015
+        try:
+            raw_ouya_uValue = 0x7f040015
+        except JException:
+            raw_ouya_uFailed = true
+            raise
+    elif raw_ouya_uFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_ouya_uValue
 
 var raw_ouya_yValue: int32
 var raw_ouya_ySet = false
+var raw_ouya_yFailed = false
 proc ouya_y*(t: typedesc[raw]): int32 =
     if not raw_ouya_ySet:
         raw_ouya_ySet = true
-        raw_ouya_yValue = 0x7f040016
+        try:
+            raw_ouya_yValue = 0x7f040016
+        except JException:
+            raw_ouya_yFailed = true
+            raise
+    elif raw_ouya_yFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_ouya_yValue
 
 var raw_ouya_keyValue: int32
 var raw_ouya_keySet = false
+var raw_ouya_keyFailed = false
 proc ouya_key*(t: typedesc[raw]): int32 =
     if not raw_ouya_keySet:
         raw_ouya_keySet = true
-        raw_ouya_keyValue = 0x7f040013
+        try:
+            raw_ouya_keyValue = 0x7f040013
+        except JException:
+            raw_ouya_keyFailed = true
+            raise
+    elif raw_ouya_keyFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_ouya_keyValue
 
 var raw_google_keyValue: int32
 var raw_google_keySet = false
+var raw_google_keyFailed = false
 proc google_key*(t: typedesc[raw]): int32 =
     if not raw_google_keySet:
         raw_google_keySet = true
-        raw_google_keyValue = 0x7f040013
+        try:
+            raw_google_keyValue = 0x7f040013
+        except JException:
+            raw_google_keyFailed = true
+            raise
+    elif raw_google_keyFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class raw")
     raw_google_keyValue
 
 

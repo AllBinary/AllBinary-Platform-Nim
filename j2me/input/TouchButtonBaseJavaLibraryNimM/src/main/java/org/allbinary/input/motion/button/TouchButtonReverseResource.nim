@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonReverseResource]): TouchButtonResource 
 
 var TouchButtonReverseResource_instanceValue: TouchButtonResource
 var TouchButtonReverseResource_instanceSet = false
+var TouchButtonReverseResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonReverseResource]): TouchButtonResource =
     if not TouchButtonReverseResource_instanceSet:
         TouchButtonReverseResource_instanceSet = true
-        TouchButtonReverseResource_instanceValue = newTouchButtonReverseResource()
+        try:
+            TouchButtonReverseResource_instanceValue = newTouchButtonReverseResource()
+        except JException:
+            TouchButtonReverseResource_instanceFailed = true
+            raise
+    elif TouchButtonReverseResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonReverseResource")
     TouchButtonReverseResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonReverseResource*(): TouchButtonReverseResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonReverseResource() {.used.} =
         discard TouchButtonReverseResource.getInstance()
+        discard TouchButtonReverseResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonReverseResource*() =
         discard TouchButtonReverseResource.instance
 
 

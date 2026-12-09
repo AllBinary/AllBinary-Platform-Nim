@@ -30,10 +30,17 @@ method adjust*(this: PointsUtil, points: JArray[JArray[int32]], x: int32, y: int
 
 var PointsUtil_instanceValue: PointsUtil
 var PointsUtil_instanceSet = false
+var PointsUtil_instanceFailed = false
 proc instance*(t: typedesc[PointsUtil]): PointsUtil =
     if not PointsUtil_instanceSet:
         PointsUtil_instanceSet = true
-        PointsUtil_instanceValue = newPointsUtil()
+        try:
+            PointsUtil_instanceValue = newPointsUtil()
+        except JException:
+            PointsUtil_instanceFailed = true
+            raise
+    elif PointsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PointsUtil")
     PointsUtil_instanceValue
 
 
@@ -90,6 +97,11 @@ method adjust*(this: PointsUtil, points: JArray[JArray[int32]], x: int32, y: int
 when defined(jStaticCheck):
     proc jStaticCheckPointsUtil() {.used.} =
         discard PointsUtil.getInstance()
+        discard PointsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPointsUtil*() =
         discard PointsUtil.instance
 
 

@@ -48,10 +48,17 @@ export LicenseTypeFactoryModule
 
 var AbeNoLicense_abeNoLicenseValue: AbeNoLicense
 var AbeNoLicense_abeNoLicenseSet = false
+var AbeNoLicense_abeNoLicenseFailed = false
 proc abeNoLicense*(t: typedesc[AbeNoLicense]): AbeNoLicense =
     if not AbeNoLicense_abeNoLicenseSet:
         AbeNoLicense_abeNoLicenseSet = true
-        AbeNoLicense_abeNoLicenseValue = newAbeNoLicense()
+        try:
+            AbeNoLicense_abeNoLicenseValue = newAbeNoLicense()
+        except JException:
+            AbeNoLicense_abeNoLicenseFailed = true
+            raise
+    elif AbeNoLicense_abeNoLicenseFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbeNoLicense")
     AbeNoLicense_abeNoLicenseValue
 proc `abeNoLicense=`*(t: typedesc[AbeNoLicense], value: AbeNoLicense) =
     AbeNoLicense_abeNoLicenseSet = true
@@ -98,6 +105,11 @@ method getLicenseType*(this: AbeNoLicense): LicenseType {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAbeNoLicense() {.used.} =
         discard AbeNoLicense.getInstance()
+        discard AbeNoLicense.abeNoLicense
+
+
+when defined(jClinits):
+    proc jclinitAbeNoLicense*() =
         discard AbeNoLicense.abeNoLicense
 
 

@@ -23,8 +23,8 @@ import java/lang/Thread as ThreadModule
 export ThreadModule
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/TsUtil as TsUtilModule
 export TsUtilModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -45,10 +45,10 @@ type
 
 proc newImageCache*(): ImageCache
 proc initImageCache*(this: ImageCache)
-method get*(this: ImageCache, caller: string, width: int32, height: int32): Image {.discardable.}
-method get*(this: ImageCache, key: JObject): Image {.base, discardable.}
+method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
+method get*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.}
-method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): Image {.base, discardable.}
+method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method isLazy*(this: ImageCache): bool {.base, discardable.}
 
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -66,10 +66,17 @@ export MemoryModule
 
 var ImageCache_NULL_IMAGE_CACHEValue: ImageCache
 var ImageCache_NULL_IMAGE_CACHESet = false
+var ImageCache_NULL_IMAGE_CACHEFailed = false
 proc NULL_IMAGE_CACHE*(t: typedesc[ImageCache]): ImageCache =
     if not ImageCache_NULL_IMAGE_CACHESet:
         ImageCache_NULL_IMAGE_CACHESet = true
-        ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
+        try:
+            ImageCache_NULL_IMAGE_CACHEValue = newImageCache()
+        except JException:
+            ImageCache_NULL_IMAGE_CACHEFailed = true
+            raise
+    elif ImageCache_NULL_IMAGE_CACHEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCache")
     ImageCache_NULL_IMAGE_CACHEValue
 
 
@@ -90,9 +97,9 @@ proc newImageCache*(): ImageCache =
     result = ImageCache()
     initImageCache(result)
 
-method get*(this: ImageCache, caller: string, width: int32, height: int32): Image {.discardable.} =
+method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         var foundIndex: int32 = this.getIndexWH(width, height)
-        var image: Image = this.getFromAvailable(foundIndex, width, height)
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getFromAvailable(foundIndex, width, height)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
             this.volume = this.volume + (width *% height)
             if this.volume > 32000:
@@ -107,10 +114,10 @@ method get*(this: ImageCache, caller: string, width: int32, height: int32): Imag
             this.listOfList[foundIndex].add(image)
         return image
 
-method get*(this: ImageCache, key: JObject): Image {.base, discardable.} =
+method get*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
         let resourceId: int32 = jUnboxInteger(resourceUtil.getResourceId(jstr(key)))
-        var image: Image = this.getImage(resourceId)
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getImage(resourceId)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
             let inputStream: InputStream = nil
             try:
@@ -141,14 +148,19 @@ method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.} =
         this.logUtilOfImageCache.putF(newStringMaker().append("unable to find key: ").append(StringUtil.getInstance().toString(key)).toString(), this, this.commonStrings.RUN)
         raise newJException("RuntimeException", "")
 
-method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): Image {.base, discardable.} =
-        return Image.createImageLater(jstr(key), -1, -1)
+method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        return JQ_javax_microedition_lcdui_ImageModule.Image.createImageLater(jstr(key), -1, -1)
 
 method isLazy*(this: ImageCache): bool {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
 when defined(jStaticCheck):
     proc jStaticCheckImageCache() {.used.} =
+        discard ImageCache.NULL_IMAGE_CACHE
+
+
+when defined(jClinits):
+    proc jclinitImageCache*() =
         discard ImageCache.NULL_IMAGE_CACHE
 
 

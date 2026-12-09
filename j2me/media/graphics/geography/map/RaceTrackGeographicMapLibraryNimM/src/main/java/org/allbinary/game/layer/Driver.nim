@@ -42,10 +42,17 @@ export SmallIntegerSingletonFactoryModule
 
 var Driver_NULL_DRIVERValue: Driver
 var Driver_NULL_DRIVERSet = false
+var Driver_NULL_DRIVERFailed = false
 proc NULL_DRIVER*(t: typedesc[Driver]): Driver =
     if not Driver_NULL_DRIVERSet:
         Driver_NULL_DRIVERSet = true
-        Driver_NULL_DRIVERValue = newDriver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), newAggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)))
+        try:
+            Driver_NULL_DRIVERValue = newDriver(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), newAggression(SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0), SmallIntegerSingletonFactory.getInstance().getAt(0)))
+        except JException:
+            Driver_NULL_DRIVERFailed = true
+            raise
+    elif Driver_NULL_DRIVERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Driver")
     Driver_NULL_DRIVERValue
 
 
@@ -86,6 +93,11 @@ method setAggression*(this: Driver, aggression: Aggression) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckDriver() {.used.} =
+        discard Driver.NULL_DRIVER
+
+
+when defined(jClinits):
+    proc jclinitDriver*() =
         discard Driver.NULL_DRIVER
 
 

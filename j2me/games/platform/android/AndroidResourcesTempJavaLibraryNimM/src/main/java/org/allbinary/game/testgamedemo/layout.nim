@@ -18,10 +18,17 @@ proc newlayout*(): layout
 
 var layout_webview_layoutValue: int32
 var layout_webview_layoutSet = false
+var layout_webview_layoutFailed = false
 proc webview_layout*(t: typedesc[layout]): int32 =
     if not layout_webview_layoutSet:
         layout_webview_layoutSet = true
-        layout_webview_layoutValue = 0x7f020000
+        try:
+            layout_webview_layoutValue = 0x7f020000
+        except JException:
+            layout_webview_layoutFailed = true
+            raise
+    elif layout_webview_layoutFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class layout")
     layout_webview_layoutValue
 
 

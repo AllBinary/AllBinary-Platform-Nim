@@ -65,18 +65,32 @@ method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle, x: int32, 
 
 var NullInputRobot_LIBRARY_NAMEValue: string
 var NullInputRobot_LIBRARY_NAMESet = false
+var NullInputRobot_LIBRARY_NAMEFailed = false
 proc LIBRARY_NAME*(t: typedesc[NullInputRobot]): string =
     if not NullInputRobot_LIBRARY_NAMESet:
         NullInputRobot_LIBRARY_NAMESet = true
-        NullInputRobot_LIBRARY_NAMEValue = "null"
+        try:
+            NullInputRobot_LIBRARY_NAMEValue = "null"
+        except JException:
+            NullInputRobot_LIBRARY_NAMEFailed = true
+            raise
+    elif NullInputRobot_LIBRARY_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullInputRobot")
     NullInputRobot_LIBRARY_NAMEValue
 
 var NullInputRobot_NAMEValue: string
 var NullInputRobot_NAMESet = false
+var NullInputRobot_NAMEFailed = false
 proc NAME*(t: typedesc[NullInputRobot]): string =
     if not NullInputRobot_NAMESet:
         NullInputRobot_NAMESet = true
-        NullInputRobot_NAMEValue = "NULL"
+        try:
+            NullInputRobot_NAMEValue = "NULL"
+        except JException:
+            NullInputRobot_NAMEFailed = true
+            raise
+    elif NullInputRobot_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullInputRobot")
     NullInputRobot_NAMEValue
 
 import org/allbinary/input/automation/PointFactory as PointFactoryModule

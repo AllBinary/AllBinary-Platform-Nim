@@ -41,10 +41,17 @@ export StringUtilModule
 
 var PickedUpLayerTypeFactory_instanceValue: PickedUpLayerTypeFactory
 var PickedUpLayerTypeFactory_instanceSet = false
+var PickedUpLayerTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[PickedUpLayerTypeFactory]): PickedUpLayerTypeFactory =
     if not PickedUpLayerTypeFactory_instanceSet:
         PickedUpLayerTypeFactory_instanceSet = true
-        PickedUpLayerTypeFactory_instanceValue = newPickedUpLayerTypeFactory()
+        try:
+            PickedUpLayerTypeFactory_instanceValue = newPickedUpLayerTypeFactory()
+        except JException:
+            PickedUpLayerTypeFactory_instanceFailed = true
+            raise
+    elif PickedUpLayerTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PickedUpLayerTypeFactory")
     PickedUpLayerTypeFactory_instanceValue
 
 
@@ -75,6 +82,11 @@ proc getInstance*(t: typedesc[PickedUpLayerTypeFactory]): PickedUpLayerTypeFacto
 when defined(jStaticCheck):
     proc jStaticCheckPickedUpLayerTypeFactory() {.used.} =
         discard PickedUpLayerTypeFactory.getInstance()
+        discard PickedUpLayerTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPickedUpLayerTypeFactory*() =
         discard PickedUpLayerTypeFactory.instance
 
 

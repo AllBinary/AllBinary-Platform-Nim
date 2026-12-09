@@ -22,10 +22,17 @@ method debugDimension*(this: FontDebugBase, currentFont: Font, convertedTextSize
 
 var FontDebugBase_instanceBaseValue: FontDebugBase
 var FontDebugBase_instanceBaseSet = false
+var FontDebugBase_instanceBaseFailed = false
 proc instanceBase*(t: typedesc[FontDebugBase]): FontDebugBase =
     if not FontDebugBase_instanceBaseSet:
         FontDebugBase_instanceBaseSet = true
-        FontDebugBase_instanceBaseValue = newFontDebugBase()
+        try:
+            FontDebugBase_instanceBaseValue = newFontDebugBase()
+        except JException:
+            FontDebugBase_instanceBaseFailed = true
+            raise
+    elif FontDebugBase_instanceBaseFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FontDebugBase")
     FontDebugBase_instanceBaseValue
 
 
@@ -56,6 +63,11 @@ method debugDimension*(this: FontDebugBase, currentFont: Font, convertedTextSize
 when defined(jStaticCheck):
     proc jStaticCheckFontDebugBase() {.used.} =
         discard FontDebugBase.getInstance()
+        discard FontDebugBase.instanceBase
+
+
+when defined(jClinits):
+    proc jclinitFontDebugBase*() =
         discard FontDebugBase.instanceBase
 
 

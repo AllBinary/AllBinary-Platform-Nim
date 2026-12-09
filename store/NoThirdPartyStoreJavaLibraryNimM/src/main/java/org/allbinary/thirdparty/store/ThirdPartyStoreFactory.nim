@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[ThirdPartyStoreFactory]): ThirdPartyStore {.discar
 
 var ThirdPartyStoreFactory_instanceValue: NoThirdPartyStore
 var ThirdPartyStoreFactory_instanceSet = false
+var ThirdPartyStoreFactory_instanceFailed = false
 proc instance*(t: typedesc[ThirdPartyStoreFactory]): NoThirdPartyStore =
     if not ThirdPartyStoreFactory_instanceSet:
         ThirdPartyStoreFactory_instanceSet = true
-        ThirdPartyStoreFactory_instanceValue = newNoThirdPartyStore()
+        try:
+            ThirdPartyStoreFactory_instanceValue = newNoThirdPartyStore()
+        except JException:
+            ThirdPartyStoreFactory_instanceFailed = true
+            raise
+    elif ThirdPartyStoreFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThirdPartyStoreFactory")
     ThirdPartyStoreFactory_instanceValue
 
 
@@ -53,6 +60,11 @@ proc newThirdPartyStoreFactory*(): ThirdPartyStoreFactory =
 when defined(jStaticCheck):
     proc jStaticCheckThirdPartyStoreFactory() {.used.} =
         discard ThirdPartyStoreFactory.getInstance()
+        discard ThirdPartyStoreFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitThirdPartyStoreFactory*() =
         discard ThirdPartyStoreFactory.instance
 
 

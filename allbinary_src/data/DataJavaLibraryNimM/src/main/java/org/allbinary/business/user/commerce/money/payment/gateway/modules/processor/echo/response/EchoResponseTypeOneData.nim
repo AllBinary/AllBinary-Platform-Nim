@@ -26,10 +26,17 @@ proc initEchoResponseTypeOneData*(this: EchoResponseTypeOneData)
 
 var EchoResponseTypeOneData_NAMEValue: string
 var EchoResponseTypeOneData_NAMESet = false
+var EchoResponseTypeOneData_NAMEFailed = false
 proc NAME*(t: typedesc[EchoResponseTypeOneData]): string =
     if not EchoResponseTypeOneData_NAMESet:
         EchoResponseTypeOneData_NAMESet = true
-        EchoResponseTypeOneData_NAMEValue = "ECHOTYPE1"
+        try:
+            EchoResponseTypeOneData_NAMEValue = "ECHOTYPE1"
+        except JException:
+            EchoResponseTypeOneData_NAMEFailed = true
+            raise
+    elif EchoResponseTypeOneData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EchoResponseTypeOneData")
     EchoResponseTypeOneData_NAMEValue
 proc `NAME=`*(t: typedesc[EchoResponseTypeOneData], value: string) =
     EchoResponseTypeOneData_NAMESet = true

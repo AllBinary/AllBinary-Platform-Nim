@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[PrimaryPlayerQueueFactory]): PlayerQueue {.discard
 
 var PrimaryPlayerQueueFactory_SINGLETONValue: PlayerQueue
 var PrimaryPlayerQueueFactory_SINGLETONSet = false
+var PrimaryPlayerQueueFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PrimaryPlayerQueueFactory]): PlayerQueue =
     if not PrimaryPlayerQueueFactory_SINGLETONSet:
         PrimaryPlayerQueueFactory_SINGLETONSet = true
-        PrimaryPlayerQueueFactory_SINGLETONValue = newPlayerQueue(4)
+        try:
+            PrimaryPlayerQueueFactory_SINGLETONValue = newPlayerQueue(4)
+        except JException:
+            PrimaryPlayerQueueFactory_SINGLETONFailed = true
+            raise
+    elif PrimaryPlayerQueueFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PrimaryPlayerQueueFactory")
     PrimaryPlayerQueueFactory_SINGLETONValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[PrimaryPlayerQueueFactory]): PlayerQueue {.discard
 when defined(jStaticCheck):
     proc jStaticCheckPrimaryPlayerQueueFactory() {.used.} =
         discard PrimaryPlayerQueueFactory.getInstance()
+        discard PrimaryPlayerQueueFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPrimaryPlayerQueueFactory*() =
         discard PrimaryPlayerQueueFactory.SINGLETON
 
 

@@ -43,10 +43,17 @@ export CommonStringsModule
 
 var NumberStringHudFactory_instanceValue: JObject
 var NumberStringHudFactory_instanceSet = false
+var NumberStringHudFactory_instanceFailed = false
 proc instance*(t: typedesc[NumberStringHudFactory]): JObject =
     if not NumberStringHudFactory_instanceSet:
         NumberStringHudFactory_instanceSet = true
-        NumberStringHudFactory_instanceValue = NullUtil.getInstance()
+        try:
+            NumberStringHudFactory_instanceValue = NullUtil.getInstance()
+        except JException:
+            NumberStringHudFactory_instanceFailed = true
+            raise
+    elif NumberStringHudFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NumberStringHudFactory")
     NumberStringHudFactory_instanceValue
 proc `instance=`*(t: typedesc[NumberStringHudFactory], value: JObject) =
     NumberStringHudFactory_instanceSet = true
@@ -83,6 +90,11 @@ method createHud*(this: NumberStringHudFactory): NumberStringHud {.base, discard
 when defined(jStaticCheck):
     proc jStaticCheckNumberStringHudFactory() {.used.} =
         discard NumberStringHudFactory.getInstance()
+        discard NumberStringHudFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitNumberStringHudFactory*() =
         discard NumberStringHudFactory.instance
 
 

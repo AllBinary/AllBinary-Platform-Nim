@@ -46,10 +46,17 @@ export InputFactoryModule
 
 var J2MEKeyFactory_instanceValue: J2MEKeyFactory
 var J2MEKeyFactory_instanceSet = false
+var J2MEKeyFactory_instanceFailed = false
 proc instance*(t: typedesc[J2MEKeyFactory]): J2MEKeyFactory =
     if not J2MEKeyFactory_instanceSet:
         J2MEKeyFactory_instanceSet = true
-        J2MEKeyFactory_instanceValue = newJ2MEKeyFactory()
+        try:
+            J2MEKeyFactory_instanceValue = newJ2MEKeyFactory()
+        except JException:
+            J2MEKeyFactory_instanceFailed = true
+            raise
+    elif J2MEKeyFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class J2MEKeyFactory")
     J2MEKeyFactory_instanceValue
 
 
@@ -118,6 +125,11 @@ method isEnter*(this: J2MEKeyFactory, input: Input): bool {.base, discardable.} 
 when defined(jStaticCheck):
     proc jStaticCheckJ2MEKeyFactory() {.used.} =
         discard J2MEKeyFactory.getInstance()
+        discard J2MEKeyFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitJ2MEKeyFactory*() =
         discard J2MEKeyFactory.instance
 
 

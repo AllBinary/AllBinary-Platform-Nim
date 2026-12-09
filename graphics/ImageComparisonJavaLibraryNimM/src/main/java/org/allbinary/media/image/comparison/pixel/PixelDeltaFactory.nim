@@ -51,10 +51,17 @@ export CommonStringsModule
 
 var PixelDeltaFactory_cacheInterfaceValue: AutomaticCacheInterface
 var PixelDeltaFactory_cacheInterfaceSet = false
+var PixelDeltaFactory_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[PixelDeltaFactory]): AutomaticCacheInterface =
     if not PixelDeltaFactory_cacheInterfaceSet:
         PixelDeltaFactory_cacheInterfaceSet = true
-        PixelDeltaFactory_cacheInterfaceValue = nil
+        try:
+            PixelDeltaFactory_cacheInterfaceValue = nil
+        except JException:
+            PixelDeltaFactory_cacheInterfaceFailed = true
+            raise
+    elif PixelDeltaFactory_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PixelDeltaFactory")
     PixelDeltaFactory_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[PixelDeltaFactory], value: AutomaticCacheInterface) =
     PixelDeltaFactory_cacheInterfaceSet = true
@@ -79,7 +86,8 @@ proc staticInitializerPixelDeltaFactory() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerPixelDeltaFactory()
+jStaticBlock("PixelDeltaFactory"):
+    staticInitializerPixelDeltaFactory()
 
 
 proc initPixelDeltaFactory*(this: PixelDeltaFactory) =
@@ -101,6 +109,11 @@ proc getInstance*(t: typedesc[PixelDeltaFactory], x: int32, y: int32, rgb1: int3
 when defined(jStaticCheck):
     proc jStaticCheckPixelDeltaFactory() {.used.} =
         discard PixelDeltaFactory.getInstance(default(int32), default(int32), default(int32), default(int32))
+        discard PixelDeltaFactory.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitPixelDeltaFactory*() =
         discard PixelDeltaFactory.cacheInterface
 
 

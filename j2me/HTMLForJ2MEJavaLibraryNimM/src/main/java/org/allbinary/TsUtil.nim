@@ -59,10 +59,17 @@ export NullUtilModule
 
 var TsUtil_instanceValue: TsUtil
 var TsUtil_instanceSet = false
+var TsUtil_instanceFailed = false
 proc instance*(t: typedesc[TsUtil]): TsUtil =
     if not TsUtil_instanceSet:
         TsUtil_instanceSet = true
-        TsUtil_instanceValue = newTsUtil()
+        try:
+            TsUtil_instanceValue = newTsUtil()
+        except JException:
+            TsUtil_instanceFailed = true
+            raise
+    elif TsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TsUtil")
     TsUtil_instanceValue
 
 
@@ -126,6 +133,11 @@ method gc*(this: TsUtil) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckTsUtil() {.used.} =
         discard TsUtil.getInstance()
+        discard TsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTsUtil*() =
         discard TsUtil.instance
 
 

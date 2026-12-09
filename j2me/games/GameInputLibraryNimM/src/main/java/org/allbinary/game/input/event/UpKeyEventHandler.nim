@@ -40,18 +40,32 @@ method removeListener*(this: UpKeyEventHandler, eventListenerInterface: EventLis
 
 var UpKeyEventHandler_instanceValue: UpKeyEventHandler
 var UpKeyEventHandler_instanceSet = false
+var UpKeyEventHandler_instanceFailed = false
 proc instance*(t: typedesc[UpKeyEventHandler]): UpKeyEventHandler =
     if not UpKeyEventHandler_instanceSet:
         UpKeyEventHandler_instanceSet = true
-        UpKeyEventHandler_instanceValue = newUpKeyEventHandler()
+        try:
+            UpKeyEventHandler_instanceValue = newUpKeyEventHandler()
+        except JException:
+            UpKeyEventHandler_instanceFailed = true
+            raise
+    elif UpKeyEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpKeyEventHandler")
     UpKeyEventHandler_instanceValue
 
 var UpKeyEventHandler_instanceArrayValue: JArray[UpKeyEventHandlerBase]
 var UpKeyEventHandler_instanceArraySet = false
+var UpKeyEventHandler_instanceArrayFailed = false
 proc instanceArray*(t: typedesc[UpKeyEventHandler]): JArray[UpKeyEventHandlerBase] =
     if not UpKeyEventHandler_instanceArraySet:
         UpKeyEventHandler_instanceArraySet = true
-        UpKeyEventHandler_instanceArrayValue = newJArrayFromRefs[UpKeyEventHandlerBase](newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase())
+        try:
+            UpKeyEventHandler_instanceArrayValue = newJArrayFromRefs[UpKeyEventHandlerBase](newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase(), newUpKeyEventHandlerBase())
+        except JException:
+            UpKeyEventHandler_instanceArrayFailed = true
+            raise
+    elif UpKeyEventHandler_instanceArrayFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpKeyEventHandler")
     UpKeyEventHandler_instanceArrayValue
 
 
@@ -106,6 +120,12 @@ method removeListener*(this: UpKeyEventHandler, eventListenerInterface: EventLis
 when defined(jStaticCheck):
     proc jStaticCheckUpKeyEventHandler() {.used.} =
         discard UpKeyEventHandler.getInstance()
+        discard UpKeyEventHandler.instance
+        discard UpKeyEventHandler.instanceArray
+
+
+when defined(jClinits):
+    proc jclinitUpKeyEventHandler*() =
         discard UpKeyEventHandler.instance
         discard UpKeyEventHandler.instanceArray
 

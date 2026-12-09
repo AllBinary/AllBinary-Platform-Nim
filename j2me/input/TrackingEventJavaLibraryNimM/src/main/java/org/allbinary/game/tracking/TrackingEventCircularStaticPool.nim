@@ -38,10 +38,17 @@ export TrackingEventFactoryModule
 
 var TrackingEventCircularStaticPool_instanceValue: TrackingEventCircularStaticPool
 var TrackingEventCircularStaticPool_instanceSet = false
+var TrackingEventCircularStaticPool_instanceFailed = false
 proc instance*(t: typedesc[TrackingEventCircularStaticPool]): TrackingEventCircularStaticPool =
     if not TrackingEventCircularStaticPool_instanceSet:
         TrackingEventCircularStaticPool_instanceSet = true
-        TrackingEventCircularStaticPool_instanceValue = newTrackingEventCircularStaticPool()
+        try:
+            TrackingEventCircularStaticPool_instanceValue = newTrackingEventCircularStaticPool()
+        except JException:
+            TrackingEventCircularStaticPool_instanceFailed = true
+            raise
+    elif TrackingEventCircularStaticPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrackingEventCircularStaticPool")
     TrackingEventCircularStaticPool_instanceValue
 proc `instance=`*(t: typedesc[TrackingEventCircularStaticPool], value: TrackingEventCircularStaticPool) =
     TrackingEventCircularStaticPool_instanceSet = true
@@ -74,6 +81,11 @@ method getNextInstance*(this: TrackingEventCircularStaticPool, layerInterface: A
 when defined(jStaticCheck):
     proc jStaticCheckTrackingEventCircularStaticPool() {.used.} =
         discard TrackingEventCircularStaticPool.getInstance()
+        discard TrackingEventCircularStaticPool.instance
+
+
+when defined(jClinits):
+    proc jclinitTrackingEventCircularStaticPool*() =
         discard TrackingEventCircularStaticPool.instance
 
 

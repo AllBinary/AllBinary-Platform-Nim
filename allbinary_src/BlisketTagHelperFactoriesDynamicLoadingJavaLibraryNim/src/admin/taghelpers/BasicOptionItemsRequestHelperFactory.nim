@@ -31,18 +31,32 @@ method getInstance*(this: BasicOptionItemsRequestHelperFactory, hashMap: HashMap
 
 var BasicOptionItemsRequestHelperFactory_CLASSNAMEValue: string
 var BasicOptionItemsRequestHelperFactory_CLASSNAMESet = false
+var BasicOptionItemsRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[BasicOptionItemsRequestHelperFactory]): string =
     if not BasicOptionItemsRequestHelperFactory_CLASSNAMESet:
         BasicOptionItemsRequestHelperFactory_CLASSNAMESet = true
-        BasicOptionItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasicOptionItemsRequestHelper"
+        try:
+            BasicOptionItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasicOptionItemsRequestHelper"
+        except JException:
+            BasicOptionItemsRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif BasicOptionItemsRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicOptionItemsRequestHelperFactory")
     BasicOptionItemsRequestHelperFactory_CLASSNAMEValue
 
 var BasicOptionItemsRequestHelperFactory_FACTORYNAMEValue: string
 var BasicOptionItemsRequestHelperFactory_FACTORYNAMESet = false
+var BasicOptionItemsRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[BasicOptionItemsRequestHelperFactory]): string =
     if not BasicOptionItemsRequestHelperFactory_FACTORYNAMESet:
         BasicOptionItemsRequestHelperFactory_FACTORYNAMESet = true
-        BasicOptionItemsRequestHelperFactory_FACTORYNAMEValue = "BasicOptionItemsRequestHelperFactory"
+        try:
+            BasicOptionItemsRequestHelperFactory_FACTORYNAMEValue = "BasicOptionItemsRequestHelperFactory"
+        except JException:
+            BasicOptionItemsRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif BasicOptionItemsRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicOptionItemsRequestHelperFactory")
     BasicOptionItemsRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

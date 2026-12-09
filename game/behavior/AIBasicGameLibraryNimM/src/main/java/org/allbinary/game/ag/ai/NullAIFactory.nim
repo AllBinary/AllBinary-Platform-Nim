@@ -40,10 +40,17 @@ proc getInstance*(t: typedesc[NullAIFactory]): ArtificialIntelligenceInterface {
 
 var NullAIFactory_NULL_AIValue: NullAI
 var NullAIFactory_NULL_AISet = false
+var NullAIFactory_NULL_AIFailed = false
 proc NULL_AI*(t: typedesc[NullAIFactory]): NullAI =
     if not NullAIFactory_NULL_AISet:
         NullAIFactory_NULL_AISet = true
-        NullAIFactory_NULL_AIValue = newNullAI()
+        try:
+            NullAIFactory_NULL_AIValue = newNullAI()
+        except JException:
+            NullAIFactory_NULL_AIFailed = true
+            raise
+    elif NullAIFactory_NULL_AIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAIFactory")
     NullAIFactory_NULL_AIValue
 proc `NULL_AI=`*(t: typedesc[NullAIFactory], value: NullAI) =
     NullAIFactory_NULL_AISet = true
@@ -66,6 +73,11 @@ proc getInstance*(t: typedesc[NullAIFactory]): ArtificialIntelligenceInterface {
 when defined(jStaticCheck):
     proc jStaticCheckNullAIFactory() {.used.} =
         discard NullAIFactory.getInstance()
+        discard NullAIFactory.NULL_AI
+
+
+when defined(jClinits):
+    proc jclinitNullAIFactory*() =
         discard NullAIFactory.NULL_AI
 
 

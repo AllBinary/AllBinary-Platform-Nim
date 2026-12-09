@@ -38,10 +38,17 @@ export SmallIntegerSingletonFactoryModule
 
 var GroupCommonFactory_instanceValue: JObject
 var GroupCommonFactory_instanceSet = false
+var GroupCommonFactory_instanceFailed = false
 proc instance*(t: typedesc[GroupCommonFactory]): JObject =
     if not GroupCommonFactory_instanceSet:
         GroupCommonFactory_instanceSet = true
-        GroupCommonFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GroupCommonFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GroupCommonFactory_instanceFailed = true
+            raise
+    elif GroupCommonFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GroupCommonFactory")
     GroupCommonFactory_instanceValue
 proc `instance=`*(t: typedesc[GroupCommonFactory], value: JObject) =
     GroupCommonFactory_instanceSet = true
@@ -72,6 +79,11 @@ proc getInstance*(t: typedesc[GroupCommonFactory]): GroupCommonFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckGroupCommonFactory() {.used.} =
         discard GroupCommonFactory.getInstance()
+        discard GroupCommonFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGroupCommonFactory*() =
         discard GroupCommonFactory.instance
 
 

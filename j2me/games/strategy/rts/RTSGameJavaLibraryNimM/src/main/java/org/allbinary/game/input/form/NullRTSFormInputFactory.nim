@@ -31,10 +31,17 @@ export BasicGroupFactoryModule
 
 var NullRTSFormInputFactory_SINGLETONValue: RTSFormInput
 var NullRTSFormInputFactory_SINGLETONSet = false
+var NullRTSFormInputFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput =
     if not NullRTSFormInputFactory_SINGLETONSet:
         NullRTSFormInputFactory_SINGLETONSet = true
-        NullRTSFormInputFactory_SINGLETONValue = newRTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
+        try:
+            NullRTSFormInputFactory_SINGLETONValue = newRTSFormInput(BasicGroupFactory.getInstance().NONE_ARRAY)
+        except JException:
+            NullRTSFormInputFactory_SINGLETONFailed = true
+            raise
+    elif NullRTSFormInputFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRTSFormInputFactory")
     NullRTSFormInputFactory_SINGLETONValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput {.discarda
 when defined(jStaticCheck):
     proc jStaticCheckNullRTSFormInputFactory() {.used.} =
         discard NullRTSFormInputFactory.getInstance()
+        discard NullRTSFormInputFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNullRTSFormInputFactory*() =
         discard NullRTSFormInputFactory.SINGLETON
 
 

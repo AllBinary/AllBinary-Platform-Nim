@@ -63,10 +63,17 @@ export StringMakerModule
 
 var WaypointSelectedLogHelper_instanceCValue: WaypointSelectedLogHelper
 var WaypointSelectedLogHelper_instanceCSet = false
+var WaypointSelectedLogHelper_instanceCFailed = false
 proc instanceC*(t: typedesc[WaypointSelectedLogHelper]): WaypointSelectedLogHelper =
     if not WaypointSelectedLogHelper_instanceCSet:
         WaypointSelectedLogHelper_instanceCSet = true
-        WaypointSelectedLogHelper_instanceCValue = newWaypointSelectedLogHelper()
+        try:
+            WaypointSelectedLogHelper_instanceCValue = newWaypointSelectedLogHelper()
+        except JException:
+            WaypointSelectedLogHelper_instanceCFailed = true
+            raise
+    elif WaypointSelectedLogHelper_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointSelectedLogHelper")
     WaypointSelectedLogHelper_instanceCValue
 
 
@@ -167,6 +174,11 @@ method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointSelectedLogH
 when defined(jStaticCheck):
     proc jStaticCheckWaypointSelectedLogHelper() {.used.} =
         discard WaypointSelectedLogHelper.getInstance()
+        discard WaypointSelectedLogHelper.instanceC
+
+
+when defined(jClinits):
+    proc jclinitWaypointSelectedLogHelper*() =
         discard WaypointSelectedLogHelper.instanceC
 
 

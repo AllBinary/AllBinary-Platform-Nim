@@ -33,10 +33,17 @@ export CommonStringsModule
 
 var PropertyInitUtil_instanceValue: PropertyInitUtil
 var PropertyInitUtil_instanceSet = false
+var PropertyInitUtil_instanceFailed = false
 proc instance*(t: typedesc[PropertyInitUtil]): PropertyInitUtil =
     if not PropertyInitUtil_instanceSet:
         PropertyInitUtil_instanceSet = true
-        PropertyInitUtil_instanceValue = newPropertyInitUtil()
+        try:
+            PropertyInitUtil_instanceValue = newPropertyInitUtil()
+        except JException:
+            PropertyInitUtil_instanceFailed = true
+            raise
+    elif PropertyInitUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PropertyInitUtil")
     PropertyInitUtil_instanceValue
 
 
@@ -56,6 +63,11 @@ proc getInstance*(t: typedesc[PropertyInitUtil], value: int32): PropertyInitUtil
 when defined(jStaticCheck):
     proc jStaticCheckPropertyInitUtil() {.used.} =
         discard PropertyInitUtil.getInstance(default(int32))
+        discard PropertyInitUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPropertyInitUtil*() =
         discard PropertyInitUtil.instance
 
 

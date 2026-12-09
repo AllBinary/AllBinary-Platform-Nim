@@ -36,10 +36,17 @@ export NullUtilModule
 
 var DiagonalDownRightTouchInputToGameKeyEventAction_instanceValue: JObject
 var DiagonalDownRightTouchInputToGameKeyEventAction_instanceSet = false
+var DiagonalDownRightTouchInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[DiagonalDownRightTouchInputToGameKeyEventAction]): JObject =
     if not DiagonalDownRightTouchInputToGameKeyEventAction_instanceSet:
         DiagonalDownRightTouchInputToGameKeyEventAction_instanceSet = true
-        DiagonalDownRightTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            DiagonalDownRightTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            DiagonalDownRightTouchInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif DiagonalDownRightTouchInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DiagonalDownRightTouchInputToGameKeyEventAction")
     DiagonalDownRightTouchInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[DiagonalDownRightTouchInputToGameKeyEventAction], value: JObject) =
     DiagonalDownRightTouchInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newDiagonalDownRightTouchInputToGameKeyEventAction*(): DiagonalDownRightTou
 when defined(jStaticCheck):
     proc jStaticCheckDiagonalDownRightTouchInputToGameKeyEventAction() {.used.} =
         discard DiagonalDownRightTouchInputToGameKeyEventAction.getInstance()
+        discard DiagonalDownRightTouchInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitDiagonalDownRightTouchInputToGameKeyEventAction*() =
         discard DiagonalDownRightTouchInputToGameKeyEventAction.instance
 
 

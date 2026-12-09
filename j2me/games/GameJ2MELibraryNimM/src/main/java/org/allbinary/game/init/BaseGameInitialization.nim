@@ -85,10 +85,17 @@ export CancelTouchButtonInputFactoryModule
 
 var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue: BaseGameInitialization
 var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet = false
+var BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONFailed = false
 proc NULL_BASE_GAME_INITIALIZATION*(t: typedesc[BaseGameInitialization]): BaseGameInitialization =
     if not BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet:
         BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONSet = true
-        BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue = newBaseGameInitialization(newJArray[ResourceInitialization](0, default(ResourceInitialization)), 0)
+        try:
+            BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue = newBaseGameInitialization(newJArray[ResourceInitialization](0, default(ResourceInitialization)), 0)
+        except JException:
+            BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONFailed = true
+            raise
+    elif BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BaseGameInitialization")
     BaseGameInitialization_NULL_BASE_GAME_INITIALIZATIONValue
 
 
@@ -190,6 +197,11 @@ method isInitialized*(this: BaseGameInitialization): bool {.base, discardable.} 
 
 when defined(jStaticCheck):
     proc jStaticCheckBaseGameInitialization() {.used.} =
+        discard BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION
+
+
+when defined(jClinits):
+    proc jclinitBaseGameInitialization*() =
         discard BaseGameInitialization.NULL_BASE_GAME_INITIALIZATION
 
 

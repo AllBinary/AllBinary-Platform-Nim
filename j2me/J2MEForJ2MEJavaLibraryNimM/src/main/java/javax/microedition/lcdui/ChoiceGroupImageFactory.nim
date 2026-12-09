@@ -47,10 +47,17 @@ method init*(this: ChoiceGroupImageFactory, imageArray: JArray[Image]) {.base.}
 
 var ChoiceGroupImageFactory_instanceValue: ChoiceGroupImageFactory
 var ChoiceGroupImageFactory_instanceSet = false
+var ChoiceGroupImageFactory_instanceFailed = false
 proc instance*(t: typedesc[ChoiceGroupImageFactory]): ChoiceGroupImageFactory =
     if not ChoiceGroupImageFactory_instanceSet:
         ChoiceGroupImageFactory_instanceSet = true
-        ChoiceGroupImageFactory_instanceValue = newChoiceGroupImageFactory()
+        try:
+            ChoiceGroupImageFactory_instanceValue = newChoiceGroupImageFactory()
+        except JException:
+            ChoiceGroupImageFactory_instanceFailed = true
+            raise
+    elif ChoiceGroupImageFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChoiceGroupImageFactory")
     ChoiceGroupImageFactory_instanceValue
 
 
@@ -98,6 +105,11 @@ method init*(this: ChoiceGroupImageFactory, imageArray: JArray[Image]) {.base.} 
 when defined(jStaticCheck):
     proc jStaticCheckChoiceGroupImageFactory() {.used.} =
         discard ChoiceGroupImageFactory.getInstance()
+        discard ChoiceGroupImageFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitChoiceGroupImageFactory*() =
         discard ChoiceGroupImageFactory.instance
 
 

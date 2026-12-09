@@ -30,10 +30,17 @@ method start*(this: DesktopBundle) {.base.}
 
 var DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue: string
 var DesktopBundle_DESKTOP_SYMBOLIC_NAMESet = false
+var DesktopBundle_DESKTOP_SYMBOLIC_NAMEFailed = false
 proc DESKTOP_SYMBOLIC_NAMEPrivate*(t: typedesc[DesktopBundle]): string =
     if not DesktopBundle_DESKTOP_SYMBOLIC_NAMESet:
         DesktopBundle_DESKTOP_SYMBOLIC_NAMESet = true
-        DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue = "org.knopflerfish.bundle.desktop"
+        try:
+            DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue = "org.knopflerfish.bundle.desktop"
+        except JException:
+            DesktopBundle_DESKTOP_SYMBOLIC_NAMEFailed = true
+            raise
+    elif DesktopBundle_DESKTOP_SYMBOLIC_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DesktopBundle")
     DesktopBundle_DESKTOP_SYMBOLIC_NAMEValue
 
 import org/osgi/framework/BundleContext as BundleContextModule

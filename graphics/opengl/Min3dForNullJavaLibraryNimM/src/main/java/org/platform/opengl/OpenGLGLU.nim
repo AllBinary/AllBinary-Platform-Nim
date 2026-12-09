@@ -19,10 +19,17 @@ method glFrustumf*(this: OpenGLGLU, gl: GL10, lt: float32, rt: float32, btm: flo
 
 var OpenGLGLU_instanceValue: OpenGLGLU
 var OpenGLGLU_instanceSet = false
+var OpenGLGLU_instanceFailed = false
 proc instance*(t: typedesc[OpenGLGLU]): OpenGLGLU =
     if not OpenGLGLU_instanceSet:
         OpenGLGLU_instanceSet = true
-        OpenGLGLU_instanceValue = newOpenGLGLU()
+        try:
+            OpenGLGLU_instanceValue = newOpenGLGLU()
+        except JException:
+            OpenGLGLU_instanceFailed = true
+            raise
+    elif OpenGLGLU_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLGLU")
     OpenGLGLU_instanceValue
 
 
@@ -51,6 +58,11 @@ method glFrustumf*(this: OpenGLGLU, gl: GL10, lt: float32, rt: float32, btm: flo
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLGLU() {.used.} =
         discard OpenGLGLU.getInstance()
+        discard OpenGLGLU.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLGLU*() =
         discard OpenGLGLU.instance
 
 

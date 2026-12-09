@@ -21,8 +21,8 @@ import javax/microedition/khronos/opengles/GL as GLModule
 export GLModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/displayable/event/DisplayChangeEvent as DisplayChangeEventModule
 export DisplayChangeEventModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -41,8 +41,8 @@ type
         a*: int32
         rectangle*: JArray[int32]
 
-proc newOpenGLESGL11ExtImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage
-proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
+proc newOpenGLESGL11ExtImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage
+proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
 method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: DisplayChangeEvent) {.base.}
 method set*(this: OpenGLESGL11ExtImage, gl: GL)
 method draw*(this: OpenGLESGL11ExtImage, gl: GL10, x: int32, y: int32, z: int32)
@@ -64,13 +64,13 @@ proc initFieldsOpenGLESGL11ExtImage(this: OpenGLESGL11ExtImage) =
     
     discard
 
-proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
+proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
         initOpenGLESImage(this, image, bitmapFactory, textureFactory)
         this.initFieldsOpenGLESGL11ExtImage()
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
         this.rectangle = newJArrayFrom[int32]([0, this.getHeight(), this.getWidth(), -this.getHeight()])
 
-proc newOpenGLESGL11ExtImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage =
+proc newOpenGLESGL11ExtImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage =
     result = OpenGLESGL11ExtImage()
     initOpenGLESGL11ExtImage(result, image, bitmapFactory, textureFactory)
 
@@ -99,5 +99,5 @@ method draw*(this: OpenGLESGL11ExtImage, gl: GL10, x: int32, y: int32, z: int32)
         gl.glDisable(GL10.GL_TEXTURE_2D)
 
 when declared(newOpenGLESGL11ExtImageHook3):
-    newOpenGLESGL11ExtImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
+    newOpenGLESGL11ExtImageHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL11ExtImage(image, bitmapFactory, textureFactory)
 

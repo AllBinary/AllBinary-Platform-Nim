@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[LogConfigData]): LogConfigData {.discardable.}
 
 var LogConfigData_instanceValue: LogConfigData
 var LogConfigData_instanceSet = false
+var LogConfigData_instanceFailed = false
 proc instance*(t: typedesc[LogConfigData]): LogConfigData =
     if not LogConfigData_instanceSet:
         LogConfigData_instanceSet = true
-        LogConfigData_instanceValue = newLogConfigData()
+        try:
+            LogConfigData_instanceValue = newLogConfigData()
+        except JException:
+            LogConfigData_instanceFailed = true
+            raise
+    elif LogConfigData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigData")
     LogConfigData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc newLogConfigData*(): LogConfigData =
 when defined(jStaticCheck):
     proc jStaticCheckLogConfigData() {.used.} =
         discard LogConfigData.getInstance()
+        discard LogConfigData.instance
+
+
+when defined(jClinits):
+    proc jclinitLogConfigData*() =
         discard LogConfigData.instance
 
 

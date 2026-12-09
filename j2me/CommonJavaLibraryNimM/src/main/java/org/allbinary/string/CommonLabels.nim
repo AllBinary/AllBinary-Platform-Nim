@@ -42,10 +42,17 @@ proc getInstance*(t: typedesc[CommonLabels]): CommonLabels {.discardable.}
 
 var CommonLabels_instanceValue: CommonLabels
 var CommonLabels_instanceSet = false
+var CommonLabels_instanceFailed = false
 proc instance*(t: typedesc[CommonLabels]): CommonLabels =
     if not CommonLabels_instanceSet:
         CommonLabels_instanceSet = true
-        CommonLabels_instanceValue = newCommonLabels()
+        try:
+            CommonLabels_instanceValue = newCommonLabels()
+        except JException:
+            CommonLabels_instanceFailed = true
+            raise
+    elif CommonLabels_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommonLabels")
     CommonLabels_instanceValue
 
 
@@ -81,6 +88,11 @@ proc getInstance*(t: typedesc[CommonLabels]): CommonLabels {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCommonLabels() {.used.} =
         discard CommonLabels.getInstance()
+        discard CommonLabels.instance
+
+
+when defined(jClinits):
+    proc jclinitCommonLabels*() =
         discard CommonLabels.instance
 
 

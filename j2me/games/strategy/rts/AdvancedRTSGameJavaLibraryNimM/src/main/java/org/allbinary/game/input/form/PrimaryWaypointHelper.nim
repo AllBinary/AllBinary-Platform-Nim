@@ -37,10 +37,17 @@ export NullPathFindingLayerModule
 
 var PrimaryWaypointHelper_instanceValue: PrimaryWaypointHelper
 var PrimaryWaypointHelper_instanceSet = false
+var PrimaryWaypointHelper_instanceFailed = false
 proc instance*(t: typedesc[PrimaryWaypointHelper]): PrimaryWaypointHelper =
     if not PrimaryWaypointHelper_instanceSet:
         PrimaryWaypointHelper_instanceSet = true
-        PrimaryWaypointHelper_instanceValue = newPrimaryWaypointHelper()
+        try:
+            PrimaryWaypointHelper_instanceValue = newPrimaryWaypointHelper()
+        except JException:
+            PrimaryWaypointHelper_instanceFailed = true
+            raise
+    elif PrimaryWaypointHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PrimaryWaypointHelper")
     PrimaryWaypointHelper_instanceValue
 
 
@@ -69,6 +76,11 @@ method setWaypointLayer*(this: PrimaryWaypointHelper, waypointLayer: WaypointLay
 when defined(jStaticCheck):
     proc jStaticCheckPrimaryWaypointHelper() {.used.} =
         discard PrimaryWaypointHelper.getInstance()
+        discard PrimaryWaypointHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitPrimaryWaypointHelper*() =
         discard PrimaryWaypointHelper.instance
 
 

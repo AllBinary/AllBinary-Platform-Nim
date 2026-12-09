@@ -43,10 +43,17 @@ export CommonStringsModule
 
 var ColorDeltaFactory_cacheInterfaceValue: AutomaticCacheInterface
 var ColorDeltaFactory_cacheInterfaceSet = false
+var ColorDeltaFactory_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ColorDeltaFactory]): AutomaticCacheInterface =
     if not ColorDeltaFactory_cacheInterfaceSet:
         ColorDeltaFactory_cacheInterfaceSet = true
-        ColorDeltaFactory_cacheInterfaceValue = nil
+        try:
+            ColorDeltaFactory_cacheInterfaceValue = nil
+        except JException:
+            ColorDeltaFactory_cacheInterfaceFailed = true
+            raise
+    elif ColorDeltaFactory_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorDeltaFactory")
     ColorDeltaFactory_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[ColorDeltaFactory], value: AutomaticCacheInterface) =
     ColorDeltaFactory_cacheInterfaceSet = true
@@ -71,7 +78,8 @@ proc staticInitializerColorDeltaFactory() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerColorDeltaFactory()
+jStaticBlock("ColorDeltaFactory"):
+    staticInitializerColorDeltaFactory()
 
 
 proc initColorDeltaFactory*(this: ColorDeltaFactory) =
@@ -91,6 +99,11 @@ proc getInstance*(t: typedesc[ColorDeltaFactory], rgb1: int32, rgb2: int32): Col
 when defined(jStaticCheck):
     proc jStaticCheckColorDeltaFactory() {.used.} =
         discard ColorDeltaFactory.getInstance(default(int32), default(int32))
+        discard ColorDeltaFactory.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitColorDeltaFactory*() =
         discard ColorDeltaFactory.cacheInterface
 
 

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ErrorData]): ErrorData {.discardable.}
 
 var ErrorData_instanceValue: ErrorData
 var ErrorData_instanceSet = false
+var ErrorData_instanceFailed = false
 proc instance*(t: typedesc[ErrorData]): ErrorData =
     if not ErrorData_instanceSet:
         ErrorData_instanceSet = true
-        ErrorData_instanceValue = newErrorData()
+        try:
+            ErrorData_instanceValue = newErrorData()
+        except JException:
+            ErrorData_instanceFailed = true
+            raise
+    elif ErrorData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ErrorData")
     ErrorData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newErrorData*(): ErrorData =
 when defined(jStaticCheck):
     proc jStaticCheckErrorData() {.used.} =
         discard ErrorData.getInstance()
+        discard ErrorData.instance
+
+
+when defined(jClinits):
+    proc jclinitErrorData*() =
         discard ErrorData.instance
 
 

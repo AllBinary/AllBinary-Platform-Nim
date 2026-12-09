@@ -40,10 +40,17 @@ method getClosestGeneralDirection*(this: AngleIncrementInfo, angle: int16): int3
 
 var AngleIncrementInfo_INCREMENTValue: string
 var AngleIncrementInfo_INCREMENTSet = false
+var AngleIncrementInfo_INCREMENTFailed = false
 proc INCREMENT*(t: typedesc[AngleIncrementInfo]): string =
     if not AngleIncrementInfo_INCREMENTSet:
         AngleIncrementInfo_INCREMENTSet = true
-        AngleIncrementInfo_INCREMENTValue = "Inc: "
+        try:
+            AngleIncrementInfo_INCREMENTValue = "Inc: "
+        except JException:
+            AngleIncrementInfo_INCREMENTFailed = true
+            raise
+    elif AngleIncrementInfo_INCREMENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AngleIncrementInfo")
     AngleIncrementInfo_INCREMENTValue
 
 import org/allbinary/logic/math/SmallIntegerSingletonFactory as SmallIntegerSingletonFactoryModule

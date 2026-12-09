@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCost
 
 var PathFindingNodeCostInfoData_instanceValue: PathFindingNodeCostInfoData
 var PathFindingNodeCostInfoData_instanceSet = false
+var PathFindingNodeCostInfoData_instanceFailed = false
 proc instance*(t: typedesc[PathFindingNodeCostInfoData]): PathFindingNodeCostInfoData =
     if not PathFindingNodeCostInfoData_instanceSet:
         PathFindingNodeCostInfoData_instanceSet = true
-        PathFindingNodeCostInfoData_instanceValue = newPathFindingNodeCostInfoData()
+        try:
+            PathFindingNodeCostInfoData_instanceValue = newPathFindingNodeCostInfoData()
+        except JException:
+            PathFindingNodeCostInfoData_instanceFailed = true
+            raise
+    elif PathFindingNodeCostInfoData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingNodeCostInfoData")
     PathFindingNodeCostInfoData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc newPathFindingNodeCostInfoData*(): PathFindingNodeCostInfoData =
 when defined(jStaticCheck):
     proc jStaticCheckPathFindingNodeCostInfoData() {.used.} =
         discard PathFindingNodeCostInfoData.getInstance()
+        discard PathFindingNodeCostInfoData.instance
+
+
+when defined(jClinits):
+    proc jclinitPathFindingNodeCostInfoData*() =
         discard PathFindingNodeCostInfoData.instance
 
 

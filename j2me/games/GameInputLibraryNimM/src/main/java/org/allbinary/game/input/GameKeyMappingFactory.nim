@@ -39,10 +39,17 @@ export GameKeyFactoryModule
 
 var GameKeyMappingFactory_instanceValue: JObject
 var GameKeyMappingFactory_instanceSet = false
+var GameKeyMappingFactory_instanceFailed = false
 proc instance*(t: typedesc[GameKeyMappingFactory]): JObject =
     if not GameKeyMappingFactory_instanceSet:
         GameKeyMappingFactory_instanceSet = true
-        GameKeyMappingFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameKeyMappingFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameKeyMappingFactory_instanceFailed = true
+            raise
+    elif GameKeyMappingFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKeyMappingFactory")
     GameKeyMappingFactory_instanceValue
 proc `instance=`*(t: typedesc[GameKeyMappingFactory], value: JObject) =
     GameKeyMappingFactory_instanceSet = true
@@ -100,6 +107,11 @@ method setGameKey*(this: GameKeyMappingFactory, gameKey: GameKey) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameKeyMappingFactory() {.used.} =
         discard GameKeyMappingFactory.getInstance()
+        discard GameKeyMappingFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameKeyMappingFactory*() =
         discard GameKeyMappingFactory.instance
 
 

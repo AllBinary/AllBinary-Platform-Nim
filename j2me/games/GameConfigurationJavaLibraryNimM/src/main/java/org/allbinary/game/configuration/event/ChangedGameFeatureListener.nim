@@ -32,10 +32,17 @@ method isChangedGameConfiguration*(this: ChangedGameFeatureListener, gameConfigu
 
 var ChangedGameFeatureListener_gameFeatureListenerValue: ChangedGameFeatureListener
 var ChangedGameFeatureListener_gameFeatureListenerSet = false
+var ChangedGameFeatureListener_gameFeatureListenerFailed = false
 proc gameFeatureListener*(t: typedesc[ChangedGameFeatureListener]): ChangedGameFeatureListener =
     if not ChangedGameFeatureListener_gameFeatureListenerSet:
         ChangedGameFeatureListener_gameFeatureListenerSet = true
-        ChangedGameFeatureListener_gameFeatureListenerValue = newChangedGameFeatureListener()
+        try:
+            ChangedGameFeatureListener_gameFeatureListenerValue = newChangedGameFeatureListener()
+        except JException:
+            ChangedGameFeatureListener_gameFeatureListenerFailed = true
+            raise
+    elif ChangedGameFeatureListener_gameFeatureListenerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangedGameFeatureListener")
     ChangedGameFeatureListener_gameFeatureListenerValue
 
 
@@ -55,6 +62,11 @@ method isChangedGameConfiguration*(this: ChangedGameFeatureListener, gameConfigu
 when defined(jStaticCheck):
     proc jStaticCheckChangedGameFeatureListener() {.used.} =
         discard ChangedGameFeatureListener.getInstance()
+        discard ChangedGameFeatureListener.gameFeatureListener
+
+
+when defined(jClinits):
+    proc jclinitChangedGameFeatureListener*() =
         discard ChangedGameFeatureListener.gameFeatureListener
 
 

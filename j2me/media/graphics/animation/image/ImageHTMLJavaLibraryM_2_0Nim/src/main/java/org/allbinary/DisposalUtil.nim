@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/eclipse/swt/graphics/Resource as ResourceModule
 export ResourceModule
 
@@ -27,16 +27,23 @@ type
 
 proc newDisposalUtil*(): DisposalUtil
 proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.}
-method disposeImage*(this: DisposalUtil, image: Image) {.base.}
+method disposeImage*(this: DisposalUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method disposeResource*(this: DisposalUtil, resource: Resource) {.base.}
 
 
 var DisposalUtil_instanceValue: DisposalUtil
 var DisposalUtil_instanceSet = false
+var DisposalUtil_instanceFailed = false
 proc instance*(t: typedesc[DisposalUtil]): DisposalUtil =
     if not DisposalUtil_instanceSet:
         DisposalUtil_instanceSet = true
-        DisposalUtil_instanceValue = newDisposalUtil()
+        try:
+            DisposalUtil_instanceValue = newDisposalUtil()
+        except JException:
+            DisposalUtil_instanceFailed = true
+            raise
+    elif DisposalUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisposalUtil")
     DisposalUtil_instanceValue
 
 
@@ -50,7 +57,7 @@ proc newDisposalUtil*(): DisposalUtil =
 proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.} =
         return DisposalUtil.instance
 
-method disposeImage*(this: DisposalUtil, image: Image) {.base.} =
+method disposeImage*(this: DisposalUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         discard
 
 method disposeResource*(this: DisposalUtil, resource: Resource) {.base.} =
@@ -60,6 +67,11 @@ method disposeResource*(this: DisposalUtil, resource: Resource) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckDisposalUtil() {.used.} =
         discard DisposalUtil.getInstance()
+        discard DisposalUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDisposalUtil*() =
         discard DisposalUtil.instance
 
 

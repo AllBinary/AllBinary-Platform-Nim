@@ -52,10 +52,17 @@ export BasicArrayListDModule
 
 var BasicArrayListUtil_instanceValue: BasicArrayListUtil
 var BasicArrayListUtil_instanceSet = false
+var BasicArrayListUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicArrayListUtil]): BasicArrayListUtil =
     if not BasicArrayListUtil_instanceSet:
         BasicArrayListUtil_instanceSet = true
-        BasicArrayListUtil_instanceValue = newBasicArrayListUtil()
+        try:
+            BasicArrayListUtil_instanceValue = newBasicArrayListUtil()
+        except JException:
+            BasicArrayListUtil_instanceFailed = true
+            raise
+    elif BasicArrayListUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicArrayListUtil")
     BasicArrayListUtil_instanceValue
 
 
@@ -134,6 +141,11 @@ when defined(jStaticCheck):
     proc jStaticCheckBasicArrayListUtil() {.used.} =
         discard BasicArrayListUtil.getInstance()
         BasicArrayListUtil.main(default(JArray[string]))
+        discard BasicArrayListUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicArrayListUtil*() =
         discard BasicArrayListUtil.instance
 
 

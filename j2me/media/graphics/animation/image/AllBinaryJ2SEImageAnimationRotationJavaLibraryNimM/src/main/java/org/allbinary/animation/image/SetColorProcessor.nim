@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
@@ -31,15 +31,22 @@ type
 
 proc newSetColorProcessor*(): SetColorProcessor
 proc getInstance*(t: typedesc[SetColorProcessor]): SetColorProcessor {.discardable.}
-method updateColor*(this: SetColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor)
+method updateColor*(this: SetColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, imageToShow: JQ_javax_microedition_lcdui_ImageModule.Image, index: int32, basicColor: BasicColor)
 
 
 var SetColorProcessor_instanceCValue: SetColorProcessor
 var SetColorProcessor_instanceCSet = false
+var SetColorProcessor_instanceCFailed = false
 proc instanceC*(t: typedesc[SetColorProcessor]): SetColorProcessor =
     if not SetColorProcessor_instanceCSet:
         SetColorProcessor_instanceCSet = true
-        SetColorProcessor_instanceCValue = newSetColorProcessor()
+        try:
+            SetColorProcessor_instanceCValue = newSetColorProcessor()
+        except JException:
+            SetColorProcessor_instanceCFailed = true
+            raise
+    elif SetColorProcessor_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SetColorProcessor")
     SetColorProcessor_instanceCValue
 
 
@@ -53,12 +60,17 @@ proc newSetColorProcessor*(): SetColorProcessor =
 proc getInstance*(t: typedesc[SetColorProcessor]): SetColorProcessor {.discardable.} =
         return SetColorProcessor.instanceC
 
-method updateColor*(this: SetColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor) =
+method updateColor*(this: SetColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, imageToShow: JQ_javax_microedition_lcdui_ImageModule.Image, index: int32, basicColor: BasicColor) =
         imageModifierUtil.setColor(originalImage, imageToShow, index, basicColor)
 
 when defined(jStaticCheck):
     proc jStaticCheckSetColorProcessor() {.used.} =
         discard SetColorProcessor.getInstance()
+        discard SetColorProcessor.instanceC
+
+
+when defined(jClinits):
+    proc jclinitSetColorProcessor*() =
         discard SetColorProcessor.instanceC
 
 

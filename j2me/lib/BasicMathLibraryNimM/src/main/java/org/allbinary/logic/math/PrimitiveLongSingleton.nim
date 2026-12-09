@@ -35,10 +35,17 @@ export StringMakerModule
 
 var PrimitiveLongSingleton_instanceValue: PrimitiveLongSingleton
 var PrimitiveLongSingleton_instanceSet = false
+var PrimitiveLongSingleton_instanceFailed = false
 proc instance*(t: typedesc[PrimitiveLongSingleton]): PrimitiveLongSingleton =
     if not PrimitiveLongSingleton_instanceSet:
         PrimitiveLongSingleton_instanceSet = true
-        PrimitiveLongSingleton_instanceValue = newPrimitiveLongSingleton()
+        try:
+            PrimitiveLongSingleton_instanceValue = newPrimitiveLongSingleton()
+        except JException:
+            PrimitiveLongSingleton_instanceFailed = true
+            raise
+    elif PrimitiveLongSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PrimitiveLongSingleton")
     PrimitiveLongSingleton_instanceValue
 
 
@@ -74,6 +81,11 @@ method getNumberFromChar*(this: PrimitiveLongSingleton, numberAsChar: uint16): i
 when defined(jStaticCheck):
     proc jStaticCheckPrimitiveLongSingleton() {.used.} =
         discard PrimitiveLongSingleton.getInstance()
+        discard PrimitiveLongSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitPrimitiveLongSingleton*() =
         discard PrimitiveLongSingleton.instance
 
 

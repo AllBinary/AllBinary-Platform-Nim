@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -34,10 +34,10 @@ type
         allBinaryImageRotationAnimationInfo*: JObject
         animationBehaviorFactory*: AnimationBehaviorFactory
 
-proc newPooledImageArrayRotationAnimationFactory*(image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory
-proc initPooledImageArrayRotationAnimationFactory*(this: PooledImageArrayRotationAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory)
-proc createFactory*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.}
-proc createDXY*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.}
+proc newPooledImageArrayRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory
+proc initPooledImageArrayRotationAnimationFactory*(this: PooledImageArrayRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc createFactory*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.}
+proc createDXY*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.}
 method getInstance*(this: PooledImageArrayRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: PooledImageArrayRotationAnimationFactory, scaleProperties: ScaleProperties)
 
@@ -61,24 +61,24 @@ proc initFieldsPooledImageArrayRotationAnimationFactory(this: PooledImageArrayRo
     
     discard
 
-proc createFactory*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.} =
+proc createFactory*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.} =
         let totalAngle: int32 = int32(AngleFactory.getInstance().TOTAL_ANGLE)
         let angleIncrement: int32 = (totalAngle div GameConfigurationCentral.getInstance().getGameControlFidelity())
         return newPooledImageArrayRotationAnimationFactory(image, image.getWidth(), image.getHeight(), -(ashr(image.getWidth(), 2)), -(ashr(image.getHeight(), 2)), angleIncrement, animationBehaviorFactory)
 
-proc createDXY*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.} =
+proc createDXY*(t: typedesc[PooledImageArrayRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory {.discardable.} =
         let totalAngle: int32 = int32(AngleFactory.getInstance().TOTAL_ANGLE)
         let angleIncrement: int32 = (totalAngle div GameConfigurationCentral.getInstance().getGameControlFidelity())
         return newPooledImageArrayRotationAnimationFactory(image, image.getWidth(), image.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory)
 
-proc initPooledImageArrayRotationAnimationFactory*(this: PooledImageArrayRotationAnimationFactory, image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initPooledImageArrayRotationAnimationFactory*(this: PooledImageArrayRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         this.initFieldsPooledImageArrayRotationAnimationFactory()
         this.animationBehaviorFactory = animationBehaviorFactory
         let totalAngle: int32 = int32(AngleFactory.getInstance().TOTAL_ANGLE)
-        let imageArray: JArray[Image] = ImageToRotationImageArrayUtil.getInstance().generate(image, angleIncrement, totalAngle)
+        let imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = ImageToRotationImageArrayUtil.getInstance().generate(image, angleIncrement, totalAngle)
         this.allBinaryImageRotationAnimationInfo = newImageArrayRotationAnimationInfo(imageArray, angleIncrement, totalAngle, dx, dy)
 
-proc newPooledImageArrayRotationAnimationFactory*(image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory =
+proc newPooledImageArrayRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory =
     result = PooledImageArrayRotationAnimationFactory()
     initPooledImageArrayRotationAnimationFactory(result, image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)
 
@@ -90,7 +90,7 @@ method setInitialScale*(this: PooledImageArrayRotationAnimationFactory, scalePro
 
 when defined(jStaticCheck):
     proc jStaticCheckPooledImageArrayRotationAnimationFactory() {.used.} =
-        discard PooledImageArrayRotationAnimationFactory.createFactory(default(Image), default(AnimationBehaviorFactory))
-        discard PooledImageArrayRotationAnimationFactory.createDXY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard PooledImageArrayRotationAnimationFactory.createFactory(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(AnimationBehaviorFactory))
+        discard PooledImageArrayRotationAnimationFactory.createDXY(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(int32), default(int32), default(AnimationBehaviorFactory))
 
 

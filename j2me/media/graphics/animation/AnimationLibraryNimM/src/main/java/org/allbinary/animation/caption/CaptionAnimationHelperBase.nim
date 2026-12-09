@@ -36,10 +36,17 @@ method paintXY*(this: CaptionAnimationHelperBase, graphics: Graphics, x: int32, 
 
 var CaptionAnimationHelperBase_INSTANCEValue: CaptionAnimationHelperBase
 var CaptionAnimationHelperBase_INSTANCESet = false
+var CaptionAnimationHelperBase_INSTANCEFailed = false
 proc INSTANCE*(t: typedesc[CaptionAnimationHelperBase]): CaptionAnimationHelperBase =
     if not CaptionAnimationHelperBase_INSTANCESet:
         CaptionAnimationHelperBase_INSTANCESet = true
-        CaptionAnimationHelperBase_INSTANCEValue = newCaptionAnimationHelperBase()
+        try:
+            CaptionAnimationHelperBase_INSTANCEValue = newCaptionAnimationHelperBase()
+        except JException:
+            CaptionAnimationHelperBase_INSTANCEFailed = true
+            raise
+    elif CaptionAnimationHelperBase_INSTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CaptionAnimationHelperBase")
     CaptionAnimationHelperBase_INSTANCEValue
 
 
@@ -64,6 +71,11 @@ method paintXY*(this: CaptionAnimationHelperBase, graphics: Graphics, x: int32, 
 
 when defined(jStaticCheck):
     proc jStaticCheckCaptionAnimationHelperBase() {.used.} =
+        discard CaptionAnimationHelperBase.INSTANCE
+
+
+when defined(jClinits):
+    proc jclinitCaptionAnimationHelperBase*() =
         discard CaptionAnimationHelperBase.INSTANCE
 
 

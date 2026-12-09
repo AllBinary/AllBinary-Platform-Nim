@@ -33,10 +33,17 @@ export NullUtilModule
 
 var NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue: NullXmlRpcHandler
 var NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticSet = false
+var NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticFailed = false
 proc NULL_XML_RPC_HANDLERStatic*(t: typedesc[NullXmlRpcHandler]): NullXmlRpcHandler =
     if not NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticSet:
         NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticSet = true
-        NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue = newNullXmlRpcHandler()
+        try:
+            NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue = newNullXmlRpcHandler()
+        except JException:
+            NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticFailed = true
+            raise
+    elif NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullXmlRpcHandler")
     NullXmlRpcHandler_NULL_XML_RPC_HANDLERStaticValue
 
 
@@ -52,6 +59,11 @@ method execute*(this: NullXmlRpcHandler, `method`: string, params: BasicArrayLis
 
 when defined(jStaticCheck):
     proc jStaticCheckNullXmlRpcHandler() {.used.} =
+        discard NullXmlRpcHandler.NULL_XML_RPC_HANDLERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullXmlRpcHandler*() =
         discard NullXmlRpcHandler.NULL_XML_RPC_HANDLERStatic
 
 

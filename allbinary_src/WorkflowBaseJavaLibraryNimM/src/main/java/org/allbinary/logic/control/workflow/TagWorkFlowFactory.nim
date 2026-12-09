@@ -52,10 +52,17 @@ export LogConfigTypesModule
 
 var TagWorkFlowFactory_instanceValue: TagWorkFlowFactory
 var TagWorkFlowFactory_instanceSet = false
+var TagWorkFlowFactory_instanceFailed = false
 proc instance*(t: typedesc[TagWorkFlowFactory]): TagWorkFlowFactory =
     if not TagWorkFlowFactory_instanceSet:
         TagWorkFlowFactory_instanceSet = true
-        TagWorkFlowFactory_instanceValue = newTagWorkFlowFactory()
+        try:
+            TagWorkFlowFactory_instanceValue = newTagWorkFlowFactory()
+        except JException:
+            TagWorkFlowFactory_instanceFailed = true
+            raise
+    elif TagWorkFlowFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TagWorkFlowFactory")
     TagWorkFlowFactory_instanceValue
 
 
@@ -115,6 +122,11 @@ method getInstance*(this: TagWorkFlowFactory, abeClientInformation: AbeClientInf
 when defined(jStaticCheck):
     proc jStaticCheckTagWorkFlowFactory() {.used.} =
         discard TagWorkFlowFactory.getInstance()
+        discard TagWorkFlowFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTagWorkFlowFactory*() =
         discard TagWorkFlowFactory.instance
 
 

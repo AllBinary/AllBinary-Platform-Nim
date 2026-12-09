@@ -62,10 +62,17 @@ export GenericStoreTransformInfoObjectConfigModule
 
 var TransformInfoObjectConfigAndManipulatorFactory_instanceValue: TransformInfoObjectConfigAndManipulatorFactory
 var TransformInfoObjectConfigAndManipulatorFactory_instanceSet = false
+var TransformInfoObjectConfigAndManipulatorFactory_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoObjectConfigAndManipulatorFactory]): TransformInfoObjectConfigAndManipulatorFactory =
     if not TransformInfoObjectConfigAndManipulatorFactory_instanceSet:
         TransformInfoObjectConfigAndManipulatorFactory_instanceSet = true
-        TransformInfoObjectConfigAndManipulatorFactory_instanceValue = newTransformInfoObjectConfigAndManipulatorFactory()
+        try:
+            TransformInfoObjectConfigAndManipulatorFactory_instanceValue = newTransformInfoObjectConfigAndManipulatorFactory()
+        except JException:
+            TransformInfoObjectConfigAndManipulatorFactory_instanceFailed = true
+            raise
+    elif TransformInfoObjectConfigAndManipulatorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoObjectConfigAndManipulatorFactory")
     TransformInfoObjectConfigAndManipulatorFactory_instanceValue
 
 
@@ -131,6 +138,11 @@ method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeCli
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoObjectConfigAndManipulatorFactory() {.used.} =
         discard TransformInfoObjectConfigAndManipulatorFactory.getInstance()
+        discard TransformInfoObjectConfigAndManipulatorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoObjectConfigAndManipulatorFactory*() =
         discard TransformInfoObjectConfigAndManipulatorFactory.instance
 
 

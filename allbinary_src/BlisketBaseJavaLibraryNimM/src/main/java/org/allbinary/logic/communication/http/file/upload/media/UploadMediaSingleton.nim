@@ -61,10 +61,17 @@ export LogConfigTypesModule
 
 var UploadMediaSingleton_uploadMediaValue: UploadMediaSingleton
 var UploadMediaSingleton_uploadMediaSet = false
+var UploadMediaSingleton_uploadMediaFailed = false
 proc uploadMedia*(t: typedesc[UploadMediaSingleton]): UploadMediaSingleton =
     if not UploadMediaSingleton_uploadMediaSet:
         UploadMediaSingleton_uploadMediaSet = true
-        UploadMediaSingleton_uploadMediaValue = nil
+        try:
+            UploadMediaSingleton_uploadMediaValue = nil
+        except JException:
+            UploadMediaSingleton_uploadMediaFailed = true
+            raise
+    elif UploadMediaSingleton_uploadMediaFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UploadMediaSingleton")
     UploadMediaSingleton_uploadMediaValue
 proc `uploadMedia=`*(t: typedesc[UploadMediaSingleton], value: UploadMediaSingleton) =
     UploadMediaSingleton_uploadMediaSet = true
@@ -156,6 +163,11 @@ method isMedia*(this: UploadMediaSingleton, mediaFileType: string, aMediaType: s
 when defined(jStaticCheck):
     proc jStaticCheckUploadMediaSingleton() {.used.} =
         discard UploadMediaSingleton.getInstance()
+        discard UploadMediaSingleton.uploadMedia
+
+
+when defined(jClinits):
+    proc jclinitUploadMediaSingleton*() =
         discard UploadMediaSingleton.uploadMedia
 
 

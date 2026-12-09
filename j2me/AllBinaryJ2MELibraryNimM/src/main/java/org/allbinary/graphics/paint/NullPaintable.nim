@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[NullPaintable]): Paintable {.discardable.}
 
 var NullPaintable_SINGLETONValue: NullPaintable
 var NullPaintable_SINGLETONSet = false
+var NullPaintable_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NullPaintable]): NullPaintable =
     if not NullPaintable_SINGLETONSet:
         NullPaintable_SINGLETONSet = true
-        NullPaintable_SINGLETONValue = newNullPaintable()
+        try:
+            NullPaintable_SINGLETONValue = newNullPaintable()
+        except JException:
+            NullPaintable_SINGLETONFailed = true
+            raise
+    elif NullPaintable_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullPaintable")
     NullPaintable_SINGLETONValue
 
 
@@ -52,6 +59,11 @@ proc getInstance*(t: typedesc[NullPaintable]): Paintable {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckNullPaintable() {.used.} =
         discard NullPaintable.getInstance()
+        discard NullPaintable.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNullPaintable*() =
         discard NullPaintable.SINGLETON
 
 

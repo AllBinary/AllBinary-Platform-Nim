@@ -39,10 +39,17 @@ export StringUtilModule
 
 var FormTypeFactory_instanceValue: FormTypeFactory
 var FormTypeFactory_instanceSet = false
+var FormTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[FormTypeFactory]): FormTypeFactory =
     if not FormTypeFactory_instanceSet:
         FormTypeFactory_instanceSet = true
-        FormTypeFactory_instanceValue = newFormTypeFactory()
+        try:
+            FormTypeFactory_instanceValue = newFormTypeFactory()
+        except JException:
+            FormTypeFactory_instanceFailed = true
+            raise
+    elif FormTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FormTypeFactory")
     FormTypeFactory_instanceValue
 
 
@@ -78,6 +85,11 @@ method getFormType*(this: FormTypeFactory): FormType {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckFormTypeFactory() {.used.} =
         discard FormTypeFactory.getInstance()
+        discard FormTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitFormTypeFactory*() =
         discard FormTypeFactory.instance
 
 

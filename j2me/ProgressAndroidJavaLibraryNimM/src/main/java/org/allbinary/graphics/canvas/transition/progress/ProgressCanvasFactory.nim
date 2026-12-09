@@ -42,10 +42,17 @@ export AndroidBasicTitleProgressBarModule
 
 var ProgressCanvasFactory_PROGRESS_FORM_SCREENValue: JObject
 var ProgressCanvasFactory_PROGRESS_FORM_SCREENSet = false
+var ProgressCanvasFactory_PROGRESS_FORM_SCREENFailed = false
 proc PROGRESS_FORM_SCREEN*(t: typedesc[ProgressCanvasFactory]): JObject =
     if not ProgressCanvasFactory_PROGRESS_FORM_SCREENSet:
         ProgressCanvasFactory_PROGRESS_FORM_SCREENSet = true
-        ProgressCanvasFactory_PROGRESS_FORM_SCREENValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ProgressCanvasFactory_PROGRESS_FORM_SCREENValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ProgressCanvasFactory_PROGRESS_FORM_SCREENFailed = true
+            raise
+    elif ProgressCanvasFactory_PROGRESS_FORM_SCREENFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ProgressCanvasFactory")
     ProgressCanvasFactory_PROGRESS_FORM_SCREENValue
 proc `PROGRESS_FORM_SCREEN=`*(t: typedesc[ProgressCanvasFactory], value: JObject) =
     ProgressCanvasFactory_PROGRESS_FORM_SCREENSet = true
@@ -71,6 +78,11 @@ when defined(jStaticCheck):
     proc jStaticCheckProgressCanvasFactory() {.used.} =
         discard ProgressCanvasFactory.getInstance()
         discard ProgressCanvasFactory.getLazyInstance()
+        discard ProgressCanvasFactory.PROGRESS_FORM_SCREEN
+
+
+when defined(jClinits):
+    proc jclinitProgressCanvasFactory*() =
         discard ProgressCanvasFactory.PROGRESS_FORM_SCREEN
 
 

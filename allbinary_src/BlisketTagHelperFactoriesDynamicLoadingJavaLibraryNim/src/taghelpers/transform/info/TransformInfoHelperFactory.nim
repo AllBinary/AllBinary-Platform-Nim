@@ -31,18 +31,32 @@ method getInstance*(this: TransformInfoHelperFactory, hashMap: HashMap, pageCont
 
 var TransformInfoHelperFactory_CLASSNAMEValue: string
 var TransformInfoHelperFactory_CLASSNAMESet = false
+var TransformInfoHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[TransformInfoHelperFactory]): string =
     if not TransformInfoHelperFactory_CLASSNAMESet:
         TransformInfoHelperFactory_CLASSNAMESet = true
-        TransformInfoHelperFactory_CLASSNAMEValue = "taghelpers.transform.info.TransformInfoHelper"
+        try:
+            TransformInfoHelperFactory_CLASSNAMEValue = "taghelpers.transform.info.TransformInfoHelper"
+        except JException:
+            TransformInfoHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif TransformInfoHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoHelperFactory")
     TransformInfoHelperFactory_CLASSNAMEValue
 
 var TransformInfoHelperFactory_FACTORYNAMEValue: string
 var TransformInfoHelperFactory_FACTORYNAMESet = false
+var TransformInfoHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[TransformInfoHelperFactory]): string =
     if not TransformInfoHelperFactory_FACTORYNAMESet:
         TransformInfoHelperFactory_FACTORYNAMESet = true
-        TransformInfoHelperFactory_FACTORYNAMEValue = "TransformInfoHelperFactory"
+        try:
+            TransformInfoHelperFactory_FACTORYNAMEValue = "TransformInfoHelperFactory"
+        except JException:
+            TransformInfoHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif TransformInfoHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoHelperFactory")
     TransformInfoHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

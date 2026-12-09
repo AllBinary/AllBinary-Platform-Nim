@@ -44,10 +44,17 @@ method setSpeed*(this: UnitTechnologySingletonFactory, speed: int32) {.base.}
 
 var UnitTechnologySingletonFactory_instanceValue: UnitTechnologySingletonFactory
 var UnitTechnologySingletonFactory_instanceSet = false
+var UnitTechnologySingletonFactory_instanceFailed = false
 proc instance*(t: typedesc[UnitTechnologySingletonFactory]): UnitTechnologySingletonFactory =
     if not UnitTechnologySingletonFactory_instanceSet:
         UnitTechnologySingletonFactory_instanceSet = true
-        UnitTechnologySingletonFactory_instanceValue = newUnitTechnologySingletonFactory()
+        try:
+            UnitTechnologySingletonFactory_instanceValue = newUnitTechnologySingletonFactory()
+        except JException:
+            UnitTechnologySingletonFactory_instanceFailed = true
+            raise
+    elif UnitTechnologySingletonFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitTechnologySingletonFactory")
     UnitTechnologySingletonFactory_instanceValue
 
 
@@ -111,6 +118,11 @@ method setSpeed*(this: UnitTechnologySingletonFactory, speed: int32) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckUnitTechnologySingletonFactory() {.used.} =
         discard UnitTechnologySingletonFactory.getInstance()
+        discard UnitTechnologySingletonFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitUnitTechnologySingletonFactory*() =
         discard UnitTechnologySingletonFactory.instance
 
 

@@ -41,10 +41,17 @@ export NullUtilModule
 
 var BasicGroupFactory_instanceValue: JObject
 var BasicGroupFactory_instanceSet = false
+var BasicGroupFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicGroupFactory]): JObject =
     if not BasicGroupFactory_instanceSet:
         BasicGroupFactory_instanceSet = true
-        BasicGroupFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            BasicGroupFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            BasicGroupFactory_instanceFailed = true
+            raise
+    elif BasicGroupFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGroupFactory")
     BasicGroupFactory_instanceValue
 proc `instance=`*(t: typedesc[BasicGroupFactory], value: JObject) =
     BasicGroupFactory_instanceSet = true
@@ -80,6 +87,11 @@ proc getInstance*(t: typedesc[BasicGroupFactory]): BasicGroupFactory {.discardab
 when defined(jStaticCheck):
     proc jStaticCheckBasicGroupFactory() {.used.} =
         discard BasicGroupFactory.getInstance()
+        discard BasicGroupFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicGroupFactory*() =
         discard BasicGroupFactory.instance
 
 

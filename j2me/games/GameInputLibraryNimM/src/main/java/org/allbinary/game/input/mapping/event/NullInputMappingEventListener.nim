@@ -34,10 +34,17 @@ method onEvent*(this: NullInputMappingEventListener, eventObject: AllBinaryEvent
 
 var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue: NullInputMappingEventListener
 var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticSet = false
+var NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticFailed = false
 proc NULL_INPUT_MAPPING_EVENT_LISTENERStatic*(t: typedesc[NullInputMappingEventListener]): NullInputMappingEventListener =
     if not NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticSet:
         NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticSet = true
-        NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue = newNullInputMappingEventListener()
+        try:
+            NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue = newNullInputMappingEventListener()
+        except JException:
+            NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticFailed = true
+            raise
+    elif NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullInputMappingEventListener")
     NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENERStaticValue
 
 
@@ -56,6 +63,11 @@ method onEvent*(this: NullInputMappingEventListener, eventObject: AllBinaryEvent
 
 when defined(jStaticCheck):
     proc jStaticCheckNullInputMappingEventListener() {.used.} =
+        discard NullInputMappingEventListener.NULL_INPUT_MAPPING_EVENT_LISTENERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullInputMappingEventListener*() =
         discard NullInputMappingEventListener.NULL_INPUT_MAPPING_EVENT_LISTENERStatic
 
 

@@ -41,10 +41,17 @@ export CommonStringsModule
 
 var ImageComparisonResultCacheSingleton_cacheInterfaceValue: CacheInterface
 var ImageComparisonResultCacheSingleton_cacheInterfaceSet = false
+var ImageComparisonResultCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ImageComparisonResultCacheSingleton]): CacheInterface =
     if not ImageComparisonResultCacheSingleton_cacheInterfaceSet:
         ImageComparisonResultCacheSingleton_cacheInterfaceSet = true
-        ImageComparisonResultCacheSingleton_cacheInterfaceValue = nil
+        try:
+            ImageComparisonResultCacheSingleton_cacheInterfaceValue = nil
+        except JException:
+            ImageComparisonResultCacheSingleton_cacheInterfaceFailed = true
+            raise
+    elif ImageComparisonResultCacheSingleton_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageComparisonResultCacheSingleton")
     ImageComparisonResultCacheSingleton_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[ImageComparisonResultCacheSingleton], value: CacheInterface) =
     ImageComparisonResultCacheSingleton_cacheInterfaceSet = true
@@ -69,7 +76,8 @@ proc staticInitializerImageComparisonResultCacheSingleton() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerImageComparisonResultCacheSingleton()
+jStaticBlock("ImageComparisonResultCacheSingleton"):
+    staticInitializerImageComparisonResultCacheSingleton()
 
 
 proc initImageComparisonResultCacheSingleton*(this: ImageComparisonResultCacheSingleton) =
@@ -86,6 +94,11 @@ proc getInstance*(t: typedesc[ImageComparisonResultCacheSingleton]): CacheInterf
 when defined(jStaticCheck):
     proc jStaticCheckImageComparisonResultCacheSingleton() {.used.} =
         discard ImageComparisonResultCacheSingleton.getInstance()
+        discard ImageComparisonResultCacheSingleton.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitImageComparisonResultCacheSingleton*() =
         discard ImageComparisonResultCacheSingleton.cacheInterface
 
 

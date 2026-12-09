@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 
@@ -30,17 +30,24 @@ type
 proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil
 proc initOpenGLESImageExclusionUtil*(this: OpenGLESImageExclusionUtil)
 proc getInstance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil {.discardable.}
-method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.base, discardable.}
+method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): bool {.base, discardable.}
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
 export BasicArrayListDModule
 
 var OpenGLESImageExclusionUtil_instanceValue: OpenGLESImageExclusionUtil
 var OpenGLESImageExclusionUtil_instanceSet = false
+var OpenGLESImageExclusionUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil =
     if not OpenGLESImageExclusionUtil_instanceSet:
         OpenGLESImageExclusionUtil_instanceSet = true
-        OpenGLESImageExclusionUtil_instanceValue = newOpenGLESImageExclusionUtil()
+        try:
+            OpenGLESImageExclusionUtil_instanceValue = newOpenGLESImageExclusionUtil()
+        except JException:
+            OpenGLESImageExclusionUtil_instanceFailed = true
+            raise
+    elif OpenGLESImageExclusionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImageExclusionUtil")
     OpenGLESImageExclusionUtil_instanceValue
 
 
@@ -61,7 +68,7 @@ proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil =
     result = OpenGLESImageExclusionUtil()
     initOpenGLESImageExclusionUtil(result)
 
-method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.base, discardable.} =
+method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): bool {.base, discardable.} =
         let imageName: string = image.getName()
         var isNormalScaling: bool = this.list.size() == 0 or jStartsWith(imageName, this.EXCLUSION)
         if isNormalScaling:
@@ -84,6 +91,11 @@ method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: Image): bool {.
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESImageExclusionUtil() {.used.} =
         discard OpenGLESImageExclusionUtil.getInstance()
+        discard OpenGLESImageExclusionUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLESImageExclusionUtil*() =
         discard OpenGLESImageExclusionUtil.instance
 
 

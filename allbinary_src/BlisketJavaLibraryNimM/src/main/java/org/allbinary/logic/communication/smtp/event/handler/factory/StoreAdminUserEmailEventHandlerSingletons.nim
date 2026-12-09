@@ -58,10 +58,17 @@ export LogConfigTypesModule
 
 var StoreAdminUserEmailEventHandlerSingletons_instanceValue: StoreAdminUserEmailEventHandlerSingletons
 var StoreAdminUserEmailEventHandlerSingletons_instanceSet = false
+var StoreAdminUserEmailEventHandlerSingletons_instanceFailed = false
 proc instance*(t: typedesc[StoreAdminUserEmailEventHandlerSingletons]): StoreAdminUserEmailEventHandlerSingletons =
     if not StoreAdminUserEmailEventHandlerSingletons_instanceSet:
         StoreAdminUserEmailEventHandlerSingletons_instanceSet = true
-        StoreAdminUserEmailEventHandlerSingletons_instanceValue = newStoreAdminUserEmailEventHandlerSingletons()
+        try:
+            StoreAdminUserEmailEventHandlerSingletons_instanceValue = newStoreAdminUserEmailEventHandlerSingletons()
+        except JException:
+            StoreAdminUserEmailEventHandlerSingletons_instanceFailed = true
+            raise
+    elif StoreAdminUserEmailEventHandlerSingletons_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreAdminUserEmailEventHandlerSingletons")
     StoreAdminUserEmailEventHandlerSingletons_instanceValue
 
 
@@ -103,6 +110,11 @@ method getInstance*(this: StoreAdminUserEmailEventHandlerSingletons, userEmailEv
 when defined(jStaticCheck):
     proc jStaticCheckStoreAdminUserEmailEventHandlerSingletons() {.used.} =
         discard StoreAdminUserEmailEventHandlerSingletons.getInstance()
+        discard StoreAdminUserEmailEventHandlerSingletons.instance
+
+
+when defined(jClinits):
+    proc jclinitStoreAdminUserEmailEventHandlerSingletons*() =
         discard StoreAdminUserEmailEventHandlerSingletons.instance
 
 

@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var StoreFrontsEntityFactory_instanceValue: StoreFrontsEntityFactory
 var StoreFrontsEntityFactory_instanceSet = false
+var StoreFrontsEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[StoreFrontsEntityFactory]): StoreFrontsEntityFactory =
     if not StoreFrontsEntityFactory_instanceSet:
         StoreFrontsEntityFactory_instanceSet = true
-        StoreFrontsEntityFactory_instanceValue = newStoreFrontsEntityFactory()
+        try:
+            StoreFrontsEntityFactory_instanceValue = newStoreFrontsEntityFactory()
+        except JException:
+            StoreFrontsEntityFactory_instanceFailed = true
+            raise
+    elif StoreFrontsEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontsEntityFactory")
     StoreFrontsEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getStoreFrontsEntityInstance*(this: StoreFrontsEntityFactory): StoreFront
 when defined(jStaticCheck):
     proc jStaticCheckStoreFrontsEntityFactory() {.used.} =
         discard StoreFrontsEntityFactory.getInstance()
+        discard StoreFrontsEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStoreFrontsEntityFactory*() =
         discard StoreFrontsEntityFactory.instance
 
 

@@ -41,10 +41,17 @@ export CommonStringsModule
 
 var AllMotionRectanglesResultsCacheSingleton_cacheInterfaceValue: CacheInterface
 var AllMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = false
+var AllMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[AllMotionRectanglesResultsCacheSingleton]): CacheInterface =
     if not AllMotionRectanglesResultsCacheSingleton_cacheInterfaceSet:
         AllMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
-        AllMotionRectanglesResultsCacheSingleton_cacheInterfaceValue = nil
+        try:
+            AllMotionRectanglesResultsCacheSingleton_cacheInterfaceValue = nil
+        except JException:
+            AllMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed = true
+            raise
+    elif AllMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllMotionRectanglesResultsCacheSingleton")
     AllMotionRectanglesResultsCacheSingleton_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[AllMotionRectanglesResultsCacheSingleton], value: CacheInterface) =
     AllMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
@@ -69,7 +76,8 @@ proc staticInitializerAllMotionRectanglesResultsCacheSingleton() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerAllMotionRectanglesResultsCacheSingleton()
+jStaticBlock("AllMotionRectanglesResultsCacheSingleton"):
+    staticInitializerAllMotionRectanglesResultsCacheSingleton()
 
 
 proc initAllMotionRectanglesResultsCacheSingleton*(this: AllMotionRectanglesResultsCacheSingleton) =
@@ -86,6 +94,11 @@ proc getInstance*(t: typedesc[AllMotionRectanglesResultsCacheSingleton]): CacheI
 when defined(jStaticCheck):
     proc jStaticCheckAllMotionRectanglesResultsCacheSingleton() {.used.} =
         discard AllMotionRectanglesResultsCacheSingleton.getInstance()
+        discard AllMotionRectanglesResultsCacheSingleton.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitAllMotionRectanglesResultsCacheSingleton*() =
         discard AllMotionRectanglesResultsCacheSingleton.cacheInterface
 
 

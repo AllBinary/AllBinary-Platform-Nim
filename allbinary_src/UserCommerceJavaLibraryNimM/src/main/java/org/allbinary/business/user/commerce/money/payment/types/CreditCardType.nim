@@ -28,10 +28,17 @@ method toString*(this: CreditCardType): string {.discardable.}
 
 var CreditCardType_MAXLENValue: int32
 var CreditCardType_MAXLENSet = false
+var CreditCardType_MAXLENFailed = false
 proc MAXLEN*(t: typedesc[CreditCardType]): int32 =
     if not CreditCardType_MAXLENSet:
         CreditCardType_MAXLENSet = true
-        CreditCardType_MAXLENValue = 19
+        try:
+            CreditCardType_MAXLENValue = 19
+        except JException:
+            CreditCardType_MAXLENFailed = true
+            raise
+    elif CreditCardType_MAXLENFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CreditCardType")
     CreditCardType_MAXLENValue
 
 

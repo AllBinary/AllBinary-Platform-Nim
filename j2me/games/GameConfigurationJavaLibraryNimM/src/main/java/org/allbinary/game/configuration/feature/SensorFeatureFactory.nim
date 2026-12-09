@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[SensorFeatureFactory]): SensorFeatureFactory {.dis
 
 var SensorFeatureFactory_instanceValue: SensorFeatureFactory
 var SensorFeatureFactory_instanceSet = false
+var SensorFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[SensorFeatureFactory]): SensorFeatureFactory =
     if not SensorFeatureFactory_instanceSet:
         SensorFeatureFactory_instanceSet = true
-        SensorFeatureFactory_instanceValue = newSensorFeatureFactory()
+        try:
+            SensorFeatureFactory_instanceValue = newSensorFeatureFactory()
+        except JException:
+            SensorFeatureFactory_instanceFailed = true
+            raise
+    elif SensorFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SensorFeatureFactory")
     SensorFeatureFactory_instanceValue
 
 
@@ -71,6 +78,11 @@ proc newSensorFeatureFactory*(): SensorFeatureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckSensorFeatureFactory() {.used.} =
         discard SensorFeatureFactory.getInstance()
+        discard SensorFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSensorFeatureFactory*() =
         discard SensorFeatureFactory.instance
 
 

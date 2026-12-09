@@ -26,10 +26,17 @@ proc initInputAutomationModulesData*(this: InputAutomationModulesData)
 
 var InputAutomationModulesData_NAMEValue: string
 var InputAutomationModulesData_NAMESet = false
+var InputAutomationModulesData_NAMEFailed = false
 proc NAME*(t: typedesc[InputAutomationModulesData]): string =
     if not InputAutomationModulesData_NAMESet:
         InputAutomationModulesData_NAMESet = true
-        InputAutomationModulesData_NAMEValue = "INPUT_AUTOMATION_MODULES"
+        try:
+            InputAutomationModulesData_NAMEValue = "INPUT_AUTOMATION_MODULES"
+        except JException:
+            InputAutomationModulesData_NAMEFailed = true
+            raise
+    elif InputAutomationModulesData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationModulesData")
     InputAutomationModulesData_NAMEValue
 proc `NAME=`*(t: typedesc[InputAutomationModulesData], value: string) =
     InputAutomationModulesData_NAMESet = true

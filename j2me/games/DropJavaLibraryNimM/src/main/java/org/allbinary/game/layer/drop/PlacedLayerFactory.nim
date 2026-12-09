@@ -28,10 +28,17 @@ export BasicArrayListDModule
 
 var PlacedLayerFactory_instanceValue: PlacedLayerFactory
 var PlacedLayerFactory_instanceSet = false
+var PlacedLayerFactory_instanceFailed = false
 proc instance*(t: typedesc[PlacedLayerFactory]): PlacedLayerFactory =
     if not PlacedLayerFactory_instanceSet:
         PlacedLayerFactory_instanceSet = true
-        PlacedLayerFactory_instanceValue = newPlacedLayerFactory()
+        try:
+            PlacedLayerFactory_instanceValue = newPlacedLayerFactory()
+        except JException:
+            PlacedLayerFactory_instanceFailed = true
+            raise
+    elif PlacedLayerFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlacedLayerFactory")
     PlacedLayerFactory_instanceValue
 
 
@@ -67,6 +74,11 @@ method add*(this: PlacedLayerFactory, layerInterfaceFactoryInterface: AllBinaryL
 when defined(jStaticCheck):
     proc jStaticCheckPlacedLayerFactory() {.used.} =
         discard PlacedLayerFactory.getInstance()
+        discard PlacedLayerFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPlacedLayerFactory*() =
         discard PlacedLayerFactory.instance
 
 

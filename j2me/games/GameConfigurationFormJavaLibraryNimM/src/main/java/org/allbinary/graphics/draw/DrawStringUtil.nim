@@ -41,10 +41,17 @@ export StringUtilModule
 
 var DrawStringUtil_instanceValue: DrawStringUtil
 var DrawStringUtil_instanceSet = false
+var DrawStringUtil_instanceFailed = false
 proc instance*(t: typedesc[DrawStringUtil]): DrawStringUtil =
     if not DrawStringUtil_instanceSet:
         DrawStringUtil_instanceSet = true
-        DrawStringUtil_instanceValue = newDrawStringUtil()
+        try:
+            DrawStringUtil_instanceValue = newDrawStringUtil()
+        except JException:
+            DrawStringUtil_instanceFailed = true
+            raise
+    elif DrawStringUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DrawStringUtil")
     DrawStringUtil_instanceValue
 
 
@@ -104,6 +111,11 @@ method drawCenterStrings*(this: DrawStringUtil, graphics: Graphics, stringArray:
 when defined(jStaticCheck):
     proc jStaticCheckDrawStringUtil() {.used.} =
         discard DrawStringUtil.getInstance()
+        discard DrawStringUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDrawStringUtil*() =
         discard DrawStringUtil.instance
 
 

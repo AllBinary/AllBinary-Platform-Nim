@@ -52,10 +52,17 @@ export StringMakerModule
 
 var BufferedWriterUtil_instanceValue: BufferedWriterUtil
 var BufferedWriterUtil_instanceSet = false
+var BufferedWriterUtil_instanceFailed = false
 proc instance*(t: typedesc[BufferedWriterUtil]): BufferedWriterUtil =
     if not BufferedWriterUtil_instanceSet:
         BufferedWriterUtil_instanceSet = true
-        BufferedWriterUtil_instanceValue = newBufferedWriterUtil()
+        try:
+            BufferedWriterUtil_instanceValue = newBufferedWriterUtil()
+        except JException:
+            BufferedWriterUtil_instanceFailed = true
+            raise
+    elif BufferedWriterUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BufferedWriterUtil")
     BufferedWriterUtil_instanceValue
 
 
@@ -123,6 +130,11 @@ method write*(this: BufferedWriterUtil, abFile: AbFile, data: string) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckBufferedWriterUtil() {.used.} =
         discard BufferedWriterUtil.getInstance()
+        discard BufferedWriterUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBufferedWriterUtil*() =
         discard BufferedWriterUtil.instance
 
 

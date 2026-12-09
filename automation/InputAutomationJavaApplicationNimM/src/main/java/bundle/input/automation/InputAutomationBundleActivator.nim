@@ -62,10 +62,17 @@ export OSGIActivatorUtilModule
 
 var InputAutomationBundleActivator_moduleManagementThreadValue: JThread
 var InputAutomationBundleActivator_moduleManagementThreadSet = false
+var InputAutomationBundleActivator_moduleManagementThreadFailed = false
 proc moduleManagementThread*(t: typedesc[InputAutomationBundleActivator]): JThread =
     if not InputAutomationBundleActivator_moduleManagementThreadSet:
         InputAutomationBundleActivator_moduleManagementThreadSet = true
-        InputAutomationBundleActivator_moduleManagementThreadValue = nil
+        try:
+            InputAutomationBundleActivator_moduleManagementThreadValue = nil
+        except JException:
+            InputAutomationBundleActivator_moduleManagementThreadFailed = true
+            raise
+    elif InputAutomationBundleActivator_moduleManagementThreadFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationBundleActivator")
     InputAutomationBundleActivator_moduleManagementThreadValue
 proc `moduleManagementThread=`*(t: typedesc[InputAutomationBundleActivator], value: JThread) =
     InputAutomationBundleActivator_moduleManagementThreadSet = true
@@ -73,10 +80,17 @@ proc `moduleManagementThread=`*(t: typedesc[InputAutomationBundleActivator], val
 
 var InputAutomationBundleActivator_bundleContextValue: BundleContext
 var InputAutomationBundleActivator_bundleContextSet = false
+var InputAutomationBundleActivator_bundleContextFailed = false
 proc bundleContext*(t: typedesc[InputAutomationBundleActivator]): BundleContext =
     if not InputAutomationBundleActivator_bundleContextSet:
         InputAutomationBundleActivator_bundleContextSet = true
-        InputAutomationBundleActivator_bundleContextValue = nil
+        try:
+            InputAutomationBundleActivator_bundleContextValue = nil
+        except JException:
+            InputAutomationBundleActivator_bundleContextFailed = true
+            raise
+    elif InputAutomationBundleActivator_bundleContextFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationBundleActivator")
     InputAutomationBundleActivator_bundleContextValue
 proc `bundleContext=`*(t: typedesc[InputAutomationBundleActivator], value: BundleContext) =
     InputAutomationBundleActivator_bundleContextSet = true
@@ -130,6 +144,12 @@ method stop*(this: InputAutomationBundleActivator, context: BundleContext) {.bas
 when defined(jStaticCheck):
     proc jStaticCheckInputAutomationBundleActivator() {.used.} =
         discard InputAutomationBundleActivator.getBundleContext()
+        discard InputAutomationBundleActivator.moduleManagementThread
+        discard InputAutomationBundleActivator.bundleContext
+
+
+when defined(jClinits):
+    proc jclinitInputAutomationBundleActivator*() =
         discard InputAutomationBundleActivator.moduleManagementThread
         discard InputAutomationBundleActivator.bundleContext
 

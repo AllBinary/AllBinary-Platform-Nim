@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/RotationAnimation as RotationAnimationModule
@@ -33,14 +33,14 @@ export ImageModifierUtilModule
 type
     ImageArrayBaseRotationAnimation* = ref object of RotationAnimation
         imageModifierUtil*: ImageModifierUtil
-        originalImageArray*: JArray[Image]
-        imageArray*: JArray[Image]
-        currentImage*: Image
+        originalImageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        imageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        currentImage*: JQ_javax_microedition_lcdui_ImageModule.Image
         totalFrames*: int32
         anchor*: int32
 
-proc newImageArrayBaseRotationAnimation*(originalImageArray: JArray[Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): ImageArrayBaseRotationAnimation
-proc initImageArrayBaseRotationAnimation*(this: ImageArrayBaseRotationAnimation, originalImageArray: JArray[Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior)
+proc newImageArrayBaseRotationAnimation*(originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): ImageArrayBaseRotationAnimation
+proc initImageArrayBaseRotationAnimation*(this: ImageArrayBaseRotationAnimation, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior)
 method getAnimationSize*(this: ImageArrayBaseRotationAnimation): int32 {.discardable.}
 method setAlpha*(this: ImageArrayBaseRotationAnimation, alpha: int32)
 method nextRotation*(this: ImageArrayBaseRotationAnimation)
@@ -48,7 +48,7 @@ method previousRotation*(this: ImageArrayBaseRotationAnimation)
 method setFrame*(this: ImageArrayBaseRotationAnimation, index2: int32)
 method setSequence*(this: ImageArrayBaseRotationAnimation, sequence: JArray[int32])
 method getSequence*(this: ImageArrayBaseRotationAnimation): JArray[int32] {.discardable.}
-method setImageArray*(this: ImageArrayBaseRotationAnimation, imageArray: JArray[Image]) {.base.}
+method setImageArray*(this: ImageArrayBaseRotationAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.}
 method paintXY*(this: ImageArrayBaseRotationAnimation, graphics: Graphics, x: int32, y: int32)
 method close*(this: ImageArrayBaseRotationAnimation) {.base.}
 method finalize*(this: ImageArrayBaseRotationAnimation)
@@ -75,14 +75,14 @@ proc initFieldsImageArrayBaseRotationAnimation(this: ImageArrayBaseRotationAnima
     this.anchor = Anchor.TOP_LEFT
     discard
 
-proc initImageArrayBaseRotationAnimation*(this: ImageArrayBaseRotationAnimation, originalImageArray: JArray[Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior) =
+proc initImageArrayBaseRotationAnimation*(this: ImageArrayBaseRotationAnimation, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior) =
         initRotationAnimation(this, angleInfo, CircularIndexUtil.createInstance(360 div int32(angleInfo.getAngleIncrementInfo().getAngleIncrement())), animationBehavior)
         this.initFieldsImageArrayBaseRotationAnimation()
         this.originalImageArray = originalImageArray
         this.setImageArray(this.imageModifierUtil.getImageArray(originalImageArray))
         this.currentImage = this.imageArray[this.circularIndexUtil.getIndex()]
 
-proc newImageArrayBaseRotationAnimation*(originalImageArray: JArray[Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): ImageArrayBaseRotationAnimation =
+proc newImageArrayBaseRotationAnimation*(originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): ImageArrayBaseRotationAnimation =
     result = ImageArrayBaseRotationAnimation()
     initImageArrayBaseRotationAnimation(result, originalImageArray, angleInfo, animationBehavior)
 
@@ -120,7 +120,7 @@ method setSequence*(this: ImageArrayBaseRotationAnimation, sequence: JArray[int3
 method getSequence*(this: ImageArrayBaseRotationAnimation): JArray[int32] {.discardable.} =
         return PrimitiveIntUtil.getArrayInstance()
 
-method setImageArray*(this: ImageArrayBaseRotationAnimation, imageArray: JArray[Image]) {.base.} =
+method setImageArray*(this: ImageArrayBaseRotationAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.} =
         this.imageArray = imageArray
         this.totalFrames = imageArray.length
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames)
@@ -161,5 +161,5 @@ method finalize*(this: ImageArrayBaseRotationAnimation) =
         disposalUtil.disposeImage(this.currentImage)
 
 when declared(newImageArrayBaseRotationAnimationHook3):
-    newImageArrayBaseRotationAnimationHook3 = proc (originalImageArray: JArray[Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): RotationAnimation = newImageArrayBaseRotationAnimation(originalImageArray, angleInfo, animationBehavior)
+    newImageArrayBaseRotationAnimationHook3 = proc (originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): RotationAnimation = newImageArrayBaseRotationAnimation(originalImageArray, angleInfo, animationBehavior)
 

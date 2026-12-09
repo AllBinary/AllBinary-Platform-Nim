@@ -33,10 +33,17 @@ method translate2*(this: OpenGLESImageTranslate, gl: GL10, openGLESImage: OpenGL
 
 var OpenGLESImageTranslate_instanceValue: OpenGLESImageTranslate
 var OpenGLESImageTranslate_instanceSet = false
+var OpenGLESImageTranslate_instanceFailed = false
 proc instance*(t: typedesc[OpenGLESImageTranslate]): OpenGLESImageTranslate =
     if not OpenGLESImageTranslate_instanceSet:
         OpenGLESImageTranslate_instanceSet = true
-        OpenGLESImageTranslate_instanceValue = newOpenGLESImageTranslate()
+        try:
+            OpenGLESImageTranslate_instanceValue = newOpenGLESImageTranslate()
+        except JException:
+            OpenGLESImageTranslate_instanceFailed = true
+            raise
+    elif OpenGLESImageTranslate_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImageTranslate")
     OpenGLESImageTranslate_instanceValue
 
 
@@ -59,6 +66,11 @@ method translate2*(this: OpenGLESImageTranslate, gl: GL10, openGLESImage: OpenGL
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESImageTranslate() {.used.} =
         discard OpenGLESImageTranslate.getInstance()
+        discard OpenGLESImageTranslate.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLESImageTranslate*() =
         discard OpenGLESImageTranslate.instance
 
 

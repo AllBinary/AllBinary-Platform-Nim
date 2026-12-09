@@ -26,10 +26,17 @@ proc initEchoResponseTypeThreeData*(this: EchoResponseTypeThreeData)
 
 var EchoResponseTypeThreeData_NAMEValue: string
 var EchoResponseTypeThreeData_NAMESet = false
+var EchoResponseTypeThreeData_NAMEFailed = false
 proc NAME*(t: typedesc[EchoResponseTypeThreeData]): string =
     if not EchoResponseTypeThreeData_NAMESet:
         EchoResponseTypeThreeData_NAMESet = true
-        EchoResponseTypeThreeData_NAMEValue = "ECHOTYPE3"
+        try:
+            EchoResponseTypeThreeData_NAMEValue = "ECHOTYPE3"
+        except JException:
+            EchoResponseTypeThreeData_NAMEFailed = true
+            raise
+    elif EchoResponseTypeThreeData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EchoResponseTypeThreeData")
     EchoResponseTypeThreeData_NAMEValue
 proc `NAME=`*(t: typedesc[EchoResponseTypeThreeData], value: string) =
     EchoResponseTypeThreeData_NAMESet = true

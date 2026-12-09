@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[FilePathData]): FilePathData {.discardable.}
 
 var FilePathData_instanceValue: FilePathData
 var FilePathData_instanceSet = false
+var FilePathData_instanceFailed = false
 proc instance*(t: typedesc[FilePathData]): FilePathData =
     if not FilePathData_instanceSet:
         FilePathData_instanceSet = true
-        FilePathData_instanceValue = newFilePathData()
+        try:
+            FilePathData_instanceValue = newFilePathData()
+        except JException:
+            FilePathData_instanceFailed = true
+            raise
+    elif FilePathData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FilePathData")
     FilePathData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newFilePathData*(): FilePathData =
 when defined(jStaticCheck):
     proc jStaticCheckFilePathData() {.used.} =
         discard FilePathData.getInstance()
+        discard FilePathData.instance
+
+
+when defined(jClinits):
+    proc jclinitFilePathData*() =
         discard FilePathData.instance
 
 

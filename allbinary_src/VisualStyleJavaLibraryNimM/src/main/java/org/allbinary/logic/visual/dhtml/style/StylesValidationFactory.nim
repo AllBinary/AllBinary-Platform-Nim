@@ -65,10 +65,17 @@ export StyleDataModule
 
 var StylesValidationFactory_instanceValue: StylesValidationFactory
 var StylesValidationFactory_instanceSet = false
+var StylesValidationFactory_instanceFailed = false
 proc instance*(t: typedesc[StylesValidationFactory]): StylesValidationFactory =
     if not StylesValidationFactory_instanceSet:
         StylesValidationFactory_instanceSet = true
-        StylesValidationFactory_instanceValue = newStylesValidationFactory()
+        try:
+            StylesValidationFactory_instanceValue = newStylesValidationFactory()
+        except JException:
+            StylesValidationFactory_instanceFailed = true
+            raise
+    elif StylesValidationFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StylesValidationFactory")
     StylesValidationFactory_instanceValue
 
 
@@ -124,6 +131,11 @@ when defined(jStaticCheck):
     proc jStaticCheckStylesValidationFactory() {.used.} =
         discard StylesValidationFactory.getInstance()
         discard StylesValidationFactory.getInstance(default(HashMap))
+        discard StylesValidationFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStylesValidationFactory*() =
         discard StylesValidationFactory.instance
 
 

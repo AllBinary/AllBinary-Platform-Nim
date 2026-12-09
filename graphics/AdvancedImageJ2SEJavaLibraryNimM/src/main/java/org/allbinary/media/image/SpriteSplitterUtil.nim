@@ -61,10 +61,17 @@ export ImageUnifierUtilModule
 
 var SpriteSplitterUtil_instanceValue: SpriteSplitterUtil
 var SpriteSplitterUtil_instanceSet = false
+var SpriteSplitterUtil_instanceFailed = false
 proc instance*(t: typedesc[SpriteSplitterUtil]): SpriteSplitterUtil =
     if not SpriteSplitterUtil_instanceSet:
         SpriteSplitterUtil_instanceSet = true
-        SpriteSplitterUtil_instanceValue = newSpriteSplitterUtil()
+        try:
+            SpriteSplitterUtil_instanceValue = newSpriteSplitterUtil()
+        except JException:
+            SpriteSplitterUtil_instanceFailed = true
+            raise
+    elif SpriteSplitterUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpriteSplitterUtil")
     SpriteSplitterUtil_instanceValue
 
 
@@ -200,6 +207,11 @@ method process*(this: SpriteSplitterUtil, imageProcessorInput: ImageProcessorInp
 when defined(jStaticCheck):
     proc jStaticCheckSpriteSplitterUtil() {.used.} =
         discard SpriteSplitterUtil.getInstance()
+        discard SpriteSplitterUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitSpriteSplitterUtil*() =
         discard SpriteSplitterUtil.instance
 
 

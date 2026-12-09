@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
 export FeaturesModule
 import org/allbinary/game/configuration/feature/GameFeatureFactory as GameFeatureFactoryModule
@@ -43,9 +43,9 @@ type
 proc newImageCopyUtil*(): ImageCopyUtil
 proc initImageCopyUtil*(this: ImageCopyUtil)
 proc getInstance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil {.discardable.}
-method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
-method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.}
-method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.}
+method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, canvasScale: float32, resize: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
@@ -54,10 +54,17 @@ export AnchorModule
 
 var ImageCopyUtil_instanceValue: ImageCopyUtil
 var ImageCopyUtil_instanceSet = false
+var ImageCopyUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
     if not ImageCopyUtil_instanceSet:
         ImageCopyUtil_instanceSet = true
-        ImageCopyUtil_instanceValue = newImageCopyUtil()
+        try:
+            ImageCopyUtil_instanceValue = newImageCopyUtil()
+        except JException:
+            ImageCopyUtil_instanceFailed = true
+            raise
+    elif ImageCopyUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCopyUtil")
     ImageCopyUtil_instanceValue
 
 
@@ -83,21 +90,21 @@ proc newImageCopyUtil*(): ImageCopyUtil =
     result = ImageCopyUtil()
     initImageCopyUtil(result)
 
-method createImageForRotation*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.createImage(originalImage)
 
-method createImage*(this: ImageCopyUtil, originalImage: Image): Image {.base, discardable.} =
+method createImage*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, newJException("Exception", ""))
             return originalImage
-        let image: Image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCreationUtil.createImageWH(originalImage.getWidth(), originalImage.getHeight())
         if image.isMutable():
             image.getGraphics().drawImage(originalImage, 0, 0, this.anchor)
             return image
         else:
             raise newJException("Exception", "Not Mutable")
 
-method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale: float32, resize: bool): Image {.base, discardable.} =
+method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, canvasScale: float32, resize: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if (not this.features.isFeature(this.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION)):
             this.logUtil.put(this.NO_COPY, this, this.commonStrings.CONSTRUCTOR, newJException("Exception", ""))
             return originalImage
@@ -108,7 +115,7 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
                 newWidth = newHeight
             if newHeight < newWidth:
                 newHeight = newWidth
-        let image: Image = this.imageCreationUtil.createImageWH(newWidth, newHeight)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCreationUtil.createImageWH(newWidth, newHeight)
         if image.isMutable():
             let halfWidthDelta: int32 = (newWidth -% originalImage.getWidth()) div 2
             let halfHeightDelta: int32 = (newHeight -% originalImage.getHeight()) div 2
@@ -121,6 +128,11 @@ method createImageScale*(this: ImageCopyUtil, originalImage: Image, canvasScale:
 when defined(jStaticCheck):
     proc jStaticCheckImageCopyUtil() {.used.} =
         discard ImageCopyUtil.getInstance()
+        discard ImageCopyUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCopyUtil*() =
         discard ImageCopyUtil.instance
 
 

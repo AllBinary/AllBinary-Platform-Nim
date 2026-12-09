@@ -63,10 +63,17 @@ export NullAnimationFactoryModule
 
 var FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue: FeaturedAnimationInterfaceFactoryInterfaceFactory
 var FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet = false
+var FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEFailed = false
 proc INSTANCE*(t: typedesc[FeaturedAnimationInterfaceFactoryInterfaceFactory]): FeaturedAnimationInterfaceFactoryInterfaceFactory =
     if not FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet:
         FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet = true
-        FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue = newFeaturedAnimationInterfaceFactoryInterfaceFactory()
+        try:
+            FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue = newFeaturedAnimationInterfaceFactoryInterfaceFactory()
+        except JException:
+            FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEFailed = true
+            raise
+    elif FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FeaturedAnimationInterfaceFactoryInterfaceFactory")
     FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCEValue
 proc `INSTANCE=`*(t: typedesc[FeaturedAnimationInterfaceFactoryInterfaceFactory], value: FeaturedAnimationInterfaceFactoryInterfaceFactory) =
     FeaturedAnimationInterfaceFactoryInterfaceFactory_INSTANCESet = true
@@ -175,6 +182,11 @@ method getBasicAnimationInterfaceFactoryInstance*(this: FeaturedAnimationInterfa
 when defined(jStaticCheck):
     proc jStaticCheckFeaturedAnimationInterfaceFactoryInterfaceFactory() {.used.} =
         discard FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
+        discard FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE
+
+
+when defined(jClinits):
+    proc jclinitFeaturedAnimationInterfaceFactoryInterfaceFactory*() =
         discard FeaturedAnimationInterfaceFactoryInterfaceFactory.INSTANCE
 
 

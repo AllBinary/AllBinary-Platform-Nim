@@ -26,10 +26,17 @@ proc initBasicUserRoleData*(this: BasicUserRoleData)
 
 var BasicUserRoleData_NAMEValue: string
 var BasicUserRoleData_NAMESet = false
+var BasicUserRoleData_NAMEFailed = false
 proc NAME*(t: typedesc[BasicUserRoleData]): string =
     if not BasicUserRoleData_NAMESet:
         BasicUserRoleData_NAMESet = true
-        BasicUserRoleData_NAMEValue = "BASIC_USER_ROLE_NAME"
+        try:
+            BasicUserRoleData_NAMEValue = "BASIC_USER_ROLE_NAME"
+        except JException:
+            BasicUserRoleData_NAMEFailed = true
+            raise
+    elif BasicUserRoleData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicUserRoleData")
     BasicUserRoleData_NAMEValue
 
 

@@ -31,10 +31,17 @@ method getInputProcessor*(this: InputProcessorFactory): InputProcessor {.base, d
 
 var InputProcessorFactory_instanceValue: InputProcessorFactory
 var InputProcessorFactory_instanceSet = false
+var InputProcessorFactory_instanceFailed = false
 proc instance*(t: typedesc[InputProcessorFactory]): InputProcessorFactory =
     if not InputProcessorFactory_instanceSet:
         InputProcessorFactory_instanceSet = true
-        InputProcessorFactory_instanceValue = newInputProcessorFactory()
+        try:
+            InputProcessorFactory_instanceValue = newInputProcessorFactory()
+        except JException:
+            InputProcessorFactory_instanceFailed = true
+            raise
+    elif InputProcessorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputProcessorFactory")
     InputProcessorFactory_instanceValue
 
 
@@ -59,6 +66,11 @@ method getInputProcessor*(this: InputProcessorFactory): InputProcessor {.base, d
 when defined(jStaticCheck):
     proc jStaticCheckInputProcessorFactory() {.used.} =
         discard InputProcessorFactory.getInstance()
+        discard InputProcessorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInputProcessorFactory*() =
         discard InputProcessorFactory.instance
 
 

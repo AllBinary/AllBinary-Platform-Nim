@@ -74,34 +74,62 @@ method run*(this: InputAutomationNewBundleRunnable)
 
 var InputAutomationNewBundleRunnable_FILEValue: string
 var InputAutomationNewBundleRunnable_FILESet = false
+var InputAutomationNewBundleRunnable_FILEFailed = false
 proc FILE*(t: typedesc[InputAutomationNewBundleRunnable]): string =
     if not InputAutomationNewBundleRunnable_FILESet:
         InputAutomationNewBundleRunnable_FILESet = true
-        InputAutomationNewBundleRunnable_FILEValue = "file:"
+        try:
+            InputAutomationNewBundleRunnable_FILEValue = "file:"
+        except JException:
+            InputAutomationNewBundleRunnable_FILEFailed = true
+            raise
+    elif InputAutomationNewBundleRunnable_FILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationNewBundleRunnable")
     InputAutomationNewBundleRunnable_FILEValue
 
 var InputAutomationNewBundleRunnable_JAR_DIR_PROPValue: string
 var InputAutomationNewBundleRunnable_JAR_DIR_PROPSet = false
+var InputAutomationNewBundleRunnable_JAR_DIR_PROPFailed = false
 proc JAR_DIR_PROPPrivate*(t: typedesc[InputAutomationNewBundleRunnable]): string =
     if not InputAutomationNewBundleRunnable_JAR_DIR_PROPSet:
         InputAutomationNewBundleRunnable_JAR_DIR_PROPSet = true
-        InputAutomationNewBundleRunnable_JAR_DIR_PROPValue = "org.knopflerfish.gosg.jars"
+        try:
+            InputAutomationNewBundleRunnable_JAR_DIR_PROPValue = "org.knopflerfish.gosg.jars"
+        except JException:
+            InputAutomationNewBundleRunnable_JAR_DIR_PROPFailed = true
+            raise
+    elif InputAutomationNewBundleRunnable_JAR_DIR_PROPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationNewBundleRunnable")
     InputAutomationNewBundleRunnable_JAR_DIR_PROPValue
 
 var InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue: string
 var InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet = false
+var InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHFailed = false
 proc INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHPrivate*(t: typedesc[InputAutomationNewBundleRunnable]): string =
     if not InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet:
         InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHSet = true
-        InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue = "ia/auto"
+        try:
+            InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue = "ia/auto"
+        except JException:
+            InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHFailed = true
+            raise
+    elif InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationNewBundleRunnable")
     InputAutomationNewBundleRunnable_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATHValue
 
 var InputAutomationNewBundleRunnable_MODULES_START_LEVELValue: int32
 var InputAutomationNewBundleRunnable_MODULES_START_LEVELSet = false
+var InputAutomationNewBundleRunnable_MODULES_START_LEVELFailed = false
 proc MODULES_START_LEVELPrivate*(t: typedesc[InputAutomationNewBundleRunnable]): int32 =
     if not InputAutomationNewBundleRunnable_MODULES_START_LEVELSet:
         InputAutomationNewBundleRunnable_MODULES_START_LEVELSet = true
-        InputAutomationNewBundleRunnable_MODULES_START_LEVELValue = 8
+        try:
+            InputAutomationNewBundleRunnable_MODULES_START_LEVELValue = 8
+        except JException:
+            InputAutomationNewBundleRunnable_MODULES_START_LEVELFailed = true
+            raise
+    elif InputAutomationNewBundleRunnable_MODULES_START_LEVELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationNewBundleRunnable")
     InputAutomationNewBundleRunnable_MODULES_START_LEVELValue
 
 import org/osgi/framework/BundleContext as BundleContextModule

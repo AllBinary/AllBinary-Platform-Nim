@@ -31,18 +31,32 @@ method getInstance*(this: OrderHistoryHelperFactory, hashMap: HashMap, pageConte
 
 var OrderHistoryHelperFactory_CLASSNAMEValue: string
 var OrderHistoryHelperFactory_CLASSNAMESet = false
+var OrderHistoryHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[OrderHistoryHelperFactory]): string =
     if not OrderHistoryHelperFactory_CLASSNAMESet:
         OrderHistoryHelperFactory_CLASSNAMESet = true
-        OrderHistoryHelperFactory_CLASSNAMEValue = "admin.taghelpers.OrderHistoryHelper"
+        try:
+            OrderHistoryHelperFactory_CLASSNAMEValue = "admin.taghelpers.OrderHistoryHelper"
+        except JException:
+            OrderHistoryHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif OrderHistoryHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderHistoryHelperFactory")
     OrderHistoryHelperFactory_CLASSNAMEValue
 
 var OrderHistoryHelperFactory_FACTORYNAMEValue: string
 var OrderHistoryHelperFactory_FACTORYNAMESet = false
+var OrderHistoryHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[OrderHistoryHelperFactory]): string =
     if not OrderHistoryHelperFactory_FACTORYNAMESet:
         OrderHistoryHelperFactory_FACTORYNAMESet = true
-        OrderHistoryHelperFactory_FACTORYNAMEValue = "OrderHistoryHelperFactory"
+        try:
+            OrderHistoryHelperFactory_FACTORYNAMEValue = "OrderHistoryHelperFactory"
+        except JException:
+            OrderHistoryHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif OrderHistoryHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderHistoryHelperFactory")
     OrderHistoryHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

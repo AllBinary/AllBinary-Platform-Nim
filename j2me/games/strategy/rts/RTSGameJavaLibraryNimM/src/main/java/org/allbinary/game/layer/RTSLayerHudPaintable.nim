@@ -57,10 +57,17 @@ export BasicWeaponPartModule
 
 var RTSLayerHudPaintable_instanceValue: RTSLayerHudPaintable
 var RTSLayerHudPaintable_instanceSet = false
+var RTSLayerHudPaintable_instanceFailed = false
 proc instance*(t: typedesc[RTSLayerHudPaintable]): RTSLayerHudPaintable =
     if not RTSLayerHudPaintable_instanceSet:
         RTSLayerHudPaintable_instanceSet = true
-        RTSLayerHudPaintable_instanceValue = newRTSLayerHudPaintable()
+        try:
+            RTSLayerHudPaintable_instanceValue = newRTSLayerHudPaintable()
+        except JException:
+            RTSLayerHudPaintable_instanceFailed = true
+            raise
+    elif RTSLayerHudPaintable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayerHudPaintable")
     RTSLayerHudPaintable_instanceValue
 
 
@@ -120,6 +127,11 @@ method getRtsLayer*(this: RTSLayerHudPaintable): CollidableDestroyableDamageable
 when defined(jStaticCheck):
     proc jStaticCheckRTSLayerHudPaintable() {.used.} =
         discard RTSLayerHudPaintable.getInstance()
+        discard RTSLayerHudPaintable.instance
+
+
+when defined(jClinits):
+    proc jclinitRTSLayerHudPaintable*() =
         discard RTSLayerHudPaintable.instance
 
 

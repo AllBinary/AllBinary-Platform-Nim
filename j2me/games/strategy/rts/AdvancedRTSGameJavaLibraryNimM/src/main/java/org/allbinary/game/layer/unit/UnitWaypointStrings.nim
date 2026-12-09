@@ -47,10 +47,17 @@ export CommonLabelsModule
 
 var UnitWaypointStrings_instanceValue: UnitWaypointStrings
 var UnitWaypointStrings_instanceSet = false
+var UnitWaypointStrings_instanceFailed = false
 proc instance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings =
     if not UnitWaypointStrings_instanceSet:
         UnitWaypointStrings_instanceSet = true
-        UnitWaypointStrings_instanceValue = newUnitWaypointStrings()
+        try:
+            UnitWaypointStrings_instanceValue = newUnitWaypointStrings()
+        except JException:
+            UnitWaypointStrings_instanceFailed = true
+            raise
+    elif UnitWaypointStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitWaypointStrings")
     UnitWaypointStrings_instanceValue
 
 
@@ -89,6 +96,11 @@ proc getInstance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings {.disca
 when defined(jStaticCheck):
     proc jStaticCheckUnitWaypointStrings() {.used.} =
         discard UnitWaypointStrings.getInstance()
+        discard UnitWaypointStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitUnitWaypointStrings*() =
         discard UnitWaypointStrings.instance
 
 

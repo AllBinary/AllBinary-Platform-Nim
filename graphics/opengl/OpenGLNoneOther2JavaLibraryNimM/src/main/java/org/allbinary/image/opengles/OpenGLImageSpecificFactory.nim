@@ -28,10 +28,17 @@ proc getInstance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificF
 
 var OpenGLImageSpecificFactory_instanceValue: OpenGLImageSpecificFactory
 var OpenGLImageSpecificFactory_instanceSet = false
+var OpenGLImageSpecificFactory_instanceFailed = false
 proc instance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFactory =
     if not OpenGLImageSpecificFactory_instanceSet:
         OpenGLImageSpecificFactory_instanceSet = true
-        OpenGLImageSpecificFactory_instanceValue = newOpenGLImageSpecificFactory()
+        try:
+            OpenGLImageSpecificFactory_instanceValue = newOpenGLImageSpecificFactory()
+        except JException:
+            OpenGLImageSpecificFactory_instanceFailed = true
+            raise
+    elif OpenGLImageSpecificFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLImageSpecificFactory")
     OpenGLImageSpecificFactory_instanceValue
 
 
@@ -53,6 +60,11 @@ proc getInstance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificF
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLImageSpecificFactory() {.used.} =
         discard OpenGLImageSpecificFactory.getInstance()
+        discard OpenGLImageSpecificFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLImageSpecificFactory*() =
         discard OpenGLImageSpecificFactory.instance
 
 

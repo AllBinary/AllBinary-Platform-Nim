@@ -65,18 +65,32 @@ export VirtualKeyboardEventHandlerModule
 
 var LicenseRegistrationTextBox_DISPLAY_COMMANDValue: Command
 var LicenseRegistrationTextBox_DISPLAY_COMMANDSet = false
+var LicenseRegistrationTextBox_DISPLAY_COMMANDFailed = false
 proc DISPLAY_COMMAND*(t: typedesc[LicenseRegistrationTextBox]): Command =
     if not LicenseRegistrationTextBox_DISPLAY_COMMANDSet:
         LicenseRegistrationTextBox_DISPLAY_COMMANDSet = true
-        LicenseRegistrationTextBox_DISPLAY_COMMANDValue = newCommand("Register", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
+        try:
+            LicenseRegistrationTextBox_DISPLAY_COMMANDValue = newCommand("Register", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
+        except JException:
+            LicenseRegistrationTextBox_DISPLAY_COMMANDFailed = true
+            raise
+    elif LicenseRegistrationTextBox_DISPLAY_COMMANDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseRegistrationTextBox")
     LicenseRegistrationTextBox_DISPLAY_COMMANDValue
 
 var LicenseRegistrationTextBox_SUBMIT_COMMANDValue: Command
 var LicenseRegistrationTextBox_SUBMIT_COMMANDSet = false
+var LicenseRegistrationTextBox_SUBMIT_COMMANDFailed = false
 proc SUBMIT_COMMAND*(t: typedesc[LicenseRegistrationTextBox]): Command =
     if not LicenseRegistrationTextBox_SUBMIT_COMMANDSet:
         LicenseRegistrationTextBox_SUBMIT_COMMANDSet = true
-        LicenseRegistrationTextBox_SUBMIT_COMMANDValue = newCommand("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
+        try:
+            LicenseRegistrationTextBox_SUBMIT_COMMANDValue = newCommand("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
+        except JException:
+            LicenseRegistrationTextBox_SUBMIT_COMMANDFailed = true
+            raise
+    elif LicenseRegistrationTextBox_SUBMIT_COMMANDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseRegistrationTextBox")
     LicenseRegistrationTextBox_SUBMIT_COMMANDValue
 
 
@@ -134,6 +148,12 @@ method submit*(this: LicenseRegistrationTextBox) =
 
 when defined(jStaticCheck):
     proc jStaticCheckLicenseRegistrationTextBox() {.used.} =
+        discard LicenseRegistrationTextBox.DISPLAY_COMMAND
+        discard LicenseRegistrationTextBox.SUBMIT_COMMAND
+
+
+when defined(jClinits):
+    proc jclinitLicenseRegistrationTextBox*() =
         discard LicenseRegistrationTextBox.DISPLAY_COMMAND
         discard LicenseRegistrationTextBox.SUBMIT_COMMAND
 

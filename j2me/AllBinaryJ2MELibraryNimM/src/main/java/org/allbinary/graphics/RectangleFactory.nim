@@ -30,18 +30,32 @@ export PointFactoryModule
 
 var RectangleFactory_SINGLETONValue: Rectangle
 var RectangleFactory_SINGLETONSet = false
+var RectangleFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RectangleFactory]): Rectangle =
     if not RectangleFactory_SINGLETONSet:
         RectangleFactory_SINGLETONSet = true
-        RectangleFactory_SINGLETONValue = newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)
+        try:
+            RectangleFactory_SINGLETONValue = newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0)
+        except JException:
+            RectangleFactory_SINGLETONFailed = true
+            raise
+    elif RectangleFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RectangleFactory")
     RectangleFactory_SINGLETONValue
 
 var RectangleFactory_ARRAY_OF_ARRAYSValue: JArray[JArray[Rectangle]]
 var RectangleFactory_ARRAY_OF_ARRAYSSet = false
+var RectangleFactory_ARRAY_OF_ARRAYSFailed = false
 proc ARRAY_OF_ARRAYS*(t: typedesc[RectangleFactory]): JArray[JArray[Rectangle]] =
     if not RectangleFactory_ARRAY_OF_ARRAYSSet:
         RectangleFactory_ARRAY_OF_ARRAYSSet = true
-        RectangleFactory_ARRAY_OF_ARRAYSValue = newJArrayOf[JArray[Rectangle]](0, proc (): JArray[Rectangle] = newJArray[Rectangle](0, default(Rectangle)))
+        try:
+            RectangleFactory_ARRAY_OF_ARRAYSValue = newJArrayOf[JArray[Rectangle]](0, proc (): JArray[Rectangle] = newJArray[Rectangle](0, default(Rectangle)))
+        except JException:
+            RectangleFactory_ARRAY_OF_ARRAYSFailed = true
+            raise
+    elif RectangleFactory_ARRAY_OF_ARRAYSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RectangleFactory")
     RectangleFactory_ARRAY_OF_ARRAYSValue
 
 
@@ -54,6 +68,12 @@ proc newRectangleFactory*(): RectangleFactory =
 
 when defined(jStaticCheck):
     proc jStaticCheckRectangleFactory() {.used.} =
+        discard RectangleFactory.SINGLETON
+        discard RectangleFactory.ARRAY_OF_ARRAYS
+
+
+when defined(jClinits):
+    proc jclinitRectangleFactory*() =
         discard RectangleFactory.SINGLETON
         discard RectangleFactory.ARRAY_OF_ARRAYS
 

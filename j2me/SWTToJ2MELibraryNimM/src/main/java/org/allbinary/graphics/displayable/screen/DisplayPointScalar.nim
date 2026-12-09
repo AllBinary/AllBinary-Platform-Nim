@@ -33,10 +33,17 @@ method process*(this: DisplayPointScalar, point: GPoint): GPoint {.base, discard
 
 var DisplayPointScalar_instanceValue: DisplayPointScalar
 var DisplayPointScalar_instanceSet = false
+var DisplayPointScalar_instanceFailed = false
 proc instance*(t: typedesc[DisplayPointScalar]): DisplayPointScalar =
     if not DisplayPointScalar_instanceSet:
         DisplayPointScalar_instanceSet = true
-        DisplayPointScalar_instanceValue = newDisplayPointScalar()
+        try:
+            DisplayPointScalar_instanceValue = newDisplayPointScalar()
+        except JException:
+            DisplayPointScalar_instanceFailed = true
+            raise
+    elif DisplayPointScalar_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayPointScalar")
     DisplayPointScalar_instanceValue
 
 
@@ -63,6 +70,11 @@ method process*(this: DisplayPointScalar, point: GPoint): GPoint {.base, discard
 when defined(jStaticCheck):
     proc jStaticCheckDisplayPointScalar() {.used.} =
         discard DisplayPointScalar.getInstance()
+        discard DisplayPointScalar.instance
+
+
+when defined(jClinits):
+    proc jclinitDisplayPointScalar*() =
         discard DisplayPointScalar.instance
 
 

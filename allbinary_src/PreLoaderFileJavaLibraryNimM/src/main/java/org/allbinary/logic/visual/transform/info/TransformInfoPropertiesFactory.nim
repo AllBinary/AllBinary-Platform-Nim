@@ -54,10 +54,17 @@ export TransformInfoDataModule
 
 var TransformInfoPropertiesFactory_instanceValue: TransformInfoPropertiesFactory
 var TransformInfoPropertiesFactory_instanceSet = false
+var TransformInfoPropertiesFactory_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoPropertiesFactory]): TransformInfoPropertiesFactory =
     if not TransformInfoPropertiesFactory_instanceSet:
         TransformInfoPropertiesFactory_instanceSet = true
-        TransformInfoPropertiesFactory_instanceValue = newTransformInfoPropertiesFactory()
+        try:
+            TransformInfoPropertiesFactory_instanceValue = newTransformInfoPropertiesFactory()
+        except JException:
+            TransformInfoPropertiesFactory_instanceFailed = true
+            raise
+    elif TransformInfoPropertiesFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoPropertiesFactory")
     TransformInfoPropertiesFactory_instanceValue
 
 
@@ -103,6 +110,11 @@ method getInstance*(this: TransformInfoPropertiesFactory, node: Node): Transform
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoPropertiesFactory() {.used.} =
         discard TransformInfoPropertiesFactory.getInstance()
+        discard TransformInfoPropertiesFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoPropertiesFactory*() =
         discard TransformInfoPropertiesFactory.instance
 
 

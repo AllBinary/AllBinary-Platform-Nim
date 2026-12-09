@@ -45,10 +45,17 @@ export ValidationViewHelperModule
 
 var InventoryItemViewParentTagHelper_instanceValue: InventoryItemViewParentTagHelper
 var InventoryItemViewParentTagHelper_instanceSet = false
+var InventoryItemViewParentTagHelper_instanceFailed = false
 proc instance*(t: typedesc[InventoryItemViewParentTagHelper]): InventoryItemViewParentTagHelper =
     if not InventoryItemViewParentTagHelper_instanceSet:
         InventoryItemViewParentTagHelper_instanceSet = true
-        InventoryItemViewParentTagHelper_instanceValue = newInventoryItemViewParentTagHelper()
+        try:
+            InventoryItemViewParentTagHelper_instanceValue = newInventoryItemViewParentTagHelper()
+        except JException:
+            InventoryItemViewParentTagHelper_instanceFailed = true
+            raise
+    elif InventoryItemViewParentTagHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryItemViewParentTagHelper")
     InventoryItemViewParentTagHelper_instanceValue
 
 
@@ -119,6 +126,11 @@ method checkForValidationViewHelper*(this: InventoryItemViewParentTagHelper, hel
 when defined(jStaticCheck):
     proc jStaticCheckInventoryItemViewParentTagHelper() {.used.} =
         discard InventoryItemViewParentTagHelper.getInstance()
+        discard InventoryItemViewParentTagHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitInventoryItemViewParentTagHelper*() =
         discard InventoryItemViewParentTagHelper.instance
 
 

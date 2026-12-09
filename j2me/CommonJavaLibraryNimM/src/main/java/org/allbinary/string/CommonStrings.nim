@@ -79,10 +79,17 @@ proc getInstance*(t: typedesc[CommonStrings]): CommonStrings {.discardable.}
 
 var CommonStrings_instanceValue: CommonStrings
 var CommonStrings_instanceSet = false
+var CommonStrings_instanceFailed = false
 proc instance*(t: typedesc[CommonStrings]): CommonStrings =
     if not CommonStrings_instanceSet:
         CommonStrings_instanceSet = true
-        CommonStrings_instanceValue = newCommonStrings()
+        try:
+            CommonStrings_instanceValue = newCommonStrings()
+        except JException:
+            CommonStrings_instanceFailed = true
+            raise
+    elif CommonStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommonStrings")
     CommonStrings_instanceValue
 
 
@@ -155,6 +162,11 @@ proc getInstance*(t: typedesc[CommonStrings]): CommonStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCommonStrings() {.used.} =
         discard CommonStrings.getInstance()
+        discard CommonStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitCommonStrings*() =
         discard CommonStrings.instance
 
 

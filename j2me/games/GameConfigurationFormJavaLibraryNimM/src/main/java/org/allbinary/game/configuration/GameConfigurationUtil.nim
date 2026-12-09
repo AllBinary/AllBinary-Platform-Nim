@@ -61,10 +61,17 @@ export GameConfigurationCentralModule
 
 var GameConfigurationUtil_instanceValue: GameConfigurationUtil
 var GameConfigurationUtil_instanceSet = false
+var GameConfigurationUtil_instanceFailed = false
 proc instance*(t: typedesc[GameConfigurationUtil]): GameConfigurationUtil =
     if not GameConfigurationUtil_instanceSet:
         GameConfigurationUtil_instanceSet = true
-        GameConfigurationUtil_instanceValue = newGameConfigurationUtil()
+        try:
+            GameConfigurationUtil_instanceValue = newGameConfigurationUtil()
+        except JException:
+            GameConfigurationUtil_instanceFailed = true
+            raise
+    elif GameConfigurationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfigurationUtil")
     GameConfigurationUtil_instanceValue
 
 
@@ -164,6 +171,11 @@ method getCompetitionValue*(this: GameConfigurationUtil): int32 {.base, discarda
 when defined(jStaticCheck):
     proc jStaticCheckGameConfigurationUtil() {.used.} =
         discard GameConfigurationUtil.getInstance()
+        discard GameConfigurationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGameConfigurationUtil*() =
         discard GameConfigurationUtil.instance
 
 

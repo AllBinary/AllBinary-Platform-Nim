@@ -46,10 +46,17 @@ export SmallIntegerSingletonFactoryModule
 
 var InputProbability_INPUT_PROBABILITYStaticValue: int32
 var InputProbability_INPUT_PROBABILITYStaticSet = false
+var InputProbability_INPUT_PROBABILITYStaticFailed = false
 proc INPUT_PROBABILITYStatic*(t: typedesc[InputProbability]): int32 =
     if not InputProbability_INPUT_PROBABILITYStaticSet:
         InputProbability_INPUT_PROBABILITYStaticSet = true
-        InputProbability_INPUT_PROBABILITYStaticValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        try:
+            InputProbability_INPUT_PROBABILITYStaticValue = SmallIntegerSingletonFactory.getInstance().getAt(0)
+        except JException:
+            InputProbability_INPUT_PROBABILITYStaticFailed = true
+            raise
+    elif InputProbability_INPUT_PROBABILITYStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputProbability")
     InputProbability_INPUT_PROBABILITYStaticValue
 proc `INPUT_PROBABILITYStatic=`*(t: typedesc[InputProbability], value: int32) =
     InputProbability_INPUT_PROBABILITYStaticSet = true
@@ -94,6 +101,11 @@ method toHashtable*(this: InputProbability): ABHashtable {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckInputProbability() {.used.} =
+        discard InputProbability.INPUT_PROBABILITYStatic
+
+
+when defined(jClinits):
+    proc jclinitInputProbability*() =
         discard InputProbability.INPUT_PROBABILITYStatic
 
 

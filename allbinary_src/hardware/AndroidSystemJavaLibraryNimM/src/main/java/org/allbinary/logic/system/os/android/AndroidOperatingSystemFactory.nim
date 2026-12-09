@@ -47,10 +47,17 @@ export AndroidOSModule
 
 var AndroidOperatingSystemFactory_instanceValue: AndroidOperatingSystemFactory
 var AndroidOperatingSystemFactory_instanceSet = false
+var AndroidOperatingSystemFactory_instanceFailed = false
 proc instance*(t: typedesc[AndroidOperatingSystemFactory]): AndroidOperatingSystemFactory =
     if not AndroidOperatingSystemFactory_instanceSet:
         AndroidOperatingSystemFactory_instanceSet = true
-        AndroidOperatingSystemFactory_instanceValue = newAndroidOperatingSystemFactory()
+        try:
+            AndroidOperatingSystemFactory_instanceValue = newAndroidOperatingSystemFactory()
+        except JException:
+            AndroidOperatingSystemFactory_instanceFailed = true
+            raise
+    elif AndroidOperatingSystemFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidOperatingSystemFactory")
     AndroidOperatingSystemFactory_instanceValue
 
 
@@ -95,6 +102,11 @@ method getOperatingSystemInstance*(this: AndroidOperatingSystemFactory): Generic
 when defined(jStaticCheck):
     proc jStaticCheckAndroidOperatingSystemFactory() {.used.} =
         discard AndroidOperatingSystemFactory.getInstance()
+        discard AndroidOperatingSystemFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAndroidOperatingSystemFactory*() =
         discard AndroidOperatingSystemFactory.instance
 
 

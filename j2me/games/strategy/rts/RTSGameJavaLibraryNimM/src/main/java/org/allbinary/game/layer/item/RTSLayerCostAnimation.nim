@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/game/layer/CostLayerInterfaceFactoryInterface as CostLayerInterfaceFactoryInterfaceModule
 export CostLayerInterfaceFactoryInterfaceModule
 import org/allbinary/game/rts/technology/event/TechEventListenerInterface as TechEventListenerInterfaceModule
@@ -43,7 +43,7 @@ type
         logUtil*: LogUtil
         primitiveLongUtil*: PrimitiveLongUtil
         DOLLAR*: string
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         layerInterfaceFactoryInterface*: CostLayerInterfaceFactoryInterface
         myFontProcessor*: MyFontProcessor
         costString*: JArray[uint16]
@@ -54,8 +54,8 @@ type
 converter jAsTechEventListenerInterface*(value: RTSLayerCostAnimation): TechEventListenerInterface = cast[TechEventListenerInterface](value)
 converter jAsEventListenerInterface*(value: RTSLayerCostAnimation): EventListenerInterface = cast[EventListenerInterface](value)
 converter jAsUpdateMyFontInterface*(value: RTSLayerCostAnimation): UpdateMyFontInterface = cast[UpdateMyFontInterface](value)
-proc newRTSLayerCostAnimation*(image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): RTSLayerCostAnimation
-proc initRTSLayerCostAnimation*(this: RTSLayerCostAnimation, image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface)
+proc newRTSLayerCostAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): RTSLayerCostAnimation
+proc initRTSLayerCostAnimation*(this: RTSLayerCostAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface)
 method updateMeasurement*(this: RTSLayerCostAnimation, graphics: Graphics)
 method onEvent*(this: RTSLayerCostAnimation, event: AllBinaryEventObject)
 method onTechEvent*(this: RTSLayerCostAnimation, event: AllBinaryEventObject)
@@ -90,14 +90,14 @@ proc initFieldsRTSLayerCostAnimation(this: RTSLayerCostAnimation) =
     this.fontHeight = 0
     discard
 
-proc initRTSLayerCostAnimation*(this: RTSLayerCostAnimation, image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface) =
+proc initRTSLayerCostAnimation*(this: RTSLayerCostAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface) =
         initAnimation(this)
         this.initFieldsRTSLayerCostAnimation()
         this.image = image
         this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
         this.update()
 
-proc newRTSLayerCostAnimation*(image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): RTSLayerCostAnimation =
+proc newRTSLayerCostAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): RTSLayerCostAnimation =
     result = RTSLayerCostAnimation()
     initRTSLayerCostAnimation(result, image, layerInterfaceFactoryInterface)
 
@@ -132,5 +132,5 @@ method paintXY*(this: RTSLayerCostAnimation, graphics: Graphics, x: int32, y: in
         graphics.drawChars(this.costString, 0, this.len, x +% this.adjustedCostX, y +% adjustedCostY, 0)
 
 when declared(newRTSLayerCostAnimationHook2):
-    newRTSLayerCostAnimationHook2 = proc (image: Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): Animation = newRTSLayerCostAnimation(image, layerInterfaceFactoryInterface)
+    newRTSLayerCostAnimationHook2 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): Animation = newRTSLayerCostAnimation(image, layerInterfaceFactoryInterface)
 

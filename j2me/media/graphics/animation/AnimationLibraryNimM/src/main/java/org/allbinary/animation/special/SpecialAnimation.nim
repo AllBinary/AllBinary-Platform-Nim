@@ -48,10 +48,17 @@ export IndexedAnimationBehaviorModule
 
 var SpecialAnimation_NULL_SPECIAL_ANIMATIONValue: SpecialAnimation
 var SpecialAnimation_NULL_SPECIAL_ANIMATIONSet = false
+var SpecialAnimation_NULL_SPECIAL_ANIMATIONFailed = false
 proc NULL_SPECIAL_ANIMATIONPrivate*(t: typedesc[SpecialAnimation]): SpecialAnimation =
     if not SpecialAnimation_NULL_SPECIAL_ANIMATIONSet:
         SpecialAnimation_NULL_SPECIAL_ANIMATIONSet = true
-        SpecialAnimation_NULL_SPECIAL_ANIMATIONValue = newSpecialAnimation(newIndexedAnimationBehavior(1, 250))
+        try:
+            SpecialAnimation_NULL_SPECIAL_ANIMATIONValue = newSpecialAnimation(newIndexedAnimationBehavior(1, 250))
+        except JException:
+            SpecialAnimation_NULL_SPECIAL_ANIMATIONFailed = true
+            raise
+    elif SpecialAnimation_NULL_SPECIAL_ANIMATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpecialAnimation")
     SpecialAnimation_NULL_SPECIAL_ANIMATIONValue
 
 
@@ -87,6 +94,11 @@ method process*(this: SpecialAnimation) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckSpecialAnimation() {.used.} =
         discard SpecialAnimation.getInstance()
+        discard SpecialAnimation.NULL_SPECIAL_ANIMATIONPrivate
+
+
+when defined(jClinits):
+    proc jclinitSpecialAnimation*() =
         discard SpecialAnimation.NULL_SPECIAL_ANIMATIONPrivate
 
 

@@ -38,10 +38,17 @@ export MotionLaptopGameInputMappingModule
 
 var PlatformInputMappingFactory_instanceValue: PlatformInputMappingFactory
 var PlatformInputMappingFactory_instanceSet = false
+var PlatformInputMappingFactory_instanceFailed = false
 proc instance*(t: typedesc[PlatformInputMappingFactory]): PlatformInputMappingFactory =
     if not PlatformInputMappingFactory_instanceSet:
         PlatformInputMappingFactory_instanceSet = true
-        PlatformInputMappingFactory_instanceValue = newPlatformInputMappingFactory()
+        try:
+            PlatformInputMappingFactory_instanceValue = newPlatformInputMappingFactory()
+        except JException:
+            PlatformInputMappingFactory_instanceFailed = true
+            raise
+    elif PlatformInputMappingFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlatformInputMappingFactory")
     PlatformInputMappingFactory_instanceValue
 
 
@@ -74,6 +81,11 @@ method getPersistentInputMappingInstance*(this: PlatformInputMappingFactory): Pe
 when defined(jStaticCheck):
     proc jStaticCheckPlatformInputMappingFactory() {.used.} =
         discard PlatformInputMappingFactory.getInstance()
+        discard PlatformInputMappingFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPlatformInputMappingFactory*() =
         discard PlatformInputMappingFactory.instance
 
 

@@ -36,10 +36,17 @@ export NullUtilModule
 
 var UpTouchInputToGameKeyEventAction_instanceValue: JObject
 var UpTouchInputToGameKeyEventAction_instanceSet = false
+var UpTouchInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[UpTouchInputToGameKeyEventAction]): JObject =
     if not UpTouchInputToGameKeyEventAction_instanceSet:
         UpTouchInputToGameKeyEventAction_instanceSet = true
-        UpTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            UpTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            UpTouchInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif UpTouchInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpTouchInputToGameKeyEventAction")
     UpTouchInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[UpTouchInputToGameKeyEventAction], value: JObject) =
     UpTouchInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newUpTouchInputToGameKeyEventAction*(): UpTouchInputToGameKeyEventAction =
 when defined(jStaticCheck):
     proc jStaticCheckUpTouchInputToGameKeyEventAction() {.used.} =
         discard UpTouchInputToGameKeyEventAction.getInstance()
+        discard UpTouchInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitUpTouchInputToGameKeyEventAction*() =
         discard UpTouchInputToGameKeyEventAction.instance
 
 

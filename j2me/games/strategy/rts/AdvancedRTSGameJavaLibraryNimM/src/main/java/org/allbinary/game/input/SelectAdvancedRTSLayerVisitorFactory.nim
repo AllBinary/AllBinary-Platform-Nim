@@ -37,10 +37,17 @@ export SelectAdvancedRTSLayerVisitorModule
 
 var SelectAdvancedRTSLayerVisitorFactory_instanceValue: SelectAdvancedRTSLayerVisitorFactory
 var SelectAdvancedRTSLayerVisitorFactory_instanceSet = false
+var SelectAdvancedRTSLayerVisitorFactory_instanceFailed = false
 proc instance*(t: typedesc[SelectAdvancedRTSLayerVisitorFactory]): SelectAdvancedRTSLayerVisitorFactory =
     if not SelectAdvancedRTSLayerVisitorFactory_instanceSet:
         SelectAdvancedRTSLayerVisitorFactory_instanceSet = true
-        SelectAdvancedRTSLayerVisitorFactory_instanceValue = newSelectAdvancedRTSLayerVisitorFactory()
+        try:
+            SelectAdvancedRTSLayerVisitorFactory_instanceValue = newSelectAdvancedRTSLayerVisitorFactory()
+        except JException:
+            SelectAdvancedRTSLayerVisitorFactory_instanceFailed = true
+            raise
+    elif SelectAdvancedRTSLayerVisitorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SelectAdvancedRTSLayerVisitorFactory")
     SelectAdvancedRTSLayerVisitorFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method create*(this: SelectAdvancedRTSLayerVisitorFactory, selectedRTSLayersPlay
 when defined(jStaticCheck):
     proc jStaticCheckSelectAdvancedRTSLayerVisitorFactory() {.used.} =
         discard SelectAdvancedRTSLayerVisitorFactory.getInstance()
+        discard SelectAdvancedRTSLayerVisitorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSelectAdvancedRTSLayerVisitorFactory*() =
         discard SelectAdvancedRTSLayerVisitorFactory.instance
 
 

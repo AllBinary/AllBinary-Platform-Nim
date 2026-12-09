@@ -33,10 +33,17 @@ method keepOnMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer,
 
 var TiledLayerUtil_instanceValue: TiledLayerUtil
 var TiledLayerUtil_instanceSet = false
+var TiledLayerUtil_instanceFailed = false
 proc instance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil =
     if not TiledLayerUtil_instanceSet:
         TiledLayerUtil_instanceSet = true
-        TiledLayerUtil_instanceValue = newTiledLayerUtil()
+        try:
+            TiledLayerUtil_instanceValue = newTiledLayerUtil()
+        except JException:
+            TiledLayerUtil_instanceFailed = true
+            raise
+    elif TiledLayerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TiledLayerUtil")
     TiledLayerUtil_instanceValue
 
 
@@ -89,6 +96,11 @@ method keepOnMapY*(this: TiledLayerUtil, terrainTiledLayer: AllBinaryTiledLayer,
 when defined(jStaticCheck):
     proc jStaticCheckTiledLayerUtil() {.used.} =
         discard TiledLayerUtil.getInstance()
+        discard TiledLayerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTiledLayerUtil*() =
         discard TiledLayerUtil.instance
 
 

@@ -76,10 +76,17 @@ export AllBinaryGameLayerManagerModule
 
 var RTSLayerUtil_instanceValue: RTSLayerUtil
 var RTSLayerUtil_instanceSet = false
+var RTSLayerUtil_instanceFailed = false
 proc instance*(t: typedesc[RTSLayerUtil]): RTSLayerUtil =
     if not RTSLayerUtil_instanceSet:
         RTSLayerUtil_instanceSet = true
-        RTSLayerUtil_instanceValue = newRTSLayerUtil()
+        try:
+            RTSLayerUtil_instanceValue = newRTSLayerUtil()
+        except JException:
+            RTSLayerUtil_instanceFailed = true
+            raise
+    elif RTSLayerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayerUtil")
     RTSLayerUtil_instanceValue
 
 
@@ -220,6 +227,11 @@ method createFakeRTSLayerHashtable*(this: RTSLayerUtil, baseRaceTrackGeographicM
 when defined(jStaticCheck):
     proc jStaticCheckRTSLayerUtil() {.used.} =
         discard RTSLayerUtil.getInstance()
+        discard RTSLayerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitRTSLayerUtil*() =
         discard RTSLayerUtil.instance
 
 

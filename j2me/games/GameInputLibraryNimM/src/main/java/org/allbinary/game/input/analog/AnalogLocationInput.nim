@@ -28,10 +28,17 @@ method setLeftTrigger*(this: AnalogLocationInput, leftTrigger: int32) {.base.}
 
 var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue: AnalogLocationInput
 var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet = false
+var AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTFailed = false
 proc NULL_ANALOG_LOCATION_INPUT*(t: typedesc[AnalogLocationInput]): AnalogLocationInput =
     if not AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet:
         AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTSet = true
-        AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue = newAnalogLocationInput(-1)
+        try:
+            AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue = newAnalogLocationInput(-1)
+        except JException:
+            AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTFailed = true
+            raise
+    elif AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnalogLocationInput")
     AnalogLocationInput_NULL_ANALOG_LOCATION_INPUTValue
 
 
@@ -79,6 +86,11 @@ method setLeftTrigger*(this: AnalogLocationInput, leftTrigger: int32) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckAnalogLocationInput() {.used.} =
+        discard AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT
+
+
+when defined(jClinits):
+    proc jclinitAnalogLocationInput*() =
         discard AnalogLocationInput.NULL_ANALOG_LOCATION_INPUT
 
 

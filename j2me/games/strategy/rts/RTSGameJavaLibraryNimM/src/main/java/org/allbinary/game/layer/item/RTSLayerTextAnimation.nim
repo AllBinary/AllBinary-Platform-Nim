@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/graphics/font/MyFontProcessor as MyFontProcessorModule
@@ -30,14 +30,14 @@ export UpdateMyFontInterfaceModule
 
 type
     RTSLayerTextAnimation* = ref object of Animation
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         text*: string
         myFontProcessor*: MyFontProcessor
         fontHeight*: int32
 
 converter jAsUpdateMyFontInterface*(value: RTSLayerTextAnimation): UpdateMyFontInterface = cast[UpdateMyFontInterface](value)
-proc newRTSLayerTextAnimation*(text: string, image: Image): RTSLayerTextAnimation
-proc initRTSLayerTextAnimation*(this: RTSLayerTextAnimation, text: string, image: Image)
+proc newRTSLayerTextAnimation*(text: string, image: JQ_javax_microedition_lcdui_ImageModule.Image): RTSLayerTextAnimation
+proc initRTSLayerTextAnimation*(this: RTSLayerTextAnimation, text: string, image: JQ_javax_microedition_lcdui_ImageModule.Image)
 method updateMeasurement*(this: RTSLayerTextAnimation, graphics: Graphics)
 method paintXY*(this: RTSLayerTextAnimation, graphics: Graphics, x: int32, y: int32)
 
@@ -55,13 +55,13 @@ proc initFieldsRTSLayerTextAnimation(this: RTSLayerTextAnimation) =
     this.fontHeight = 0
     discard
 
-proc initRTSLayerTextAnimation*(this: RTSLayerTextAnimation, text: string, image: Image) =
+proc initRTSLayerTextAnimation*(this: RTSLayerTextAnimation, text: string, image: JQ_javax_microedition_lcdui_ImageModule.Image) =
         initAnimation(this)
         this.initFieldsRTSLayerTextAnimation()
         this.text = text
         this.image = image
 
-proc newRTSLayerTextAnimation*(text: string, image: Image): RTSLayerTextAnimation =
+proc newRTSLayerTextAnimation*(text: string, image: JQ_javax_microedition_lcdui_ImageModule.Image): RTSLayerTextAnimation =
     result = RTSLayerTextAnimation()
     initRTSLayerTextAnimation(result, text, image)
 
@@ -77,5 +77,5 @@ method paintXY*(this: RTSLayerTextAnimation, graphics: Graphics, x: int32, y: in
         graphics.drawString(this.text, x, y +% adjustedCostY, 0)
 
 when declared(newRTSLayerTextAnimationHook2):
-    newRTSLayerTextAnimationHook2 = proc (text: string, image: Image): Animation = newRTSLayerTextAnimation(text, image)
+    newRTSLayerTextAnimationHook2 = proc (text: string, image: JQ_javax_microedition_lcdui_ImageModule.Image): Animation = newRTSLayerTextAnimation(text, image)
 

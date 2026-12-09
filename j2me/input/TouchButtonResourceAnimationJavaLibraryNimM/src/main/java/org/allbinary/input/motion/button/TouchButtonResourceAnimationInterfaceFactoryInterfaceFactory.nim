@@ -33,8 +33,8 @@ method initImageCache*(this: TouchButtonResourceAnimationInterfaceFactoryInterfa
 method isLoadingLevel*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, level: int32): bool {.discardable.}
 method isFeature*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory): bool {.discardable.}
 
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
 export AnimationBehaviorFactoryModule
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
@@ -113,15 +113,15 @@ method initImageCache*(this: TouchButtonResourceAnimationInterfaceFactoryInterfa
         let touchButtonTurnRightResource: TouchButtonResource = TouchButtonTurnRightResource.getInstance()
         let touchButtonStrafeLeftResource: TouchButtonResource = TouchButtonStrafeLeftResource.getInstance()
         let touchButtonStrafeRightResource: TouchButtonResource = TouchButtonStrafeRightResource.getInstance()
-        let touchButtonBlankResourceImage: Image = imageCache.getWithKey(touchButtonBlankResource.RESOURCE)
-        let touchButtonGenericActionResourceImage: Image = imageCache.getWithKey(touchButtonGenericActionResource.RESOURCE)
-        let touchButtonStartResourceImage: Image = imageCache.getWithKey(touchButtonStartResource.RESOURCE)
-        let touchButtonUpResourceImage: Image = imageCache.getWithKey(touchButtonUpResource.RESOURCE)
-        let touchButtonDownResourceImage: Image = imageCache.getWithKey(touchButtonDownResource.RESOURCE)
-        let touchButtonTurnLeftResourceImage: Image = imageCache.getWithKey(touchButtonTurnLeftResource.RESOURCE)
-        let touchButtonTurnRightResourceImage: Image = imageCache.getWithKey(touchButtonTurnRightResource.RESOURCE)
-        let touchButtonStrafeLeftResourceImage: Image = imageCache.getWithKey(touchButtonStrafeLeftResource.RESOURCE)
-        let touchButtonStrafeRightResourceImage: Image = imageCache.getWithKey(touchButtonStrafeRightResource.RESOURCE)
+        let touchButtonBlankResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonBlankResource.RESOURCE)
+        let touchButtonGenericActionResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonGenericActionResource.RESOURCE)
+        let touchButtonStartResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonStartResource.RESOURCE)
+        let touchButtonUpResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonUpResource.RESOURCE)
+        let touchButtonDownResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonDownResource.RESOURCE)
+        let touchButtonTurnLeftResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonTurnLeftResource.RESOURCE)
+        let touchButtonTurnRightResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonTurnRightResource.RESOURCE)
+        let touchButtonStrafeLeftResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonStrafeLeftResource.RESOURCE)
+        let touchButtonStrafeRightResourceImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(touchButtonStrafeRightResource.RESOURCE)
         let nullAnimationFactory: NullAnimationFactory = NullAnimationFactory.getFactoryInstance()
         if OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan():
             imageCache.getWithKey(TouchButtonStartResource.getInstance().HINT)
@@ -163,7 +163,7 @@ method initImageCache*(this: TouchButtonResourceAnimationInterfaceFactoryInterfa
         this.add(touchButtonStrafeRightResource.RESOURCE, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStrafeRightResourceImage, AnimationBehaviorFactory.getInstance()))
         this.add(touchButtonStrafeRightResource.HINT, nullAnimationFactory)
         if OperatingSystemFactory.getInstance().getOperatingSystemInstance().isOverScan():
-            let touchButtonStartHintResource: Image = imageCache.getWithKey(TouchButtonStartResource.getInstance().HINT)
+            let touchButtonStartHintResource: JQ_javax_microedition_lcdui_ImageModule.Image = imageCache.getWithKey(TouchButtonStartResource.getInstance().HINT)
             this.add(touchButtonStartResource.HINT, OneRowSpriteIndexedAnimationFactory.createFactory(touchButtonStartHintResource, AnimationBehaviorFactory.getInstance()))
             discard
         else:

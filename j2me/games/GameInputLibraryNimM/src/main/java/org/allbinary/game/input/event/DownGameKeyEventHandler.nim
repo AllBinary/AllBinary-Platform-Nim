@@ -40,18 +40,32 @@ method removeListener*(this: DownGameKeyEventHandler, eventListenerInterface: Ev
 
 var DownGameKeyEventHandler_instanceValue: DownGameKeyEventHandler
 var DownGameKeyEventHandler_instanceSet = false
+var DownGameKeyEventHandler_instanceFailed = false
 proc instance*(t: typedesc[DownGameKeyEventHandler]): DownGameKeyEventHandler =
     if not DownGameKeyEventHandler_instanceSet:
         DownGameKeyEventHandler_instanceSet = true
-        DownGameKeyEventHandler_instanceValue = newDownGameKeyEventHandler()
+        try:
+            DownGameKeyEventHandler_instanceValue = newDownGameKeyEventHandler()
+        except JException:
+            DownGameKeyEventHandler_instanceFailed = true
+            raise
+    elif DownGameKeyEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownGameKeyEventHandler")
     DownGameKeyEventHandler_instanceValue
 
 var DownGameKeyEventHandler_instanceArrayValue: JArray[DownGameKeyEventHandlerBase]
 var DownGameKeyEventHandler_instanceArraySet = false
+var DownGameKeyEventHandler_instanceArrayFailed = false
 proc instanceArray*(t: typedesc[DownGameKeyEventHandler]): JArray[DownGameKeyEventHandlerBase] =
     if not DownGameKeyEventHandler_instanceArraySet:
         DownGameKeyEventHandler_instanceArraySet = true
-        DownGameKeyEventHandler_instanceArrayValue = newJArrayFromRefs[DownGameKeyEventHandlerBase](newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase())
+        try:
+            DownGameKeyEventHandler_instanceArrayValue = newJArrayFromRefs[DownGameKeyEventHandlerBase](newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase(), newDownGameKeyEventHandlerBase())
+        except JException:
+            DownGameKeyEventHandler_instanceArrayFailed = true
+            raise
+    elif DownGameKeyEventHandler_instanceArrayFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownGameKeyEventHandler")
     DownGameKeyEventHandler_instanceArrayValue
 
 
@@ -106,6 +120,12 @@ method removeListener*(this: DownGameKeyEventHandler, eventListenerInterface: Ev
 when defined(jStaticCheck):
     proc jStaticCheckDownGameKeyEventHandler() {.used.} =
         discard DownGameKeyEventHandler.getInstance()
+        discard DownGameKeyEventHandler.instance
+        discard DownGameKeyEventHandler.instanceArray
+
+
+when defined(jClinits):
+    proc jclinitDownGameKeyEventHandler*() =
         discard DownGameKeyEventHandler.instance
         discard DownGameKeyEventHandler.instanceArray
 

@@ -68,10 +68,17 @@ export InputRobotModule
 
 var InputRobotFactory_inputRobotFactoryValue: InputRobotFactory
 var InputRobotFactory_inputRobotFactorySet = false
+var InputRobotFactory_inputRobotFactoryFailed = false
 proc inputRobotFactory*(t: typedesc[InputRobotFactory]): InputRobotFactory =
     if not InputRobotFactory_inputRobotFactorySet:
         InputRobotFactory_inputRobotFactorySet = true
-        InputRobotFactory_inputRobotFactoryValue = newInputRobotFactory()
+        try:
+            InputRobotFactory_inputRobotFactoryValue = newInputRobotFactory()
+        except JException:
+            InputRobotFactory_inputRobotFactoryFailed = true
+            raise
+    elif InputRobotFactory_inputRobotFactoryFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputRobotFactory")
     InputRobotFactory_inputRobotFactoryValue
 
 
@@ -179,6 +186,11 @@ when defined(jStaticCheck):
         discard InputRobotFactory.getInstance()
         InputRobotFactory.loadLibraries(default(Collection))
         InputRobotFactory.loadLibrary(default(InputRobotInterface))
+        discard InputRobotFactory.inputRobotFactory
+
+
+when defined(jClinits):
+    proc jclinitInputRobotFactory*() =
         discard InputRobotFactory.inputRobotFactory
 
 

@@ -39,10 +39,17 @@ export SimpleGeographicMapCellPositionFactoryModule
 
 var LayerPartialCellPositionsUtil_instanceValue: LayerPartialCellPositionsUtil
 var LayerPartialCellPositionsUtil_instanceSet = false
+var LayerPartialCellPositionsUtil_instanceFailed = false
 proc instance*(t: typedesc[LayerPartialCellPositionsUtil]): LayerPartialCellPositionsUtil =
     if not LayerPartialCellPositionsUtil_instanceSet:
         LayerPartialCellPositionsUtil_instanceSet = true
-        LayerPartialCellPositionsUtil_instanceValue = newLayerPartialCellPositionsUtil()
+        try:
+            LayerPartialCellPositionsUtil_instanceValue = newLayerPartialCellPositionsUtil()
+        except JException:
+            LayerPartialCellPositionsUtil_instanceFailed = true
+            raise
+    elif LayerPartialCellPositionsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerPartialCellPositionsUtil")
     LayerPartialCellPositionsUtil_instanceValue
 
 
@@ -91,6 +98,11 @@ proc getInstance*(t: typedesc[LayerPartialCellPositionsUtil]): LayerPartialCellP
 when defined(jStaticCheck):
     proc jStaticCheckLayerPartialCellPositionsUtil() {.used.} =
         discard LayerPartialCellPositionsUtil.getInstance()
+        discard LayerPartialCellPositionsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerPartialCellPositionsUtil*() =
         discard LayerPartialCellPositionsUtil.instance
 
 

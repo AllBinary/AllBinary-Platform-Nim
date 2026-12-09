@@ -41,10 +41,17 @@ export BasicArrayListDModule
 
 var CurrentlyPressedTouchButtonSingleton_instanceValue: CurrentlyPressedTouchButtonSingleton
 var CurrentlyPressedTouchButtonSingleton_instanceSet = false
+var CurrentlyPressedTouchButtonSingleton_instanceFailed = false
 proc instance*(t: typedesc[CurrentlyPressedTouchButtonSingleton]): CurrentlyPressedTouchButtonSingleton =
     if not CurrentlyPressedTouchButtonSingleton_instanceSet:
         CurrentlyPressedTouchButtonSingleton_instanceSet = true
-        CurrentlyPressedTouchButtonSingleton_instanceValue = newCurrentlyPressedTouchButtonSingleton()
+        try:
+            CurrentlyPressedTouchButtonSingleton_instanceValue = newCurrentlyPressedTouchButtonSingleton()
+        except JException:
+            CurrentlyPressedTouchButtonSingleton_instanceFailed = true
+            raise
+    elif CurrentlyPressedTouchButtonSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CurrentlyPressedTouchButtonSingleton")
     CurrentlyPressedTouchButtonSingleton_instanceValue
 
 
@@ -85,6 +92,11 @@ method add*(this: CurrentlyPressedTouchButtonSingleton, touchButtonInput: TouchB
 when defined(jStaticCheck):
     proc jStaticCheckCurrentlyPressedTouchButtonSingleton() {.used.} =
         discard CurrentlyPressedTouchButtonSingleton.getInstance()
+        discard CurrentlyPressedTouchButtonSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitCurrentlyPressedTouchButtonSingleton*() =
         discard CurrentlyPressedTouchButtonSingleton.instance
 
 

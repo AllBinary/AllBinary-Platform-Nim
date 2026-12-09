@@ -184,10 +184,17 @@ export MirrorImageJPanelModule
 
 var ImageToolJFrame_imageProcessorInputCompositeInterfaceValue: ImageProcessorInputCompositeInterface
 var ImageToolJFrame_imageProcessorInputCompositeInterfaceSet = false
+var ImageToolJFrame_imageProcessorInputCompositeInterfaceFailed = false
 proc imageProcessorInputCompositeInterface*(t: typedesc[ImageToolJFrame]): ImageProcessorInputCompositeInterface =
     if not ImageToolJFrame_imageProcessorInputCompositeInterfaceSet:
         ImageToolJFrame_imageProcessorInputCompositeInterfaceSet = true
-        ImageToolJFrame_imageProcessorInputCompositeInterfaceValue = nil
+        try:
+            ImageToolJFrame_imageProcessorInputCompositeInterfaceValue = nil
+        except JException:
+            ImageToolJFrame_imageProcessorInputCompositeInterfaceFailed = true
+            raise
+    elif ImageToolJFrame_imageProcessorInputCompositeInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageToolJFrame")
     ImageToolJFrame_imageProcessorInputCompositeInterfaceValue
 proc `imageProcessorInputCompositeInterface=`*(t: typedesc[ImageToolJFrame], value: ImageProcessorInputCompositeInterface) =
     ImageToolJFrame_imageProcessorInputCompositeInterfaceSet = true
@@ -552,6 +559,11 @@ method setMinRedJTextField*(this: ImageToolJFrame, minRedJTextField: JTextField)
 
 when defined(jStaticCheck):
     proc jStaticCheckImageToolJFrame() {.used.} =
+        discard ImageToolJFrame.imageProcessorInputCompositeInterface
+
+
+when defined(jClinits):
+    proc jclinitImageToolJFrame*() =
         discard ImageToolJFrame.imageProcessorInputCompositeInterface
 
 

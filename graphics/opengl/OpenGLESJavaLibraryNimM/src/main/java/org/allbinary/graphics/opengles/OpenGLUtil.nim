@@ -7,8 +7,8 @@ import java/lang/Runnable as RunnableModule
 export RunnableModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/device/LoadTextures as LoadTexturesModule
 export LoadTexturesModule
 import org/allbinary/device/OpenGLESGraphics as OpenGLESGraphicsModule
@@ -50,7 +50,7 @@ proc getInstance*(t: typedesc[OpenGLUtil]): OpenGLUtil {.discardable.}
 method onSurfaceCreated*(this: OpenGLUtil, gl: GL10) {.base.}
 method onSurfaceCreated*(this: OpenGLUtil, gl: GL10, loadTextures: LoadTextures) {.base.}
 method onSurfaceChanged*(this: OpenGLUtil, gl: GL10, graphics: OpenGLESGraphics) {.base.}
-method addImage*(this: OpenGLUtil, image: Image): Image {.base, discardable.}
+method addImage*(this: OpenGLUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method clear*(this: OpenGLUtil) {.base.}
 method addRunnable*(this: OpenGLUtil, runnable: Runnable) {.base.}
 method processRunnables*(this: OpenGLUtil) {.base.}
@@ -79,10 +79,17 @@ export OpenGLLogUtilModule
 
 var OpenGLUtil_instanceValue: OpenGLUtil
 var OpenGLUtil_instanceSet = false
+var OpenGLUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLUtil]): OpenGLUtil =
     if not OpenGLUtil_instanceSet:
         OpenGLUtil_instanceSet = true
-        OpenGLUtil_instanceValue = newOpenGLUtil()
+        try:
+            OpenGLUtil_instanceValue = newOpenGLUtil()
+        except JException:
+            OpenGLUtil_instanceFailed = true
+            raise
+    elif OpenGLUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLUtil")
     OpenGLUtil_instanceValue
 
 
@@ -140,8 +147,8 @@ method onSurfaceChanged*(this: OpenGLUtil, gl: GL10, graphics: OpenGLESGraphics)
         this.processRunnables()
         this.set(gl)
 
-method addImage*(this: OpenGLUtil, image: Image): Image {.base, discardable.} =
-        let encapsulateImage: Image = this.preResourceImageUtil.encapsulate(image)
+method addImage*(this: OpenGLUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        let encapsulateImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.preResourceImageUtil.encapsulate(image)
         if encapsulateImage != image:
             block:
                 this.list.add(encapsulateImage)
@@ -183,6 +190,11 @@ method set*(this: OpenGLUtil, gl: GL10) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLUtil() {.used.} =
         discard OpenGLUtil.getInstance()
+        discard OpenGLUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLUtil*() =
         discard OpenGLUtil.instance
 
 

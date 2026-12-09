@@ -33,10 +33,17 @@ method process*(this: VertexAttributePointerOpenGLProcessor, gl: GL10, anyType: 
 
 var VertexAttributePointerOpenGLProcessor_instanceValue: VertexAttributePointerOpenGLProcessor
 var VertexAttributePointerOpenGLProcessor_instanceSet = false
+var VertexAttributePointerOpenGLProcessor_instanceFailed = false
 proc instance*(t: typedesc[VertexAttributePointerOpenGLProcessor]): VertexAttributePointerOpenGLProcessor =
     if not VertexAttributePointerOpenGLProcessor_instanceSet:
         VertexAttributePointerOpenGLProcessor_instanceSet = true
-        VertexAttributePointerOpenGLProcessor_instanceValue = newVertexAttributePointerOpenGLProcessor()
+        try:
+            VertexAttributePointerOpenGLProcessor_instanceValue = newVertexAttributePointerOpenGLProcessor()
+        except JException:
+            VertexAttributePointerOpenGLProcessor_instanceFailed = true
+            raise
+    elif VertexAttributePointerOpenGLProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VertexAttributePointerOpenGLProcessor")
     VertexAttributePointerOpenGLProcessor_instanceValue
 
 
@@ -58,6 +65,11 @@ method process*(this: VertexAttributePointerOpenGLProcessor, gl: GL10, anyType: 
 when defined(jStaticCheck):
     proc jStaticCheckVertexAttributePointerOpenGLProcessor() {.used.} =
         discard VertexAttributePointerOpenGLProcessor.getInstance()
+        discard VertexAttributePointerOpenGLProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitVertexAttributePointerOpenGLProcessor*() =
         discard VertexAttributePointerOpenGLProcessor.instance
 
 

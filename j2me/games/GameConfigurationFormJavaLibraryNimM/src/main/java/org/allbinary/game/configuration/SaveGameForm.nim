@@ -47,10 +47,17 @@ export ABSystemWrapperModule
 
 var SaveGameForm_FORMStaticValue: CommandForm
 var SaveGameForm_FORMStaticSet = false
+var SaveGameForm_FORMStaticFailed = false
 proc FORMStatic*(t: typedesc[SaveGameForm]): CommandForm =
     if not SaveGameForm_FORMStaticSet:
         SaveGameForm_FORMStaticSet = true
-        SaveGameForm_FORMStaticValue = CommandForm.getNullCommandForm()
+        try:
+            SaveGameForm_FORMStaticValue = CommandForm.getNullCommandForm()
+        except JException:
+            SaveGameForm_FORMStaticFailed = true
+            raise
+    elif SaveGameForm_FORMStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SaveGameForm")
     SaveGameForm_FORMStaticValue
 proc `FORMStatic=`*(t: typedesc[SaveGameForm], value: CommandForm) =
     SaveGameForm_FORMStaticSet = true
@@ -92,6 +99,11 @@ when defined(jStaticCheck):
     proc jStaticCheckSaveGameForm() {.used.} =
         discard SaveGameForm.createForm(default(CommandListener), default(string), default(BasicColor), default(BasicColor))
         discard SaveGameForm.getInstance()
+        discard SaveGameForm.FORMStatic
+
+
+when defined(jClinits):
+    proc jclinitSaveGameForm*() =
         discard SaveGameForm.FORMStatic
 
 

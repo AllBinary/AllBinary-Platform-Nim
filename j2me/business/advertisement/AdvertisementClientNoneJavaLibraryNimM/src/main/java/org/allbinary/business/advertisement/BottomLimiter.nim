@@ -42,10 +42,17 @@ export GameAdStateFactoryModule
 
 var BottomLimiter_instanceValue: BottomLimiter
 var BottomLimiter_instanceSet = false
+var BottomLimiter_instanceFailed = false
 proc instance*(t: typedesc[BottomLimiter]): BottomLimiter =
     if not BottomLimiter_instanceSet:
         BottomLimiter_instanceSet = true
-        BottomLimiter_instanceValue = newBottomLimiter()
+        try:
+            BottomLimiter_instanceValue = newBottomLimiter()
+        except JException:
+            BottomLimiter_instanceFailed = true
+            raise
+    elif BottomLimiter_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BottomLimiter")
     BottomLimiter_instanceValue
 
 
@@ -91,6 +98,11 @@ method getBottom*(this: BottomLimiter): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckBottomLimiter() {.used.} =
         discard BottomLimiter.getInstance()
+        discard BottomLimiter.instance
+
+
+when defined(jClinits):
+    proc jclinitBottomLimiter*() =
         discard BottomLimiter.instance
 
 

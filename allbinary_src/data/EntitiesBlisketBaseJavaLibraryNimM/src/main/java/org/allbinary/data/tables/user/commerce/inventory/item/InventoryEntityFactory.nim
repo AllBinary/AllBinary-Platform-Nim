@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var InventoryEntityFactory_instanceValue: InventoryEntityFactory
 var InventoryEntityFactory_instanceSet = false
+var InventoryEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[InventoryEntityFactory]): InventoryEntityFactory =
     if not InventoryEntityFactory_instanceSet:
         InventoryEntityFactory_instanceSet = true
-        InventoryEntityFactory_instanceValue = newInventoryEntityFactory()
+        try:
+            InventoryEntityFactory_instanceValue = newInventoryEntityFactory()
+        except JException:
+            InventoryEntityFactory_instanceFailed = true
+            raise
+    elif InventoryEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryEntityFactory")
     InventoryEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getInventoryEntityInstance*(this: InventoryEntityFactory): InventoryEntit
 when defined(jStaticCheck):
     proc jStaticCheckInventoryEntityFactory() {.used.} =
         discard InventoryEntityFactory.getInstance()
+        discard InventoryEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInventoryEntityFactory*() =
         discard InventoryEntityFactory.instance
 
 

@@ -38,10 +38,17 @@ export VirtualKeyboardAPI3Module
 
 var VirtualKeyboardFactory_virtualKeyboardValue: VirtualKeyboard
 var VirtualKeyboardFactory_virtualKeyboardSet = false
+var VirtualKeyboardFactory_virtualKeyboardFailed = false
 proc virtualKeyboard*(t: typedesc[VirtualKeyboardFactory]): VirtualKeyboard =
     if not VirtualKeyboardFactory_virtualKeyboardSet:
         VirtualKeyboardFactory_virtualKeyboardSet = true
-        VirtualKeyboardFactory_virtualKeyboardValue = VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
+        try:
+            VirtualKeyboardFactory_virtualKeyboardValue = VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
+        except JException:
+            VirtualKeyboardFactory_virtualKeyboardFailed = true
+            raise
+    elif VirtualKeyboardFactory_virtualKeyboardFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboardFactory")
     VirtualKeyboardFactory_virtualKeyboardValue
 proc `virtualKeyboard=`*(t: typedesc[VirtualKeyboardFactory], value: VirtualKeyboard) =
     VirtualKeyboardFactory_virtualKeyboardSet = true
@@ -70,6 +77,11 @@ when defined(jStaticCheck):
     proc jStaticCheckVirtualKeyboardFactory() {.used.} =
         VirtualKeyboardFactory.init(default(Activity))
         discard VirtualKeyboardFactory.getInstance()
+        discard VirtualKeyboardFactory.virtualKeyboard
+
+
+when defined(jClinits):
+    proc jclinitVirtualKeyboardFactory*() =
         discard VirtualKeyboardFactory.virtualKeyboard
 
 

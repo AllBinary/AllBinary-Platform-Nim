@@ -54,10 +54,17 @@ method clear*(this: LayerManagerLogging)
 
 var LayerManagerLogging_removeFailedValue: bool
 var LayerManagerLogging_removeFailedSet = false
+var LayerManagerLogging_removeFailedFailed = false
 proc removeFailed*(t: typedesc[LayerManagerLogging]): bool =
     if not LayerManagerLogging_removeFailedSet:
         LayerManagerLogging_removeFailedSet = true
-        LayerManagerLogging_removeFailedValue = false
+        try:
+            LayerManagerLogging_removeFailedValue = false
+        except JException:
+            LayerManagerLogging_removeFailedFailed = true
+            raise
+    elif LayerManagerLogging_removeFailedFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerManagerLogging")
     LayerManagerLogging_removeFailedValue
 proc `removeFailed=`*(t: typedesc[LayerManagerLogging], value: bool) =
     LayerManagerLogging_removeFailedSet = true
@@ -72,10 +79,17 @@ export CommonSepsModule
 
 var LayerManagerLogging_instanceValue: LayerManagerLogging
 var LayerManagerLogging_instanceSet = false
+var LayerManagerLogging_instanceFailed = false
 proc instance*(t: typedesc[LayerManagerLogging]): LayerManagerLogging =
     if not LayerManagerLogging_instanceSet:
         LayerManagerLogging_instanceSet = true
-        LayerManagerLogging_instanceValue = newLayerManagerLogging()
+        try:
+            LayerManagerLogging_instanceValue = newLayerManagerLogging()
+        except JException:
+            LayerManagerLogging_instanceFailed = true
+            raise
+    elif LayerManagerLogging_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerManagerLogging")
     LayerManagerLogging_instanceValue
 
 
@@ -157,6 +171,11 @@ method clear*(this: LayerManagerLogging) =
 when defined(jStaticCheck):
     proc jStaticCheckLayerManagerLogging() {.used.} =
         discard LayerManagerLogging.getInstance()
+        discard LayerManagerLogging.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerManagerLogging*() =
         discard LayerManagerLogging.instance
 
 

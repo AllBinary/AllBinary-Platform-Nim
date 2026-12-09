@@ -59,10 +59,17 @@ export StringMakerModule
 
 var ZipFileUtil_instanceValue: ZipFileUtil
 var ZipFileUtil_instanceSet = false
+var ZipFileUtil_instanceFailed = false
 proc instance*(t: typedesc[ZipFileUtil]): ZipFileUtil =
     if not ZipFileUtil_instanceSet:
         ZipFileUtil_instanceSet = true
-        ZipFileUtil_instanceValue = newZipFileUtil()
+        try:
+            ZipFileUtil_instanceValue = newZipFileUtil()
+        except JException:
+            ZipFileUtil_instanceFailed = true
+            raise
+    elif ZipFileUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ZipFileUtil")
     ZipFileUtil_instanceValue
 
 
@@ -156,6 +163,11 @@ method unzip*(this: ZipFileUtil, path: string, zipFile: AbFile, fileName: string
 when defined(jStaticCheck):
     proc jStaticCheckZipFileUtil() {.used.} =
         discard ZipFileUtil.getInstance()
+        discard ZipFileUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitZipFileUtil*() =
         discard ZipFileUtil.instance
 
 

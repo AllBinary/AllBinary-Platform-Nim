@@ -42,10 +42,17 @@ method process*(this: CanvasTrimUtil, imageProcessorInput: ImageProcessorInput, 
 
 var CanvasTrimUtil_instanceValue: CanvasTrimUtil
 var CanvasTrimUtil_instanceSet = false
+var CanvasTrimUtil_instanceFailed = false
 proc instance*(t: typedesc[CanvasTrimUtil]): CanvasTrimUtil =
     if not CanvasTrimUtil_instanceSet:
         CanvasTrimUtil_instanceSet = true
-        CanvasTrimUtil_instanceValue = newCanvasTrimUtil()
+        try:
+            CanvasTrimUtil_instanceValue = newCanvasTrimUtil()
+        except JException:
+            CanvasTrimUtil_instanceFailed = true
+            raise
+    elif CanvasTrimUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasTrimUtil")
     CanvasTrimUtil_instanceValue
 
 
@@ -81,6 +88,11 @@ method process*(this: CanvasTrimUtil, imageProcessorInput: ImageProcessorInput, 
 when defined(jStaticCheck):
     proc jStaticCheckCanvasTrimUtil() {.used.} =
         discard CanvasTrimUtil.getInstance()
+        discard CanvasTrimUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCanvasTrimUtil*() =
         discard CanvasTrimUtil.instance
 
 

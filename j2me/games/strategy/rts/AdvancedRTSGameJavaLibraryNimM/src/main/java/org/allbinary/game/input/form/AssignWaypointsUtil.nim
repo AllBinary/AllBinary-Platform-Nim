@@ -52,10 +52,17 @@ export PrimaryWaypointHelperModule
 
 var AssignWaypointsUtil_instanceValue: AssignWaypointsUtil
 var AssignWaypointsUtil_instanceSet = false
+var AssignWaypointsUtil_instanceFailed = false
 proc instance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil =
     if not AssignWaypointsUtil_instanceSet:
         AssignWaypointsUtil_instanceSet = true
-        AssignWaypointsUtil_instanceValue = newAssignWaypointsUtil()
+        try:
+            AssignWaypointsUtil_instanceValue = newAssignWaypointsUtil()
+        except JException:
+            AssignWaypointsUtil_instanceFailed = true
+            raise
+    elif AssignWaypointsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AssignWaypointsUtil")
     AssignWaypointsUtil_instanceValue
 
 
@@ -98,6 +105,11 @@ method set*(this: AssignWaypointsUtil, unitLayer: UnitLayer, ownerAdvancedRTSGam
 when defined(jStaticCheck):
     proc jStaticCheckAssignWaypointsUtil() {.used.} =
         discard AssignWaypointsUtil.getInstance()
+        discard AssignWaypointsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAssignWaypointsUtil*() =
         discard AssignWaypointsUtil.instance
 
 

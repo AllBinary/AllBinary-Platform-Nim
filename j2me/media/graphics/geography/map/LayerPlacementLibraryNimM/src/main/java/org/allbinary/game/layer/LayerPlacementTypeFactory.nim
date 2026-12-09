@@ -38,10 +38,17 @@ export DirectionFactoryModule
 
 var LayerPlacementTypeFactory_instanceValue: LayerPlacementTypeFactory
 var LayerPlacementTypeFactory_instanceSet = false
+var LayerPlacementTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[LayerPlacementTypeFactory]): LayerPlacementTypeFactory =
     if not LayerPlacementTypeFactory_instanceSet:
         LayerPlacementTypeFactory_instanceSet = true
-        LayerPlacementTypeFactory_instanceValue = newLayerPlacementTypeFactory()
+        try:
+            LayerPlacementTypeFactory_instanceValue = newLayerPlacementTypeFactory()
+        except JException:
+            LayerPlacementTypeFactory_instanceFailed = true
+            raise
+    elif LayerPlacementTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerPlacementTypeFactory")
     LayerPlacementTypeFactory_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[LayerPlacementTypeFactory]): LayerPlacementTypeFac
 when defined(jStaticCheck):
     proc jStaticCheckLayerPlacementTypeFactory() {.used.} =
         discard LayerPlacementTypeFactory.getInstance()
+        discard LayerPlacementTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerPlacementTypeFactory*() =
         discard LayerPlacementTypeFactory.instance
 
 

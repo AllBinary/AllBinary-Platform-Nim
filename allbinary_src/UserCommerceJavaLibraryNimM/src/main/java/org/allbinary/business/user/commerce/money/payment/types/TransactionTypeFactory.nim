@@ -35,10 +35,17 @@ proc getInstance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory {
 
 var TransactionTypeFactory_instanceValue: TransactionTypeFactory
 var TransactionTypeFactory_instanceSet = false
+var TransactionTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory =
     if not TransactionTypeFactory_instanceSet:
         TransactionTypeFactory_instanceSet = true
-        TransactionTypeFactory_instanceValue = newTransactionTypeFactory()
+        try:
+            TransactionTypeFactory_instanceValue = newTransactionTypeFactory()
+        except JException:
+            TransactionTypeFactory_instanceFailed = true
+            raise
+    elif TransactionTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransactionTypeFactory")
     TransactionTypeFactory_instanceValue
 
 
@@ -65,6 +72,11 @@ proc getInstance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory {
 when defined(jStaticCheck):
     proc jStaticCheckTransactionTypeFactory() {.used.} =
         discard TransactionTypeFactory.getInstance()
+        discard TransactionTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransactionTypeFactory*() =
         discard TransactionTypeFactory.instance
 
 

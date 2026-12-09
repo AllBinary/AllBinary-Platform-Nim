@@ -52,10 +52,17 @@ export DestroyedEventListenerInterfaceModule
 
 var DestroyedEventHandler_instanceValue: DestroyedEventHandler
 var DestroyedEventHandler_instanceSet = false
+var DestroyedEventHandler_instanceFailed = false
 proc instance*(t: typedesc[DestroyedEventHandler]): DestroyedEventHandler =
     if not DestroyedEventHandler_instanceSet:
         DestroyedEventHandler_instanceSet = true
-        DestroyedEventHandler_instanceValue = newDestroyedEventHandler()
+        try:
+            DestroyedEventHandler_instanceValue = newDestroyedEventHandler()
+        except JException:
+            DestroyedEventHandler_instanceFailed = true
+            raise
+    elif DestroyedEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DestroyedEventHandler")
     DestroyedEventHandler_instanceValue
 
 
@@ -107,6 +114,11 @@ method process*(this: DestroyedEventHandler, eventObject: AllBinaryEventObject, 
 when defined(jStaticCheck):
     proc jStaticCheckDestroyedEventHandler() {.used.} =
         discard DestroyedEventHandler.getInstance()
+        discard DestroyedEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitDestroyedEventHandler*() =
         discard DestroyedEventHandler.instance
 
 

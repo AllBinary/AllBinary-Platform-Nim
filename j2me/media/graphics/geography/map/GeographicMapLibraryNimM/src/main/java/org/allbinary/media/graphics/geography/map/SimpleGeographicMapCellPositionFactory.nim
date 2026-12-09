@@ -33,10 +33,17 @@ method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapI
 
 var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue: GeographicMapCellPosition
 var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet = false
+var SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONFailed = false
 proc NULL_GEOGRAPHIC_MAP_CELL_POSITION*(t: typedesc[SimpleGeographicMapCellPositionFactory]): GeographicMapCellPosition =
     if not SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet:
         SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet = true
-        SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue = newGeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
+        try:
+            SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue = newGeographicMapCellPosition(-1, -1, -1, -1, -1, -1)
+        except JException:
+            SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONFailed = true
+            raise
+    elif SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SimpleGeographicMapCellPositionFactory")
     SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue
 
 
@@ -52,6 +59,11 @@ method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapI
 
 when defined(jStaticCheck):
     proc jStaticCheckSimpleGeographicMapCellPositionFactory() {.used.} =
+        discard SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
+
+
+when defined(jClinits):
+    proc jclinitSimpleGeographicMapCellPositionFactory*() =
         discard SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
 
 

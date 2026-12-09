@@ -57,10 +57,17 @@ export ScaleFactorFactoryModule
 
 var BasicDecimal_ZERO_BIGDECIMALValue: BasicDecimal
 var BasicDecimal_ZERO_BIGDECIMALSet = false
+var BasicDecimal_ZERO_BIGDECIMALFailed = false
 proc ZERO_BIGDECIMAL*(t: typedesc[BasicDecimal]): BasicDecimal =
     if not BasicDecimal_ZERO_BIGDECIMALSet:
         BasicDecimal_ZERO_BIGDECIMALSet = true
-        BasicDecimal_ZERO_BIGDECIMALValue = newBasicDecimal(0)
+        try:
+            BasicDecimal_ZERO_BIGDECIMALValue = newBasicDecimal(0)
+        except JException:
+            BasicDecimal_ZERO_BIGDECIMALFailed = true
+            raise
+    elif BasicDecimal_ZERO_BIGDECIMALFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicDecimal")
     BasicDecimal_ZERO_BIGDECIMALValue
 
 
@@ -165,6 +172,11 @@ method getScaledFactorValue*(this: BasicDecimal): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckBasicDecimal() {.used.} =
         discard BasicDecimal.createBigDecimal(default(BasicDecimal))
+        discard BasicDecimal.ZERO_BIGDECIMAL
+
+
+when defined(jClinits):
+    proc jclinitBasicDecimal*() =
         discard BasicDecimal.ZERO_BIGDECIMAL
 
 

@@ -56,10 +56,17 @@ export BasicUserRoleFactoryModule
 
 var AdminRoleFactory_instanceValue: AdminRoleFactory
 var AdminRoleFactory_instanceSet = false
+var AdminRoleFactory_instanceFailed = false
 proc instance*(t: typedesc[AdminRoleFactory]): AdminRoleFactory =
     if not AdminRoleFactory_instanceSet:
         AdminRoleFactory_instanceSet = true
-        AdminRoleFactory_instanceValue = newAdminRoleFactory()
+        try:
+            AdminRoleFactory_instanceValue = newAdminRoleFactory()
+        except JException:
+            AdminRoleFactory_instanceFailed = true
+            raise
+    elif AdminRoleFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdminRoleFactory")
     AdminRoleFactory_instanceValue
 
 
@@ -160,6 +167,11 @@ method getOrderManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckAdminRoleFactory() {.used.} =
         discard AdminRoleFactory.getInstance()
+        discard AdminRoleFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAdminRoleFactory*() =
         discard AdminRoleFactory.instance
 
 

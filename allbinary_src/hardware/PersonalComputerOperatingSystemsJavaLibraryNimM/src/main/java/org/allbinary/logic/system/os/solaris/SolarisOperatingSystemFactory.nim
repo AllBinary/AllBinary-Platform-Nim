@@ -48,10 +48,17 @@ export SolarisOSModule
 
 var SolarisOperatingSystemFactory_instanceValue: SolarisOperatingSystemFactory
 var SolarisOperatingSystemFactory_instanceSet = false
+var SolarisOperatingSystemFactory_instanceFailed = false
 proc instance*(t: typedesc[SolarisOperatingSystemFactory]): SolarisOperatingSystemFactory =
     if not SolarisOperatingSystemFactory_instanceSet:
         SolarisOperatingSystemFactory_instanceSet = true
-        SolarisOperatingSystemFactory_instanceValue = newSolarisOperatingSystemFactory()
+        try:
+            SolarisOperatingSystemFactory_instanceValue = newSolarisOperatingSystemFactory()
+        except JException:
+            SolarisOperatingSystemFactory_instanceFailed = true
+            raise
+    elif SolarisOperatingSystemFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SolarisOperatingSystemFactory")
     SolarisOperatingSystemFactory_instanceValue
 
 
@@ -96,6 +103,11 @@ method getOperatingSystemInstance*(this: SolarisOperatingSystemFactory): Generic
 when defined(jStaticCheck):
     proc jStaticCheckSolarisOperatingSystemFactory() {.used.} =
         discard SolarisOperatingSystemFactory.getInstance()
+        discard SolarisOperatingSystemFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSolarisOperatingSystemFactory*() =
         discard SolarisOperatingSystemFactory.instance
 
 

@@ -46,10 +46,17 @@ export CommonStringsModule
 
 var CellPositionFactory_SINGLETONValue: CellPositionFactory
 var CellPositionFactory_SINGLETONSet = false
+var CellPositionFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[CellPositionFactory]): CellPositionFactory =
     if not CellPositionFactory_SINGLETONSet:
         CellPositionFactory_SINGLETONSet = true
-        CellPositionFactory_SINGLETONValue = newCellPositionFactory()
+        try:
+            CellPositionFactory_SINGLETONValue = newCellPositionFactory()
+        except JException:
+            CellPositionFactory_SINGLETONFailed = true
+            raise
+    elif CellPositionFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CellPositionFactory")
     CellPositionFactory_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[CellPositionFactory], value: CellPositionFactory) =
     CellPositionFactory_SINGLETONSet = true
@@ -122,6 +129,11 @@ method getRows*(this: CellPositionFactory): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCellPositionFactory() {.used.} =
         discard CellPositionFactory.getInstance()
+        discard CellPositionFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitCellPositionFactory*() =
         discard CellPositionFactory.SINGLETON
 
 

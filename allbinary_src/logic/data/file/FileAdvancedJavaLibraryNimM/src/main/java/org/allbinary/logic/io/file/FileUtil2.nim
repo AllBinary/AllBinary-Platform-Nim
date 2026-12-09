@@ -46,10 +46,17 @@ export SimpleFileUtilModule
 
 var FileUtil2_instanceValue: FileUtil2
 var FileUtil2_instanceSet = false
+var FileUtil2_instanceFailed = false
 proc instance*(t: typedesc[FileUtil2]): FileUtil2 =
     if not FileUtil2_instanceSet:
         FileUtil2_instanceSet = true
-        FileUtil2_instanceValue = newFileUtil2()
+        try:
+            FileUtil2_instanceValue = newFileUtil2()
+        except JException:
+            FileUtil2_instanceFailed = true
+            raise
+    elif FileUtil2_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileUtil2")
     FileUtil2_instanceValue
 
 
@@ -83,6 +90,11 @@ method loadFileAsList*(this: FileUtil2, file: AbFile, max: int32, byteArray1: JA
 when defined(jStaticCheck):
     proc jStaticCheckFileUtil2() {.used.} =
         discard FileUtil2.getInstance()
+        discard FileUtil2.instance
+
+
+when defined(jClinits):
+    proc jclinitFileUtil2*() =
         discard FileUtil2.instance
 
 

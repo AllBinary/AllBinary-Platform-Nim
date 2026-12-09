@@ -27,10 +27,17 @@ proc main*(t: typedesc[TestRemoteHighScoresNotFinished], args: JArray[string])
 
 var TestRemoteHighScoresNotFinished_PATHValue: string
 var TestRemoteHighScoresNotFinished_PATHSet = false
+var TestRemoteHighScoresNotFinished_PATHFailed = false
 proc PATH*(t: typedesc[TestRemoteHighScoresNotFinished]): string =
     if not TestRemoteHighScoresNotFinished_PATHSet:
         TestRemoteHighScoresNotFinished_PATHSet = true
-        TestRemoteHighScoresNotFinished_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        try:
+            TestRemoteHighScoresNotFinished_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        except JException:
+            TestRemoteHighScoresNotFinished_PATHFailed = true
+            raise
+    elif TestRemoteHighScoresNotFinished_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TestRemoteHighScoresNotFinished")
     TestRemoteHighScoresNotFinished_PATHValue
 
 

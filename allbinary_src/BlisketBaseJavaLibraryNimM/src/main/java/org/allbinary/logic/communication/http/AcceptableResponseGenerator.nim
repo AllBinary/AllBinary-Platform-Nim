@@ -40,10 +40,17 @@ export AcceptableResponseUtilModule
 
 var AcceptableResponseGenerator_instanceValue: AcceptableResponseGenerator
 var AcceptableResponseGenerator_instanceSet = false
+var AcceptableResponseGenerator_instanceFailed = false
 proc instance*(t: typedesc[AcceptableResponseGenerator]): AcceptableResponseGenerator =
     if not AcceptableResponseGenerator_instanceSet:
         AcceptableResponseGenerator_instanceSet = true
-        AcceptableResponseGenerator_instanceValue = newAcceptableResponseGenerator()
+        try:
+            AcceptableResponseGenerator_instanceValue = newAcceptableResponseGenerator()
+        except JException:
+            AcceptableResponseGenerator_instanceFailed = true
+            raise
+    elif AcceptableResponseGenerator_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AcceptableResponseGenerator")
     AcceptableResponseGenerator_instanceValue
 
 
@@ -91,6 +98,11 @@ method get*(this: AcceptableResponseGenerator, httpServletRequest: HttpServletRe
 when defined(jStaticCheck):
     proc jStaticCheckAcceptableResponseGenerator() {.used.} =
         discard AcceptableResponseGenerator.getInstance()
+        discard AcceptableResponseGenerator.instance
+
+
+when defined(jClinits):
+    proc jclinitAcceptableResponseGenerator*() =
         discard AcceptableResponseGenerator.instance
 
 

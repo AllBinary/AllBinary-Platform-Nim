@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
@@ -35,13 +35,13 @@ export ColorCompositeInterfaceModule
 type
     SpriteIndexedAnimation* = ref object of IndexedAnimation
         sprite*: Sprite
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
         basicColorArray*: JArray[BasicColor]
 
 converter jAsColorCompositeInterface*(value: SpriteIndexedAnimation): ColorCompositeInterface = cast[ColorCompositeInterface](value)
 converter jAsBasicColorCompositeSetterInterface*(value: SpriteIndexedAnimation): BasicColorCompositeSetterInterface = cast[BasicColorCompositeSetterInterface](value)
-proc newSpriteIndexedAnimation*(sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): SpriteIndexedAnimation
-proc initSpriteIndexedAnimation*(this: SpriteIndexedAnimation, sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior)
+proc newSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): SpriteIndexedAnimation
+proc initSpriteIndexedAnimation*(this: SpriteIndexedAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior)
 method getAnimationSize*(this: SpriteIndexedAnimation): int32 {.discardable.}
 method setBasicColorP*(this: SpriteIndexedAnimation, basicColor: BasicColor)
 method getBasicColorP*(this: SpriteIndexedAnimation): BasicColor {.discardable.}
@@ -77,7 +77,7 @@ proc initFieldsSpriteIndexedAnimation(this: SpriteIndexedAnimation) =
     
     discard
 
-proc initSpriteIndexedAnimation*(this: SpriteIndexedAnimation, sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior) =
+proc initSpriteIndexedAnimation*(this: SpriteIndexedAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior) =
         initIndexedAnimation(this, animationBehavior)
         this.initFieldsSpriteIndexedAnimation()
         this.sprite = sprite
@@ -86,7 +86,7 @@ proc initSpriteIndexedAnimation*(this: SpriteIndexedAnimation, sprite: Sprite, i
         if this.basicColorArray.length != 0 and this.getSize() != this.basicColorArray.length:
             raise newJException("Exception", newStringMaker().append(CommonLabels.getInstance().TOTAL_LABEL).appendint(this.getSize()).append("!=").appendint(this.basicColorArray.length).toString())
 
-proc newSpriteIndexedAnimation*(sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): SpriteIndexedAnimation =
+proc newSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): SpriteIndexedAnimation =
     result = SpriteIndexedAnimation()
     initSpriteIndexedAnimation(result, sprite, image, basicColorArray, animationBehavior)
 
@@ -157,5 +157,5 @@ method finalize*(this: SpriteIndexedAnimation) =
         discard
 
 when declared(newSpriteIndexedAnimationHook4):
-    newSpriteIndexedAnimationHook4 = proc (sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): IndexedAnimation = newSpriteIndexedAnimation(sprite, image, basicColorArray, animationBehavior)
+    newSpriteIndexedAnimationHook4 = proc (sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): IndexedAnimation = newSpriteIndexedAnimation(sprite, image, basicColorArray, animationBehavior)
 

@@ -37,10 +37,17 @@ export ScreenRepaintProcessorModule
 
 var ScreenRepaintProcessorFactory_instanceValue: ScreenRepaintProcessorFactory
 var ScreenRepaintProcessorFactory_instanceSet = false
+var ScreenRepaintProcessorFactory_instanceFailed = false
 proc instance*(t: typedesc[ScreenRepaintProcessorFactory]): ScreenRepaintProcessorFactory =
     if not ScreenRepaintProcessorFactory_instanceSet:
         ScreenRepaintProcessorFactory_instanceSet = true
-        ScreenRepaintProcessorFactory_instanceValue = newScreenRepaintProcessorFactory()
+        try:
+            ScreenRepaintProcessorFactory_instanceValue = newScreenRepaintProcessorFactory()
+        except JException:
+            ScreenRepaintProcessorFactory_instanceFailed = true
+            raise
+    elif ScreenRepaintProcessorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScreenRepaintProcessorFactory")
     ScreenRepaintProcessorFactory_instanceValue
 
 
@@ -64,6 +71,11 @@ method create*(this: ScreenRepaintProcessorFactory, displayable: Displayable): P
 when defined(jStaticCheck):
     proc jStaticCheckScreenRepaintProcessorFactory() {.used.} =
         discard ScreenRepaintProcessorFactory.getInstance()
+        discard ScreenRepaintProcessorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitScreenRepaintProcessorFactory*() =
         discard ScreenRepaintProcessorFactory.instance
 
 

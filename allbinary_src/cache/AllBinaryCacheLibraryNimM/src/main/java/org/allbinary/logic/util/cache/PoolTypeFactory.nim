@@ -18,10 +18,17 @@ export CacheTypeFactoryModule
 
 var PoolTypeFactory_instanceValue: PoolTypeFactory
 var PoolTypeFactory_instanceSet = false
+var PoolTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[PoolTypeFactory]): PoolTypeFactory =
     if not PoolTypeFactory_instanceSet:
         PoolTypeFactory_instanceSet = true
-        PoolTypeFactory_instanceValue = newPoolTypeFactory()
+        try:
+            PoolTypeFactory_instanceValue = newPoolTypeFactory()
+        except JException:
+            PoolTypeFactory_instanceFailed = true
+            raise
+    elif PoolTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PoolTypeFactory")
     PoolTypeFactory_instanceValue
 
 
@@ -43,6 +50,11 @@ proc getInstance*(t: typedesc[PoolTypeFactory]): PoolTypeFactory {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckPoolTypeFactory() {.used.} =
         discard PoolTypeFactory.getInstance()
+        discard PoolTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPoolTypeFactory*() =
         discard PoolTypeFactory.instance
 
 

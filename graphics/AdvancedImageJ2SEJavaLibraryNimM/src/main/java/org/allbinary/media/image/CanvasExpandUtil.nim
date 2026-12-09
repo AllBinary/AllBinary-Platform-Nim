@@ -42,10 +42,17 @@ export ImageUtilModule
 
 var CanvasExpandUtil_instanceValue: CanvasExpandUtil
 var CanvasExpandUtil_instanceSet = false
+var CanvasExpandUtil_instanceFailed = false
 proc instance*(t: typedesc[CanvasExpandUtil]): CanvasExpandUtil =
     if not CanvasExpandUtil_instanceSet:
         CanvasExpandUtil_instanceSet = true
-        CanvasExpandUtil_instanceValue = newCanvasExpandUtil()
+        try:
+            CanvasExpandUtil_instanceValue = newCanvasExpandUtil()
+        except JException:
+            CanvasExpandUtil_instanceFailed = true
+            raise
+    elif CanvasExpandUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasExpandUtil")
     CanvasExpandUtil_instanceValue
 
 
@@ -82,6 +89,11 @@ method process*(this: CanvasExpandUtil, imageProcessorInput: ImageProcessorInput
 when defined(jStaticCheck):
     proc jStaticCheckCanvasExpandUtil() {.used.} =
         discard CanvasExpandUtil.getInstance()
+        discard CanvasExpandUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCanvasExpandUtil*() =
         discard CanvasExpandUtil.instance
 
 

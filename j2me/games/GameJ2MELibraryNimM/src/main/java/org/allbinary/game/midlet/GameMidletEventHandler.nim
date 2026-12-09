@@ -37,10 +37,17 @@ export GameMidletEventListenerModule
 
 var GameMidletEventHandler_gameKeyEventHandlerValue: GameMidletEventHandler
 var GameMidletEventHandler_gameKeyEventHandlerSet = false
+var GameMidletEventHandler_gameKeyEventHandlerFailed = false
 proc gameKeyEventHandler*(t: typedesc[GameMidletEventHandler]): GameMidletEventHandler =
     if not GameMidletEventHandler_gameKeyEventHandlerSet:
         GameMidletEventHandler_gameKeyEventHandlerSet = true
-        GameMidletEventHandler_gameKeyEventHandlerValue = newGameMidletEventHandler()
+        try:
+            GameMidletEventHandler_gameKeyEventHandlerValue = newGameMidletEventHandler()
+        except JException:
+            GameMidletEventHandler_gameKeyEventHandlerFailed = true
+            raise
+    elif GameMidletEventHandler_gameKeyEventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameMidletEventHandler")
     GameMidletEventHandler_gameKeyEventHandlerValue
 
 
@@ -63,6 +70,11 @@ method process*(this: GameMidletEventHandler, eventObject: AllBinaryEventObject,
 when defined(jStaticCheck):
     proc jStaticCheckGameMidletEventHandler() {.used.} =
         discard GameMidletEventHandler.getInstance()
+        discard GameMidletEventHandler.gameKeyEventHandler
+
+
+when defined(jClinits):
+    proc jclinitGameMidletEventHandler*() =
         discard GameMidletEventHandler.gameKeyEventHandler
 
 

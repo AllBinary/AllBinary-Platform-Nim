@@ -37,10 +37,17 @@ method invert*(this: BasicColorUtil, color: int32): int32 {.base, discardable.}
 
 var BasicColorUtil_instanceValue: BasicColorUtil
 var BasicColorUtil_instanceSet = false
+var BasicColorUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicColorUtil]): BasicColorUtil =
     if not BasicColorUtil_instanceSet:
         BasicColorUtil_instanceSet = true
-        BasicColorUtil_instanceValue = newBasicColorUtil()
+        try:
+            BasicColorUtil_instanceValue = newBasicColorUtil()
+        except JException:
+            BasicColorUtil_instanceFailed = true
+            raise
+    elif BasicColorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicColorUtil")
     BasicColorUtil_instanceValue
 
 
@@ -84,6 +91,11 @@ method invert*(this: BasicColorUtil, color: int32): int32 {.base, discardable.} 
 when defined(jStaticCheck):
     proc jStaticCheckBasicColorUtil() {.used.} =
         discard BasicColorUtil.getInstance()
+        discard BasicColorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicColorUtil*() =
         discard BasicColorUtil.instance
 
 

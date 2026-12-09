@@ -25,10 +25,17 @@ proc newCaptionResources*(): CaptionResources
 
 var CaptionResources_RESOURCEValue: string
 var CaptionResources_RESOURCESet = false
+var CaptionResources_RESOURCEFailed = false
 proc RESOURCE*(t: typedesc[CaptionResources]): string =
     if not CaptionResources_RESOURCESet:
         CaptionResources_RESOURCESet = true
-        CaptionResources_RESOURCEValue = "/character_message_bubbled_box.png"
+        try:
+            CaptionResources_RESOURCEValue = "/character_message_bubbled_box.png"
+        except JException:
+            CaptionResources_RESOURCEFailed = true
+            raise
+    elif CaptionResources_RESOURCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CaptionResources")
     CaptionResources_RESOURCEValue
 
 

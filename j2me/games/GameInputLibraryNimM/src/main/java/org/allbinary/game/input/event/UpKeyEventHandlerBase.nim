@@ -44,18 +44,32 @@ method toString*(this: UpKeyEventHandlerBase): string {.discardable.}
 
 var UpKeyEventHandlerBase_TOTAL_LISTENERSValue: string
 var UpKeyEventHandlerBase_TOTAL_LISTENERSSet = false
+var UpKeyEventHandlerBase_TOTAL_LISTENERSFailed = false
 proc TOTAL_LISTENERSPrivate*(t: typedesc[UpKeyEventHandlerBase]): string =
     if not UpKeyEventHandlerBase_TOTAL_LISTENERSSet:
         UpKeyEventHandlerBase_TOTAL_LISTENERSSet = true
-        UpKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
+        try:
+            UpKeyEventHandlerBase_TOTAL_LISTENERSValue = " Total PlayerGameInput Listeners: "
+        except JException:
+            UpKeyEventHandlerBase_TOTAL_LISTENERSFailed = true
+            raise
+    elif UpKeyEventHandlerBase_TOTAL_LISTENERSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpKeyEventHandlerBase")
     UpKeyEventHandlerBase_TOTAL_LISTENERSValue
 
 var UpKeyEventHandlerBase_LISTENER_LABELValue: string
 var UpKeyEventHandlerBase_LISTENER_LABELSet = false
+var UpKeyEventHandlerBase_LISTENER_LABELFailed = false
 proc LISTENER_LABELPrivate*(t: typedesc[UpKeyEventHandlerBase]): string =
     if not UpKeyEventHandlerBase_LISTENER_LABELSet:
         UpKeyEventHandlerBase_LISTENER_LABELSet = true
-        UpKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
+        try:
+            UpKeyEventHandlerBase_LISTENER_LABELValue = " PlayerGameInput Listener: "
+        except JException:
+            UpKeyEventHandlerBase_LISTENER_LABELFailed = true
+            raise
+    elif UpKeyEventHandlerBase_LISTENER_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpKeyEventHandlerBase")
     UpKeyEventHandlerBase_LISTENER_LABELValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule

@@ -52,10 +52,17 @@ method scale*(this: ImageScaleUtil, originalImage: JQ_javax_microedition_lcdui_I
 
 var ImageScaleUtil_instanceValue: ImageScaleUtil
 var ImageScaleUtil_instanceSet = false
+var ImageScaleUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
     if not ImageScaleUtil_instanceSet:
         ImageScaleUtil_instanceSet = true
-        ImageScaleUtil_instanceValue = newImageScaleUtil()
+        try:
+            ImageScaleUtil_instanceValue = newImageScaleUtil()
+        except JException:
+            ImageScaleUtil_instanceFailed = true
+            raise
+    elif ImageScaleUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageScaleUtil")
     ImageScaleUtil_instanceValue
 
 
@@ -106,6 +113,11 @@ method scale*(this: ImageScaleUtil, originalImage: JQ_javax_microedition_lcdui_I
 when defined(jStaticCheck):
     proc jStaticCheckImageScaleUtil() {.used.} =
         discard ImageScaleUtil.getInstance()
+        discard ImageScaleUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageScaleUtil*() =
         discard ImageScaleUtil.instance
 
 

@@ -34,10 +34,17 @@ method isMainPathValid*(this: InitInfo2, value: AbPath): bool {.base, discardabl
 
 var InitInfo2_instanceValue: InitInfo2
 var InitInfo2_instanceSet = false
+var InitInfo2_instanceFailed = false
 proc instance*(t: typedesc[InitInfo2]): InitInfo2 =
     if not InitInfo2_instanceSet:
         InitInfo2_instanceSet = true
-        InitInfo2_instanceValue = newInitInfo2()
+        try:
+            InitInfo2_instanceValue = newInitInfo2()
+        except JException:
+            InitInfo2_instanceFailed = true
+            raise
+    elif InitInfo2_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitInfo2")
     InitInfo2_instanceValue
 
 
@@ -65,6 +72,11 @@ method isMainPathValid*(this: InitInfo2, value: AbPath): bool {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckInitInfo2() {.used.} =
         discard InitInfo2.getInstance()
+        discard InitInfo2.instance
+
+
+when defined(jClinits):
+    proc jclinitInitInfo2*() =
         discard InitInfo2.instance
 
 

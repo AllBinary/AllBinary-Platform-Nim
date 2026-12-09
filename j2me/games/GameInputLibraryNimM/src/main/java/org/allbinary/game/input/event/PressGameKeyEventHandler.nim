@@ -52,10 +52,17 @@ export PressGameKeyEventListenerInterfaceModule
 
 var PressGameKeyEventHandler_instanceValue: PressGameKeyEventHandler
 var PressGameKeyEventHandler_instanceSet = false
+var PressGameKeyEventHandler_instanceFailed = false
 proc instance*(t: typedesc[PressGameKeyEventHandler]): PressGameKeyEventHandler =
     if not PressGameKeyEventHandler_instanceSet:
         PressGameKeyEventHandler_instanceSet = true
-        PressGameKeyEventHandler_instanceValue = newPressGameKeyEventHandler()
+        try:
+            PressGameKeyEventHandler_instanceValue = newPressGameKeyEventHandler()
+        except JException:
+            PressGameKeyEventHandler_instanceFailed = true
+            raise
+    elif PressGameKeyEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PressGameKeyEventHandler")
     PressGameKeyEventHandler_instanceValue
 
 
@@ -107,6 +114,11 @@ method process*(this: PressGameKeyEventHandler, eventObject: AllBinaryEventObjec
 when defined(jStaticCheck):
     proc jStaticCheckPressGameKeyEventHandler() {.used.} =
         discard PressGameKeyEventHandler.getInstance()
+        discard PressGameKeyEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitPressGameKeyEventHandler*() =
         discard PressGameKeyEventHandler.instance
 
 

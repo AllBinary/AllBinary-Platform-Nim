@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[HtmlNameMathData]): HtmlNameMathData {.discardable
 
 var HtmlNameMathData_instanceValue: HtmlNameMathData
 var HtmlNameMathData_instanceSet = false
+var HtmlNameMathData_instanceFailed = false
 proc instance*(t: typedesc[HtmlNameMathData]): HtmlNameMathData =
     if not HtmlNameMathData_instanceSet:
         HtmlNameMathData_instanceSet = true
-        HtmlNameMathData_instanceValue = newHtmlNameMathData()
+        try:
+            HtmlNameMathData_instanceValue = newHtmlNameMathData()
+        except JException:
+            HtmlNameMathData_instanceFailed = true
+            raise
+    elif HtmlNameMathData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HtmlNameMathData")
     HtmlNameMathData_instanceValue
 
 
@@ -63,6 +70,11 @@ proc newHtmlNameMathData*(): HtmlNameMathData =
 when defined(jStaticCheck):
     proc jStaticCheckHtmlNameMathData() {.used.} =
         discard HtmlNameMathData.getInstance()
+        discard HtmlNameMathData.instance
+
+
+when defined(jClinits):
+    proc jclinitHtmlNameMathData*() =
         discard HtmlNameMathData.instance
 
 

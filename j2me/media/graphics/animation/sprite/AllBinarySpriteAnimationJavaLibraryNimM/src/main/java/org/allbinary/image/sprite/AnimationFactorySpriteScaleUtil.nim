@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/graphics/opengles/OpenGLUtil as OpenGLUtilModule
@@ -42,7 +42,7 @@ type
 
 proc newAnimationFactorySpriteScaleUtil*(): AnimationFactorySpriteScaleUtil
 proc getInstance*(t: typedesc[AnimationFactorySpriteScaleUtil]): AnimationFactorySpriteScaleUtil {.discardable.}
-method createImage*(this: AnimationFactorySpriteScaleUtil, image: Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Sprite {.base, discardable.}
+method createImage*(this: AnimationFactorySpriteScaleUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Sprite {.base, discardable.}
 
 import org/allbinary/game/layer/SpriteFactory as SpriteFactoryModule
 export SpriteFactoryModule
@@ -51,10 +51,17 @@ export ImageCacheFactoryModule
 
 var AnimationFactorySpriteScaleUtil_instanceValue: AnimationFactorySpriteScaleUtil
 var AnimationFactorySpriteScaleUtil_instanceSet = false
+var AnimationFactorySpriteScaleUtil_instanceFailed = false
 proc instance*(t: typedesc[AnimationFactorySpriteScaleUtil]): AnimationFactorySpriteScaleUtil =
     if not AnimationFactorySpriteScaleUtil_instanceSet:
         AnimationFactorySpriteScaleUtil_instanceSet = true
-        AnimationFactorySpriteScaleUtil_instanceValue = newAnimationFactorySpriteScaleUtil()
+        try:
+            AnimationFactorySpriteScaleUtil_instanceValue = newAnimationFactorySpriteScaleUtil()
+        except JException:
+            AnimationFactorySpriteScaleUtil_instanceFailed = true
+            raise
+    elif AnimationFactorySpriteScaleUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnimationFactorySpriteScaleUtil")
     AnimationFactorySpriteScaleUtil_instanceValue
 
 
@@ -77,10 +84,10 @@ proc newAnimationFactorySpriteScaleUtil*(): AnimationFactorySpriteScaleUtil =
 proc getInstance*(t: typedesc[AnimationFactorySpriteScaleUtil]): AnimationFactorySpriteScaleUtil {.discardable.} =
         return AnimationFactorySpriteScaleUtil.instance
 
-method createImage*(this: AnimationFactorySpriteScaleUtil, image: Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Sprite {.base, discardable.} =
+method createImage*(this: AnimationFactorySpriteScaleUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Sprite {.base, discardable.} =
         let spriteFactory: SpriteFactory = SpriteFactory.getInstance()
         var sprite: Sprite = nil
-        var scaledImage: Image = nil
+        var scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = nil
         if scaleWidth != 0 and scaleHeight != 0:
             var scaleX: float32 = (float32(scaleWidth)) / (float32(width))
             var scaleY: float32 = (float32(scaleHeight)) / (float32(height))
@@ -112,6 +119,11 @@ method createImage*(this: AnimationFactorySpriteScaleUtil, image: Image, width: 
 when defined(jStaticCheck):
     proc jStaticCheckAnimationFactorySpriteScaleUtil() {.used.} =
         discard AnimationFactorySpriteScaleUtil.getInstance()
+        discard AnimationFactorySpriteScaleUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAnimationFactorySpriteScaleUtil*() =
         discard AnimationFactorySpriteScaleUtil.instance
 
 

@@ -19,8 +19,8 @@
 import allbinary_java
 import java/io/InputStream as InputStreamModule
 export InputStreamModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/util/ABHashtable as ABHashtableModule
@@ -45,17 +45,17 @@ type
 
 proc newImageCacheBase*(): ImageCacheBase
 proc initImageCacheBase*(this: ImageCacheBase)
-method getImage*(this: ImageCacheBase, resourceId: JObject): Image {.base, discardable.}
+method getImage*(this: ImageCacheBase, resourceId: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method releaseAll*(this: ImageCacheBase) {.base.}
 method getIndexWH*(this: ImageCacheBase, width: int32, height: int32): int32 {.base, discardable.}
-method getFromAvailable*(this: ImageCacheBase, foundIndex: int32, width: int32, height: int32): Image {.base, discardable.}
-method get*(this: ImageCacheBase, caller: string, width: int32, height: int32): Image {.base, discardable.}
-method getWithKey*(this: ImageCacheBase, key: JObject): Image {.base, discardable.}
-method createImage*(this: ImageCacheBase, caller: string, width: int32, height: int32): Image {.base, discardable.}
-method createImageFromInputStream*(this: ImageCacheBase, key: JObject, inputStream: InputStream): Image {.base, discardable.}
+method getFromAvailable*(this: ImageCacheBase, foundIndex: int32, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method get*(this: ImageCacheBase, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method getWithKey*(this: ImageCacheBase, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageCacheBase, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImageFromInputStream*(this: ImageCacheBase, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method toString*(this: ImageCacheBase): string {.discardable.}
 method getHashtableP*(this: ImageCacheBase): ABHashtable {.base, discardable.}
-method init*(this: ImageCacheBase, image: Image) {.base.}
+method init*(this: ImageCacheBase, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method initProgress*(this: ImageCacheBase) {.base.}
 
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -103,11 +103,11 @@ proc newImageCacheBase*(): ImageCacheBase =
     result = ImageCacheBase()
     initImageCacheBase(result)
 
-method getImage*(this: ImageCacheBase, resourceId: JObject): Image {.base, discardable.} =
+method getImage*(this: ImageCacheBase, resourceId: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let imageCanBeNull: JObject = JObject(JObject(this.hashtable.get(resourceId)))
         if (jIsNil(imageCanBeNull)):
             return NullImage.NULL_IMAGEStatic
-        return Image(JObject(imageCanBeNull))
+        return JQ_javax_microedition_lcdui_ImageModule.Image(JObject(imageCanBeNull))
 
 method releaseAll*(this: ImageCacheBase) {.base.} =
         block:
@@ -130,23 +130,23 @@ method getIndexWH*(this: ImageCacheBase, width: int32, height: int32): int32 {.b
                     return foundIndex
         return foundIndex
 
-method getFromAvailable*(this: ImageCacheBase, foundIndex: int32, width: int32, height: int32): Image {.base, discardable.} =
+method getFromAvailable*(this: ImageCacheBase, foundIndex: int32, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         if foundIndex != -1:
             if this.availableListOfList[foundIndex].size() > 0:
                 var list: BasicArrayList = this.availableListOfList[foundIndex]
-                return Image(JObject(list.removeAt(list.size() -% 1)))
+                return JQ_javax_microedition_lcdui_ImageModule.Image(JObject(list.removeAt(list.size() -% 1)))
         return NullImage.NULL_IMAGEStatic
 
-method get*(this: ImageCacheBase, caller: string, width: int32, height: int32): Image {.base, discardable.} =
+method get*(this: ImageCacheBase, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
-method getWithKey*(this: ImageCacheBase, key: JObject): Image {.base, discardable.} =
+method getWithKey*(this: ImageCacheBase, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
-method createImage*(this: ImageCacheBase, caller: string, width: int32, height: int32): Image {.base, discardable.} =
+method createImage*(this: ImageCacheBase, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.imageFactory.createImage(caller, width, height)
 
-method createImageFromInputStream*(this: ImageCacheBase, key: JObject, inputStream: InputStream): Image {.base, discardable.} =
+method createImageFromInputStream*(this: ImageCacheBase, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.imageFactory.createImageFromInputStream(key, inputStream)
 
 method toString*(this: ImageCacheBase): string {.discardable.} =
@@ -173,7 +173,7 @@ method toString*(this: ImageCacheBase): string {.discardable.} =
 method getHashtableP*(this: ImageCacheBase): ABHashtable {.base, discardable.} =
         return this.hashtable
 
-method init*(this: ImageCacheBase, image: Image) {.base.} =
+method init*(this: ImageCacheBase, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         discard
 
 method initProgress*(this: ImageCacheBase) {.base.} =

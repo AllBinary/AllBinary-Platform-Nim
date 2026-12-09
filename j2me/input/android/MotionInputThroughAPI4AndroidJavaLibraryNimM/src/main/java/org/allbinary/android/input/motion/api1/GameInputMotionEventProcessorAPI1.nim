@@ -43,10 +43,17 @@ export NullUtilModule
 
 var GameInputMotionEventProcessorAPI1_instanceValue: JObject
 var GameInputMotionEventProcessorAPI1_instanceSet = false
+var GameInputMotionEventProcessorAPI1_instanceFailed = false
 proc instance*(t: typedesc[GameInputMotionEventProcessorAPI1]): JObject =
     if not GameInputMotionEventProcessorAPI1_instanceSet:
         GameInputMotionEventProcessorAPI1_instanceSet = true
-        GameInputMotionEventProcessorAPI1_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameInputMotionEventProcessorAPI1_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameInputMotionEventProcessorAPI1_instanceFailed = true
+            raise
+    elif GameInputMotionEventProcessorAPI1_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMotionEventProcessorAPI1")
     GameInputMotionEventProcessorAPI1_instanceValue
 proc `instance=`*(t: typedesc[GameInputMotionEventProcessorAPI1], value: JObject) =
     GameInputMotionEventProcessorAPI1_instanceSet = true
@@ -93,6 +100,11 @@ method process*(this: GameInputMotionEventProcessorAPI1, motionEvent: MotionEven
 when defined(jStaticCheck):
     proc jStaticCheckGameInputMotionEventProcessorAPI1() {.used.} =
         discard GameInputMotionEventProcessorAPI1.getInstance()
+        discard GameInputMotionEventProcessorAPI1.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInputMotionEventProcessorAPI1*() =
         discard GameInputMotionEventProcessorAPI1.instance
 
 

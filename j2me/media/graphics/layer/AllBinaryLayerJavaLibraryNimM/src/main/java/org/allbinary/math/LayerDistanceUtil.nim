@@ -37,10 +37,17 @@ method getDistanceAt*(this: LayerDistanceUtil, layerInterface: AllBinaryLayer, p
 
 var LayerDistanceUtil_instanceValue: LayerDistanceUtil
 var LayerDistanceUtil_instanceSet = false
+var LayerDistanceUtil_instanceFailed = false
 proc instance*(t: typedesc[LayerDistanceUtil]): LayerDistanceUtil =
     if not LayerDistanceUtil_instanceSet:
         LayerDistanceUtil_instanceSet = true
-        LayerDistanceUtil_instanceValue = newLayerDistanceUtil()
+        try:
+            LayerDistanceUtil_instanceValue = newLayerDistanceUtil()
+        except JException:
+            LayerDistanceUtil_instanceFailed = true
+            raise
+    elif LayerDistanceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerDistanceUtil")
     LayerDistanceUtil_instanceValue
 
 
@@ -78,6 +85,11 @@ method getDistanceAt*(this: LayerDistanceUtil, layerInterface: AllBinaryLayer, p
 when defined(jStaticCheck):
     proc jStaticCheckLayerDistanceUtil() {.used.} =
         discard LayerDistanceUtil.getInstance()
+        discard LayerDistanceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerDistanceUtil*() =
         discard LayerDistanceUtil.instance
 
 

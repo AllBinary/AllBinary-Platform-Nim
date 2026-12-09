@@ -37,10 +37,17 @@ method getSetAsArray*(this: J2SEUtil, set: Set): JArray[JObject] {.base, discard
 
 var J2SEUtil_instanceValue: J2SEUtil
 var J2SEUtil_instanceSet = false
+var J2SEUtil_instanceFailed = false
 proc instance*(t: typedesc[J2SEUtil]): J2SEUtil =
     if not J2SEUtil_instanceSet:
         J2SEUtil_instanceSet = true
-        J2SEUtil_instanceValue = newJ2SEUtil()
+        try:
+            J2SEUtil_instanceValue = newJ2SEUtil()
+        except JException:
+            J2SEUtil_instanceFailed = true
+            raise
+    elif J2SEUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class J2SEUtil")
     J2SEUtil_instanceValue
 
 
@@ -69,6 +76,11 @@ method getSetAsArray*(this: J2SEUtil, set: Set): JArray[JObject] {.base, discard
 when defined(jStaticCheck):
     proc jStaticCheckJ2SEUtil() {.used.} =
         discard J2SEUtil.getInstance()
+        discard J2SEUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitJ2SEUtil*() =
         discard J2SEUtil.instance
 
 

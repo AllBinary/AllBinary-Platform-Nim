@@ -29,18 +29,32 @@ proc getInstance*(t: typedesc[InventoryHelperFactory], hashMap: HashMap, pageCon
 
 var InventoryHelperFactory_CLASSNAMEValue: string
 var InventoryHelperFactory_CLASSNAMESet = false
+var InventoryHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[InventoryHelperFactory]): string =
     if not InventoryHelperFactory_CLASSNAMESet:
         InventoryHelperFactory_CLASSNAMESet = true
-        InventoryHelperFactory_CLASSNAMEValue = "taghelpers.InventoryHelper"
+        try:
+            InventoryHelperFactory_CLASSNAMEValue = "taghelpers.InventoryHelper"
+        except JException:
+            InventoryHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif InventoryHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryHelperFactory")
     InventoryHelperFactory_CLASSNAMEValue
 
 var InventoryHelperFactory_FACTORYNAMEValue: string
 var InventoryHelperFactory_FACTORYNAMESet = false
+var InventoryHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[InventoryHelperFactory]): string =
     if not InventoryHelperFactory_FACTORYNAMESet:
         InventoryHelperFactory_FACTORYNAMESet = true
-        InventoryHelperFactory_FACTORYNAMEValue = "taghelpers.InventoryHelperFactory"
+        try:
+            InventoryHelperFactory_FACTORYNAMEValue = "taghelpers.InventoryHelperFactory"
+        except JException:
+            InventoryHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif InventoryHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryHelperFactory")
     InventoryHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

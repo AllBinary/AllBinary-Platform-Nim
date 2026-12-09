@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/ImageAnimation as ImageAnimationModule
@@ -31,8 +31,8 @@ type
         dx*: int32
         dy*: int32
 
-proc newAdjustedImageAnimation*(image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageAnimation
-proc initAdjustedImageAnimation*(this: AdjustedImageAnimation, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
+proc newAdjustedImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageAnimation
+proc initAdjustedImageAnimation*(this: AdjustedImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
 method init*(this: AdjustedImageAnimation, dx: int32, dy: int32) {.base.}
 method paintXY*(this: AdjustedImageAnimation, graphics: Graphics, x: int32, y: int32)
 method setDx*(this: AdjustedImageAnimation, dx: int32)
@@ -48,12 +48,12 @@ proc initFieldsAdjustedImageAnimation(this: AdjustedImageAnimation) =
     this.dy = 0
     discard
 
-proc initAdjustedImageAnimation*(this: AdjustedImageAnimation, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
+proc initAdjustedImageAnimation*(this: AdjustedImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
         initImageAnimation(this, image, animationBehavior)
         this.initFieldsAdjustedImageAnimation()
         this.init(dx, dy)
 
-proc newAdjustedImageAnimation*(image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageAnimation =
+proc newAdjustedImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageAnimation =
     result = AdjustedImageAnimation()
     initAdjustedImageAnimation(result, image, dx, dy, animationBehavior)
 
@@ -77,5 +77,5 @@ method getDy*(this: AdjustedImageAnimation): int32 {.discardable.} =
         return this.dy
 
 when declared(newAdjustedImageAnimationHook4):
-    newAdjustedImageAnimationHook4 = proc (image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): ImageAnimation = newAdjustedImageAnimation(image, dx, dy, animationBehavior)
+    newAdjustedImageAnimationHook4 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): ImageAnimation = newAdjustedImageAnimation(image, dx, dy, animationBehavior)
 

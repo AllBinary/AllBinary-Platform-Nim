@@ -43,10 +43,17 @@ method createHashMap*(this: StdUtil): ABHashMap {.base, discardable.}
 
 var StdUtil_instanceValue: StdUtil
 var StdUtil_instanceSet = false
+var StdUtil_instanceFailed = false
 proc instance*(t: typedesc[StdUtil]): StdUtil =
     if not StdUtil_instanceSet:
         StdUtil_instanceSet = true
-        StdUtil_instanceValue = newStdUtil()
+        try:
+            StdUtil_instanceValue = newStdUtil()
+        except JException:
+            StdUtil_instanceFailed = true
+            raise
+    elif StdUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StdUtil")
     StdUtil_instanceValue
 
 
@@ -82,6 +89,11 @@ method createHashMap*(this: StdUtil): ABHashMap {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckStdUtil() {.used.} =
         discard StdUtil.getInstance()
+        discard StdUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitStdUtil*() =
         discard StdUtil.instance
 
 

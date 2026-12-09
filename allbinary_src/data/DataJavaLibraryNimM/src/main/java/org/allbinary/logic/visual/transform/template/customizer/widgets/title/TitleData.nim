@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[TitleData]): TitleData {.discardable.}
 
 var TitleData_instanceValue: TitleData
 var TitleData_instanceSet = false
+var TitleData_instanceFailed = false
 proc instance*(t: typedesc[TitleData]): TitleData =
     if not TitleData_instanceSet:
         TitleData_instanceSet = true
-        TitleData_instanceValue = newTitleData()
+        try:
+            TitleData_instanceValue = newTitleData()
+        except JException:
+            TitleData_instanceFailed = true
+            raise
+    elif TitleData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TitleData")
     TitleData_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newTitleData*(): TitleData =
 when defined(jStaticCheck):
     proc jStaticCheckTitleData() {.used.} =
         discard TitleData.getInstance()
+        discard TitleData.instance
+
+
+when defined(jClinits):
+    proc jclinitTitleData*() =
         discard TitleData.instance
 
 

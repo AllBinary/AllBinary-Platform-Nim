@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/IndexedAnimation as IndexedAnimationModule
 export IndexedAnimationModule
 
@@ -26,7 +26,7 @@ type
     IndexedAnimationToImageArrayUtil* = ref object of JObject
 
 proc newIndexedAnimationToImageArrayUtil*(): IndexedAnimationToImageArrayUtil
-proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, height: int32, sequentialAnimationInterface: IndexedAnimation): JArray[Image] {.discardable.}
+proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, height: int32, sequentialAnimationInterface: IndexedAnimation): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.discardable.}
 
 import org/allbinary/image/AnimationFrameToImageUtil as AnimationFrameToImageUtilModule
 export AnimationFrameToImageUtilModule
@@ -39,9 +39,9 @@ proc newIndexedAnimationToImageArrayUtil*(): IndexedAnimationToImageArrayUtil =
     result = IndexedAnimationToImageArrayUtil()
     initIndexedAnimationToImageArrayUtil(result)
 
-proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, height: int32, sequentialAnimationInterface: IndexedAnimation): JArray[Image] {.discardable.} =
+proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, height: int32, sequentialAnimationInterface: IndexedAnimation): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.discardable.} =
         var size: int32 = sequentialAnimationInterface.getAnimationSize()
-        var imageArray: JArray[Image] = newJArray[Image](size, default(Image))
+        var imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](size, default(JQ_javax_microedition_lcdui_ImageModule.Image))
         block:
             var index: int32 = 0
             while index < size:

@@ -94,10 +94,17 @@ export LogConfigTypesModule
 
 var CategoryRequestHelper_categoryRequestValue: string
 var CategoryRequestHelper_categoryRequestSet = false
+var CategoryRequestHelper_categoryRequestFailed = false
 proc categoryRequest*(t: typedesc[CategoryRequestHelper]): string =
     if not CategoryRequestHelper_categoryRequestSet:
         CategoryRequestHelper_categoryRequestSet = true
-        CategoryRequestHelper_categoryRequestValue = newStringMaker().append("<").append(CategoryData.getInstance().REQUEST).append(">").toString()
+        try:
+            CategoryRequestHelper_categoryRequestValue = newStringMaker().append("<").append(CategoryData.getInstance().REQUEST).append(">").toString()
+        except JException:
+            CategoryRequestHelper_categoryRequestFailed = true
+            raise
+    elif CategoryRequestHelper_categoryRequestFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CategoryRequestHelper")
     CategoryRequestHelper_categoryRequestValue
 
 
@@ -269,6 +276,11 @@ method update*(this: CategoryRequestHelper): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckCategoryRequestHelper() {.used.} =
+        discard CategoryRequestHelper.categoryRequest
+
+
+when defined(jClinits):
+    proc jclinitCategoryRequestHelper*() =
         discard CategoryRequestHelper.categoryRequest
 
 

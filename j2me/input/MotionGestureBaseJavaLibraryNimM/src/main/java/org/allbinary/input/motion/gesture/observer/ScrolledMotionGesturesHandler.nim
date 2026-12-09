@@ -39,10 +39,17 @@ export MotionGestureEventModule
 
 var ScrolledMotionGesturesHandler_SINGLETONValue: ScrolledMotionGesturesHandler
 var ScrolledMotionGesturesHandler_SINGLETONSet = false
+var ScrolledMotionGesturesHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[ScrolledMotionGesturesHandler]): ScrolledMotionGesturesHandler =
     if not ScrolledMotionGesturesHandler_SINGLETONSet:
         ScrolledMotionGesturesHandler_SINGLETONSet = true
-        ScrolledMotionGesturesHandler_SINGLETONValue = newScrolledMotionGesturesHandler()
+        try:
+            ScrolledMotionGesturesHandler_SINGLETONValue = newScrolledMotionGesturesHandler()
+        except JException:
+            ScrolledMotionGesturesHandler_SINGLETONFailed = true
+            raise
+    elif ScrolledMotionGesturesHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScrolledMotionGesturesHandler")
     ScrolledMotionGesturesHandler_SINGLETONValue
 
 
@@ -65,6 +72,11 @@ method process*(this: ScrolledMotionGesturesHandler, eventObject: AllBinaryEvent
 when defined(jStaticCheck):
     proc jStaticCheckScrolledMotionGesturesHandler() {.used.} =
         discard ScrolledMotionGesturesHandler.getInstance()
+        discard ScrolledMotionGesturesHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitScrolledMotionGesturesHandler*() =
         discard ScrolledMotionGesturesHandler.SINGLETON
 
 

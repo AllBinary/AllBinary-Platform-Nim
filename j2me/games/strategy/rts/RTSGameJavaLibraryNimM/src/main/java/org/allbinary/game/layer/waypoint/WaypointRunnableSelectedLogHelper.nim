@@ -41,10 +41,17 @@ export StringMakerModule
 
 var WaypointRunnableSelectedLogHelper_instanceCValue: WaypointRunnableSelectedLogHelper
 var WaypointRunnableSelectedLogHelper_instanceCSet = false
+var WaypointRunnableSelectedLogHelper_instanceCFailed = false
 proc instanceC*(t: typedesc[WaypointRunnableSelectedLogHelper]): WaypointRunnableSelectedLogHelper =
     if not WaypointRunnableSelectedLogHelper_instanceCSet:
         WaypointRunnableSelectedLogHelper_instanceCSet = true
-        WaypointRunnableSelectedLogHelper_instanceCValue = newWaypointRunnableSelectedLogHelper()
+        try:
+            WaypointRunnableSelectedLogHelper_instanceCValue = newWaypointRunnableSelectedLogHelper()
+        except JException:
+            WaypointRunnableSelectedLogHelper_instanceCFailed = true
+            raise
+    elif WaypointRunnableSelectedLogHelper_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointRunnableSelectedLogHelper")
     WaypointRunnableSelectedLogHelper_instanceCValue
 
 
@@ -74,6 +81,11 @@ method `end`*(this: WaypointRunnableSelectedLogHelper, pathFindingLayerInterface
 when defined(jStaticCheck):
     proc jStaticCheckWaypointRunnableSelectedLogHelper() {.used.} =
         discard WaypointRunnableSelectedLogHelper.getInstance()
+        discard WaypointRunnableSelectedLogHelper.instanceC
+
+
+when defined(jClinits):
+    proc jclinitWaypointRunnableSelectedLogHelper*() =
         discard WaypointRunnableSelectedLogHelper.instanceC
 
 

@@ -26,10 +26,17 @@ proc initGenericProfileActionScriptOutputData*(this: GenericProfileActionScriptO
 
 var GenericProfileActionScriptOutputData_NAMEValue: string
 var GenericProfileActionScriptOutputData_NAMESet = false
+var GenericProfileActionScriptOutputData_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfileActionScriptOutputData]): string =
     if not GenericProfileActionScriptOutputData_NAMESet:
         GenericProfileActionScriptOutputData_NAMESet = true
-        GenericProfileActionScriptOutputData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME"
+        try:
+            GenericProfileActionScriptOutputData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_NAME"
+        except JException:
+            GenericProfileActionScriptOutputData_NAMEFailed = true
+            raise
+    elif GenericProfileActionScriptOutputData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptOutputData")
     GenericProfileActionScriptOutputData_NAMEValue
 proc `NAME=`*(t: typedesc[GenericProfileActionScriptOutputData], value: string) =
     GenericProfileActionScriptOutputData_NAMESet = true
@@ -37,10 +44,17 @@ proc `NAME=`*(t: typedesc[GenericProfileActionScriptOutputData], value: string) 
 
 var GenericProfileActionScriptOutputData_TYPEValue: string
 var GenericProfileActionScriptOutputData_TYPESet = false
+var GenericProfileActionScriptOutputData_TYPEFailed = false
 proc TYPE*(t: typedesc[GenericProfileActionScriptOutputData]): string =
     if not GenericProfileActionScriptOutputData_TYPESet:
         GenericProfileActionScriptOutputData_TYPESet = true
-        GenericProfileActionScriptOutputData_TYPEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE"
+        try:
+            GenericProfileActionScriptOutputData_TYPEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_OUTPUT_TYPE"
+        except JException:
+            GenericProfileActionScriptOutputData_TYPEFailed = true
+            raise
+    elif GenericProfileActionScriptOutputData_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptOutputData")
     GenericProfileActionScriptOutputData_TYPEValue
 proc `TYPE=`*(t: typedesc[GenericProfileActionScriptOutputData], value: string) =
     GenericProfileActionScriptOutputData_TYPESet = true

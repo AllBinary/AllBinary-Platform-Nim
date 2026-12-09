@@ -38,10 +38,17 @@ export CommonSepsModule
 
 var MathData_instanceValue: MathData
 var MathData_instanceSet = false
+var MathData_instanceFailed = false
 proc instance*(t: typedesc[MathData]): MathData =
     if not MathData_instanceSet:
         MathData_instanceSet = true
-        MathData_instanceValue = newMathData()
+        try:
+            MathData_instanceValue = newMathData()
+        except JException:
+            MathData_instanceFailed = true
+            raise
+    elif MathData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MathData")
     MathData_instanceValue
 
 
@@ -73,6 +80,11 @@ proc newMathData*(): MathData =
 when defined(jStaticCheck):
     proc jStaticCheckMathData() {.used.} =
         discard MathData.getInstance()
+        discard MathData.instance
+
+
+when defined(jClinits):
+    proc jclinitMathData*() =
         discard MathData.instance
 
 

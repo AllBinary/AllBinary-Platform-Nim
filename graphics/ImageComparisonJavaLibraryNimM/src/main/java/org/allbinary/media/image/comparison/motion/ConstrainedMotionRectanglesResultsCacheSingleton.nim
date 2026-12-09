@@ -41,10 +41,17 @@ export CommonStringsModule
 
 var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue: CacheInterface
 var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = false
+var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton]): CacheInterface =
     if not ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet:
         ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
-        ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue = nil
+        try:
+            ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue = nil
+        except JException:
+            ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed = true
+            raise
+    elif ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ConstrainedMotionRectanglesResultsCacheSingleton")
     ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton], value: CacheInterface) =
     ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
@@ -69,7 +76,8 @@ proc staticInitializerConstrainedMotionRectanglesResultsCacheSingleton() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerConstrainedMotionRectanglesResultsCacheSingleton()
+jStaticBlock("ConstrainedMotionRectanglesResultsCacheSingleton"):
+    staticInitializerConstrainedMotionRectanglesResultsCacheSingleton()
 
 
 proc initConstrainedMotionRectanglesResultsCacheSingleton*(this: ConstrainedMotionRectanglesResultsCacheSingleton) =
@@ -86,6 +94,11 @@ proc getInstance*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton])
 when defined(jStaticCheck):
     proc jStaticCheckConstrainedMotionRectanglesResultsCacheSingleton() {.used.} =
         discard ConstrainedMotionRectanglesResultsCacheSingleton.getInstance()
+        discard ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitConstrainedMotionRectanglesResultsCacheSingleton*() =
         discard ConstrainedMotionRectanglesResultsCacheSingleton.cacheInterface
 
 

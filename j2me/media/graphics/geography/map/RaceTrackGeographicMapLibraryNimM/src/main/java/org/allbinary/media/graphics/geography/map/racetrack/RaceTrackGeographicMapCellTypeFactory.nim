@@ -51,10 +51,17 @@ export RaceTrackGeographicMapCellTypesModule
 
 var RaceTrackGeographicMapCellTypeFactory_instanceCValue: RaceTrackGeographicMapCellTypeFactory
 var RaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+var RaceTrackGeographicMapCellTypeFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[RaceTrackGeographicMapCellTypeFactory]): RaceTrackGeographicMapCellTypeFactory =
     if not RaceTrackGeographicMapCellTypeFactory_instanceCSet:
         RaceTrackGeographicMapCellTypeFactory_instanceCSet = true
-        RaceTrackGeographicMapCellTypeFactory_instanceCValue = newRaceTrackGeographicMapCellTypeFactory()
+        try:
+            RaceTrackGeographicMapCellTypeFactory_instanceCValue = newRaceTrackGeographicMapCellTypeFactory()
+        except JException:
+            RaceTrackGeographicMapCellTypeFactory_instanceCFailed = true
+            raise
+    elif RaceTrackGeographicMapCellTypeFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackGeographicMapCellTypeFactory")
     RaceTrackGeographicMapCellTypeFactory_instanceCValue
 
 
@@ -110,6 +117,11 @@ method isPath*(this: RaceTrackGeographicMapCellTypeFactory, cellType: Geographic
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackGeographicMapCellTypeFactory() {.used.} =
         discard RaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard RaceTrackGeographicMapCellTypeFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackGeographicMapCellTypeFactory*() =
         discard RaceTrackGeographicMapCellTypeFactory.instanceC
 
 

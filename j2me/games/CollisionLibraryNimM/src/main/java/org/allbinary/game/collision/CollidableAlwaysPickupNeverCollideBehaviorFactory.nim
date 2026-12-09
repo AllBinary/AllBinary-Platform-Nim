@@ -35,10 +35,17 @@ method createBehavior*(this: CollidableAlwaysPickupNeverCollideBehaviorFactory):
 
 var CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue: CollidableAlwaysPickupNeverCollideBehaviorFactory
 var CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet = false
+var CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[CollidableAlwaysPickupNeverCollideBehaviorFactory]): CollidableAlwaysPickupNeverCollideBehaviorFactory =
     if not CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet:
         CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCSet = true
-        CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue = newCollidableAlwaysPickupNeverCollideBehaviorFactory()
+        try:
+            CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue = newCollidableAlwaysPickupNeverCollideBehaviorFactory()
+        except JException:
+            CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCFailed = true
+            raise
+    elif CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollidableAlwaysPickupNeverCollideBehaviorFactory")
     CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceCValue
 
 
@@ -64,6 +71,11 @@ method createBehavior*(this: CollidableAlwaysPickupNeverCollideBehaviorFactory):
 when defined(jStaticCheck):
     proc jStaticCheckCollidableAlwaysPickupNeverCollideBehaviorFactory() {.used.} =
         discard CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance()
+        discard CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitCollidableAlwaysPickupNeverCollideBehaviorFactory*() =
         discard CollidableAlwaysPickupNeverCollideBehaviorFactory.instanceC
 
 

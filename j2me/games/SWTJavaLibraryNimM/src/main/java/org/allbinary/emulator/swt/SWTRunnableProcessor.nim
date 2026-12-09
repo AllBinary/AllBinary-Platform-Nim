@@ -33,10 +33,17 @@ method process*(this: SWTRunnableProcessor, display: Display)
 
 var SWTRunnableProcessor_instanceRValue: SWTRunnableProcessor
 var SWTRunnableProcessor_instanceRSet = false
+var SWTRunnableProcessor_instanceRFailed = false
 proc instanceR*(t: typedesc[SWTRunnableProcessor]): SWTRunnableProcessor =
     if not SWTRunnableProcessor_instanceRSet:
         SWTRunnableProcessor_instanceRSet = true
-        SWTRunnableProcessor_instanceRValue = newSWTRunnableProcessor()
+        try:
+            SWTRunnableProcessor_instanceRValue = newSWTRunnableProcessor()
+        except JException:
+            SWTRunnableProcessor_instanceRFailed = true
+            raise
+    elif SWTRunnableProcessor_instanceRFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SWTRunnableProcessor")
     SWTRunnableProcessor_instanceRValue
 
 
@@ -58,6 +65,11 @@ method process*(this: SWTRunnableProcessor, display: Display) =
 when defined(jStaticCheck):
     proc jStaticCheckSWTRunnableProcessor() {.used.} =
         discard SWTRunnableProcessor.getInstance()
+        discard SWTRunnableProcessor.instanceR
+
+
+when defined(jClinits):
+    proc jclinitSWTRunnableProcessor*() =
         discard SWTRunnableProcessor.instanceR
 
 

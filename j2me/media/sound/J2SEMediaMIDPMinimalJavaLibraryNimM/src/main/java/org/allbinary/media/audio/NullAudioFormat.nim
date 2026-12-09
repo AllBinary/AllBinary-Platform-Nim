@@ -28,10 +28,17 @@ proc newNullAudioFormat*(): NullAudioFormat
 
 var NullAudioFormat_NULL_AUDIO_FORMATStaticValue: AudioFormat
 var NullAudioFormat_NULL_AUDIO_FORMATStaticSet = false
+var NullAudioFormat_NULL_AUDIO_FORMATStaticFailed = false
 proc NULL_AUDIO_FORMATStatic*(t: typedesc[NullAudioFormat]): AudioFormat =
     if not NullAudioFormat_NULL_AUDIO_FORMATStaticSet:
         NullAudioFormat_NULL_AUDIO_FORMATStaticSet = true
-        NullAudioFormat_NULL_AUDIO_FORMATStaticValue = newAudioFormat(AudioFormatEncoding.PCM_UNSIGNED, 0.0'f32, 0, 0, 0, 0.0'f32, false)
+        try:
+            NullAudioFormat_NULL_AUDIO_FORMATStaticValue = newAudioFormat(AudioFormatEncoding.PCM_UNSIGNED, 0.0'f32, 0, 0, 0, 0.0'f32, false)
+        except JException:
+            NullAudioFormat_NULL_AUDIO_FORMATStaticFailed = true
+            raise
+    elif NullAudioFormat_NULL_AUDIO_FORMATStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAudioFormat")
     NullAudioFormat_NULL_AUDIO_FORMATStaticValue
 
 
@@ -44,6 +51,11 @@ proc newNullAudioFormat*(): NullAudioFormat =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullAudioFormat() {.used.} =
+        discard NullAudioFormat.NULL_AUDIO_FORMATStatic
+
+
+when defined(jClinits):
+    proc jclinitNullAudioFormat*() =
         discard NullAudioFormat.NULL_AUDIO_FORMATStatic
 
 

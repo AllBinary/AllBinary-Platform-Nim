@@ -31,10 +31,17 @@ method elementAt*(this: VectorUtil, anyType: JObject, index: int32): JObject {.b
 
 var VectorUtil_instanceValue: VectorUtil
 var VectorUtil_instanceSet = false
+var VectorUtil_instanceFailed = false
 proc instance*(t: typedesc[VectorUtil]): VectorUtil =
     if not VectorUtil_instanceSet:
         VectorUtil_instanceSet = true
-        VectorUtil_instanceValue = newVectorUtil()
+        try:
+            VectorUtil_instanceValue = newVectorUtil()
+        except JException:
+            VectorUtil_instanceFailed = true
+            raise
+    elif VectorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VectorUtil")
     VectorUtil_instanceValue
 
 
@@ -59,6 +66,11 @@ method elementAt*(this: VectorUtil, anyType: JObject, index: int32): JObject {.b
 when defined(jStaticCheck):
     proc jStaticCheckVectorUtil() {.used.} =
         discard VectorUtil.getInstance()
+        discard VectorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitVectorUtil*() =
         discard VectorUtil.instance
 
 

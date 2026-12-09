@@ -127,6 +127,11 @@ when defined(jStaticCheck):
         discard ScreenCaptureImagesWorker.index
 
 
+when defined(jClinits):
+    proc jclinitScreenCaptureImagesWorker*() =
+        discard ScreenCaptureImagesWorker.index
+
+
 when declared(newScreenCaptureImagesWorkerHook0):
     newScreenCaptureImagesWorkerHook0 = proc (): BasicEventHandler = newScreenCaptureImagesWorker()
 

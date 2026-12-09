@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/ImageSegmentAnimation as ImageSegmentAnimationModule
@@ -32,8 +32,8 @@ type
         currentWidth*: int32
         anchorOfRightToLeftImageAnimation*: int32
 
-proc newRightToLeftImageAnimation*(image: Image, animationBehavior: AnimationBehavior): RightToLeftImageAnimation
-proc initRightToLeftImageAnimation*(this: RightToLeftImageAnimation, image: Image, animationBehavior: AnimationBehavior)
+proc newRightToLeftImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): RightToLeftImageAnimation
+proc initRightToLeftImageAnimation*(this: RightToLeftImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior)
 method nextFrame*(this: RightToLeftImageAnimation)
 method previousFrame*(this: RightToLeftImageAnimation)
 method setFrame*(this: RightToLeftImageAnimation, index: int32)
@@ -55,12 +55,12 @@ proc initFieldsRightToLeftImageAnimation(this: RightToLeftImageAnimation) =
     this.anchorOfRightToLeftImageAnimation = Anchor.TOP_LEFT
     discard
 
-proc initRightToLeftImageAnimation*(this: RightToLeftImageAnimation, image: Image, animationBehavior: AnimationBehavior) =
+proc initRightToLeftImageAnimation*(this: RightToLeftImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior) =
         initImageSegmentAnimation(this, image, PrimitiveIntUtil.getArrayInstance(), animationBehavior)
         this.initFieldsRightToLeftImageAnimation()
         this.setFrame(this.getSize() -% 1)
 
-proc newRightToLeftImageAnimation*(image: Image, animationBehavior: AnimationBehavior): RightToLeftImageAnimation =
+proc newRightToLeftImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): RightToLeftImageAnimation =
     result = RightToLeftImageAnimation()
     initRightToLeftImageAnimation(result, image, animationBehavior)
 
@@ -84,5 +84,5 @@ method paintXY*(this: RightToLeftImageAnimation, graphics: Graphics, x: int32, y
         graphics.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x +% this.startWidth, y, this.anchorOfRightToLeftImageAnimation)
 
 when declared(newRightToLeftImageAnimationHook2):
-    newRightToLeftImageAnimationHook2 = proc (image: Image, animationBehavior: AnimationBehavior): ImageSegmentAnimation = newRightToLeftImageAnimation(image, animationBehavior)
+    newRightToLeftImageAnimationHook2 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): ImageSegmentAnimation = newRightToLeftImageAnimation(image, animationBehavior)
 

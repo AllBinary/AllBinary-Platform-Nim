@@ -17,16 +17,16 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/SingletonAnimationInterfaceFactory as SingletonAnimationInterfaceFactoryModule
 export SingletonAnimationInterfaceFactoryModule
 
 type
     ImageArraySingletonAnimationInterfaceFactory* = ref object of SingletonAnimationInterfaceFactory
 
-proc newImageArraySingletonAnimationInterfaceFactory*(imageArray: JArray[Image]): ImageArraySingletonAnimationInterfaceFactory
-proc initImageArraySingletonAnimationInterfaceFactory*(this: ImageArraySingletonAnimationInterfaceFactory, imageArray: JArray[Image])
+proc newImageArraySingletonAnimationInterfaceFactory*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): ImageArraySingletonAnimationInterfaceFactory
+proc initImageArraySingletonAnimationInterfaceFactory*(this: ImageArraySingletonAnimationInterfaceFactory, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image])
 
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
@@ -34,13 +34,13 @@ import org/allbinary/animation/image/ImageArrayAnimation as ImageArrayAnimationM
 export ImageArrayAnimationModule
 
 
-proc initImageArraySingletonAnimationInterfaceFactory*(this: ImageArraySingletonAnimationInterfaceFactory, imageArray: JArray[Image]) =
+proc initImageArraySingletonAnimationInterfaceFactory*(this: ImageArraySingletonAnimationInterfaceFactory, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) =
         initSingletonAnimationInterfaceFactory(this, newImageArrayAnimation(imageArray, AnimationBehavior.getInstance()))
 
-proc newImageArraySingletonAnimationInterfaceFactory*(imageArray: JArray[Image]): ImageArraySingletonAnimationInterfaceFactory =
+proc newImageArraySingletonAnimationInterfaceFactory*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): ImageArraySingletonAnimationInterfaceFactory =
     result = ImageArraySingletonAnimationInterfaceFactory()
     initImageArraySingletonAnimationInterfaceFactory(result, imageArray)
 
 when declared(newImageArraySingletonAnimationInterfaceFactoryHook1):
-    newImageArraySingletonAnimationInterfaceFactoryHook1 = proc (imageArray: JArray[Image]): SingletonAnimationInterfaceFactory = newImageArraySingletonAnimationInterfaceFactory(imageArray)
+    newImageArraySingletonAnimationInterfaceFactoryHook1 = proc (imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): SingletonAnimationInterfaceFactory = newImageArraySingletonAnimationInterfaceFactory(imageArray)
 

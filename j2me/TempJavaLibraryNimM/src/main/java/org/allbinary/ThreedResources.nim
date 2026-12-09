@@ -28,10 +28,17 @@ method add*(this: ThreedResources) {.base.}
 
 var ThreedResources_threedResourcesValue: ThreedResources
 var ThreedResources_threedResourcesSet = false
+var ThreedResources_threedResourcesFailed = false
 proc threedResources*(t: typedesc[ThreedResources]): ThreedResources =
     if not ThreedResources_threedResourcesSet:
         ThreedResources_threedResourcesSet = true
-        ThreedResources_threedResourcesValue = newThreedResources()
+        try:
+            ThreedResources_threedResourcesValue = newThreedResources()
+        except JException:
+            ThreedResources_threedResourcesFailed = true
+            raise
+    elif ThreedResources_threedResourcesFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreedResources")
     ThreedResources_threedResourcesValue
 
 
@@ -51,6 +58,11 @@ method add*(this: ThreedResources) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckThreedResources() {.used.} =
         discard ThreedResources.getThreedResources()
+        discard ThreedResources.threedResources
+
+
+when defined(jClinits):
+    proc jclinitThreedResources*() =
         discard ThreedResources.threedResources
 
 

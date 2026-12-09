@@ -34,18 +34,32 @@ method getInstance*(this: CustomLoaderHelperFactory, abeClientInformation: AbeCl
 
 var CustomLoaderHelperFactory_CLASSNAMEValue: string
 var CustomLoaderHelperFactory_CLASSNAMESet = false
+var CustomLoaderHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[CustomLoaderHelperFactory]): string =
     if not CustomLoaderHelperFactory_CLASSNAMESet:
         CustomLoaderHelperFactory_CLASSNAMESet = true
-        CustomLoaderHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomLoaderHelper"
+        try:
+            CustomLoaderHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomLoaderHelper"
+        except JException:
+            CustomLoaderHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif CustomLoaderHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomLoaderHelperFactory")
     CustomLoaderHelperFactory_CLASSNAMEValue
 
 var CustomLoaderHelperFactory_FACTORYNAMEValue: string
 var CustomLoaderHelperFactory_FACTORYNAMESet = false
+var CustomLoaderHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[CustomLoaderHelperFactory]): string =
     if not CustomLoaderHelperFactory_FACTORYNAMESet:
         CustomLoaderHelperFactory_FACTORYNAMESet = true
-        CustomLoaderHelperFactory_FACTORYNAMEValue = "CustomLoaderHelperFactory"
+        try:
+            CustomLoaderHelperFactory_FACTORYNAMEValue = "CustomLoaderHelperFactory"
+        except JException:
+            CustomLoaderHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif CustomLoaderHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomLoaderHelperFactory")
     CustomLoaderHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

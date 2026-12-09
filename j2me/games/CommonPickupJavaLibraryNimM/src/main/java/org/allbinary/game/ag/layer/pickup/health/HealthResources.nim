@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[HealthResources]): HealthResources {.discardable.}
 
 var HealthResources_SINGLETONValue: HealthResources
 var HealthResources_SINGLETONSet = false
+var HealthResources_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[HealthResources]): HealthResources =
     if not HealthResources_SINGLETONSet:
         HealthResources_SINGLETONSet = true
-        HealthResources_SINGLETONValue = newHealthResources()
+        try:
+            HealthResources_SINGLETONValue = newHealthResources()
+        except JException:
+            HealthResources_SINGLETONFailed = true
+            raise
+    elif HealthResources_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HealthResources")
     HealthResources_SINGLETONValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[HealthResources]): HealthResources {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckHealthResources() {.used.} =
         discard HealthResources.getInstance()
+        discard HealthResources.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitHealthResources*() =
         discard HealthResources.SINGLETON
 
 

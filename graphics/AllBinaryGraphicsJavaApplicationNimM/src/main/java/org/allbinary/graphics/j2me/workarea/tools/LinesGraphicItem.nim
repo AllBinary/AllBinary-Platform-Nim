@@ -111,50 +111,92 @@ method keyTyped*(this: LinesGraphicItem, keyEvent: KeyEvent)
 
 var LinesGraphicItem_RECTValue: string
 var LinesGraphicItem_RECTSet = false
+var LinesGraphicItem_RECTFailed = false
 proc RECT*(t: typedesc[LinesGraphicItem]): string =
     if not LinesGraphicItem_RECTSet:
         LinesGraphicItem_RECTSet = true
-        LinesGraphicItem_RECTValue = "rect"
+        try:
+            LinesGraphicItem_RECTValue = "rect"
+        except JException:
+            LinesGraphicItem_RECTFailed = true
+            raise
+    elif LinesGraphicItem_RECTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_RECTValue
 
 var LinesGraphicItem_ARCValue: string
 var LinesGraphicItem_ARCSet = false
+var LinesGraphicItem_ARCFailed = false
 proc ARC*(t: typedesc[LinesGraphicItem]): string =
     if not LinesGraphicItem_ARCSet:
         LinesGraphicItem_ARCSet = true
-        LinesGraphicItem_ARCValue = "arc"
+        try:
+            LinesGraphicItem_ARCValue = "arc"
+        except JException:
+            LinesGraphicItem_ARCFailed = true
+            raise
+    elif LinesGraphicItem_ARCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_ARCValue
 
 var LinesGraphicItem_STRINGStaticValue: string
 var LinesGraphicItem_STRINGStaticSet = false
+var LinesGraphicItem_STRINGStaticFailed = false
 proc STRINGStatic*(t: typedesc[LinesGraphicItem]): string =
     if not LinesGraphicItem_STRINGStaticSet:
         LinesGraphicItem_STRINGStaticSet = true
-        LinesGraphicItem_STRINGStaticValue = "string"
+        try:
+            LinesGraphicItem_STRINGStaticValue = "string"
+        except JException:
+            LinesGraphicItem_STRINGStaticFailed = true
+            raise
+    elif LinesGraphicItem_STRINGStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_STRINGStaticValue
 
 var LinesGraphicItem_CHARValue: string
 var LinesGraphicItem_CHARSet = false
+var LinesGraphicItem_CHARFailed = false
 proc CHAR*(t: typedesc[LinesGraphicItem]): string =
     if not LinesGraphicItem_CHARSet:
         LinesGraphicItem_CHARSet = true
-        LinesGraphicItem_CHARValue = "char"
+        try:
+            LinesGraphicItem_CHARValue = "char"
+        except JException:
+            LinesGraphicItem_CHARFailed = true
+            raise
+    elif LinesGraphicItem_CHARFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_CHARValue
 
 var LinesGraphicItem_IMAGEValue: string
 var LinesGraphicItem_IMAGESet = false
+var LinesGraphicItem_IMAGEFailed = false
 proc IMAGE*(t: typedesc[LinesGraphicItem]): string =
     if not LinesGraphicItem_IMAGESet:
         LinesGraphicItem_IMAGESet = true
-        LinesGraphicItem_IMAGEValue = "image"
+        try:
+            LinesGraphicItem_IMAGEValue = "image"
+        except JException:
+            LinesGraphicItem_IMAGEFailed = true
+            raise
+    elif LinesGraphicItem_IMAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_IMAGEValue
 
 var LinesGraphicItem_itemValue: int32
 var LinesGraphicItem_itemSet = false
+var LinesGraphicItem_itemFailed = false
 proc item*(t: typedesc[LinesGraphicItem]): int32 =
     if not LinesGraphicItem_itemSet:
         LinesGraphicItem_itemSet = true
-        LinesGraphicItem_itemValue = 0
+        try:
+            LinesGraphicItem_itemValue = 0
+        except JException:
+            LinesGraphicItem_itemFailed = true
+            raise
+    elif LinesGraphicItem_itemFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_itemValue
 proc `item=`*(t: typedesc[LinesGraphicItem], value: int32) =
     LinesGraphicItem_itemSet = true
@@ -162,10 +204,17 @@ proc `item=`*(t: typedesc[LinesGraphicItem], value: int32) =
 
 var LinesGraphicItem_NAMEValue: string
 var LinesGraphicItem_NAMESet = false
+var LinesGraphicItem_NAMEFailed = false
 proc NAME*(t: typedesc[LinesGraphicItem]): string =
     if not LinesGraphicItem_NAMESet:
         LinesGraphicItem_NAMESet = true
-        LinesGraphicItem_NAMEValue = "Line Tool"
+        try:
+            LinesGraphicItem_NAMEValue = "Line Tool"
+        except JException:
+            LinesGraphicItem_NAMEFailed = true
+            raise
+    elif LinesGraphicItem_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinesGraphicItem")
     LinesGraphicItem_NAMEValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[AffiliateSalesEntityFactory]): AffiliateSalesEntit
 
 var AffiliateSalesEntityFactory_CLASSNAMEValue: string
 var AffiliateSalesEntityFactory_CLASSNAMESet = false
+var AffiliateSalesEntityFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[AffiliateSalesEntityFactory]): string =
     if not AffiliateSalesEntityFactory_CLASSNAMESet:
         AffiliateSalesEntityFactory_CLASSNAMESet = true
-        AffiliateSalesEntityFactory_CLASSNAMEValue = "org.allbinary.data.tables.AffiliatesSalesEntity"
+        try:
+            AffiliateSalesEntityFactory_CLASSNAMEValue = "org.allbinary.data.tables.AffiliatesSalesEntity"
+        except JException:
+            AffiliateSalesEntityFactory_CLASSNAMEFailed = true
+            raise
+    elif AffiliateSalesEntityFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AffiliateSalesEntityFactory")
     AffiliateSalesEntityFactory_CLASSNAMEValue
 
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule

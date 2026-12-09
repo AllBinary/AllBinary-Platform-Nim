@@ -65,10 +65,17 @@ export CommonStringsModule
 
 var GameCommandsFactory_instanceValue: JObject
 var GameCommandsFactory_instanceSet = false
+var GameCommandsFactory_instanceFailed = false
 proc instance*(t: typedesc[GameCommandsFactory]): JObject =
     if not GameCommandsFactory_instanceSet:
         GameCommandsFactory_instanceSet = true
-        GameCommandsFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameCommandsFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameCommandsFactory_instanceFailed = true
+            raise
+    elif GameCommandsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameCommandsFactory")
     GameCommandsFactory_instanceValue
 proc `instance=`*(t: typedesc[GameCommandsFactory], value: JObject) =
     GameCommandsFactory_instanceSet = true
@@ -122,6 +129,11 @@ proc newGameCommandsFactory*(): GameCommandsFactory =
 when defined(jStaticCheck):
     proc jStaticCheckGameCommandsFactory() {.used.} =
         discard GameCommandsFactory.getInstance()
+        discard GameCommandsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameCommandsFactory*() =
         discard GameCommandsFactory.instance
 
 

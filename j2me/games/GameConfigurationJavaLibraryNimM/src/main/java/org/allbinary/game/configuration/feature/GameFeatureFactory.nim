@@ -48,10 +48,17 @@ proc getInstance*(t: typedesc[GameFeatureFactory]): GameFeatureFactory {.discard
 
 var GameFeatureFactory_instanceValue: GameFeatureFactory
 var GameFeatureFactory_instanceSet = false
+var GameFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[GameFeatureFactory]): GameFeatureFactory =
     if not GameFeatureFactory_instanceSet:
         GameFeatureFactory_instanceSet = true
-        GameFeatureFactory_instanceValue = newGameFeatureFactory()
+        try:
+            GameFeatureFactory_instanceValue = newGameFeatureFactory()
+        except JException:
+            GameFeatureFactory_instanceFailed = true
+            raise
+    elif GameFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameFeatureFactory")
     GameFeatureFactory_instanceValue
 
 
@@ -89,6 +96,11 @@ proc newGameFeatureFactory*(): GameFeatureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckGameFeatureFactory() {.used.} =
         discard GameFeatureFactory.getInstance()
+        discard GameFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameFeatureFactory*() =
         discard GameFeatureFactory.instance
 
 

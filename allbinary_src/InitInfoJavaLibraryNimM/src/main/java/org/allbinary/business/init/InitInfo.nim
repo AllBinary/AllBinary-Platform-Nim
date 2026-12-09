@@ -71,10 +71,17 @@ export InitExceptionModule
 
 var InitInfo_instanceValue: InitInfo
 var InitInfo_instanceSet = false
+var InitInfo_instanceFailed = false
 proc instance*(t: typedesc[InitInfo]): InitInfo =
     if not InitInfo_instanceSet:
         InitInfo_instanceSet = true
-        InitInfo_instanceValue = newInitInfo()
+        try:
+            InitInfo_instanceValue = newInitInfo()
+        except JException:
+            InitInfo_instanceFailed = true
+            raise
+    elif InitInfo_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitInfo")
     InitInfo_instanceValue
 
 
@@ -213,6 +220,11 @@ method toHashMap*(this: InitInfo): HashMap {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckInitInfo() {.used.} =
         discard InitInfo.getInstance()
+        discard InitInfo.instance
+
+
+when defined(jClinits):
+    proc jclinitInitInfo*() =
         discard InitInfo.instance
 
 

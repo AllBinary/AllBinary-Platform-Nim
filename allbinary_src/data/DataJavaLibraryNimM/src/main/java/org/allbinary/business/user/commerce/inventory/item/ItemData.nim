@@ -25,10 +25,17 @@ proc newItemData*(): ItemData
 
 var ItemData_ITEMValue: string
 var ItemData_ITEMSet = false
+var ItemData_ITEMFailed = false
 proc ITEM*(t: typedesc[ItemData]): string =
     if not ItemData_ITEMSet:
         ItemData_ITEMSet = true
-        ItemData_ITEMValue = "ITEM"
+        try:
+            ItemData_ITEMValue = "ITEM"
+        except JException:
+            ItemData_ITEMFailed = true
+            raise
+    elif ItemData_ITEMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ItemData")
     ItemData_ITEMValue
 
 

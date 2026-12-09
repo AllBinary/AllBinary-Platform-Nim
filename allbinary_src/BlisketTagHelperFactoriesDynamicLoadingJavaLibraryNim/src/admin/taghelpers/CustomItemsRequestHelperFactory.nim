@@ -31,18 +31,32 @@ method getInstance*(this: CustomItemsRequestHelperFactory, hashMap: HashMap, pag
 
 var CustomItemsRequestHelperFactory_CLASSNAMEValue: string
 var CustomItemsRequestHelperFactory_CLASSNAMESet = false
+var CustomItemsRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[CustomItemsRequestHelperFactory]): string =
     if not CustomItemsRequestHelperFactory_CLASSNAMESet:
         CustomItemsRequestHelperFactory_CLASSNAMESet = true
-        CustomItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomItemsRequestHelper"
+        try:
+            CustomItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.CustomItemsRequestHelper"
+        except JException:
+            CustomItemsRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif CustomItemsRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemsRequestHelperFactory")
     CustomItemsRequestHelperFactory_CLASSNAMEValue
 
 var CustomItemsRequestHelperFactory_FACTORYNAMEValue: string
 var CustomItemsRequestHelperFactory_FACTORYNAMESet = false
+var CustomItemsRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[CustomItemsRequestHelperFactory]): string =
     if not CustomItemsRequestHelperFactory_FACTORYNAMESet:
         CustomItemsRequestHelperFactory_FACTORYNAMESet = true
-        CustomItemsRequestHelperFactory_FACTORYNAMEValue = "CustomItemsRequestHelperFactory"
+        try:
+            CustomItemsRequestHelperFactory_FACTORYNAMEValue = "CustomItemsRequestHelperFactory"
+        except JException:
+            CustomItemsRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif CustomItemsRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomItemsRequestHelperFactory")
     CustomItemsRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

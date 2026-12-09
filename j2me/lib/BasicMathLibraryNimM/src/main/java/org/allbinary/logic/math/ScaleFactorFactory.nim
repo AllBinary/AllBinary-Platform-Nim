@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory {.discard
 
 var ScaleFactorFactory_instanceValue: ScaleFactorFactory
 var ScaleFactorFactory_instanceSet = false
+var ScaleFactorFactory_instanceFailed = false
 proc instance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory =
     if not ScaleFactorFactory_instanceSet:
         ScaleFactorFactory_instanceSet = true
-        ScaleFactorFactory_instanceValue = newScaleFactorFactory()
+        try:
+            ScaleFactorFactory_instanceValue = newScaleFactorFactory()
+        except JException:
+            ScaleFactorFactory_instanceFailed = true
+            raise
+    elif ScaleFactorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScaleFactorFactory")
     ScaleFactorFactory_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckScaleFactorFactory() {.used.} =
         discard ScaleFactorFactory.getInstance()
+        discard ScaleFactorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitScaleFactorFactory*() =
         discard ScaleFactorFactory.instance
 
 

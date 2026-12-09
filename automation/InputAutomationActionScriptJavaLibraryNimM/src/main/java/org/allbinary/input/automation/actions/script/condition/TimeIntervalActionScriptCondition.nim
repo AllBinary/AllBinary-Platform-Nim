@@ -60,10 +60,17 @@ method shouldProcess*(this: TimeIntervalActionScriptCondition, frame: int64): bo
 
 var TimeIntervalActionScriptCondition_NAMEValue: string
 var TimeIntervalActionScriptCondition_NAMESet = false
+var TimeIntervalActionScriptCondition_NAMEFailed = false
 proc NAME*(t: typedesc[TimeIntervalActionScriptCondition]): string =
     if not TimeIntervalActionScriptCondition_NAMESet:
         TimeIntervalActionScriptCondition_NAMESet = true
-        TimeIntervalActionScriptCondition_NAMEValue = "Time Interval"
+        try:
+            TimeIntervalActionScriptCondition_NAMEValue = "Time Interval"
+        except JException:
+            TimeIntervalActionScriptCondition_NAMEFailed = true
+            raise
+    elif TimeIntervalActionScriptCondition_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeIntervalActionScriptCondition")
     TimeIntervalActionScriptCondition_NAMEValue
 
 import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule

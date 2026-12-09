@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[ExplosionBasicSound]): Sound {.discardable.}
 
 var ExplosionBasicSound_soundInterfaceValue: Sound
 var ExplosionBasicSound_soundInterfaceSet = false
+var ExplosionBasicSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[ExplosionBasicSound]): Sound =
     if not ExplosionBasicSound_soundInterfaceSet:
         ExplosionBasicSound_soundInterfaceSet = true
-        ExplosionBasicSound_soundInterfaceValue = newExplosionBasicSound()
+        try:
+            ExplosionBasicSound_soundInterfaceValue = newExplosionBasicSound()
+        except JException:
+            ExplosionBasicSound_soundInterfaceFailed = true
+            raise
+    elif ExplosionBasicSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ExplosionBasicSound")
     ExplosionBasicSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[ExplosionBasicSound], value: Sound) =
     ExplosionBasicSound_soundInterfaceSet = true
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[ExplosionBasicSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckExplosionBasicSound() {.used.} =
         discard ExplosionBasicSound.getInstance()
+        discard ExplosionBasicSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitExplosionBasicSound*() =
         discard ExplosionBasicSound.soundInterface
 
 

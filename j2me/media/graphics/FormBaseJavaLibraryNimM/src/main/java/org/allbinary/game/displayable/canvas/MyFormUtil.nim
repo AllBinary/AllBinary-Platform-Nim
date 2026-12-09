@@ -56,10 +56,17 @@ export SWTJOGLProcessorModule
 
 var MyFormUtil_instanceValue: MyFormUtil
 var MyFormUtil_instanceSet = false
+var MyFormUtil_instanceFailed = false
 proc instance*(t: typedesc[MyFormUtil]): MyFormUtil =
     if not MyFormUtil_instanceSet:
         MyFormUtil_instanceSet = true
-        MyFormUtil_instanceValue = newMyFormUtil()
+        try:
+            MyFormUtil_instanceValue = newMyFormUtil()
+        except JException:
+            MyFormUtil_instanceFailed = true
+            raise
+    elif MyFormUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFormUtil")
     MyFormUtil_instanceValue
 
 
@@ -100,6 +107,11 @@ method getPopupMenuRectangle*(this: MyFormUtil): Rectangle {.base, discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckMyFormUtil() {.used.} =
         discard MyFormUtil.getInstance()
+        discard MyFormUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMyFormUtil*() =
         discard MyFormUtil.instance
 
 

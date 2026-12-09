@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonUpgradeResource]): TouchButtonResource 
 
 var TouchButtonUpgradeResource_instanceValue: TouchButtonResource
 var TouchButtonUpgradeResource_instanceSet = false
+var TouchButtonUpgradeResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonUpgradeResource]): TouchButtonResource =
     if not TouchButtonUpgradeResource_instanceSet:
         TouchButtonUpgradeResource_instanceSet = true
-        TouchButtonUpgradeResource_instanceValue = newTouchButtonUpgradeResource()
+        try:
+            TouchButtonUpgradeResource_instanceValue = newTouchButtonUpgradeResource()
+        except JException:
+            TouchButtonUpgradeResource_instanceFailed = true
+            raise
+    elif TouchButtonUpgradeResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonUpgradeResource")
     TouchButtonUpgradeResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonUpgradeResource*(): TouchButtonUpgradeResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonUpgradeResource() {.used.} =
         discard TouchButtonUpgradeResource.getInstance()
+        discard TouchButtonUpgradeResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonUpgradeResource*() =
         discard TouchButtonUpgradeResource.instance
 
 

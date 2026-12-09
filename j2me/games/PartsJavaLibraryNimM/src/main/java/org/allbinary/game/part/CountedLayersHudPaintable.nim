@@ -50,10 +50,17 @@ method paintThreed*(this: CountedLayersHudPaintable, graphics: Graphics)
 
 var CountedLayersHudPaintable_XXStringWidthValue: int32
 var CountedLayersHudPaintable_XXStringWidthSet = false
+var CountedLayersHudPaintable_XXStringWidthFailed = false
 proc XXStringWidth*(t: typedesc[CountedLayersHudPaintable]): int32 =
     if not CountedLayersHudPaintable_XXStringWidthSet:
         CountedLayersHudPaintable_XXStringWidthSet = true
-        CountedLayersHudPaintable_XXStringWidthValue = 0
+        try:
+            CountedLayersHudPaintable_XXStringWidthValue = 0
+        except JException:
+            CountedLayersHudPaintable_XXStringWidthFailed = true
+            raise
+    elif CountedLayersHudPaintable_XXStringWidthFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CountedLayersHudPaintable")
     CountedLayersHudPaintable_XXStringWidthValue
 proc `XXStringWidth=`*(t: typedesc[CountedLayersHudPaintable], value: int32) =
     CountedLayersHudPaintable_XXStringWidthSet = true

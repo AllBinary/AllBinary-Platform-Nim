@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): G
 
 var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue: GeographicMapCellHistory
 var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = false
+var RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryFailed = false
 proc geographicMapCellHistory*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory =
     if not RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet:
         RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = true
-        RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue = newGeographicMapCellHistory()
+        try:
+            RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue = newGeographicMapCellHistory()
+        except JException:
+            RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryFailed = true
+            raise
+    elif RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RaceTrackRoadsGeographicMapCellHistoryFactory")
     RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistoryValue
 proc `geographicMapCellHistory=`*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory], value: GeographicMapCellHistory) =
     RaceTrackRoadsGeographicMapCellHistoryFactory_geographicMapCellHistorySet = true
@@ -54,6 +61,11 @@ proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): G
 when defined(jStaticCheck):
     proc jStaticCheckRaceTrackRoadsGeographicMapCellHistoryFactory() {.used.} =
         discard RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()
+        discard RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory
+
+
+when defined(jClinits):
+    proc jclinitRaceTrackRoadsGeographicMapCellHistoryFactory*() =
         discard RaceTrackRoadsGeographicMapCellHistoryFactory.geographicMapCellHistory
 
 

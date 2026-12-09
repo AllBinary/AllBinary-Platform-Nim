@@ -41,10 +41,17 @@ export PrimitiveFloatUtilModule
 
 var AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue: AllBinaryOrientationSensor
 var AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet = false
+var AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORFailed = false
 proc NULL_ALLBINARY_ORIENTATION_SENSOR*(t: typedesc[AllBinaryOrientationSensor]): AllBinaryOrientationSensor =
     if not AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet:
         AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORSet = true
-        AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue = newAllBinaryOrientationSensor()
+        try:
+            AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue = newAllBinaryOrientationSensor()
+        except JException:
+            AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORFailed = true
+            raise
+    elif AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryOrientationSensor")
     AllBinaryOrientationSensor_NULL_ALLBINARY_ORIENTATION_SENSORValue
 
 
@@ -71,6 +78,11 @@ method getOrientation*(this: AllBinaryOrientationSensor): Orientation {.base, di
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryOrientationSensor() {.used.} =
+        discard AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryOrientationSensor*() =
         discard AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR
 
 

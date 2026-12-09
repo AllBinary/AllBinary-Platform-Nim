@@ -24,7 +24,7 @@ type
         SEMICOLON*: string
         EQUALS*: string
         SPACE*: string
-        COMMA*: string
+        jfieldCOMMA*: string
         COLON*: string
         PERIOD*: string
         UNDERSCORE*: string
@@ -49,16 +49,25 @@ type
 
 proc newCommonSeps*(): CommonSeps
 proc getInstance*(t: typedesc[CommonSeps]): CommonSeps {.discardable.}
+template COMMA*(this: CommonSeps): untyped = this.jfieldCOMMA
+template `COMMA=`*(this: CommonSeps, value: untyped) = this.jfieldCOMMA = value
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
 export StringMakerModule
 
 var CommonSeps_instanceValue: CommonSeps
 var CommonSeps_instanceSet = false
+var CommonSeps_instanceFailed = false
 proc instance*(t: typedesc[CommonSeps]): CommonSeps =
     if not CommonSeps_instanceSet:
         CommonSeps_instanceSet = true
-        CommonSeps_instanceValue = newCommonSeps()
+        try:
+            CommonSeps_instanceValue = newCommonSeps()
+        except JException:
+            CommonSeps_instanceFailed = true
+            raise
+    elif CommonSeps_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommonSeps")
     CommonSeps_instanceValue
 
 
@@ -105,6 +114,11 @@ proc getInstance*(t: typedesc[CommonSeps]): CommonSeps {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCommonSeps() {.used.} =
         discard CommonSeps.getInstance()
+        discard CommonSeps.instance
+
+
+when defined(jClinits):
+    proc jclinitCommonSeps*() =
         discard CommonSeps.instance
 
 

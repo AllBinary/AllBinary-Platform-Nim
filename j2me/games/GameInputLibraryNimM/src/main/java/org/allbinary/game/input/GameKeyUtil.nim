@@ -30,10 +30,17 @@ export CanvasModule
 
 var GameKeyUtil_instanceValue: GameKeyUtil
 var GameKeyUtil_instanceSet = false
+var GameKeyUtil_instanceFailed = false
 proc instance*(t: typedesc[GameKeyUtil]): GameKeyUtil =
     if not GameKeyUtil_instanceSet:
         GameKeyUtil_instanceSet = true
-        GameKeyUtil_instanceValue = newGameKeyUtil()
+        try:
+            GameKeyUtil_instanceValue = newGameKeyUtil()
+        except JException:
+            GameKeyUtil_instanceFailed = true
+            raise
+    elif GameKeyUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKeyUtil")
     GameKeyUtil_instanceValue
 
 
@@ -56,6 +63,11 @@ proc getInstance*(t: typedesc[GameKeyUtil]): GameKeyUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameKeyUtil() {.used.} =
         discard GameKeyUtil.getInstance()
+        discard GameKeyUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGameKeyUtil*() =
         discard GameKeyUtil.instance
 
 

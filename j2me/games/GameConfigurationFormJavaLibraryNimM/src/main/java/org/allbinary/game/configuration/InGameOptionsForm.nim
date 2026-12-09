@@ -46,26 +46,47 @@ export StringUtilModule
 
 var InGameOptionsForm_DISPLAYValue: Command
 var InGameOptionsForm_DISPLAYSet = false
+var InGameOptionsForm_DISPLAYFailed = false
 proc DISPLAY*(t: typedesc[InGameOptionsForm]): Command =
     if not InGameOptionsForm_DISPLAYSet:
         InGameOptionsForm_DISPLAYSet = true
-        InGameOptionsForm_DISPLAYValue = newCommand("Options In Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        try:
+            InGameOptionsForm_DISPLAYValue = newCommand("Options In Game", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        except JException:
+            InGameOptionsForm_DISPLAYFailed = true
+            raise
+    elif InGameOptionsForm_DISPLAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InGameOptionsForm")
     InGameOptionsForm_DISPLAYValue
 
 var InGameOptionsForm_SAVEValue: Command
 var InGameOptionsForm_SAVESet = false
+var InGameOptionsForm_SAVEFailed = false
 proc SAVE*(t: typedesc[InGameOptionsForm]): Command =
     if not InGameOptionsForm_SAVESet:
         InGameOptionsForm_SAVESet = true
-        InGameOptionsForm_SAVEValue = newCommand("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        try:
+            InGameOptionsForm_SAVEValue = newCommand("Save", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        except JException:
+            InGameOptionsForm_SAVEFailed = true
+            raise
+    elif InGameOptionsForm_SAVEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InGameOptionsForm")
     InGameOptionsForm_SAVEValue
 
 var InGameOptionsForm_DEFAULTValue: Command
 var InGameOptionsForm_DEFAULTSet = false
+var InGameOptionsForm_DEFAULTFailed = false
 proc DEFAULT*(t: typedesc[InGameOptionsForm]): Command =
     if not InGameOptionsForm_DEFAULTSet:
         InGameOptionsForm_DEFAULTSet = true
-        InGameOptionsForm_DEFAULTValue = newCommand("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        try:
+            InGameOptionsForm_DEFAULTValue = newCommand("Default", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        except JException:
+            InGameOptionsForm_DEFAULTFailed = true
+            raise
+    elif InGameOptionsForm_DEFAULTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InGameOptionsForm")
     InGameOptionsForm_DEFAULTValue
 
 
@@ -89,6 +110,13 @@ method initCommands*(this: InGameOptionsForm, cmdListener: CommandListener) =
 
 when defined(jStaticCheck):
     proc jStaticCheckInGameOptionsForm() {.used.} =
+        discard InGameOptionsForm.DISPLAY
+        discard InGameOptionsForm.SAVE
+        discard InGameOptionsForm.DEFAULT
+
+
+when defined(jClinits):
+    proc jclinitInGameOptionsForm*() =
         discard InGameOptionsForm.DISPLAY
         discard InGameOptionsForm.SAVE
         discard InGameOptionsForm.DEFAULT

@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var LogConfigTypeFactory_instanceValue: LogConfigTypeFactory
 var LogConfigTypeFactory_instanceSet = false
+var LogConfigTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[LogConfigTypeFactory]): LogConfigTypeFactory =
     if not LogConfigTypeFactory_instanceSet:
         LogConfigTypeFactory_instanceSet = true
-        LogConfigTypeFactory_instanceValue = newLogConfigTypeFactory()
+        try:
+            LogConfigTypeFactory_instanceValue = newLogConfigTypeFactory()
+        except JException:
+            LogConfigTypeFactory_instanceFailed = true
+            raise
+    elif LogConfigTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigTypeFactory")
     LogConfigTypeFactory_instanceValue
 
 
@@ -71,6 +78,11 @@ proc newLogConfigTypeFactory*(): LogConfigTypeFactory =
 when defined(jStaticCheck):
     proc jStaticCheckLogConfigTypeFactory() {.used.} =
         discard LogConfigTypeFactory.getInstance()
+        discard LogConfigTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLogConfigTypeFactory*() =
         discard LogConfigTypeFactory.instance
 
 

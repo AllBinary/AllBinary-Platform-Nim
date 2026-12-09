@@ -57,10 +57,17 @@ method toXmlNode*(this: GenericProfileActionScript, document: Document): Node {.
 
 var GenericProfileActionScript_NAMEValue: string
 var GenericProfileActionScript_NAMESet = false
+var GenericProfileActionScript_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfileActionScript]): string =
     if not GenericProfileActionScript_NAMESet:
         GenericProfileActionScript_NAMESet = true
-        GenericProfileActionScript_NAMEValue = "Root"
+        try:
+            GenericProfileActionScript_NAMEValue = "Root"
+        except JException:
+            GenericProfileActionScript_NAMEFailed = true
+            raise
+    elif GenericProfileActionScript_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScript")
     GenericProfileActionScript_NAMEValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

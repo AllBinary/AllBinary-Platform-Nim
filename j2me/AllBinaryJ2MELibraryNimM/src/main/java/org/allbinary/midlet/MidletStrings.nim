@@ -28,10 +28,17 @@ proc getInstance*(t: typedesc[MidletStrings]): MidletStrings {.discardable.}
 
 var MidletStrings_instanceValue: MidletStrings
 var MidletStrings_instanceSet = false
+var MidletStrings_instanceFailed = false
 proc instance*(t: typedesc[MidletStrings]): MidletStrings =
     if not MidletStrings_instanceSet:
         MidletStrings_instanceSet = true
-        MidletStrings_instanceValue = newMidletStrings()
+        try:
+            MidletStrings_instanceValue = newMidletStrings()
+        except JException:
+            MidletStrings_instanceFailed = true
+            raise
+    elif MidletStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MidletStrings")
     MidletStrings_instanceValue
 
 
@@ -53,6 +60,11 @@ proc getInstance*(t: typedesc[MidletStrings]): MidletStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckMidletStrings() {.used.} =
         discard MidletStrings.getInstance()
+        discard MidletStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitMidletStrings*() =
         discard MidletStrings.instance
 
 

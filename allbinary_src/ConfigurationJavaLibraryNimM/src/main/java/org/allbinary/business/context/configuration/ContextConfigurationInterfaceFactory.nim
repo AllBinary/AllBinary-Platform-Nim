@@ -50,10 +50,17 @@ export ContextConfigurationPathUtilModule
 
 var ContextConfigurationInterfaceFactory_instanceValue: ContextConfigurationInterfaceFactory
 var ContextConfigurationInterfaceFactory_instanceSet = false
+var ContextConfigurationInterfaceFactory_instanceFailed = false
 proc instance*(t: typedesc[ContextConfigurationInterfaceFactory]): ContextConfigurationInterfaceFactory =
     if not ContextConfigurationInterfaceFactory_instanceSet:
         ContextConfigurationInterfaceFactory_instanceSet = true
-        ContextConfigurationInterfaceFactory_instanceValue = newContextConfigurationInterfaceFactory()
+        try:
+            ContextConfigurationInterfaceFactory_instanceValue = newContextConfigurationInterfaceFactory()
+        except JException:
+            ContextConfigurationInterfaceFactory_instanceFailed = true
+            raise
+    elif ContextConfigurationInterfaceFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ContextConfigurationInterfaceFactory")
     ContextConfigurationInterfaceFactory_instanceValue
 
 
@@ -83,6 +90,11 @@ method getInstance*(this: ContextConfigurationInterfaceFactory, contextName: str
 when defined(jStaticCheck):
     proc jStaticCheckContextConfigurationInterfaceFactory() {.used.} =
         discard ContextConfigurationInterfaceFactory.getInstance()
+        discard ContextConfigurationInterfaceFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitContextConfigurationInterfaceFactory*() =
         discard ContextConfigurationInterfaceFactory.instance
 
 

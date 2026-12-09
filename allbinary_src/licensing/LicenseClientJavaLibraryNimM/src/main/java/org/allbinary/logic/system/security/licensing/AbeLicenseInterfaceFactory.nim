@@ -59,10 +59,17 @@ export AbeClientInformationDataModule
 
 var AbeLicenseInterfaceFactory_SINGLETONValue: AbeLicenseInterfaceFactory
 var AbeLicenseInterfaceFactory_SINGLETONSet = false
+var AbeLicenseInterfaceFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[AbeLicenseInterfaceFactory]): AbeLicenseInterfaceFactory =
     if not AbeLicenseInterfaceFactory_SINGLETONSet:
         AbeLicenseInterfaceFactory_SINGLETONSet = true
-        AbeLicenseInterfaceFactory_SINGLETONValue = newAbeLicenseInterfaceFactory()
+        try:
+            AbeLicenseInterfaceFactory_SINGLETONValue = newAbeLicenseInterfaceFactory()
+        except JException:
+            AbeLicenseInterfaceFactory_SINGLETONFailed = true
+            raise
+    elif AbeLicenseInterfaceFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbeLicenseInterfaceFactory")
     AbeLicenseInterfaceFactory_SINGLETONValue
 
 
@@ -132,6 +139,11 @@ method isCheck*(this: AbeLicenseInterfaceFactory): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAbeLicenseInterfaceFactory() {.used.} =
         discard AbeLicenseInterfaceFactory.getInstance()
+        discard AbeLicenseInterfaceFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitAbeLicenseInterfaceFactory*() =
         discard AbeLicenseInterfaceFactory.SINGLETON
 
 

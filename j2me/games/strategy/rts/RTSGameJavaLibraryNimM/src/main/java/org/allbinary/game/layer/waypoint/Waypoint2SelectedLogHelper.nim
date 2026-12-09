@@ -82,10 +82,17 @@ export StringMakerModule
 
 var Waypoint2SelectedLogHelper_instanceCValue: Waypoint2SelectedLogHelper
 var Waypoint2SelectedLogHelper_instanceCSet = false
+var Waypoint2SelectedLogHelper_instanceCFailed = false
 proc instanceC*(t: typedesc[Waypoint2SelectedLogHelper]): Waypoint2SelectedLogHelper =
     if not Waypoint2SelectedLogHelper_instanceCSet:
         Waypoint2SelectedLogHelper_instanceCSet = true
-        Waypoint2SelectedLogHelper_instanceCValue = newWaypoint2SelectedLogHelper()
+        try:
+            Waypoint2SelectedLogHelper_instanceCValue = newWaypoint2SelectedLogHelper()
+        except JException:
+            Waypoint2SelectedLogHelper_instanceCFailed = true
+            raise
+    elif Waypoint2SelectedLogHelper_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Waypoint2SelectedLogHelper")
     Waypoint2SelectedLogHelper_instanceCValue
 
 
@@ -292,6 +299,11 @@ method targetMovedSoRetarget*(this: Waypoint2SelectedLogHelper, associatedAdvanc
 when defined(jStaticCheck):
     proc jStaticCheckWaypoint2SelectedLogHelper() {.used.} =
         discard Waypoint2SelectedLogHelper.getInstance()
+        discard Waypoint2SelectedLogHelper.instanceC
+
+
+when defined(jClinits):
+    proc jclinitWaypoint2SelectedLogHelper*() =
         discard Waypoint2SelectedLogHelper.instanceC
 
 

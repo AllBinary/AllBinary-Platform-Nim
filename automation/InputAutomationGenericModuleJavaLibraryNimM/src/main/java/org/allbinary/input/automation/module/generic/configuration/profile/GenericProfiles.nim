@@ -65,10 +65,17 @@ method save*(this: GenericProfiles) {.base.}
 
 var GenericProfiles_DEFAULT_PROFILES_PATHValue: string
 var GenericProfiles_DEFAULT_PROFILES_PATHSet = false
+var GenericProfiles_DEFAULT_PROFILES_PATHFailed = false
 proc DEFAULT_PROFILES_PATH*(t: typedesc[GenericProfiles]): string =
     if not GenericProfiles_DEFAULT_PROFILES_PATHSet:
         GenericProfiles_DEFAULT_PROFILES_PATHSet = true
-        GenericProfiles_DEFAULT_PROFILES_PATHValue = "./modules/configs/profiles/"
+        try:
+            GenericProfiles_DEFAULT_PROFILES_PATHValue = "./modules/configs/profiles/"
+        except JException:
+            GenericProfiles_DEFAULT_PROFILES_PATHFailed = true
+            raise
+    elif GenericProfiles_DEFAULT_PROFILES_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfiles")
     GenericProfiles_DEFAULT_PROFILES_PATHValue
 
 import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule
@@ -90,18 +97,32 @@ export GenericProfileDataModule
 
 var GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHValue: string
 var GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHSet = false
+var GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHFailed = false
 proc DEFAULT_PROFILE_ACTIONS_PATH*(t: typedesc[GenericProfiles]): string =
     if not GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHSet:
         GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHSet = true
-        GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("actions/")
+        try:
+            GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("actions/")
+        except JException:
+            GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHFailed = true
+            raise
+    elif GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfiles")
     GenericProfiles_DEFAULT_PROFILE_ACTIONS_PATHValue
 
 var GenericProfiles_DEFAULT_FILEValue: string
 var GenericProfiles_DEFAULT_FILESet = false
+var GenericProfiles_DEFAULT_FILEFailed = false
 proc DEFAULT_FILE*(t: typedesc[GenericProfiles]): string =
     if not GenericProfiles_DEFAULT_FILESet:
         GenericProfiles_DEFAULT_FILESet = true
-        GenericProfiles_DEFAULT_FILEValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("profiles.xml")
+        try:
+            GenericProfiles_DEFAULT_FILEValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("profiles.xml")
+        except JException:
+            GenericProfiles_DEFAULT_FILEFailed = true
+            raise
+    elif GenericProfiles_DEFAULT_FILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfiles")
     GenericProfiles_DEFAULT_FILEValue
 
 
@@ -203,6 +224,12 @@ method save*(this: GenericProfiles) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGenericProfiles() {.used.} =
+        discard GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH
+        discard GenericProfiles.DEFAULT_FILE
+
+
+when defined(jClinits):
+    proc jclinitGenericProfiles*() =
         discard GenericProfiles.DEFAULT_PROFILE_ACTIONS_PATH
         discard GenericProfiles.DEFAULT_FILE
 

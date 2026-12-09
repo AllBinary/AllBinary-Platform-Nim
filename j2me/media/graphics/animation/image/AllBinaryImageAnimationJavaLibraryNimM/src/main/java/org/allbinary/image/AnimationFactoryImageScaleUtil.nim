@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/image/BaseImageAnimationFactory as BaseImageAnimationFactoryModule
 export BaseImageAnimationFactoryModule
 import org/allbinary/media/image/ImageJ2MEScaleUtil as ImageJ2MEScaleUtilModule
@@ -30,7 +30,7 @@ type
 
 proc newAnimationFactoryImageScaleUtil*(): AnimationFactoryImageScaleUtil
 proc getInstance*(t: typedesc[AnimationFactoryImageScaleUtil]): AnimationFactoryImageScaleUtil {.discardable.}
-method createImage*(this: AnimationFactoryImageScaleUtil, image: Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Image {.base, discardable.}
+method createImage*(this: AnimationFactoryImageScaleUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method processAdjust*(this: AnimationFactoryImageScaleUtil, baseImageAnimationFactory: BaseImageAnimationFactory) {.base.}
 
 import org/allbinary/animation/image/AnimationFactoryInitializationVisitor as AnimationFactoryInitializationVisitorModule
@@ -40,10 +40,17 @@ export ScalePropertiesModule
 
 var AnimationFactoryImageScaleUtil_instanceValue: AnimationFactoryImageScaleUtil
 var AnimationFactoryImageScaleUtil_instanceSet = false
+var AnimationFactoryImageScaleUtil_instanceFailed = false
 proc instance*(t: typedesc[AnimationFactoryImageScaleUtil]): AnimationFactoryImageScaleUtil =
     if not AnimationFactoryImageScaleUtil_instanceSet:
         AnimationFactoryImageScaleUtil_instanceSet = true
-        AnimationFactoryImageScaleUtil_instanceValue = newAnimationFactoryImageScaleUtil()
+        try:
+            AnimationFactoryImageScaleUtil_instanceValue = newAnimationFactoryImageScaleUtil()
+        except JException:
+            AnimationFactoryImageScaleUtil_instanceFailed = true
+            raise
+    elif AnimationFactoryImageScaleUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnimationFactoryImageScaleUtil")
     AnimationFactoryImageScaleUtil_instanceValue
 
 
@@ -62,8 +69,8 @@ proc newAnimationFactoryImageScaleUtil*(): AnimationFactoryImageScaleUtil =
 proc getInstance*(t: typedesc[AnimationFactoryImageScaleUtil]): AnimationFactoryImageScaleUtil {.discardable.} =
         return AnimationFactoryImageScaleUtil.instance
 
-method createImage*(this: AnimationFactoryImageScaleUtil, image: Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): Image {.base, discardable.} =
-        var scaledImage: Image = nil
+method createImage*(this: AnimationFactoryImageScaleUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, scaleWidth: int32, scaleHeight: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        var scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = nil
         if scaleWidth != 0 and scaleHeight != 0:
             let scaleX: float32 = (float32(scaleWidth)) / (float32(width))
             let scaleY: float32 = (float32(scaleHeight)) / (float32(height))
@@ -95,6 +102,11 @@ method processAdjust*(this: AnimationFactoryImageScaleUtil, baseImageAnimationFa
 when defined(jStaticCheck):
     proc jStaticCheckAnimationFactoryImageScaleUtil() {.used.} =
         discard AnimationFactoryImageScaleUtil.getInstance()
+        discard AnimationFactoryImageScaleUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAnimationFactoryImageScaleUtil*() =
         discard AnimationFactoryImageScaleUtil.instance
 
 

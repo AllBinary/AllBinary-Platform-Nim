@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[InputAutomationClientInformationFactory]): InputAu
 
 var InputAutomationClientInformationFactory_instanceValue: InputAutomationClientInformation
 var InputAutomationClientInformationFactory_instanceSet = false
+var InputAutomationClientInformationFactory_instanceFailed = false
 proc instance*(t: typedesc[InputAutomationClientInformationFactory]): InputAutomationClientInformation =
     if not InputAutomationClientInformationFactory_instanceSet:
         InputAutomationClientInformationFactory_instanceSet = true
-        InputAutomationClientInformationFactory_instanceValue = newInputAutomationClientInformation()
+        try:
+            InputAutomationClientInformationFactory_instanceValue = newInputAutomationClientInformation()
+        except JException:
+            InputAutomationClientInformationFactory_instanceFailed = true
+            raise
+    elif InputAutomationClientInformationFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationClientInformationFactory")
     InputAutomationClientInformationFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[InputAutomationClientInformationFactory]): InputAu
 when defined(jStaticCheck):
     proc jStaticCheckInputAutomationClientInformationFactory() {.used.} =
         discard InputAutomationClientInformationFactory.getInstance()
+        discard InputAutomationClientInformationFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInputAutomationClientInformationFactory*() =
         discard InputAutomationClientInformationFactory.instance
 
 

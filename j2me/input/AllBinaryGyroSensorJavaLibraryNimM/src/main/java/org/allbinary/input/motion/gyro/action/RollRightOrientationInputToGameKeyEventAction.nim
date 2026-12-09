@@ -36,10 +36,17 @@ export NullUtilModule
 
 var RollRightOrientationInputToGameKeyEventAction_instanceValue: JObject
 var RollRightOrientationInputToGameKeyEventAction_instanceSet = false
+var RollRightOrientationInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[RollRightOrientationInputToGameKeyEventAction]): JObject =
     if not RollRightOrientationInputToGameKeyEventAction_instanceSet:
         RollRightOrientationInputToGameKeyEventAction_instanceSet = true
-        RollRightOrientationInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            RollRightOrientationInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            RollRightOrientationInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif RollRightOrientationInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RollRightOrientationInputToGameKeyEventAction")
     RollRightOrientationInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[RollRightOrientationInputToGameKeyEventAction], value: JObject) =
     RollRightOrientationInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newRollRightOrientationInputToGameKeyEventAction*(): RollRightOrientationIn
 when defined(jStaticCheck):
     proc jStaticCheckRollRightOrientationInputToGameKeyEventAction() {.used.} =
         discard RollRightOrientationInputToGameKeyEventAction.getInstance()
+        discard RollRightOrientationInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitRollRightOrientationInputToGameKeyEventAction*() =
         discard RollRightOrientationInputToGameKeyEventAction.instance
 
 

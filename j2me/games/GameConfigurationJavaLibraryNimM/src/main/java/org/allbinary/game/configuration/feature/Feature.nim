@@ -38,10 +38,17 @@ export StdUtilModule
 
 var Feature_hashtableValue: ABHashtable
 var Feature_hashtableSet = false
+var Feature_hashtableFailed = false
 proc hashtable*(t: typedesc[Feature]): ABHashtable =
     if not Feature_hashtableSet:
         Feature_hashtableSet = true
-        Feature_hashtableValue = StdUtil.getInstance().createHashtable()
+        try:
+            Feature_hashtableValue = StdUtil.getInstance().createHashtable()
+        except JException:
+            Feature_hashtableFailed = true
+            raise
+    elif Feature_hashtableFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Feature")
     Feature_hashtableValue
 proc `hashtable=`*(t: typedesc[Feature], value: ABHashtable) =
     Feature_hashtableSet = true
@@ -79,6 +86,11 @@ when defined(jStaticCheck):
     proc jStaticCheckFeature() {.used.} =
         discard Feature.getInstance(default(string))
         Feature.add(default(string), default(Feature))
+        discard Feature.hashtable
+
+
+when defined(jClinits):
+    proc jclinitFeature*() =
         discard Feature.hashtable
 
 

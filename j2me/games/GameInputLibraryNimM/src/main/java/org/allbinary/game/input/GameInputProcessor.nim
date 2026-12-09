@@ -39,10 +39,17 @@ method processReleased*(this: GameInputProcessor, allbinaryLayerManager: AllBina
 
 var GameInputProcessor_instanceValue: GameInputProcessor
 var GameInputProcessor_instanceSet = false
+var GameInputProcessor_instanceFailed = false
 proc instance*(t: typedesc[GameInputProcessor]): GameInputProcessor =
     if not GameInputProcessor_instanceSet:
         GameInputProcessor_instanceSet = true
-        GameInputProcessor_instanceValue = newGameInputProcessor()
+        try:
+            GameInputProcessor_instanceValue = newGameInputProcessor()
+        except JException:
+            GameInputProcessor_instanceFailed = true
+            raise
+    elif GameInputProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputProcessor")
     GameInputProcessor_instanceValue
 
 
@@ -75,6 +82,11 @@ method processReleased*(this: GameInputProcessor, allbinaryLayerManager: AllBina
 when defined(jStaticCheck):
     proc jStaticCheckGameInputProcessor() {.used.} =
         discard GameInputProcessor.getInstance()
+        discard GameInputProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInputProcessor*() =
         discard GameInputProcessor.instance
 
 

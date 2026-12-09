@@ -25,10 +25,17 @@ proc newInventoryData*(): InventoryData
 
 var InventoryData_INVENTORYValue: string
 var InventoryData_INVENTORYSet = false
+var InventoryData_INVENTORYFailed = false
 proc INVENTORY*(t: typedesc[InventoryData]): string =
     if not InventoryData_INVENTORYSet:
         InventoryData_INVENTORYSet = true
-        InventoryData_INVENTORYValue = "INVENTORY"
+        try:
+            InventoryData_INVENTORYValue = "INVENTORY"
+        except JException:
+            InventoryData_INVENTORYFailed = true
+            raise
+    elif InventoryData_INVENTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryData")
     InventoryData_INVENTORYValue
 
 

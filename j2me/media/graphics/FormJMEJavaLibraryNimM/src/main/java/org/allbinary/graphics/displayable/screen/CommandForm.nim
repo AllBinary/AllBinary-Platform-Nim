@@ -74,10 +74,17 @@ export ScreenRepaintProcessorFactoryModule
 
 var CommandForm_NULL_COMMAND_FORMValue: JObject
 var CommandForm_NULL_COMMAND_FORMSet = false
+var CommandForm_NULL_COMMAND_FORMFailed = false
 proc NULL_COMMAND_FORM*(t: typedesc[CommandForm]): JObject =
     if not CommandForm_NULL_COMMAND_FORMSet:
         CommandForm_NULL_COMMAND_FORMSet = true
-        CommandForm_NULL_COMMAND_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            CommandForm_NULL_COMMAND_FORMValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            CommandForm_NULL_COMMAND_FORMFailed = true
+            raise
+    elif CommandForm_NULL_COMMAND_FORMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommandForm")
     CommandForm_NULL_COMMAND_FORMValue
 proc `NULL_COMMAND_FORM=`*(t: typedesc[CommandForm], value: JObject) =
     CommandForm_NULL_COMMAND_FORMSet = true
@@ -141,6 +148,11 @@ method removeAllCommands*(this: CommandForm) =
 when defined(jStaticCheck):
     proc jStaticCheckCommandForm() {.used.} =
         discard CommandForm.getNullCommandForm()
+        discard CommandForm.NULL_COMMAND_FORM
+
+
+when defined(jClinits):
+    proc jclinitCommandForm*() =
         discard CommandForm.NULL_COMMAND_FORM
 
 

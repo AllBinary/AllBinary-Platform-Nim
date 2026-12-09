@@ -36,10 +36,17 @@ export StringMakerModule
 
 var LapInfo_NULL_LAP_INFOValue: LapInfo
 var LapInfo_NULL_LAP_INFOSet = false
+var LapInfo_NULL_LAP_INFOFailed = false
 proc NULL_LAP_INFO*(t: typedesc[LapInfo]): LapInfo =
     if not LapInfo_NULL_LAP_INFOSet:
         LapInfo_NULL_LAP_INFOSet = true
-        LapInfo_NULL_LAP_INFOValue = newLapInfo(-1)
+        try:
+            LapInfo_NULL_LAP_INFOValue = newLapInfo(-1)
+        except JException:
+            LapInfo_NULL_LAP_INFOFailed = true
+            raise
+    elif LapInfo_NULL_LAP_INFOFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LapInfo")
     LapInfo_NULL_LAP_INFOValue
 proc `NULL_LAP_INFO=`*(t: typedesc[LapInfo], value: LapInfo) =
     LapInfo_NULL_LAP_INFOSet = true
@@ -87,6 +94,11 @@ method toString*(this: LapInfo): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckLapInfo() {.used.} =
+        discard LapInfo.NULL_LAP_INFO
+
+
+when defined(jClinits):
+    proc jclinitLapInfo*() =
         discard LapInfo.NULL_LAP_INFO
 
 

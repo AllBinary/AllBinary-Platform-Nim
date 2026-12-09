@@ -24,10 +24,17 @@ method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: in
 
 var OpenGLGLUUtils_instanceValue: OpenGLGLUUtils
 var OpenGLGLUUtils_instanceSet = false
+var OpenGLGLUUtils_instanceFailed = false
 proc instance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils =
     if not OpenGLGLUUtils_instanceSet:
         OpenGLGLUUtils_instanceSet = true
-        OpenGLGLUUtils_instanceValue = newOpenGLGLUUtils()
+        try:
+            OpenGLGLUUtils_instanceValue = newOpenGLGLUUtils()
+        except JException:
+            OpenGLGLUUtils_instanceFailed = true
+            raise
+    elif OpenGLGLUUtils_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLGLUUtils")
     OpenGLGLUUtils_instanceValue
 
 
@@ -53,6 +60,11 @@ method texImage2D*(this: OpenGLGLUUtils, gl: GL10, glVersion: string, target: in
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLGLUUtils() {.used.} =
         discard OpenGLGLUUtils.getInstance()
+        discard OpenGLGLUUtils.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLGLUUtils*() =
         discard OpenGLGLUUtils.instance
 
 

@@ -52,10 +52,17 @@ export CommonSepsModule
 
 var MyRandomFactory_instanceValue: MyRandomFactory
 var MyRandomFactory_instanceSet = false
+var MyRandomFactory_instanceFailed = false
 proc instance*(t: typedesc[MyRandomFactory]): MyRandomFactory =
     if not MyRandomFactory_instanceSet:
         MyRandomFactory_instanceSet = true
-        MyRandomFactory_instanceValue = newMyRandomFactory()
+        try:
+            MyRandomFactory_instanceValue = newMyRandomFactory()
+        except JException:
+            MyRandomFactory_instanceFailed = true
+            raise
+    elif MyRandomFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyRandomFactory")
     MyRandomFactory_instanceValue
 
 
@@ -186,6 +193,11 @@ when defined(jStaticCheck):
     proc jStaticCheckMyRandomFactory() {.used.} =
         discard MyRandomFactory.getInstance()
         MyRandomFactory.main(default(JArray[string]))
+        discard MyRandomFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitMyRandomFactory*() =
         discard MyRandomFactory.instance
 
 

@@ -40,10 +40,17 @@ export OverScanColorFillPaintableModule
 
 var ColorFillPaintableFactory_instanceValue: ColorFillPaintableFactory
 var ColorFillPaintableFactory_instanceSet = false
+var ColorFillPaintableFactory_instanceFailed = false
 proc instance*(t: typedesc[ColorFillPaintableFactory]): ColorFillPaintableFactory =
     if not ColorFillPaintableFactory_instanceSet:
         ColorFillPaintableFactory_instanceSet = true
-        ColorFillPaintableFactory_instanceValue = newColorFillPaintableFactory()
+        try:
+            ColorFillPaintableFactory_instanceValue = newColorFillPaintableFactory()
+        except JException:
+            ColorFillPaintableFactory_instanceFailed = true
+            raise
+    elif ColorFillPaintableFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorFillPaintableFactory")
     ColorFillPaintableFactory_instanceValue
 
 
@@ -67,6 +74,11 @@ method getInstance*(this: ColorFillPaintableFactory, basicColor: BasicColor, for
 when defined(jStaticCheck):
     proc jStaticCheckColorFillPaintableFactory() {.used.} =
         discard ColorFillPaintableFactory.getInstance()
+        discard ColorFillPaintableFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitColorFillPaintableFactory*() =
         discard ColorFillPaintableFactory.instance
 
 

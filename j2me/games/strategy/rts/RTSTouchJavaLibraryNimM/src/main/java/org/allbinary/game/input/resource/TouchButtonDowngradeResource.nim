@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResourc
 
 var TouchButtonDowngradeResource_instanceValue: TouchButtonResource
 var TouchButtonDowngradeResource_instanceSet = false
+var TouchButtonDowngradeResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonDowngradeResource]): TouchButtonResource =
     if not TouchButtonDowngradeResource_instanceSet:
         TouchButtonDowngradeResource_instanceSet = true
-        TouchButtonDowngradeResource_instanceValue = newTouchButtonDowngradeResource()
+        try:
+            TouchButtonDowngradeResource_instanceValue = newTouchButtonDowngradeResource()
+        except JException:
+            TouchButtonDowngradeResource_instanceFailed = true
+            raise
+    elif TouchButtonDowngradeResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonDowngradeResource")
     TouchButtonDowngradeResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonDowngradeResource*(): TouchButtonDowngradeResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonDowngradeResource() {.used.} =
         discard TouchButtonDowngradeResource.getInstance()
+        discard TouchButtonDowngradeResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonDowngradeResource*() =
         discard TouchButtonDowngradeResource.instance
 
 

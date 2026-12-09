@@ -44,10 +44,17 @@ export InputAutomationJFrameModule
 
 var InputAutomationServiceFactory_inputAutomationServiceFactoryValue: InputAutomationServiceFactory
 var InputAutomationServiceFactory_inputAutomationServiceFactorySet = false
+var InputAutomationServiceFactory_inputAutomationServiceFactoryFailed = false
 proc inputAutomationServiceFactory*(t: typedesc[InputAutomationServiceFactory]): InputAutomationServiceFactory =
     if not InputAutomationServiceFactory_inputAutomationServiceFactorySet:
         InputAutomationServiceFactory_inputAutomationServiceFactorySet = true
-        InputAutomationServiceFactory_inputAutomationServiceFactoryValue = newInputAutomationServiceFactory()
+        try:
+            InputAutomationServiceFactory_inputAutomationServiceFactoryValue = newInputAutomationServiceFactory()
+        except JException:
+            InputAutomationServiceFactory_inputAutomationServiceFactoryFailed = true
+            raise
+    elif InputAutomationServiceFactory_inputAutomationServiceFactoryFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationServiceFactory")
     InputAutomationServiceFactory_inputAutomationServiceFactoryValue
 
 
@@ -78,6 +85,11 @@ method ungetService*(this: InputAutomationServiceFactory, bundle: Bundle, regist
 when defined(jStaticCheck):
     proc jStaticCheckInputAutomationServiceFactory() {.used.} =
         discard InputAutomationServiceFactory.getInstance()
+        discard InputAutomationServiceFactory.inputAutomationServiceFactory
+
+
+when defined(jClinits):
+    proc jclinitInputAutomationServiceFactory*() =
         discard InputAutomationServiceFactory.inputAutomationServiceFactory
 
 

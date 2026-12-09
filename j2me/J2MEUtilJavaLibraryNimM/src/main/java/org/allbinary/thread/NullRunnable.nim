@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[NullRunnable]): NullRunnable {.discardable.}
 
 var NullRunnable_instanceValue: NullRunnable
 var NullRunnable_instanceSet = false
+var NullRunnable_instanceFailed = false
 proc instance*(t: typedesc[NullRunnable]): NullRunnable =
     if not NullRunnable_instanceSet:
         NullRunnable_instanceSet = true
-        NullRunnable_instanceValue = newNullRunnable()
+        try:
+            NullRunnable_instanceValue = newNullRunnable()
+        except JException:
+            NullRunnable_instanceFailed = true
+            raise
+    elif NullRunnable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRunnable")
     NullRunnable_instanceValue
 
 
@@ -52,6 +59,11 @@ proc newNullRunnable*(): NullRunnable =
 when defined(jStaticCheck):
     proc jStaticCheckNullRunnable() {.used.} =
         discard NullRunnable.getInstance()
+        discard NullRunnable.instance
+
+
+when defined(jClinits):
+    proc jclinitNullRunnable*() =
         discard NullRunnable.instance
 
 

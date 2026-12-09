@@ -31,18 +31,32 @@ method getInstance*(this: InventoryRequestHelperFactory, hashMap: HashMap, pageC
 
 var InventoryRequestHelperFactory_CLASSNAMEValue: string
 var InventoryRequestHelperFactory_CLASSNAMESet = false
+var InventoryRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[InventoryRequestHelperFactory]): string =
     if not InventoryRequestHelperFactory_CLASSNAMESet:
         InventoryRequestHelperFactory_CLASSNAMESet = true
-        InventoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.InventoryRequestHelper"
+        try:
+            InventoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.InventoryRequestHelper"
+        except JException:
+            InventoryRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif InventoryRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryRequestHelperFactory")
     InventoryRequestHelperFactory_CLASSNAMEValue
 
 var InventoryRequestHelperFactory_FACTORYNAMEValue: string
 var InventoryRequestHelperFactory_FACTORYNAMESet = false
+var InventoryRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[InventoryRequestHelperFactory]): string =
     if not InventoryRequestHelperFactory_FACTORYNAMESet:
         InventoryRequestHelperFactory_FACTORYNAMESet = true
-        InventoryRequestHelperFactory_FACTORYNAMEValue = "InventoryRequestHelperFactory"
+        try:
+            InventoryRequestHelperFactory_FACTORYNAMEValue = "InventoryRequestHelperFactory"
+        except JException:
+            InventoryRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif InventoryRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryRequestHelperFactory")
     InventoryRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

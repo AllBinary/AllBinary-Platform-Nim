@@ -33,10 +33,17 @@ method getBasicColor*(this: ColorTemperatureUtil, thirdTemp: int32): BasicColor 
 
 var ColorTemperatureUtil_instanceValue: ColorTemperatureUtil
 var ColorTemperatureUtil_instanceSet = false
+var ColorTemperatureUtil_instanceFailed = false
 proc instance*(t: typedesc[ColorTemperatureUtil]): ColorTemperatureUtil =
     if not ColorTemperatureUtil_instanceSet:
         ColorTemperatureUtil_instanceSet = true
-        ColorTemperatureUtil_instanceValue = newColorTemperatureUtil()
+        try:
+            ColorTemperatureUtil_instanceValue = newColorTemperatureUtil()
+        except JException:
+            ColorTemperatureUtil_instanceFailed = true
+            raise
+    elif ColorTemperatureUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorTemperatureUtil")
     ColorTemperatureUtil_instanceValue
 
 
@@ -82,6 +89,11 @@ method getBasicColor*(this: ColorTemperatureUtil, thirdTemp: int32): BasicColor 
 when defined(jStaticCheck):
     proc jStaticCheckColorTemperatureUtil() {.used.} =
         discard ColorTemperatureUtil.getInstance()
+        discard ColorTemperatureUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitColorTemperatureUtil*() =
         discard ColorTemperatureUtil.instance
 
 

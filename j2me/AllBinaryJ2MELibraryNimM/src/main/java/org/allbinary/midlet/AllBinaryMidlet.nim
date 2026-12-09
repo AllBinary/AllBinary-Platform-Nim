@@ -88,10 +88,17 @@ export NullUtilModule
 
 var AllBinaryMidlet_NULL_ALLBINARY_MIDLETValue: JObject
 var AllBinaryMidlet_NULL_ALLBINARY_MIDLETSet = false
+var AllBinaryMidlet_NULL_ALLBINARY_MIDLETFailed = false
 proc NULL_ALLBINARY_MIDLET*(t: typedesc[AllBinaryMidlet]): JObject =
     if not AllBinaryMidlet_NULL_ALLBINARY_MIDLETSet:
         AllBinaryMidlet_NULL_ALLBINARY_MIDLETSet = true
-        AllBinaryMidlet_NULL_ALLBINARY_MIDLETValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            AllBinaryMidlet_NULL_ALLBINARY_MIDLETValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            AllBinaryMidlet_NULL_ALLBINARY_MIDLETFailed = true
+            raise
+    elif AllBinaryMidlet_NULL_ALLBINARY_MIDLETFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMidlet")
     AllBinaryMidlet_NULL_ALLBINARY_MIDLETValue
 proc `NULL_ALLBINARY_MIDLET=`*(t: typedesc[AllBinaryMidlet], value: JObject) =
     AllBinaryMidlet_NULL_ALLBINARY_MIDLETSet = true
@@ -181,6 +188,11 @@ method commandAction*(this: AllBinaryMidlet, command: Command, displayable: Disp
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryMidlet() {.used.} =
         discard AllBinaryMidlet.getNullInstance()
+        discard AllBinaryMidlet.NULL_ALLBINARY_MIDLET
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryMidlet*() =
         discard AllBinaryMidlet.NULL_ALLBINARY_MIDLET
 
 

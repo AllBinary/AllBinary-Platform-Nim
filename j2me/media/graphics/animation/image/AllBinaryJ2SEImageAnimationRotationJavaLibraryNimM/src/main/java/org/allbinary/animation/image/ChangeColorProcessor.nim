@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
@@ -31,15 +31,22 @@ type
 
 proc newChangeColorProcessor*(): ChangeColorProcessor
 proc getInstance*(t: typedesc[ChangeColorProcessor]): ChangeColorProcessor {.discardable.}
-method updateColor*(this: ChangeColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor)
+method updateColor*(this: ChangeColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, imageToShow: JQ_javax_microedition_lcdui_ImageModule.Image, index: int32, basicColor: BasicColor)
 
 
 var ChangeColorProcessor_instanceCValue: ChangeColorProcessor
 var ChangeColorProcessor_instanceCSet = false
+var ChangeColorProcessor_instanceCFailed = false
 proc instanceC*(t: typedesc[ChangeColorProcessor]): ChangeColorProcessor =
     if not ChangeColorProcessor_instanceCSet:
         ChangeColorProcessor_instanceCSet = true
-        ChangeColorProcessor_instanceCValue = newChangeColorProcessor()
+        try:
+            ChangeColorProcessor_instanceCValue = newChangeColorProcessor()
+        except JException:
+            ChangeColorProcessor_instanceCFailed = true
+            raise
+    elif ChangeColorProcessor_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangeColorProcessor")
     ChangeColorProcessor_instanceCValue
 
 
@@ -53,12 +60,17 @@ proc newChangeColorProcessor*(): ChangeColorProcessor =
 proc getInstance*(t: typedesc[ChangeColorProcessor]): ChangeColorProcessor {.discardable.} =
         return ChangeColorProcessor.instanceC
 
-method updateColor*(this: ChangeColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, index: int32, basicColor: BasicColor) =
+method updateColor*(this: ChangeColorProcessor, imageModifierUtil: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, imageToShow: JQ_javax_microedition_lcdui_ImageModule.Image, index: int32, basicColor: BasicColor) =
         imageModifierUtil.changeColor(originalImage, imageToShow, index, basicColor)
 
 when defined(jStaticCheck):
     proc jStaticCheckChangeColorProcessor() {.used.} =
         discard ChangeColorProcessor.getInstance()
+        discard ChangeColorProcessor.instanceC
+
+
+when defined(jClinits):
+    proc jclinitChangeColorProcessor*() =
         discard ChangeColorProcessor.instanceC
 
 

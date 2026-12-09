@@ -84,10 +84,17 @@ export SwtOpenGLESImageBridgeModule
 
 var ImageCopyUtil_instanceValue: ImageCopyUtil
 var ImageCopyUtil_instanceSet = false
+var ImageCopyUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCopyUtil]): ImageCopyUtil =
     if not ImageCopyUtil_instanceSet:
         ImageCopyUtil_instanceSet = true
-        ImageCopyUtil_instanceValue = newImageCopyUtil()
+        try:
+            ImageCopyUtil_instanceValue = newImageCopyUtil()
+        except JException:
+            ImageCopyUtil_instanceFailed = true
+            raise
+    elif ImageCopyUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCopyUtil")
     ImageCopyUtil_instanceValue
 
 
@@ -323,6 +330,11 @@ method createImageScale*(this: ImageCopyUtil, originalImage: JQ_javax_microediti
 when defined(jStaticCheck):
     proc jStaticCheckImageCopyUtil() {.used.} =
         discard ImageCopyUtil.getInstance()
+        discard ImageCopyUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCopyUtil*() =
         discard ImageCopyUtil.instance
 
 

@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor {.discar
 
 var ThrustAIVisitorFactory_instanceValue: ThrustAIVisitor
 var ThrustAIVisitorFactory_instanceSet = false
+var ThrustAIVisitorFactory_instanceFailed = false
 proc instance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor =
     if not ThrustAIVisitorFactory_instanceSet:
         ThrustAIVisitorFactory_instanceSet = true
-        ThrustAIVisitorFactory_instanceValue = newThrustAIVisitor()
+        try:
+            ThrustAIVisitorFactory_instanceValue = newThrustAIVisitor()
+        except JException:
+            ThrustAIVisitorFactory_instanceFailed = true
+            raise
+    elif ThrustAIVisitorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThrustAIVisitorFactory")
     ThrustAIVisitorFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor {.discar
 when defined(jStaticCheck):
     proc jStaticCheckThrustAIVisitorFactory() {.used.} =
         discard ThrustAIVisitorFactory.getInstance()
+        discard ThrustAIVisitorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitThrustAIVisitorFactory*() =
         discard ThrustAIVisitorFactory.instance
 
 

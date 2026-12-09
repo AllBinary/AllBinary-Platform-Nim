@@ -70,10 +70,17 @@ proc getInstance*(t: typedesc[BasicViewData]): BasicViewData {.discardable.}
 
 var BasicViewData_instanceValue: BasicViewData
 var BasicViewData_instanceSet = false
+var BasicViewData_instanceFailed = false
 proc instance*(t: typedesc[BasicViewData]): BasicViewData =
     if not BasicViewData_instanceSet:
         BasicViewData_instanceSet = true
-        BasicViewData_instanceValue = newBasicViewData()
+        try:
+            BasicViewData_instanceValue = newBasicViewData()
+        except JException:
+            BasicViewData_instanceFailed = true
+            raise
+    elif BasicViewData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicViewData")
     BasicViewData_instanceValue
 
 
@@ -137,6 +144,11 @@ proc newBasicViewData*(): BasicViewData =
 when defined(jStaticCheck):
     proc jStaticCheckBasicViewData() {.used.} =
         discard BasicViewData.getInstance()
+        discard BasicViewData.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicViewData*() =
         discard BasicViewData.instance
 
 

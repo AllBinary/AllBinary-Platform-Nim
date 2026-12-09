@@ -83,10 +83,17 @@ export UserRoleBModule
 
 var UserRoleFactory_instanceValue: UserRoleFactory
 var UserRoleFactory_instanceSet = false
+var UserRoleFactory_instanceFailed = false
 proc instance*(t: typedesc[UserRoleFactory]): UserRoleFactory =
     if not UserRoleFactory_instanceSet:
         UserRoleFactory_instanceSet = true
-        UserRoleFactory_instanceValue = newUserRoleFactory()
+        try:
+            UserRoleFactory_instanceValue = newUserRoleFactory()
+        except JException:
+            UserRoleFactory_instanceFailed = true
+            raise
+    elif UserRoleFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserRoleFactory")
     UserRoleFactory_instanceValue
 
 
@@ -125,6 +132,11 @@ proc getInstance*(t: typedesc[UserRoleFactory]): UserRoleFactory {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckUserRoleFactory() {.used.} =
         discard UserRoleFactory.getInstance()
+        discard UserRoleFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitUserRoleFactory*() =
         discard UserRoleFactory.instance
 
 

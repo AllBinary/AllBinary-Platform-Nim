@@ -72,10 +72,17 @@ export CountedPickedUpLayerInterfaceFactoryModule
 
 var PickupBehavior_NULL_PICKUP_BEHAVIORValue: JObject
 var PickupBehavior_NULL_PICKUP_BEHAVIORSet = false
+var PickupBehavior_NULL_PICKUP_BEHAVIORFailed = false
 proc NULL_PICKUP_BEHAVIOR*(t: typedesc[PickupBehavior]): JObject =
     if not PickupBehavior_NULL_PICKUP_BEHAVIORSet:
         PickupBehavior_NULL_PICKUP_BEHAVIORSet = true
-        PickupBehavior_NULL_PICKUP_BEHAVIORValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            PickupBehavior_NULL_PICKUP_BEHAVIORValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            PickupBehavior_NULL_PICKUP_BEHAVIORFailed = true
+            raise
+    elif PickupBehavior_NULL_PICKUP_BEHAVIORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PickupBehavior")
     PickupBehavior_NULL_PICKUP_BEHAVIORValue
 proc `NULL_PICKUP_BEHAVIOR=`*(t: typedesc[PickupBehavior], value: JObject) =
     PickupBehavior_NULL_PICKUP_BEHAVIORSet = true
@@ -189,6 +196,11 @@ method getCountedIndex*(this: PickupBehavior): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckPickupBehavior() {.used.} =
         discard PickupBehavior.getNullInstance()
+        discard PickupBehavior.NULL_PICKUP_BEHAVIOR
+
+
+when defined(jClinits):
+    proc jclinitPickupBehavior*() =
         discard PickupBehavior.NULL_PICKUP_BEHAVIOR
 
 

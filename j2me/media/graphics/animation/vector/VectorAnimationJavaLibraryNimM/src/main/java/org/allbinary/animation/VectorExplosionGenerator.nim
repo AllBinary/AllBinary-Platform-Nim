@@ -55,10 +55,17 @@ export BasicArrayListSModule
 
 var VectorExplosionGenerator_instanceValue: VectorExplosionGenerator
 var VectorExplosionGenerator_instanceSet = false
+var VectorExplosionGenerator_instanceFailed = false
 proc instance*(t: typedesc[VectorExplosionGenerator]): VectorExplosionGenerator =
     if not VectorExplosionGenerator_instanceSet:
         VectorExplosionGenerator_instanceSet = true
-        VectorExplosionGenerator_instanceValue = newVectorExplosionGenerator()
+        try:
+            VectorExplosionGenerator_instanceValue = newVectorExplosionGenerator()
+        except JException:
+            VectorExplosionGenerator_instanceFailed = true
+            raise
+    elif VectorExplosionGenerator_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VectorExplosionGenerator")
     VectorExplosionGenerator_instanceValue
 
 
@@ -161,6 +168,11 @@ method createPointsBasicArrayList*(this: VectorExplosionGenerator, points: JArra
 when defined(jStaticCheck):
     proc jStaticCheckVectorExplosionGenerator() {.used.} =
         discard VectorExplosionGenerator.getInstance()
+        discard VectorExplosionGenerator.instance
+
+
+when defined(jClinits):
+    proc jclinitVectorExplosionGenerator*() =
         discard VectorExplosionGenerator.instance
 
 

@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor {.d
 
 var NoMotionEventProcessor_SINGLETONValue: MotionEventProcessor
 var NoMotionEventProcessor_SINGLETONSet = false
+var NoMotionEventProcessor_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor =
     if not NoMotionEventProcessor_SINGLETONSet:
         NoMotionEventProcessor_SINGLETONSet = true
-        NoMotionEventProcessor_SINGLETONValue = newMotionEventProcessor()
+        try:
+            NoMotionEventProcessor_SINGLETONValue = newMotionEventProcessor()
+        except JException:
+            NoMotionEventProcessor_SINGLETONFailed = true
+            raise
+    elif NoMotionEventProcessor_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoMotionEventProcessor")
     NoMotionEventProcessor_SINGLETONValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor {.d
 when defined(jStaticCheck):
     proc jStaticCheckNoMotionEventProcessor() {.used.} =
         discard NoMotionEventProcessor.getInstance()
+        discard NoMotionEventProcessor.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNoMotionEventProcessor*() =
         discard NoMotionEventProcessor.SINGLETON
 
 

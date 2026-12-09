@@ -216,10 +216,17 @@ proc getInstance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings {.d
 
 var CommonDataFileStrings_instanceValue: CommonDataFileStrings
 var CommonDataFileStrings_instanceSet = false
+var CommonDataFileStrings_instanceFailed = false
 proc instance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings =
     if not CommonDataFileStrings_instanceSet:
         CommonDataFileStrings_instanceSet = true
-        CommonDataFileStrings_instanceValue = newCommonDataFileStrings()
+        try:
+            CommonDataFileStrings_instanceValue = newCommonDataFileStrings()
+        except JException:
+            CommonDataFileStrings_instanceFailed = true
+            raise
+    elif CommonDataFileStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommonDataFileStrings")
     CommonDataFileStrings_instanceValue
 
 
@@ -429,6 +436,11 @@ proc getInstance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings {.d
 when defined(jStaticCheck):
     proc jStaticCheckCommonDataFileStrings() {.used.} =
         discard CommonDataFileStrings.getInstance()
+        discard CommonDataFileStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitCommonDataFileStrings*() =
         discard CommonDataFileStrings.instance
 
 

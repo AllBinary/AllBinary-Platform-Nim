@@ -31,10 +31,17 @@ method getMovmentInstance*(this: NoMovementFactory): Movement {.base, discardabl
 
 var NoMovementFactory_instanceValue: NoMovementFactory
 var NoMovementFactory_instanceSet = false
+var NoMovementFactory_instanceFailed = false
 proc instance*(t: typedesc[NoMovementFactory]): NoMovementFactory =
     if not NoMovementFactory_instanceSet:
         NoMovementFactory_instanceSet = true
-        NoMovementFactory_instanceValue = newNoMovementFactory()
+        try:
+            NoMovementFactory_instanceValue = newNoMovementFactory()
+        except JException:
+            NoMovementFactory_instanceFailed = true
+            raise
+    elif NoMovementFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoMovementFactory")
     NoMovementFactory_instanceValue
 
 
@@ -59,6 +66,11 @@ method getMovmentInstance*(this: NoMovementFactory): Movement {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckNoMovementFactory() {.used.} =
         discard NoMovementFactory.getInstance()
+        discard NoMovementFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitNoMovementFactory*() =
         discard NoMovementFactory.instance
 
 

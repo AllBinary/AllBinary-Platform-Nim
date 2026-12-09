@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[NullLocationPaintable]): NullLocationPaintable {.d
 
 var NullLocationPaintable_instanceCValue: NullLocationPaintable
 var NullLocationPaintable_instanceCSet = false
+var NullLocationPaintable_instanceCFailed = false
 proc instanceC*(t: typedesc[NullLocationPaintable]): NullLocationPaintable =
     if not NullLocationPaintable_instanceCSet:
         NullLocationPaintable_instanceCSet = true
-        NullLocationPaintable_instanceCValue = newNullLocationPaintable()
+        try:
+            NullLocationPaintable_instanceCValue = newNullLocationPaintable()
+        except JException:
+            NullLocationPaintable_instanceCFailed = true
+            raise
+    elif NullLocationPaintable_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullLocationPaintable")
     NullLocationPaintable_instanceCValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[NullLocationPaintable]): NullLocationPaintable {.d
 when defined(jStaticCheck):
     proc jStaticCheckNullLocationPaintable() {.used.} =
         discard NullLocationPaintable.getInstance()
+        discard NullLocationPaintable.instanceC
+
+
+when defined(jClinits):
+    proc jclinitNullLocationPaintable*() =
         discard NullLocationPaintable.instanceC
 
 

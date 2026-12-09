@@ -26,10 +26,17 @@ proc initGenericProfilesData*(this: GenericProfilesData)
 
 var GenericProfilesData_NAMEValue: string
 var GenericProfilesData_NAMESet = false
+var GenericProfilesData_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfilesData]): string =
     if not GenericProfilesData_NAMESet:
         GenericProfilesData_NAMESet = true
-        GenericProfilesData_NAMEValue = "GENERIC_PROFILES_NAME"
+        try:
+            GenericProfilesData_NAMEValue = "GENERIC_PROFILES_NAME"
+        except JException:
+            GenericProfilesData_NAMEFailed = true
+            raise
+    elif GenericProfilesData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfilesData")
     GenericProfilesData_NAMEValue
 proc `NAME=`*(t: typedesc[GenericProfilesData], value: string) =
     GenericProfilesData_NAMESet = true

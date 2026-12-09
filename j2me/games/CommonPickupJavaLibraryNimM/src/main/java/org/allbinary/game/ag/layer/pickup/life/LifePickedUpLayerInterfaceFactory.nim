@@ -55,10 +55,17 @@ export LifeResourcesModule
 
 var LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue: PickedUpLayerInterfaceFactoryInterface
 var LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = false
+var LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = false
 proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[LifePickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface =
     if not LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet:
         LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
-        LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        try:
+            LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        except JException:
+            LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = true
+            raise
+    elif LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LifePickedUpLayerInterfaceFactory")
     LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[LifePickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     LifePickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
@@ -94,6 +101,11 @@ when defined(jStaticCheck):
     proc jStaticCheckLifePickedUpLayerInterfaceFactory() {.used.} =
         LifePickedUpLayerInterfaceFactory.init()
         discard LifePickedUpLayerInterfaceFactory.getInstance()
+        discard LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
+
+when defined(jClinits):
+    proc jclinitLifePickedUpLayerInterfaceFactory*() =
         discard LifePickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
 
 

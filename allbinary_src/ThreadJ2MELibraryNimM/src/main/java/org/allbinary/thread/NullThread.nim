@@ -28,10 +28,17 @@ proc newNullThread*(): NullThread
 
 var NullThread_NULL_THREADStaticValue: JThread
 var NullThread_NULL_THREADStaticSet = false
+var NullThread_NULL_THREADStaticFailed = false
 proc NULL_THREADStatic*(t: typedesc[NullThread]): JThread =
     if not NullThread_NULL_THREADStaticSet:
         NullThread_NULL_THREADStaticSet = true
-        NullThread_NULL_THREADStaticValue = newJThread()
+        try:
+            NullThread_NULL_THREADStaticValue = newJThread()
+        except JException:
+            NullThread_NULL_THREADStaticFailed = true
+            raise
+    elif NullThread_NULL_THREADStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullThread")
     NullThread_NULL_THREADStaticValue
 
 
@@ -44,6 +51,11 @@ proc newNullThread*(): NullThread =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullThread() {.used.} =
+        discard NullThread.NULL_THREADStatic
+
+
+when defined(jClinits):
+    proc jclinitNullThread*() =
         discard NullThread.NULL_THREADStatic
 
 

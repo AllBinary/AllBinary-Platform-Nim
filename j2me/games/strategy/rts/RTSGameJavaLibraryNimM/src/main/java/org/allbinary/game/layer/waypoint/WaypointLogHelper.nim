@@ -48,10 +48,17 @@ method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointLogHelper, a
 
 var WaypointLogHelper_instanceValue: WaypointLogHelper
 var WaypointLogHelper_instanceSet = false
+var WaypointLogHelper_instanceFailed = false
 proc instance*(t: typedesc[WaypointLogHelper]): WaypointLogHelper =
     if not WaypointLogHelper_instanceSet:
         WaypointLogHelper_instanceSet = true
-        WaypointLogHelper_instanceValue = newWaypointLogHelper()
+        try:
+            WaypointLogHelper_instanceValue = newWaypointLogHelper()
+        except JException:
+            WaypointLogHelper_instanceFailed = true
+            raise
+    elif WaypointLogHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointLogHelper")
     WaypointLogHelper_instanceValue
 
 
@@ -101,6 +108,11 @@ method setNextUnvisitedPathGeographicMapCellPosition*(this: WaypointLogHelper, a
 when defined(jStaticCheck):
     proc jStaticCheckWaypointLogHelper() {.used.} =
         discard WaypointLogHelper.getInstance()
+        discard WaypointLogHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitWaypointLogHelper*() =
         discard WaypointLogHelper.instance
 
 

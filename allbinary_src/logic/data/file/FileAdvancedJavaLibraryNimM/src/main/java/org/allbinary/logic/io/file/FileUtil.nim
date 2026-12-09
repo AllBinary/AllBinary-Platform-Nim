@@ -110,10 +110,17 @@ export FileUtil2Module
 
 var FileUtil_instanceValue: FileUtil
 var FileUtil_instanceSet = false
+var FileUtil_instanceFailed = false
 proc instance*(t: typedesc[FileUtil]): FileUtil =
     if not FileUtil_instanceSet:
         FileUtil_instanceSet = true
-        FileUtil_instanceValue = newFileUtil()
+        try:
+            FileUtil_instanceValue = newFileUtil()
+        except JException:
+            FileUtil_instanceFailed = true
+            raise
+    elif FileUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileUtil")
     FileUtil_instanceValue
 
 
@@ -521,6 +528,11 @@ when defined(jStaticCheck):
     proc jStaticCheckFileUtil() {.used.} =
         discard FileUtil.getInstance()
         discard FileUtil.getNewDirectory(default(AbFile))
+        discard FileUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFileUtil*() =
         discard FileUtil.instance
 
 

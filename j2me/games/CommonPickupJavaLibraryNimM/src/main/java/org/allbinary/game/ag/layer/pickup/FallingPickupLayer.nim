@@ -38,10 +38,17 @@ method implmentsTickableInterface*(this: FallingPickupLayer): bool {.discardable
 
 var FallingPickupLayer_NAMEValue: string
 var FallingPickupLayer_NAMESet = false
+var FallingPickupLayer_NAMEFailed = false
 proc NAME*(t: typedesc[FallingPickupLayer]): string =
     if not FallingPickupLayer_NAMESet:
         FallingPickupLayer_NAMESet = true
-        FallingPickupLayer_NAMEValue = "FallingPickupLayer"
+        try:
+            FallingPickupLayer_NAMEValue = "FallingPickupLayer"
+        except JException:
+            FallingPickupLayer_NAMEFailed = true
+            raise
+    elif FallingPickupLayer_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FallingPickupLayer")
     FallingPickupLayer_NAMEValue
 
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule

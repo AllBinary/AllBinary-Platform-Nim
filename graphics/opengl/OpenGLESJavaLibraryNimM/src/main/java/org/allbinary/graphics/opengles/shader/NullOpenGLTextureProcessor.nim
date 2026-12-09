@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProces
 
 var NullOpenGLTextureProcessor_instanceValue: OpenGLObject3dProcessor
 var NullOpenGLTextureProcessor_instanceSet = false
+var NullOpenGLTextureProcessor_instanceFailed = false
 proc instance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor =
     if not NullOpenGLTextureProcessor_instanceSet:
         NullOpenGLTextureProcessor_instanceSet = true
-        NullOpenGLTextureProcessor_instanceValue = newOpenGLObject3dProcessor()
+        try:
+            NullOpenGLTextureProcessor_instanceValue = newOpenGLObject3dProcessor()
+        except JException:
+            NullOpenGLTextureProcessor_instanceFailed = true
+            raise
+    elif NullOpenGLTextureProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullOpenGLTextureProcessor")
     NullOpenGLTextureProcessor_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProces
 when defined(jStaticCheck):
     proc jStaticCheckNullOpenGLTextureProcessor() {.used.} =
         discard NullOpenGLTextureProcessor.getInstance()
+        discard NullOpenGLTextureProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitNullOpenGLTextureProcessor*() =
         discard NullOpenGLTextureProcessor.instance
 
 

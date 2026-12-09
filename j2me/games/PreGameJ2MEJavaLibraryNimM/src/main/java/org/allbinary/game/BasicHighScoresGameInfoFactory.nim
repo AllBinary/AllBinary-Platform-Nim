@@ -37,10 +37,17 @@ export PlayerTypesFactoryModule
 
 var BasicHighScoresGameInfoFactory_SINGLETONValue: BasicHighScoresGameInfoFactory
 var BasicHighScoresGameInfoFactory_SINGLETONSet = false
+var BasicHighScoresGameInfoFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[BasicHighScoresGameInfoFactory]): BasicHighScoresGameInfoFactory =
     if not BasicHighScoresGameInfoFactory_SINGLETONSet:
         BasicHighScoresGameInfoFactory_SINGLETONSet = true
-        BasicHighScoresGameInfoFactory_SINGLETONValue = newBasicHighScoresGameInfoFactory()
+        try:
+            BasicHighScoresGameInfoFactory_SINGLETONValue = newBasicHighScoresGameInfoFactory()
+        except JException:
+            BasicHighScoresGameInfoFactory_SINGLETONFailed = true
+            raise
+    elif BasicHighScoresGameInfoFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicHighScoresGameInfoFactory")
     BasicHighScoresGameInfoFactory_SINGLETONValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[BasicHighScoresGameInfoFactory]): BasicHighScoresG
 when defined(jStaticCheck):
     proc jStaticCheckBasicHighScoresGameInfoFactory() {.used.} =
         discard BasicHighScoresGameInfoFactory.getInstance()
+        discard BasicHighScoresGameInfoFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitBasicHighScoresGameInfoFactory*() =
         discard BasicHighScoresGameInfoFactory.SINGLETON
 
 

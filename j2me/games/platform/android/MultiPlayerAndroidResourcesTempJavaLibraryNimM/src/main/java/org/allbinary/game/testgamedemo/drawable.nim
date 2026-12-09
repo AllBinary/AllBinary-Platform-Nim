@@ -18,18 +18,32 @@ proc newdrawable*(): drawable
 
 var drawable_testgamedemo_iconValue: int32
 var drawable_testgamedemo_iconSet = false
+var drawable_testgamedemo_iconFailed = false
 proc testgamedemo_icon*(t: typedesc[drawable]): int32 =
     if not drawable_testgamedemo_iconSet:
         drawable_testgamedemo_iconSet = true
-        drawable_testgamedemo_iconValue = 0x7f020000
+        try:
+            drawable_testgamedemo_iconValue = 0x7f020000
+        except JException:
+            drawable_testgamedemo_iconFailed = true
+            raise
+    elif drawable_testgamedemo_iconFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class drawable")
     drawable_testgamedemo_iconValue
 
 var drawable_testgamedemo_wait_256_by_256Value: int32
 var drawable_testgamedemo_wait_256_by_256Set = false
+var drawable_testgamedemo_wait_256_by_256Failed = false
 proc testgamedemo_wait_256_by_256*(t: typedesc[drawable]): int32 =
     if not drawable_testgamedemo_wait_256_by_256Set:
         drawable_testgamedemo_wait_256_by_256Set = true
-        drawable_testgamedemo_wait_256_by_256Value = 0x7f020001
+        try:
+            drawable_testgamedemo_wait_256_by_256Value = 0x7f020001
+        except JException:
+            drawable_testgamedemo_wait_256_by_256Failed = true
+            raise
+    elif drawable_testgamedemo_wait_256_by_256Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class drawable")
     drawable_testgamedemo_wait_256_by_256Value
 
 

@@ -26,18 +26,32 @@ proc initUserEmailEventConfigurationData*(this: UserEmailEventConfigurationData)
 
 var UserEmailEventConfigurationData_NAMEValue: string
 var UserEmailEventConfigurationData_NAMESet = false
+var UserEmailEventConfigurationData_NAMEFailed = false
 proc NAME*(t: typedesc[UserEmailEventConfigurationData]): string =
     if not UserEmailEventConfigurationData_NAMESet:
         UserEmailEventConfigurationData_NAMESet = true
-        UserEmailEventConfigurationData_NAMEValue = "EMAIL_EVENT_CONFIGURATION_NAME"
+        try:
+            UserEmailEventConfigurationData_NAMEValue = "EMAIL_EVENT_CONFIGURATION_NAME"
+        except JException:
+            UserEmailEventConfigurationData_NAMEFailed = true
+            raise
+    elif UserEmailEventConfigurationData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserEmailEventConfigurationData")
     UserEmailEventConfigurationData_NAMEValue
 
 var UserEmailEventConfigurationData_LISTENER_CLASSPATHValue: string
 var UserEmailEventConfigurationData_LISTENER_CLASSPATHSet = false
+var UserEmailEventConfigurationData_LISTENER_CLASSPATHFailed = false
 proc LISTENER_CLASSPATH*(t: typedesc[UserEmailEventConfigurationData]): string =
     if not UserEmailEventConfigurationData_LISTENER_CLASSPATHSet:
         UserEmailEventConfigurationData_LISTENER_CLASSPATHSet = true
-        UserEmailEventConfigurationData_LISTENER_CLASSPATHValue = "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH"
+        try:
+            UserEmailEventConfigurationData_LISTENER_CLASSPATHValue = "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH"
+        except JException:
+            UserEmailEventConfigurationData_LISTENER_CLASSPATHFailed = true
+            raise
+    elif UserEmailEventConfigurationData_LISTENER_CLASSPATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserEmailEventConfigurationData")
     UserEmailEventConfigurationData_LISTENER_CLASSPATHValue
 
 

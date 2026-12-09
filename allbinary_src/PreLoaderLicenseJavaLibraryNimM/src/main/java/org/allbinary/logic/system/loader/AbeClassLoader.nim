@@ -69,10 +69,17 @@ export NoClassDefFoundErrorModule
 
 var AbeClassLoader_classesValue: Map
 var AbeClassLoader_classesSet = false
+var AbeClassLoader_classesFailed = false
 proc classes*(t: typedesc[AbeClassLoader]): Map =
     if not AbeClassLoader_classesSet:
         AbeClassLoader_classesSet = true
-        AbeClassLoader_classesValue = StdUtil.getInstance().createHashMap()
+        try:
+            AbeClassLoader_classesValue = StdUtil.getInstance().createHashMap()
+        except JException:
+            AbeClassLoader_classesFailed = true
+            raise
+    elif AbeClassLoader_classesFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbeClassLoader")
     AbeClassLoader_classesValue
 proc `classes=`*(t: typedesc[AbeClassLoader], value: Map) =
     AbeClassLoader_classesSet = true
@@ -228,6 +235,12 @@ method oldLoadClass*(this: AbeClassLoader, name: string, resolve: bool): string 
 
 when defined(jStaticCheck):
     proc jStaticCheckAbeClassLoader() {.used.} =
+        discard AbeClassLoader.classes
+        discard AbeClassLoader.PATH
+
+
+when defined(jClinits):
+    proc jclinitAbeClassLoader*() =
         discard AbeClassLoader.classes
         discard AbeClassLoader.PATH
 

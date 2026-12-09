@@ -27,10 +27,17 @@ proc getFrictionDenominator*(t: typedesc[FrictionData]): int32 {.discardable.}
 
 var FrictionData_FRICTION_DENOMINATORValue: int32
 var FrictionData_FRICTION_DENOMINATORSet = false
+var FrictionData_FRICTION_DENOMINATORFailed = false
 proc FRICTION_DENOMINATORPrivate*(t: typedesc[FrictionData]): int32 =
     if not FrictionData_FRICTION_DENOMINATORSet:
         FrictionData_FRICTION_DENOMINATORSet = true
-        FrictionData_FRICTION_DENOMINATORValue = 100
+        try:
+            FrictionData_FRICTION_DENOMINATORValue = 100
+        except JException:
+            FrictionData_FRICTION_DENOMINATORFailed = true
+            raise
+    elif FrictionData_FRICTION_DENOMINATORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FrictionData")
     FrictionData_FRICTION_DENOMINATORValue
 
 

@@ -63,90 +63,167 @@ method getGrid*(this: CanvasDom): Grid {.base, discardable.}
 
 var CanvasDom_FRAMEValue: string
 var CanvasDom_FRAMESet = false
+var CanvasDom_FRAMEFailed = false
 proc FRAME*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_FRAMESet:
         CanvasDom_FRAMESet = true
-        CanvasDom_FRAMEValue = "frame"
+        try:
+            CanvasDom_FRAMEValue = "frame"
+        except JException:
+            CanvasDom_FRAMEFailed = true
+            raise
+    elif CanvasDom_FRAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_FRAMEValue
 
 var CanvasDom_ROTATEValue: string
 var CanvasDom_ROTATESet = false
+var CanvasDom_ROTATEFailed = false
 proc ROTATE*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_ROTATESet:
         CanvasDom_ROTATESet = true
-        CanvasDom_ROTATEValue = "rotate"
+        try:
+            CanvasDom_ROTATEValue = "rotate"
+        except JException:
+            CanvasDom_ROTATEFailed = true
+            raise
+    elif CanvasDom_ROTATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_ROTATEValue
 
 var CanvasDom_SIZEValue: string
 var CanvasDom_SIZESet = false
+var CanvasDom_SIZEFailed = false
 proc SIZE*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_SIZESet:
         CanvasDom_SIZESet = true
-        CanvasDom_SIZEValue = "size"
+        try:
+            CanvasDom_SIZEValue = "size"
+        except JException:
+            CanvasDom_SIZEFailed = true
+            raise
+    elif CanvasDom_SIZEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_SIZEValue
 
 var CanvasDom_XValue: string
 var CanvasDom_XSet = false
+var CanvasDom_XFailed = false
 proc X*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_XSet:
         CanvasDom_XSet = true
-        CanvasDom_XValue = "X"
+        try:
+            CanvasDom_XValue = "X"
+        except JException:
+            CanvasDom_XFailed = true
+            raise
+    elif CanvasDom_XFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_XValue
 
 var CanvasDom_YValue: string
 var CanvasDom_YSet = false
+var CanvasDom_YFailed = false
 proc Y*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_YSet:
         CanvasDom_YSet = true
-        CanvasDom_YValue = "Y"
+        try:
+            CanvasDom_YValue = "Y"
+        except JException:
+            CanvasDom_YFailed = true
+            raise
+    elif CanvasDom_YFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_YValue
 
 var CanvasDom_ZOOMValue: string
 var CanvasDom_ZOOMSet = false
+var CanvasDom_ZOOMFailed = false
 proc ZOOM*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_ZOOMSet:
         CanvasDom_ZOOMSet = true
-        CanvasDom_ZOOMValue = "zoom"
+        try:
+            CanvasDom_ZOOMValue = "zoom"
+        except JException:
+            CanvasDom_ZOOMFailed = true
+            raise
+    elif CanvasDom_ZOOMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_ZOOMValue
 
 var CanvasDom_GRIDValue: string
 var CanvasDom_GRIDSet = false
+var CanvasDom_GRIDFailed = false
 proc GRID*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_GRIDSet:
         CanvasDom_GRIDSet = true
-        CanvasDom_GRIDValue = "grid"
+        try:
+            CanvasDom_GRIDValue = "grid"
+        except JException:
+            CanvasDom_GRIDFailed = true
+            raise
+    elif CanvasDom_GRIDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_GRIDValue
 
 var CanvasDom_ENABLEDValue: string
 var CanvasDom_ENABLEDSet = false
+var CanvasDom_ENABLEDFailed = false
 proc ENABLED*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_ENABLEDSet:
         CanvasDom_ENABLEDSet = true
-        CanvasDom_ENABLEDValue = "enabled"
+        try:
+            CanvasDom_ENABLEDValue = "enabled"
+        except JException:
+            CanvasDom_ENABLEDFailed = true
+            raise
+    elif CanvasDom_ENABLEDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_ENABLEDValue
 
 var CanvasDom_POSSIBLEValue: string
 var CanvasDom_POSSIBLESet = false
+var CanvasDom_POSSIBLEFailed = false
 proc POSSIBLE*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_POSSIBLESet:
         CanvasDom_POSSIBLESet = true
-        CanvasDom_POSSIBLEValue = "possible"
+        try:
+            CanvasDom_POSSIBLEValue = "possible"
+        except JException:
+            CanvasDom_POSSIBLEFailed = true
+            raise
+    elif CanvasDom_POSSIBLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_POSSIBLEValue
 
 var CanvasDom_GRAPHICITEMSValue: string
 var CanvasDom_GRAPHICITEMSSet = false
+var CanvasDom_GRAPHICITEMSFailed = false
 proc GRAPHICITEMS*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_GRAPHICITEMSSet:
         CanvasDom_GRAPHICITEMSSet = true
-        CanvasDom_GRAPHICITEMSValue = "graphicItems"
+        try:
+            CanvasDom_GRAPHICITEMSValue = "graphicItems"
+        except JException:
+            CanvasDom_GRAPHICITEMSFailed = true
+            raise
+    elif CanvasDom_GRAPHICITEMSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_GRAPHICITEMSValue
 
 var CanvasDom_REAL_SIZEValue: string
 var CanvasDom_REAL_SIZESet = false
+var CanvasDom_REAL_SIZEFailed = false
 proc REAL_SIZE*(t: typedesc[CanvasDom]): string =
     if not CanvasDom_REAL_SIZESet:
         CanvasDom_REAL_SIZESet = true
-        CanvasDom_REAL_SIZEValue = "realSize"
+        try:
+            CanvasDom_REAL_SIZEValue = "realSize"
+        except JException:
+            CanvasDom_REAL_SIZEFailed = true
+            raise
+    elif CanvasDom_REAL_SIZEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasDom")
     CanvasDom_REAL_SIZEValue
 
 import org/allbinary/animation/vector/VectorCenterGenerator as VectorCenterGeneratorModule

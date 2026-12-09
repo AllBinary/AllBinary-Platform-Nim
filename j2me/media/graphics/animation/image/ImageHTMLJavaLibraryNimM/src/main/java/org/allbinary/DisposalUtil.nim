@@ -30,10 +30,17 @@ method dispose*(this: DisposalUtil, resource: Resource) {.base.}
 
 var DisposalUtil_instanceValue: DisposalUtil
 var DisposalUtil_instanceSet = false
+var DisposalUtil_instanceFailed = false
 proc instance*(t: typedesc[DisposalUtil]): DisposalUtil =
     if not DisposalUtil_instanceSet:
         DisposalUtil_instanceSet = true
-        DisposalUtil_instanceValue = newDisposalUtil()
+        try:
+            DisposalUtil_instanceValue = newDisposalUtil()
+        except JException:
+            DisposalUtil_instanceFailed = true
+            raise
+    elif DisposalUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisposalUtil")
     DisposalUtil_instanceValue
 
 
@@ -54,6 +61,11 @@ method dispose*(this: DisposalUtil, resource: Resource) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckDisposalUtil() {.used.} =
         discard DisposalUtil.getInstance()
+        discard DisposalUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDisposalUtil*() =
         discard DisposalUtil.instance
 
 

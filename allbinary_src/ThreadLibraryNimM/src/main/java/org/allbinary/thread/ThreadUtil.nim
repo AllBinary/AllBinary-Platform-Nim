@@ -35,10 +35,17 @@ method join*(this: ThreadUtil, thread: JThread) {.base.}
 
 var ThreadUtil_instanceValue: ThreadUtil
 var ThreadUtil_instanceSet = false
+var ThreadUtil_instanceFailed = false
 proc instance*(t: typedesc[ThreadUtil]): ThreadUtil =
     if not ThreadUtil_instanceSet:
         ThreadUtil_instanceSet = true
-        ThreadUtil_instanceValue = newThreadUtil()
+        try:
+            ThreadUtil_instanceValue = newThreadUtil()
+        except JException:
+            ThreadUtil_instanceFailed = true
+            raise
+    elif ThreadUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadUtil")
     ThreadUtil_instanceValue
 
 
@@ -72,6 +79,11 @@ method join*(this: ThreadUtil, thread: JThread) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckThreadUtil() {.used.} =
         discard ThreadUtil.getInstance()
+        discard ThreadUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitThreadUtil*() =
         discard ThreadUtil.instance
 
 

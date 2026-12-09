@@ -55,10 +55,17 @@ export StringValidationUtilModule
 
 var PathUtil_instanceValue: PathUtil
 var PathUtil_instanceSet = false
+var PathUtil_instanceFailed = false
 proc instance*(t: typedesc[PathUtil]): PathUtil =
     if not PathUtil_instanceSet:
         PathUtil_instanceSet = true
-        PathUtil_instanceValue = newPathUtil()
+        try:
+            PathUtil_instanceValue = newPathUtil()
+        except JException:
+            PathUtil_instanceFailed = true
+            raise
+    elif PathUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathUtil")
     PathUtil_instanceValue
 
 
@@ -155,6 +162,11 @@ method removeNameFromPath*(this: PathUtil, path: string): AbPath {.base, discard
 when defined(jStaticCheck):
     proc jStaticCheckPathUtil() {.used.} =
         discard PathUtil.getInstance()
+        discard PathUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPathUtil*() =
         discard PathUtil.instance
 
 

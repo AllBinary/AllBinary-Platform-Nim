@@ -43,10 +43,17 @@ proc getInstance*(t: typedesc[GameInputStrings]): GameInputStrings {.discardable
 
 var GameInputStrings_instanceValue: GameInputStrings
 var GameInputStrings_instanceSet = false
+var GameInputStrings_instanceFailed = false
 proc instance*(t: typedesc[GameInputStrings]): GameInputStrings =
     if not GameInputStrings_instanceSet:
         GameInputStrings_instanceSet = true
-        GameInputStrings_instanceValue = newGameInputStrings()
+        try:
+            GameInputStrings_instanceValue = newGameInputStrings()
+        except JException:
+            GameInputStrings_instanceFailed = true
+            raise
+    elif GameInputStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputStrings")
     GameInputStrings_instanceValue
 
 
@@ -83,6 +90,11 @@ proc getInstance*(t: typedesc[GameInputStrings]): GameInputStrings {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckGameInputStrings() {.used.} =
         discard GameInputStrings.getInstance()
+        discard GameInputStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInputStrings*() =
         discard GameInputStrings.instance
 
 

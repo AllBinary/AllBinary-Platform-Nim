@@ -29,10 +29,17 @@ proc getZeroArray*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] {.disc
 
 var PartInterfaceUtil_SINGLETONValue: JArray[PartInterface]
 var PartInterfaceUtil_SINGLETONSet = false
+var PartInterfaceUtil_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] =
     if not PartInterfaceUtil_SINGLETONSet:
         PartInterfaceUtil_SINGLETONSet = true
-        PartInterfaceUtil_SINGLETONValue = newJArray[PartInterface](0, default(PartInterface))
+        try:
+            PartInterfaceUtil_SINGLETONValue = newJArray[PartInterface](0, default(PartInterface))
+        except JException:
+            PartInterfaceUtil_SINGLETONFailed = true
+            raise
+    elif PartInterfaceUtil_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PartInterfaceUtil")
     PartInterfaceUtil_SINGLETONValue
 
 
@@ -49,6 +56,11 @@ proc getZeroArray*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] {.disc
 when defined(jStaticCheck):
     proc jStaticCheckPartInterfaceUtil() {.used.} =
         discard PartInterfaceUtil.getZeroArray()
+        discard PartInterfaceUtil.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPartInterfaceUtil*() =
         discard PartInterfaceUtil.SINGLETON
 
 

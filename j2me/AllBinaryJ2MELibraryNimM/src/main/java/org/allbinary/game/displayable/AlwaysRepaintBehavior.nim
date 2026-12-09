@@ -44,10 +44,17 @@ export RepaintRunnableModule
 
 var AlwaysRepaintBehavior_instanceCValue: AlwaysRepaintBehavior
 var AlwaysRepaintBehavior_instanceCSet = false
+var AlwaysRepaintBehavior_instanceCFailed = false
 proc instanceC*(t: typedesc[AlwaysRepaintBehavior]): AlwaysRepaintBehavior =
     if not AlwaysRepaintBehavior_instanceCSet:
         AlwaysRepaintBehavior_instanceCSet = true
-        AlwaysRepaintBehavior_instanceCValue = newAlwaysRepaintBehavior()
+        try:
+            AlwaysRepaintBehavior_instanceCValue = newAlwaysRepaintBehavior()
+        except JException:
+            AlwaysRepaintBehavior_instanceCFailed = true
+            raise
+    elif AlwaysRepaintBehavior_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AlwaysRepaintBehavior")
     AlwaysRepaintBehavior_instanceCValue
 
 
@@ -83,6 +90,11 @@ method onChangeRepaint*(this: AlwaysRepaintBehavior, canvas: Canvas) =
 when defined(jStaticCheck):
     proc jStaticCheckAlwaysRepaintBehavior() {.used.} =
         discard AlwaysRepaintBehavior.getInstance()
+        discard AlwaysRepaintBehavior.instanceC
+
+
+when defined(jClinits):
+    proc jclinitAlwaysRepaintBehavior*() =
         discard AlwaysRepaintBehavior.instanceC
 
 

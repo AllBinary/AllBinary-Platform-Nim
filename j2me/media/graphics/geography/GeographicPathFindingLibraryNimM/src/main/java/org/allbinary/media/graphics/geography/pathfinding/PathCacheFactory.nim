@@ -45,10 +45,17 @@ export StdUtilModule
 
 var PathCacheFactory_pathFactoryValue: PathCacheFactory
 var PathCacheFactory_pathFactorySet = false
+var PathCacheFactory_pathFactoryFailed = false
 proc pathFactory*(t: typedesc[PathCacheFactory]): PathCacheFactory =
     if not PathCacheFactory_pathFactorySet:
         PathCacheFactory_pathFactorySet = true
-        PathCacheFactory_pathFactoryValue = newPathCacheFactory()
+        try:
+            PathCacheFactory_pathFactoryValue = newPathCacheFactory()
+        except JException:
+            PathCacheFactory_pathFactoryFailed = true
+            raise
+    elif PathCacheFactory_pathFactoryFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathCacheFactory")
     PathCacheFactory_pathFactoryValue
 proc `pathFactory=`*(t: typedesc[PathCacheFactory], value: PathCacheFactory) =
     PathCacheFactory_pathFactorySet = true
@@ -95,6 +102,11 @@ method getOrCreate*(this: PathCacheFactory, pathIdInteger: int32): BasicArrayLis
 when defined(jStaticCheck):
     proc jStaticCheckPathCacheFactory() {.used.} =
         discard PathCacheFactory.getInstance()
+        discard PathCacheFactory.pathFactory
+
+
+when defined(jClinits):
+    proc jclinitPathCacheFactory*() =
         discard PathCacheFactory.pathFactory
 
 

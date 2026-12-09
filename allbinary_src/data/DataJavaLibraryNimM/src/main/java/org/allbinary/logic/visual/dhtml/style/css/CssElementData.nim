@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[CssElementData]): CssElementData {.discardable.}
 
 var CssElementData_instanceValue: CssElementData
 var CssElementData_instanceSet = false
+var CssElementData_instanceFailed = false
 proc instance*(t: typedesc[CssElementData]): CssElementData =
     if not CssElementData_instanceSet:
         CssElementData_instanceSet = true
-        CssElementData_instanceValue = newCssElementData()
+        try:
+            CssElementData_instanceValue = newCssElementData()
+        except JException:
+            CssElementData_instanceFailed = true
+            raise
+    elif CssElementData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CssElementData")
     CssElementData_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newCssElementData*(): CssElementData =
 when defined(jStaticCheck):
     proc jStaticCheckCssElementData() {.used.} =
         discard CssElementData.getInstance()
+        discard CssElementData.instance
+
+
+when defined(jClinits):
+    proc jclinitCssElementData*() =
         discard CssElementData.instance
 
 

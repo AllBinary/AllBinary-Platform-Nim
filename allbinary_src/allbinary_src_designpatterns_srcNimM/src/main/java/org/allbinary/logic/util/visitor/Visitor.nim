@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[Visitor]): Visitor {.discardable.}
 
 var Visitor_instanceValue: Visitor
 var Visitor_instanceSet = false
+var Visitor_instanceFailed = false
 proc instance*(t: typedesc[Visitor]): Visitor =
     if not Visitor_instanceSet:
         Visitor_instanceSet = true
-        Visitor_instanceValue = newVisitor()
+        try:
+            Visitor_instanceValue = newVisitor()
+        except JException:
+            Visitor_instanceFailed = true
+            raise
+    elif Visitor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Visitor")
     Visitor_instanceValue
 
 
@@ -61,6 +68,11 @@ proc getInstance*(t: typedesc[Visitor]): Visitor {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckVisitor() {.used.} =
         discard Visitor.getInstance()
+        discard Visitor.instance
+
+
+when defined(jClinits):
+    proc jclinitVisitor*() =
         discard Visitor.instance
 
 

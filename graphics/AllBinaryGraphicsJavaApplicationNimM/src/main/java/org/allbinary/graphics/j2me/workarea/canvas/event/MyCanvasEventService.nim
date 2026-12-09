@@ -35,10 +35,17 @@ proc fire*(t: typedesc[MyCanvasEventService], evt: MyCanvasEvent)
 
 var MyCanvasEventService_DELETEValue: string
 var MyCanvasEventService_DELETESet = false
+var MyCanvasEventService_DELETEFailed = false
 proc DELETE*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_DELETESet:
         MyCanvasEventService_DELETESet = true
-        MyCanvasEventService_DELETEValue = "delete"
+        try:
+            MyCanvasEventService_DELETEValue = "delete"
+        except JException:
+            MyCanvasEventService_DELETEFailed = true
+            raise
+    elif MyCanvasEventService_DELETEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_DELETEValue
 proc `DELETE=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_DELETESet = true
@@ -46,10 +53,17 @@ proc `DELETE=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_DUPLICATEValue: string
 var MyCanvasEventService_DUPLICATESet = false
+var MyCanvasEventService_DUPLICATEFailed = false
 proc DUPLICATE*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_DUPLICATESet:
         MyCanvasEventService_DUPLICATESet = true
-        MyCanvasEventService_DUPLICATEValue = "duplicate"
+        try:
+            MyCanvasEventService_DUPLICATEValue = "duplicate"
+        except JException:
+            MyCanvasEventService_DUPLICATEFailed = true
+            raise
+    elif MyCanvasEventService_DUPLICATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_DUPLICATEValue
 proc `DUPLICATE=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_DUPLICATESet = true
@@ -57,10 +71,17 @@ proc `DUPLICATE=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_SELECTValue: string
 var MyCanvasEventService_SELECTSet = false
+var MyCanvasEventService_SELECTFailed = false
 proc SELECT*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_SELECTSet:
         MyCanvasEventService_SELECTSet = true
-        MyCanvasEventService_SELECTValue = "select"
+        try:
+            MyCanvasEventService_SELECTValue = "select"
+        except JException:
+            MyCanvasEventService_SELECTFailed = true
+            raise
+    elif MyCanvasEventService_SELECTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_SELECTValue
 proc `SELECT=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_SELECTSet = true
@@ -68,10 +89,17 @@ proc `SELECT=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_ROTATEValue: string
 var MyCanvasEventService_ROTATESet = false
+var MyCanvasEventService_ROTATEFailed = false
 proc ROTATE*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_ROTATESet:
         MyCanvasEventService_ROTATESet = true
-        MyCanvasEventService_ROTATEValue = "rotate"
+        try:
+            MyCanvasEventService_ROTATEValue = "rotate"
+        except JException:
+            MyCanvasEventService_ROTATEFailed = true
+            raise
+    elif MyCanvasEventService_ROTATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_ROTATEValue
 proc `ROTATE=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_ROTATESet = true
@@ -79,10 +107,17 @@ proc `ROTATE=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_EXPLODEValue: string
 var MyCanvasEventService_EXPLODESet = false
+var MyCanvasEventService_EXPLODEFailed = false
 proc EXPLODE*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_EXPLODESet:
         MyCanvasEventService_EXPLODESet = true
-        MyCanvasEventService_EXPLODEValue = "explode"
+        try:
+            MyCanvasEventService_EXPLODEValue = "explode"
+        except JException:
+            MyCanvasEventService_EXPLODEFailed = true
+            raise
+    elif MyCanvasEventService_EXPLODEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_EXPLODEValue
 proc `EXPLODE=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_EXPLODESet = true
@@ -90,10 +125,17 @@ proc `EXPLODE=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_AUTOEXPLODEValue: string
 var MyCanvasEventService_AUTOEXPLODESet = false
+var MyCanvasEventService_AUTOEXPLODEFailed = false
 proc AUTOEXPLODE*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_AUTOEXPLODESet:
         MyCanvasEventService_AUTOEXPLODESet = true
-        MyCanvasEventService_AUTOEXPLODEValue = "autoExplode"
+        try:
+            MyCanvasEventService_AUTOEXPLODEValue = "autoExplode"
+        except JException:
+            MyCanvasEventService_AUTOEXPLODEFailed = true
+            raise
+    elif MyCanvasEventService_AUTOEXPLODEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_AUTOEXPLODEValue
 proc `AUTOEXPLODE=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_AUTOEXPLODESet = true
@@ -101,10 +143,17 @@ proc `AUTOEXPLODE=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_CENTERValue: string
 var MyCanvasEventService_CENTERSet = false
+var MyCanvasEventService_CENTERFailed = false
 proc CENTER*(t: typedesc[MyCanvasEventService]): string =
     if not MyCanvasEventService_CENTERSet:
         MyCanvasEventService_CENTERSet = true
-        MyCanvasEventService_CENTERValue = "center"
+        try:
+            MyCanvasEventService_CENTERValue = "center"
+        except JException:
+            MyCanvasEventService_CENTERFailed = true
+            raise
+    elif MyCanvasEventService_CENTERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_CENTERValue
 proc `CENTER=`*(t: typedesc[MyCanvasEventService], value: string) =
     MyCanvasEventService_CENTERSet = true
@@ -113,10 +162,17 @@ proc `CENTER=`*(t: typedesc[MyCanvasEventService], value: string) =
 
 var MyCanvasEventService_listenerListValue: EventListenerList
 var MyCanvasEventService_listenerListSet = false
+var MyCanvasEventService_listenerListFailed = false
 proc listenerList*(t: typedesc[MyCanvasEventService]): EventListenerList =
     if not MyCanvasEventService_listenerListSet:
         MyCanvasEventService_listenerListSet = true
-        MyCanvasEventService_listenerListValue = newEventListenerList()
+        try:
+            MyCanvasEventService_listenerListValue = newEventListenerList()
+        except JException:
+            MyCanvasEventService_listenerListFailed = true
+            raise
+    elif MyCanvasEventService_listenerListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyCanvasEventService")
     MyCanvasEventService_listenerListValue
 proc `listenerList=`*(t: typedesc[MyCanvasEventService], value: EventListenerList) =
     MyCanvasEventService_listenerListSet = true
@@ -170,6 +226,11 @@ when defined(jStaticCheck):
         MyCanvasEventService.addListener(default(MyCanvasEventListener))
         MyCanvasEventService.removeListener(default(MyCanvasEventListener))
         MyCanvasEventService.fire(default(MyCanvasEvent))
+        discard MyCanvasEventService.listenerList
+
+
+when defined(jClinits):
+    proc jclinitMyCanvasEventService*() =
         discard MyCanvasEventService.listenerList
 
 

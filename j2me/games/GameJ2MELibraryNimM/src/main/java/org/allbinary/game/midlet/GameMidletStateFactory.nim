@@ -30,10 +30,17 @@ export CommonLabelsModule
 
 var GameMidletStateFactory_INSTANCEValue: GameMidletStateFactory
 var GameMidletStateFactory_INSTANCESet = false
+var GameMidletStateFactory_INSTANCEFailed = false
 proc INSTANCE*(t: typedesc[GameMidletStateFactory]): GameMidletStateFactory =
     if not GameMidletStateFactory_INSTANCESet:
         GameMidletStateFactory_INSTANCESet = true
-        GameMidletStateFactory_INSTANCEValue = newGameMidletStateFactory()
+        try:
+            GameMidletStateFactory_INSTANCEValue = newGameMidletStateFactory()
+        except JException:
+            GameMidletStateFactory_INSTANCEFailed = true
+            raise
+    elif GameMidletStateFactory_INSTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameMidletStateFactory")
     GameMidletStateFactory_INSTANCEValue
 
 
@@ -64,6 +71,11 @@ method setCurrentGameState*(this: GameMidletStateFactory, currentGameState: Game
 when defined(jStaticCheck):
     proc jStaticCheckGameMidletStateFactory() {.used.} =
         discard GameMidletStateFactory.getInstance()
+        discard GameMidletStateFactory.INSTANCE
+
+
+when defined(jClinits):
+    proc jclinitGameMidletStateFactory*() =
         discard GameMidletStateFactory.INSTANCE
 
 

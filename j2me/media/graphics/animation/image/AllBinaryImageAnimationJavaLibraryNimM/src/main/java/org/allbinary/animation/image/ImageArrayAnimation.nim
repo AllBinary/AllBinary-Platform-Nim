@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/IndexedAnimation as IndexedAnimationModule
@@ -30,13 +30,13 @@ export CircularIndexUtilModule
 
 type
     ImageArrayAnimation* = ref object of IndexedAnimation
-        imageArray*: JArray[Image]
+        imageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
         totalFrames*: int32
         circularIndexUtil*: CircularIndexUtil
         anchor*: int32
 
-proc newImageArrayAnimation*(imageArray: JArray[Image], animationBehavior: AnimationBehavior): ImageArrayAnimation
-proc initImageArrayAnimation*(this: ImageArrayAnimation, imageArray: JArray[Image], animationBehavior: AnimationBehavior)
+proc newImageArrayAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArrayAnimation
+proc initImageArrayAnimation*(this: ImageArrayAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior)
 method getAnimationSize*(this: ImageArrayAnimation): int32 {.discardable.}
 method nextFrame*(this: ImageArrayAnimation)
 method previousFrame*(this: ImageArrayAnimation)
@@ -45,9 +45,9 @@ method getFrame*(this: ImageArrayAnimation): int32 {.discardable.}
 method getSize*(this: ImageArrayAnimation): int32 {.discardable.}
 method setSequence*(this: ImageArrayAnimation, sequence: JArray[int32])
 method getSequence*(this: ImageArrayAnimation): JArray[int32] {.discardable.}
-method getImage*(this: ImageArrayAnimation, index: int32): Image {.base, discardable.}
-method getImageArray*(this: ImageArrayAnimation): JArray[Image] {.base, discardable.}
-method setImageArray*(this: ImageArrayAnimation, imageArray: JArray[Image]) {.base.}
+method getImage*(this: ImageArrayAnimation, index: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method getImageArray*(this: ImageArrayAnimation): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.}
+method setImageArray*(this: ImageArrayAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.}
 method paintXY*(this: ImageArrayAnimation, graphics: Graphics, x: int32, y: int32)
 
 import javax/microedition/lcdui/NullImage as NullImageModule
@@ -66,12 +66,12 @@ proc initFieldsImageArrayAnimation(this: ImageArrayAnimation) =
     this.anchor = Anchor.TOP_LEFT
     discard
 
-proc initImageArrayAnimation*(this: ImageArrayAnimation, imageArray: JArray[Image], animationBehavior: AnimationBehavior) =
+proc initImageArrayAnimation*(this: ImageArrayAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior) =
         initIndexedAnimation(this, animationBehavior)
         this.initFieldsImageArrayAnimation()
         this.setImageArray(imageArray)
 
-proc newImageArrayAnimation*(imageArray: JArray[Image], animationBehavior: AnimationBehavior): ImageArrayAnimation =
+proc newImageArrayAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArrayAnimation =
     result = ImageArrayAnimation()
     initImageArrayAnimation(result, imageArray, animationBehavior)
 
@@ -99,13 +99,13 @@ method setSequence*(this: ImageArrayAnimation, sequence: JArray[int32]) =
 method getSequence*(this: ImageArrayAnimation): JArray[int32] {.discardable.} =
         return PrimitiveIntUtil.getArrayInstance()
 
-method getImage*(this: ImageArrayAnimation, index: int32): Image {.base, discardable.} =
+method getImage*(this: ImageArrayAnimation, index: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.imageArray[index]
 
-method getImageArray*(this: ImageArrayAnimation): JArray[Image] {.base, discardable.} =
+method getImageArray*(this: ImageArrayAnimation): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =
         return this.imageArray
 
-method setImageArray*(this: ImageArrayAnimation, imageArray: JArray[Image]) {.base.} =
+method setImageArray*(this: ImageArrayAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.} =
         this.imageArray = imageArray
         this.totalFrames = imageArray.length
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames)
@@ -114,5 +114,5 @@ method paintXY*(this: ImageArrayAnimation, graphics: Graphics, x: int32, y: int3
         graphics.drawImage(this.imageArray[this.circularIndexUtil.getIndex()], x, y, this.anchor)
 
 when declared(newImageArrayAnimationHook2):
-    newImageArrayAnimationHook2 = proc (imageArray: JArray[Image], animationBehavior: AnimationBehavior): IndexedAnimation = newImageArrayAnimation(imageArray, animationBehavior)
+    newImageArrayAnimationHook2 = proc (imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): IndexedAnimation = newImageArrayAnimation(imageArray, animationBehavior)
 

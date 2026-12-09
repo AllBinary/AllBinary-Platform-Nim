@@ -48,10 +48,17 @@ export WindowsOSModule
 
 var WindowsOperatingSystemFactory_instanceValue: WindowsOperatingSystemFactory
 var WindowsOperatingSystemFactory_instanceSet = false
+var WindowsOperatingSystemFactory_instanceFailed = false
 proc instance*(t: typedesc[WindowsOperatingSystemFactory]): WindowsOperatingSystemFactory =
     if not WindowsOperatingSystemFactory_instanceSet:
         WindowsOperatingSystemFactory_instanceSet = true
-        WindowsOperatingSystemFactory_instanceValue = newWindowsOperatingSystemFactory()
+        try:
+            WindowsOperatingSystemFactory_instanceValue = newWindowsOperatingSystemFactory()
+        except JException:
+            WindowsOperatingSystemFactory_instanceFailed = true
+            raise
+    elif WindowsOperatingSystemFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WindowsOperatingSystemFactory")
     WindowsOperatingSystemFactory_instanceValue
 
 
@@ -111,6 +118,11 @@ method getOperatingSystemInstance*(this: WindowsOperatingSystemFactory): Generic
 when defined(jStaticCheck):
     proc jStaticCheckWindowsOperatingSystemFactory() {.used.} =
         discard WindowsOperatingSystemFactory.getInstance()
+        discard WindowsOperatingSystemFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitWindowsOperatingSystemFactory*() =
         discard WindowsOperatingSystemFactory.instance
 
 

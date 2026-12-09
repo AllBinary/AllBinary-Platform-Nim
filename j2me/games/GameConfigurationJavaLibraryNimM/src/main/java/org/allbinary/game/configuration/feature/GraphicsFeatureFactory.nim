@@ -41,10 +41,17 @@ export StringUtilModule
 
 var GraphicsFeatureFactory_instanceValue: GraphicsFeatureFactory
 var GraphicsFeatureFactory_instanceSet = false
+var GraphicsFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[GraphicsFeatureFactory]): GraphicsFeatureFactory =
     if not GraphicsFeatureFactory_instanceSet:
         GraphicsFeatureFactory_instanceSet = true
-        GraphicsFeatureFactory_instanceValue = newGraphicsFeatureFactory()
+        try:
+            GraphicsFeatureFactory_instanceValue = newGraphicsFeatureFactory()
+        except JException:
+            GraphicsFeatureFactory_instanceFailed = true
+            raise
+    elif GraphicsFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GraphicsFeatureFactory")
     GraphicsFeatureFactory_instanceValue
 
 
@@ -75,6 +82,11 @@ proc newGraphicsFeatureFactory*(): GraphicsFeatureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckGraphicsFeatureFactory() {.used.} =
         discard GraphicsFeatureFactory.getInstance()
+        discard GraphicsFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGraphicsFeatureFactory*() =
         discard GraphicsFeatureFactory.instance
 
 

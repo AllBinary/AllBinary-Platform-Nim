@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil {.discardable.}
 
 var ImageJ2SEUtil_instanceValue: ImageJ2SEUtil
 var ImageJ2SEUtil_instanceSet = false
+var ImageJ2SEUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil =
     if not ImageJ2SEUtil_instanceSet:
         ImageJ2SEUtil_instanceSet = true
-        ImageJ2SEUtil_instanceValue = newImageJ2SEUtil()
+        try:
+            ImageJ2SEUtil_instanceValue = newImageJ2SEUtil()
+        except JException:
+            ImageJ2SEUtil_instanceFailed = true
+            raise
+    elif ImageJ2SEUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageJ2SEUtil")
     ImageJ2SEUtil_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageJ2SEUtil() {.used.} =
         discard ImageJ2SEUtil.getInstance()
+        discard ImageJ2SEUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageJ2SEUtil*() =
         discard ImageJ2SEUtil.instance
 
 

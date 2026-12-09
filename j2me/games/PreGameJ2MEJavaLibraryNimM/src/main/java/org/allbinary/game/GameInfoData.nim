@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[GameInfoData]): GameInfoData {.discardable.}
 
 var GameInfoData_instanceValue: GameInfoData
 var GameInfoData_instanceSet = false
+var GameInfoData_instanceFailed = false
 proc instance*(t: typedesc[GameInfoData]): GameInfoData =
     if not GameInfoData_instanceSet:
         GameInfoData_instanceSet = true
-        GameInfoData_instanceValue = newGameInfoData()
+        try:
+            GameInfoData_instanceValue = newGameInfoData()
+        except JException:
+            GameInfoData_instanceFailed = true
+            raise
+    elif GameInfoData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInfoData")
     GameInfoData_instanceValue
 
 
@@ -65,6 +72,11 @@ proc newGameInfoData*(): GameInfoData =
 when defined(jStaticCheck):
     proc jStaticCheckGameInfoData() {.used.} =
         discard GameInfoData.getInstance()
+        discard GameInfoData.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInfoData*() =
         discard GameInfoData.instance
 
 

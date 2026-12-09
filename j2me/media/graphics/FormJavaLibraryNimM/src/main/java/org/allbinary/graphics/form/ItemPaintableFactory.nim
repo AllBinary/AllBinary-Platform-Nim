@@ -32,10 +32,17 @@ method getInstanceItemPaintable*(this: ItemPaintableFactory, paintableForm: Pain
 
 var ItemPaintableFactory_instanceValue: ItemPaintableFactory
 var ItemPaintableFactory_instanceSet = false
+var ItemPaintableFactory_instanceFailed = false
 proc instance*(t: typedesc[ItemPaintableFactory]): ItemPaintableFactory =
     if not ItemPaintableFactory_instanceSet:
         ItemPaintableFactory_instanceSet = true
-        ItemPaintableFactory_instanceValue = newItemPaintableFactory()
+        try:
+            ItemPaintableFactory_instanceValue = newItemPaintableFactory()
+        except JException:
+            ItemPaintableFactory_instanceFailed = true
+            raise
+    elif ItemPaintableFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ItemPaintableFactory")
     ItemPaintableFactory_instanceValue
 
 
@@ -55,6 +62,11 @@ method getInstanceItemPaintable*(this: ItemPaintableFactory, paintableForm: Pain
 when defined(jStaticCheck):
     proc jStaticCheckItemPaintableFactory() {.used.} =
         discard ItemPaintableFactory.getInstance()
+        discard ItemPaintableFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitItemPaintableFactory*() =
         discard ItemPaintableFactory.instance
 
 

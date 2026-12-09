@@ -44,10 +44,17 @@ export BasicArrayListDModule
 
 var GameConfigurationSingleton_SINGLETONValue: GameConfigurationSingleton
 var GameConfigurationSingleton_SINGLETONSet = false
+var GameConfigurationSingleton_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[GameConfigurationSingleton]): GameConfigurationSingleton =
     if not GameConfigurationSingleton_SINGLETONSet:
         GameConfigurationSingleton_SINGLETONSet = true
-        GameConfigurationSingleton_SINGLETONValue = newGameConfigurationSingleton()
+        try:
+            GameConfigurationSingleton_SINGLETONValue = newGameConfigurationSingleton()
+        except JException:
+            GameConfigurationSingleton_SINGLETONFailed = true
+            raise
+    elif GameConfigurationSingleton_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameConfigurationSingleton")
     GameConfigurationSingleton_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[GameConfigurationSingleton], value: GameConfigurationSingleton) =
     GameConfigurationSingleton_SINGLETONSet = true
@@ -87,6 +94,11 @@ method getHashtable*(this: GameConfigurationSingleton): ABHashtable {.base, disc
 when defined(jStaticCheck):
     proc jStaticCheckGameConfigurationSingleton() {.used.} =
         discard GameConfigurationSingleton.getInstance()
+        discard GameConfigurationSingleton.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitGameConfigurationSingleton*() =
         discard GameConfigurationSingleton.SINGLETON
 
 

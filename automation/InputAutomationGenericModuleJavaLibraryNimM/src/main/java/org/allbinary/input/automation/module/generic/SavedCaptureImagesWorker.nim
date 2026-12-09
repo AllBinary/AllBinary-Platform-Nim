@@ -151,6 +151,11 @@ when defined(jStaticCheck):
         discard SavedCaptureImagesWorker.index
 
 
+when defined(jClinits):
+    proc jclinitSavedCaptureImagesWorker*() =
+        discard SavedCaptureImagesWorker.index
+
+
 when declared(newSavedCaptureImagesWorkerHook1):
     newSavedCaptureImagesWorkerHook1 = proc (savedCaptureGenericProfileDataWorkerType: SavedCaptureGenericProfileDataWorkerType): BasicEventHandler = newSavedCaptureImagesWorker(savedCaptureGenericProfileDataWorkerType)
 

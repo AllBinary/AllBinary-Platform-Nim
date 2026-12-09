@@ -28,10 +28,17 @@ proc newNoShakeAnimationListener*(): NoShakeAnimationListener
 
 var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue: ShakeAnimationListener
 var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticSet = false
+var NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticFailed = false
 proc NO_SHAKE_ANIMATION_LISTENERStatic*(t: typedesc[NoShakeAnimationListener]): ShakeAnimationListener =
     if not NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticSet:
         NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticSet = true
-        NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue = newNoShakeAnimationListener()
+        try:
+            NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue = newNoShakeAnimationListener()
+        except JException:
+            NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticFailed = true
+            raise
+    elif NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoShakeAnimationListener")
     NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENERStaticValue
 
 
@@ -44,6 +51,11 @@ proc newNoShakeAnimationListener*(): NoShakeAnimationListener =
 
 when defined(jStaticCheck):
     proc jStaticCheckNoShakeAnimationListener() {.used.} =
+        discard NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENERStatic
+
+
+when defined(jClinits):
+    proc jclinitNoShakeAnimationListener*() =
         discard NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENERStatic
 
 

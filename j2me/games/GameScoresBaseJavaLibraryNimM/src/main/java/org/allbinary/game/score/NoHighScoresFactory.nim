@@ -46,10 +46,17 @@ export HighScoresHelperBaseModule
 
 var NoHighScoresFactory_instanceValue: NoHighScoresFactory
 var NoHighScoresFactory_instanceSet = false
+var NoHighScoresFactory_instanceFailed = false
 proc instance*(t: typedesc[NoHighScoresFactory]): NoHighScoresFactory =
     if not NoHighScoresFactory_instanceSet:
         NoHighScoresFactory_instanceSet = true
-        NoHighScoresFactory_instanceValue = newNoHighScoresFactory()
+        try:
+            NoHighScoresFactory_instanceValue = newNoHighScoresFactory()
+        except JException:
+            NoHighScoresFactory_instanceFailed = true
+            raise
+    elif NoHighScoresFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoHighScoresFactory")
     NoHighScoresFactory_instanceValue
 
 
@@ -81,6 +88,11 @@ method createHighScoresHelper*(this: NoHighScoresFactory): HighScoresHelperBaseI
 when defined(jStaticCheck):
     proc jStaticCheckNoHighScoresFactory() {.used.} =
         discard NoHighScoresFactory.getInstance()
+        discard NoHighScoresFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitNoHighScoresFactory*() =
         discard NoHighScoresFactory.instance
 
 

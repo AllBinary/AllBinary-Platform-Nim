@@ -40,10 +40,17 @@ export GameStatisticsFactoryModule
 
 var SpecialMessageUtil_SINGLETONValue: SpecialMessageUtil
 var SpecialMessageUtil_SINGLETONSet = false
+var SpecialMessageUtil_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[SpecialMessageUtil]): SpecialMessageUtil =
     if not SpecialMessageUtil_SINGLETONSet:
         SpecialMessageUtil_SINGLETONSet = true
-        SpecialMessageUtil_SINGLETONValue = newSpecialMessageUtil()
+        try:
+            SpecialMessageUtil_SINGLETONValue = newSpecialMessageUtil()
+        except JException:
+            SpecialMessageUtil_SINGLETONFailed = true
+            raise
+    elif SpecialMessageUtil_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpecialMessageUtil")
     SpecialMessageUtil_SINGLETONValue
 
 
@@ -74,6 +81,11 @@ method get*(this: SpecialMessageUtil): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckSpecialMessageUtil() {.used.} =
         discard SpecialMessageUtil.getInstance()
+        discard SpecialMessageUtil.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitSpecialMessageUtil*() =
         discard SpecialMessageUtil.SINGLETON
 
 

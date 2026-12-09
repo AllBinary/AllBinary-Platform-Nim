@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
 export PlatformBitmapBaseFactoryModule
 import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
@@ -30,7 +30,7 @@ type
     OpenGLESGL10ImageFactory* = ref object of OpenGLImageFactory
 
 proc newOpenGLESGL10ImageFactory*(): OpenGLESGL10ImageFactory
-method getInstance*(this: OpenGLESGL10ImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.}
+method getInstance*(this: OpenGLESGL10ImageFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
 
 import org/allbinary/image/opengles/OpenGLESGL10Image as OpenGLESGL10ImageModule
 export OpenGLESGL10ImageModule
@@ -43,7 +43,7 @@ proc newOpenGLESGL10ImageFactory*(): OpenGLESGL10ImageFactory =
     result = OpenGLESGL10ImageFactory()
     initOpenGLESGL10ImageFactory(result)
 
-method getInstance*(this: OpenGLESGL10ImageFactory, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): Image {.discardable.} =
+method getInstance*(this: OpenGLESGL10ImageFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         return newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
 
 when declared(newOpenGLESGL10ImageFactoryHook0):

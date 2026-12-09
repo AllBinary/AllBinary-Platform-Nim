@@ -65,10 +65,17 @@ export LogConfigTypesModule
 
 var InventorySearchProductUtil_instanceValue: InventorySearchProductUtil
 var InventorySearchProductUtil_instanceSet = false
+var InventorySearchProductUtil_instanceFailed = false
 proc instance*(t: typedesc[InventorySearchProductUtil]): InventorySearchProductUtil =
     if not InventorySearchProductUtil_instanceSet:
         InventorySearchProductUtil_instanceSet = true
-        InventorySearchProductUtil_instanceValue = newInventorySearchProductUtil()
+        try:
+            InventorySearchProductUtil_instanceValue = newInventorySearchProductUtil()
+        except JException:
+            InventorySearchProductUtil_instanceFailed = true
+            raise
+    elif InventorySearchProductUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventorySearchProductUtil")
     InventorySearchProductUtil_instanceValue
 
 
@@ -110,6 +117,11 @@ method getProduct*(this: InventorySearchProductUtil, abeClientInformation: AbeCl
 when defined(jStaticCheck):
     proc jStaticCheckInventorySearchProductUtil() {.used.} =
         discard InventorySearchProductUtil.getInstance()
+        discard InventorySearchProductUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitInventorySearchProductUtil*() =
         discard InventorySearchProductUtil.instance
 
 

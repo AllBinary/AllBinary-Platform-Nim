@@ -35,10 +35,17 @@ export BasicArrayListDModule
 
 var CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue: CountedPickedUpLayerInterfaceFactoryPool
 var CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet = false
+var CountedPickedUpLayerInterfaceFactoryPool_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool]): CountedPickedUpLayerInterfaceFactoryPool =
     if not CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet:
         CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet = true
-        CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue = newCountedPickedUpLayerInterfaceFactoryPool()
+        try:
+            CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue = newCountedPickedUpLayerInterfaceFactoryPool()
+        except JException:
+            CountedPickedUpLayerInterfaceFactoryPool_SINGLETONFailed = true
+            raise
+    elif CountedPickedUpLayerInterfaceFactoryPool_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CountedPickedUpLayerInterfaceFactoryPool")
     CountedPickedUpLayerInterfaceFactoryPool_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[CountedPickedUpLayerInterfaceFactoryPool], value: CountedPickedUpLayerInterfaceFactoryPool) =
     CountedPickedUpLayerInterfaceFactoryPool_SINGLETONSet = true
@@ -71,6 +78,11 @@ when defined(jStaticCheck):
     proc jStaticCheckCountedPickedUpLayerInterfaceFactoryPool() {.used.} =
         discard CountedPickedUpLayerInterfaceFactoryPool.getInstance()
         CountedPickedUpLayerInterfaceFactoryPool.init()
+        discard CountedPickedUpLayerInterfaceFactoryPool.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitCountedPickedUpLayerInterfaceFactoryPool*() =
         discard CountedPickedUpLayerInterfaceFactoryPool.SINGLETON
 
 

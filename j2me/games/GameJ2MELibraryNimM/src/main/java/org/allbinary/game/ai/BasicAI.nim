@@ -69,18 +69,32 @@ export CommonSepsModule
 
 var BasicAI_AI_VISITORValue: int32
 var BasicAI_AI_VISITORSet = false
+var BasicAI_AI_VISITORFailed = false
 proc AI_VISITOR*(t: typedesc[BasicAI]): int32 =
     if not BasicAI_AI_VISITORSet:
         BasicAI_AI_VISITORSet = true
-        BasicAI_AI_VISITORValue = SmallIntegerSingletonFactory.getInstance().getAt(2)
+        try:
+            BasicAI_AI_VISITORValue = SmallIntegerSingletonFactory.getInstance().getAt(2)
+        except JException:
+            BasicAI_AI_VISITORFailed = true
+            raise
+    elif BasicAI_AI_VISITORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicAI")
     BasicAI_AI_VISITORValue
 
 var BasicAI_IDValue: int32
 var BasicAI_IDSet = false
+var BasicAI_IDFailed = false
 proc ID*(t: typedesc[BasicAI]): int32 =
     if not BasicAI_IDSet:
         BasicAI_IDSet = true
-        BasicAI_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(1)
+        try:
+            BasicAI_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(1)
+        except JException:
+            BasicAI_IDFailed = true
+            raise
+    elif BasicAI_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicAI")
     BasicAI_IDValue
 
 
@@ -139,6 +153,12 @@ method getSourceId*(this: BasicAI): int32 {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicAI() {.used.} =
+        discard BasicAI.AI_VISITOR
+        discard BasicAI.ID
+
+
+when defined(jClinits):
+    proc jclinitBasicAI*() =
         discard BasicAI.AI_VISITOR
         discard BasicAI.ID
 

@@ -27,10 +27,17 @@ method onEndEvent*(this: ProgressEndListener) {.base.}
 
 var ProgressEndListener_instanceValue: ProgressEndListener
 var ProgressEndListener_instanceSet = false
+var ProgressEndListener_instanceFailed = false
 proc instance*(t: typedesc[ProgressEndListener]): ProgressEndListener =
     if not ProgressEndListener_instanceSet:
         ProgressEndListener_instanceSet = true
-        ProgressEndListener_instanceValue = newProgressEndListener()
+        try:
+            ProgressEndListener_instanceValue = newProgressEndListener()
+        except JException:
+            ProgressEndListener_instanceFailed = true
+            raise
+    elif ProgressEndListener_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ProgressEndListener")
     ProgressEndListener_instanceValue
 
 
@@ -46,6 +53,11 @@ method onEndEvent*(this: ProgressEndListener) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckProgressEndListener() {.used.} =
+        discard ProgressEndListener.instance
+
+
+when defined(jClinits):
+    proc jclinitProgressEndListener*() =
         discard ProgressEndListener.instance
 
 

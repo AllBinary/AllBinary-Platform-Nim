@@ -57,10 +57,17 @@ export TerrainEventListenerInterfaceModule
 
 var TerrainEventHandler_hashtableValue: ABHashtable
 var TerrainEventHandler_hashtableSet = false
+var TerrainEventHandler_hashtableFailed = false
 proc hashtable*(t: typedesc[TerrainEventHandler]): ABHashtable =
     if not TerrainEventHandler_hashtableSet:
         TerrainEventHandler_hashtableSet = true
-        TerrainEventHandler_hashtableValue = StdUtil.getInstance().NULL_TABLE
+        try:
+            TerrainEventHandler_hashtableValue = StdUtil.getInstance().NULL_TABLE
+        except JException:
+            TerrainEventHandler_hashtableFailed = true
+            raise
+    elif TerrainEventHandler_hashtableFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TerrainEventHandler")
     TerrainEventHandler_hashtableValue
 proc `hashtable=`*(t: typedesc[TerrainEventHandler], value: ABHashtable) =
     TerrainEventHandler_hashtableSet = true
@@ -123,6 +130,11 @@ when defined(jStaticCheck):
     proc jStaticCheckTerrainEventHandler() {.used.} =
         TerrainEventHandler.init()
         discard TerrainEventHandler.getInstance(default(JObject))
+        discard TerrainEventHandler.hashtable
+
+
+when defined(jClinits):
+    proc jclinitTerrainEventHandler*() =
         discard TerrainEventHandler.hashtable
 
 

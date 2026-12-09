@@ -69,34 +69,62 @@ method setAdminPort*(this: InitializerDatabase, adminPort: string) {.base.}
 
 var InitializerDatabase_MAXDBValue: int32
 var InitializerDatabase_MAXDBSet = false
+var InitializerDatabase_MAXDBFailed = false
 proc MAXDB*(t: typedesc[InitializerDatabase]): int32 =
     if not InitializerDatabase_MAXDBSet:
         InitializerDatabase_MAXDBSet = true
-        InitializerDatabase_MAXDBValue = 30
+        try:
+            InitializerDatabase_MAXDBValue = 30
+        except JException:
+            InitializerDatabase_MAXDBFailed = true
+            raise
+    elif InitializerDatabase_MAXDBFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializerDatabase")
     InitializerDatabase_MAXDBValue
 
 var InitializerDatabase_MAXValue: int32
 var InitializerDatabase_MAXSet = false
+var InitializerDatabase_MAXFailed = false
 proc MAX*(t: typedesc[InitializerDatabase]): int32 =
     if not InitializerDatabase_MAXSet:
         InitializerDatabase_MAXSet = true
-        InitializerDatabase_MAXValue = 16
+        try:
+            InitializerDatabase_MAXValue = 16
+        except JException:
+            InitializerDatabase_MAXFailed = true
+            raise
+    elif InitializerDatabase_MAXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializerDatabase")
     InitializerDatabase_MAXValue
 
 var InitializerDatabase_MINValue: int32
 var InitializerDatabase_MINSet = false
+var InitializerDatabase_MINFailed = false
 proc MIN*(t: typedesc[InitializerDatabase]): int32 =
     if not InitializerDatabase_MINSet:
         InitializerDatabase_MINSet = true
-        InitializerDatabase_MINValue = 4
+        try:
+            InitializerDatabase_MINValue = 4
+        except JException:
+            InitializerDatabase_MINFailed = true
+            raise
+    elif InitializerDatabase_MINFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializerDatabase")
     InitializerDatabase_MINValue
 
 var InitializerDatabase_MINPASSWORDValue: int32
 var InitializerDatabase_MINPASSWORDSet = false
+var InitializerDatabase_MINPASSWORDFailed = false
 proc MINPASSWORD*(t: typedesc[InitializerDatabase]): int32 =
     if not InitializerDatabase_MINPASSWORDSet:
         InitializerDatabase_MINPASSWORDSet = true
-        InitializerDatabase_MINPASSWORDValue = 0
+        try:
+            InitializerDatabase_MINPASSWORDValue = 0
+        except JException:
+            InitializerDatabase_MINPASSWORDFailed = true
+            raise
+    elif InitializerDatabase_MINPASSWORDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializerDatabase")
     InitializerDatabase_MINPASSWORDValue
 
 import org/allbinary/business/init/db/DatabaseConnectionInfoInterface as DatabaseConnectionInfoInterfaceModule

@@ -67,10 +67,17 @@ export SecondaryPlayerQueueFactoryModule
 
 var HorizontalScreenPatrolAI_SOUNDValue: int32
 var HorizontalScreenPatrolAI_SOUNDSet = false
+var HorizontalScreenPatrolAI_SOUNDFailed = false
 proc SOUND*(t: typedesc[HorizontalScreenPatrolAI]): int32 =
     if not HorizontalScreenPatrolAI_SOUNDSet:
         HorizontalScreenPatrolAI_SOUNDSet = true
-        HorizontalScreenPatrolAI_SOUNDValue = SmallIntegerSingletonFactory.getInstance().getAt(433)
+        try:
+            HorizontalScreenPatrolAI_SOUNDValue = SmallIntegerSingletonFactory.getInstance().getAt(433)
+        except JException:
+            HorizontalScreenPatrolAI_SOUNDFailed = true
+            raise
+    elif HorizontalScreenPatrolAI_SOUNDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HorizontalScreenPatrolAI")
     HorizontalScreenPatrolAI_SOUNDValue
 
 
@@ -124,6 +131,11 @@ method nextDirection*(this: HorizontalScreenPatrolAI) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckHorizontalScreenPatrolAI() {.used.} =
+        discard HorizontalScreenPatrolAI.SOUND
+
+
+when defined(jClinits):
+    proc jclinitHorizontalScreenPatrolAI*() =
         discard HorizontalScreenPatrolAI.SOUND
 
 

@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -36,14 +36,14 @@ type
 
 converter jAsProceduralAnimationInterfaceFactoryInterface*(value: AllBinarySpriteRotationAnimationFactory): ProceduralAnimationInterfaceFactoryInterface = cast[ProceduralAnimationInterfaceFactoryInterface](value)
 converter jAsBasicAnimationInterfaceFactoryInterface*(value: AllBinarySpriteRotationAnimationFactory): BasicAnimationInterfaceFactoryInterface = cast[BasicAnimationInterfaceFactoryInterface](value)
-proc newAllBinarySpriteRotationAnimationFactory*(image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory
-proc initAllBinarySpriteRotationAnimationFactory*(this: AllBinarySpriteRotationAnimationFactory, image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
-proc createWHDY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
-proc createWH*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
-proc createDXY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
-proc createDXYQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
-proc createQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
-proc createWHF*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
+proc newAllBinarySpriteRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory
+proc initAllBinarySpriteRotationAnimationFactory*(this: AllBinarySpriteRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc createWHDY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
+proc createWH*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
+proc createDXY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
+proc createDXYQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
+proc createQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
+proc createWHF*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.}
 method init*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32) {.base.}
 method initWH*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32) {.base.}
 method getInstance*(this: AllBinarySpriteRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
@@ -66,37 +66,37 @@ proc initFieldsAllBinarySpriteRotationAnimationFactory(this: AllBinarySpriteRota
     this.animationFactorySpriteScaleUtil = AnimationFactorySpriteScaleUtil.getInstance()
     discard
 
-proc createWHDY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
+proc createWHDY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
         let spriteRotationAnimationFactory: AllBinarySpriteRotationAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (ashr(image.getHeight(), 2)), (ashr(image.getHeight(), 2)), 0, 0, animationBehaviorFactory)
         spriteRotationAnimationFactory.initWH(dx, dy)
         return spriteRotationAnimationFactory
 
-proc createWH*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
+proc createWH*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
         return AllBinarySpriteRotationAnimationFactory.createWHDY(image, 0, 0, animationBehaviorFactory)
 
-proc createDXY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
+proc createDXY*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
         let spriteRotationAnimationFactory: AllBinarySpriteRotationAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory)
         spriteRotationAnimationFactory.init(dx, dy)
         return spriteRotationAnimationFactory
 
-proc createDXYQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
+proc createDXYQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
         let spriteRotationAnimationFactory: AllBinarySpriteRotationAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (ashr(image.getHeight(), 2)), (ashr(image.getHeight(), 2)), 0, 0, animationBehaviorFactory)
         spriteRotationAnimationFactory.init(dx, dy)
         return spriteRotationAnimationFactory
 
-proc createQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
+proc createQ*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
         return newAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), (ashr(image.getHeight(), 2)), (ashr(image.getHeight(), 2)), 0, 0, animationBehaviorFactory)
 
-proc createWHF*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
+proc createWHF*(t: typedesc[AllBinarySpriteRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory {.discardable.} =
         return newAllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil.getArrayInstance(), image.getHeight(), image.getHeight(), 0, 0, animationBehaviorFactory)
 
-proc initAllBinarySpriteRotationAnimationFactory*(this: AllBinarySpriteRotationAnimationFactory, image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initAllBinarySpriteRotationAnimationFactory*(this: AllBinarySpriteRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
         this.initFieldsAllBinarySpriteRotationAnimationFactory()
         if (jSame(animationBehaviorFactory, AnimationBehaviorFactory.getInstance())):
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
 
-proc newAllBinarySpriteRotationAnimationFactory*(image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory =
+proc newAllBinarySpriteRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory =
     result = AllBinarySpriteRotationAnimationFactory()
     initAllBinarySpriteRotationAnimationFactory(result, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 
@@ -121,14 +121,14 @@ method getInstanceAnimation*(this: AllBinarySpriteRotationAnimationFactory, anim
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinarySpriteRotationAnimationFactory() {.used.} =
-        discard AllBinarySpriteRotationAnimationFactory.createWHDY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
-        discard AllBinarySpriteRotationAnimationFactory.createWH(default(Image), default(AnimationBehaviorFactory))
-        discard AllBinarySpriteRotationAnimationFactory.createDXY(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
-        discard AllBinarySpriteRotationAnimationFactory.createDXYQ(default(Image), default(int32), default(int32), default(AnimationBehaviorFactory))
-        discard AllBinarySpriteRotationAnimationFactory.createQ(default(Image), default(AnimationBehaviorFactory))
-        discard AllBinarySpriteRotationAnimationFactory.createWHF(default(Image), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createWHDY(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createWH(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createDXY(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createDXYQ(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(int32), default(int32), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createQ(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(AnimationBehaviorFactory))
+        discard AllBinarySpriteRotationAnimationFactory.createWHF(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(AnimationBehaviorFactory))
 
 
 when declared(newAllBinarySpriteRotationAnimationFactoryHook7):
-    newAllBinarySpriteRotationAnimationFactoryHook7 = proc (image: Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
+    newAllBinarySpriteRotationAnimationFactoryHook7 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newAllBinarySpriteRotationAnimationFactory(image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 

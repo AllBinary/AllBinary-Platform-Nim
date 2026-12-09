@@ -26,10 +26,17 @@ proc initMESSAGES*(this: MESSAGES)
 
 var MESSAGES_CONTACTADMINValue: string
 var MESSAGES_CONTACTADMINSet = false
+var MESSAGES_CONTACTADMINFailed = false
 proc CONTACTADMIN*(t: typedesc[MESSAGES]): string =
     if not MESSAGES_CONTACTADMINSet:
         MESSAGES_CONTACTADMINSet = true
-        MESSAGES_CONTACTADMINValue = "Please contact the administrator."
+        try:
+            MESSAGES_CONTACTADMINValue = "Please contact the administrator."
+        except JException:
+            MESSAGES_CONTACTADMINFailed = true
+            raise
+    elif MESSAGES_CONTACTADMINFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MESSAGES")
     MESSAGES_CONTACTADMINValue
 proc `CONTACTADMIN=`*(t: typedesc[MESSAGES], value: string) =
     MESSAGES_CONTACTADMINSet = true

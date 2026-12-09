@@ -44,10 +44,17 @@ export PCKeyFactoryModule
 
 var PlatformKeyFactory_instanceValue: JObject
 var PlatformKeyFactory_instanceSet = false
+var PlatformKeyFactory_instanceFailed = false
 proc instance*(t: typedesc[PlatformKeyFactory]): JObject =
     if not PlatformKeyFactory_instanceSet:
         PlatformKeyFactory_instanceSet = true
-        PlatformKeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            PlatformKeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            PlatformKeyFactory_instanceFailed = true
+            raise
+    elif PlatformKeyFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlatformKeyFactory")
     PlatformKeyFactory_instanceValue
 proc `instance=`*(t: typedesc[PlatformKeyFactory], value: JObject) =
     PlatformKeyFactory_instanceSet = true
@@ -96,6 +103,11 @@ method isRight*(this: PlatformKeyFactory, input: Input): bool {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckPlatformKeyFactory() {.used.} =
         discard PlatformKeyFactory.getInstance()
+        discard PlatformKeyFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPlatformKeyFactory*() =
         discard PlatformKeyFactory.instance
 
 

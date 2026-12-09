@@ -26,10 +26,17 @@ proc initGenericProfileActionScriptInputData*(this: GenericProfileActionScriptIn
 
 var GenericProfileActionScriptInputData_NAMEValue: string
 var GenericProfileActionScriptInputData_NAMESet = false
+var GenericProfileActionScriptInputData_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfileActionScriptInputData]): string =
     if not GenericProfileActionScriptInputData_NAMESet:
         GenericProfileActionScriptInputData_NAMESet = true
-        GenericProfileActionScriptInputData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME"
+        try:
+            GenericProfileActionScriptInputData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME"
+        except JException:
+            GenericProfileActionScriptInputData_NAMEFailed = true
+            raise
+    elif GenericProfileActionScriptInputData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptInputData")
     GenericProfileActionScriptInputData_NAMEValue
 proc `NAME=`*(t: typedesc[GenericProfileActionScriptInputData], value: string) =
     GenericProfileActionScriptInputData_NAMESet = true
@@ -37,10 +44,17 @@ proc `NAME=`*(t: typedesc[GenericProfileActionScriptInputData], value: string) =
 
 var GenericProfileActionScriptInputData_TYPEValue: string
 var GenericProfileActionScriptInputData_TYPESet = false
+var GenericProfileActionScriptInputData_TYPEFailed = false
 proc TYPE*(t: typedesc[GenericProfileActionScriptInputData]): string =
     if not GenericProfileActionScriptInputData_TYPESet:
         GenericProfileActionScriptInputData_TYPESet = true
-        GenericProfileActionScriptInputData_TYPEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE"
+        try:
+            GenericProfileActionScriptInputData_TYPEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE"
+        except JException:
+            GenericProfileActionScriptInputData_TYPEFailed = true
+            raise
+    elif GenericProfileActionScriptInputData_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptInputData")
     GenericProfileActionScriptInputData_TYPEValue
 proc `TYPE=`*(t: typedesc[GenericProfileActionScriptInputData], value: string) =
     GenericProfileActionScriptInputData_TYPESet = true
@@ -48,10 +62,17 @@ proc `TYPE=`*(t: typedesc[GenericProfileActionScriptInputData], value: string) =
 
 var GenericProfileActionScriptInputData_DELAYValue: string
 var GenericProfileActionScriptInputData_DELAYSet = false
+var GenericProfileActionScriptInputData_DELAYFailed = false
 proc DELAY*(t: typedesc[GenericProfileActionScriptInputData]): string =
     if not GenericProfileActionScriptInputData_DELAYSet:
         GenericProfileActionScriptInputData_DELAYSet = true
-        GenericProfileActionScriptInputData_DELAYValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY"
+        try:
+            GenericProfileActionScriptInputData_DELAYValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY"
+        except JException:
+            GenericProfileActionScriptInputData_DELAYFailed = true
+            raise
+    elif GenericProfileActionScriptInputData_DELAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptInputData")
     GenericProfileActionScriptInputData_DELAYValue
 proc `DELAY=`*(t: typedesc[GenericProfileActionScriptInputData], value: string) =
     GenericProfileActionScriptInputData_DELAYSet = true

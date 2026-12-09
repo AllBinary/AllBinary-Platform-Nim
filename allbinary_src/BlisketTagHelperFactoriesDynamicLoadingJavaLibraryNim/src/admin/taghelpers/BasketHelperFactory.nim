@@ -31,18 +31,32 @@ method getInstance*(this: BasketHelperFactory, hashMap: HashMap, pageContext: Pa
 
 var BasketHelperFactory_CLASSNAMEValue: string
 var BasketHelperFactory_CLASSNAMESet = false
+var BasketHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[BasketHelperFactory]): string =
     if not BasketHelperFactory_CLASSNAMESet:
         BasketHelperFactory_CLASSNAMESet = true
-        BasketHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasketHelper"
+        try:
+            BasketHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasketHelper"
+        except JException:
+            BasketHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif BasketHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasketHelperFactory")
     BasketHelperFactory_CLASSNAMEValue
 
 var BasketHelperFactory_FACTORYNAMEValue: string
 var BasketHelperFactory_FACTORYNAMESet = false
+var BasketHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[BasketHelperFactory]): string =
     if not BasketHelperFactory_FACTORYNAMESet:
         BasketHelperFactory_FACTORYNAMESet = true
-        BasketHelperFactory_FACTORYNAMEValue = "BasketHelperFactory"
+        try:
+            BasketHelperFactory_FACTORYNAMEValue = "BasketHelperFactory"
+        except JException:
+            BasketHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif BasketHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasketHelperFactory")
     BasketHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

@@ -242,26 +242,47 @@ method isPaused*(this: DemoCanvas): bool {.discardable.}
 
 var DemoCanvas_idValue: int32
 var DemoCanvas_idSet = false
+var DemoCanvas_idFailed = false
 proc id*(t: typedesc[DemoCanvas]): int32 =
     if not DemoCanvas_idSet:
         DemoCanvas_idSet = true
-        DemoCanvas_idValue = 0
+        try:
+            DemoCanvas_idValue = 0
+        except JException:
+            DemoCanvas_idFailed = true
+            raise
+    elif DemoCanvas_idFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoCanvas")
     DemoCanvas_idValue
 
 var DemoCanvas_BOT_GAME_STATSValue: string
 var DemoCanvas_BOT_GAME_STATSSet = false
+var DemoCanvas_BOT_GAME_STATSFailed = false
 proc BOT_GAME_STATSPrivate*(t: typedesc[DemoCanvas]): string =
     if not DemoCanvas_BOT_GAME_STATSSet:
         DemoCanvas_BOT_GAME_STATSSet = true
-        DemoCanvas_BOT_GAME_STATSValue = "Bot Game Statistics: "
+        try:
+            DemoCanvas_BOT_GAME_STATSValue = "Bot Game Statistics: "
+        except JException:
+            DemoCanvas_BOT_GAME_STATSFailed = true
+            raise
+    elif DemoCanvas_BOT_GAME_STATSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoCanvas")
     DemoCanvas_BOT_GAME_STATSValue
 
 var DemoCanvas_TYPEValue: int32
 var DemoCanvas_TYPESet = false
+var DemoCanvas_TYPEFailed = false
 proc TYPE*(t: typedesc[DemoCanvas]): int32 =
     if not DemoCanvas_TYPESet:
         DemoCanvas_TYPESet = true
-        DemoCanvas_TYPEValue = 3
+        try:
+            DemoCanvas_TYPEValue = 3
+        except JException:
+            DemoCanvas_TYPEFailed = true
+            raise
+    elif DemoCanvas_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoCanvas")
     DemoCanvas_TYPEValue
 
 import javax/microedition/lcdui/Command as CommandModule

@@ -37,10 +37,17 @@ export StringUtilModule
 
 var AboutPaintableFactory_instanceValue: AboutPaintableFactory
 var AboutPaintableFactory_instanceSet = false
+var AboutPaintableFactory_instanceFailed = false
 proc instance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory =
     if not AboutPaintableFactory_instanceSet:
         AboutPaintableFactory_instanceSet = true
-        AboutPaintableFactory_instanceValue = newAboutPaintableFactory()
+        try:
+            AboutPaintableFactory_instanceValue = newAboutPaintableFactory()
+        except JException:
+            AboutPaintableFactory_instanceFailed = true
+            raise
+    elif AboutPaintableFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AboutPaintableFactory")
     AboutPaintableFactory_instanceValue
 
 
@@ -65,6 +72,11 @@ proc newAboutPaintableFactory*(): AboutPaintableFactory =
 when defined(jStaticCheck):
     proc jStaticCheckAboutPaintableFactory() {.used.} =
         discard AboutPaintableFactory.getInstance()
+        discard AboutPaintableFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAboutPaintableFactory*() =
         discard AboutPaintableFactory.instance
 
 

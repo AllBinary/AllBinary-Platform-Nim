@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     ImageToRotationImageArrayUtil* = ref object of JObject
@@ -26,17 +26,24 @@ type
 proc newImageToRotationImageArrayUtil*(): ImageToRotationImageArrayUtil
 proc initImageToRotationImageArrayUtil*(this: ImageToRotationImageArrayUtil)
 proc getInstance*(t: typedesc[ImageToRotationImageArrayUtil]): ImageToRotationImageArrayUtil {.discardable.}
-method generate*(this: ImageToRotationImageArrayUtil, image: Image, angleIncrement: int32, totalAngle: int32): JArray[Image] {.base, discardable.}
+method generate*(this: ImageToRotationImageArrayUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleIncrement: int32, totalAngle: int32): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.}
 
 import org/allbinary/media/image/ImageRotationUtil as ImageRotationUtilModule
 export ImageRotationUtilModule
 
 var ImageToRotationImageArrayUtil_instanceValue: ImageToRotationImageArrayUtil
 var ImageToRotationImageArrayUtil_instanceSet = false
+var ImageToRotationImageArrayUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageToRotationImageArrayUtil]): ImageToRotationImageArrayUtil =
     if not ImageToRotationImageArrayUtil_instanceSet:
         ImageToRotationImageArrayUtil_instanceSet = true
-        ImageToRotationImageArrayUtil_instanceValue = newImageToRotationImageArrayUtil()
+        try:
+            ImageToRotationImageArrayUtil_instanceValue = newImageToRotationImageArrayUtil()
+        except JException:
+            ImageToRotationImageArrayUtil_instanceFailed = true
+            raise
+    elif ImageToRotationImageArrayUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageToRotationImageArrayUtil")
     ImageToRotationImageArrayUtil_instanceValue
 
 
@@ -51,10 +58,10 @@ proc newImageToRotationImageArrayUtil*(): ImageToRotationImageArrayUtil =
     result = ImageToRotationImageArrayUtil()
     initImageToRotationImageArrayUtil(result)
 
-method generate*(this: ImageToRotationImageArrayUtil, image: Image, angleIncrement: int32, totalAngle: int32): JArray[Image] {.base, discardable.} =
+method generate*(this: ImageToRotationImageArrayUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleIncrement: int32, totalAngle: int32): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =
         let imageRotationUtil: ImageRotationUtil = ImageRotationUtil.getInstance()
         let totalFrames: int32 = totalAngle div angleIncrement
-        let imageArray: JArray[Image] = newJArray[Image](totalFrames, default(Image))
+        let imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](totalFrames, default(JQ_javax_microedition_lcdui_ImageModule.Image))
         imageArray[0] = image
         block:
             var index: int32 = 1
@@ -66,6 +73,11 @@ method generate*(this: ImageToRotationImageArrayUtil, image: Image, angleIncreme
 when defined(jStaticCheck):
     proc jStaticCheckImageToRotationImageArrayUtil() {.used.} =
         discard ImageToRotationImageArrayUtil.getInstance()
+        discard ImageToRotationImageArrayUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageToRotationImageArrayUtil*() =
         discard ImageToRotationImageArrayUtil.instance
 
 

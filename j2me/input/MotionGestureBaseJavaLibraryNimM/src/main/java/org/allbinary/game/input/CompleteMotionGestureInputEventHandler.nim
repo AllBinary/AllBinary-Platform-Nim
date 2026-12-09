@@ -52,10 +52,17 @@ export CompleteMotionGestureInputEventListenerInterfaceModule
 
 var CompleteMotionGestureInputEventHandler_SINGLETONValue: CompleteMotionGestureInputEventHandler
 var CompleteMotionGestureInputEventHandler_SINGLETONSet = false
+var CompleteMotionGestureInputEventHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[CompleteMotionGestureInputEventHandler]): CompleteMotionGestureInputEventHandler =
     if not CompleteMotionGestureInputEventHandler_SINGLETONSet:
         CompleteMotionGestureInputEventHandler_SINGLETONSet = true
-        CompleteMotionGestureInputEventHandler_SINGLETONValue = newCompleteMotionGestureInputEventHandler()
+        try:
+            CompleteMotionGestureInputEventHandler_SINGLETONValue = newCompleteMotionGestureInputEventHandler()
+        except JException:
+            CompleteMotionGestureInputEventHandler_SINGLETONFailed = true
+            raise
+    elif CompleteMotionGestureInputEventHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CompleteMotionGestureInputEventHandler")
     CompleteMotionGestureInputEventHandler_SINGLETONValue
 
 
@@ -107,6 +114,11 @@ method process*(this: CompleteMotionGestureInputEventHandler, eventObject: AllBi
 when defined(jStaticCheck):
     proc jStaticCheckCompleteMotionGestureInputEventHandler() {.used.} =
         discard CompleteMotionGestureInputEventHandler.getInstance()
+        discard CompleteMotionGestureInputEventHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitCompleteMotionGestureInputEventHandler*() =
         discard CompleteMotionGestureInputEventHandler.SINGLETON
 
 

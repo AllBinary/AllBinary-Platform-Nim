@@ -32,10 +32,17 @@ method toString*(this: GameStatisticsFactory): string {.discardable.}
 
 var GameStatisticsFactory_instanceValue: GameStatisticsFactory
 var GameStatisticsFactory_instanceSet = false
+var GameStatisticsFactory_instanceFailed = false
 proc instance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory =
     if not GameStatisticsFactory_instanceSet:
         GameStatisticsFactory_instanceSet = true
-        GameStatisticsFactory_instanceValue = newGameStatisticsFactory()
+        try:
+            GameStatisticsFactory_instanceValue = newGameStatisticsFactory()
+        except JException:
+            GameStatisticsFactory_instanceFailed = true
+            raise
+    elif GameStatisticsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameStatisticsFactory")
     GameStatisticsFactory_instanceValue
 
 
@@ -58,6 +65,11 @@ method toString*(this: GameStatisticsFactory): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameStatisticsFactory() {.used.} =
         discard GameStatisticsFactory.getInstance()
+        discard GameStatisticsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameStatisticsFactory*() =
         discard GameStatisticsFactory.instance
 
 

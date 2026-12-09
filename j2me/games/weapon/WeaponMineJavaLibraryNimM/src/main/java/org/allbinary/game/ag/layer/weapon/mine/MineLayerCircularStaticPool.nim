@@ -36,10 +36,17 @@ export MineLayerFactoryModule
 
 var MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue: WeaponLayerCircularPool
 var MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet = false
+var MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLFailed = false
 proc WEAPON_LAYER_CIRCULAR_STATIC_POOL*(t: typedesc[MineLayerCircularStaticPool]): WeaponLayerCircularPool =
     if not MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet:
         MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet = true
-        MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue = newWeaponLayerCircularPool()
+        try:
+            MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue = newWeaponLayerCircularPool()
+        except JException:
+            MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLFailed = true
+            raise
+    elif MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MineLayerCircularStaticPool")
     MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLValue
 proc `WEAPON_LAYER_CIRCULAR_STATIC_POOL=`*(t: typedesc[MineLayerCircularStaticPool], value: WeaponLayerCircularPool) =
     MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOLSet = true
@@ -64,6 +71,11 @@ when defined(jStaticCheck):
     proc jStaticCheckMineLayerCircularStaticPool() {.used.} =
         MineLayerCircularStaticPool.init(default(ViewPositionFactoryInterface))
         discard MineLayerCircularStaticPool.getInstance()
+        discard MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL
+
+
+when defined(jClinits):
+    proc jclinitMineLayerCircularStaticPool*() =
         discard MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL
 
 

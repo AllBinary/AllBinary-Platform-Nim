@@ -35,10 +35,17 @@ proc getInstance*(t: typedesc[GraphicsStrings]): GraphicsStrings {.discardable.}
 
 var GraphicsStrings_instanceValue: GraphicsStrings
 var GraphicsStrings_instanceSet = false
+var GraphicsStrings_instanceFailed = false
 proc instance*(t: typedesc[GraphicsStrings]): GraphicsStrings =
     if not GraphicsStrings_instanceSet:
         GraphicsStrings_instanceSet = true
-        GraphicsStrings_instanceValue = newGraphicsStrings()
+        try:
+            GraphicsStrings_instanceValue = newGraphicsStrings()
+        except JException:
+            GraphicsStrings_instanceFailed = true
+            raise
+    elif GraphicsStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GraphicsStrings")
     GraphicsStrings_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[GraphicsStrings]): GraphicsStrings {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckGraphicsStrings() {.used.} =
         discard GraphicsStrings.getInstance()
+        discard GraphicsStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitGraphicsStrings*() =
         discard GraphicsStrings.instance
 
 

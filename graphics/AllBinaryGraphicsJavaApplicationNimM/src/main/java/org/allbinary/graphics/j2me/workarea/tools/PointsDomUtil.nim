@@ -57,10 +57,17 @@ export PointsUtilModule
 
 var PointsDomUtil_instanceValue: PointsDomUtil
 var PointsDomUtil_instanceSet = false
+var PointsDomUtil_instanceFailed = false
 proc instance*(t: typedesc[PointsDomUtil]): PointsDomUtil =
     if not PointsDomUtil_instanceSet:
         PointsDomUtil_instanceSet = true
-        PointsDomUtil_instanceValue = newPointsDomUtil()
+        try:
+            PointsDomUtil_instanceValue = newPointsDomUtil()
+        except JException:
+            PointsDomUtil_instanceFailed = true
+            raise
+    elif PointsDomUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PointsDomUtil")
     PointsDomUtil_instanceValue
 
 
@@ -131,6 +138,11 @@ method getPointNode*(this: PointsDomUtil, point: GPoint, pointName: string): Nod
 when defined(jStaticCheck):
     proc jStaticCheckPointsDomUtil() {.used.} =
         discard PointsDomUtil.getInstance()
+        discard PointsDomUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPointsDomUtil*() =
         discard PointsDomUtil.instance
 
 

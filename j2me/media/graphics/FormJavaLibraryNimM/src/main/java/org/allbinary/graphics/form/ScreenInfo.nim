@@ -17,10 +17,17 @@ proc getInstance*(t: typedesc[ScreenInfo]): ScreenInfo {.discardable.}
 
 var ScreenInfo_instanceValue: ScreenInfo
 var ScreenInfo_instanceSet = false
+var ScreenInfo_instanceFailed = false
 proc instance*(t: typedesc[ScreenInfo]): ScreenInfo =
     if not ScreenInfo_instanceSet:
         ScreenInfo_instanceSet = true
-        ScreenInfo_instanceValue = newScreenInfo()
+        try:
+            ScreenInfo_instanceValue = newScreenInfo()
+        except JException:
+            ScreenInfo_instanceFailed = true
+            raise
+    elif ScreenInfo_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScreenInfo")
     ScreenInfo_instanceValue
 
 
@@ -45,6 +52,11 @@ proc getInstance*(t: typedesc[ScreenInfo]): ScreenInfo {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckScreenInfo() {.used.} =
         discard ScreenInfo.getInstance()
+        discard ScreenInfo.instance
+
+
+when defined(jClinits):
+    proc jclinitScreenInfo*() =
         discard ScreenInfo.instance
 
 

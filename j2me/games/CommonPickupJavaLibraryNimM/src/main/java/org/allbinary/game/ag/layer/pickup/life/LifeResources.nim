@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[LifeResources]): LifeResources {.discardable.}
 
 var LifeResources_SINGLETONValue: LifeResources
 var LifeResources_SINGLETONSet = false
+var LifeResources_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[LifeResources]): LifeResources =
     if not LifeResources_SINGLETONSet:
         LifeResources_SINGLETONSet = true
-        LifeResources_SINGLETONValue = newLifeResources()
+        try:
+            LifeResources_SINGLETONValue = newLifeResources()
+        except JException:
+            LifeResources_SINGLETONFailed = true
+            raise
+    elif LifeResources_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LifeResources")
     LifeResources_SINGLETONValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[LifeResources]): LifeResources {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckLifeResources() {.used.} =
         discard LifeResources.getInstance()
+        discard LifeResources.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitLifeResources*() =
         discard LifeResources.SINGLETON
 
 

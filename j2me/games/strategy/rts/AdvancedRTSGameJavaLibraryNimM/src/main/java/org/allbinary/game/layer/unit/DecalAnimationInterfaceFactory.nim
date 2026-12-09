@@ -40,10 +40,17 @@ export BasicColorFactoryModule
 
 var DecalAnimationInterfaceFactory_instanceValue: DecalAnimationInterfaceFactory
 var DecalAnimationInterfaceFactory_instanceSet = false
+var DecalAnimationInterfaceFactory_instanceFailed = false
 proc instance*(t: typedesc[DecalAnimationInterfaceFactory]): DecalAnimationInterfaceFactory =
     if not DecalAnimationInterfaceFactory_instanceSet:
         DecalAnimationInterfaceFactory_instanceSet = true
-        DecalAnimationInterfaceFactory_instanceValue = newDecalAnimationInterfaceFactory()
+        try:
+            DecalAnimationInterfaceFactory_instanceValue = newDecalAnimationInterfaceFactory()
+        except JException:
+            DecalAnimationInterfaceFactory_instanceFailed = true
+            raise
+    elif DecalAnimationInterfaceFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DecalAnimationInterfaceFactory")
     DecalAnimationInterfaceFactory_instanceValue
 
 
@@ -69,6 +76,11 @@ method getAnimationFactory*(this: DecalAnimationInterfaceFactory, basicGameResou
 when defined(jStaticCheck):
     proc jStaticCheckDecalAnimationInterfaceFactory() {.used.} =
         discard DecalAnimationInterfaceFactory.getInstance()
+        discard DecalAnimationInterfaceFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitDecalAnimationInterfaceFactory*() =
         discard DecalAnimationInterfaceFactory.instance
 
 

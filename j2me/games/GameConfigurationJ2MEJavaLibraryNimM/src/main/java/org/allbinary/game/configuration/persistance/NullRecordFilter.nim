@@ -29,10 +29,17 @@ method matches*(this: NullRecordFilter, candidate: JArray[int8]): bool {.discard
 
 var NullRecordFilter_NULL_RECORD_FILTERStaticValue: NullRecordFilter
 var NullRecordFilter_NULL_RECORD_FILTERStaticSet = false
+var NullRecordFilter_NULL_RECORD_FILTERStaticFailed = false
 proc NULL_RECORD_FILTERStatic*(t: typedesc[NullRecordFilter]): NullRecordFilter =
     if not NullRecordFilter_NULL_RECORD_FILTERStaticSet:
         NullRecordFilter_NULL_RECORD_FILTERStaticSet = true
-        NullRecordFilter_NULL_RECORD_FILTERStaticValue = newNullRecordFilter()
+        try:
+            NullRecordFilter_NULL_RECORD_FILTERStaticValue = newNullRecordFilter()
+        except JException:
+            NullRecordFilter_NULL_RECORD_FILTERStaticFailed = true
+            raise
+    elif NullRecordFilter_NULL_RECORD_FILTERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRecordFilter")
     NullRecordFilter_NULL_RECORD_FILTERStaticValue
 proc `NULL_RECORD_FILTERStatic=`*(t: typedesc[NullRecordFilter], value: NullRecordFilter) =
     NullRecordFilter_NULL_RECORD_FILTERStaticSet = true
@@ -51,6 +58,11 @@ method matches*(this: NullRecordFilter, candidate: JArray[int8]): bool {.discard
 
 when defined(jStaticCheck):
     proc jStaticCheckNullRecordFilter() {.used.} =
+        discard NullRecordFilter.NULL_RECORD_FILTERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullRecordFilter*() =
         discard NullRecordFilter.NULL_RECORD_FILTERStatic
 
 

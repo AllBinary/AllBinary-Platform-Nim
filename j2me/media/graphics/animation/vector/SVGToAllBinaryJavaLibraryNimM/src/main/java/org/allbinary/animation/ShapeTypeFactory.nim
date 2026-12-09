@@ -37,10 +37,17 @@ proc getInstance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory {.discardable
 
 var ShapeTypeFactory_instanceValue: ShapeTypeFactory
 var ShapeTypeFactory_instanceSet = false
+var ShapeTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[ShapeTypeFactory]): ShapeTypeFactory =
     if not ShapeTypeFactory_instanceSet:
         ShapeTypeFactory_instanceSet = true
-        ShapeTypeFactory_instanceValue = newShapeTypeFactory()
+        try:
+            ShapeTypeFactory_instanceValue = newShapeTypeFactory()
+        except JException:
+            ShapeTypeFactory_instanceFailed = true
+            raise
+    elif ShapeTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShapeTypeFactory")
     ShapeTypeFactory_instanceValue
 
 
@@ -71,6 +78,11 @@ proc newShapeTypeFactory*(): ShapeTypeFactory =
 when defined(jStaticCheck):
     proc jStaticCheckShapeTypeFactory() {.used.} =
         discard ShapeTypeFactory.getInstance()
+        discard ShapeTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitShapeTypeFactory*() =
         discard ShapeTypeFactory.instance
 
 

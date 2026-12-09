@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[ForwardData]): ForwardData {.discardable.}
 
 var ForwardData_instanceValue: ForwardData
 var ForwardData_instanceSet = false
+var ForwardData_instanceFailed = false
 proc instance*(t: typedesc[ForwardData]): ForwardData =
     if not ForwardData_instanceSet:
         ForwardData_instanceSet = true
-        ForwardData_instanceValue = newForwardData()
+        try:
+            ForwardData_instanceValue = newForwardData()
+        except JException:
+            ForwardData_instanceFailed = true
+            raise
+    elif ForwardData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ForwardData")
     ForwardData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[ForwardData]): ForwardData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckForwardData() {.used.} =
         discard ForwardData.getInstance()
+        discard ForwardData.instance
+
+
+when defined(jClinits):
+    proc jclinitForwardData*() =
         discard ForwardData.instance
 
 

@@ -26,10 +26,17 @@ proc initUserRoleData*(this: UserRoleData)
 
 var UserRoleData_NAMEValue: string
 var UserRoleData_NAMESet = false
+var UserRoleData_NAMEFailed = false
 proc NAME*(t: typedesc[UserRoleData]): string =
     if not UserRoleData_NAMESet:
         UserRoleData_NAMESet = true
-        UserRoleData_NAMEValue = "ROLE"
+        try:
+            UserRoleData_NAMEValue = "ROLE"
+        except JException:
+            UserRoleData_NAMEFailed = true
+            raise
+    elif UserRoleData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserRoleData")
     UserRoleData_NAMEValue
 
 

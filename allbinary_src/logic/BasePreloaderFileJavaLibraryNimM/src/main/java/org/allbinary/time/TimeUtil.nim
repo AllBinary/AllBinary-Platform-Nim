@@ -35,18 +35,32 @@ method getTotalTime*(this: TimeUtil, yearString: string, monthString: string, da
 
 var TimeUtil_instanceValue: TimeUtil
 var TimeUtil_instanceSet = false
+var TimeUtil_instanceFailed = false
 proc instance*(t: typedesc[TimeUtil]): TimeUtil =
     if not TimeUtil_instanceSet:
         TimeUtil_instanceSet = true
-        TimeUtil_instanceValue = newTimeUtil()
+        try:
+            TimeUtil_instanceValue = newTimeUtil()
+        except JException:
+            TimeUtil_instanceFailed = true
+            raise
+    elif TimeUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeUtil")
     TimeUtil_instanceValue
 
 var TimeUtil_calendarValue: Calendar
 var TimeUtil_calendarSet = false
+var TimeUtil_calendarFailed = false
 proc calendar*(t: typedesc[TimeUtil]): Calendar =
     if not TimeUtil_calendarSet:
         TimeUtil_calendarSet = true
-        TimeUtil_calendarValue = Calendar.getInstance()
+        try:
+            TimeUtil_calendarValue = Calendar.getInstance()
+        except JException:
+            TimeUtil_calendarFailed = true
+            raise
+    elif TimeUtil_calendarFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeUtil")
     TimeUtil_calendarValue
 
 
@@ -94,6 +108,12 @@ method getTotalTime*(this: TimeUtil, yearString: string, monthString: string, da
 when defined(jStaticCheck):
     proc jStaticCheckTimeUtil() {.used.} =
         discard TimeUtil.getInstance()
+        discard TimeUtil.instance
+        discard TimeUtil.calendar
+
+
+when defined(jClinits):
+    proc jclinitTimeUtil*() =
         discard TimeUtil.instance
         discard TimeUtil.calendar
 

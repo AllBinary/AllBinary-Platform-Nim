@@ -31,18 +31,32 @@ method getInstance*(this: QuoteRequestHelperFactory, hashMap: HashMap, pageConte
 
 var QuoteRequestHelperFactory_CLASSNAMEValue: string
 var QuoteRequestHelperFactory_CLASSNAMESet = false
+var QuoteRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[QuoteRequestHelperFactory]): string =
     if not QuoteRequestHelperFactory_CLASSNAMESet:
         QuoteRequestHelperFactory_CLASSNAMESet = true
-        QuoteRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.QuoteRequestHelper"
+        try:
+            QuoteRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.QuoteRequestHelper"
+        except JException:
+            QuoteRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif QuoteRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class QuoteRequestHelperFactory")
     QuoteRequestHelperFactory_CLASSNAMEValue
 
 var QuoteRequestHelperFactory_FACTORYNAMEValue: string
 var QuoteRequestHelperFactory_FACTORYNAMESet = false
+var QuoteRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[QuoteRequestHelperFactory]): string =
     if not QuoteRequestHelperFactory_FACTORYNAMESet:
         QuoteRequestHelperFactory_FACTORYNAMESet = true
-        QuoteRequestHelperFactory_FACTORYNAMEValue = "QuodeRequestHelperFactory"
+        try:
+            QuoteRequestHelperFactory_FACTORYNAMEValue = "QuodeRequestHelperFactory"
+        except JException:
+            QuoteRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif QuoteRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class QuoteRequestHelperFactory")
     QuoteRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

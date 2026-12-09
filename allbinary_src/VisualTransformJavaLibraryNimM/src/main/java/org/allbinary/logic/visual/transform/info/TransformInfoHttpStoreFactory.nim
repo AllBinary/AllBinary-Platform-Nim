@@ -37,10 +37,17 @@ export TransformInfoHttpStoreModule
 
 var TransformInfoHttpStoreFactory_instanceValue: TransformInfoHttpStoreFactory
 var TransformInfoHttpStoreFactory_instanceSet = false
+var TransformInfoHttpStoreFactory_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoHttpStoreFactory]): TransformInfoHttpStoreFactory =
     if not TransformInfoHttpStoreFactory_instanceSet:
         TransformInfoHttpStoreFactory_instanceSet = true
-        TransformInfoHttpStoreFactory_instanceValue = newTransformInfoHttpStoreFactory()
+        try:
+            TransformInfoHttpStoreFactory_instanceValue = newTransformInfoHttpStoreFactory()
+        except JException:
+            TransformInfoHttpStoreFactory_instanceFailed = true
+            raise
+    elif TransformInfoHttpStoreFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoHttpStoreFactory")
     TransformInfoHttpStoreFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method getInstance*(this: TransformInfoHttpStoreFactory, databaseHashMap: HashMa
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoHttpStoreFactory() {.used.} =
         discard TransformInfoHttpStoreFactory.getInstance()
+        discard TransformInfoHttpStoreFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoHttpStoreFactory*() =
         discard TransformInfoHttpStoreFactory.instance
 
 

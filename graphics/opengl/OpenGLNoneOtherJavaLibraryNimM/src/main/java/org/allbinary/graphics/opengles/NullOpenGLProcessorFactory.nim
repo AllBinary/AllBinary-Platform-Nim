@@ -15,10 +15,17 @@ proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.di
 
 var NullOpenGLProcessorFactory_instanceValue: OpenGLProcessor
 var NullOpenGLProcessorFactory_instanceSet = false
+var NullOpenGLProcessorFactory_instanceFailed = false
 proc instance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor =
     if not NullOpenGLProcessorFactory_instanceSet:
         NullOpenGLProcessorFactory_instanceSet = true
-        NullOpenGLProcessorFactory_instanceValue = newOpenGLProcessor()
+        try:
+            NullOpenGLProcessorFactory_instanceValue = newOpenGLProcessor()
+        except JException:
+            NullOpenGLProcessorFactory_instanceFailed = true
+            raise
+    elif NullOpenGLProcessorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullOpenGLProcessorFactory")
     NullOpenGLProcessorFactory_instanceValue
 
 
@@ -35,6 +42,11 @@ proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.di
 when defined(jStaticCheck):
     proc jStaticCheckNullOpenGLProcessorFactory() {.used.} =
         discard NullOpenGLProcessorFactory.getInstance()
+        discard NullOpenGLProcessorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitNullOpenGLProcessorFactory*() =
         discard NullOpenGLProcessorFactory.instance
 
 

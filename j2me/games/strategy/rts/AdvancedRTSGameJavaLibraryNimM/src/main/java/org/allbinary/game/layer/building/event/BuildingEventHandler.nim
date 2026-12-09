@@ -39,10 +39,17 @@ export BuildingEventListenerInterfaceModule
 
 var BuildingEventHandler_eventHandlerValue: BuildingEventHandler
 var BuildingEventHandler_eventHandlerSet = false
+var BuildingEventHandler_eventHandlerFailed = false
 proc eventHandler*(t: typedesc[BuildingEventHandler]): BuildingEventHandler =
     if not BuildingEventHandler_eventHandlerSet:
         BuildingEventHandler_eventHandlerSet = true
-        BuildingEventHandler_eventHandlerValue = newBuildingEventHandler()
+        try:
+            BuildingEventHandler_eventHandlerValue = newBuildingEventHandler()
+        except JException:
+            BuildingEventHandler_eventHandlerFailed = true
+            raise
+    elif BuildingEventHandler_eventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BuildingEventHandler")
     BuildingEventHandler_eventHandlerValue
 proc `eventHandler=`*(t: typedesc[BuildingEventHandler], value: BuildingEventHandler) =
     BuildingEventHandler_eventHandlerSet = true
@@ -68,6 +75,11 @@ method process*(this: BuildingEventHandler, eventObject: AllBinaryEventObject, e
 when defined(jStaticCheck):
     proc jStaticCheckBuildingEventHandler() {.used.} =
         discard BuildingEventHandler.getInstance()
+        discard BuildingEventHandler.eventHandler
+
+
+when defined(jClinits):
+    proc jclinitBuildingEventHandler*() =
         discard BuildingEventHandler.eventHandler
 
 

@@ -32,10 +32,17 @@ export BasicEmailQueueModule
 
 var EmailQueueFactory_emailQueueInterfaceValue: EmailQueueInterface
 var EmailQueueFactory_emailQueueInterfaceSet = false
+var EmailQueueFactory_emailQueueInterfaceFailed = false
 proc emailQueueInterface*(t: typedesc[EmailQueueFactory]): EmailQueueInterface =
     if not EmailQueueFactory_emailQueueInterfaceSet:
         EmailQueueFactory_emailQueueInterfaceSet = true
-        EmailQueueFactory_emailQueueInterfaceValue = EmailQueueInterface(JObject(BasicEmailQueue.getInstance()))
+        try:
+            EmailQueueFactory_emailQueueInterfaceValue = EmailQueueInterface(JObject(BasicEmailQueue.getInstance()))
+        except JException:
+            EmailQueueFactory_emailQueueInterfaceFailed = true
+            raise
+    elif EmailQueueFactory_emailQueueInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmailQueueFactory")
     EmailQueueFactory_emailQueueInterfaceValue
 proc `emailQueueInterface=`*(t: typedesc[EmailQueueFactory], value: EmailQueueInterface) =
     EmailQueueFactory_emailQueueInterfaceSet = true
@@ -56,6 +63,11 @@ proc getInstance*(t: typedesc[EmailQueueFactory]): EmailQueueInterface {.discard
 when defined(jStaticCheck):
     proc jStaticCheckEmailQueueFactory() {.used.} =
         discard EmailQueueFactory.getInstance()
+        discard EmailQueueFactory.emailQueueInterface
+
+
+when defined(jClinits):
+    proc jclinitEmailQueueFactory*() =
         discard EmailQueueFactory.emailQueueInterface
 
 

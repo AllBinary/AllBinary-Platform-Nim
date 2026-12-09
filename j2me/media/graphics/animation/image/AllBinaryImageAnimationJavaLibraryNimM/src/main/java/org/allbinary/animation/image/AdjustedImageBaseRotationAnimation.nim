@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/math/AngleInfo as AngleInfoModule
@@ -33,8 +33,8 @@ type
         dx*: int32
         dy*: int32
 
-proc newAdjustedImageBaseRotationAnimation*(image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageBaseRotationAnimation
-proc initAdjustedImageBaseRotationAnimation*(this: AdjustedImageBaseRotationAnimation, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
+proc newAdjustedImageBaseRotationAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageBaseRotationAnimation
+proc initAdjustedImageBaseRotationAnimation*(this: AdjustedImageBaseRotationAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
 method init*(this: AdjustedImageBaseRotationAnimation, dx: int32, dy: int32) {.base.}
 method paintXY*(this: AdjustedImageBaseRotationAnimation, graphics: Graphics, x: int32, y: int32)
 
@@ -46,12 +46,12 @@ proc initFieldsAdjustedImageBaseRotationAnimation(this: AdjustedImageBaseRotatio
     this.dy = 0
     discard
 
-proc initAdjustedImageBaseRotationAnimation*(this: AdjustedImageBaseRotationAnimation, image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
+proc initAdjustedImageBaseRotationAnimation*(this: AdjustedImageBaseRotationAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
         initImageBaseRotationAnimation(this, image, angleInfo, totalAngle, animationBehavior)
         this.initFieldsAdjustedImageBaseRotationAnimation()
         this.init(dx, dy)
 
-proc newAdjustedImageBaseRotationAnimation*(image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageBaseRotationAnimation =
+proc newAdjustedImageBaseRotationAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageBaseRotationAnimation =
     result = AdjustedImageBaseRotationAnimation()
     initAdjustedImageBaseRotationAnimation(result, image, angleInfo, totalAngle, dx, dy, animationBehavior)
 
@@ -63,5 +63,5 @@ method paintXY*(this: AdjustedImageBaseRotationAnimation, graphics: Graphics, x:
         jSuperStatement(procCall ImageBaseRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
 
 when declared(newAdjustedImageBaseRotationAnimationHook6):
-    newAdjustedImageBaseRotationAnimationHook6 = proc (image: Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAdjustedImageBaseRotationAnimation(image, angleInfo, totalAngle, dx, dy, animationBehavior)
+    newAdjustedImageBaseRotationAnimationHook6 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAdjustedImageBaseRotationAnimation(image, angleInfo, totalAngle, dx, dy, animationBehavior)
 

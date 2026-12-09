@@ -66,10 +66,17 @@ export BasicColorUtilModule
 
 var BasicColorFactory_instanceValue: BasicColorFactory
 var BasicColorFactory_instanceSet = false
+var BasicColorFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicColorFactory]): BasicColorFactory =
     if not BasicColorFactory_instanceSet:
         BasicColorFactory_instanceSet = true
-        BasicColorFactory_instanceValue = newBasicColorFactory()
+        try:
+            BasicColorFactory_instanceValue = newBasicColorFactory()
+        except JException:
+            BasicColorFactory_instanceFailed = true
+            raise
+    elif BasicColorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicColorFactory")
     BasicColorFactory_instanceValue
 
 
@@ -132,6 +139,11 @@ method createInstanceARGB*(this: BasicColorFactory, alphaValue: int32, r: int32,
 when defined(jStaticCheck):
     proc jStaticCheckBasicColorFactory() {.used.} =
         discard BasicColorFactory.getInstance()
+        discard BasicColorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicColorFactory*() =
         discard BasicColorFactory.instance
 
 

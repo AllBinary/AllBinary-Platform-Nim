@@ -29,10 +29,17 @@ method showGamePaintable*(this: NullDemoPaintable)
 
 var NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue: NullDemoPaintable
 var NullDemoPaintable_NULL_DEMO_PAINTABLEStaticSet = false
+var NullDemoPaintable_NULL_DEMO_PAINTABLEStaticFailed = false
 proc NULL_DEMO_PAINTABLEStatic*(t: typedesc[NullDemoPaintable]): NullDemoPaintable =
     if not NullDemoPaintable_NULL_DEMO_PAINTABLEStaticSet:
         NullDemoPaintable_NULL_DEMO_PAINTABLEStaticSet = true
-        NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue = newNullDemoPaintable()
+        try:
+            NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue = newNullDemoPaintable()
+        except JException:
+            NullDemoPaintable_NULL_DEMO_PAINTABLEStaticFailed = true
+            raise
+    elif NullDemoPaintable_NULL_DEMO_PAINTABLEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullDemoPaintable")
     NullDemoPaintable_NULL_DEMO_PAINTABLEStaticValue
 
 
@@ -48,6 +55,11 @@ method showGamePaintable*(this: NullDemoPaintable) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullDemoPaintable() {.used.} =
+        discard NullDemoPaintable.NULL_DEMO_PAINTABLEStatic
+
+
+when defined(jClinits):
+    proc jclinitNullDemoPaintable*() =
         discard NullDemoPaintable.NULL_DEMO_PAINTABLEStatic
 
 

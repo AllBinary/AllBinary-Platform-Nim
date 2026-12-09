@@ -48,18 +48,32 @@ method getType*(this: NullGameCanvas): int32 {.discardable.}
 
 var NullGameCanvas_NO_GAMEValue: string
 var NullGameCanvas_NO_GAMESet = false
+var NullGameCanvas_NO_GAMEFailed = false
 proc NO_GAME*(t: typedesc[NullGameCanvas]): string =
     if not NullGameCanvas_NO_GAMESet:
         NullGameCanvas_NO_GAMESet = true
-        NullGameCanvas_NO_GAMEValue = "No Background Game"
+        try:
+            NullGameCanvas_NO_GAMEValue = "No Background Game"
+        except JException:
+            NullGameCanvas_NO_GAMEFailed = true
+            raise
+    elif NullGameCanvas_NO_GAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullGameCanvas")
     NullGameCanvas_NO_GAMEValue
 
 var NullGameCanvas_TYPEValue: int32
 var NullGameCanvas_TYPESet = false
+var NullGameCanvas_TYPEFailed = false
 proc TYPE*(t: typedesc[NullGameCanvas]): int32 =
     if not NullGameCanvas_TYPESet:
         NullGameCanvas_TYPESet = true
-        NullGameCanvas_TYPEValue = 1
+        try:
+            NullGameCanvas_TYPEValue = 1
+        except JException:
+            NullGameCanvas_TYPEFailed = true
+            raise
+    elif NullGameCanvas_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullGameCanvas")
     NullGameCanvas_TYPEValue
 
 import javax/microedition/lcdui/NullCommandListener as NullCommandListenerModule
@@ -77,10 +91,17 @@ export CommonStringsModule
 
 var NullGameCanvas_instanceValue: JObject
 var NullGameCanvas_instanceSet = false
+var NullGameCanvas_instanceFailed = false
 proc instance*(t: typedesc[NullGameCanvas]): JObject =
     if not NullGameCanvas_instanceSet:
         NullGameCanvas_instanceSet = true
-        NullGameCanvas_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            NullGameCanvas_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            NullGameCanvas_instanceFailed = true
+            raise
+    elif NullGameCanvas_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullGameCanvas")
     NullGameCanvas_instanceValue
 proc `instance=`*(t: typedesc[NullGameCanvas], value: JObject) =
     NullGameCanvas_instanceSet = true
@@ -161,6 +182,11 @@ when defined(jStaticCheck):
         discard NullGameCanvas.createNull()
         discard NullGameCanvas.getInstance()
         discard NullGameCanvas.createCanvas(default(AllBinaryGameLayerManager))
+        discard NullGameCanvas.instance
+
+
+when defined(jClinits):
+    proc jclinitNullGameCanvas*() =
         discard NullGameCanvas.instance
 
 

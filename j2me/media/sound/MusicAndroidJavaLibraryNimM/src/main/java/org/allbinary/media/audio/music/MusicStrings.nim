@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[MusicStrings]): MusicStrings {.discardable.}
 
 var MusicStrings_instanceValue: MusicStrings
 var MusicStrings_instanceSet = false
+var MusicStrings_instanceFailed = false
 proc instance*(t: typedesc[MusicStrings]): MusicStrings =
     if not MusicStrings_instanceSet:
         MusicStrings_instanceSet = true
-        MusicStrings_instanceValue = newMusicStrings()
+        try:
+            MusicStrings_instanceValue = newMusicStrings()
+        except JException:
+            MusicStrings_instanceFailed = true
+            raise
+    elif MusicStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MusicStrings")
     MusicStrings_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[MusicStrings]): MusicStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckMusicStrings() {.used.} =
         discard MusicStrings.getInstance()
+        discard MusicStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitMusicStrings*() =
         discard MusicStrings.instance
 
 

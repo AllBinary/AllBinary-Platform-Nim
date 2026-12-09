@@ -29,18 +29,32 @@ proc getInstance*(t: typedesc[KeySpecFactory], algorithm: string, keyData: JArra
 
 var KeySpecFactory_DESValue: string
 var KeySpecFactory_DESSet = false
+var KeySpecFactory_DESFailed = false
 proc DES*(t: typedesc[KeySpecFactory]): string =
     if not KeySpecFactory_DESSet:
         KeySpecFactory_DESSet = true
-        KeySpecFactory_DESValue = "DES"
+        try:
+            KeySpecFactory_DESValue = "DES"
+        except JException:
+            KeySpecFactory_DESFailed = true
+            raise
+    elif KeySpecFactory_DESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class KeySpecFactory")
     KeySpecFactory_DESValue
 
 var KeySpecFactory_DESEDEValue: string
 var KeySpecFactory_DESEDESet = false
+var KeySpecFactory_DESEDEFailed = false
 proc DESEDE*(t: typedesc[KeySpecFactory]): string =
     if not KeySpecFactory_DESEDESet:
         KeySpecFactory_DESEDESet = true
-        KeySpecFactory_DESEDEValue = "DESede"
+        try:
+            KeySpecFactory_DESEDEValue = "DESede"
+        except JException:
+            KeySpecFactory_DESEDEFailed = true
+            raise
+    elif KeySpecFactory_DESEDEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class KeySpecFactory")
     KeySpecFactory_DESEDEValue
 
 

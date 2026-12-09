@@ -32,10 +32,17 @@ export MultiPlayerGameFeatureFactoryModule
 
 var PostGameCommandFactory_instanceValue: PostGameCommandFactory
 var PostGameCommandFactory_instanceSet = false
+var PostGameCommandFactory_instanceFailed = false
 proc instance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory =
     if not PostGameCommandFactory_instanceSet:
         PostGameCommandFactory_instanceSet = true
-        PostGameCommandFactory_instanceValue = newPostGameCommandFactory()
+        try:
+            PostGameCommandFactory_instanceValue = newPostGameCommandFactory()
+        except JException:
+            PostGameCommandFactory_instanceFailed = true
+            raise
+    elif PostGameCommandFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PostGameCommandFactory")
     PostGameCommandFactory_instanceValue
 
 
@@ -55,6 +62,11 @@ method addCommands*(this: PostGameCommandFactory, canvas: Canvas) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckPostGameCommandFactory() {.used.} =
         discard PostGameCommandFactory.getInstance()
+        discard PostGameCommandFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPostGameCommandFactory*() =
         discard PostGameCommandFactory.instance
 
 

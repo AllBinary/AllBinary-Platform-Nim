@@ -37,10 +37,17 @@ export FileStreamFactoryModule
 
 var DataOutputStreamFactory_instanceValue: DataOutputStreamFactory
 var DataOutputStreamFactory_instanceSet = false
+var DataOutputStreamFactory_instanceFailed = false
 proc instance*(t: typedesc[DataOutputStreamFactory]): DataOutputStreamFactory =
     if not DataOutputStreamFactory_instanceSet:
         DataOutputStreamFactory_instanceSet = true
-        DataOutputStreamFactory_instanceValue = newDataOutputStreamFactory()
+        try:
+            DataOutputStreamFactory_instanceValue = newDataOutputStreamFactory()
+        except JException:
+            DataOutputStreamFactory_instanceFailed = true
+            raise
+    elif DataOutputStreamFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DataOutputStreamFactory")
     DataOutputStreamFactory_instanceValue
 
 
@@ -68,6 +75,11 @@ method getInstance*(this: DataOutputStreamFactory, filePath: string, fileName: s
 when defined(jStaticCheck):
     proc jStaticCheckDataOutputStreamFactory() {.used.} =
         discard DataOutputStreamFactory.getInstance()
+        discard DataOutputStreamFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitDataOutputStreamFactory*() =
         discard DataOutputStreamFactory.instance
 
 

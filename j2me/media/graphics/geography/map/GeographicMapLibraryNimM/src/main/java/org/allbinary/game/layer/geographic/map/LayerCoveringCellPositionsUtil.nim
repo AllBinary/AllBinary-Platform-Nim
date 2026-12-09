@@ -40,10 +40,17 @@ method getAll*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: Bas
 
 var LayerCoveringCellPositionsUtil_instanceValue: LayerCoveringCellPositionsUtil
 var LayerCoveringCellPositionsUtil_instanceSet = false
+var LayerCoveringCellPositionsUtil_instanceFailed = false
 proc instance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPositionsUtil =
     if not LayerCoveringCellPositionsUtil_instanceSet:
         LayerCoveringCellPositionsUtil_instanceSet = true
-        LayerCoveringCellPositionsUtil_instanceValue = newLayerCoveringCellPositionsUtil()
+        try:
+            LayerCoveringCellPositionsUtil_instanceValue = newLayerCoveringCellPositionsUtil()
+        except JException:
+            LayerCoveringCellPositionsUtil_instanceFailed = true
+            raise
+    elif LayerCoveringCellPositionsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerCoveringCellPositionsUtil")
     LayerCoveringCellPositionsUtil_instanceValue
 
 
@@ -79,6 +86,11 @@ method getAll*(this: LayerCoveringCellPositionsUtil, geographicMapInterface: Bas
 when defined(jStaticCheck):
     proc jStaticCheckLayerCoveringCellPositionsUtil() {.used.} =
         discard LayerCoveringCellPositionsUtil.getInstance()
+        discard LayerCoveringCellPositionsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerCoveringCellPositionsUtil*() =
         discard LayerCoveringCellPositionsUtil.instance
 
 

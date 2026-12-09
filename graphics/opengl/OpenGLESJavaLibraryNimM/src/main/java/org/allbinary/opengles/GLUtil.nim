@@ -42,10 +42,17 @@ method rotateUVs*(this: GLUtil, uvs: JArray[float32], angleDegrees: float32, piv
 
 var GLUtil_instanceValue: GLUtil
 var GLUtil_instanceSet = false
+var GLUtil_instanceFailed = false
 proc instance*(t: typedesc[GLUtil]): GLUtil =
     if not GLUtil_instanceSet:
         GLUtil_instanceSet = true
-        GLUtil_instanceValue = newGLUtil()
+        try:
+            GLUtil_instanceValue = newGLUtil()
+        except JException:
+            GLUtil_instanceFailed = true
+            raise
+    elif GLUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GLUtil")
     GLUtil_instanceValue
 
 
@@ -122,6 +129,11 @@ method rotateUVs*(this: GLUtil, uvs: JArray[float32], angleDegrees: float32, piv
 when defined(jStaticCheck):
     proc jStaticCheckGLUtil() {.used.} =
         discard GLUtil.getInstance()
+        discard GLUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGLUtil*() =
         discard GLUtil.instance
 
 

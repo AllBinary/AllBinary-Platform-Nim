@@ -28,10 +28,17 @@ proc newNullRecordStore*(): NullRecordStore
 
 var NullRecordStore_NULL_RECORD_STOREStaticValue: NullRecordStore
 var NullRecordStore_NULL_RECORD_STOREStaticSet = false
+var NullRecordStore_NULL_RECORD_STOREStaticFailed = false
 proc NULL_RECORD_STOREStatic*(t: typedesc[NullRecordStore]): NullRecordStore =
     if not NullRecordStore_NULL_RECORD_STOREStaticSet:
         NullRecordStore_NULL_RECORD_STOREStaticSet = true
-        NullRecordStore_NULL_RECORD_STOREStaticValue = newNullRecordStore()
+        try:
+            NullRecordStore_NULL_RECORD_STOREStaticValue = newNullRecordStore()
+        except JException:
+            NullRecordStore_NULL_RECORD_STOREStaticFailed = true
+            raise
+    elif NullRecordStore_NULL_RECORD_STOREStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRecordStore")
     NullRecordStore_NULL_RECORD_STOREStaticValue
 proc `NULL_RECORD_STOREStatic=`*(t: typedesc[NullRecordStore], value: NullRecordStore) =
     NullRecordStore_NULL_RECORD_STOREStaticSet = true
@@ -47,6 +54,11 @@ proc newNullRecordStore*(): NullRecordStore =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullRecordStore() {.used.} =
+        discard NullRecordStore.NULL_RECORD_STOREStatic
+
+
+when defined(jClinits):
+    proc jclinitNullRecordStore*() =
         discard NullRecordStore.NULL_RECORD_STOREStatic
 
 

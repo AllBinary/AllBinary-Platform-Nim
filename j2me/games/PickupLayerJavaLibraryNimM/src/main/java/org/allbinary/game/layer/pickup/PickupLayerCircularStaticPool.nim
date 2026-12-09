@@ -37,10 +37,17 @@ export PickupLayerModule
 
 var PickupLayerCircularStaticPool_SINGLETONValue: PickupLayerCircularStaticPool
 var PickupLayerCircularStaticPool_SINGLETONSet = false
+var PickupLayerCircularStaticPool_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PickupLayerCircularStaticPool]): PickupLayerCircularStaticPool =
     if not PickupLayerCircularStaticPool_SINGLETONSet:
         PickupLayerCircularStaticPool_SINGLETONSet = true
-        PickupLayerCircularStaticPool_SINGLETONValue = newPickupLayerCircularStaticPool()
+        try:
+            PickupLayerCircularStaticPool_SINGLETONValue = newPickupLayerCircularStaticPool()
+        except JException:
+            PickupLayerCircularStaticPool_SINGLETONFailed = true
+            raise
+    elif PickupLayerCircularStaticPool_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PickupLayerCircularStaticPool")
     PickupLayerCircularStaticPool_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[PickupLayerCircularStaticPool], value: PickupLayerCircularStaticPool) =
     PickupLayerCircularStaticPool_SINGLETONSet = true
@@ -68,6 +75,11 @@ method getInstanceXYZ*(this: PickupLayerCircularStaticPool, pickedUpLayerInterfa
 when defined(jStaticCheck):
     proc jStaticCheckPickupLayerCircularStaticPool() {.used.} =
         discard PickupLayerCircularStaticPool.getInstance()
+        discard PickupLayerCircularStaticPool.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPickupLayerCircularStaticPool*() =
         discard PickupLayerCircularStaticPool.SINGLETON
 
 

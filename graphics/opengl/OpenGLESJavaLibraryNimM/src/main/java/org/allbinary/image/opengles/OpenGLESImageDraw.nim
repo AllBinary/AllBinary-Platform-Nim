@@ -31,10 +31,17 @@ method draw*(this: OpenGLESImageDraw, gl: GL10, x: int32, y: int32, z: int32) {.
 
 var OpenGLESImageDraw_instanceValue: OpenGLESImageDraw
 var OpenGLESImageDraw_instanceSet = false
+var OpenGLESImageDraw_instanceFailed = false
 proc instance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw =
     if not OpenGLESImageDraw_instanceSet:
         OpenGLESImageDraw_instanceSet = true
-        OpenGLESImageDraw_instanceValue = newOpenGLESImageDraw()
+        try:
+            OpenGLESImageDraw_instanceValue = newOpenGLESImageDraw()
+        except JException:
+            OpenGLESImageDraw_instanceFailed = true
+            raise
+    elif OpenGLESImageDraw_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESImageDraw")
     OpenGLESImageDraw_instanceValue
 
 
@@ -57,6 +64,11 @@ method draw*(this: OpenGLESImageDraw, gl: GL10, x: int32, y: int32, z: int32) {.
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESImageDraw() {.used.} =
         discard OpenGLESImageDraw.getInstance()
+        discard OpenGLESImageDraw.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLESImageDraw*() =
         discard OpenGLESImageDraw.instance
 
 

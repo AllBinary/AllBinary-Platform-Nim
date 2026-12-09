@@ -104,10 +104,17 @@ export InventoryColumnUtilModule
 
 var InventorySearchUtil_instanceValue: InventorySearchUtil
 var InventorySearchUtil_instanceSet = false
+var InventorySearchUtil_instanceFailed = false
 proc instance*(t: typedesc[InventorySearchUtil]): InventorySearchUtil =
     if not InventorySearchUtil_instanceSet:
         InventorySearchUtil_instanceSet = true
-        InventorySearchUtil_instanceValue = newInventorySearchUtil()
+        try:
+            InventorySearchUtil_instanceValue = newInventorySearchUtil()
+        except JException:
+            InventorySearchUtil_instanceFailed = true
+            raise
+    elif InventorySearchUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventorySearchUtil")
     InventorySearchUtil_instanceValue
 
 
@@ -268,6 +275,11 @@ method search*(this: InventorySearchUtil, abeClientInformation: AbeClientInforma
 when defined(jStaticCheck):
     proc jStaticCheckInventorySearchUtil() {.used.} =
         discard InventorySearchUtil.getInstance()
+        discard InventorySearchUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitInventorySearchUtil*() =
         discard InventorySearchUtil.instance
 
 

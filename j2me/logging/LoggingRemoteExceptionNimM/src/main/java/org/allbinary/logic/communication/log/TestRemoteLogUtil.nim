@@ -28,10 +28,17 @@ proc main*(t: typedesc[TestRemoteLogUtil], args: JArray[string])
 
 var TestRemoteLogUtil_PATHValue: string
 var TestRemoteLogUtil_PATHSet = false
+var TestRemoteLogUtil_PATHFailed = false
 proc PATH*(t: typedesc[TestRemoteLogUtil]): string =
     if not TestRemoteLogUtil_PATHSet:
         TestRemoteLogUtil_PATHSet = true
-        TestRemoteLogUtil_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        try:
+            TestRemoteLogUtil_PATHValue = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+        except JException:
+            TestRemoteLogUtil_PATHFailed = true
+            raise
+    elif TestRemoteLogUtil_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TestRemoteLogUtil")
     TestRemoteLogUtil_PATHValue
 
 import org/allbinary/globals/Globals as GlobalsModule

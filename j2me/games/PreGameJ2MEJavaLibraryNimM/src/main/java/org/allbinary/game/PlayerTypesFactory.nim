@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory {.discard
 
 var PlayerTypesFactory_SINGLETONValue: PlayerTypesFactory
 var PlayerTypesFactory_SINGLETONSet = false
+var PlayerTypesFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory =
     if not PlayerTypesFactory_SINGLETONSet:
         PlayerTypesFactory_SINGLETONSet = true
-        PlayerTypesFactory_SINGLETONValue = newPlayerTypesFactory()
+        try:
+            PlayerTypesFactory_SINGLETONValue = newPlayerTypesFactory()
+        except JException:
+            PlayerTypesFactory_SINGLETONFailed = true
+            raise
+    elif PlayerTypesFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlayerTypesFactory")
     PlayerTypesFactory_SINGLETONValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckPlayerTypesFactory() {.used.} =
         discard PlayerTypesFactory.getInstance()
+        discard PlayerTypesFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPlayerTypesFactory*() =
         discard PlayerTypesFactory.SINGLETON
 
 

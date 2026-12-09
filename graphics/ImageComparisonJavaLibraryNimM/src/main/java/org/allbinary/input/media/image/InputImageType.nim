@@ -42,10 +42,17 @@ export StdUtilModule
 
 var InputImageType_hashMapValue: HashMap
 var InputImageType_hashMapSet = false
+var InputImageType_hashMapFailed = false
 proc hashMap*(t: typedesc[InputImageType]): HashMap =
     if not InputImageType_hashMapSet:
         InputImageType_hashMapSet = true
-        InputImageType_hashMapValue = StdUtil.getInstance().createHashMap()
+        try:
+            InputImageType_hashMapValue = StdUtil.getInstance().createHashMap()
+        except JException:
+            InputImageType_hashMapFailed = true
+            raise
+    elif InputImageType_hashMapFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputImageType")
     InputImageType_hashMapValue
 proc `hashMap=`*(t: typedesc[InputImageType], value: HashMap) =
     InputImageType_hashMapSet = true
@@ -53,18 +60,32 @@ proc `hashMap=`*(t: typedesc[InputImageType], value: HashMap) =
 
 var InputImageType_TYPE_VECTORValue: BasicArrayList
 var InputImageType_TYPE_VECTORSet = false
+var InputImageType_TYPE_VECTORFailed = false
 proc TYPE_VECTORPrivate*(t: typedesc[InputImageType]): BasicArrayList =
     if not InputImageType_TYPE_VECTORSet:
         InputImageType_TYPE_VECTORSet = true
-        InputImageType_TYPE_VECTORValue = newBasicArrayListD()
+        try:
+            InputImageType_TYPE_VECTORValue = newBasicArrayListD()
+        except JException:
+            InputImageType_TYPE_VECTORFailed = true
+            raise
+    elif InputImageType_TYPE_VECTORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputImageType")
     InputImageType_TYPE_VECTORValue
 
 var InputImageType_CAPTUREValue: InputImageType
 var InputImageType_CAPTURESet = false
+var InputImageType_CAPTUREFailed = false
 proc CAPTURE*(t: typedesc[InputImageType]): InputImageType =
     if not InputImageType_CAPTURESet:
         InputImageType_CAPTURESet = true
-        InputImageType_CAPTUREValue = newInputImageType("Capture", 0)
+        try:
+            InputImageType_CAPTUREValue = newInputImageType("Capture", 0)
+        except JException:
+            InputImageType_CAPTUREFailed = true
+            raise
+    elif InputImageType_CAPTUREFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputImageType")
     InputImageType_CAPTUREValue
 proc `CAPTURE=`*(t: typedesc[InputImageType], value: InputImageType) =
     InputImageType_CAPTURESet = true
@@ -72,10 +93,17 @@ proc `CAPTURE=`*(t: typedesc[InputImageType], value: InputImageType) =
 
 var InputImageType_COMPARISONValue: InputImageType
 var InputImageType_COMPARISONSet = false
+var InputImageType_COMPARISONFailed = false
 proc COMPARISON*(t: typedesc[InputImageType]): InputImageType =
     if not InputImageType_COMPARISONSet:
         InputImageType_COMPARISONSet = true
-        InputImageType_COMPARISONValue = newInputImageType("Comparison", 1)
+        try:
+            InputImageType_COMPARISONValue = newInputImageType("Comparison", 1)
+        except JException:
+            InputImageType_COMPARISONFailed = true
+            raise
+    elif InputImageType_COMPARISONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputImageType")
     InputImageType_COMPARISONValue
 proc `COMPARISON=`*(t: typedesc[InputImageType], value: InputImageType) =
     InputImageType_COMPARISONSet = true
@@ -83,10 +111,17 @@ proc `COMPARISON=`*(t: typedesc[InputImageType], value: InputImageType) =
 
 var InputImageType_MOTIONValue: InputImageType
 var InputImageType_MOTIONSet = false
+var InputImageType_MOTIONFailed = false
 proc MOTION*(t: typedesc[InputImageType]): InputImageType =
     if not InputImageType_MOTIONSet:
         InputImageType_MOTIONSet = true
-        InputImageType_MOTIONValue = newInputImageType("Motion", 2)
+        try:
+            InputImageType_MOTIONValue = newInputImageType("Motion", 2)
+        except JException:
+            InputImageType_MOTIONFailed = true
+            raise
+    elif InputImageType_MOTIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputImageType")
     InputImageType_MOTIONValue
 proc `MOTION=`*(t: typedesc[InputImageType], value: InputImageType) =
     InputImageType_MOTIONSet = true
@@ -129,6 +164,15 @@ when defined(jStaticCheck):
     proc jStaticCheckInputImageType() {.used.} =
         discard InputImageType.getInstance(default(string))
         discard InputImageType.getAllAsVector()
+        discard InputImageType.hashMap
+        discard InputImageType.TYPE_VECTORPrivate
+        discard InputImageType.CAPTURE
+        discard InputImageType.COMPARISON
+        discard InputImageType.MOTION
+
+
+when defined(jClinits):
+    proc jclinitInputImageType*() =
         discard InputImageType.hashMap
         discard InputImageType.TYPE_VECTORPrivate
         discard InputImageType.CAPTURE

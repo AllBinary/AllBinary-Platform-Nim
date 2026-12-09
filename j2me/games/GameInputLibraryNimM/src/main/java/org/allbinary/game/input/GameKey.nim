@@ -34,10 +34,17 @@ export StringUtilModule
 
 var GameKey_NULL_GAME_KEYValue: GameKey
 var GameKey_NULL_GAME_KEYSet = false
+var GameKey_NULL_GAME_KEYFailed = false
 proc NULL_GAME_KEY*(t: typedesc[GameKey]): GameKey =
     if not GameKey_NULL_GAME_KEYSet:
         GameKey_NULL_GAME_KEYSet = true
-        GameKey_NULL_GAME_KEYValue = newGameKey(-1, StringUtil.getInstance().NULL_STRING)
+        try:
+            GameKey_NULL_GAME_KEYValue = newGameKey(-1, StringUtil.getInstance().NULL_STRING)
+        except JException:
+            GameKey_NULL_GAME_KEYFailed = true
+            raise
+    elif GameKey_NULL_GAME_KEYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKey")
     GameKey_NULL_GAME_KEYValue
 
 
@@ -53,6 +60,11 @@ method toString*(this: GameKey): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameKey() {.used.} =
+        discard GameKey.NULL_GAME_KEY
+
+
+when defined(jClinits):
+    proc jclinitGameKey*() =
         discard GameKey.NULL_GAME_KEY
 
 

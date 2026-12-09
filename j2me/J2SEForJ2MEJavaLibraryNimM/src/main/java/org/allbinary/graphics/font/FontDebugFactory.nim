@@ -32,10 +32,17 @@ method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.}
 
 var FontDebugFactory_instanceValue: FontDebugFactory
 var FontDebugFactory_instanceSet = false
+var FontDebugFactory_instanceFailed = false
 proc instance*(t: typedesc[FontDebugFactory]): FontDebugFactory =
     if not FontDebugFactory_instanceSet:
         FontDebugFactory_instanceSet = true
-        FontDebugFactory_instanceValue = newFontDebugFactory()
+        try:
+            FontDebugFactory_instanceValue = newFontDebugFactory()
+        except JException:
+            FontDebugFactory_instanceFailed = true
+            raise
+    elif FontDebugFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FontDebugFactory")
     FontDebugFactory_instanceValue
 
 
@@ -55,6 +62,11 @@ method setFont*(this: FontDebugFactory, font: Font, graphics: Graphics) {.base.}
 when defined(jStaticCheck):
     proc jStaticCheckFontDebugFactory() {.used.} =
         discard FontDebugFactory.getInstance()
+        discard FontDebugFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitFontDebugFactory*() =
         discard FontDebugFactory.instance
 
 

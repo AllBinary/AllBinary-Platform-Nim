@@ -34,10 +34,17 @@ method getName*(this: NullTickable): string {.discardable.}
 
 var NullTickable_SINGLETONValue: NullTickable
 var NullTickable_SINGLETONSet = false
+var NullTickable_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NullTickable]): NullTickable =
     if not NullTickable_SINGLETONSet:
         NullTickable_SINGLETONSet = true
-        NullTickable_SINGLETONValue = newNullTickable()
+        try:
+            NullTickable_SINGLETONValue = newNullTickable()
+        except JException:
+            NullTickable_SINGLETONFailed = true
+            raise
+    elif NullTickable_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullTickable")
     NullTickable_SINGLETONValue
 
 
@@ -65,6 +72,11 @@ method getName*(this: NullTickable): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckNullTickable() {.used.} =
         discard NullTickable.getInstance()
+        discard NullTickable.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNullTickable*() =
         discard NullTickable.SINGLETON
 
 

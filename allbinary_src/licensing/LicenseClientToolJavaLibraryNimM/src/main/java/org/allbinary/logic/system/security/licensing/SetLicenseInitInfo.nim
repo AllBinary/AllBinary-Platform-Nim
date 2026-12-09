@@ -57,10 +57,17 @@ export PrintLicenseInitInfoModule
 
 var SetLicenseInitInfo_stdinputValue: BufferedReader
 var SetLicenseInitInfo_stdinputSet = false
+var SetLicenseInitInfo_stdinputFailed = false
 proc stdinput*(t: typedesc[SetLicenseInitInfo]): BufferedReader =
     if not SetLicenseInitInfo_stdinputSet:
         SetLicenseInitInfo_stdinputSet = true
-        SetLicenseInitInfo_stdinputValue = newBufferedReader(newInputStreamReader(System.`in`))
+        try:
+            SetLicenseInitInfo_stdinputValue = newBufferedReader(newInputStreamReader(System.`in`))
+        except JException:
+            SetLicenseInitInfo_stdinputFailed = true
+            raise
+    elif SetLicenseInitInfo_stdinputFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SetLicenseInitInfo")
     SetLicenseInitInfo_stdinputValue
 proc `stdinput=`*(t: typedesc[SetLicenseInitInfo], value: BufferedReader) =
     SetLicenseInitInfo_stdinputSet = true
@@ -118,6 +125,11 @@ proc main*(t: typedesc[SetLicenseInitInfo], args: JArray[string]) =
 when defined(jStaticCheck):
     proc jStaticCheckSetLicenseInitInfo() {.used.} =
         SetLicenseInitInfo.main(default(JArray[string]))
+        discard SetLicenseInitInfo.stdinput
+
+
+when defined(jClinits):
+    proc jclinitSetLicenseInitInfo*() =
         discard SetLicenseInitInfo.stdinput
 
 

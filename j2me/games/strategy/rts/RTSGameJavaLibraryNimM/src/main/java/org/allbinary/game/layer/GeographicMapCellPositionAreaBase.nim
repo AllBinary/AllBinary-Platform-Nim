@@ -38,10 +38,17 @@ method update*(this: GeographicMapCellPositionAreaBase, geographicMapInterface: 
 
 var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue: GeographicMapCellPositionAreaBase
 var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet = false
+var GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEFailed = false
 proc NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE*(t: typedesc[GeographicMapCellPositionAreaBase]): GeographicMapCellPositionAreaBase =
     if not GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet:
         GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet = true
-        GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue = newGeographicMapCellPositionAreaBase()
+        try:
+            GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue = newGeographicMapCellPositionAreaBase()
+        except JException:
+            GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEFailed = true
+            raise
+    elif GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellPositionAreaBase")
     GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue
 
 
@@ -66,6 +73,11 @@ method update*(this: GeographicMapCellPositionAreaBase, geographicMapInterface: 
 
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellPositionAreaBase() {.used.} =
+        discard GeographicMapCellPositionAreaBase.NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellPositionAreaBase*() =
         discard GeographicMapCellPositionAreaBase.NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE
 
 

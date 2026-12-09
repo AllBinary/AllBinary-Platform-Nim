@@ -53,10 +53,17 @@ export LogConfigTypesModule
 
 var TransformGeneratorUtil_instanceValue: TransformGeneratorUtil
 var TransformGeneratorUtil_instanceSet = false
+var TransformGeneratorUtil_instanceFailed = false
 proc instance*(t: typedesc[TransformGeneratorUtil]): TransformGeneratorUtil =
     if not TransformGeneratorUtil_instanceSet:
         TransformGeneratorUtil_instanceSet = true
-        TransformGeneratorUtil_instanceValue = newTransformGeneratorUtil()
+        try:
+            TransformGeneratorUtil_instanceValue = newTransformGeneratorUtil()
+        except JException:
+            TransformGeneratorUtil_instanceFailed = true
+            raise
+    elif TransformGeneratorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformGeneratorUtil")
     TransformGeneratorUtil_instanceValue
 
 
@@ -102,6 +109,11 @@ method generate*(this: TransformGeneratorUtil, abeClientInformation: AbeClientIn
 when defined(jStaticCheck):
     proc jStaticCheckTransformGeneratorUtil() {.used.} =
         discard TransformGeneratorUtil.getInstance()
+        discard TransformGeneratorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformGeneratorUtil*() =
         discard TransformGeneratorUtil.instance
 
 

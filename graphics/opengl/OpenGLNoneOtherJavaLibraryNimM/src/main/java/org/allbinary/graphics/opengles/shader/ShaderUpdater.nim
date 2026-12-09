@@ -38,10 +38,17 @@ method onSurfaceCreated*(this: ShaderUpdater, gl: GL10, eglConfig: EGLConfig) {.
 
 var ShaderUpdater_instanceValue: ShaderUpdater
 var ShaderUpdater_instanceSet = false
+var ShaderUpdater_instanceFailed = false
 proc instance*(t: typedesc[ShaderUpdater]): ShaderUpdater =
     if not ShaderUpdater_instanceSet:
         ShaderUpdater_instanceSet = true
-        ShaderUpdater_instanceValue = newShaderUpdater()
+        try:
+            ShaderUpdater_instanceValue = newShaderUpdater()
+        except JException:
+            ShaderUpdater_instanceFailed = true
+            raise
+    elif ShaderUpdater_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShaderUpdater")
     ShaderUpdater_instanceValue
 
 
@@ -67,6 +74,11 @@ method onSurfaceCreated*(this: ShaderUpdater, gl: GL10, eglConfig: EGLConfig) {.
 when defined(jStaticCheck):
     proc jStaticCheckShaderUpdater() {.used.} =
         discard ShaderUpdater.getInstance()
+        discard ShaderUpdater.instance
+
+
+when defined(jClinits):
+    proc jclinitShaderUpdater*() =
         discard ShaderUpdater.instance
 
 

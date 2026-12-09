@@ -61,10 +61,17 @@ export GameFeatureUtilModule
 
 var GameFeatureItemStateListener_toggleListValue: BasicArrayList
 var GameFeatureItemStateListener_toggleListSet = false
+var GameFeatureItemStateListener_toggleListFailed = false
 proc toggleList*(t: typedesc[GameFeatureItemStateListener]): BasicArrayList =
     if not GameFeatureItemStateListener_toggleListSet:
         GameFeatureItemStateListener_toggleListSet = true
-        GameFeatureItemStateListener_toggleListValue = newBasicArrayListD()
+        try:
+            GameFeatureItemStateListener_toggleListValue = newBasicArrayListD()
+        except JException:
+            GameFeatureItemStateListener_toggleListFailed = true
+            raise
+    elif GameFeatureItemStateListener_toggleListFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameFeatureItemStateListener")
     GameFeatureItemStateListener_toggleListValue
 proc `toggleList=`*(t: typedesc[GameFeatureItemStateListener], value: BasicArrayList) =
     GameFeatureItemStateListener_toggleListSet = true
@@ -120,6 +127,11 @@ method itemStateChanged*(this: GameFeatureItemStateListener, item: Item) =
 when defined(jStaticCheck):
     proc jStaticCheckGameFeatureItemStateListener() {.used.} =
         GameFeatureItemStateListener.add(default(GameFeature))
+        discard GameFeatureItemStateListener.toggleList
+
+
+when defined(jClinits):
+    proc jclinitGameFeatureItemStateListener*() =
         discard GameFeatureItemStateListener.toggleList
 
 

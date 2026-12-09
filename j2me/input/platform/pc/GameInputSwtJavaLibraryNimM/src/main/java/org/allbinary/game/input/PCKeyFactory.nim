@@ -96,7 +96,7 @@ type
         DPAD_DOWN2*: PCGameKey
         DPAD_LEFT2*: PCGameKey
         DPAD_RIGHT2*: PCGameKey
-        COMMA*: PCGameKey
+        jfieldCOMMA*: PCGameKey
         SPACE*: PCGameKey
         DEL*: PCGameKey
         STAR*: PCGameKey
@@ -115,6 +115,8 @@ method isDown*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
 method isLeft*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
 method isRight*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
 method isEnter*(this: PCKeyFactory, input: Input): bool {.base, discardable.}
+template COMMA*(this: PCKeyFactory): untyped = this.jfieldCOMMA
+template `COMMA=`*(this: PCKeyFactory, value: untyped) = this.jfieldCOMMA = value
 
 import org/allbinary/math/PositionStrings as PositionStringsModule
 export PositionStringsModule
@@ -125,10 +127,17 @@ export CommonSepsModule
 
 var PCKeyFactory_SINGLETONValue: PCKeyFactory
 var PCKeyFactory_SINGLETONSet = false
+var PCKeyFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[PCKeyFactory]): PCKeyFactory =
     if not PCKeyFactory_SINGLETONSet:
         PCKeyFactory_SINGLETONSet = true
-        PCKeyFactory_SINGLETONValue = newPCKeyFactory()
+        try:
+            PCKeyFactory_SINGLETONValue = newPCKeyFactory()
+        except JException:
+            PCKeyFactory_SINGLETONFailed = true
+            raise
+    elif PCKeyFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PCKeyFactory")
     PCKeyFactory_SINGLETONValue
 
 
@@ -269,6 +278,11 @@ method isEnter*(this: PCKeyFactory, input: Input): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckPCKeyFactory() {.used.} =
         discard PCKeyFactory.getInstance()
+        discard PCKeyFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitPCKeyFactory*() =
         discard PCKeyFactory.SINGLETON
 
 

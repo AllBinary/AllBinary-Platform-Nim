@@ -33,10 +33,17 @@ method isLockedFeature*(this: LockedUtil, lockableFeatrue: LockableFeature): boo
 
 var LockedUtil_instanceValue: LockedUtil
 var LockedUtil_instanceSet = false
+var LockedUtil_instanceFailed = false
 proc instance*(t: typedesc[LockedUtil]): LockedUtil =
     if not LockedUtil_instanceSet:
         LockedUtil_instanceSet = true
-        LockedUtil_instanceValue = newLockedUtil()
+        try:
+            LockedUtil_instanceValue = newLockedUtil()
+        except JException:
+            LockedUtil_instanceFailed = true
+            raise
+    elif LockedUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LockedUtil")
     LockedUtil_instanceValue
 
 
@@ -59,6 +66,11 @@ method isLockedFeature*(this: LockedUtil, lockableFeatrue: LockableFeature): boo
 when defined(jStaticCheck):
     proc jStaticCheckLockedUtil() {.used.} =
         discard LockedUtil.getInstance()
+        discard LockedUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLockedUtil*() =
         discard LockedUtil.instance
 
 

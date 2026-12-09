@@ -38,10 +38,17 @@ export SmallIntegerSingletonFactoryModule
 
 var Scoreable_IDValue: int32
 var Scoreable_IDSet = false
+var Scoreable_IDFailed = false
 proc ID*(t: typedesc[Scoreable]): int32 =
     if not Scoreable_IDSet:
         Scoreable_IDSet = true
-        Scoreable_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(3)
+        try:
+            Scoreable_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(3)
+        except JException:
+            Scoreable_IDFailed = true
+            raise
+    elif Scoreable_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Scoreable")
     Scoreable_IDValue
 proc `ID=`*(t: typedesc[Scoreable], value: int32) =
     Scoreable_IDSet = true
@@ -75,6 +82,11 @@ method getPoints*(this: Scoreable): int32 {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckScoreable() {.used.} =
+        discard Scoreable.ID
+
+
+when defined(jClinits):
+    proc jclinitScoreable*() =
         discard Scoreable.ID
 
 

@@ -41,10 +41,17 @@ method setMotionRectangleConstraintsInterface*(this: ConstrainedMotionRectangles
 
 var ConstrainedMotionRectangles_NAMEValue: string
 var ConstrainedMotionRectangles_NAMESet = false
+var ConstrainedMotionRectangles_NAMEFailed = false
 proc NAME*(t: typedesc[ConstrainedMotionRectangles]): string =
     if not ConstrainedMotionRectangles_NAMESet:
         ConstrainedMotionRectangles_NAMESet = true
-        ConstrainedMotionRectangles_NAMEValue = "constrainedMotionRectangles_"
+        try:
+            ConstrainedMotionRectangles_NAMEValue = "constrainedMotionRectangles_"
+        except JException:
+            ConstrainedMotionRectangles_NAMEFailed = true
+            raise
+    elif ConstrainedMotionRectangles_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ConstrainedMotionRectangles")
     ConstrainedMotionRectangles_NAMEValue
 
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

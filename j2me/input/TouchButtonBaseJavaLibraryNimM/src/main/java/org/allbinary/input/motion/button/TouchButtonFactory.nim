@@ -40,10 +40,17 @@ export BasicArrayListUtilModule
 
 var TouchButtonFactory_SINGLETONValue: TouchButtonFactory
 var TouchButtonFactory_SINGLETONSet = false
+var TouchButtonFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[TouchButtonFactory]): TouchButtonFactory =
     if not TouchButtonFactory_SINGLETONSet:
         TouchButtonFactory_SINGLETONSet = true
-        TouchButtonFactory_SINGLETONValue = newTouchButtonFactory()
+        try:
+            TouchButtonFactory_SINGLETONValue = newTouchButtonFactory()
+        except JException:
+            TouchButtonFactory_SINGLETONFailed = true
+            raise
+    elif TouchButtonFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonFactory")
     TouchButtonFactory_SINGLETONValue
 
 
@@ -99,6 +106,11 @@ method getList*(this: TouchButtonFactory): BasicArrayList {.base, discardable.} 
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonFactory() {.used.} =
         discard TouchButtonFactory.getInstance()
+        discard TouchButtonFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonFactory*() =
         discard TouchButtonFactory.SINGLETON
 
 

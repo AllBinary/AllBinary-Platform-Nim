@@ -43,10 +43,17 @@ export AllBinaryNoVibrationModule
 
 var AllBinaryVibration_VIBRATIONValue: AllBinaryVibrationME
 var AllBinaryVibration_VIBRATIONSet = false
+var AllBinaryVibration_VIBRATIONFailed = false
 proc VIBRATION*(t: typedesc[AllBinaryVibration]): AllBinaryVibrationME =
     if not AllBinaryVibration_VIBRATIONSet:
         AllBinaryVibration_VIBRATIONSet = true
-        AllBinaryVibration_VIBRATIONValue = AllBinaryNoVibration.NO_VIBRATION
+        try:
+            AllBinaryVibration_VIBRATIONValue = AllBinaryNoVibration.NO_VIBRATION
+        except JException:
+            AllBinaryVibration_VIBRATIONFailed = true
+            raise
+    elif AllBinaryVibration_VIBRATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryVibration")
     AllBinaryVibration_VIBRATIONValue
 proc `VIBRATION=`*(t: typedesc[AllBinaryVibration], value: AllBinaryVibrationME) =
     AllBinaryVibration_VIBRATIONSet = true
@@ -84,6 +91,11 @@ when defined(jStaticCheck):
     proc jStaticCheckAllBinaryVibration() {.used.} =
         discard AllBinaryVibration.getInstance()
         AllBinaryVibration.init()
+        discard AllBinaryVibration.VIBRATION
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryVibration*() =
         discard AllBinaryVibration.VIBRATION
 
 

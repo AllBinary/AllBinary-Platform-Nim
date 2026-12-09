@@ -28,10 +28,17 @@ proc newNoDragVelocityBehavior*(): NoDragVelocityBehavior
 
 var NoDragVelocityBehavior_instanceValue: NoDragVelocityBehavior
 var NoDragVelocityBehavior_instanceSet = false
+var NoDragVelocityBehavior_instanceFailed = false
 proc instance*(t: typedesc[NoDragVelocityBehavior]): NoDragVelocityBehavior =
     if not NoDragVelocityBehavior_instanceSet:
         NoDragVelocityBehavior_instanceSet = true
-        NoDragVelocityBehavior_instanceValue = newNoDragVelocityBehavior()
+        try:
+            NoDragVelocityBehavior_instanceValue = newNoDragVelocityBehavior()
+        except JException:
+            NoDragVelocityBehavior_instanceFailed = true
+            raise
+    elif NoDragVelocityBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoDragVelocityBehavior")
     NoDragVelocityBehavior_instanceValue
 
 
@@ -44,6 +51,11 @@ proc newNoDragVelocityBehavior*(): NoDragVelocityBehavior =
 
 when defined(jStaticCheck):
     proc jStaticCheckNoDragVelocityBehavior() {.used.} =
+        discard NoDragVelocityBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitNoDragVelocityBehavior*() =
         discard NoDragVelocityBehavior.instance
 
 

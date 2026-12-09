@@ -50,10 +50,17 @@ proc getInstance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory {.dis
 
 var BasicUserRoleFactory_instanceValue: BasicUserRoleFactory
 var BasicUserRoleFactory_instanceSet = false
+var BasicUserRoleFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory =
     if not BasicUserRoleFactory_instanceSet:
         BasicUserRoleFactory_instanceSet = true
-        BasicUserRoleFactory_instanceValue = newBasicUserRoleFactory()
+        try:
+            BasicUserRoleFactory_instanceValue = newBasicUserRoleFactory()
+        except JException:
+            BasicUserRoleFactory_instanceFailed = true
+            raise
+    elif BasicUserRoleFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicUserRoleFactory")
     BasicUserRoleFactory_instanceValue
 
 
@@ -95,6 +102,11 @@ proc getInstance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory {.dis
 when defined(jStaticCheck):
     proc jStaticCheckBasicUserRoleFactory() {.used.} =
         discard BasicUserRoleFactory.getInstance()
+        discard BasicUserRoleFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicUserRoleFactory*() =
         discard BasicUserRoleFactory.instance
 
 

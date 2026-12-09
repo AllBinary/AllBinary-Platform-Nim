@@ -30,10 +30,17 @@ method isType*(this: AbIOSystem, `type`: string): bool {.base, discardable.}
 
 var AbIOSystem_instanceValue: AbIOSystem
 var AbIOSystem_instanceSet = false
+var AbIOSystem_instanceFailed = false
 proc instance*(t: typedesc[AbIOSystem]): AbIOSystem =
     if not AbIOSystem_instanceSet:
         AbIOSystem_instanceSet = true
-        AbIOSystem_instanceValue = newAbIOSystem()
+        try:
+            AbIOSystem_instanceValue = newAbIOSystem()
+        except JException:
+            AbIOSystem_instanceFailed = true
+            raise
+    elif AbIOSystem_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbIOSystem")
     AbIOSystem_instanceValue
 
 
@@ -64,6 +71,11 @@ method isType*(this: AbIOSystem, `type`: string): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAbIOSystem() {.used.} =
         discard AbIOSystem.getInstance()
+        discard AbIOSystem.instance
+
+
+when defined(jClinits):
+    proc jclinitAbIOSystem*() =
         discard AbIOSystem.instance
 
 

@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[StoreFrontsData]): StoreFrontsData {.discardable.}
 
 var StoreFrontsData_instanceValue: StoreFrontsData
 var StoreFrontsData_instanceSet = false
+var StoreFrontsData_instanceFailed = false
 proc instance*(t: typedesc[StoreFrontsData]): StoreFrontsData =
     if not StoreFrontsData_instanceSet:
         StoreFrontsData_instanceSet = true
-        StoreFrontsData_instanceValue = newStoreFrontsData()
+        try:
+            StoreFrontsData_instanceValue = newStoreFrontsData()
+        except JException:
+            StoreFrontsData_instanceFailed = true
+            raise
+    elif StoreFrontsData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontsData")
     StoreFrontsData_instanceValue
 
 
@@ -65,6 +72,11 @@ proc getInstance*(t: typedesc[StoreFrontsData]): StoreFrontsData {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckStoreFrontsData() {.used.} =
         discard StoreFrontsData.getInstance()
+        discard StoreFrontsData.instance
+
+
+when defined(jClinits):
+    proc jclinitStoreFrontsData*() =
         discard StoreFrontsData.instance
 
 

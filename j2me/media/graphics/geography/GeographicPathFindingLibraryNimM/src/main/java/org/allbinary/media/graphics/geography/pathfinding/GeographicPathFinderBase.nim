@@ -35,10 +35,17 @@ method searchTotalPathN*(this: GeographicPathFinderBase, startPathFindingNodeLis
 
 var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue: GeographicPathFinderBase
 var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet = false
+var GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEFailed = false
 proc NULL_GEOGRAPHIC_PATH_FINDER_BASE*(t: typedesc[GeographicPathFinderBase]): GeographicPathFinderBase =
     if not GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet:
         GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASESet = true
-        GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue = newGeographicPathFinderBase()
+        try:
+            GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue = newGeographicPathFinderBase()
+        except JException:
+            GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEFailed = true
+            raise
+    elif GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicPathFinderBase")
     GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASEValue
 
 
@@ -62,6 +69,11 @@ method searchTotalPathN*(this: GeographicPathFinderBase, startPathFindingNodeLis
 
 when defined(jStaticCheck):
     proc jStaticCheckGeographicPathFinderBase() {.used.} =
+        discard GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
+
+
+when defined(jClinits):
+    proc jclinitGeographicPathFinderBase*() =
         discard GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
 
 

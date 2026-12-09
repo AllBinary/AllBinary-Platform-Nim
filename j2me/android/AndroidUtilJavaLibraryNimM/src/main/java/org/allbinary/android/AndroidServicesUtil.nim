@@ -47,10 +47,17 @@ export ContextModule
 
 var AndroidServicesUtil_instanceValue: AndroidServicesUtil
 var AndroidServicesUtil_instanceSet = false
+var AndroidServicesUtil_instanceFailed = false
 proc instance*(t: typedesc[AndroidServicesUtil]): AndroidServicesUtil =
     if not AndroidServicesUtil_instanceSet:
         AndroidServicesUtil_instanceSet = true
-        AndroidServicesUtil_instanceValue = newAndroidServicesUtil()
+        try:
+            AndroidServicesUtil_instanceValue = newAndroidServicesUtil()
+        except JException:
+            AndroidServicesUtil_instanceFailed = true
+            raise
+    elif AndroidServicesUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidServicesUtil")
     AndroidServicesUtil_instanceValue
 
 
@@ -95,6 +102,11 @@ method isServiceRunning*(this: AndroidServicesUtil, name: string): bool {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckAndroidServicesUtil() {.used.} =
         discard AndroidServicesUtil.getInstance()
+        discard AndroidServicesUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAndroidServicesUtil*() =
         discard AndroidServicesUtil.instance
 
 

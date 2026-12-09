@@ -32,10 +32,17 @@ export NoGyroSensorModule
 
 var GyroSensorFactory_allBinaryGyroSensorValue: AllBinaryOrientationSensor
 var GyroSensorFactory_allBinaryGyroSensorSet = false
+var GyroSensorFactory_allBinaryGyroSensorFailed = false
 proc allBinaryGyroSensor*(t: typedesc[GyroSensorFactory]): AllBinaryOrientationSensor =
     if not GyroSensorFactory_allBinaryGyroSensorSet:
         GyroSensorFactory_allBinaryGyroSensorSet = true
-        GyroSensorFactory_allBinaryGyroSensorValue = nil
+        try:
+            GyroSensorFactory_allBinaryGyroSensorValue = nil
+        except JException:
+            GyroSensorFactory_allBinaryGyroSensorFailed = true
+            raise
+    elif GyroSensorFactory_allBinaryGyroSensorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GyroSensorFactory")
     GyroSensorFactory_allBinaryGyroSensorValue
 proc `allBinaryGyroSensor=`*(t: typedesc[GyroSensorFactory], value: AllBinaryOrientationSensor) =
     GyroSensorFactory_allBinaryGyroSensorSet = true
@@ -59,6 +66,11 @@ when defined(jStaticCheck):
     proc jStaticCheckGyroSensorFactory() {.used.} =
         GyroSensorFactory.init()
         discard GyroSensorFactory.getInstance()
+        discard GyroSensorFactory.allBinaryGyroSensor
+
+
+when defined(jClinits):
+    proc jclinitGyroSensorFactory*() =
         discard GyroSensorFactory.allBinaryGyroSensor
 
 

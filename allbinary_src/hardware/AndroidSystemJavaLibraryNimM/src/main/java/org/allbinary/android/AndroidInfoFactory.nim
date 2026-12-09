@@ -33,10 +33,17 @@ export BuildModule
 
 var AndroidInfoFactory_instanceValue: AndroidInfoFactory
 var AndroidInfoFactory_instanceSet = false
+var AndroidInfoFactory_instanceFailed = false
 proc instance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory =
     if not AndroidInfoFactory_instanceSet:
         AndroidInfoFactory_instanceSet = true
-        AndroidInfoFactory_instanceValue = newAndroidInfoFactory()
+        try:
+            AndroidInfoFactory_instanceValue = newAndroidInfoFactory()
+        except JException:
+            AndroidInfoFactory_instanceFailed = true
+            raise
+    elif AndroidInfoFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidInfoFactory")
     AndroidInfoFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method getVersion*(this: AndroidInfoFactory): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAndroidInfoFactory() {.used.} =
         discard AndroidInfoFactory.getInstance()
+        discard AndroidInfoFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAndroidInfoFactory*() =
         discard AndroidInfoFactory.instance
 
 

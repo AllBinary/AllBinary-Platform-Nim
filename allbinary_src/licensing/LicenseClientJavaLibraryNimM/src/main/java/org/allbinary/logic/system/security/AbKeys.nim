@@ -38,10 +38,17 @@ export LicensingExceptionModule
 
 var AbKeys_instanceValue: AbKeys
 var AbKeys_instanceSet = false
+var AbKeys_instanceFailed = false
 proc instance*(t: typedesc[AbKeys]): AbKeys =
     if not AbKeys_instanceSet:
         AbKeys_instanceSet = true
-        AbKeys_instanceValue = newAbKeys()
+        try:
+            AbKeys_instanceValue = newAbKeys()
+        except JException:
+            AbKeys_instanceFailed = true
+            raise
+    elif AbKeys_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbKeys")
     AbKeys_instanceValue
 
 
@@ -80,6 +87,11 @@ method getKey*(this: AbKeys, abeClientInformation: AbeClientInformationInterface
 when defined(jStaticCheck):
     proc jStaticCheckAbKeys() {.used.} =
         discard AbKeys.getInstance()
+        discard AbKeys.instance
+
+
+when defined(jClinits):
+    proc jclinitAbKeys*() =
         discard AbKeys.instance
 
 

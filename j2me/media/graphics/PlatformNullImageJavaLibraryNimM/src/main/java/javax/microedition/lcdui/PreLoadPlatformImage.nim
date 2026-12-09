@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage {.dis
 
 var PreLoadPlatformImage_instanceValue: PreLoadPlatformImage
 var PreLoadPlatformImage_instanceSet = false
+var PreLoadPlatformImage_instanceFailed = false
 proc instance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage =
     if not PreLoadPlatformImage_instanceSet:
         PreLoadPlatformImage_instanceSet = true
-        PreLoadPlatformImage_instanceValue = newPreLoadPlatformImage()
+        try:
+            PreLoadPlatformImage_instanceValue = newPreLoadPlatformImage()
+        except JException:
+            PreLoadPlatformImage_instanceFailed = true
+            raise
+    elif PreLoadPlatformImage_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PreLoadPlatformImage")
     PreLoadPlatformImage_instanceValue
 
 
@@ -50,6 +57,11 @@ proc getInstance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage {.dis
 when defined(jStaticCheck):
     proc jStaticCheckPreLoadPlatformImage() {.used.} =
         discard PreLoadPlatformImage.getInstance()
+        discard PreLoadPlatformImage.instance
+
+
+when defined(jClinits):
+    proc jclinitPreLoadPlatformImage*() =
         discard PreLoadPlatformImage.instance
 
 

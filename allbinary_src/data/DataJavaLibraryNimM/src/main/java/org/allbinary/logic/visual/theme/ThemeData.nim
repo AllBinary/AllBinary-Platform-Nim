@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[ThemeData]): ThemeData {.discardable.}
 
 var ThemeData_instanceValue: ThemeData
 var ThemeData_instanceSet = false
+var ThemeData_instanceFailed = false
 proc instance*(t: typedesc[ThemeData]): ThemeData =
     if not ThemeData_instanceSet:
         ThemeData_instanceSet = true
-        ThemeData_instanceValue = newThemeData()
+        try:
+            ThemeData_instanceValue = newThemeData()
+        except JException:
+            ThemeData_instanceFailed = true
+            raise
+    elif ThemeData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThemeData")
     ThemeData_instanceValue
 
 
@@ -61,6 +68,11 @@ proc newThemeData*(): ThemeData =
 when defined(jStaticCheck):
     proc jStaticCheckThemeData() {.used.} =
         discard ThemeData.getInstance()
+        discard ThemeData.instance
+
+
+when defined(jClinits):
+    proc jclinitThemeData*() =
         discard ThemeData.instance
 
 

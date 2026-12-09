@@ -35,10 +35,17 @@ method remove*(this: ConsolidateMotionRectangles, removeVector: BasicArrayList) 
 
 var ConsolidateMotionRectangles_NAMEValue: string
 var ConsolidateMotionRectangles_NAMESet = false
+var ConsolidateMotionRectangles_NAMEFailed = false
 proc NAME*(t: typedesc[ConsolidateMotionRectangles]): string =
     if not ConsolidateMotionRectangles_NAMESet:
         ConsolidateMotionRectangles_NAMESet = true
-        ConsolidateMotionRectangles_NAMEValue = "consolidatedMotionRectangles_"
+        try:
+            ConsolidateMotionRectangles_NAMEValue = "consolidatedMotionRectangles_"
+        except JException:
+            ConsolidateMotionRectangles_NAMEFailed = true
+            raise
+    elif ConsolidateMotionRectangles_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ConsolidateMotionRectangles")
     ConsolidateMotionRectangles_NAMEValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

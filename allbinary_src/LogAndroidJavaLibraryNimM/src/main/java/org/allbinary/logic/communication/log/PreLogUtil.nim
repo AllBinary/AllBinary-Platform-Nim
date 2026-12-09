@@ -31,10 +31,17 @@ proc putSE*(t: typedesc[PreLogUtil], specialMessage: string, className: string, 
 
 var PreLogUtil_LABELValue: string
 var PreLogUtil_LABELSet = false
+var PreLogUtil_LABELFailed = false
 proc LABEL*(t: typedesc[PreLogUtil]): string =
     if not PreLogUtil_LABELSet:
         PreLogUtil_LABELSet = true
-        PreLogUtil_LABELValue = "org.allbinary"
+        try:
+            PreLogUtil_LABELValue = "org.allbinary"
+        except JException:
+            PreLogUtil_LABELFailed = true
+            raise
+    elif PreLogUtil_LABELFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PreLogUtil")
     PreLogUtil_LABELValue
 
 import org/allbinary/logic/NullUtil as NullUtilModule

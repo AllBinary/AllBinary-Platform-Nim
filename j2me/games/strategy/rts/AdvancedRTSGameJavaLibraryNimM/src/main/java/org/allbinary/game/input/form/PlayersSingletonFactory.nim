@@ -26,10 +26,17 @@ proc newPlayersSingletonFactory*(): PlayersSingletonFactory
 
 var PlayersSingletonFactory_totalValue: int32
 var PlayersSingletonFactory_totalSet = false
+var PlayersSingletonFactory_totalFailed = false
 proc total*(t: typedesc[PlayersSingletonFactory]): int32 =
     if not PlayersSingletonFactory_totalSet:
         PlayersSingletonFactory_totalSet = true
-        PlayersSingletonFactory_totalValue = 0
+        try:
+            PlayersSingletonFactory_totalValue = 0
+        except JException:
+            PlayersSingletonFactory_totalFailed = true
+            raise
+    elif PlayersSingletonFactory_totalFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlayersSingletonFactory")
     PlayersSingletonFactory_totalValue
 proc `total=`*(t: typedesc[PlayersSingletonFactory], value: int32) =
     PlayersSingletonFactory_totalSet = true
@@ -45,6 +52,11 @@ proc newPlayersSingletonFactory*(): PlayersSingletonFactory =
 
 when defined(jStaticCheck):
     proc jStaticCheckPlayersSingletonFactory() {.used.} =
+        discard PlayersSingletonFactory.total
+
+
+when defined(jClinits):
+    proc jclinitPlayersSingletonFactory*() =
         discard PlayersSingletonFactory.total
 
 

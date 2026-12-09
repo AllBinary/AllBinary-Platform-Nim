@@ -39,10 +39,17 @@ export NullParcelableModule
 
 var NotificationBuilder_NULL_NOTIFICATION_BUILDERValue: NotificationBuilder
 var NotificationBuilder_NULL_NOTIFICATION_BUILDERSet = false
+var NotificationBuilder_NULL_NOTIFICATION_BUILDERFailed = false
 proc NULL_NOTIFICATION_BUILDER*(t: typedesc[NotificationBuilder]): NotificationBuilder =
     if not NotificationBuilder_NULL_NOTIFICATION_BUILDERSet:
         NotificationBuilder_NULL_NOTIFICATION_BUILDERSet = true
-        NotificationBuilder_NULL_NOTIFICATION_BUILDERValue = newNotificationBuilder()
+        try:
+            NotificationBuilder_NULL_NOTIFICATION_BUILDERValue = newNotificationBuilder()
+        except JException:
+            NotificationBuilder_NULL_NOTIFICATION_BUILDERFailed = true
+            raise
+    elif NotificationBuilder_NULL_NOTIFICATION_BUILDERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NotificationBuilder")
     NotificationBuilder_NULL_NOTIFICATION_BUILDERValue
 
 
@@ -58,6 +65,11 @@ method build*(this: NotificationBuilder, context: Context, command: Command, mes
 
 when defined(jStaticCheck):
     proc jStaticCheckNotificationBuilder() {.used.} =
+        discard NotificationBuilder.NULL_NOTIFICATION_BUILDER
+
+
+when defined(jClinits):
+    proc jclinitNotificationBuilder*() =
         discard NotificationBuilder.NULL_NOTIFICATION_BUILDER
 
 

@@ -48,10 +48,17 @@ export BasicArrayListSModule
 
 var VectorMirrorGenerator_instanceValue: VectorMirrorGenerator
 var VectorMirrorGenerator_instanceSet = false
+var VectorMirrorGenerator_instanceFailed = false
 proc instance*(t: typedesc[VectorMirrorGenerator]): VectorMirrorGenerator =
     if not VectorMirrorGenerator_instanceSet:
         VectorMirrorGenerator_instanceSet = true
-        VectorMirrorGenerator_instanceValue = newVectorMirrorGenerator()
+        try:
+            VectorMirrorGenerator_instanceValue = newVectorMirrorGenerator()
+        except JException:
+            VectorMirrorGenerator_instanceFailed = true
+            raise
+    elif VectorMirrorGenerator_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VectorMirrorGenerator")
     VectorMirrorGenerator_instanceValue
 
 
@@ -115,6 +122,11 @@ method getInstance*(this: VectorMirrorGenerator, pointBasicArrayList: BasicArray
 when defined(jStaticCheck):
     proc jStaticCheckVectorMirrorGenerator() {.used.} =
         discard VectorMirrorGenerator.getInstance()
+        discard VectorMirrorGenerator.instance
+
+
+when defined(jClinits):
+    proc jclinitVectorMirrorGenerator*() =
         discard VectorMirrorGenerator.instance
 
 

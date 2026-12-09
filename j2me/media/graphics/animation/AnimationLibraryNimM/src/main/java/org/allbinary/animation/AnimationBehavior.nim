@@ -28,10 +28,17 @@ method reset*(this: AnimationBehavior) {.base.}
 
 var AnimationBehavior_instanceValue: AnimationBehavior
 var AnimationBehavior_instanceSet = false
+var AnimationBehavior_instanceFailed = false
 proc instance*(t: typedesc[AnimationBehavior]): AnimationBehavior =
     if not AnimationBehavior_instanceSet:
         AnimationBehavior_instanceSet = true
-        AnimationBehavior_instanceValue = newAnimationBehavior()
+        try:
+            AnimationBehavior_instanceValue = newAnimationBehavior()
+        except JException:
+            AnimationBehavior_instanceFailed = true
+            raise
+    elif AnimationBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AnimationBehavior")
     AnimationBehavior_instanceValue
 
 
@@ -51,6 +58,11 @@ method reset*(this: AnimationBehavior) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckAnimationBehavior() {.used.} =
         discard AnimationBehavior.getInstance()
+        discard AnimationBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitAnimationBehavior*() =
         discard AnimationBehavior.instance
 
 

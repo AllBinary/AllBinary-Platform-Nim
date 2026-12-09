@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ServletStrings]): ServletStrings {.discardable.}
 
 var ServletStrings_instanceValue: ServletStrings
 var ServletStrings_instanceSet = false
+var ServletStrings_instanceFailed = false
 proc instance*(t: typedesc[ServletStrings]): ServletStrings =
     if not ServletStrings_instanceSet:
         ServletStrings_instanceSet = true
-        ServletStrings_instanceValue = newServletStrings()
+        try:
+            ServletStrings_instanceValue = newServletStrings()
+        except JException:
+            ServletStrings_instanceFailed = true
+            raise
+    elif ServletStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ServletStrings")
     ServletStrings_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[ServletStrings]): ServletStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckServletStrings() {.used.} =
         discard ServletStrings.getInstance()
+        discard ServletStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitServletStrings*() =
         discard ServletStrings.instance
 
 

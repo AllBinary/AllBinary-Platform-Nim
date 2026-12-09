@@ -40,10 +40,17 @@ export NullUtilModule
 
 var Unit2DecalGameResources_instanceValue: JObject
 var Unit2DecalGameResources_instanceSet = false
+var Unit2DecalGameResources_instanceFailed = false
 proc instance*(t: typedesc[Unit2DecalGameResources]): JObject =
     if not Unit2DecalGameResources_instanceSet:
         Unit2DecalGameResources_instanceSet = true
-        Unit2DecalGameResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            Unit2DecalGameResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            Unit2DecalGameResources_instanceFailed = true
+            raise
+    elif Unit2DecalGameResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Unit2DecalGameResources")
     Unit2DecalGameResources_instanceValue
 proc `instance=`*(t: typedesc[Unit2DecalGameResources], value: JObject) =
     Unit2DecalGameResources_instanceSet = true
@@ -82,6 +89,11 @@ method getString*(this: Unit2DecalGameResources): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckUnit2DecalGameResources() {.used.} =
         discard Unit2DecalGameResources.getInstance()
+        discard Unit2DecalGameResources.instance
+
+
+when defined(jClinits):
+    proc jclinitUnit2DecalGameResources*() =
         discard Unit2DecalGameResources.instance
 
 

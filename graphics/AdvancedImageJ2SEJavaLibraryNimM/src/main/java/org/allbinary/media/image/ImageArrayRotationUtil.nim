@@ -47,10 +47,17 @@ export ImageJ2SERotationUtilModule
 
 var ImageArrayRotationUtil_instanceValue: ImageArrayRotationUtil
 var ImageArrayRotationUtil_instanceSet = false
+var ImageArrayRotationUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageArrayRotationUtil]): ImageArrayRotationUtil =
     if not ImageArrayRotationUtil_instanceSet:
         ImageArrayRotationUtil_instanceSet = true
-        ImageArrayRotationUtil_instanceValue = newImageArrayRotationUtil()
+        try:
+            ImageArrayRotationUtil_instanceValue = newImageArrayRotationUtil()
+        except JException:
+            ImageArrayRotationUtil_instanceFailed = true
+            raise
+    elif ImageArrayRotationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageArrayRotationUtil")
     ImageArrayRotationUtil_instanceValue
 
 
@@ -94,6 +101,11 @@ method process*(this: ImageArrayRotationUtil, imageProcessorInput: ImageProcesso
 when defined(jStaticCheck):
     proc jStaticCheckImageArrayRotationUtil() {.used.} =
         discard ImageArrayRotationUtil.getInstance()
+        discard ImageArrayRotationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageArrayRotationUtil*() =
         discard ImageArrayRotationUtil.instance
 
 

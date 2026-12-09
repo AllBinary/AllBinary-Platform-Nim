@@ -41,10 +41,17 @@ export InputAutomationModuleDataModule
 
 var TestModuleFactory_NAMEValue: string
 var TestModuleFactory_NAMESet = false
+var TestModuleFactory_NAMEFailed = false
 proc NAME*(t: typedesc[TestModuleFactory]): string =
     if not TestModuleFactory_NAMESet:
         TestModuleFactory_NAMESet = true
-        TestModuleFactory_NAMEValue = jstr("Test New Game") & jstr(InputAutomationModuleData.MODULE_NAME_END)
+        try:
+            TestModuleFactory_NAMEValue = jstr("Test New Game") & jstr(InputAutomationModuleData.MODULE_NAME_END)
+        except JException:
+            TestModuleFactory_NAMEFailed = true
+            raise
+    elif TestModuleFactory_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TestModuleFactory")
     TestModuleFactory_NAMEValue
 proc `NAME=`*(t: typedesc[TestModuleFactory], value: string) =
     TestModuleFactory_NAMESet = true
@@ -75,6 +82,11 @@ method getInstance*(this: TestModuleFactory): RunnableInterface {.discardable.} 
 
 when defined(jStaticCheck):
     proc jStaticCheckTestModuleFactory() {.used.} =
+        discard TestModuleFactory.NAME
+
+
+when defined(jClinits):
+    proc jclinitTestModuleFactory*() =
         discard TestModuleFactory.NAME
 
 

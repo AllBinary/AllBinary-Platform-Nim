@@ -43,10 +43,17 @@ proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.}
 
 var RTSGameStrings_instanceValue: RTSGameStrings
 var RTSGameStrings_instanceSet = false
+var RTSGameStrings_instanceFailed = false
 proc instance*(t: typedesc[RTSGameStrings]): RTSGameStrings =
     if not RTSGameStrings_instanceSet:
         RTSGameStrings_instanceSet = true
-        RTSGameStrings_instanceValue = newRTSGameStrings()
+        try:
+            RTSGameStrings_instanceValue = newRTSGameStrings()
+        except JException:
+            RTSGameStrings_instanceFailed = true
+            raise
+    elif RTSGameStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSGameStrings")
     RTSGameStrings_instanceValue
 
 
@@ -83,6 +90,11 @@ proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckRTSGameStrings() {.used.} =
         discard RTSGameStrings.getInstance()
+        discard RTSGameStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitRTSGameStrings*() =
         discard RTSGameStrings.instance
 
 

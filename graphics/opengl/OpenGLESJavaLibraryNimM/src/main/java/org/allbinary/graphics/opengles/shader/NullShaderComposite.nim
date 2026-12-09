@@ -48,10 +48,17 @@ export OpenGLCapabilitiesModule
 
 var NullShaderComposite_instanceValue: NullShaderComposite
 var NullShaderComposite_instanceSet = false
+var NullShaderComposite_instanceFailed = false
 proc instance*(t: typedesc[NullShaderComposite]): NullShaderComposite =
     if not NullShaderComposite_instanceSet:
         NullShaderComposite_instanceSet = true
-        NullShaderComposite_instanceValue = newNullShaderComposite_Anon_instance_1(OpenGLCapabilities.getInstance().VERSION_2_0, newJArrayFromRefs[Shader](newShader(), newShader()), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
+        try:
+            NullShaderComposite_instanceValue = newNullShaderComposite_Anon_instance_1(OpenGLCapabilities.getInstance().VERSION_2_0, newJArrayFromRefs[Shader](newShader(), newShader()), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance())
+        except JException:
+            NullShaderComposite_instanceFailed = true
+            raise
+    elif NullShaderComposite_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullShaderComposite")
     NullShaderComposite_instanceValue
 
 
@@ -69,6 +76,11 @@ proc newNullShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[
 when defined(jStaticCheck):
     proc jStaticCheckNullShaderComposite() {.used.} =
         discard NullShaderComposite.getInstance()
+        discard NullShaderComposite.instance
+
+
+when defined(jClinits):
+    proc jclinitNullShaderComposite*() =
         discard NullShaderComposite.instance
 
 

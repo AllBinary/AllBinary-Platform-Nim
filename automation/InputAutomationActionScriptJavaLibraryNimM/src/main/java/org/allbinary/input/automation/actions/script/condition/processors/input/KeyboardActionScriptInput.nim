@@ -83,10 +83,17 @@ method toString*(this: KeyboardActionScriptInput): string {.discardable.}
 
 var KeyboardActionScriptInput_NAMEValue: string
 var KeyboardActionScriptInput_NAMESet = false
+var KeyboardActionScriptInput_NAMEFailed = false
 proc NAME*(t: typedesc[KeyboardActionScriptInput]): string =
     if not KeyboardActionScriptInput_NAMESet:
         KeyboardActionScriptInput_NAMESet = true
-        KeyboardActionScriptInput_NAMEValue = "Keyboard"
+        try:
+            KeyboardActionScriptInput_NAMEValue = "Keyboard"
+        except JException:
+            KeyboardActionScriptInput_NAMEFailed = true
+            raise
+    elif KeyboardActionScriptInput_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class KeyboardActionScriptInput")
     KeyboardActionScriptInput_NAMEValue
 
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

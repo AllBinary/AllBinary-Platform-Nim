@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/math/AngleInfo as AngleInfoModule
@@ -42,16 +42,16 @@ type
     AllBinaryHTMLImageRotationAnimation* = ref object of ImageBaseRotationAnimation
         imageRotationUtil*: ImageRotationUtil
         imageModifierUtil*: ImageModifierUtil
-        originalImage*: Image
-        twoImages*: JArray[Image]
+        originalImage*: JQ_javax_microedition_lcdui_ImageModule.Image
+        twoImages*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
         canvasSurfaceArray*: JArray[CanvasSurface]
-        imageToShow*: Image
+        imageToShow*: JQ_javax_microedition_lcdui_ImageModule.Image
         bufferedImageIndex*: int32
         alphaProcessor*: AlphaBaseProcessor
 
-proc newAllBinaryHTMLImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation
-proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
-method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: Image): CanvasSurface {.base, discardable.}
+proc newAllBinaryHTMLImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation
+proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAnimation, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
+method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image): CanvasSurface {.base, discardable.}
 method setBasicColorP*(this: AllBinaryHTMLImageRotationAnimation, basicColor: BasicColor)
 method setAlpha*(this: AllBinaryHTMLImageRotationAnimation, alpha: int32)
 method nextRotation*(this: AllBinaryHTMLImageRotationAnimation)
@@ -76,14 +76,14 @@ proc initFieldsAllBinaryHTMLImageRotationAnimation(this: AllBinaryHTMLImageRotat
     this.imageRotationUtil = ImageRotationUtil.getInstance()
     this.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
     
-    this.twoImages = newJArray[Image](2, default(Image))
+    this.twoImages = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](2, default(JQ_javax_microedition_lcdui_ImageModule.Image))
     this.canvasSurfaceArray = newJArray[CanvasSurface](2, default(CanvasSurface))
     
     this.bufferedImageIndex = 0
     this.alphaProcessor = AlphaBaseProcessor.getInstance()
     discard
 
-proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
+proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAnimation, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
         initImageBaseRotationAnimation(this, image, angleInfo, totalAngle, animationBehavior)
         this.initFieldsAllBinaryHTMLImageRotationAnimation()
         this.originalImage = originalImage
@@ -93,11 +93,11 @@ proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAn
         this.canvasSurfaceArray[0] = this.getCanvasSurface(this.twoImages[0])
         this.canvasSurfaceArray[1] = this.getCanvasSurface(this.twoImages[1])
 
-proc newAllBinaryHTMLImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation =
+proc newAllBinaryHTMLImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation =
     result = AllBinaryHTMLImageRotationAnimation()
     initAllBinaryHTMLImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
 
-method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: Image): CanvasSurface {.base, discardable.} =
+method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image): CanvasSurface {.base, discardable.} =
         let htmlImage: PlaynMutableImage = PlaynMutableImage(JObject(image))
         let canvasImage: CanvasImage = CanvasImage(JObject(htmlImage.getImage()))
         let canvasSurface: CanvasSurface = htmlImage.getCanvasSurface(canvasImage)
@@ -154,5 +154,5 @@ method paintXY*(this: AllBinaryHTMLImageRotationAnimation, graphics: Graphics, x
         graphics.drawImage(this.imageToShow, x, y, this.anchor)
 
 when declared(newAllBinaryHTMLImageRotationAnimationHook5):
-    newAllBinaryHTMLImageRotationAnimationHook5 = proc (originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryHTMLImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
+    newAllBinaryHTMLImageRotationAnimationHook5 = proc (originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryHTMLImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
 

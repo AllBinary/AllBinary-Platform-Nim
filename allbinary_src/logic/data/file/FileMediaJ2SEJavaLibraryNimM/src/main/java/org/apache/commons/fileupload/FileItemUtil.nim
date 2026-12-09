@@ -37,10 +37,17 @@ export StringMakerModule
 
 var FileItemUtil_instanceValue: FileItemUtil
 var FileItemUtil_instanceSet = false
+var FileItemUtil_instanceFailed = false
 proc instance*(t: typedesc[FileItemUtil]): FileItemUtil =
     if not FileItemUtil_instanceSet:
         FileItemUtil_instanceSet = true
-        FileItemUtil_instanceValue = newFileItemUtil()
+        try:
+            FileItemUtil_instanceValue = newFileItemUtil()
+        except JException:
+            FileItemUtil_instanceFailed = true
+            raise
+    elif FileItemUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileItemUtil")
     FileItemUtil_instanceValue
 
 
@@ -95,6 +102,11 @@ method write*(this: FileItemUtil, fileItem: FileItem, file: AbFile) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckFileItemUtil() {.used.} =
         discard FileItemUtil.getInstance()
+        discard FileItemUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFileItemUtil*() =
         discard FileItemUtil.instance
 
 

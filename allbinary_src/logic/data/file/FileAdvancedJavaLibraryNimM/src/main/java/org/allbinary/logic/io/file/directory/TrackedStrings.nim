@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[TrackedStrings]): TrackedStrings {.discardable.}
 
 var TrackedStrings_instanceValue: TrackedStrings
 var TrackedStrings_instanceSet = false
+var TrackedStrings_instanceFailed = false
 proc instance*(t: typedesc[TrackedStrings]): TrackedStrings =
     if not TrackedStrings_instanceSet:
         TrackedStrings_instanceSet = true
-        TrackedStrings_instanceValue = newTrackedStrings()
+        try:
+            TrackedStrings_instanceValue = newTrackedStrings()
+        except JException:
+            TrackedStrings_instanceFailed = true
+            raise
+    elif TrackedStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrackedStrings")
     TrackedStrings_instanceValue
 
 
@@ -73,6 +80,11 @@ proc getInstance*(t: typedesc[TrackedStrings]): TrackedStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckTrackedStrings() {.used.} =
         discard TrackedStrings.getInstance()
+        discard TrackedStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitTrackedStrings*() =
         discard TrackedStrings.instance
 
 

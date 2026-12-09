@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var DownloadItemsEntityFactory_instanceValue: DownloadItemsEntityFactory
 var DownloadItemsEntityFactory_instanceSet = false
+var DownloadItemsEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[DownloadItemsEntityFactory]): DownloadItemsEntityFactory =
     if not DownloadItemsEntityFactory_instanceSet:
         DownloadItemsEntityFactory_instanceSet = true
-        DownloadItemsEntityFactory_instanceValue = newDownloadItemsEntityFactory()
+        try:
+            DownloadItemsEntityFactory_instanceValue = newDownloadItemsEntityFactory()
+        except JException:
+            DownloadItemsEntityFactory_instanceFailed = true
+            raise
+    elif DownloadItemsEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownloadItemsEntityFactory")
     DownloadItemsEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getDownloadItemsEntityInstance*(this: DownloadItemsEntityFactory): Downlo
 when defined(jStaticCheck):
     proc jStaticCheckDownloadItemsEntityFactory() {.used.} =
         discard DownloadItemsEntityFactory.getInstance()
+        discard DownloadItemsEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitDownloadItemsEntityFactory*() =
         discard DownloadItemsEntityFactory.instance
 
 

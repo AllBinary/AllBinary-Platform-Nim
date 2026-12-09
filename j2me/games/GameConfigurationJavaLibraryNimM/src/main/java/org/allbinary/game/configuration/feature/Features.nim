@@ -76,10 +76,17 @@ export MainFeatureFactoryModule
 
 var Features_SINGLETONValue: JObject
 var Features_SINGLETONSet = false
+var Features_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[Features]): JObject =
     if not Features_SINGLETONSet:
         Features_SINGLETONSet = true
-        Features_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            Features_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            Features_SINGLETONFailed = true
+            raise
+    elif Features_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Features")
     Features_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[Features], value: JObject) =
     Features_SINGLETONSet = true
@@ -176,6 +183,11 @@ method toggle*(this: Features, gameFeature: Feature) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckFeatures() {.used.} =
         discard Features.getInstance()
+        discard Features.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitFeatures*() =
         discard Features.SINGLETON
 
 

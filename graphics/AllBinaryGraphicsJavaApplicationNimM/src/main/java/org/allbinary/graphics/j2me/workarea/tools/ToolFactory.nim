@@ -44,10 +44,17 @@ export GraphicItemFactoryModule
 
 var ToolFactory_instanceValue: ToolFactory
 var ToolFactory_instanceSet = false
+var ToolFactory_instanceFailed = false
 proc instance*(t: typedesc[ToolFactory]): ToolFactory =
     if not ToolFactory_instanceSet:
         ToolFactory_instanceSet = true
-        ToolFactory_instanceValue = newToolFactory()
+        try:
+            ToolFactory_instanceValue = newToolFactory()
+        except JException:
+            ToolFactory_instanceFailed = true
+            raise
+    elif ToolFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ToolFactory")
     ToolFactory_instanceValue
 
 
@@ -90,6 +97,11 @@ method getSelectedToolFactory*(this: ToolFactory): GraphicsItemInterfaceFactoryI
 when defined(jStaticCheck):
     proc jStaticCheckToolFactory() {.used.} =
         discard ToolFactory.getInstance()
+        discard ToolFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitToolFactory*() =
         discard ToolFactory.instance
 
 

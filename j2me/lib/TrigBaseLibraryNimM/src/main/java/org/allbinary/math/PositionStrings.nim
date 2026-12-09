@@ -35,10 +35,17 @@ proc getInstance*(t: typedesc[PositionStrings]): PositionStrings {.discardable.}
 
 var PositionStrings_instanceValue: PositionStrings
 var PositionStrings_instanceSet = false
+var PositionStrings_instanceFailed = false
 proc instance*(t: typedesc[PositionStrings]): PositionStrings =
     if not PositionStrings_instanceSet:
         PositionStrings_instanceSet = true
-        PositionStrings_instanceValue = newPositionStrings()
+        try:
+            PositionStrings_instanceValue = newPositionStrings()
+        except JException:
+            PositionStrings_instanceFailed = true
+            raise
+    elif PositionStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PositionStrings")
     PositionStrings_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[PositionStrings]): PositionStrings {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckPositionStrings() {.used.} =
         discard PositionStrings.getInstance()
+        discard PositionStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitPositionStrings*() =
         discard PositionStrings.instance
 
 

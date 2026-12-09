@@ -31,18 +31,32 @@ method getInstance*(this: PermissionItemsHelperFactory, hashMap: HashMap, pageCo
 
 var PermissionItemsHelperFactory_CLASSNAMEValue: string
 var PermissionItemsHelperFactory_CLASSNAMESet = false
+var PermissionItemsHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[PermissionItemsHelperFactory]): string =
     if not PermissionItemsHelperFactory_CLASSNAMESet:
         PermissionItemsHelperFactory_CLASSNAMESet = true
-        PermissionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.PermissionItemsHelper"
+        try:
+            PermissionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.PermissionItemsHelper"
+        except JException:
+            PermissionItemsHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif PermissionItemsHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PermissionItemsHelperFactory")
     PermissionItemsHelperFactory_CLASSNAMEValue
 
 var PermissionItemsHelperFactory_FACTORYNAMEValue: string
 var PermissionItemsHelperFactory_FACTORYNAMESet = false
+var PermissionItemsHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[PermissionItemsHelperFactory]): string =
     if not PermissionItemsHelperFactory_FACTORYNAMESet:
         PermissionItemsHelperFactory_FACTORYNAMESet = true
-        PermissionItemsHelperFactory_FACTORYNAMEValue = "PermissionItemsHelperFactory"
+        try:
+            PermissionItemsHelperFactory_FACTORYNAMEValue = "PermissionItemsHelperFactory"
+        except JException:
+            PermissionItemsHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif PermissionItemsHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PermissionItemsHelperFactory")
     PermissionItemsHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

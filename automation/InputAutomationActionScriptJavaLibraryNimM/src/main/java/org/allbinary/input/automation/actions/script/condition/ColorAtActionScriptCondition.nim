@@ -69,10 +69,17 @@ method setColorRangeInterface*(this: ColorAtActionScriptCondition, colorRangeInt
 
 var ColorAtActionScriptCondition_NAMEValue: string
 var ColorAtActionScriptCondition_NAMESet = false
+var ColorAtActionScriptCondition_NAMEFailed = false
 proc NAME*(t: typedesc[ColorAtActionScriptCondition]): string =
     if not ColorAtActionScriptCondition_NAMESet:
         ColorAtActionScriptCondition_NAMESet = true
-        ColorAtActionScriptCondition_NAMEValue = "If Color At"
+        try:
+            ColorAtActionScriptCondition_NAMEValue = "If Color At"
+        except JException:
+            ColorAtActionScriptCondition_NAMEFailed = true
+            raise
+    elif ColorAtActionScriptCondition_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorAtActionScriptCondition")
     ColorAtActionScriptCondition_NAMEValue
 
 import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule

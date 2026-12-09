@@ -25,18 +25,32 @@ proc newXmlOptionItemData*(): XmlOptionItemData
 
 var XmlOptionItemData_XML_FILE_STATUSValue: string
 var XmlOptionItemData_XML_FILE_STATUSSet = false
+var XmlOptionItemData_XML_FILE_STATUSFailed = false
 proc XML_FILE_STATUS*(t: typedesc[XmlOptionItemData]): string =
     if not XmlOptionItemData_XML_FILE_STATUSSet:
         XmlOptionItemData_XML_FILE_STATUSSet = true
-        XmlOptionItemData_XML_FILE_STATUSValue = "XMLOPTIONITEM_XML_FILE_STATUS"
+        try:
+            XmlOptionItemData_XML_FILE_STATUSValue = "XMLOPTIONITEM_XML_FILE_STATUS"
+        except JException:
+            XmlOptionItemData_XML_FILE_STATUSFailed = true
+            raise
+    elif XmlOptionItemData_XML_FILE_STATUSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemData")
     XmlOptionItemData_XML_FILE_STATUSValue
 
 var XmlOptionItemData_OPTION_XML_FILEValue: string
 var XmlOptionItemData_OPTION_XML_FILESet = false
+var XmlOptionItemData_OPTION_XML_FILEFailed = false
 proc OPTION_XML_FILE*(t: typedesc[XmlOptionItemData]): string =
     if not XmlOptionItemData_OPTION_XML_FILESet:
         XmlOptionItemData_OPTION_XML_FILESet = true
-        XmlOptionItemData_OPTION_XML_FILEValue = "XMLOPTIONITEM_OPTION_XML_FILE"
+        try:
+            XmlOptionItemData_OPTION_XML_FILEValue = "XMLOPTIONITEM_OPTION_XML_FILE"
+        except JException:
+            XmlOptionItemData_OPTION_XML_FILEFailed = true
+            raise
+    elif XmlOptionItemData_OPTION_XML_FILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemData")
     XmlOptionItemData_OPTION_XML_FILEValue
 
 

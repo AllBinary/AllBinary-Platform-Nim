@@ -31,18 +31,32 @@ method getInstance*(this: ShippingHelperFactory, hashMap: HashMap, pageContext: 
 
 var ShippingHelperFactory_CLASSNAMEValue: string
 var ShippingHelperFactory_CLASSNAMESet = false
+var ShippingHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[ShippingHelperFactory]): string =
     if not ShippingHelperFactory_CLASSNAMESet:
         ShippingHelperFactory_CLASSNAMESet = true
-        ShippingHelperFactory_CLASSNAMEValue = "admin.taghelpers.ShippingHelper"
+        try:
+            ShippingHelperFactory_CLASSNAMEValue = "admin.taghelpers.ShippingHelper"
+        except JException:
+            ShippingHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif ShippingHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingHelperFactory")
     ShippingHelperFactory_CLASSNAMEValue
 
 var ShippingHelperFactory_FACTORYNAMEValue: string
 var ShippingHelperFactory_FACTORYNAMESet = false
+var ShippingHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[ShippingHelperFactory]): string =
     if not ShippingHelperFactory_FACTORYNAMESet:
         ShippingHelperFactory_FACTORYNAMESet = true
-        ShippingHelperFactory_FACTORYNAMEValue = "ShippingHelperFactory"
+        try:
+            ShippingHelperFactory_FACTORYNAMEValue = "ShippingHelperFactory"
+        except JException:
+            ShippingHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif ShippingHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingHelperFactory")
     ShippingHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

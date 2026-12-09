@@ -49,10 +49,17 @@ method getMotionGestureRecognizer*(this: AllMotionRecognizer): MotionGestureReco
 
 var AllMotionRecognizer_indexValue: int32
 var AllMotionRecognizer_indexSet = false
+var AllMotionRecognizer_indexFailed = false
 proc index*(t: typedesc[AllMotionRecognizer]): int32 =
     if not AllMotionRecognizer_indexSet:
         AllMotionRecognizer_indexSet = true
-        AllMotionRecognizer_indexValue = 0
+        try:
+            AllMotionRecognizer_indexValue = 0
+        except JException:
+            AllMotionRecognizer_indexFailed = true
+            raise
+    elif AllMotionRecognizer_indexFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllMotionRecognizer")
     AllMotionRecognizer_indexValue
 proc `index=`*(t: typedesc[AllMotionRecognizer], value: int32) =
     AllMotionRecognizer_indexSet = true
@@ -63,10 +70,17 @@ export CustomGPointModule
 
 var AllMotionRecognizer_pointCircularPoolValue: GPointCircularPool
 var AllMotionRecognizer_pointCircularPoolSet = false
+var AllMotionRecognizer_pointCircularPoolFailed = false
 proc pointCircularPool*(t: typedesc[AllMotionRecognizer]): GPointCircularPool =
     if not AllMotionRecognizer_pointCircularPoolSet:
         AllMotionRecognizer_pointCircularPoolSet = true
-        AllMotionRecognizer_pointCircularPoolValue = newGPointCircularPool(40)
+        try:
+            AllMotionRecognizer_pointCircularPoolValue = newGPointCircularPool(40)
+        except JException:
+            AllMotionRecognizer_pointCircularPoolFailed = true
+            raise
+    elif AllMotionRecognizer_pointCircularPoolFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllMotionRecognizer")
     AllMotionRecognizer_pointCircularPoolValue
 
 
@@ -141,6 +155,11 @@ method getMotionGestureRecognizer*(this: AllMotionRecognizer): MotionGestureReco
 
 when defined(jStaticCheck):
     proc jStaticCheckAllMotionRecognizer() {.used.} =
+        discard AllMotionRecognizer.pointCircularPool
+
+
+when defined(jClinits):
+    proc jclinitAllMotionRecognizer*() =
         discard AllMotionRecognizer.pointCircularPool
 
 

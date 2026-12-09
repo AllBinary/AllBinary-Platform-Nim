@@ -31,18 +31,32 @@ method getInstance*(this: OrderItemsRequestHelperFactory, hashMap: HashMap, page
 
 var OrderItemsRequestHelperFactory_CLASSNAMEValue: string
 var OrderItemsRequestHelperFactory_CLASSNAMESet = false
+var OrderItemsRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[OrderItemsRequestHelperFactory]): string =
     if not OrderItemsRequestHelperFactory_CLASSNAMESet:
         OrderItemsRequestHelperFactory_CLASSNAMESet = true
-        OrderItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.OrderItemsRequestHelper"
+        try:
+            OrderItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.OrderItemsRequestHelper"
+        except JException:
+            OrderItemsRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif OrderItemsRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderItemsRequestHelperFactory")
     OrderItemsRequestHelperFactory_CLASSNAMEValue
 
 var OrderItemsRequestHelperFactory_FACTORYNAMEValue: string
 var OrderItemsRequestHelperFactory_FACTORYNAMESet = false
+var OrderItemsRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[OrderItemsRequestHelperFactory]): string =
     if not OrderItemsRequestHelperFactory_FACTORYNAMESet:
         OrderItemsRequestHelperFactory_FACTORYNAMESet = true
-        OrderItemsRequestHelperFactory_FACTORYNAMEValue = "OrderItemsRequestHelperFactory"
+        try:
+            OrderItemsRequestHelperFactory_FACTORYNAMEValue = "OrderItemsRequestHelperFactory"
+        except JException:
+            OrderItemsRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif OrderItemsRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderItemsRequestHelperFactory")
     OrderItemsRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

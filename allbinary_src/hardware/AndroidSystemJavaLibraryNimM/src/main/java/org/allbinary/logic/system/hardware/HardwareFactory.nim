@@ -47,10 +47,17 @@ export NoHardwareModule
 
 var HardwareFactory_instanceValue: HardwareFactory
 var HardwareFactory_instanceSet = false
+var HardwareFactory_instanceFailed = false
 proc instance*(t: typedesc[HardwareFactory]): HardwareFactory =
     if not HardwareFactory_instanceSet:
         HardwareFactory_instanceSet = true
-        HardwareFactory_instanceValue = newHardwareFactory()
+        try:
+            HardwareFactory_instanceValue = newHardwareFactory()
+        except JException:
+            HardwareFactory_instanceFailed = true
+            raise
+    elif HardwareFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HardwareFactory")
     HardwareFactory_instanceValue
 
 
@@ -88,6 +95,11 @@ method getInstance*(this: HardwareFactory, os: GenericOperatingSystem): Hardware
 when defined(jStaticCheck):
     proc jStaticCheckHardwareFactory() {.used.} =
         discard HardwareFactory.getInstance()
+        discard HardwareFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitHardwareFactory*() =
         discard HardwareFactory.instance
 
 

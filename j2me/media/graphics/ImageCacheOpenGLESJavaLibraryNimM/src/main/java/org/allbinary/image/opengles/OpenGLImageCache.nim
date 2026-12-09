@@ -21,8 +21,8 @@ import java/io/InputStream as InputStreamModule
 export InputStreamModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3 as AllBinaryRendererBase3Module
 export AllBinaryRendererBase3Module
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
@@ -48,10 +48,10 @@ proc newOpenGLImageCache*(): OpenGLImageCache
 proc initOpenGLImageCache*(this: OpenGLImageCache)
 method addListener*(this: OpenGLImageCache, renderer: JObject)
 method update*(this: OpenGLImageCache, gl: GL10) {.base.}
-method createImage*(this: OpenGLImageCache, caller: string, width: int32, height: int32): Image {.discardable.}
-method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): Image {.discardable.}
+method createImage*(this: OpenGLImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
+method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
 method getGlP*(this: OpenGLImageCache): GL10 {.base, discardable.}
-method init*(this: OpenGLImageCache, image: Image)
+method init*(this: OpenGLImageCache, image: JQ_javax_microedition_lcdui_ImageModule.Image)
 
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
@@ -98,7 +98,7 @@ method update*(this: OpenGLImageCache, gl: GL10) {.base.} =
                     if (not jSame(openGLESImage, OpenGLESImage.NULL_OPENGL_IMAGE)):
                         openGLESImage.set(gl)
 
-method createImage*(this: OpenGLImageCache, caller: string, width: int32, height: int32): Image {.discardable.} =
+method createImage*(this: OpenGLImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         var width = width
         var height = height
         var textureSize: int32 = width
@@ -108,16 +108,16 @@ method createImage*(this: OpenGLImageCache, caller: string, width: int32, height
             textureSize = textureSize +% 1
         width = textureSize
         height = textureSize
-        let image2: Image = this.imageCache.get(caller, width, height)
-        let image: Image = this.preResourceImageUtil.encapsulate(image2)
+        let image2: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCache.get(caller, width, height)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.preResourceImageUtil.encapsulate(image2)
         block:
             if (not jSame(image, NullImage.NULL_IMAGEStatic)):
                 this.list.add(image)
         return image
 
-method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): Image {.discardable.} =
-        let cachedImage: Image = this.imageCache.getWithKey(key)
-        let image: Image = this.preResourceImageUtil.encapsulate(cachedImage)
+method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
+        let cachedImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.imageCache.getWithKey(key)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.preResourceImageUtil.encapsulate(cachedImage)
         block:
             if (not jSame(image, NullImage.NULL_IMAGEStatic)):
                 this.list.add(image)
@@ -126,7 +126,7 @@ method createImageFromInputStream*(this: OpenGLImageCache, key: JObject, inputSt
 method getGlP*(this: OpenGLImageCache): GL10 {.base, discardable.} =
         return this.gl
 
-method init*(this: OpenGLImageCache, image: Image) =
+method init*(this: OpenGLImageCache, image: JQ_javax_microedition_lcdui_ImageModule.Image) =
         try:
             block:
                 if this.list.contains(image):

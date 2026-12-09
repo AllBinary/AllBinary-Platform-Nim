@@ -45,10 +45,17 @@ export CommonLabelsModule
 
 var PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue: JArray[JArray[PathFindingNodeCost]]
 var PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet = false
+var PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYFailed = false
 proc NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY*(t: typedesc[PathFindingNodeCost]): JArray[JArray[PathFindingNodeCost]] =
     if not PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet:
         PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet = true
-        PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue = newJArrayOf[JArray[PathFindingNodeCost]](0, proc (): JArray[PathFindingNodeCost] = newJArray[PathFindingNodeCost](0, default(PathFindingNodeCost)))
+        try:
+            PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue = newJArrayOf[JArray[PathFindingNodeCost]](0, proc (): JArray[PathFindingNodeCost] = newJArray[PathFindingNodeCost](0, default(PathFindingNodeCost)))
+        except JException:
+            PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYFailed = true
+            raise
+    elif PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingNodeCost")
     PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue
 
 
@@ -96,6 +103,11 @@ method toString*(this: PathFindingNodeCost): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckPathFindingNodeCost() {.used.} =
+        discard PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
+
+
+when defined(jClinits):
+    proc jclinitPathFindingNodeCost*() =
         discard PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
 
 

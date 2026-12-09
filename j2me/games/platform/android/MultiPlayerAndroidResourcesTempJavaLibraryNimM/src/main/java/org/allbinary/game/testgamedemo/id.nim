@@ -18,50 +18,92 @@ proc newid*(): id
 
 var id_ad_area_bottomValue: int32
 var id_ad_area_bottomSet = false
+var id_ad_area_bottomFailed = false
 proc ad_area_bottom*(t: typedesc[id]): int32 =
     if not id_ad_area_bottomSet:
         id_ad_area_bottomSet = true
-        id_ad_area_bottomValue = 0x7f060002
+        try:
+            id_ad_area_bottomValue = 0x7f060002
+        except JException:
+            id_ad_area_bottomFailed = true
+            raise
+    elif id_ad_area_bottomFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class id")
     id_ad_area_bottomValue
 
 var id_ad_area_leftValue: int32
 var id_ad_area_leftSet = false
+var id_ad_area_leftFailed = false
 proc ad_area_left*(t: typedesc[id]): int32 =
     if not id_ad_area_leftSet:
         id_ad_area_leftSet = true
-        id_ad_area_leftValue = 0x7f060003
+        try:
+            id_ad_area_leftValue = 0x7f060003
+        except JException:
+            id_ad_area_leftFailed = true
+            raise
+    elif id_ad_area_leftFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class id")
     id_ad_area_leftValue
 
 var id_ad_area_rightValue: int32
 var id_ad_area_rightSet = false
+var id_ad_area_rightFailed = false
 proc ad_area_right*(t: typedesc[id]): int32 =
     if not id_ad_area_rightSet:
         id_ad_area_rightSet = true
-        id_ad_area_rightValue = 0x7f060004
+        try:
+            id_ad_area_rightValue = 0x7f060004
+        except JException:
+            id_ad_area_rightFailed = true
+            raise
+    elif id_ad_area_rightFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class id")
     id_ad_area_rightValue
 
 var id_ad_area_topValue: int32
 var id_ad_area_topSet = false
+var id_ad_area_topFailed = false
 proc ad_area_top*(t: typedesc[id]): int32 =
     if not id_ad_area_topSet:
         id_ad_area_topSet = true
-        id_ad_area_topValue = 0x7f060001
+        try:
+            id_ad_area_topValue = 0x7f060001
+        except JException:
+            id_ad_area_topFailed = true
+            raise
+    elif id_ad_area_topFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class id")
     id_ad_area_topValue
 
 var id_testgamedemoValue: int32
 var id_testgamedemoSet = false
+var id_testgamedemoFailed = false
 proc testgamedemo*(t: typedesc[id]): int32 =
     if not id_testgamedemoSet:
         id_testgamedemoSet = true
-        id_testgamedemoValue = 0x7f060000
+        try:
+            id_testgamedemoValue = 0x7f060000
+        except JException:
+            id_testgamedemoFailed = true
+            raise
+    elif id_testgamedemoFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class id")
     id_testgamedemoValue
 
 var id_testgamedemo_glValue: int32
 var id_testgamedemo_glSet = false
+var id_testgamedemo_glFailed = false
 proc testgamedemo_gl*(t: typedesc[id]): int32 =
     if not id_testgamedemo_glSet:
         id_testgamedemo_glSet = true
-        id_testgamedemo_glValue = 0x7f060005
+        try:
+            id_testgamedemo_glValue = 0x7f060005
+        except JException:
+            id_testgamedemo_glFailed = true
+            raise
+    elif id_testgamedemo_glFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class id")
     id_testgamedemo_glValue
 
 

@@ -37,10 +37,17 @@ method setDestroyed*(this: MineLayer, destroyed: bool)
 
 var MineLayer_NAMEValue: string
 var MineLayer_NAMESet = false
+var MineLayer_NAMEFailed = false
 proc NAME*(t: typedesc[MineLayer]): string =
     if not MineLayer_NAMESet:
         MineLayer_NAMESet = true
-        MineLayer_NAMEValue = "MineLayer"
+        try:
+            MineLayer_NAMEValue = "MineLayer"
+        except JException:
+            MineLayer_NAMEFailed = true
+            raise
+    elif MineLayer_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MineLayer")
     MineLayer_NAMEValue
 
 import org/allbinary/ag/weapon/media/audio/DropWeaponSound as DropWeaponSoundModule

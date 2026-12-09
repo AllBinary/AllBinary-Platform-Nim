@@ -29,10 +29,17 @@ proc initNoOperatingSystem*(this: NoOperatingSystem)
 
 var NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue: GenericOperatingSystem
 var NoOperatingSystem_NO_OPERATING_SYSTEMStaticSet = false
+var NoOperatingSystem_NO_OPERATING_SYSTEMStaticFailed = false
 proc NO_OPERATING_SYSTEMStatic*(t: typedesc[NoOperatingSystem]): GenericOperatingSystem =
     if not NoOperatingSystem_NO_OPERATING_SYSTEMStaticSet:
         NoOperatingSystem_NO_OPERATING_SYSTEMStaticSet = true
-        NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue = newGenericOperatingSystem()
+        try:
+            NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue = newGenericOperatingSystem()
+        except JException:
+            NoOperatingSystem_NO_OPERATING_SYSTEMStaticFailed = true
+            raise
+    elif NoOperatingSystem_NO_OPERATING_SYSTEMStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoOperatingSystem")
     NoOperatingSystem_NO_OPERATING_SYSTEMStaticValue
 
 
@@ -47,6 +54,11 @@ proc newNoOperatingSystem*(): NoOperatingSystem =
 
 when defined(jStaticCheck):
     proc jStaticCheckNoOperatingSystem() {.used.} =
+        discard NoOperatingSystem.NO_OPERATING_SYSTEMStatic
+
+
+when defined(jClinits):
+    proc jclinitNoOperatingSystem*() =
         discard NoOperatingSystem.NO_OPERATING_SYSTEMStatic
 
 

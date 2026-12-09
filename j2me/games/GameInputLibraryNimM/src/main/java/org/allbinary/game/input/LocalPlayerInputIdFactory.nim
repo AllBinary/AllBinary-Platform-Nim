@@ -48,10 +48,17 @@ export StringMakerModule
 
 var LocalPlayerInputIdFactory_instanceValue: LocalPlayerInputIdFactory
 var LocalPlayerInputIdFactory_instanceSet = false
+var LocalPlayerInputIdFactory_instanceFailed = false
 proc instance*(t: typedesc[LocalPlayerInputIdFactory]): LocalPlayerInputIdFactory =
     if not LocalPlayerInputIdFactory_instanceSet:
         LocalPlayerInputIdFactory_instanceSet = true
-        LocalPlayerInputIdFactory_instanceValue = newLocalPlayerInputIdFactory()
+        try:
+            LocalPlayerInputIdFactory_instanceValue = newLocalPlayerInputIdFactory()
+        except JException:
+            LocalPlayerInputIdFactory_instanceFailed = true
+            raise
+    elif LocalPlayerInputIdFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LocalPlayerInputIdFactory")
     LocalPlayerInputIdFactory_instanceValue
 
 
@@ -136,6 +143,11 @@ method getPlayersInPlay*(this: LocalPlayerInputIdFactory): JArray[bool] {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckLocalPlayerInputIdFactory() {.used.} =
         discard LocalPlayerInputIdFactory.getInstance()
+        discard LocalPlayerInputIdFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLocalPlayerInputIdFactory*() =
         discard LocalPlayerInputIdFactory.instance
 
 

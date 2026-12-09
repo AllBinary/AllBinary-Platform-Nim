@@ -47,10 +47,17 @@ export ViewPositionModule
 
 var IconLayer_NULL_ICON_LAYERValue: IconLayer
 var IconLayer_NULL_ICON_LAYERSet = false
+var IconLayer_NULL_ICON_LAYERFailed = false
 proc NULL_ICON_LAYER*(t: typedesc[IconLayer]): IconLayer =
     if not IconLayer_NULL_ICON_LAYERSet:
         IconLayer_NULL_ICON_LAYERSet = true
-        IconLayer_NULL_ICON_LAYERValue = newIconLayer(NullAnimationFactory.getFactoryInstance().getInstance(0), 0, 0)
+        try:
+            IconLayer_NULL_ICON_LAYERValue = newIconLayer(NullAnimationFactory.getFactoryInstance().getInstance(0), 0, 0)
+        except JException:
+            IconLayer_NULL_ICON_LAYERFailed = true
+            raise
+    elif IconLayer_NULL_ICON_LAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class IconLayer")
     IconLayer_NULL_ICON_LAYERValue
 
 
@@ -79,6 +86,11 @@ method getAnimationInterface*(this: IconLayer): Animation {.base, discardable.} 
 
 when defined(jStaticCheck):
     proc jStaticCheckIconLayer() {.used.} =
+        discard IconLayer.NULL_ICON_LAYER
+
+
+when defined(jClinits):
+    proc jclinitIconLayer*() =
         discard IconLayer.NULL_ICON_LAYER
 
 

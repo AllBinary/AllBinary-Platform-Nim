@@ -40,10 +40,17 @@ export AcceptableResponseFactoryModule
 
 var AcceptableResponseUtil_instanceValue: AcceptableResponseUtil
 var AcceptableResponseUtil_instanceSet = false
+var AcceptableResponseUtil_instanceFailed = false
 proc instance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil =
     if not AcceptableResponseUtil_instanceSet:
         AcceptableResponseUtil_instanceSet = true
-        AcceptableResponseUtil_instanceValue = newAcceptableResponseUtil()
+        try:
+            AcceptableResponseUtil_instanceValue = newAcceptableResponseUtil()
+        except JException:
+            AcceptableResponseUtil_instanceFailed = true
+            raise
+    elif AcceptableResponseUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AcceptableResponseUtil")
     AcceptableResponseUtil_instanceValue
 
 
@@ -66,7 +73,8 @@ proc getInstance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil {
 # Java initializer: call it from the static field getters or the init proc
 proc staticInitializerAcceptableResponseUtil() =
         TsUtil.getInstance().hashCode(AcceptableResponseFactory.getInstance().HTML)
-staticInitializerAcceptableResponseUtil()
+jStaticBlock("AcceptableResponseUtil"):
+    staticInitializerAcceptableResponseUtil()
 
 
 method get*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.} =
@@ -81,6 +89,11 @@ method size*(this: AcceptableResponseUtil): int32 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckAcceptableResponseUtil() {.used.} =
         discard AcceptableResponseUtil.getInstance()
+        discard AcceptableResponseUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAcceptableResponseUtil*() =
         discard AcceptableResponseUtil.instance
 
 

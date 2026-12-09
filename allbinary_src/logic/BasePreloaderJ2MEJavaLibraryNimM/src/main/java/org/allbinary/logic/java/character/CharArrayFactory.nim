@@ -29,10 +29,17 @@ method getZeroCharArray*(this: CharArrayFactory): JArray[uint16] {.base, discard
 
 var CharArrayFactory_instanceValue: CharArrayFactory
 var CharArrayFactory_instanceSet = false
+var CharArrayFactory_instanceFailed = false
 proc instance*(t: typedesc[CharArrayFactory]): CharArrayFactory =
     if not CharArrayFactory_instanceSet:
         CharArrayFactory_instanceSet = true
-        CharArrayFactory_instanceValue = newCharArrayFactory()
+        try:
+            CharArrayFactory_instanceValue = newCharArrayFactory()
+        except JException:
+            CharArrayFactory_instanceFailed = true
+            raise
+    elif CharArrayFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CharArrayFactory")
     CharArrayFactory_instanceValue
 
 
@@ -57,6 +64,11 @@ method getZeroCharArray*(this: CharArrayFactory): JArray[uint16] {.base, discard
 when defined(jStaticCheck):
     proc jStaticCheckCharArrayFactory() {.used.} =
         discard CharArrayFactory.getInstance()
+        discard CharArrayFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCharArrayFactory*() =
         discard CharArrayFactory.instance
 
 

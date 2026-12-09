@@ -65,10 +65,17 @@ export LogConfigTypesModule
 
 var SqlConnectionPool_instanceValue: SqlConnectionPool
 var SqlConnectionPool_instanceSet = false
+var SqlConnectionPool_instanceFailed = false
 proc instance*(t: typedesc[SqlConnectionPool]): SqlConnectionPool =
     if not SqlConnectionPool_instanceSet:
         SqlConnectionPool_instanceSet = true
-        SqlConnectionPool_instanceValue = newSqlConnectionPool()
+        try:
+            SqlConnectionPool_instanceValue = newSqlConnectionPool()
+        except JException:
+            SqlConnectionPool_instanceFailed = true
+            raise
+    elif SqlConnectionPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SqlConnectionPool")
     SqlConnectionPool_instanceValue
 
 
@@ -178,6 +185,11 @@ method add*(this: SqlConnectionPool, url: string, sqlConnection: Connection) {.b
 when defined(jStaticCheck):
     proc jStaticCheckSqlConnectionPool() {.used.} =
         discard SqlConnectionPool.getInstance()
+        discard SqlConnectionPool.instance
+
+
+when defined(jClinits):
+    proc jclinitSqlConnectionPool*() =
         discard SqlConnectionPool.instance
 
 

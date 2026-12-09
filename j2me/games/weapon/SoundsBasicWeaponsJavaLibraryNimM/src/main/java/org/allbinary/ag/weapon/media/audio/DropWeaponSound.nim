@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[DropWeaponSound]): Sound {.discardable.}
 
 var DropWeaponSound_soundInterfaceValue: Sound
 var DropWeaponSound_soundInterfaceSet = false
+var DropWeaponSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[DropWeaponSound]): Sound =
     if not DropWeaponSound_soundInterfaceSet:
         DropWeaponSound_soundInterfaceSet = true
-        DropWeaponSound_soundInterfaceValue = newDropWeaponSound()
+        try:
+            DropWeaponSound_soundInterfaceValue = newDropWeaponSound()
+        except JException:
+            DropWeaponSound_soundInterfaceFailed = true
+            raise
+    elif DropWeaponSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DropWeaponSound")
     DropWeaponSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[DropWeaponSound], value: Sound) =
     DropWeaponSound_soundInterfaceSet = true
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[DropWeaponSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckDropWeaponSound() {.used.} =
         discard DropWeaponSound.getInstance()
+        discard DropWeaponSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitDropWeaponSound*() =
         discard DropWeaponSound.soundInterface
 
 

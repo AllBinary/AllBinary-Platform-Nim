@@ -39,10 +39,17 @@ method toString*(this: PlayerQueue): string {.discardable.}
 
 var PlayerQueue_TOTALValue: string
 var PlayerQueue_TOTALSet = false
+var PlayerQueue_TOTALFailed = false
 proc TOTAL*(t: typedesc[PlayerQueue]): string =
     if not PlayerQueue_TOTALSet:
         PlayerQueue_TOTALSet = true
-        PlayerQueue_TOTALValue = "Sounds In Queue: "
+        try:
+            PlayerQueue_TOTALValue = "Sounds In Queue: "
+        except JException:
+            PlayerQueue_TOTALFailed = true
+            raise
+    elif PlayerQueue_TOTALFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlayerQueue")
     PlayerQueue_TOTALValue
 
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule

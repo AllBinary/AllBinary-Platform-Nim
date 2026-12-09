@@ -18,18 +18,32 @@ proc newstring*(): string
 
 var string_progressbar_in_title_stringValue: int32
 var string_progressbar_in_title_stringSet = false
+var string_progressbar_in_title_stringFailed = false
 proc progressbar_in_title_string*(t: typedesc[string]): int32 =
     if not string_progressbar_in_title_stringSet:
         string_progressbar_in_title_stringSet = true
-        string_progressbar_in_title_stringValue = 0x7f050001
+        try:
+            string_progressbar_in_title_stringValue = 0x7f050001
+        except JException:
+            string_progressbar_in_title_stringFailed = true
+            raise
+    elif string_progressbar_in_title_stringFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class string")
     string_progressbar_in_title_stringValue
 
 var string_testgamedemo_app_nameValue: int32
 var string_testgamedemo_app_nameSet = false
+var string_testgamedemo_app_nameFailed = false
 proc testgamedemo_app_name*(t: typedesc[string]): int32 =
     if not string_testgamedemo_app_nameSet:
         string_testgamedemo_app_nameSet = true
-        string_testgamedemo_app_nameValue = 0x7f050000
+        try:
+            string_testgamedemo_app_nameValue = 0x7f050000
+        except JException:
+            string_testgamedemo_app_nameFailed = true
+            raise
+    elif string_testgamedemo_app_nameFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class string")
     string_testgamedemo_app_nameValue
 
 

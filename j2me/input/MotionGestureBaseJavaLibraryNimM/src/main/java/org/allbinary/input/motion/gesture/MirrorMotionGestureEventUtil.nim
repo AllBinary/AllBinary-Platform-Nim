@@ -41,10 +41,17 @@ export PointFactoryModule
 
 var MirrorMotionGestureEventUtil_instanceValue: MirrorMotionGestureEventUtil
 var MirrorMotionGestureEventUtil_instanceSet = false
+var MirrorMotionGestureEventUtil_instanceFailed = false
 proc instance*(t: typedesc[MirrorMotionGestureEventUtil]): MirrorMotionGestureEventUtil =
     if not MirrorMotionGestureEventUtil_instanceSet:
         MirrorMotionGestureEventUtil_instanceSet = true
-        MirrorMotionGestureEventUtil_instanceValue = newMirrorMotionGestureEventUtil()
+        try:
+            MirrorMotionGestureEventUtil_instanceValue = newMirrorMotionGestureEventUtil()
+        except JException:
+            MirrorMotionGestureEventUtil_instanceFailed = true
+            raise
+    elif MirrorMotionGestureEventUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MirrorMotionGestureEventUtil")
     MirrorMotionGestureEventUtil_instanceValue
 
 
@@ -87,6 +94,11 @@ proc getInstance*(t: typedesc[MirrorMotionGestureEventUtil]): MirrorMotionGestur
 when defined(jStaticCheck):
     proc jStaticCheckMirrorMotionGestureEventUtil() {.used.} =
         discard MirrorMotionGestureEventUtil.getInstance()
+        discard MirrorMotionGestureEventUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMirrorMotionGestureEventUtil*() =
         discard MirrorMotionGestureEventUtil.instance
 
 

@@ -44,10 +44,17 @@ export StringUtilModule
 
 var AbFileSystem_instanceValue: AbFileSystem
 var AbFileSystem_instanceSet = false
+var AbFileSystem_instanceFailed = false
 proc instance*(t: typedesc[AbFileSystem]): AbFileSystem =
     if not AbFileSystem_instanceSet:
         AbFileSystem_instanceSet = true
-        AbFileSystem_instanceValue = newAbFileSystem()
+        try:
+            AbFileSystem_instanceValue = newAbFileSystem()
+        except JException:
+            AbFileSystem_instanceFailed = true
+            raise
+    elif AbFileSystem_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbFileSystem")
     AbFileSystem_instanceValue
 
 
@@ -97,6 +104,11 @@ method close*(this: AbFileSystem, closeable: JObject): bool {.base, discardable.
 when defined(jStaticCheck):
     proc jStaticCheckAbFileSystem() {.used.} =
         discard AbFileSystem.getInstance()
+        discard AbFileSystem.instance
+
+
+when defined(jClinits):
+    proc jclinitAbFileSystem*() =
         discard AbFileSystem.instance
 
 

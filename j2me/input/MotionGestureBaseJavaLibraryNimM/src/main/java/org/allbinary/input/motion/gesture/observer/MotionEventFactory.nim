@@ -33,10 +33,17 @@ method getInstance*(this: MotionEventFactory): AllBinaryEventObject {.discardabl
 
 var MotionEventFactory_indexValue: int32
 var MotionEventFactory_indexSet = false
+var MotionEventFactory_indexFailed = false
 proc index*(t: typedesc[MotionEventFactory]): int32 =
     if not MotionEventFactory_indexSet:
         MotionEventFactory_indexSet = true
-        MotionEventFactory_indexValue = 0
+        try:
+            MotionEventFactory_indexValue = 0
+        except JException:
+            MotionEventFactory_indexFailed = true
+            raise
+    elif MotionEventFactory_indexFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MotionEventFactory")
     MotionEventFactory_indexValue
 proc `index=`*(t: typedesc[MotionEventFactory], value: int32) =
     MotionEventFactory_indexSet = true

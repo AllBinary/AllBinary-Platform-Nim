@@ -87,10 +87,17 @@ method log*(this: Category)
 
 var Category_NOT_ROOTValue: string
 var Category_NOT_ROOTSet = false
+var Category_NOT_ROOTFailed = false
 proc NOT_ROOTPrivate*(t: typedesc[Category]): string =
     if not Category_NOT_ROOTSet:
         Category_NOT_ROOTSet = true
-        Category_NOT_ROOTValue = "This is not the root so it has no file path."
+        try:
+            Category_NOT_ROOTValue = "This is not the root so it has no file path."
+        except JException:
+            Category_NOT_ROOTFailed = true
+            raise
+    elif Category_NOT_ROOTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Category")
     Category_NOT_ROOTValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

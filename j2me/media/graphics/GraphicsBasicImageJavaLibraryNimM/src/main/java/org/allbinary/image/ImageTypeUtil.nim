@@ -37,10 +37,17 @@ export BasicArrayListDModule
 
 var ImageTypeUtil_SINGLETONValue: ImageTypeUtil
 var ImageTypeUtil_SINGLETONSet = false
+var ImageTypeUtil_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[ImageTypeUtil]): ImageTypeUtil =
     if not ImageTypeUtil_SINGLETONSet:
         ImageTypeUtil_SINGLETONSet = true
-        ImageTypeUtil_SINGLETONValue = newImageTypeUtil()
+        try:
+            ImageTypeUtil_SINGLETONValue = newImageTypeUtil()
+        except JException:
+            ImageTypeUtil_SINGLETONFailed = true
+            raise
+    elif ImageTypeUtil_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageTypeUtil")
     ImageTypeUtil_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[ImageTypeUtil], value: ImageTypeUtil) =
     ImageTypeUtil_SINGLETONSet = true
@@ -83,6 +90,11 @@ proc getInstance*(t: typedesc[ImageTypeUtil]): ImageTypeUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageTypeUtil() {.used.} =
         discard ImageTypeUtil.getInstance()
+        discard ImageTypeUtil.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitImageTypeUtil*() =
         discard ImageTypeUtil.SINGLETON
 
 

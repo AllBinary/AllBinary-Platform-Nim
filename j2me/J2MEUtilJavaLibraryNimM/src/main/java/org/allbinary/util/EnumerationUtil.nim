@@ -37,10 +37,17 @@ export BasicArrayListModule
 
 var EnumerationUtil_instanceValue: EnumerationUtil
 var EnumerationUtil_instanceSet = false
+var EnumerationUtil_instanceFailed = false
 proc instance*(t: typedesc[EnumerationUtil]): EnumerationUtil =
     if not EnumerationUtil_instanceSet:
         EnumerationUtil_instanceSet = true
-        EnumerationUtil_instanceValue = newEnumerationUtil()
+        try:
+            EnumerationUtil_instanceValue = newEnumerationUtil()
+        except JException:
+            EnumerationUtil_instanceFailed = true
+            raise
+    elif EnumerationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EnumerationUtil")
     EnumerationUtil_instanceValue
 
 
@@ -69,6 +76,11 @@ method getAsArray*(this: EnumerationUtil, enumeration: Enumeration): JArray[JObj
 when defined(jStaticCheck):
     proc jStaticCheckEnumerationUtil() {.used.} =
         discard EnumerationUtil.getInstance()
+        discard EnumerationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitEnumerationUtil*() =
         discard EnumerationUtil.instance
 
 

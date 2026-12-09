@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var CategoryEntityFactory_instanceValue: CategoryEntityFactory
 var CategoryEntityFactory_instanceSet = false
+var CategoryEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[CategoryEntityFactory]): CategoryEntityFactory =
     if not CategoryEntityFactory_instanceSet:
         CategoryEntityFactory_instanceSet = true
-        CategoryEntityFactory_instanceValue = newCategoryEntityFactory()
+        try:
+            CategoryEntityFactory_instanceValue = newCategoryEntityFactory()
+        except JException:
+            CategoryEntityFactory_instanceFailed = true
+            raise
+    elif CategoryEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CategoryEntityFactory")
     CategoryEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getCategoryEntityInstance*(this: CategoryEntityFactory): CategoryEntity {
 when defined(jStaticCheck):
     proc jStaticCheckCategoryEntityFactory() {.used.} =
         discard CategoryEntityFactory.getInstance()
+        discard CategoryEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCategoryEntityFactory*() =
         discard CategoryEntityFactory.instance
 
 

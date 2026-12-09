@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): Geo
 
 var GeologicalResourceInfoHudPaintableSingleton_instanceValue: GeologicalResourceInfoHudPaintable
 var GeologicalResourceInfoHudPaintableSingleton_instanceSet = false
+var GeologicalResourceInfoHudPaintableSingleton_instanceFailed = false
 proc instance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): GeologicalResourceInfoHudPaintable =
     if not GeologicalResourceInfoHudPaintableSingleton_instanceSet:
         GeologicalResourceInfoHudPaintableSingleton_instanceSet = true
-        GeologicalResourceInfoHudPaintableSingleton_instanceValue = newGeologicalResourceInfoHudPaintable()
+        try:
+            GeologicalResourceInfoHudPaintableSingleton_instanceValue = newGeologicalResourceInfoHudPaintable()
+        except JException:
+            GeologicalResourceInfoHudPaintableSingleton_instanceFailed = true
+            raise
+    elif GeologicalResourceInfoHudPaintableSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeologicalResourceInfoHudPaintableSingleton")
     GeologicalResourceInfoHudPaintableSingleton_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): Geo
 when defined(jStaticCheck):
     proc jStaticCheckGeologicalResourceInfoHudPaintableSingleton() {.used.} =
         discard GeologicalResourceInfoHudPaintableSingleton.getInstance()
+        discard GeologicalResourceInfoHudPaintableSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitGeologicalResourceInfoHudPaintableSingleton*() =
         discard GeologicalResourceInfoHudPaintableSingleton.instance
 
 

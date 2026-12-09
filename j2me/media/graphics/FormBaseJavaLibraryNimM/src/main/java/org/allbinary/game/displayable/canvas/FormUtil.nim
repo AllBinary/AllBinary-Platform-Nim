@@ -34,10 +34,17 @@ export DisplayInfoSingletonModule
 
 var FormUtil_instanceValue: FormUtil
 var FormUtil_instanceSet = false
+var FormUtil_instanceFailed = false
 proc instance*(t: typedesc[FormUtil]): FormUtil =
     if not FormUtil_instanceSet:
         FormUtil_instanceSet = true
-        FormUtil_instanceValue = newFormUtil()
+        try:
+            FormUtil_instanceValue = newFormUtil()
+        except JException:
+            FormUtil_instanceFailed = true
+            raise
+    elif FormUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FormUtil")
     FormUtil_instanceValue
 
 
@@ -60,6 +67,11 @@ method createFormRectangle*(this: FormUtil): Rectangle {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckFormUtil() {.used.} =
         discard FormUtil.getInstance()
+        discard FormUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFormUtil*() =
         discard FormUtil.instance
 
 

@@ -42,10 +42,17 @@ export OSGIServiceInterfaceModule
 
 var OSGIServiceUtil_instanceValue: OSGIServiceUtil
 var OSGIServiceUtil_instanceSet = false
+var OSGIServiceUtil_instanceFailed = false
 proc instance*(t: typedesc[OSGIServiceUtil]): OSGIServiceUtil =
     if not OSGIServiceUtil_instanceSet:
         OSGIServiceUtil_instanceSet = true
-        OSGIServiceUtil_instanceValue = newOSGIServiceUtil()
+        try:
+            OSGIServiceUtil_instanceValue = newOSGIServiceUtil()
+        except JException:
+            OSGIServiceUtil_instanceFailed = true
+            raise
+    elif OSGIServiceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OSGIServiceUtil")
     OSGIServiceUtil_instanceValue
 
 
@@ -85,6 +92,11 @@ method getServicesObjectVector*(this: OSGIServiceUtil, bundleContext: BundleCont
 when defined(jStaticCheck):
     proc jStaticCheckOSGIServiceUtil() {.used.} =
         discard OSGIServiceUtil.getInstance()
+        discard OSGIServiceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOSGIServiceUtil*() =
         discard OSGIServiceUtil.instance
 
 

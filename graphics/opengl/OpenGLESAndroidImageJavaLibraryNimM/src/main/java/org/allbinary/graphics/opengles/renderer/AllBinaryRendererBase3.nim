@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
 export BasicArrayListModule
 
@@ -30,7 +30,7 @@ type
 
 proc newAllBinaryRendererBase3*(): AllBinaryRendererBase3
 method update*(this: AllBinaryRendererBase3, gl: GL10) {.base.}
-method add*(this: AllBinaryRendererBase3, image: Image) {.base.}
+method add*(this: AllBinaryRendererBase3, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 
 import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
 export OpenGLESImageModule
@@ -56,6 +56,6 @@ method update*(this: AllBinaryRendererBase3, gl: GL10) {.base.} =
             if (not jIsNil(openGLESImage)):
                 openGLESImage.set(gl)
 
-method add*(this: AllBinaryRendererBase3, image: Image) {.base.} =
+method add*(this: AllBinaryRendererBase3, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         this.list.add(image)
 

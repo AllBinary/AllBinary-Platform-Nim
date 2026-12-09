@@ -33,10 +33,17 @@ method calculateZ*(this: AxisMathVectorUtil, magnitude: int64, otherAngle: int32
 
 var AxisMathVectorUtil_instanceValue: AxisMathVectorUtil
 var AxisMathVectorUtil_instanceSet = false
+var AxisMathVectorUtil_instanceFailed = false
 proc instance*(t: typedesc[AxisMathVectorUtil]): AxisMathVectorUtil =
     if not AxisMathVectorUtil_instanceSet:
         AxisMathVectorUtil_instanceSet = true
-        AxisMathVectorUtil_instanceValue = newAxisMathVectorUtil()
+        try:
+            AxisMathVectorUtil_instanceValue = newAxisMathVectorUtil()
+        except JException:
+            AxisMathVectorUtil_instanceFailed = true
+            raise
+    elif AxisMathVectorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AxisMathVectorUtil")
     AxisMathVectorUtil_instanceValue
 
 
@@ -67,6 +74,11 @@ method calculateZ*(this: AxisMathVectorUtil, magnitude: int64, otherAngle: int32
 when defined(jStaticCheck):
     proc jStaticCheckAxisMathVectorUtil() {.used.} =
         discard AxisMathVectorUtil.getInstance()
+        discard AxisMathVectorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAxisMathVectorUtil*() =
         discard AxisMathVectorUtil.instance
 
 

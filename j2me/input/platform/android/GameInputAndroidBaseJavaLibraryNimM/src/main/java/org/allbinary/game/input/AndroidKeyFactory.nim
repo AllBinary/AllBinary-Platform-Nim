@@ -101,7 +101,7 @@ type
         X*: AndroidGameKey
         Y*: AndroidGameKey
         Z*: AndroidGameKey
-        COMMA*: AndroidGameKey
+        jfieldCOMMA*: AndroidGameKey
         PERIOD*: AndroidGameKey
         ALT_LEFT*: AndroidGameKey
         ALT_RIGHT*: AndroidGameKey
@@ -142,6 +142,8 @@ method isRight*(this: AndroidKeyFactory, input: Input): bool {.base, discardable
 method isUp*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
 method isDown*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
 method isEnter*(this: AndroidKeyFactory, input: Input): bool {.base, discardable.}
+template COMMA*(this: AndroidKeyFactory): untyped = this.jfieldCOMMA
+template `COMMA=`*(this: AndroidKeyFactory, value: untyped) = this.jfieldCOMMA = value
 
 import android/view/KeyEvent as KeyEventModule
 export KeyEventModule

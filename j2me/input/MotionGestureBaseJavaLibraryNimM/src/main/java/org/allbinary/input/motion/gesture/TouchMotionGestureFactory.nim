@@ -48,10 +48,17 @@ export NullUtilModule
 
 var TouchMotionGestureFactory_instanceValue: JObject
 var TouchMotionGestureFactory_instanceSet = false
+var TouchMotionGestureFactory_instanceFailed = false
 proc instance*(t: typedesc[TouchMotionGestureFactory]): JObject =
     if not TouchMotionGestureFactory_instanceSet:
         TouchMotionGestureFactory_instanceSet = true
-        TouchMotionGestureFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            TouchMotionGestureFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            TouchMotionGestureFactory_instanceFailed = true
+            raise
+    elif TouchMotionGestureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchMotionGestureFactory")
     TouchMotionGestureFactory_instanceValue
 proc `instance=`*(t: typedesc[TouchMotionGestureFactory], value: JObject) =
     TouchMotionGestureFactory_instanceSet = true
@@ -106,6 +113,11 @@ proc newTouchMotionGestureFactory*(): TouchMotionGestureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckTouchMotionGestureFactory() {.used.} =
         discard TouchMotionGestureFactory.getInstance()
+        discard TouchMotionGestureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchMotionGestureFactory*() =
         discard TouchMotionGestureFactory.instance
 
 

@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
@@ -34,9 +34,9 @@ type
 
 proc newImageWaitCompleteUtil*(): ImageWaitCompleteUtil
 proc initImageWaitCompleteUtil*(this: ImageWaitCompleteUtil)
-method waitForImage*(this: ImageWaitCompleteUtil, image: Image, name: string)
+method waitForImage*(this: ImageWaitCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string)
 method handleTimeout*(this: ImageWaitCompleteUtil, name: string)
-method waitForATime*(this: ImageWaitCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper)
+method waitForATime*(this: ImageWaitCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper)
 method waitForAll*(this: ImageWaitCompleteUtil)
 
 import org/allbinary/image/GameFeatureImageCacheFactory as GameFeatureImageCacheFactoryModule
@@ -67,7 +67,7 @@ proc newImageWaitCompleteUtil*(): ImageWaitCompleteUtil =
     result = ImageWaitCompleteUtil()
     initImageWaitCompleteUtil(result)
 
-method waitForImage*(this: ImageWaitCompleteUtil, image: Image, name: string) =
+method waitForImage*(this: ImageWaitCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) =
         this.timeDelayHelperOfImageWaitCompleteUtil.setStartTimeTNT()
         this.waitForATime(image, name, this.timeDelayHelperOfImageWaitCompleteUtil)
 
@@ -75,7 +75,7 @@ method handleTimeout*(this: ImageWaitCompleteUtil, name: string) =
         if this.timeDelayHelperOfImageWaitCompleteUtil.isTimeTNT():
             raise newJException("Exception", jstr("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") & jstr(name))
 
-method waitForATime*(this: ImageWaitCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper) =
+method waitForATime*(this: ImageWaitCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper) =
         let playnImage: PlaynImage = PlaynImage(JObject(image))
         let playnCoreImage: Image = Image(JObject(playnImage.getImage()))
         while (not playnCoreImage.isReady()) or playnCoreImage.width() + playnCoreImage.height() <= 0:
@@ -94,7 +94,7 @@ method waitForAll*(this: ImageWaitCompleteUtil) =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                this.waitForATime(Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelperOfImageWaitCompleteUtil)
+                this.waitForATime(JQ_javax_microedition_lcdui_ImageModule.Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelperOfImageWaitCompleteUtil)
 
 when declared(newImageWaitCompleteUtilHook0):
     newImageWaitCompleteUtilHook0 = proc (): ImageCompleteUtil = newImageWaitCompleteUtil()

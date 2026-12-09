@@ -37,10 +37,17 @@ export WebappClassLoaderInfoModule
 
 var BlisketServletUtil_instanceValue: BlisketServletUtil
 var BlisketServletUtil_instanceSet = false
+var BlisketServletUtil_instanceFailed = false
 proc instance*(t: typedesc[BlisketServletUtil]): BlisketServletUtil =
     if not BlisketServletUtil_instanceSet:
         BlisketServletUtil_instanceSet = true
-        BlisketServletUtil_instanceValue = newBlisketServletUtil()
+        try:
+            BlisketServletUtil_instanceValue = newBlisketServletUtil()
+        except JException:
+            BlisketServletUtil_instanceFailed = true
+            raise
+    elif BlisketServletUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BlisketServletUtil")
     BlisketServletUtil_instanceValue
 
 
@@ -63,6 +70,11 @@ method init*(this: BlisketServletUtil, request: HttpServletRequest) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckBlisketServletUtil() {.used.} =
         discard BlisketServletUtil.getInstance()
+        discard BlisketServletUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBlisketServletUtil*() =
         discard BlisketServletUtil.instance
 
 

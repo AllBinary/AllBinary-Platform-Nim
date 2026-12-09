@@ -35,26 +35,47 @@ method getString*(this: UnitGameResources): string {.discardable.}
 
 var UnitGameResources_ICONValue: string
 var UnitGameResources_ICONSet = false
+var UnitGameResources_ICONFailed = false
 proc ICON*(t: typedesc[UnitGameResources]): string =
     if not UnitGameResources_ICONSet:
         UnitGameResources_ICONSet = true
-        UnitGameResources_ICONValue = "_icon"
+        try:
+            UnitGameResources_ICONValue = "_icon"
+        except JException:
+            UnitGameResources_ICONFailed = true
+            raise
+    elif UnitGameResources_ICONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitGameResources")
     UnitGameResources_ICONValue
 
 var UnitGameResources_BUILDValue: string
 var UnitGameResources_BUILDSet = false
+var UnitGameResources_BUILDFailed = false
 proc BUILD*(t: typedesc[UnitGameResources]): string =
     if not UnitGameResources_BUILDSet:
         UnitGameResources_BUILDSet = true
-        UnitGameResources_BUILDValue = "_build"
+        try:
+            UnitGameResources_BUILDValue = "_build"
+        except JException:
+            UnitGameResources_BUILDFailed = true
+            raise
+    elif UnitGameResources_BUILDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitGameResources")
     UnitGameResources_BUILDValue
 
 var UnitGameResources_DESTROYValue: string
 var UnitGameResources_DESTROYSet = false
+var UnitGameResources_DESTROYFailed = false
 proc DESTROY*(t: typedesc[UnitGameResources]): string =
     if not UnitGameResources_DESTROYSet:
         UnitGameResources_DESTROYSet = true
-        UnitGameResources_DESTROYValue = "_destroy"
+        try:
+            UnitGameResources_DESTROYValue = "_destroy"
+        except JException:
+            UnitGameResources_DESTROYFailed = true
+            raise
+    elif UnitGameResources_DESTROYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitGameResources")
     UnitGameResources_DESTROYValue
 
 import org/allbinary/game/layer/resources/GameGraphicsResourceUtil as GameGraphicsResourceUtilModule
@@ -68,10 +89,17 @@ export StringUtilModule
 
 var UnitGameResources_ICON_BUILDValue: string
 var UnitGameResources_ICON_BUILDSet = false
+var UnitGameResources_ICON_BUILDFailed = false
 proc ICON_BUILDPrivate*(t: typedesc[UnitGameResources]): string =
     if not UnitGameResources_ICON_BUILDSet:
         UnitGameResources_ICON_BUILDSet = true
-        UnitGameResources_ICON_BUILDValue = jstr("_icon") & jstr(UnitGameResources.BUILD)
+        try:
+            UnitGameResources_ICON_BUILDValue = jstr("_icon") & jstr(UnitGameResources.BUILD)
+        except JException:
+            UnitGameResources_ICON_BUILDFailed = true
+            raise
+    elif UnitGameResources_ICON_BUILDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitGameResources")
     UnitGameResources_ICON_BUILDValue
 
 
@@ -127,6 +155,11 @@ method getString*(this: UnitGameResources): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckUnitGameResources() {.used.} =
+        discard UnitGameResources.ICON_BUILDPrivate
+
+
+when defined(jClinits):
+    proc jclinitUnitGameResources*() =
         discard UnitGameResources.ICON_BUILDPrivate
 
 

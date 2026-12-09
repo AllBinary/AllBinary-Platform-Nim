@@ -66,10 +66,17 @@ method getDownloadableItem*(this: DownloadableInventoryItemView): DownloadableIt
 
 var DownloadableInventoryItemView_TYPE_IDValue: int32
 var DownloadableInventoryItemView_TYPE_IDSet = false
+var DownloadableInventoryItemView_TYPE_IDFailed = false
 proc TYPE_ID*(t: typedesc[DownloadableInventoryItemView]): int32 =
     if not DownloadableInventoryItemView_TYPE_IDSet:
         DownloadableInventoryItemView_TYPE_IDSet = true
-        DownloadableInventoryItemView_TYPE_IDValue = 11
+        try:
+            DownloadableInventoryItemView_TYPE_IDValue = 11
+        except JException:
+            DownloadableInventoryItemView_TYPE_IDFailed = true
+            raise
+    elif DownloadableInventoryItemView_TYPE_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownloadableInventoryItemView")
     DownloadableInventoryItemView_TYPE_IDValue
 proc `TYPE_ID=`*(t: typedesc[DownloadableInventoryItemView], value: int32) =
     DownloadableInventoryItemView_TYPE_IDSet = true

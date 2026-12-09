@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[SoundStrings]): SoundStrings {.discardable.}
 
 var SoundStrings_instanceValue: SoundStrings
 var SoundStrings_instanceSet = false
+var SoundStrings_instanceFailed = false
 proc instance*(t: typedesc[SoundStrings]): SoundStrings =
     if not SoundStrings_instanceSet:
         SoundStrings_instanceSet = true
-        SoundStrings_instanceValue = newSoundStrings()
+        try:
+            SoundStrings_instanceValue = newSoundStrings()
+        except JException:
+            SoundStrings_instanceFailed = true
+            raise
+    elif SoundStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SoundStrings")
     SoundStrings_instanceValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[SoundStrings]): SoundStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckSoundStrings() {.used.} =
         discard SoundStrings.getInstance()
+        discard SoundStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitSoundStrings*() =
         discard SoundStrings.instance
 
 

@@ -16,10 +16,17 @@ method onResume*(this: OpenGLThreadUtil) {.base.}
 
 var OpenGLThreadUtil_instanceValue: OpenGLThreadUtil
 var OpenGLThreadUtil_instanceSet = false
+var OpenGLThreadUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLThreadUtil]): OpenGLThreadUtil =
     if not OpenGLThreadUtil_instanceSet:
         OpenGLThreadUtil_instanceSet = true
-        OpenGLThreadUtil_instanceValue = newOpenGLThreadUtil()
+        try:
+            OpenGLThreadUtil_instanceValue = newOpenGLThreadUtil()
+        except JException:
+            OpenGLThreadUtil_instanceFailed = true
+            raise
+    elif OpenGLThreadUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLThreadUtil")
     OpenGLThreadUtil_instanceValue
 
 
@@ -45,6 +52,11 @@ method onResume*(this: OpenGLThreadUtil) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLThreadUtil() {.used.} =
         discard OpenGLThreadUtil.getInstance()
+        discard OpenGLThreadUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLThreadUtil*() =
         discard OpenGLThreadUtil.instance
 
 

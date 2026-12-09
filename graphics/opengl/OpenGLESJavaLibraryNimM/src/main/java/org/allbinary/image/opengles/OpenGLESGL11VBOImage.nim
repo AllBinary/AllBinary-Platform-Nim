@@ -27,8 +27,8 @@ import javax/microedition/khronos/opengles/GL as GLModule
 export GLModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/opengles/GLUtil as GLUtilModule
 export GLUtilModule
 import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
@@ -48,8 +48,8 @@ type
         regionTextureRectangleFloatArray*: JArray[float32]
         regionTextureVertexFloatBuffer*: FloatBuffer
 
-proc newOpenGLESGL11VBOImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11VBOImage
-proc initOpenGLESGL11VBOImage*(this: OpenGLESGL11VBOImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
+proc newOpenGLESGL11VBOImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11VBOImage
+proc initOpenGLESGL11VBOImage*(this: OpenGLESGL11VBOImage, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
 method initVertices*(this: OpenGLESGL11VBOImage) {.base.}
 method set*(this: OpenGLESGL11VBOImage, gl: GL)
 method drawRegion*(this: OpenGLESGL11VBOImage, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32)
@@ -71,14 +71,14 @@ proc initFieldsOpenGLESGL11VBOImage(this: OpenGLESGL11VBOImage) =
     this.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 *% 2).order(ByteOrder.nativeOrder()).asFloatBuffer()
     discard
 
-proc initOpenGLESGL11VBOImage*(this: OpenGLESGL11VBOImage, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
+proc initOpenGLESGL11VBOImage*(this: OpenGLESGL11VBOImage, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
         initOpenGLESImage(this, image, bitmapFactory, textureFactory)
         this.initFieldsOpenGLESGL11VBOImage()
         this.initVertices()
         this.regionRectangleVertexFloatBuffer.put(FloatBuffer.wrap(this.regionRectangleFloatArray))
         this.regionTextureVertexFloatBuffer.put(FloatBuffer.wrap(this.regionTextureRectangleFloatArray))
 
-proc newOpenGLESGL11VBOImage*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11VBOImage =
+proc newOpenGLESGL11VBOImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11VBOImage =
     result = OpenGLESGL11VBOImage()
     initOpenGLESGL11VBOImage(result, image, bitmapFactory, textureFactory)
 
@@ -153,5 +153,5 @@ method draw*(this: OpenGLESGL11VBOImage, gl: GL10, x: int32, y: int32, z: int32)
         gl.glDisable(GL10.GL_TEXTURE_2D)
 
 when declared(newOpenGLESGL11VBOImageHook3):
-    newOpenGLESGL11VBOImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL11VBOImage(image, bitmapFactory, textureFactory)
+    newOpenGLESGL11VBOImageHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL11VBOImage(image, bitmapFactory, textureFactory)
 

@@ -30,10 +30,17 @@ method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui
 
 var ImageCompleteUtil_instanceValue: ImageCompleteUtil
 var ImageCompleteUtil_instanceSet = false
+var ImageCompleteUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =
     if not ImageCompleteUtil_instanceSet:
         ImageCompleteUtil_instanceSet = true
-        ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+        try:
+            ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+        except JException:
+            ImageCompleteUtil_instanceFailed = true
+            raise
+    elif ImageCompleteUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCompleteUtil")
     ImageCompleteUtil_instanceValue
 
 
@@ -53,6 +60,11 @@ method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui
 when defined(jStaticCheck):
     proc jStaticCheckImageCompleteUtil() {.used.} =
         discard ImageCompleteUtil.getInstance()
+        discard ImageCompleteUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCompleteUtil*() =
         discard ImageCompleteUtil.instance
 
 

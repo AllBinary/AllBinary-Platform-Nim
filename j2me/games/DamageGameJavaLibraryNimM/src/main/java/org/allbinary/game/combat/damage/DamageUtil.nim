@@ -42,10 +42,17 @@ export StringMakerModule
 
 var DamageUtil_instanceValue: DamageUtil
 var DamageUtil_instanceSet = false
+var DamageUtil_instanceFailed = false
 proc instance*(t: typedesc[DamageUtil]): DamageUtil =
     if not DamageUtil_instanceSet:
         DamageUtil_instanceSet = true
-        DamageUtil_instanceValue = newDamageUtil()
+        try:
+            DamageUtil_instanceValue = newDamageUtil()
+        except JException:
+            DamageUtil_instanceFailed = true
+            raise
+    elif DamageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DamageUtil")
     DamageUtil_instanceValue
 
 
@@ -85,6 +92,11 @@ method debugDamage*(this: DamageUtil, collidableInterfaceCompositeInterface1: Co
 when defined(jStaticCheck):
     proc jStaticCheckDamageUtil() {.used.} =
         discard DamageUtil.getInstance()
+        discard DamageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDamageUtil*() =
         discard DamageUtil.instance
 
 

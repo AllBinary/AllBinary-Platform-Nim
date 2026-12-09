@@ -56,10 +56,17 @@ proc getInstance*(t: typedesc[BasicItemData]): BasicItemData {.discardable.}
 
 var BasicItemData_instanceValue: BasicItemData
 var BasicItemData_instanceSet = false
+var BasicItemData_instanceFailed = false
 proc instance*(t: typedesc[BasicItemData]): BasicItemData =
     if not BasicItemData_instanceSet:
         BasicItemData_instanceSet = true
-        BasicItemData_instanceValue = newBasicItemData()
+        try:
+            BasicItemData_instanceValue = newBasicItemData()
+        except JException:
+            BasicItemData_instanceFailed = true
+            raise
+    elif BasicItemData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicItemData")
     BasicItemData_instanceValue
 
 
@@ -109,6 +116,11 @@ proc getInstance*(t: typedesc[BasicItemData]): BasicItemData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckBasicItemData() {.used.} =
         discard BasicItemData.getInstance()
+        discard BasicItemData.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicItemData*() =
         discard BasicItemData.instance
 
 

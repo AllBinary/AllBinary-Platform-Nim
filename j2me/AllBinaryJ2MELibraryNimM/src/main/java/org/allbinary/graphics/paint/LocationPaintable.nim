@@ -32,10 +32,17 @@ method paintXY*(this: LocationPaintable, graphics: Graphics, x: int32, y: int32)
 
 var LocationPaintable_instanceValue: LocationPaintable
 var LocationPaintable_instanceSet = false
+var LocationPaintable_instanceFailed = false
 proc instance*(t: typedesc[LocationPaintable]): LocationPaintable =
     if not LocationPaintable_instanceSet:
         LocationPaintable_instanceSet = true
-        LocationPaintable_instanceValue = newLocationPaintable()
+        try:
+            LocationPaintable_instanceValue = newLocationPaintable()
+        except JException:
+            LocationPaintable_instanceFailed = true
+            raise
+    elif LocationPaintable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LocationPaintable")
     LocationPaintable_instanceValue
 
 
@@ -55,6 +62,11 @@ method paintXY*(this: LocationPaintable, graphics: Graphics, x: int32, y: int32)
 when defined(jStaticCheck):
     proc jStaticCheckLocationPaintable() {.used.} =
         discard LocationPaintable.getInstance()
+        discard LocationPaintable.instance
+
+
+when defined(jClinits):
+    proc jclinitLocationPaintable*() =
         discard LocationPaintable.instance
 
 

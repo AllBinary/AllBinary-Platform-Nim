@@ -59,10 +59,17 @@ export CommonStringsModule
 
 var AngleFactory_instanceValue: AngleFactory
 var AngleFactory_instanceSet = false
+var AngleFactory_instanceFailed = false
 proc instance*(t: typedesc[AngleFactory]): AngleFactory =
     if not AngleFactory_instanceSet:
         AngleFactory_instanceSet = true
-        AngleFactory_instanceValue = newAngleFactory()
+        try:
+            AngleFactory_instanceValue = newAngleFactory()
+        except JException:
+            AngleFactory_instanceFailed = true
+            raise
+    elif AngleFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AngleFactory")
     AngleFactory_instanceValue
 
 
@@ -153,6 +160,11 @@ when defined(jStaticCheck):
     proc jStaticCheckAngleFactory() {.used.} =
         discard AngleFactory.getInstance()
         AngleFactory.main(default(JArray[string]))
+        discard AngleFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAngleFactory*() =
         discard AngleFactory.instance
 
 

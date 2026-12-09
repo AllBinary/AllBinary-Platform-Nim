@@ -38,10 +38,17 @@ export BasicTouchInputFactoryModule
 
 var CancelTouchButtonInputFactory_instanceValue: JObject
 var CancelTouchButtonInputFactory_instanceSet = false
+var CancelTouchButtonInputFactory_instanceFailed = false
 proc instance*(t: typedesc[CancelTouchButtonInputFactory]): JObject =
     if not CancelTouchButtonInputFactory_instanceSet:
         CancelTouchButtonInputFactory_instanceSet = true
-        CancelTouchButtonInputFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            CancelTouchButtonInputFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            CancelTouchButtonInputFactory_instanceFailed = true
+            raise
+    elif CancelTouchButtonInputFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CancelTouchButtonInputFactory")
     CancelTouchButtonInputFactory_instanceValue
 proc `instance=`*(t: typedesc[CancelTouchButtonInputFactory], value: JObject) =
     CancelTouchButtonInputFactory_instanceSet = true
@@ -81,6 +88,11 @@ method getCancel*(this: CancelTouchButtonInputFactory, touchButtonInput: TouchBu
 when defined(jStaticCheck):
     proc jStaticCheckCancelTouchButtonInputFactory() {.used.} =
         discard CancelTouchButtonInputFactory.getInstance()
+        discard CancelTouchButtonInputFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCancelTouchButtonInputFactory*() =
         discard CancelTouchButtonInputFactory.instance
 
 

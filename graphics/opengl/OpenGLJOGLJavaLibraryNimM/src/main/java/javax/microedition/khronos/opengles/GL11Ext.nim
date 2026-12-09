@@ -21,130 +21,242 @@ proc newGL11Ext*(): GL11Ext = GL11Ext()
 
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESValue: int32
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESSet = false
+var GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESFailed = false
 proc GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESSet:
         GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESSet = true
-        GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESValue = 35742
+        try:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESValue = 35742
+        except JException:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESValue
 
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_OESValue: int32
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_OESSet = false
+var GL11Ext_GL_MATRIX_INDEX_ARRAY_OESFailed = false
 proc GL_MATRIX_INDEX_ARRAY_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_INDEX_ARRAY_OESSet:
         GL11Ext_GL_MATRIX_INDEX_ARRAY_OESSet = true
-        GL11Ext_GL_MATRIX_INDEX_ARRAY_OESValue = 34884
+        try:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_OESValue = 34884
+        except JException:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_INDEX_ARRAY_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_INDEX_ARRAY_OESValue
 
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESValue: int32
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESSet = false
+var GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESFailed = false
 proc GL_MATRIX_INDEX_ARRAY_POINTER_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESSet:
         GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESSet = true
-        GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESValue = 34889
+        try:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESValue = 34889
+        except JException:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_INDEX_ARRAY_POINTER_OESValue
 
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESValue: int32
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESSet = false
+var GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESFailed = false
 proc GL_MATRIX_INDEX_ARRAY_SIZE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESSet:
         GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESSet = true
-        GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESValue = 34886
+        try:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESValue = 34886
+        except JException:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_INDEX_ARRAY_SIZE_OESValue
 
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESValue: int32
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESSet = false
+var GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESFailed = false
 proc GL_MATRIX_INDEX_ARRAY_STRIDE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESSet:
         GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESSet = true
-        GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESValue = 34888
+        try:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESValue = 34888
+        except JException:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_INDEX_ARRAY_STRIDE_OESValue
 
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESValue: int32
 var GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESSet = false
+var GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESFailed = false
 proc GL_MATRIX_INDEX_ARRAY_TYPE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESSet:
         GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESSet = true
-        GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESValue = 34887
+        try:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESValue = 34887
+        except JException:
+            GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_INDEX_ARRAY_TYPE_OESValue
 
 var GL11Ext_GL_MATRIX_PALETTE_OESValue: int32
 var GL11Ext_GL_MATRIX_PALETTE_OESSet = false
+var GL11Ext_GL_MATRIX_PALETTE_OESFailed = false
 proc GL_MATRIX_PALETTE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MATRIX_PALETTE_OESSet:
         GL11Ext_GL_MATRIX_PALETTE_OESSet = true
-        GL11Ext_GL_MATRIX_PALETTE_OESValue = 34880
+        try:
+            GL11Ext_GL_MATRIX_PALETTE_OESValue = 34880
+        except JException:
+            GL11Ext_GL_MATRIX_PALETTE_OESFailed = true
+            raise
+    elif GL11Ext_GL_MATRIX_PALETTE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MATRIX_PALETTE_OESValue
 
 var GL11Ext_GL_MAX_PALETTE_MATRICES_OESValue: int32
 var GL11Ext_GL_MAX_PALETTE_MATRICES_OESSet = false
+var GL11Ext_GL_MAX_PALETTE_MATRICES_OESFailed = false
 proc GL_MAX_PALETTE_MATRICES_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MAX_PALETTE_MATRICES_OESSet:
         GL11Ext_GL_MAX_PALETTE_MATRICES_OESSet = true
-        GL11Ext_GL_MAX_PALETTE_MATRICES_OESValue = 34882
+        try:
+            GL11Ext_GL_MAX_PALETTE_MATRICES_OESValue = 34882
+        except JException:
+            GL11Ext_GL_MAX_PALETTE_MATRICES_OESFailed = true
+            raise
+    elif GL11Ext_GL_MAX_PALETTE_MATRICES_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MAX_PALETTE_MATRICES_OESValue
 
 var GL11Ext_GL_MAX_VERTEX_UNITS_OESValue: int32
 var GL11Ext_GL_MAX_VERTEX_UNITS_OESSet = false
+var GL11Ext_GL_MAX_VERTEX_UNITS_OESFailed = false
 proc GL_MAX_VERTEX_UNITS_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_MAX_VERTEX_UNITS_OESSet:
         GL11Ext_GL_MAX_VERTEX_UNITS_OESSet = true
-        GL11Ext_GL_MAX_VERTEX_UNITS_OESValue = 34468
+        try:
+            GL11Ext_GL_MAX_VERTEX_UNITS_OESValue = 34468
+        except JException:
+            GL11Ext_GL_MAX_VERTEX_UNITS_OESFailed = true
+            raise
+    elif GL11Ext_GL_MAX_VERTEX_UNITS_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_MAX_VERTEX_UNITS_OESValue
 
 var GL11Ext_GL_TEXTURE_CROP_RECT_OESValue: int32
 var GL11Ext_GL_TEXTURE_CROP_RECT_OESSet = false
+var GL11Ext_GL_TEXTURE_CROP_RECT_OESFailed = false
 proc GL_TEXTURE_CROP_RECT_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_TEXTURE_CROP_RECT_OESSet:
         GL11Ext_GL_TEXTURE_CROP_RECT_OESSet = true
-        GL11Ext_GL_TEXTURE_CROP_RECT_OESValue = 35741
+        try:
+            GL11Ext_GL_TEXTURE_CROP_RECT_OESValue = 35741
+        except JException:
+            GL11Ext_GL_TEXTURE_CROP_RECT_OESFailed = true
+            raise
+    elif GL11Ext_GL_TEXTURE_CROP_RECT_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_TEXTURE_CROP_RECT_OESValue
 
 var GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESValue: int32
 var GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESSet = false
+var GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESFailed = false
 proc GL_WEIGHT_ARRAY_BUFFER_BINDING_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESSet:
         GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESSet = true
-        GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESValue = 34974
+        try:
+            GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESValue = 34974
+        except JException:
+            GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESFailed = true
+            raise
+    elif GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_WEIGHT_ARRAY_BUFFER_BINDING_OESValue
 
 var GL11Ext_GL_WEIGHT_ARRAY_OESValue: int32
 var GL11Ext_GL_WEIGHT_ARRAY_OESSet = false
+var GL11Ext_GL_WEIGHT_ARRAY_OESFailed = false
 proc GL_WEIGHT_ARRAY_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_WEIGHT_ARRAY_OESSet:
         GL11Ext_GL_WEIGHT_ARRAY_OESSet = true
-        GL11Ext_GL_WEIGHT_ARRAY_OESValue = 34477
+        try:
+            GL11Ext_GL_WEIGHT_ARRAY_OESValue = 34477
+        except JException:
+            GL11Ext_GL_WEIGHT_ARRAY_OESFailed = true
+            raise
+    elif GL11Ext_GL_WEIGHT_ARRAY_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_WEIGHT_ARRAY_OESValue
 
 var GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESValue: int32
 var GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESSet = false
+var GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESFailed = false
 proc GL_WEIGHT_ARRAY_POINTER_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESSet:
         GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESSet = true
-        GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESValue = 34476
+        try:
+            GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESValue = 34476
+        except JException:
+            GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESFailed = true
+            raise
+    elif GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_WEIGHT_ARRAY_POINTER_OESValue
 
 var GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESValue: int32
 var GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESSet = false
+var GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESFailed = false
 proc GL_WEIGHT_ARRAY_SIZE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESSet:
         GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESSet = true
-        GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESValue = 34475
+        try:
+            GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESValue = 34475
+        except JException:
+            GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESFailed = true
+            raise
+    elif GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_WEIGHT_ARRAY_SIZE_OESValue
 
 var GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESValue: int32
 var GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESSet = false
+var GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESFailed = false
 proc GL_WEIGHT_ARRAY_STRIDE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESSet:
         GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESSet = true
-        GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESValue = 34474
+        try:
+            GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESValue = 34474
+        except JException:
+            GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESFailed = true
+            raise
+    elif GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_WEIGHT_ARRAY_STRIDE_OESValue
 
 var GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESValue: int32
 var GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESSet = false
+var GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESFailed = false
 proc GL_WEIGHT_ARRAY_TYPE_OES*(t: typedesc[GL11Ext]): int32 =
     if not GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESSet:
         GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESSet = true
-        GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESValue = 34473
+        try:
+            GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESValue = 34473
+        except JException:
+            GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESFailed = true
+            raise
+    elif GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GL11Ext")
     GL11Ext_GL_WEIGHT_ARRAY_TYPE_OESValue
 
 

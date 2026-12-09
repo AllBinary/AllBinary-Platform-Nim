@@ -39,10 +39,17 @@ export BasicGraphicsPipelineModule
 
 var RandomRotationFactory_instanceValue: RandomRotationFactory
 var RandomRotationFactory_instanceSet = false
+var RandomRotationFactory_instanceFailed = false
 proc instance*(t: typedesc[RandomRotationFactory]): RandomRotationFactory =
     if not RandomRotationFactory_instanceSet:
         RandomRotationFactory_instanceSet = true
-        RandomRotationFactory_instanceValue = newRandomRotationFactory()
+        try:
+            RandomRotationFactory_instanceValue = newRandomRotationFactory()
+        except JException:
+            RandomRotationFactory_instanceFailed = true
+            raise
+    elif RandomRotationFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RandomRotationFactory")
     RandomRotationFactory_instanceValue
 
 
@@ -74,6 +81,11 @@ method getNextRandomAngle*(this: RandomRotationFactory, howMuch: int32): int32 {
 when defined(jStaticCheck):
     proc jStaticCheckRandomRotationFactory() {.used.} =
         discard RandomRotationFactory.getInstance()
+        discard RandomRotationFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitRandomRotationFactory*() =
         discard RandomRotationFactory.instance
 
 

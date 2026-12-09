@@ -40,10 +40,17 @@ export DirectionFactoryModule
 
 var DirectionUtil_instanceValue: DirectionUtil
 var DirectionUtil_instanceSet = false
+var DirectionUtil_instanceFailed = false
 proc instance*(t: typedesc[DirectionUtil]): DirectionUtil =
     if not DirectionUtil_instanceSet:
         DirectionUtil_instanceSet = true
-        DirectionUtil_instanceValue = newDirectionUtil()
+        try:
+            DirectionUtil_instanceValue = newDirectionUtil()
+        except JException:
+            DirectionUtil_instanceFailed = true
+            raise
+    elif DirectionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DirectionUtil")
     DirectionUtil_instanceValue
 
 
@@ -82,6 +89,11 @@ method getFrameAngle*(this: DirectionUtil, direction: Direction): Angle {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckDirectionUtil() {.used.} =
         discard DirectionUtil.getInstance()
+        discard DirectionUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDirectionUtil*() =
         discard DirectionUtil.instance
 
 

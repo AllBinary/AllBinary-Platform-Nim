@@ -35,10 +35,17 @@ export GameStateFactoryModule
 
 var IntermissionFactory_instanceValue: IntermissionFactory
 var IntermissionFactory_instanceSet = false
+var IntermissionFactory_instanceFailed = false
 proc instance*(t: typedesc[IntermissionFactory]): IntermissionFactory =
     if not IntermissionFactory_instanceSet:
         IntermissionFactory_instanceSet = true
-        IntermissionFactory_instanceValue = newIntermissionFactory()
+        try:
+            IntermissionFactory_instanceValue = newIntermissionFactory()
+        except JException:
+            IntermissionFactory_instanceFailed = true
+            raise
+    elif IntermissionFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class IntermissionFactory")
     IntermissionFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[IntermissionFactory]): IntermissionFactory {.disca
 when defined(jStaticCheck):
     proc jStaticCheckIntermissionFactory() {.used.} =
         discard IntermissionFactory.getInstance()
+        discard IntermissionFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitIntermissionFactory*() =
         discard IntermissionFactory.instance
 
 

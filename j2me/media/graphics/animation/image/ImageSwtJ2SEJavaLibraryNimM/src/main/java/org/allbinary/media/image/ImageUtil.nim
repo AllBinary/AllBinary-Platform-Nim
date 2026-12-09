@@ -76,10 +76,17 @@ export BareMainModule
 
 var ImageUtil_instanceValue: ImageUtil
 var ImageUtil_instanceSet = false
+var ImageUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageUtil]): ImageUtil =
     if not ImageUtil_instanceSet:
         ImageUtil_instanceSet = true
-        ImageUtil_instanceValue = newImageUtil()
+        try:
+            ImageUtil_instanceValue = newImageUtil()
+        except JException:
+            ImageUtil_instanceFailed = true
+            raise
+    elif ImageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageUtil")
     ImageUtil_instanceValue
 
 
@@ -212,6 +219,11 @@ method toString*(this: ImageUtil, bufferedImage: JQ_org_eclipse_swt_graphics_Ima
 when defined(jStaticCheck):
     proc jStaticCheckImageUtil() {.used.} =
         discard ImageUtil.getInstance()
+        discard ImageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageUtil*() =
         discard ImageUtil.instance
 
 

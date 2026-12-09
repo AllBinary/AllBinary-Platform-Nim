@@ -36,10 +36,17 @@ export CommonLabelsModule
 
 var ScaleProperties_instanceValue: ScaleProperties
 var ScaleProperties_instanceSet = false
+var ScaleProperties_instanceFailed = false
 proc instance*(t: typedesc[ScaleProperties]): ScaleProperties =
     if not ScaleProperties_instanceSet:
         ScaleProperties_instanceSet = true
-        ScaleProperties_instanceValue = newScaleProperties()
+        try:
+            ScaleProperties_instanceValue = newScaleProperties()
+        except JException:
+            ScaleProperties_instanceFailed = true
+            raise
+    elif ScaleProperties_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScaleProperties")
     ScaleProperties_instanceValue
 
 
@@ -64,6 +71,11 @@ method toString*(this: ScaleProperties): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckScaleProperties() {.used.} =
+        discard ScaleProperties.instance
+
+
+when defined(jClinits):
+    proc jclinitScaleProperties*() =
         discard ScaleProperties.instance
 
 

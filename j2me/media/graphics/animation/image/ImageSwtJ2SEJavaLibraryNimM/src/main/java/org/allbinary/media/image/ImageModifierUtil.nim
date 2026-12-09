@@ -68,10 +68,17 @@ export SwtOpenGLESImageBridgeModule
 
 var ImageModifierUtil_instanceValue: ImageModifierUtil
 var ImageModifierUtil_instanceSet = false
+var ImageModifierUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
     if not ImageModifierUtil_instanceSet:
         ImageModifierUtil_instanceSet = true
-        ImageModifierUtil_instanceValue = newImageModifierUtil()
+        try:
+            ImageModifierUtil_instanceValue = newImageModifierUtil()
+        except JException:
+            ImageModifierUtil_instanceFailed = true
+            raise
+    elif ImageModifierUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageModifierUtil")
     ImageModifierUtil_instanceValue
 
 
@@ -222,6 +229,11 @@ method reset*(this: ImageModifierUtil) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageModifierUtil() {.used.} =
         discard ImageModifierUtil.getInstanceOrCreate()
+        discard ImageModifierUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageModifierUtil*() =
         discard ImageModifierUtil.instance
 
 

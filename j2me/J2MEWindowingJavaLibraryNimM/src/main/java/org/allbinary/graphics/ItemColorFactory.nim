@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ItemColorFactory]): ItemColorFactory {.discardable
 
 var ItemColorFactory_instanceValue: ItemColorFactory
 var ItemColorFactory_instanceSet = false
+var ItemColorFactory_instanceFailed = false
 proc instance*(t: typedesc[ItemColorFactory]): ItemColorFactory =
     if not ItemColorFactory_instanceSet:
         ItemColorFactory_instanceSet = true
-        ItemColorFactory_instanceValue = newItemColorFactory()
+        try:
+            ItemColorFactory_instanceValue = newItemColorFactory()
+        except JException:
+            ItemColorFactory_instanceFailed = true
+            raise
+    elif ItemColorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ItemColorFactory")
     ItemColorFactory_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[ItemColorFactory]): ItemColorFactory {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckItemColorFactory() {.used.} =
         discard ItemColorFactory.getInstance()
+        discard ItemColorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitItemColorFactory*() =
         discard ItemColorFactory.instance
 
 

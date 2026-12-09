@@ -35,34 +35,62 @@ proc generateBufferedImageChacheables*(t: typedesc[ChangedPixelsUtil], imageComp
 
 var ChangedPixelsUtil_START_XValue: int32
 var ChangedPixelsUtil_START_XSet = false
+var ChangedPixelsUtil_START_XFailed = false
 proc START_XPrivate*(t: typedesc[ChangedPixelsUtil]): int32 =
     if not ChangedPixelsUtil_START_XSet:
         ChangedPixelsUtil_START_XSet = true
-        ChangedPixelsUtil_START_XValue = 0
+        try:
+            ChangedPixelsUtil_START_XValue = 0
+        except JException:
+            ChangedPixelsUtil_START_XFailed = true
+            raise
+    elif ChangedPixelsUtil_START_XFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangedPixelsUtil")
     ChangedPixelsUtil_START_XValue
 
 var ChangedPixelsUtil_START_YValue: int32
 var ChangedPixelsUtil_START_YSet = false
+var ChangedPixelsUtil_START_YFailed = false
 proc START_YPrivate*(t: typedesc[ChangedPixelsUtil]): int32 =
     if not ChangedPixelsUtil_START_YSet:
         ChangedPixelsUtil_START_YSet = true
-        ChangedPixelsUtil_START_YValue = 0
+        try:
+            ChangedPixelsUtil_START_YValue = 0
+        except JException:
+            ChangedPixelsUtil_START_YFailed = true
+            raise
+    elif ChangedPixelsUtil_START_YFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangedPixelsUtil")
     ChangedPixelsUtil_START_YValue
 
 var ChangedPixelsUtil_OFFSETValue: int32
 var ChangedPixelsUtil_OFFSETSet = false
+var ChangedPixelsUtil_OFFSETFailed = false
 proc OFFSET*(t: typedesc[ChangedPixelsUtil]): int32 =
     if not ChangedPixelsUtil_OFFSETSet:
         ChangedPixelsUtil_OFFSETSet = true
-        ChangedPixelsUtil_OFFSETValue = 0
+        try:
+            ChangedPixelsUtil_OFFSETValue = 0
+        except JException:
+            ChangedPixelsUtil_OFFSETFailed = true
+            raise
+    elif ChangedPixelsUtil_OFFSETFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangedPixelsUtil")
     ChangedPixelsUtil_OFFSETValue
 
 var ChangedPixelsUtil_SCAN_SIZEValue: int32
 var ChangedPixelsUtil_SCAN_SIZESet = false
+var ChangedPixelsUtil_SCAN_SIZEFailed = false
 proc SCAN_SIZEPrivate*(t: typedesc[ChangedPixelsUtil]): int32 =
     if not ChangedPixelsUtil_SCAN_SIZESet:
         ChangedPixelsUtil_SCAN_SIZESet = true
-        ChangedPixelsUtil_SCAN_SIZEValue = 0
+        try:
+            ChangedPixelsUtil_SCAN_SIZEValue = 0
+        except JException:
+            ChangedPixelsUtil_SCAN_SIZEFailed = true
+            raise
+    elif ChangedPixelsUtil_SCAN_SIZEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangedPixelsUtil")
     ChangedPixelsUtil_SCAN_SIZEValue
 
 import org/allbinary/util/BasicArrayList as BasicArrayListModule
@@ -80,10 +108,17 @@ export PixelDeltaModule
 
 var ChangedPixelsUtil_CLEAR_INT_ARRAYValue: JArray[int32]
 var ChangedPixelsUtil_CLEAR_INT_ARRAYSet = false
+var ChangedPixelsUtil_CLEAR_INT_ARRAYFailed = false
 proc CLEAR_INT_ARRAYPrivate*(t: typedesc[ChangedPixelsUtil]): JArray[int32] =
     if not ChangedPixelsUtil_CLEAR_INT_ARRAYSet:
         ChangedPixelsUtil_CLEAR_INT_ARRAYSet = true
-        ChangedPixelsUtil_CLEAR_INT_ARRAYValue = newJArray[int32](1800 * 1600, default(int32))
+        try:
+            ChangedPixelsUtil_CLEAR_INT_ARRAYValue = newJArray[int32](1800 * 1600, default(int32))
+        except JException:
+            ChangedPixelsUtil_CLEAR_INT_ARRAYFailed = true
+            raise
+    elif ChangedPixelsUtil_CLEAR_INT_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChangedPixelsUtil")
     ChangedPixelsUtil_CLEAR_INT_ARRAYValue
 
 
@@ -125,6 +160,11 @@ proc generateBufferedImageChacheables*(t: typedesc[ChangedPixelsUtil], imageComp
 when defined(jStaticCheck):
     proc jStaticCheckChangedPixelsUtil() {.used.} =
         discard ChangedPixelsUtil.generateBufferedImageChacheables(default(ImageComparisonResult))
+        discard ChangedPixelsUtil.CLEAR_INT_ARRAYPrivate
+
+
+when defined(jClinits):
+    proc jclinitChangedPixelsUtil*() =
         discard ChangedPixelsUtil.CLEAR_INT_ARRAYPrivate
 
 

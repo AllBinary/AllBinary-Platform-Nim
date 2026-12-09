@@ -39,18 +39,32 @@ export GeographicMapCellTypeFactoryModule
 
 var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue: JArray[GeographicMapCellType]
 var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet = false
+var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYFailed = false
 proc NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY*(t: typedesc[GeographicMapCellType]): JArray[GeographicMapCellType] =
     if not GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet:
         GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet = true
-        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue = newJArray[GeographicMapCellType](0, default(GeographicMapCellType))
+        try:
+            GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue = newJArray[GeographicMapCellType](0, default(GeographicMapCellType))
+        except JException:
+            GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYFailed = true
+            raise
+    elif GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellType")
     GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
 
 var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue: GeographicMapCellType
 var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = false
+var GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEFailed = false
 proc NULL_GEOGRAPHIC_MAP_CELL_TYPE*(t: typedesc[GeographicMapCellType]): GeographicMapCellType =
     if not GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet:
         GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPESet = true
-        GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue = newGeographicMapCellType(Integer.MIN_VALUE, 0)
+        try:
+            GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue = newGeographicMapCellType(Integer.MIN_VALUE, 0)
+        except JException:
+            GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEFailed = true
+            raise
+    elif GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellType")
     GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPEValue
 
 
@@ -85,6 +99,12 @@ method toString*(this: GeographicMapCellType): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellType() {.used.} =
+        discard GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+        discard GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellType*() =
         discard GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
         discard GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE
 

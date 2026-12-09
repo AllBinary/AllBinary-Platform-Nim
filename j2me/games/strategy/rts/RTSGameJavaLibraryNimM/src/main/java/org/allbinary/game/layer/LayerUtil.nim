@@ -28,10 +28,17 @@ proc toString*(t: typedesc[LayerUtil], hashtable: ABHashtable, x: int32, y: int3
 
 var LayerUtil_HASHTABLEValue: string
 var LayerUtil_HASHTABLESet = false
+var LayerUtil_HASHTABLEFailed = false
 proc HASHTABLE*(t: typedesc[LayerUtil]): string =
     if not LayerUtil_HASHTABLESet:
         LayerUtil_HASHTABLESet = true
-        LayerUtil_HASHTABLEValue = "Hashtable: "
+        try:
+            LayerUtil_HASHTABLEValue = "Hashtable: "
+        except JException:
+            LayerUtil_HASHTABLEFailed = true
+            raise
+    elif LayerUtil_HASHTABLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerUtil")
     LayerUtil_HASHTABLEValue
 
 import org/allbinary/string/CommonSeps as CommonSepsModule

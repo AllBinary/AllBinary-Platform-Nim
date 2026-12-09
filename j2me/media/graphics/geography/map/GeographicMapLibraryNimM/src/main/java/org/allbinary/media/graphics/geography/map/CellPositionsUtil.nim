@@ -44,10 +44,17 @@ export BasicGeographicMapCellPositionFactoryModule
 
 var CellPositionsUtil_instanceValue: CellPositionsUtil
 var CellPositionsUtil_instanceSet = false
+var CellPositionsUtil_instanceFailed = false
 proc instance*(t: typedesc[CellPositionsUtil]): CellPositionsUtil =
     if not CellPositionsUtil_instanceSet:
         CellPositionsUtil_instanceSet = true
-        CellPositionsUtil_instanceValue = newCellPositionsUtil()
+        try:
+            CellPositionsUtil_instanceValue = newCellPositionsUtil()
+        except JException:
+            CellPositionsUtil_instanceFailed = true
+            raise
+    elif CellPositionsUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CellPositionsUtil")
     CellPositionsUtil_instanceValue
 
 
@@ -123,6 +130,11 @@ method getAllSurroundingAt*(this: CellPositionsUtil, geographicMapInterface: Bas
 when defined(jStaticCheck):
     proc jStaticCheckCellPositionsUtil() {.used.} =
         discard CellPositionsUtil.getInstance()
+        discard CellPositionsUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCellPositionsUtil*() =
         discard CellPositionsUtil.instance
 
 

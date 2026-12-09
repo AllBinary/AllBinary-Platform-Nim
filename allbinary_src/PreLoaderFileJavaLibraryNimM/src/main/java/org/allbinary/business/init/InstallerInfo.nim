@@ -38,18 +38,32 @@ method isValid*(this: InstallerInfo, userName: string, password: string): bool {
 
 var InstallerInfo_INITFILENAMEValue: string
 var InstallerInfo_INITFILENAMESet = false
+var InstallerInfo_INITFILENAMEFailed = false
 proc INITFILENAME*(t: typedesc[InstallerInfo]): string =
     if not InstallerInfo_INITFILENAMESet:
         InstallerInfo_INITFILENAMESet = true
-        InstallerInfo_INITFILENAMEValue = "installerdata.dat"
+        try:
+            InstallerInfo_INITFILENAMEValue = "installerdata.dat"
+        except JException:
+            InstallerInfo_INITFILENAMEFailed = true
+            raise
+    elif InstallerInfo_INITFILENAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InstallerInfo")
     InstallerInfo_INITFILENAMEValue
 
 var InstallerInfo_hasReadValue: bool
 var InstallerInfo_hasReadSet = false
+var InstallerInfo_hasReadFailed = false
 proc hasRead*(t: typedesc[InstallerInfo]): bool =
     if not InstallerInfo_hasReadSet:
         InstallerInfo_hasReadSet = true
-        InstallerInfo_hasReadValue = false
+        try:
+            InstallerInfo_hasReadValue = false
+        except JException:
+            InstallerInfo_hasReadFailed = true
+            raise
+    elif InstallerInfo_hasReadFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InstallerInfo")
     InstallerInfo_hasReadValue
 proc `hasRead=`*(t: typedesc[InstallerInfo], value: bool) =
     InstallerInfo_hasReadSet = true
@@ -84,26 +98,47 @@ export LogConfigTypesModule
 
 var InstallerInfo_instanceValue: InstallerInfo
 var InstallerInfo_instanceSet = false
+var InstallerInfo_instanceFailed = false
 proc instance*(t: typedesc[InstallerInfo]): InstallerInfo =
     if not InstallerInfo_instanceSet:
         InstallerInfo_instanceSet = true
-        InstallerInfo_instanceValue = newInstallerInfo()
+        try:
+            InstallerInfo_instanceValue = newInstallerInfo()
+        except JException:
+            InstallerInfo_instanceFailed = true
+            raise
+    elif InstallerInfo_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InstallerInfo")
     InstallerInfo_instanceValue
 
 var InstallerInfo_PACKAGEValue: string
 var InstallerInfo_PACKAGESet = false
+var InstallerInfo_PACKAGEFailed = false
 proc PACKAGE*(t: typedesc[InstallerInfo]): string =
     if not InstallerInfo_PACKAGESet:
         InstallerInfo_PACKAGESet = true
-        InstallerInfo_PACKAGEValue = PATH_GLOBALS.getInstance().INIT_PATH
+        try:
+            InstallerInfo_PACKAGEValue = PATH_GLOBALS.getInstance().INIT_PATH
+        except JException:
+            InstallerInfo_PACKAGEFailed = true
+            raise
+    elif InstallerInfo_PACKAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InstallerInfo")
     InstallerInfo_PACKAGEValue
 
 var InstallerInfo_userNameValue: string
 var InstallerInfo_userNameSet = false
+var InstallerInfo_userNameFailed = false
 proc userName*(t: typedesc[InstallerInfo]): string =
     if not InstallerInfo_userNameSet:
         InstallerInfo_userNameSet = true
-        InstallerInfo_userNameValue = StringUtil.getInstance().EMPTY_STRING
+        try:
+            InstallerInfo_userNameValue = StringUtil.getInstance().EMPTY_STRING
+        except JException:
+            InstallerInfo_userNameFailed = true
+            raise
+    elif InstallerInfo_userNameFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InstallerInfo")
     InstallerInfo_userNameValue
 proc `userName=`*(t: typedesc[InstallerInfo], value: string) =
     InstallerInfo_userNameSet = true
@@ -111,10 +146,17 @@ proc `userName=`*(t: typedesc[InstallerInfo], value: string) =
 
 var InstallerInfo_passwordValue: string
 var InstallerInfo_passwordSet = false
+var InstallerInfo_passwordFailed = false
 proc password*(t: typedesc[InstallerInfo]): string =
     if not InstallerInfo_passwordSet:
         InstallerInfo_passwordSet = true
-        InstallerInfo_passwordValue = StringUtil.getInstance().EMPTY_STRING
+        try:
+            InstallerInfo_passwordValue = StringUtil.getInstance().EMPTY_STRING
+        except JException:
+            InstallerInfo_passwordFailed = true
+            raise
+    elif InstallerInfo_passwordFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InstallerInfo")
     InstallerInfo_passwordValue
 proc `password=`*(t: typedesc[InstallerInfo], value: string) =
     InstallerInfo_passwordSet = true
@@ -205,6 +247,14 @@ method isValid*(this: InstallerInfo, userName: string, password: string): bool {
 when defined(jStaticCheck):
     proc jStaticCheckInstallerInfo() {.used.} =
         InstallerInfo.setHasRead(default(bool))
+        discard InstallerInfo.instance
+        discard InstallerInfo.PACKAGE
+        discard InstallerInfo.userName
+        discard InstallerInfo.password
+
+
+when defined(jClinits):
+    proc jclinitInstallerInfo*() =
         discard InstallerInfo.instance
         discard InstallerInfo.PACKAGE
         discard InstallerInfo.userName

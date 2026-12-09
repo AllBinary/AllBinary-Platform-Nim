@@ -40,10 +40,17 @@ export NullUtilModule
 
 var GeologicalGameResources_instanceValue: JObject
 var GeologicalGameResources_instanceSet = false
+var GeologicalGameResources_instanceFailed = false
 proc instance*(t: typedesc[GeologicalGameResources]): JObject =
     if not GeologicalGameResources_instanceSet:
         GeologicalGameResources_instanceSet = true
-        GeologicalGameResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GeologicalGameResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GeologicalGameResources_instanceFailed = true
+            raise
+    elif GeologicalGameResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeologicalGameResources")
     GeologicalGameResources_instanceValue
 proc `instance=`*(t: typedesc[GeologicalGameResources], value: JObject) =
     GeologicalGameResources_instanceSet = true
@@ -82,6 +89,11 @@ method getString*(this: GeologicalGameResources): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGeologicalGameResources() {.used.} =
         discard GeologicalGameResources.getInstance()
+        discard GeologicalGameResources.instance
+
+
+when defined(jClinits):
+    proc jclinitGeologicalGameResources*() =
         discard GeologicalGameResources.instance
 
 

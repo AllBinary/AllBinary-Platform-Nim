@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory {.dis
 
 var CollisionTypeFactory_SINGLETONValue: CollisionTypeFactory
 var CollisionTypeFactory_SINGLETONSet = false
+var CollisionTypeFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory =
     if not CollisionTypeFactory_SINGLETONSet:
         CollisionTypeFactory_SINGLETONSet = true
-        CollisionTypeFactory_SINGLETONValue = newCollisionTypeFactory()
+        try:
+            CollisionTypeFactory_SINGLETONValue = newCollisionTypeFactory()
+        except JException:
+            CollisionTypeFactory_SINGLETONFailed = true
+            raise
+    elif CollisionTypeFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollisionTypeFactory")
     CollisionTypeFactory_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[CollisionTypeFactory], value: CollisionTypeFactory) =
     CollisionTypeFactory_SINGLETONSet = true
@@ -64,6 +71,11 @@ proc getInstance*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory {.dis
 when defined(jStaticCheck):
     proc jStaticCheckCollisionTypeFactory() {.used.} =
         discard CollisionTypeFactory.getInstance()
+        discard CollisionTypeFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitCollisionTypeFactory*() =
         discard CollisionTypeFactory.SINGLETON
 
 

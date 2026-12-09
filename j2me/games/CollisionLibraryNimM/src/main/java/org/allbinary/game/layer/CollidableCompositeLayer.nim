@@ -66,10 +66,17 @@ export NullUtilModule
 
 var CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERValue: JObject
 var CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERSet = false
+var CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERFailed = false
 proc NULL_COLLIDABLE_COMPOSITE_LAYER*(t: typedesc[CollidableCompositeLayer]): JObject =
     if not CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERSet:
         CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERSet = true
-        CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERFailed = true
+            raise
+    elif CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollidableCompositeLayer")
     CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERValue
 proc `NULL_COLLIDABLE_COMPOSITE_LAYER=`*(t: typedesc[CollidableCompositeLayer], value: JObject) =
     CollidableCompositeLayer_NULL_COLLIDABLE_COMPOSITE_LAYERSet = true
@@ -123,6 +130,11 @@ method toString*(this: CollidableCompositeLayer): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCollidableCompositeLayer() {.used.} =
         discard CollidableCompositeLayer.getNullInstance()
+        discard CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER
+
+
+when defined(jClinits):
+    proc jclinitCollidableCompositeLayer*() =
         discard CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER
 
 

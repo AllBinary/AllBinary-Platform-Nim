@@ -34,10 +34,17 @@ export CommonStringsModule
 
 var DestroyableBaseBehavior_instanceValue: DestroyableBaseBehavior
 var DestroyableBaseBehavior_instanceSet = false
+var DestroyableBaseBehavior_instanceFailed = false
 proc instance*(t: typedesc[DestroyableBaseBehavior]): DestroyableBaseBehavior =
     if not DestroyableBaseBehavior_instanceSet:
         DestroyableBaseBehavior_instanceSet = true
-        DestroyableBaseBehavior_instanceValue = newDestroyableBaseBehavior()
+        try:
+            DestroyableBaseBehavior_instanceValue = newDestroyableBaseBehavior()
+        except JException:
+            DestroyableBaseBehavior_instanceFailed = true
+            raise
+    elif DestroyableBaseBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DestroyableBaseBehavior")
     DestroyableBaseBehavior_instanceValue
 
 
@@ -63,6 +70,11 @@ method setDestroyed*(this: DestroyableBaseBehavior, destroyed: bool) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckDestroyableBaseBehavior() {.used.} =
         discard DestroyableBaseBehavior.getInstance()
+        discard DestroyableBaseBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitDestroyableBaseBehavior*() =
         discard DestroyableBaseBehavior.instance
 
 

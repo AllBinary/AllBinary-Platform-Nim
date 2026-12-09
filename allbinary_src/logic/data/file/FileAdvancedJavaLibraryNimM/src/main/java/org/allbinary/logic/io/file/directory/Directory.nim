@@ -56,10 +56,17 @@ export BasicArrayListDModule
 
 var Directory_instanceValue: Directory
 var Directory_instanceSet = false
+var Directory_instanceFailed = false
 proc instance*(t: typedesc[Directory]): Directory =
     if not Directory_instanceSet:
         Directory_instanceSet = true
-        Directory_instanceValue = newDirectory()
+        try:
+            Directory_instanceValue = newDirectory()
+        except JException:
+            Directory_instanceFailed = true
+            raise
+    elif Directory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Directory")
     Directory_instanceValue
 
 
@@ -201,6 +208,11 @@ method search*(this: Directory, level: int32, file: AbFile, isRecursiveSearch: b
 when defined(jStaticCheck):
     proc jStaticCheckDirectory() {.used.} =
         discard Directory.getInstance()
+        discard Directory.instance
+
+
+when defined(jClinits):
+    proc jclinitDirectory*() =
         discard Directory.instance
 
 

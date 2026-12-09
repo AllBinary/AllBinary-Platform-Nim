@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
 export LogUtilModule
 import org/allbinary/media/image/ImageScaleUtil as ImageScaleUtilModule
@@ -36,15 +36,22 @@ type
 
 proc newScaleProcessor*(): ScaleProcessor
 proc getInstance*(t: typedesc[ScaleProcessor]): ScaleBaseProcessor {.discardable.}
-method update*(this: ScaleProcessor, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32)
+method update*(this: ScaleProcessor, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], ximageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32)
 
 
 var ScaleProcessor_instanceCValue: ScaleProcessor
 var ScaleProcessor_instanceCSet = false
+var ScaleProcessor_instanceCFailed = false
 proc instanceC*(t: typedesc[ScaleProcessor]): ScaleProcessor =
     if not ScaleProcessor_instanceCSet:
         ScaleProcessor_instanceCSet = true
-        ScaleProcessor_instanceCValue = newScaleProcessor()
+        try:
+            ScaleProcessor_instanceCValue = newScaleProcessor()
+        except JException:
+            ScaleProcessor_instanceCFailed = true
+            raise
+    elif ScaleProcessor_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScaleProcessor")
     ScaleProcessor_instanceCValue
 
 
@@ -66,7 +73,7 @@ proc newScaleProcessor*(): ScaleProcessor =
 proc getInstance*(t: typedesc[ScaleProcessor]): ScaleBaseProcessor {.discardable.} =
         return ScaleProcessor.instanceC
 
-method update*(this: ScaleProcessor, originalImage: Image, originalImageArray: JArray[Image], ximageToShowArray: JArray[Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) =
+method update*(this: ScaleProcessor, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], ximageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], unused: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) =
         try:
             this.imageScaleUtil.scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
         except CatchableError as jcaught:
@@ -76,6 +83,11 @@ method update*(this: ScaleProcessor, originalImage: Image, originalImageArray: J
 when defined(jStaticCheck):
     proc jStaticCheckScaleProcessor() {.used.} =
         discard ScaleProcessor.getInstance()
+        discard ScaleProcessor.instanceC
+
+
+when defined(jClinits):
+    proc jclinitScaleProcessor*() =
         discard ScaleProcessor.instanceC
 
 

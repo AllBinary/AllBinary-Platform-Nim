@@ -43,10 +43,17 @@ method getDecryptedInputStream*(this: BasicCryptUtil, inputStream: InputStream, 
 
 var BasicCryptUtil_instanceValue: BasicCryptUtil
 var BasicCryptUtil_instanceSet = false
+var BasicCryptUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicCryptUtil]): BasicCryptUtil =
     if not BasicCryptUtil_instanceSet:
         BasicCryptUtil_instanceSet = true
-        BasicCryptUtil_instanceValue = newBasicCryptUtil()
+        try:
+            BasicCryptUtil_instanceValue = newBasicCryptUtil()
+        except JException:
+            BasicCryptUtil_instanceFailed = true
+            raise
+    elif BasicCryptUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicCryptUtil")
     BasicCryptUtil_instanceValue
 
 
@@ -85,6 +92,11 @@ method getDecryptedInputStream*(this: BasicCryptUtil, inputStream: InputStream, 
 when defined(jStaticCheck):
     proc jStaticCheckBasicCryptUtil() {.used.} =
         discard BasicCryptUtil.getInstance()
+        discard BasicCryptUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicCryptUtil*() =
         discard BasicCryptUtil.instance
 
 

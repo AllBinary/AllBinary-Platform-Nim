@@ -45,10 +45,17 @@ export BasicArrayListDModule
 
 var LevelLayersFinder_instanceValue: LevelLayersFinder
 var LevelLayersFinder_instanceSet = false
+var LevelLayersFinder_instanceFailed = false
 proc instance*(t: typedesc[LevelLayersFinder]): LevelLayersFinder =
     if not LevelLayersFinder_instanceSet:
         LevelLayersFinder_instanceSet = true
-        LevelLayersFinder_instanceValue = newLevelLayersFinder()
+        try:
+            LevelLayersFinder_instanceValue = newLevelLayersFinder()
+        except JException:
+            LevelLayersFinder_instanceFailed = true
+            raise
+    elif LevelLayersFinder_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LevelLayersFinder")
     LevelLayersFinder_instanceValue
 
 
@@ -85,6 +92,11 @@ method get*(this: LevelLayersFinder, hashtable: ABHashtable): BasicArrayList {.b
 when defined(jStaticCheck):
     proc jStaticCheckLevelLayersFinder() {.used.} =
         discard LevelLayersFinder.getInstance()
+        discard LevelLayersFinder.instance
+
+
+when defined(jClinits):
+    proc jclinitLevelLayersFinder*() =
         discard LevelLayersFinder.instance
 
 

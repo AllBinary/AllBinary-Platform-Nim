@@ -36,10 +36,17 @@ export NullUtilModule
 
 var RightTouchInputToGameKeyEventAction_instanceValue: JObject
 var RightTouchInputToGameKeyEventAction_instanceSet = false
+var RightTouchInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[RightTouchInputToGameKeyEventAction]): JObject =
     if not RightTouchInputToGameKeyEventAction_instanceSet:
         RightTouchInputToGameKeyEventAction_instanceSet = true
-        RightTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            RightTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            RightTouchInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif RightTouchInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RightTouchInputToGameKeyEventAction")
     RightTouchInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[RightTouchInputToGameKeyEventAction], value: JObject) =
     RightTouchInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newRightTouchInputToGameKeyEventAction*(): RightTouchInputToGameKeyEventAct
 when defined(jStaticCheck):
     proc jStaticCheckRightTouchInputToGameKeyEventAction() {.used.} =
         discard RightTouchInputToGameKeyEventAction.getInstance()
+        discard RightTouchInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitRightTouchInputToGameKeyEventAction*() =
         discard RightTouchInputToGameKeyEventAction.instance
 
 

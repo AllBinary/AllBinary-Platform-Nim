@@ -31,18 +31,32 @@ method getInstance*(this: PaymentTransactionHelperFactory, hashMap: HashMap, pag
 
 var PaymentTransactionHelperFactory_CLASSNAMEValue: string
 var PaymentTransactionHelperFactory_CLASSNAMESet = false
+var PaymentTransactionHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[PaymentTransactionHelperFactory]): string =
     if not PaymentTransactionHelperFactory_CLASSNAMESet:
         PaymentTransactionHelperFactory_CLASSNAMESet = true
-        PaymentTransactionHelperFactory_CLASSNAMEValue = "admin.taghelpers.PaymentTransactionHelper"
+        try:
+            PaymentTransactionHelperFactory_CLASSNAMEValue = "admin.taghelpers.PaymentTransactionHelper"
+        except JException:
+            PaymentTransactionHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif PaymentTransactionHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentTransactionHelperFactory")
     PaymentTransactionHelperFactory_CLASSNAMEValue
 
 var PaymentTransactionHelperFactory_FACTORYNAMEValue: string
 var PaymentTransactionHelperFactory_FACTORYNAMESet = false
+var PaymentTransactionHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[PaymentTransactionHelperFactory]): string =
     if not PaymentTransactionHelperFactory_FACTORYNAMESet:
         PaymentTransactionHelperFactory_FACTORYNAMESet = true
-        PaymentTransactionHelperFactory_FACTORYNAMEValue = "PaymentTransactionFactory"
+        try:
+            PaymentTransactionHelperFactory_FACTORYNAMEValue = "PaymentTransactionFactory"
+        except JException:
+            PaymentTransactionHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif PaymentTransactionHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentTransactionHelperFactory")
     PaymentTransactionHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

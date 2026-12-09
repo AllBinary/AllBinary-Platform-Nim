@@ -87,10 +87,17 @@ method toString*(this: AllBinaryLayer): string {.discardable.}
 
 var AllBinaryLayer_TYPEValue: string
 var AllBinaryLayer_TYPESet = false
+var AllBinaryLayer_TYPEFailed = false
 proc TYPE*(t: typedesc[AllBinaryLayer]): string =
     if not AllBinaryLayer_TYPESet:
         AllBinaryLayer_TYPESet = true
-        AllBinaryLayer_TYPEValue = "Type: "
+        try:
+            AllBinaryLayer_TYPEValue = "Type: "
+        except JException:
+            AllBinaryLayer_TYPEFailed = true
+            raise
+    elif AllBinaryLayer_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryLayer")
     AllBinaryLayer_TYPEValue
 
 import org/allbinary/game/identification/BasicGroupFactory as BasicGroupFactoryModule
@@ -114,10 +121,17 @@ export CommonSepsModule
 
 var AllBinaryLayer_NULL_ALLBINARY_LAYERValue: AllBinaryLayer
 var AllBinaryLayer_NULL_ALLBINARY_LAYERSet = false
+var AllBinaryLayer_NULL_ALLBINARY_LAYERFailed = false
 proc NULL_ALLBINARY_LAYER*(t: typedesc[AllBinaryLayer]): AllBinaryLayer =
     if not AllBinaryLayer_NULL_ALLBINARY_LAYERSet:
         AllBinaryLayer_NULL_ALLBINARY_LAYERSet = true
-        AllBinaryLayer_NULL_ALLBINARY_LAYERValue = newAllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
+        try:
+            AllBinaryLayer_NULL_ALLBINARY_LAYERValue = newAllBinaryLayer(StringUtil.getInstance().EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION)
+        except JException:
+            AllBinaryLayer_NULL_ALLBINARY_LAYERFailed = true
+            raise
+    elif AllBinaryLayer_NULL_ALLBINARY_LAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryLayer")
     AllBinaryLayer_NULL_ALLBINARY_LAYERValue
 
 
@@ -271,6 +285,11 @@ method toString*(this: AllBinaryLayer): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryLayer() {.used.} =
+        discard AllBinaryLayer.NULL_ALLBINARY_LAYER
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryLayer*() =
         discard AllBinaryLayer.NULL_ALLBINARY_LAYER
 
 

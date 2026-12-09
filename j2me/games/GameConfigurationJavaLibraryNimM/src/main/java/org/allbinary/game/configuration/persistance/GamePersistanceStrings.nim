@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings {
 
 var GamePersistanceStrings_instanceValue: GamePersistanceStrings
 var GamePersistanceStrings_instanceSet = false
+var GamePersistanceStrings_instanceFailed = false
 proc instance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings =
     if not GamePersistanceStrings_instanceSet:
         GamePersistanceStrings_instanceSet = true
-        GamePersistanceStrings_instanceValue = newGamePersistanceStrings()
+        try:
+            GamePersistanceStrings_instanceValue = newGamePersistanceStrings()
+        except JException:
+            GamePersistanceStrings_instanceFailed = true
+            raise
+    elif GamePersistanceStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GamePersistanceStrings")
     GamePersistanceStrings_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings {
 when defined(jStaticCheck):
     proc jStaticCheckGamePersistanceStrings() {.used.} =
         discard GamePersistanceStrings.getInstance()
+        discard GamePersistanceStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitGamePersistanceStrings*() =
         discard GamePersistanceStrings.instance
 
 

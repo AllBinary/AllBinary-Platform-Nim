@@ -30,10 +30,17 @@ method isInside*(this: RectangleCollisionUtil, rectX1: int32, rectY1: int32, rec
 
 var RectangleCollisionUtil_instanceValue: RectangleCollisionUtil
 var RectangleCollisionUtil_instanceSet = false
+var RectangleCollisionUtil_instanceFailed = false
 proc instance*(t: typedesc[RectangleCollisionUtil]): RectangleCollisionUtil =
     if not RectangleCollisionUtil_instanceSet:
         RectangleCollisionUtil_instanceSet = true
-        RectangleCollisionUtil_instanceValue = newRectangleCollisionUtil()
+        try:
+            RectangleCollisionUtil_instanceValue = newRectangleCollisionUtil()
+        except JException:
+            RectangleCollisionUtil_instanceFailed = true
+            raise
+    elif RectangleCollisionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RectangleCollisionUtil")
     RectangleCollisionUtil_instanceValue
 
 
@@ -63,6 +70,11 @@ method isInside*(this: RectangleCollisionUtil, rectX1: int32, rectY1: int32, rec
 when defined(jStaticCheck):
     proc jStaticCheckRectangleCollisionUtil() {.used.} =
         discard RectangleCollisionUtil.getInstance()
+        discard RectangleCollisionUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitRectangleCollisionUtil*() =
         discard RectangleCollisionUtil.instance
 
 

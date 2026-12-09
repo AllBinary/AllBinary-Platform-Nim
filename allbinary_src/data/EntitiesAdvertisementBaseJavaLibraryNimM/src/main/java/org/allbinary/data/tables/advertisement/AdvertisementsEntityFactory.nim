@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[AdvertisementsEntityFactory]): AdvertisementsEntit
 
 var AdvertisementsEntityFactory_CLASSNAMEValue: string
 var AdvertisementsEntityFactory_CLASSNAMESet = false
+var AdvertisementsEntityFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[AdvertisementsEntityFactory]): string =
     if not AdvertisementsEntityFactory_CLASSNAMESet:
         AdvertisementsEntityFactory_CLASSNAMESet = true
-        AdvertisementsEntityFactory_CLASSNAMEValue = "org.allbinary.data.tables.AdvertisementEntity"
+        try:
+            AdvertisementsEntityFactory_CLASSNAMEValue = "org.allbinary.data.tables.AdvertisementEntity"
+        except JException:
+            AdvertisementsEntityFactory_CLASSNAMEFailed = true
+            raise
+    elif AdvertisementsEntityFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdvertisementsEntityFactory")
     AdvertisementsEntityFactory_CLASSNAMEValue
 
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule

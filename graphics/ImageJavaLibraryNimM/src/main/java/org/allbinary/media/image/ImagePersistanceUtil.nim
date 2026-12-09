@@ -44,10 +44,17 @@ export PNGImageWriterModule
 
 var ImagePersistanceUtil_instanceValue: ImagePersistanceUtil
 var ImagePersistanceUtil_instanceSet = false
+var ImagePersistanceUtil_instanceFailed = false
 proc instance*(t: typedesc[ImagePersistanceUtil]): ImagePersistanceUtil =
     if not ImagePersistanceUtil_instanceSet:
         ImagePersistanceUtil_instanceSet = true
-        ImagePersistanceUtil_instanceValue = newImagePersistanceUtil()
+        try:
+            ImagePersistanceUtil_instanceValue = newImagePersistanceUtil()
+        except JException:
+            ImagePersistanceUtil_instanceFailed = true
+            raise
+    elif ImagePersistanceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImagePersistanceUtil")
     ImagePersistanceUtil_instanceValue
 
 
@@ -123,6 +130,11 @@ method saveWithImageIO*(this: ImagePersistanceUtil, file: JFile, bufferedImage: 
 when defined(jStaticCheck):
     proc jStaticCheckImagePersistanceUtil() {.used.} =
         discard ImagePersistanceUtil.getInstance()
+        discard ImagePersistanceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImagePersistanceUtil*() =
         discard ImagePersistanceUtil.instance
 
 

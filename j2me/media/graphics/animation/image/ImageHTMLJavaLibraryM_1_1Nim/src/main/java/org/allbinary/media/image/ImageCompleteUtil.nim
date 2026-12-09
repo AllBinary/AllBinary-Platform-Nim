@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/time/TimeDelayHelper as TimeDelayHelperModule
 export TimeDelayHelperModule
 
@@ -29,8 +29,8 @@ type
 
 proc newImageCompleteUtil*(): ImageCompleteUtil
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.}
-method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.}
-method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.}
+method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) {.base.}
+method isReady*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.}
 method handleTimeout*(this: ImageCompleteUtil, name: string) {.base.}
 method waitForAll*(this: ImageCompleteUtil) {.base.}
 
@@ -43,10 +43,17 @@ export PlaynImageModule
 
 var ImageCompleteUtil_instanceValue: ImageCompleteUtil
 var ImageCompleteUtil_instanceSet = false
+var ImageCompleteUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil =
     if not ImageCompleteUtil_instanceSet:
         ImageCompleteUtil_instanceSet = true
-        ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+        try:
+            ImageCompleteUtil_instanceValue = newImageCompleteUtil()
+        except JException:
+            ImageCompleteUtil_instanceFailed = true
+            raise
+    elif ImageCompleteUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageCompleteUtil")
     ImageCompleteUtil_instanceValue
 
 
@@ -66,10 +73,10 @@ proc newImageCompleteUtil*(): ImageCompleteUtil =
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =
         return ImageCompleteUtil.instance
 
-method waitForImage*(this: ImageCompleteUtil, image: Image, name: string) {.base.} =
+method waitForImage*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) {.base.} =
         discard
 
-method isReady*(this: ImageCompleteUtil, image: Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.} =
+method isReady*(this: ImageCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string, timeDelayHelper: TimeDelayHelper): bool {.base, discardable.} =
         let playnImage: PlaynImage = PlaynImage(JObject(image))
         let playnCoreImage: Image = Image(JObject(playnImage.getImage()))
         if (not playnCoreImage.isReady()) or playnCoreImage.width() + playnCoreImage.height() <= 0:
@@ -92,6 +99,11 @@ method waitForAll*(this: ImageCompleteUtil) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageCompleteUtil() {.used.} =
         discard ImageCompleteUtil.getInstance()
+        discard ImageCompleteUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageCompleteUtil*() =
         discard ImageCompleteUtil.instance
 
 

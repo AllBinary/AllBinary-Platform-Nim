@@ -48,10 +48,17 @@ export CommonStringsModule
 
 var CommandUriAction_instanceValue: CommandUriAction
 var CommandUriAction_instanceSet = false
+var CommandUriAction_instanceFailed = false
 proc instance*(t: typedesc[CommandUriAction]): CommandUriAction =
     if not CommandUriAction_instanceSet:
         CommandUriAction_instanceSet = true
-        CommandUriAction_instanceValue = newCommandUriAction()
+        try:
+            CommandUriAction_instanceValue = newCommandUriAction()
+        except JException:
+            CommandUriAction_instanceFailed = true
+            raise
+    elif CommandUriAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CommandUriAction")
     CommandUriAction_instanceValue
 
 
@@ -92,6 +99,11 @@ method getIntent*(this: CommandUriAction, command: Command): Intent {.base, disc
 when defined(jStaticCheck):
     proc jStaticCheckCommandUriAction() {.used.} =
         discard CommandUriAction.getInstance()
+        discard CommandUriAction.instance
+
+
+when defined(jClinits):
+    proc jclinitCommandUriAction*() =
         discard CommandUriAction.instance
 
 

@@ -118,10 +118,17 @@ method getMenuInputProcessor*(this: GameCommandCanvas): BasicMenuInputProcessor 
 
 var GameCommandCanvas_idValue: int32
 var GameCommandCanvas_idSet = false
+var GameCommandCanvas_idFailed = false
 proc id*(t: typedesc[GameCommandCanvas]): int32 =
     if not GameCommandCanvas_idSet:
         GameCommandCanvas_idSet = true
-        GameCommandCanvas_idValue = 0
+        try:
+            GameCommandCanvas_idValue = 0
+        except JException:
+            GameCommandCanvas_idFailed = true
+            raise
+    elif GameCommandCanvas_idFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameCommandCanvas")
     GameCommandCanvas_idValue
 
 import javax/microedition/lcdui/Font as FontModule

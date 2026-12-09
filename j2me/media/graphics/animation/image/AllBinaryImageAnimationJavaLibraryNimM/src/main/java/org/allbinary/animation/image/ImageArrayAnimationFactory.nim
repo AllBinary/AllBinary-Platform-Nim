@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -32,11 +32,11 @@ type
     ImageArrayAnimationFactory* = ref object of AnimationInterfaceFactoryInterface
         dx*: int32
         dy*: int32
-        imageArray*: JArray[Image]
+        imageArray*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
         animationBehaviorFactory*: AnimationBehaviorFactory
 
-proc newImageArrayAnimationFactory*(imageArray: JArray[Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageArrayAnimationFactory
-proc initImageArrayAnimationFactory*(this: ImageArrayAnimationFactory, imageArray: JArray[Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc newImageArrayAnimationFactory*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageArrayAnimationFactory
+proc initImageArrayAnimationFactory*(this: ImageArrayAnimationFactory, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ImageArrayAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: ImageArrayAnimationFactory, scaleProperties: ScaleProperties)
 
@@ -56,14 +56,14 @@ proc initFieldsImageArrayAnimationFactory(this: ImageArrayAnimationFactory) =
     
     discard
 
-proc initImageArrayAnimationFactory*(this: ImageArrayAnimationFactory, imageArray: JArray[Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initImageArrayAnimationFactory*(this: ImageArrayAnimationFactory, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         this.initFieldsImageArrayAnimationFactory()
         this.imageArray = imageArray
         this.animationBehaviorFactory = animationBehaviorFactory
         this.dx = dx
         this.dy = dy
 
-proc newImageArrayAnimationFactory*(imageArray: JArray[Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageArrayAnimationFactory =
+proc newImageArrayAnimationFactory*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageArrayAnimationFactory =
     result = ImageArrayAnimationFactory()
     initImageArrayAnimationFactory(result, imageArray, dx, dy, animationBehaviorFactory)
 

@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/form/item/ABCustomImageItem as ABCustomImageItemModule
 export ABCustomImageItemModule
 import org/allbinary/animation/Animation as AnimationModule
@@ -35,8 +35,8 @@ type
         animationArray*: JArray[Animation]
         layerInterfaceFactoryInterface*: LayerInterfaceFactoryInterface
 
-proc newLayerInterfaceFactoryImageItem*(label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): LayerInterfaceFactoryImageItem
-proc initLayerInterfaceFactoryImageItem*(this: LayerInterfaceFactoryImageItem, label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface)
+proc newLayerInterfaceFactoryImageItem*(label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): LayerInterfaceFactoryImageItem
+proc initLayerInterfaceFactoryImageItem*(this: LayerInterfaceFactoryImageItem, label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface)
 method getLayerInterfaceFactoryInterface*(this: LayerInterfaceFactoryImageItem): LayerInterfaceFactoryInterface {.base, discardable.}
 method paintXY*(this: LayerInterfaceFactoryImageItem, graphics: Graphics, x: int32, y: int32)
 
@@ -48,13 +48,13 @@ proc initFieldsLayerInterfaceFactoryImageItem(this: LayerInterfaceFactoryImageIt
     
     discard
 
-proc initLayerInterfaceFactoryImageItem*(this: LayerInterfaceFactoryImageItem, label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) =
+proc initLayerInterfaceFactoryImageItem*(this: LayerInterfaceFactoryImageItem, label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface) =
         initABCustomImageItem(this, label, img, layout, altText, basicColor, 0)
         this.initFieldsLayerInterfaceFactoryImageItem()
         this.animationArray = animationArray
         this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
 
-proc newLayerInterfaceFactoryImageItem*(label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): LayerInterfaceFactoryImageItem =
+proc newLayerInterfaceFactoryImageItem*(label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): LayerInterfaceFactoryImageItem =
     result = LayerInterfaceFactoryImageItem()
     initLayerInterfaceFactoryImageItem(result, label, img, layout, altText, basicColor, animationArray, layerInterfaceFactoryInterface)
 
@@ -69,5 +69,5 @@ method paintXY*(this: LayerInterfaceFactoryImageItem, graphics: Graphics, x: int
                 this.animationArray[index].paintXY(graphics, x, y)
 
 when declared(newLayerInterfaceFactoryImageItemHook7):
-    newLayerInterfaceFactoryImageItemHook7 = proc (label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): ABCustomImageItem = newLayerInterfaceFactoryImageItem(label, img, layout, altText, basicColor, animationArray, layerInterfaceFactoryInterface)
+    newLayerInterfaceFactoryImageItemHook7 = proc (label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): ABCustomImageItem = newLayerInterfaceFactoryImageItem(label, img, layout, altText, basicColor, animationArray, layerInterfaceFactoryInterface)
 

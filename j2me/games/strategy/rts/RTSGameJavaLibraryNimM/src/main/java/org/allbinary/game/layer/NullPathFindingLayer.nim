@@ -90,10 +90,17 @@ method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.}
 
 var NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue: NullPathFindingLayer
 var NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticSet = false
+var NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticFailed = false
 proc NULL_PATH_FINDING_LAYERStatic*(t: typedesc[NullPathFindingLayer]): NullPathFindingLayer =
     if not NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticSet:
         NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticSet = true
-        NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue = newNullPathFindingLayer()
+        try:
+            NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue = newNullPathFindingLayer()
+        except JException:
+            NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticFailed = true
+            raise
+    elif NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullPathFindingLayer")
     NullPathFindingLayer_NULL_PATH_FINDING_LAYERStaticValue
 
 
@@ -208,6 +215,11 @@ method getSourceId*(this: NullPathFindingLayer): int32 {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullPathFindingLayer() {.used.} =
+        discard NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullPathFindingLayer*() =
         discard NullPathFindingLayer.NULL_PATH_FINDING_LAYERStatic
 
 

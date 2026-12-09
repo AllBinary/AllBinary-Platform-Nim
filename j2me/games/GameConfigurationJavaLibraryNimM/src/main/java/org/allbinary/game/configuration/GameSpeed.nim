@@ -33,10 +33,17 @@ export GameConfigurationModule
 
 var GameSpeed_instanceValue: GameSpeed
 var GameSpeed_instanceSet = false
+var GameSpeed_instanceFailed = false
 proc instance*(t: typedesc[GameSpeed]): GameSpeed =
     if not GameSpeed_instanceSet:
         GameSpeed_instanceSet = true
-        GameSpeed_instanceValue = newGameSpeed()
+        try:
+            GameSpeed_instanceValue = newGameSpeed()
+        except JException:
+            GameSpeed_instanceFailed = true
+            raise
+    elif GameSpeed_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSpeed")
     GameSpeed_instanceValue
 
 
@@ -61,6 +68,11 @@ proc getInstance*(t: typedesc[GameSpeed]): GameSpeed {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameSpeed() {.used.} =
         discard GameSpeed.getInstance()
+        discard GameSpeed.instance
+
+
+when defined(jClinits):
+    proc jclinitGameSpeed*() =
         discard GameSpeed.instance
 
 

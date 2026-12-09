@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[GameYouWinSound]): Sound {.discardable.}
 
 var GameYouWinSound_soundInterfaceValue: Sound
 var GameYouWinSound_soundInterfaceSet = false
+var GameYouWinSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[GameYouWinSound]): Sound =
     if not GameYouWinSound_soundInterfaceSet:
         GameYouWinSound_soundInterfaceSet = true
-        GameYouWinSound_soundInterfaceValue = newGameYouWinSound()
+        try:
+            GameYouWinSound_soundInterfaceValue = newGameYouWinSound()
+        except JException:
+            GameYouWinSound_soundInterfaceFailed = true
+            raise
+    elif GameYouWinSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameYouWinSound")
     GameYouWinSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[GameYouWinSound], value: Sound) =
     GameYouWinSound_soundInterfaceSet = true
@@ -56,6 +63,11 @@ proc getInstance*(t: typedesc[GameYouWinSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameYouWinSound() {.used.} =
         discard GameYouWinSound.getInstance()
+        discard GameYouWinSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitGameYouWinSound*() =
         discard GameYouWinSound.soundInterface
 
 

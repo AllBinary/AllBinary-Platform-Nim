@@ -48,10 +48,17 @@ export LogConfigTypesModule
 
 var HttpFileUploadUtil_instanceValue: HttpFileUploadUtil
 var HttpFileUploadUtil_instanceSet = false
+var HttpFileUploadUtil_instanceFailed = false
 proc instance*(t: typedesc[HttpFileUploadUtil]): HttpFileUploadUtil =
     if not HttpFileUploadUtil_instanceSet:
         HttpFileUploadUtil_instanceSet = true
-        HttpFileUploadUtil_instanceValue = newHttpFileUploadUtil()
+        try:
+            HttpFileUploadUtil_instanceValue = newHttpFileUploadUtil()
+        except JException:
+            HttpFileUploadUtil_instanceFailed = true
+            raise
+    elif HttpFileUploadUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HttpFileUploadUtil")
     HttpFileUploadUtil_instanceValue
 
 
@@ -124,6 +131,11 @@ when defined(jStaticCheck):
         discard HttpFileUploadUtil.getInstance()
         HttpFileUploadUtil.log(default(FileItemStream))
         HttpFileUploadUtil.log(default(FileItem))
+        discard HttpFileUploadUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitHttpFileUploadUtil*() =
         discard HttpFileUploadUtil.instance
 
 

@@ -54,10 +54,17 @@ export GameInputMotionInfoAPI5Module
 
 var GameInputMotionEventProcessorAPI5_instanceValue: JObject
 var GameInputMotionEventProcessorAPI5_instanceSet = false
+var GameInputMotionEventProcessorAPI5_instanceFailed = false
 proc instance*(t: typedesc[GameInputMotionEventProcessorAPI5]): JObject =
     if not GameInputMotionEventProcessorAPI5_instanceSet:
         GameInputMotionEventProcessorAPI5_instanceSet = true
-        GameInputMotionEventProcessorAPI5_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameInputMotionEventProcessorAPI5_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameInputMotionEventProcessorAPI5_instanceFailed = true
+            raise
+    elif GameInputMotionEventProcessorAPI5_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMotionEventProcessorAPI5")
     GameInputMotionEventProcessorAPI5_instanceValue
 proc `instance=`*(t: typedesc[GameInputMotionEventProcessorAPI5], value: JObject) =
     GameInputMotionEventProcessorAPI5_instanceSet = true
@@ -152,6 +159,11 @@ method process*(this: GameInputMotionEventProcessorAPI5, motionEvent: MotionEven
 when defined(jStaticCheck):
     proc jStaticCheckGameInputMotionEventProcessorAPI5() {.used.} =
         discard GameInputMotionEventProcessorAPI5.getInstance()
+        discard GameInputMotionEventProcessorAPI5.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInputMotionEventProcessorAPI5*() =
         discard GameInputMotionEventProcessorAPI5.instance
 
 

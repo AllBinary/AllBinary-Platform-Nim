@@ -55,10 +55,17 @@ export CommonStringsModule
 
 var GameGraphicsResourceUtil_instanceValue: JObject
 var GameGraphicsResourceUtil_instanceSet = false
+var GameGraphicsResourceUtil_instanceFailed = false
 proc instance*(t: typedesc[GameGraphicsResourceUtil]): JObject =
     if not GameGraphicsResourceUtil_instanceSet:
         GameGraphicsResourceUtil_instanceSet = true
-        GameGraphicsResourceUtil_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameGraphicsResourceUtil_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameGraphicsResourceUtil_instanceFailed = true
+            raise
+    elif GameGraphicsResourceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameGraphicsResourceUtil")
     GameGraphicsResourceUtil_instanceValue
 proc `instance=`*(t: typedesc[GameGraphicsResourceUtil], value: JObject) =
     GameGraphicsResourceUtil_instanceSet = true
@@ -140,6 +147,11 @@ method getName*(this: GameGraphicsResourceUtil): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameGraphicsResourceUtil() {.used.} =
         discard GameGraphicsResourceUtil.getInstance()
+        discard GameGraphicsResourceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGameGraphicsResourceUtil*() =
         discard GameGraphicsResourceUtil.instance
 
 

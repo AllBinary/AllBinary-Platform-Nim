@@ -27,10 +27,17 @@ export BasicGeographicMapExtractedPathCacheFactoryModule
 
 var BasicGeographicMapExtractedPathsCacheFactory_instanceValue: BasicGeographicMapExtractedPathsCacheFactory
 var BasicGeographicMapExtractedPathsCacheFactory_instanceSet = false
+var BasicGeographicMapExtractedPathsCacheFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicGeographicMapExtractedPathsCacheFactory]): BasicGeographicMapExtractedPathsCacheFactory =
     if not BasicGeographicMapExtractedPathsCacheFactory_instanceSet:
         BasicGeographicMapExtractedPathsCacheFactory_instanceSet = true
-        BasicGeographicMapExtractedPathsCacheFactory_instanceValue = newBasicGeographicMapExtractedPathsCacheFactory()
+        try:
+            BasicGeographicMapExtractedPathsCacheFactory_instanceValue = newBasicGeographicMapExtractedPathsCacheFactory()
+        except JException:
+            BasicGeographicMapExtractedPathsCacheFactory_instanceFailed = true
+            raise
+    elif BasicGeographicMapExtractedPathsCacheFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicGeographicMapExtractedPathsCacheFactory")
     BasicGeographicMapExtractedPathsCacheFactory_instanceValue
 
 
@@ -80,6 +87,11 @@ method release*(this: BasicGeographicMapExtractedPathsCacheFactory, list: BasicA
 when defined(jStaticCheck):
     proc jStaticCheckBasicGeographicMapExtractedPathsCacheFactory() {.used.} =
         discard BasicGeographicMapExtractedPathsCacheFactory.getInstance()
+        discard BasicGeographicMapExtractedPathsCacheFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicGeographicMapExtractedPathsCacheFactory*() =
         discard BasicGeographicMapExtractedPathsCacheFactory.instance
 
 

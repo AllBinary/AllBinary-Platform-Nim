@@ -41,10 +41,17 @@ export NullLayerModule
 
 var StaticTileLayerIntoPositionViewPosition_tiledLayerValue: Layer
 var StaticTileLayerIntoPositionViewPosition_tiledLayerSet = false
+var StaticTileLayerIntoPositionViewPosition_tiledLayerFailed = false
 proc tiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition]): Layer =
     if not StaticTileLayerIntoPositionViewPosition_tiledLayerSet:
         StaticTileLayerIntoPositionViewPosition_tiledLayerSet = true
-        StaticTileLayerIntoPositionViewPosition_tiledLayerValue = NullLayer.getInstance()
+        try:
+            StaticTileLayerIntoPositionViewPosition_tiledLayerValue = NullLayer.getInstance()
+        except JException:
+            StaticTileLayerIntoPositionViewPosition_tiledLayerFailed = true
+            raise
+    elif StaticTileLayerIntoPositionViewPosition_tiledLayerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StaticTileLayerIntoPositionViewPosition")
     StaticTileLayerIntoPositionViewPosition_tiledLayerValue
 proc `tiledLayer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value: Layer) =
     StaticTileLayerIntoPositionViewPosition_tiledLayerSet = true
@@ -52,10 +59,17 @@ proc `tiledLayer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value:
 
 var StaticTileLayerIntoPositionViewPosition_layerValue: AllBinaryLayer
 var StaticTileLayerIntoPositionViewPosition_layerSet = false
+var StaticTileLayerIntoPositionViewPosition_layerFailed = false
 proc layer*(t: typedesc[StaticTileLayerIntoPositionViewPosition]): AllBinaryLayer =
     if not StaticTileLayerIntoPositionViewPosition_layerSet:
         StaticTileLayerIntoPositionViewPosition_layerSet = true
-        StaticTileLayerIntoPositionViewPosition_layerValue = AllBinaryLayer.NULL_ALLBINARY_LAYER
+        try:
+            StaticTileLayerIntoPositionViewPosition_layerValue = AllBinaryLayer.NULL_ALLBINARY_LAYER
+        except JException:
+            StaticTileLayerIntoPositionViewPosition_layerFailed = true
+            raise
+    elif StaticTileLayerIntoPositionViewPosition_layerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StaticTileLayerIntoPositionViewPosition")
     StaticTileLayerIntoPositionViewPosition_layerValue
 proc `layer=`*(t: typedesc[StaticTileLayerIntoPositionViewPosition], value: AllBinaryLayer) =
     StaticTileLayerIntoPositionViewPosition_layerSet = true
@@ -84,6 +98,12 @@ proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledL
 when defined(jStaticCheck):
     proc jStaticCheckStaticTileLayerIntoPositionViewPosition() {.used.} =
         StaticTileLayerIntoPositionViewPosition.setTiledLayer(default(AllBinaryTiledLayer))
+        discard StaticTileLayerIntoPositionViewPosition.tiledLayer
+        discard StaticTileLayerIntoPositionViewPosition.layer
+
+
+when defined(jClinits):
+    proc jclinitStaticTileLayerIntoPositionViewPosition*() =
         discard StaticTileLayerIntoPositionViewPosition.tiledLayer
         discard StaticTileLayerIntoPositionViewPosition.layer
 

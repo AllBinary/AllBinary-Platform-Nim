@@ -34,10 +34,17 @@ method getInstance*(this: AllBinaryThreedTiledLayerFactory, raceTrackInfo: RaceT
 
 var AllBinaryThreedTiledLayerFactory_instanceValue: AllBinaryThreedTiledLayerFactory
 var AllBinaryThreedTiledLayerFactory_instanceSet = false
+var AllBinaryThreedTiledLayerFactory_instanceFailed = false
 proc instance*(t: typedesc[AllBinaryThreedTiledLayerFactory]): AllBinaryThreedTiledLayerFactory =
     if not AllBinaryThreedTiledLayerFactory_instanceSet:
         AllBinaryThreedTiledLayerFactory_instanceSet = true
-        AllBinaryThreedTiledLayerFactory_instanceValue = newAllBinaryThreedTiledLayerFactory()
+        try:
+            AllBinaryThreedTiledLayerFactory_instanceValue = newAllBinaryThreedTiledLayerFactory()
+        except JException:
+            AllBinaryThreedTiledLayerFactory_instanceFailed = true
+            raise
+    elif AllBinaryThreedTiledLayerFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryThreedTiledLayerFactory")
     AllBinaryThreedTiledLayerFactory_instanceValue
 
 
@@ -57,6 +64,11 @@ method getInstance*(this: AllBinaryThreedTiledLayerFactory, raceTrackInfo: RaceT
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryThreedTiledLayerFactory() {.used.} =
         discard AllBinaryThreedTiledLayerFactory.getInstance()
+        discard AllBinaryThreedTiledLayerFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryThreedTiledLayerFactory*() =
         discard AllBinaryThreedTiledLayerFactory.instance
 
 

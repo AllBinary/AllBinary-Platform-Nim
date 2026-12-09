@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[FontFamilyData]): FontFamilyData {.discardable.}
 
 var FontFamilyData_instanceValue: FontFamilyData
 var FontFamilyData_instanceSet = false
+var FontFamilyData_instanceFailed = false
 proc instance*(t: typedesc[FontFamilyData]): FontFamilyData =
     if not FontFamilyData_instanceSet:
         FontFamilyData_instanceSet = true
-        FontFamilyData_instanceValue = newFontFamilyData()
+        try:
+            FontFamilyData_instanceValue = newFontFamilyData()
+        except JException:
+            FontFamilyData_instanceFailed = true
+            raise
+    elif FontFamilyData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FontFamilyData")
     FontFamilyData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newFontFamilyData*(): FontFamilyData =
 when defined(jStaticCheck):
     proc jStaticCheckFontFamilyData() {.used.} =
         discard FontFamilyData.getInstance()
+        discard FontFamilyData.instance
+
+
+when defined(jClinits):
+    proc jclinitFontFamilyData*() =
         discard FontFamilyData.instance
 
 

@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var XmlOptionItemsEntityFactory_instanceValue: XmlOptionItemsEntityFactory
 var XmlOptionItemsEntityFactory_instanceSet = false
+var XmlOptionItemsEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[XmlOptionItemsEntityFactory]): XmlOptionItemsEntityFactory =
     if not XmlOptionItemsEntityFactory_instanceSet:
         XmlOptionItemsEntityFactory_instanceSet = true
-        XmlOptionItemsEntityFactory_instanceValue = newXmlOptionItemsEntityFactory()
+        try:
+            XmlOptionItemsEntityFactory_instanceValue = newXmlOptionItemsEntityFactory()
+        except JException:
+            XmlOptionItemsEntityFactory_instanceFailed = true
+            raise
+    elif XmlOptionItemsEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemsEntityFactory")
     XmlOptionItemsEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getXmlOptionItemsEntityInstance*(this: XmlOptionItemsEntityFactory): XmlO
 when defined(jStaticCheck):
     proc jStaticCheckXmlOptionItemsEntityFactory() {.used.} =
         discard XmlOptionItemsEntityFactory.getInstance()
+        discard XmlOptionItemsEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitXmlOptionItemsEntityFactory*() =
         discard XmlOptionItemsEntityFactory.instance
 
 

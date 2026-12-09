@@ -31,10 +31,17 @@ method isDark*(this: ColorUtil, color: Color): bool {.base, discardable.}
 
 var ColorUtil_instanceValue: ColorUtil
 var ColorUtil_instanceSet = false
+var ColorUtil_instanceFailed = false
 proc instance*(t: typedesc[ColorUtil]): ColorUtil =
     if not ColorUtil_instanceSet:
         ColorUtil_instanceSet = true
-        ColorUtil_instanceValue = newColorUtil()
+        try:
+            ColorUtil_instanceValue = newColorUtil()
+        except JException:
+            ColorUtil_instanceFailed = true
+            raise
+    elif ColorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorUtil")
     ColorUtil_instanceValue
 
 
@@ -61,6 +68,11 @@ method isDark*(this: ColorUtil, color: Color): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckColorUtil() {.used.} =
         discard ColorUtil.getInstance()
+        discard ColorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitColorUtil*() =
         discard ColorUtil.instance
 
 

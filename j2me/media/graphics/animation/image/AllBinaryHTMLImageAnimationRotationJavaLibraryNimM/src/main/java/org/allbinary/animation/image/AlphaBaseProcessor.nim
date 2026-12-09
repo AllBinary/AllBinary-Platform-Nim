@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/media/image/ImageModifierUtil as ImageModifierUtilModule
 export ImageModifierUtilModule
 
@@ -27,15 +27,22 @@ type
 
 proc newAlphaBaseProcessor*(): AlphaBaseProcessor
 proc getInstance*(t: typedesc[AlphaBaseProcessor]): AlphaBaseProcessor {.discardable.}
-method setAlpha*(this: AlphaBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, alpha: int32) {.base.}
+method setAlpha*(this: AlphaBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, imageToShow: JQ_javax_microedition_lcdui_ImageModule.Image, alpha: int32) {.base.}
 
 
 var AlphaBaseProcessor_instanceValue: AlphaBaseProcessor
 var AlphaBaseProcessor_instanceSet = false
+var AlphaBaseProcessor_instanceFailed = false
 proc instance*(t: typedesc[AlphaBaseProcessor]): AlphaBaseProcessor =
     if not AlphaBaseProcessor_instanceSet:
         AlphaBaseProcessor_instanceSet = true
-        AlphaBaseProcessor_instanceValue = newAlphaBaseProcessor()
+        try:
+            AlphaBaseProcessor_instanceValue = newAlphaBaseProcessor()
+        except JException:
+            AlphaBaseProcessor_instanceFailed = true
+            raise
+    elif AlphaBaseProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AlphaBaseProcessor")
     AlphaBaseProcessor_instanceValue
 
 
@@ -49,12 +56,17 @@ proc newAlphaBaseProcessor*(): AlphaBaseProcessor =
 proc getInstance*(t: typedesc[AlphaBaseProcessor]): AlphaBaseProcessor {.discardable.} =
         return AlphaBaseProcessor.instance
 
-method setAlpha*(this: AlphaBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: Image, imageToShow: Image, alpha: int32) {.base.} =
+method setAlpha*(this: AlphaBaseProcessor, imageModifierUtil: ImageModifierUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, imageToShow: JQ_javax_microedition_lcdui_ImageModule.Image, alpha: int32) {.base.} =
         discard
 
 when defined(jStaticCheck):
     proc jStaticCheckAlphaBaseProcessor() {.used.} =
         discard AlphaBaseProcessor.getInstance()
+        discard AlphaBaseProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitAlphaBaseProcessor*() =
         discard AlphaBaseProcessor.instance
 
 

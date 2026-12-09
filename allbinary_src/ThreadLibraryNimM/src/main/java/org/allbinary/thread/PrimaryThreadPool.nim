@@ -41,10 +41,17 @@ export StringUtilModule
 
 var PrimaryThreadPool_THREAD_POOLValue: ThreadPool
 var PrimaryThreadPool_THREAD_POOLSet = false
+var PrimaryThreadPool_THREAD_POOLFailed = false
 proc THREAD_POOLPrivate*(t: typedesc[PrimaryThreadPool]): ThreadPool =
     if not PrimaryThreadPool_THREAD_POOLSet:
         PrimaryThreadPool_THREAD_POOLSet = true
-        PrimaryThreadPool_THREAD_POOLValue = newThreadPool("Primary", 1, ThreadPool.NORMAL_PRIORITY)
+        try:
+            PrimaryThreadPool_THREAD_POOLValue = newThreadPool("Primary", 1, ThreadPool.NORMAL_PRIORITY)
+        except JException:
+            PrimaryThreadPool_THREAD_POOLFailed = true
+            raise
+    elif PrimaryThreadPool_THREAD_POOLFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PrimaryThreadPool")
     PrimaryThreadPool_THREAD_POOLValue
 
 
@@ -71,6 +78,11 @@ method completedTask*(this: PrimaryThreadPool, task: Runnable) =
 when defined(jStaticCheck):
     proc jStaticCheckPrimaryThreadPool() {.used.} =
         discard PrimaryThreadPool.getInstance()
+        discard PrimaryThreadPool.THREAD_POOLPrivate
+
+
+when defined(jClinits):
+    proc jclinitPrimaryThreadPool*() =
         discard PrimaryThreadPool.THREAD_POOLPrivate
 
 

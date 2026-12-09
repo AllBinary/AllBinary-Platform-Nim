@@ -19,10 +19,17 @@ method process*(this: EnableFacesShaderOpenGLProcessor, gl: GL10, anyType: JObje
 
 var EnableFacesShaderOpenGLProcessor_instanceValue: EnableFacesShaderOpenGLProcessor
 var EnableFacesShaderOpenGLProcessor_instanceSet = false
+var EnableFacesShaderOpenGLProcessor_instanceFailed = false
 proc instance*(t: typedesc[EnableFacesShaderOpenGLProcessor]): EnableFacesShaderOpenGLProcessor =
     if not EnableFacesShaderOpenGLProcessor_instanceSet:
         EnableFacesShaderOpenGLProcessor_instanceSet = true
-        EnableFacesShaderOpenGLProcessor_instanceValue = newEnableFacesShaderOpenGLProcessor()
+        try:
+            EnableFacesShaderOpenGLProcessor_instanceValue = newEnableFacesShaderOpenGLProcessor()
+        except JException:
+            EnableFacesShaderOpenGLProcessor_instanceFailed = true
+            raise
+    elif EnableFacesShaderOpenGLProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EnableFacesShaderOpenGLProcessor")
     EnableFacesShaderOpenGLProcessor_instanceValue
 
 
@@ -44,6 +51,11 @@ method process*(this: EnableFacesShaderOpenGLProcessor, gl: GL10, anyType: JObje
 when defined(jStaticCheck):
     proc jStaticCheckEnableFacesShaderOpenGLProcessor() {.used.} =
         discard EnableFacesShaderOpenGLProcessor.getInstance()
+        discard EnableFacesShaderOpenGLProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitEnableFacesShaderOpenGLProcessor*() =
         discard EnableFacesShaderOpenGLProcessor.instance
 
 

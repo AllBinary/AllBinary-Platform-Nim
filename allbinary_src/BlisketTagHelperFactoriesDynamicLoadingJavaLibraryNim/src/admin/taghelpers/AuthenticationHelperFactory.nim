@@ -32,18 +32,32 @@ method getInstance*(this: AuthenticationHelperFactory, hashMap: HashMap, httpSer
 
 var AuthenticationHelperFactory_CLASSNAMEValue: string
 var AuthenticationHelperFactory_CLASSNAMESet = false
+var AuthenticationHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[AuthenticationHelperFactory]): string =
     if not AuthenticationHelperFactory_CLASSNAMESet:
         AuthenticationHelperFactory_CLASSNAMESet = true
-        AuthenticationHelperFactory_CLASSNAMEValue = "admin.taghelpers.AuthenticationHelper"
+        try:
+            AuthenticationHelperFactory_CLASSNAMEValue = "admin.taghelpers.AuthenticationHelper"
+        except JException:
+            AuthenticationHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif AuthenticationHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AuthenticationHelperFactory")
     AuthenticationHelperFactory_CLASSNAMEValue
 
 var AuthenticationHelperFactory_FACTORYNAMEValue: string
 var AuthenticationHelperFactory_FACTORYNAMESet = false
+var AuthenticationHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[AuthenticationHelperFactory]): string =
     if not AuthenticationHelperFactory_FACTORYNAMESet:
         AuthenticationHelperFactory_FACTORYNAMESet = true
-        AuthenticationHelperFactory_FACTORYNAMEValue = "AuthenticationHelperFactory"
+        try:
+            AuthenticationHelperFactory_FACTORYNAMEValue = "AuthenticationHelperFactory"
+        except JException:
+            AuthenticationHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif AuthenticationHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AuthenticationHelperFactory")
     AuthenticationHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

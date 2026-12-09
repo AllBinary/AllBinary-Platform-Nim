@@ -31,18 +31,32 @@ method getInstance*(this: BillingAddressHelperFactory, hashMap: HashMap, pageCon
 
 var BillingAddressHelperFactory_CLASSNAMEValue: string
 var BillingAddressHelperFactory_CLASSNAMESet = false
+var BillingAddressHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[BillingAddressHelperFactory]): string =
     if not BillingAddressHelperFactory_CLASSNAMESet:
         BillingAddressHelperFactory_CLASSNAMESet = true
-        BillingAddressHelperFactory_CLASSNAMEValue = "admin.taghelpers.BillingAddressHelper"
+        try:
+            BillingAddressHelperFactory_CLASSNAMEValue = "admin.taghelpers.BillingAddressHelper"
+        except JException:
+            BillingAddressHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif BillingAddressHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BillingAddressHelperFactory")
     BillingAddressHelperFactory_CLASSNAMEValue
 
 var BillingAddressHelperFactory_FACTORYNAMEValue: string
 var BillingAddressHelperFactory_FACTORYNAMESet = false
+var BillingAddressHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[BillingAddressHelperFactory]): string =
     if not BillingAddressHelperFactory_FACTORYNAMESet:
         BillingAddressHelperFactory_FACTORYNAMESet = true
-        BillingAddressHelperFactory_FACTORYNAMEValue = "BillingAddressHelperFactory"
+        try:
+            BillingAddressHelperFactory_FACTORYNAMEValue = "BillingAddressHelperFactory"
+        except JException:
+            BillingAddressHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif BillingAddressHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BillingAddressHelperFactory")
     BillingAddressHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

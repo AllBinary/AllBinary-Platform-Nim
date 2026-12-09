@@ -39,10 +39,17 @@ proc getInstance*(t: typedesc[InputOutputTypeData]): InputOutputTypeData {.disca
 
 var InputOutputTypeData_instanceValue: InputOutputTypeData
 var InputOutputTypeData_instanceSet = false
+var InputOutputTypeData_instanceFailed = false
 proc instance*(t: typedesc[InputOutputTypeData]): InputOutputTypeData =
     if not InputOutputTypeData_instanceSet:
         InputOutputTypeData_instanceSet = true
-        InputOutputTypeData_instanceValue = newInputOutputTypeData()
+        try:
+            InputOutputTypeData_instanceValue = newInputOutputTypeData()
+        except JException:
+            InputOutputTypeData_instanceFailed = true
+            raise
+    elif InputOutputTypeData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputOutputTypeData")
     InputOutputTypeData_instanceValue
 
 
@@ -75,6 +82,11 @@ proc newInputOutputTypeData*(): InputOutputTypeData =
 when defined(jStaticCheck):
     proc jStaticCheckInputOutputTypeData() {.used.} =
         discard InputOutputTypeData.getInstance()
+        discard InputOutputTypeData.instance
+
+
+when defined(jClinits):
+    proc jclinitInputOutputTypeData*() =
         discard InputOutputTypeData.instance
 
 

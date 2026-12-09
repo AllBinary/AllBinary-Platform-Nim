@@ -33,10 +33,17 @@ export CommonPhoneStringsModule
 
 var TableDataFactory_instanceValue: TableDataFactory
 var TableDataFactory_instanceSet = false
+var TableDataFactory_instanceFailed = false
 proc instance*(t: typedesc[TableDataFactory]): TableDataFactory =
     if not TableDataFactory_instanceSet:
         TableDataFactory_instanceSet = true
-        TableDataFactory_instanceValue = newTableDataFactory()
+        try:
+            TableDataFactory_instanceValue = newTableDataFactory()
+        except JException:
+            TableDataFactory_instanceFailed = true
+            raise
+    elif TableDataFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TableDataFactory")
     TableDataFactory_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[TableDataFactory]): TableDataFactory {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckTableDataFactory() {.used.} =
         discard TableDataFactory.getInstance()
+        discard TableDataFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTableDataFactory*() =
         discard TableDataFactory.instance
 
 

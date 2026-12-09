@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[BodyData]): BodyData {.discardable.}
 
 var BodyData_instanceValue: BodyData
 var BodyData_instanceSet = false
+var BodyData_instanceFailed = false
 proc instance*(t: typedesc[BodyData]): BodyData =
     if not BodyData_instanceSet:
         BodyData_instanceSet = true
-        BodyData_instanceValue = newBodyData()
+        try:
+            BodyData_instanceValue = newBodyData()
+        except JException:
+            BodyData_instanceFailed = true
+            raise
+    elif BodyData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BodyData")
     BodyData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[BodyData]): BodyData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckBodyData() {.used.} =
         discard BodyData.getInstance()
+        discard BodyData.instance
+
+
+when defined(jClinits):
+    proc jclinitBodyData*() =
         discard BodyData.instance
 
 

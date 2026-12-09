@@ -39,10 +39,17 @@ export DisplayChangeEventModule
 
 var DisplayChangeEventHandler_SINGLETONValue: DisplayChangeEventHandler
 var DisplayChangeEventHandler_SINGLETONSet = false
+var DisplayChangeEventHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[DisplayChangeEventHandler]): DisplayChangeEventHandler =
     if not DisplayChangeEventHandler_SINGLETONSet:
         DisplayChangeEventHandler_SINGLETONSet = true
-        DisplayChangeEventHandler_SINGLETONValue = newDisplayChangeEventHandler()
+        try:
+            DisplayChangeEventHandler_SINGLETONValue = newDisplayChangeEventHandler()
+        except JException:
+            DisplayChangeEventHandler_SINGLETONFailed = true
+            raise
+    elif DisplayChangeEventHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayChangeEventHandler")
     DisplayChangeEventHandler_SINGLETONValue
 
 
@@ -65,6 +72,11 @@ method process*(this: DisplayChangeEventHandler, eventObject: AllBinaryEventObje
 when defined(jStaticCheck):
     proc jStaticCheckDisplayChangeEventHandler() {.used.} =
         discard DisplayChangeEventHandler.getInstance()
+        discard DisplayChangeEventHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitDisplayChangeEventHandler*() =
         discard DisplayChangeEventHandler.SINGLETON
 
 

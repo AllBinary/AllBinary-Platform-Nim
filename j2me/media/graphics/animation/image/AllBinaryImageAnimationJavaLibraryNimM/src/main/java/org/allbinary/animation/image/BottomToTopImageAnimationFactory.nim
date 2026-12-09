@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -29,8 +29,8 @@ export BaseImageAnimationFactoryModule
 type
     BottomToTopImageAnimationFactory* = ref object of BaseImageAnimationFactory
 
-proc newBottomToTopImageAnimationFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): BottomToTopImageAnimationFactory
-proc initBottomToTopImageAnimationFactory*(this: BottomToTopImageAnimationFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory)
+proc newBottomToTopImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): BottomToTopImageAnimationFactory
+proc initBottomToTopImageAnimationFactory*(this: BottomToTopImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: BottomToTopImageAnimationFactory, instanceId: int32): Animation {.discardable.}
 
 import org/allbinary/logic/math/PrimitiveIntUtil as PrimitiveIntUtilModule
@@ -39,17 +39,17 @@ import org/allbinary/animation/image/BottomToTopImageAnimation as BottomToTopIma
 export BottomToTopImageAnimationModule
 
 
-proc initBottomToTopImageAnimationFactory*(this: BottomToTopImageAnimationFactory, image: Image, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initBottomToTopImageAnimationFactory*(this: BottomToTopImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory) =
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory)
 
-proc newBottomToTopImageAnimationFactory*(image: Image, animationBehaviorFactory: AnimationBehaviorFactory): BottomToTopImageAnimationFactory =
+proc newBottomToTopImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): BottomToTopImageAnimationFactory =
     result = BottomToTopImageAnimationFactory()
     initBottomToTopImageAnimationFactory(result, image, animationBehaviorFactory)
 
 method getInstance*(this: BottomToTopImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
-        let scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(this.getImage(), this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         return newBottomToTopImageAnimation(scaledImage, this.animationBehaviorFactory.getOrCreateInstance())
 
 when declared(newBottomToTopImageAnimationFactoryHook2):
-    newBottomToTopImageAnimationFactoryHook2 = proc (image: Image, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newBottomToTopImageAnimationFactory(image, animationBehaviorFactory)
+    newBottomToTopImageAnimationFactoryHook2 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory = newBottomToTopImageAnimationFactory(image, animationBehaviorFactory)
 

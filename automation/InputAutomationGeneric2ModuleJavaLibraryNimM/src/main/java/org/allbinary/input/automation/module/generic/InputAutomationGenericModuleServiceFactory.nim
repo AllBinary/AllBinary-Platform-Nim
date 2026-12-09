@@ -37,10 +37,17 @@ export GenericModuleFactoryModule
 
 var InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue: InputAutomationGenericModuleServiceFactory
 var InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet = false
+var InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryFailed = false
 proc inputAutomationGenericModuleServiceFactory*(t: typedesc[InputAutomationGenericModuleServiceFactory]): InputAutomationGenericModuleServiceFactory =
     if not InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet:
         InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet = true
-        InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue = newInputAutomationGenericModuleServiceFactory()
+        try:
+            InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue = newInputAutomationGenericModuleServiceFactory()
+        except JException:
+            InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryFailed = true
+            raise
+    elif InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationGenericModuleServiceFactory")
     InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactoryValue
 proc `inputAutomationGenericModuleServiceFactory=`*(t: typedesc[InputAutomationGenericModuleServiceFactory], value: InputAutomationGenericModuleServiceFactory) =
     InputAutomationGenericModuleServiceFactory_inputAutomationGenericModuleServiceFactorySet = true
@@ -73,6 +80,11 @@ proc getInstance*(t: typedesc[InputAutomationGenericModuleServiceFactory]): Inpu
 when defined(jStaticCheck):
     proc jStaticCheckInputAutomationGenericModuleServiceFactory() {.used.} =
         discard InputAutomationGenericModuleServiceFactory.getInstance()
+        discard InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory
+
+
+when defined(jClinits):
+    proc jclinitInputAutomationGenericModuleServiceFactory*() =
         discard InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory
 
 

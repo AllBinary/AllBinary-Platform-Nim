@@ -36,10 +36,17 @@ export MyFrameModule
 
 var StatusFactory_instanceValue: StatusFactory
 var StatusFactory_instanceSet = false
+var StatusFactory_instanceFailed = false
 proc instance*(t: typedesc[StatusFactory]): StatusFactory =
     if not StatusFactory_instanceSet:
         StatusFactory_instanceSet = true
-        StatusFactory_instanceValue = newStatusFactory()
+        try:
+            StatusFactory_instanceValue = newStatusFactory()
+        except JException:
+            StatusFactory_instanceFailed = true
+            raise
+    elif StatusFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StatusFactory")
     StatusFactory_instanceValue
 
 
@@ -70,6 +77,11 @@ method setStatus*(this: StatusFactory, status: string) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckStatusFactory() {.used.} =
         discard StatusFactory.getInstance()
+        discard StatusFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStatusFactory*() =
         discard StatusFactory.instance
 
 

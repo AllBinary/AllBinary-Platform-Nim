@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[FireworksSound]): Sound {.discardable.}
 
 var FireworksSound_soundInterfaceValue: Sound
 var FireworksSound_soundInterfaceSet = false
+var FireworksSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[FireworksSound]): Sound =
     if not FireworksSound_soundInterfaceSet:
         FireworksSound_soundInterfaceSet = true
-        FireworksSound_soundInterfaceValue = newFireworksSound()
+        try:
+            FireworksSound_soundInterfaceValue = newFireworksSound()
+        except JException:
+            FireworksSound_soundInterfaceFailed = true
+            raise
+    elif FireworksSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FireworksSound")
     FireworksSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[FireworksSound], value: Sound) =
     FireworksSound_soundInterfaceSet = true
@@ -56,6 +63,11 @@ proc getInstance*(t: typedesc[FireworksSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckFireworksSound() {.used.} =
         discard FireworksSound.getInstance()
+        discard FireworksSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitFireworksSound*() =
         discard FireworksSound.soundInterface
 
 

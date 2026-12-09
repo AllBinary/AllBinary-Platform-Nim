@@ -50,10 +50,17 @@ export CommonSepsModule
 
 var DirectionFactory_instanceValue: DirectionFactory
 var DirectionFactory_instanceSet = false
+var DirectionFactory_instanceFailed = false
 proc instance*(t: typedesc[DirectionFactory]): DirectionFactory =
     if not DirectionFactory_instanceSet:
         DirectionFactory_instanceSet = true
-        DirectionFactory_instanceValue = newDirectionFactory()
+        try:
+            DirectionFactory_instanceValue = newDirectionFactory()
+        except JException:
+            DirectionFactory_instanceFailed = true
+            raise
+    elif DirectionFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DirectionFactory")
     DirectionFactory_instanceValue
 
 
@@ -97,6 +104,11 @@ proc newDirectionFactory*(): DirectionFactory =
 when defined(jStaticCheck):
     proc jStaticCheckDirectionFactory() {.used.} =
         discard DirectionFactory.getInstance()
+        discard DirectionFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitDirectionFactory*() =
         discard DirectionFactory.instance
 
 

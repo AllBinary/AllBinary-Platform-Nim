@@ -35,10 +35,17 @@ export NullUtilModule
 
 var MineWeaponResources_instanceValue: JObject
 var MineWeaponResources_instanceSet = false
+var MineWeaponResources_instanceFailed = false
 proc instance*(t: typedesc[MineWeaponResources]): JObject =
     if not MineWeaponResources_instanceSet:
         MineWeaponResources_instanceSet = true
-        MineWeaponResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            MineWeaponResources_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            MineWeaponResources_instanceFailed = true
+            raise
+    elif MineWeaponResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MineWeaponResources")
     MineWeaponResources_instanceValue
 proc `instance=`*(t: typedesc[MineWeaponResources], value: JObject) =
     MineWeaponResources_instanceSet = true
@@ -76,6 +83,11 @@ proc newMineWeaponResources*(): MineWeaponResources =
 when defined(jStaticCheck):
     proc jStaticCheckMineWeaponResources() {.used.} =
         discard MineWeaponResources.getInstance()
+        discard MineWeaponResources.instance
+
+
+when defined(jClinits):
+    proc jclinitMineWeaponResources*() =
         discard MineWeaponResources.instance
 
 

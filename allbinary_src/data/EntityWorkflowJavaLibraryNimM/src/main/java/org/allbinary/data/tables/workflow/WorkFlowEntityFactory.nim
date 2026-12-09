@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var WorkFlowEntityFactory_instanceValue: WorkFlowEntityFactory
 var WorkFlowEntityFactory_instanceSet = false
+var WorkFlowEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[WorkFlowEntityFactory]): WorkFlowEntityFactory =
     if not WorkFlowEntityFactory_instanceSet:
         WorkFlowEntityFactory_instanceSet = true
-        WorkFlowEntityFactory_instanceValue = newWorkFlowEntityFactory()
+        try:
+            WorkFlowEntityFactory_instanceValue = newWorkFlowEntityFactory()
+        except JException:
+            WorkFlowEntityFactory_instanceFailed = true
+            raise
+    elif WorkFlowEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkFlowEntityFactory")
     WorkFlowEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method create2*(this: WorkFlowEntityFactory): WorkFlowEntity {.base, discardable
 when defined(jStaticCheck):
     proc jStaticCheckWorkFlowEntityFactory() {.used.} =
         discard WorkFlowEntityFactory.getInstance()
+        discard WorkFlowEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitWorkFlowEntityFactory*() =
         discard WorkFlowEntityFactory.instance
 
 

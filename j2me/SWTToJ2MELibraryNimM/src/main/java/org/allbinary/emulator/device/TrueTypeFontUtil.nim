@@ -80,10 +80,17 @@ export CommonStringsModule
 
 var TrueTypeFontUtil_instanceValue: TrueTypeFontUtil
 var TrueTypeFontUtil_instanceSet = false
+var TrueTypeFontUtil_instanceFailed = false
 proc instance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil =
     if not TrueTypeFontUtil_instanceSet:
         TrueTypeFontUtil_instanceSet = true
-        TrueTypeFontUtil_instanceValue = newTrueTypeFontUtil()
+        try:
+            TrueTypeFontUtil_instanceValue = newTrueTypeFontUtil()
+        except JException:
+            TrueTypeFontUtil_instanceFailed = true
+            raise
+    elif TrueTypeFontUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrueTypeFontUtil")
     TrueTypeFontUtil_instanceValue
 
 
@@ -242,6 +249,11 @@ method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32)
 when defined(jStaticCheck):
     proc jStaticCheckTrueTypeFontUtil() {.used.} =
         discard TrueTypeFontUtil.getInstance()
+        discard TrueTypeFontUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTrueTypeFontUtil*() =
         discard TrueTypeFontUtil.instance
 
 

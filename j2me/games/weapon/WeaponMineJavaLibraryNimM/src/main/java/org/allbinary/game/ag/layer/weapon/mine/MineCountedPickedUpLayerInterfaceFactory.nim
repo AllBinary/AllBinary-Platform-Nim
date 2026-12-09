@@ -62,10 +62,17 @@ export MineWeaponResourcesModule
 
 var MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue: PickedUpLayerInterfaceFactoryInterface
 var MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = false
+var MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = false
 proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[MineCountedPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface =
     if not MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet:
         MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
-        MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        try:
+            MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        except JException:
+            MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = true
+            raise
+    elif MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MineCountedPickedUpLayerInterfaceFactory")
     MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[MineCountedPickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     MineCountedPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
@@ -106,6 +113,11 @@ when defined(jStaticCheck):
     proc jStaticCheckMineCountedPickedUpLayerInterfaceFactory() {.used.} =
         MineCountedPickedUpLayerInterfaceFactory.init()
         discard MineCountedPickedUpLayerInterfaceFactory.getInstance()
+        discard MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
+
+when defined(jClinits):
+    proc jclinitMineCountedPickedUpLayerInterfaceFactory*() =
         discard MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
 
 

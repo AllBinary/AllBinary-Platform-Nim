@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources {.d
 
 var LayerCaptionResources_instanceValue: LayerCaptionResources
 var LayerCaptionResources_instanceSet = false
+var LayerCaptionResources_instanceFailed = false
 proc instance*(t: typedesc[LayerCaptionResources]): LayerCaptionResources =
     if not LayerCaptionResources_instanceSet:
         LayerCaptionResources_instanceSet = true
-        LayerCaptionResources_instanceValue = newLayerCaptionResources()
+        try:
+            LayerCaptionResources_instanceValue = newLayerCaptionResources()
+        except JException:
+            LayerCaptionResources_instanceFailed = true
+            raise
+    elif LayerCaptionResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerCaptionResources")
     LayerCaptionResources_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newLayerCaptionResources*(): LayerCaptionResources =
 when defined(jStaticCheck):
     proc jStaticCheckLayerCaptionResources() {.used.} =
         discard LayerCaptionResources.getInstance()
+        discard LayerCaptionResources.instance
+
+
+when defined(jClinits):
+    proc jclinitLayerCaptionResources*() =
         discard LayerCaptionResources.instance
 
 

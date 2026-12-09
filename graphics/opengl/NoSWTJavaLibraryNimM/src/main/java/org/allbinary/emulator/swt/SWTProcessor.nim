@@ -35,10 +35,17 @@ export NullRunnableModule
 
 var SWTProcessor_instanceValue: SWTProcessor
 var SWTProcessor_instanceSet = false
+var SWTProcessor_instanceFailed = false
 proc instance*(t: typedesc[SWTProcessor]): SWTProcessor =
     if not SWTProcessor_instanceSet:
         SWTProcessor_instanceSet = true
-        SWTProcessor_instanceValue = newSWTProcessor()
+        try:
+            SWTProcessor_instanceValue = newSWTProcessor()
+        except JException:
+            SWTProcessor_instanceFailed = true
+            raise
+    elif SWTProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SWTProcessor")
     SWTProcessor_instanceValue
 
 
@@ -63,6 +70,11 @@ method process*(this: SWTProcessor, display: Display) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckSWTProcessor() {.used.} =
         discard SWTProcessor.getInstance()
+        discard SWTProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitSWTProcessor*() =
         discard SWTProcessor.instance
 
 

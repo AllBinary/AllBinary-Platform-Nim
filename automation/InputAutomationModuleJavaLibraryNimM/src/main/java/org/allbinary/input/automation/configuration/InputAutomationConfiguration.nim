@@ -43,10 +43,17 @@ method save*(this: InputAutomationConfiguration) {.base.}
 
 var InputAutomationConfiguration_FILENAMEValue: string
 var InputAutomationConfiguration_FILENAMESet = false
+var InputAutomationConfiguration_FILENAMEFailed = false
 proc FILENAME*(t: typedesc[InputAutomationConfiguration]): string =
     if not InputAutomationConfiguration_FILENAMESet:
         InputAutomationConfiguration_FILENAMESet = true
-        InputAutomationConfiguration_FILENAMEValue = "InputAutomationConfig.xml"
+        try:
+            InputAutomationConfiguration_FILENAMEValue = "InputAutomationConfig.xml"
+        except JException:
+            InputAutomationConfiguration_FILENAMEFailed = true
+            raise
+    elif InputAutomationConfiguration_FILENAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputAutomationConfiguration")
     InputAutomationConfiguration_FILENAMEValue
 
 import org/allbinary/data/tree/dom/document/DomDocumentFileHelper as DomDocumentFileHelperModule

@@ -31,18 +31,32 @@ method getInstance*(this: BasketRequestHelperFactory, hashMap: HashMap, pageCont
 
 var BasketRequestHelperFactory_CLASSNAMEValue: string
 var BasketRequestHelperFactory_CLASSNAMESet = false
+var BasketRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[BasketRequestHelperFactory]): string =
     if not BasketRequestHelperFactory_CLASSNAMESet:
         BasketRequestHelperFactory_CLASSNAMESet = true
-        BasketRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasketRequestHelper"
+        try:
+            BasketRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.BasketRequestHelper"
+        except JException:
+            BasketRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif BasketRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasketRequestHelperFactory")
     BasketRequestHelperFactory_CLASSNAMEValue
 
 var BasketRequestHelperFactory_FACTORYNAMEValue: string
 var BasketRequestHelperFactory_FACTORYNAMESet = false
+var BasketRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[BasketRequestHelperFactory]): string =
     if not BasketRequestHelperFactory_FACTORYNAMESet:
         BasketRequestHelperFactory_FACTORYNAMESet = true
-        BasketRequestHelperFactory_FACTORYNAMEValue = "BasketRequestHelperFactory"
+        try:
+            BasketRequestHelperFactory_FACTORYNAMEValue = "BasketRequestHelperFactory"
+        except JException:
+            BasketRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif BasketRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasketRequestHelperFactory")
     BasketRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

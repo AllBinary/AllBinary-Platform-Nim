@@ -37,10 +37,17 @@ proc getInstance*(t: typedesc[EntryData]): EntryData {.discardable.}
 
 var EntryData_instanceValue: EntryData
 var EntryData_instanceSet = false
+var EntryData_instanceFailed = false
 proc instance*(t: typedesc[EntryData]): EntryData =
     if not EntryData_instanceSet:
         EntryData_instanceSet = true
-        EntryData_instanceValue = newEntryData()
+        try:
+            EntryData_instanceValue = newEntryData()
+        except JException:
+            EntryData_instanceFailed = true
+            raise
+    elif EntryData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EntryData")
     EntryData_instanceValue
 
 
@@ -71,6 +78,11 @@ proc newEntryData*(): EntryData =
 when defined(jStaticCheck):
     proc jStaticCheckEntryData() {.used.} =
         discard EntryData.getInstance()
+        discard EntryData.instance
+
+
+when defined(jClinits):
+    proc jclinitEntryData*() =
         discard EntryData.instance
 
 

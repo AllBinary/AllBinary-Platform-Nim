@@ -57,10 +57,17 @@ export PointsResourcesModule
 
 var Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue: PickedUpLayerInterfaceFactoryInterface
 var Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = false
+var Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = false
 proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[Points20kPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface =
     if not Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet:
         Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
-        Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        try:
+            Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        except JException:
+            Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = true
+            raise
+    elif Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Points20kPickedUpLayerInterfaceFactory")
     Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[Points20kPickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     Points20kPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
@@ -96,6 +103,11 @@ when defined(jStaticCheck):
     proc jStaticCheckPoints20kPickedUpLayerInterfaceFactory() {.used.} =
         Points20kPickedUpLayerInterfaceFactory.init()
         discard Points20kPickedUpLayerInterfaceFactory.getInstance()
+        discard Points20kPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
+
+when defined(jClinits):
+    proc jclinitPoints20kPickedUpLayerInterfaceFactory*() =
         discard Points20kPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
 
 

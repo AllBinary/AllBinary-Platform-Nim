@@ -31,10 +31,17 @@ method getDistance*(this: DistanceUtil, x1: int32, y1: int32, x2: int32, y2: int
 
 var DistanceUtil_instanceValue: DistanceUtil
 var DistanceUtil_instanceSet = false
+var DistanceUtil_instanceFailed = false
 proc instance*(t: typedesc[DistanceUtil]): DistanceUtil =
     if not DistanceUtil_instanceSet:
         DistanceUtil_instanceSet = true
-        DistanceUtil_instanceValue = newDistanceUtil()
+        try:
+            DistanceUtil_instanceValue = newDistanceUtil()
+        except JException:
+            DistanceUtil_instanceFailed = true
+            raise
+    elif DistanceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DistanceUtil")
     DistanceUtil_instanceValue
 
 
@@ -61,6 +68,11 @@ method getDistance*(this: DistanceUtil, x1: int32, y1: int32, x2: int32, y2: int
 when defined(jStaticCheck):
     proc jStaticCheckDistanceUtil() {.used.} =
         discard DistanceUtil.getInstance()
+        discard DistanceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDistanceUtil*() =
         discard DistanceUtil.instance
 
 

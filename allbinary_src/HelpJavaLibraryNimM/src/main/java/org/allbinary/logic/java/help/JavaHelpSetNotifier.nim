@@ -35,10 +35,17 @@ export BasicArrayListDModule
 
 var JavaHelpSetNotifier_vectorValue: BasicArrayList
 var JavaHelpSetNotifier_vectorSet = false
+var JavaHelpSetNotifier_vectorFailed = false
 proc vector*(t: typedesc[JavaHelpSetNotifier]): BasicArrayList =
     if not JavaHelpSetNotifier_vectorSet:
         JavaHelpSetNotifier_vectorSet = true
-        JavaHelpSetNotifier_vectorValue = newBasicArrayListD()
+        try:
+            JavaHelpSetNotifier_vectorValue = newBasicArrayListD()
+        except JException:
+            JavaHelpSetNotifier_vectorFailed = true
+            raise
+    elif JavaHelpSetNotifier_vectorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class JavaHelpSetNotifier")
     JavaHelpSetNotifier_vectorValue
 proc `vector=`*(t: typedesc[JavaHelpSetNotifier], value: BasicArrayList) =
     JavaHelpSetNotifier_vectorSet = true
@@ -75,6 +82,11 @@ when defined(jStaticCheck):
     proc jStaticCheckJavaHelpSetNotifier() {.used.} =
         discard JavaHelpSetNotifier.get()
         discard JavaHelpSetNotifier.isNotified(default(HelpSet))
+        discard JavaHelpSetNotifier.vector
+
+
+when defined(jClinits):
+    proc jclinitJavaHelpSetNotifier*() =
         discard JavaHelpSetNotifier.vector
 
 

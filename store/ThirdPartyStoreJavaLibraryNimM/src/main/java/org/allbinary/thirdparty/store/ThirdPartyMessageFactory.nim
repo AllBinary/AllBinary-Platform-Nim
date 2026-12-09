@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFacto
 
 var ThirdPartyMessageFactory_instanceValue: ThirdPartyMessageFactory
 var ThirdPartyMessageFactory_instanceSet = false
+var ThirdPartyMessageFactory_instanceFailed = false
 proc instance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFactory =
     if not ThirdPartyMessageFactory_instanceSet:
         ThirdPartyMessageFactory_instanceSet = true
-        ThirdPartyMessageFactory_instanceValue = newThirdPartyMessageFactory()
+        try:
+            ThirdPartyMessageFactory_instanceValue = newThirdPartyMessageFactory()
+        except JException:
+            ThirdPartyMessageFactory_instanceFailed = true
+            raise
+    elif ThirdPartyMessageFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThirdPartyMessageFactory")
     ThirdPartyMessageFactory_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFacto
 when defined(jStaticCheck):
     proc jStaticCheckThirdPartyMessageFactory() {.used.} =
         discard ThirdPartyMessageFactory.getInstance()
+        discard ThirdPartyMessageFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitThirdPartyMessageFactory*() =
         discard ThirdPartyMessageFactory.instance
 
 

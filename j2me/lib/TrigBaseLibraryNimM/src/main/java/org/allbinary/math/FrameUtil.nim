@@ -33,10 +33,17 @@ export AngleFactoryModule
 
 var FrameUtil_instanceValue: FrameUtil
 var FrameUtil_instanceSet = false
+var FrameUtil_instanceFailed = false
 proc instance*(t: typedesc[FrameUtil]): FrameUtil =
     if not FrameUtil_instanceSet:
         FrameUtil_instanceSet = true
-        FrameUtil_instanceValue = newFrameUtil()
+        try:
+            FrameUtil_instanceValue = newFrameUtil()
+        except JException:
+            FrameUtil_instanceFailed = true
+            raise
+    elif FrameUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FrameUtil")
     FrameUtil_instanceValue
 
 
@@ -74,6 +81,11 @@ method adjustAngleToFrameAngle*(this: FrameUtil, currentAngle: int32): int32 {.b
 when defined(jStaticCheck):
     proc jStaticCheckFrameUtil() {.used.} =
         discard FrameUtil.getInstance()
+        discard FrameUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFrameUtil*() =
         discard FrameUtil.instance
 
 

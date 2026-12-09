@@ -44,10 +44,17 @@ method toString*(this: WeaponProperties): string {.discardable.}
 
 var WeaponProperties_messageSentValue: bool
 var WeaponProperties_messageSentSet = false
+var WeaponProperties_messageSentFailed = false
 proc messageSent*(t: typedesc[WeaponProperties]): bool =
     if not WeaponProperties_messageSentSet:
         WeaponProperties_messageSentSet = true
-        WeaponProperties_messageSentValue = false
+        try:
+            WeaponProperties_messageSentValue = false
+        except JException:
+            WeaponProperties_messageSentFailed = true
+            raise
+    elif WeaponProperties_messageSentFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeaponProperties")
     WeaponProperties_messageSentValue
 proc `messageSent=`*(t: typedesc[WeaponProperties], value: bool) =
     WeaponProperties_messageSentSet = true
@@ -55,26 +62,47 @@ proc `messageSent=`*(t: typedesc[WeaponProperties], value: bool) =
 
 var WeaponProperties_DAMAGEValue: string
 var WeaponProperties_DAMAGESet = false
+var WeaponProperties_DAMAGEFailed = false
 proc DAMAGE*(t: typedesc[WeaponProperties]): string =
     if not WeaponProperties_DAMAGESet:
         WeaponProperties_DAMAGESet = true
-        WeaponProperties_DAMAGEValue = "Damage: "
+        try:
+            WeaponProperties_DAMAGEValue = "Damage: "
+        except JException:
+            WeaponProperties_DAMAGEFailed = true
+            raise
+    elif WeaponProperties_DAMAGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeaponProperties")
     WeaponProperties_DAMAGEValue
 
 var WeaponProperties_RANGEValue: string
 var WeaponProperties_RANGESet = false
+var WeaponProperties_RANGEFailed = false
 proc RANGE*(t: typedesc[WeaponProperties]): string =
     if not WeaponProperties_RANGESet:
         WeaponProperties_RANGESet = true
-        WeaponProperties_RANGEValue = "Range: "
+        try:
+            WeaponProperties_RANGEValue = "Range: "
+        except JException:
+            WeaponProperties_RANGEFailed = true
+            raise
+    elif WeaponProperties_RANGEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeaponProperties")
     WeaponProperties_RANGEValue
 
 var WeaponProperties_RELOADValue: string
 var WeaponProperties_RELOADSet = false
+var WeaponProperties_RELOADFailed = false
 proc RELOAD*(t: typedesc[WeaponProperties]): string =
     if not WeaponProperties_RELOADSet:
         WeaponProperties_RELOADSet = true
-        WeaponProperties_RELOADValue = "Reload: "
+        try:
+            WeaponProperties_RELOADValue = "Reload: "
+        except JException:
+            WeaponProperties_RELOADFailed = true
+            raise
+    elif WeaponProperties_RELOADFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeaponProperties")
     WeaponProperties_RELOADValue
 
 import org/allbinary/logic/communication/log/PreLogUtil as PreLogUtilModule
@@ -88,10 +116,17 @@ export CommonStringsModule
 
 var WeaponProperties_NULL_WEAPON_PROPERTIESValue: WeaponProperties
 var WeaponProperties_NULL_WEAPON_PROPERTIESSet = false
+var WeaponProperties_NULL_WEAPON_PROPERTIESFailed = false
 proc NULL_WEAPON_PROPERTIES*(t: typedesc[WeaponProperties]): WeaponProperties =
     if not WeaponProperties_NULL_WEAPON_PROPERTIESSet:
         WeaponProperties_NULL_WEAPON_PROPERTIESSet = true
-        WeaponProperties_NULL_WEAPON_PROPERTIESValue = newWeaponProperties(0'i64, 0'i64, 0'i64, 0, jToInt16(0))
+        try:
+            WeaponProperties_NULL_WEAPON_PROPERTIESValue = newWeaponProperties(0'i64, 0'i64, 0'i64, 0, jToInt16(0))
+        except JException:
+            WeaponProperties_NULL_WEAPON_PROPERTIESFailed = true
+            raise
+    elif WeaponProperties_NULL_WEAPON_PROPERTIESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WeaponProperties")
     WeaponProperties_NULL_WEAPON_PROPERTIESValue
 
 
@@ -170,6 +205,11 @@ method toString*(this: WeaponProperties): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckWeaponProperties() {.used.} =
+        discard WeaponProperties.NULL_WEAPON_PROPERTIES
+
+
+when defined(jClinits):
+    proc jclinitWeaponProperties*() =
         discard WeaponProperties.NULL_WEAPON_PROPERTIES
 
 

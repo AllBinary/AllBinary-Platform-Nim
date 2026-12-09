@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -31,10 +31,10 @@ type
         angleIncrementP*: int16
         resizeCanvasForRotation*: bool
 
-proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory
-proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool)
-proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory {.discardable.}
-method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): Image {.base, discardable.}
+proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory
+proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool)
+proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory {.discardable.}
+method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method getInstance*(this: AllBinaryJ2SEImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.}
 method getAngleIncrement*(this: AllBinaryJ2SEImageRotationAnimationFactory): int16 {.base, discardable.}
 
@@ -64,7 +64,7 @@ proc initFieldsAllBinaryJ2SEImageRotationAnimationFactory(this: AllBinaryJ2SEIma
     
     discard
 
-proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory {.discardable.} =
+proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory {.discardable.} =
         let imageRotationAnimationFactory: AllBinaryJ2SEImageRotationAnimationFactory = newAllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.dx = dx
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.dy = dy
@@ -72,17 +72,17 @@ proc createDXY*(t: typedesc[AllBinaryJ2SEImageRotationAnimationFactory], image: 
         imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDy = dy
         return imageRotationAnimationFactory
 
-proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRotationAnimationFactory, image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) =
+proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRotationAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool) =
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory)
         this.initFieldsAllBinaryJ2SEImageRotationAnimationFactory()
         this.angleIncrementP = angleIncrement
         this.resizeCanvasForRotation = resizeCanvasForRotation
 
-proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory =
+proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory =
     result = AllBinaryJ2SEImageRotationAnimationFactory()
     initAllBinaryJ2SEImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 
-method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): Image {.base, discardable.} =
+method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let features: Features = Features.getInstance()
         if this.resizeCanvasForRotation and (not features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):
             return ImageCopyUtil.getInstance().createImageScale(this.getImage(), 1.44'f32, false)
@@ -91,11 +91,11 @@ method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): Image 
 
 method getInstance*(this: AllBinaryJ2SEImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =
         let imageCopyUtil: ImageCopyUtil = ImageCopyUtil.getInstance()
-        let canvasImage: Image = this.getCanvasImage()
-        var scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(canvasImage, this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let canvasImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.getCanvasImage()
+        var scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(canvasImage, this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         let openGLUtil: OpenGLUtil = OpenGLUtil.getInstance()
         scaledImage = openGLUtil.addImage(scaledImage)
-        let copyOfScaledImage: Image = imageCopyUtil.createImageForRotation(scaledImage)
+        let copyOfScaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = imageCopyUtil.createImageForRotation(scaledImage)
         if this.animationFactoryInitializationVisitor.dx != 0 or this.animationFactoryInitializationVisitor.dy != 0:
             this.animationFactoryImageScaleUtil.processAdjust(this)
             return newAllBinaryAdjustedJ2SEImageRotationAnimation(scaledImage, copyOfScaledImage, AngleInfo.getInstance(this.angleIncrementP), AngleFactory.getInstance().TOTAL_ANGLE, this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, this.animationBehaviorFactory.getOrCreateInstance())
@@ -107,9 +107,9 @@ method getAngleIncrement*(this: AllBinaryJ2SEImageRotationAnimationFactory): int
 
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryJ2SEImageRotationAnimationFactory() {.used.} =
-        discard AllBinaryJ2SEImageRotationAnimationFactory.createDXY(default(Image), default(int32), default(int32), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory), default(bool))
+        discard AllBinaryJ2SEImageRotationAnimationFactory.createDXY(default(JQ_javax_microedition_lcdui_ImageModule.Image), default(int32), default(int32), default(int32), default(int32), default(int16), default(AnimationBehaviorFactory), default(bool))
 
 
 when declared(newAllBinaryJ2SEImageRotationAnimationFactoryHook6):
-    newAllBinaryJ2SEImageRotationAnimationFactoryHook6 = proc (image: Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): BaseImageAnimationFactory = newAllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
+    newAllBinaryJ2SEImageRotationAnimationFactoryHook6 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): BaseImageAnimationFactory = newAllBinaryJ2SEImageRotationAnimationFactory(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 

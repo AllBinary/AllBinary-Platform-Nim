@@ -41,10 +41,17 @@ export CommonStringsModule
 
 var HtmlTableData_instanceValue: HtmlTableData
 var HtmlTableData_instanceSet = false
+var HtmlTableData_instanceFailed = false
 proc instance*(t: typedesc[HtmlTableData]): HtmlTableData =
     if not HtmlTableData_instanceSet:
         HtmlTableData_instanceSet = true
-        HtmlTableData_instanceValue = newHtmlTableData()
+        try:
+            HtmlTableData_instanceValue = newHtmlTableData()
+        except JException:
+            HtmlTableData_instanceFailed = true
+            raise
+    elif HtmlTableData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HtmlTableData")
     HtmlTableData_instanceValue
 
 
@@ -77,6 +84,11 @@ proc getInstance*(t: typedesc[HtmlTableData]): HtmlTableData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckHtmlTableData() {.used.} =
         discard HtmlTableData.getInstance()
+        discard HtmlTableData.instance
+
+
+when defined(jClinits):
+    proc jclinitHtmlTableData*() =
         discard HtmlTableData.instance
 
 

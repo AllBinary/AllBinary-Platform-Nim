@@ -29,10 +29,17 @@ proc isAppletLoader*(t: typedesc[AppletUtil], anyType: JObject): bool {.discarda
 
 var AppletUtil_appletValue: bool
 var AppletUtil_appletSet = false
+var AppletUtil_appletFailed = false
 proc applet*(t: typedesc[AppletUtil]): bool =
     if not AppletUtil_appletSet:
         AppletUtil_appletSet = true
-        AppletUtil_appletValue = false
+        try:
+            AppletUtil_appletValue = false
+        except JException:
+            AppletUtil_appletFailed = true
+            raise
+    elif AppletUtil_appletFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AppletUtil")
     AppletUtil_appletValue
 proc `applet=`*(t: typedesc[AppletUtil], value: bool) =
     AppletUtil_appletSet = true

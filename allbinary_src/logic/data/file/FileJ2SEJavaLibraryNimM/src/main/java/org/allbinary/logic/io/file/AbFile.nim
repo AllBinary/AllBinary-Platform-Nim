@@ -97,10 +97,17 @@ export StringUtilModule
 
 var AbFile_NULL_FILEValue: AbFile
 var AbFile_NULL_FILESet = false
+var AbFile_NULL_FILEFailed = false
 proc NULL_FILE*(t: typedesc[AbFile]): AbFile =
     if not AbFile_NULL_FILESet:
         AbFile_NULL_FILESet = true
-        AbFile_NULL_FILEValue = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING)
+        try:
+            AbFile_NULL_FILEValue = AbFile.createAbFileFromRawPath(StringUtil.getInstance().EMPTY_STRING)
+        except JException:
+            AbFile_NULL_FILEFailed = true
+            raise
+    elif AbFile_NULL_FILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbFile")
     AbFile_NULL_FILEValue
 
 
@@ -277,6 +284,11 @@ when defined(jStaticCheck):
         discard AbFile.createAbFilePathAndName(default(string), default(string))
         discard AbFile.createAbFileFromAbPath(default(AbPath))
         discard AbFile.createAbFileFromRawPath(default(string))
+        discard AbFile.NULL_FILE
+
+
+when defined(jClinits):
+    proc jclinitAbFile*() =
         discard AbFile.NULL_FILE
 
 

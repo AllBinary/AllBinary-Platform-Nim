@@ -68,10 +68,17 @@ export CommonLabelsModule
 
 var LicenseInitInfoUtil_instanceValue: LicenseInitInfoUtil
 var LicenseInitInfoUtil_instanceSet = false
+var LicenseInitInfoUtil_instanceFailed = false
 proc instance*(t: typedesc[LicenseInitInfoUtil]): LicenseInitInfoUtil =
     if not LicenseInitInfoUtil_instanceSet:
         LicenseInitInfoUtil_instanceSet = true
-        LicenseInitInfoUtil_instanceValue = newLicenseInitInfoUtil()
+        try:
+            LicenseInitInfoUtil_instanceValue = newLicenseInitInfoUtil()
+        except JException:
+            LicenseInitInfoUtil_instanceFailed = true
+            raise
+    elif LicenseInitInfoUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseInitInfoUtil")
     LicenseInitInfoUtil_instanceValue
 
 
@@ -167,6 +174,11 @@ method getFilePath*(this: LicenseInitInfoUtil): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckLicenseInitInfoUtil() {.used.} =
         discard LicenseInitInfoUtil.getInstance()
+        discard LicenseInitInfoUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseInitInfoUtil*() =
         discard LicenseInitInfoUtil.instance
 
 

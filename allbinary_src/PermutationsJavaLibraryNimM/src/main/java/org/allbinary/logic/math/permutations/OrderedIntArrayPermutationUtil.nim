@@ -43,10 +43,17 @@ export IntPermutationVisitorModule
 
 var OrderedIntArrayPermutationUtil_instanceValue: OrderedIntArrayPermutationUtil
 var OrderedIntArrayPermutationUtil_instanceSet = false
+var OrderedIntArrayPermutationUtil_instanceFailed = false
 proc instance*(t: typedesc[OrderedIntArrayPermutationUtil]): OrderedIntArrayPermutationUtil =
     if not OrderedIntArrayPermutationUtil_instanceSet:
         OrderedIntArrayPermutationUtil_instanceSet = true
-        OrderedIntArrayPermutationUtil_instanceValue = newOrderedIntArrayPermutationUtil()
+        try:
+            OrderedIntArrayPermutationUtil_instanceValue = newOrderedIntArrayPermutationUtil()
+        except JException:
+            OrderedIntArrayPermutationUtil_instanceFailed = true
+            raise
+    elif OrderedIntArrayPermutationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrderedIntArrayPermutationUtil")
     OrderedIntArrayPermutationUtil_instanceValue
 
 
@@ -128,6 +135,11 @@ when defined(jStaticCheck):
     proc jStaticCheckOrderedIntArrayPermutationUtil() {.used.} =
         discard OrderedIntArrayPermutationUtil.getInstance()
         OrderedIntArrayPermutationUtil.main(default(JArray[string]))
+        discard OrderedIntArrayPermutationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOrderedIntArrayPermutationUtil*() =
         discard OrderedIntArrayPermutationUtil.instance
 
 

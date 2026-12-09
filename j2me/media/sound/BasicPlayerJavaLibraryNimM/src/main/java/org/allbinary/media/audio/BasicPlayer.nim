@@ -63,10 +63,17 @@ method setVolume*(this: BasicPlayer, leftVolume: int32, rightVolume: int32)
 
 var BasicPlayer_CONTROL_TYPEValue: string
 var BasicPlayer_CONTROL_TYPESet = false
+var BasicPlayer_CONTROL_TYPEFailed = false
 proc CONTROL_TYPE*(t: typedesc[BasicPlayer]): string =
     if not BasicPlayer_CONTROL_TYPESet:
         BasicPlayer_CONTROL_TYPESet = true
-        BasicPlayer_CONTROL_TYPEValue = "ToneControl"
+        try:
+            BasicPlayer_CONTROL_TYPEValue = "ToneControl"
+        except JException:
+            BasicPlayer_CONTROL_TYPEFailed = true
+            raise
+    elif BasicPlayer_CONTROL_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicPlayer")
     BasicPlayer_CONTROL_TYPEValue
 proc `CONTROL_TYPE=`*(t: typedesc[BasicPlayer], value: string) =
     BasicPlayer_CONTROL_TYPESet = true

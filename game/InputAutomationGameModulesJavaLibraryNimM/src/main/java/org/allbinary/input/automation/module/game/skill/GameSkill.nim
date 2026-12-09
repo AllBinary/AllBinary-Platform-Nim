@@ -60,10 +60,17 @@ export CommonSepsModule
 
 var GameSkill_hashMapValue: HashMap
 var GameSkill_hashMapSet = false
+var GameSkill_hashMapFailed = false
 proc hashMap*(t: typedesc[GameSkill]): HashMap =
     if not GameSkill_hashMapSet:
         GameSkill_hashMapSet = true
-        GameSkill_hashMapValue = StdUtil.getInstance().createHashMap()
+        try:
+            GameSkill_hashMapValue = StdUtil.getInstance().createHashMap()
+        except JException:
+            GameSkill_hashMapFailed = true
+            raise
+    elif GameSkill_hashMapFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameSkill")
     GameSkill_hashMapValue
 proc `hashMap=`*(t: typedesc[GameSkill], value: HashMap) =
     GameSkill_hashMapSet = true
@@ -136,6 +143,11 @@ method toString*(this: GameSkill): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameSkill() {.used.} =
         discard GameSkill.getInstance(default(GameSkillType), default(string))
+        discard GameSkill.hashMap
+
+
+when defined(jClinits):
+    proc jclinitGameSkill*() =
         discard GameSkill.hashMap
 
 

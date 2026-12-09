@@ -54,10 +54,17 @@ export TouchScreenTypesFactoryModule
 
 var TouchScreenFactory_SINGLETONValue: TouchScreenFactory
 var TouchScreenFactory_SINGLETONSet = false
+var TouchScreenFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[TouchScreenFactory]): TouchScreenFactory =
     if not TouchScreenFactory_SINGLETONSet:
         TouchScreenFactory_SINGLETONSet = true
-        TouchScreenFactory_SINGLETONValue = newTouchScreenFactory()
+        try:
+            TouchScreenFactory_SINGLETONValue = newTouchScreenFactory()
+        except JException:
+            TouchScreenFactory_SINGLETONFailed = true
+            raise
+    elif TouchScreenFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchScreenFactory")
     TouchScreenFactory_SINGLETONValue
 
 
@@ -126,6 +133,11 @@ method toString*(this: TouchScreenFactory): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckTouchScreenFactory() {.used.} =
         discard TouchScreenFactory.getInstance()
+        discard TouchScreenFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitTouchScreenFactory*() =
         discard TouchScreenFactory.SINGLETON
 
 

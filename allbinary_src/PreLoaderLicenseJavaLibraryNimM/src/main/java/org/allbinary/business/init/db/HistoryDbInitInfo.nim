@@ -30,10 +30,17 @@ proc initHistoryDbInitInfo*(this: HistoryDbInitInfo, read: bool)
 
 var HistoryDbInitInfo_INITFILEValue: string
 var HistoryDbInitInfo_INITFILESet = false
+var HistoryDbInitInfo_INITFILEFailed = false
 proc INITFILE*(t: typedesc[HistoryDbInitInfo]): string =
     if not HistoryDbInitInfo_INITFILESet:
         HistoryDbInitInfo_INITFILESet = true
-        HistoryDbInitInfo_INITFILEValue = "historydbinitdata.dat"
+        try:
+            HistoryDbInitInfo_INITFILEValue = "historydbinitdata.dat"
+        except JException:
+            HistoryDbInitInfo_INITFILEFailed = true
+            raise
+    elif HistoryDbInitInfo_INITFILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HistoryDbInitInfo")
     HistoryDbInitInfo_INITFILEValue
 
 

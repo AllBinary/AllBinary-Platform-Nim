@@ -33,10 +33,17 @@ proc getIntance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFact
 
 var LicenseLoadingTypeFactory_instanceValue: LicenseLoadingTypeFactory
 var LicenseLoadingTypeFactory_instanceSet = false
+var LicenseLoadingTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFactory =
     if not LicenseLoadingTypeFactory_instanceSet:
         LicenseLoadingTypeFactory_instanceSet = true
-        LicenseLoadingTypeFactory_instanceValue = newLicenseLoadingTypeFactory()
+        try:
+            LicenseLoadingTypeFactory_instanceValue = newLicenseLoadingTypeFactory()
+        except JException:
+            LicenseLoadingTypeFactory_instanceFailed = true
+            raise
+    elif LicenseLoadingTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseLoadingTypeFactory")
     LicenseLoadingTypeFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ proc getIntance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFact
 when defined(jStaticCheck):
     proc jStaticCheckLicenseLoadingTypeFactory() {.used.} =
         discard LicenseLoadingTypeFactory.getIntance()
+        discard LicenseLoadingTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseLoadingTypeFactory*() =
         discard LicenseLoadingTypeFactory.instance
 
 

@@ -47,10 +47,17 @@ export StringMakerModule
 
 var GeographicMapCellPositionFactory_hashtableValue: ABHashtable
 var GeographicMapCellPositionFactory_hashtableSet = false
+var GeographicMapCellPositionFactory_hashtableFailed = false
 proc hashtable*(t: typedesc[GeographicMapCellPositionFactory]): ABHashtable =
     if not GeographicMapCellPositionFactory_hashtableSet:
         GeographicMapCellPositionFactory_hashtableSet = true
-        GeographicMapCellPositionFactory_hashtableValue = StdUtil.getInstance().createHashtable()
+        try:
+            GeographicMapCellPositionFactory_hashtableValue = StdUtil.getInstance().createHashtable()
+        except JException:
+            GeographicMapCellPositionFactory_hashtableFailed = true
+            raise
+    elif GeographicMapCellPositionFactory_hashtableFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellPositionFactory")
     GeographicMapCellPositionFactory_hashtableValue
 
 
@@ -86,6 +93,11 @@ proc getHashtable*(t: typedesc[GeographicMapCellPositionFactory]): ABHashtable {
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellPositionFactory() {.used.} =
         discard GeographicMapCellPositionFactory.getHashtable()
+        discard GeographicMapCellPositionFactory.hashtable
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellPositionFactory*() =
         discard GeographicMapCellPositionFactory.hashtable
 
 

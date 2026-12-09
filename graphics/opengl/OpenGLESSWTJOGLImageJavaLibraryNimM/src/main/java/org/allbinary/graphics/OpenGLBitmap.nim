@@ -3,18 +3,18 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/platform/graphics/PlatformBitmapBase as PlatformBitmapBaseModule
 export PlatformBitmapBaseModule
 
 type
     OpenGLBitmap* = ref object of PlatformBitmapBase
-        image*: Image
+        image*: JQ_javax_microedition_lcdui_ImageModule.Image
 
 proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap
 proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject)
-method getImage*(this: OpenGLBitmap): Image {.discardable.}
+method getImage*(this: OpenGLBitmap): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
 method getDepth*(this: OpenGLBitmap): int32 {.base, discardable.}
 method getPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.}
 method setPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.}
@@ -38,13 +38,13 @@ proc initFieldsOpenGLBitmap(this: OpenGLBitmap) =
 proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject) =
         initPlatformBitmapBase(this)
         this.initFieldsOpenGLBitmap()
-        this.image = Image(JObject(bitmap))
+        this.image = JQ_javax_microedition_lcdui_ImageModule.Image(JObject(bitmap))
 
 proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap =
     result = OpenGLBitmap()
     initOpenGLBitmap(result, bitmap)
 
-method getImage*(this: OpenGLBitmap): Image {.discardable.} =
+method getImage*(this: OpenGLBitmap): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         return this.image
 
 method getDepth*(this: OpenGLBitmap): int32 {.base, discardable.} =

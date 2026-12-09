@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil {.discardable
 
 var SWTProcessorUtil_instanceValue: SWTProcessorUtil
 var SWTProcessorUtil_instanceSet = false
+var SWTProcessorUtil_instanceFailed = false
 proc instance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil =
     if not SWTProcessorUtil_instanceSet:
         SWTProcessorUtil_instanceSet = true
-        SWTProcessorUtil_instanceValue = newSWTProcessorUtil()
+        try:
+            SWTProcessorUtil_instanceValue = newSWTProcessorUtil()
+        except JException:
+            SWTProcessorUtil_instanceFailed = true
+            raise
+    elif SWTProcessorUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SWTProcessorUtil")
     SWTProcessorUtil_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckSWTProcessorUtil() {.used.} =
         discard SWTProcessorUtil.getInstance()
+        discard SWTProcessorUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitSWTProcessorUtil*() =
         discard SWTProcessorUtil.instance
 
 

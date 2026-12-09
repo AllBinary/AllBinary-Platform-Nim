@@ -38,10 +38,17 @@ method toString*(this: StringUtil, anyType: JObject): string {.base, discardable
 
 var StringUtil_instanceValue: StringUtil
 var StringUtil_instanceSet = false
+var StringUtil_instanceFailed = false
 proc instance*(t: typedesc[StringUtil]): StringUtil =
     if not StringUtil_instanceSet:
         StringUtil_instanceSet = true
-        StringUtil_instanceValue = newStringUtil()
+        try:
+            StringUtil_instanceValue = newStringUtil()
+        except JException:
+            StringUtil_instanceFailed = true
+            raise
+    elif StringUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StringUtil")
     StringUtil_instanceValue
 
 
@@ -92,6 +99,11 @@ method toString*(this: StringUtil, anyType: JObject): string {.base, discardable
 when defined(jStaticCheck):
     proc jStaticCheckStringUtil() {.used.} =
         discard StringUtil.getInstance()
+        discard StringUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitStringUtil*() =
         discard StringUtil.instance
 
 

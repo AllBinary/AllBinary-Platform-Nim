@@ -38,10 +38,17 @@ export TerrainEventFactoryModule
 
 var TerrainEventCircularStaticPool_instanceValue: TerrainEventCircularStaticPool
 var TerrainEventCircularStaticPool_instanceSet = false
+var TerrainEventCircularStaticPool_instanceFailed = false
 proc instance*(t: typedesc[TerrainEventCircularStaticPool]): TerrainEventCircularStaticPool =
     if not TerrainEventCircularStaticPool_instanceSet:
         TerrainEventCircularStaticPool_instanceSet = true
-        TerrainEventCircularStaticPool_instanceValue = newTerrainEventCircularStaticPool()
+        try:
+            TerrainEventCircularStaticPool_instanceValue = newTerrainEventCircularStaticPool()
+        except JException:
+            TerrainEventCircularStaticPool_instanceFailed = true
+            raise
+    elif TerrainEventCircularStaticPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TerrainEventCircularStaticPool")
     TerrainEventCircularStaticPool_instanceValue
 
 
@@ -71,6 +78,11 @@ method getNext*(this: TerrainEventCircularStaticPool, basicTerrainInfo: BasicTer
 when defined(jStaticCheck):
     proc jStaticCheckTerrainEventCircularStaticPool() {.used.} =
         discard TerrainEventCircularStaticPool.getInstance()
+        discard TerrainEventCircularStaticPool.instance
+
+
+when defined(jClinits):
+    proc jclinitTerrainEventCircularStaticPool*() =
         discard TerrainEventCircularStaticPool.instance
 
 

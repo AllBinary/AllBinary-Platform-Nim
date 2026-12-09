@@ -54,10 +54,17 @@ method hideVirtualKeyboard*(this: VirtualKeyboardAPI3) {.base.}
 
 var VirtualKeyboardAPI3_MIN_APIValue: int32
 var VirtualKeyboardAPI3_MIN_APISet = false
+var VirtualKeyboardAPI3_MIN_APIFailed = false
 proc MIN_API*(t: typedesc[VirtualKeyboardAPI3]): int32 =
     if not VirtualKeyboardAPI3_MIN_APISet:
         VirtualKeyboardAPI3_MIN_APISet = true
-        VirtualKeyboardAPI3_MIN_APIValue = 3
+        try:
+            VirtualKeyboardAPI3_MIN_APIValue = 3
+        except JException:
+            VirtualKeyboardAPI3_MIN_APIFailed = true
+            raise
+    elif VirtualKeyboardAPI3_MIN_APIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboardAPI3")
     VirtualKeyboardAPI3_MIN_APIValue
 proc `MIN_API=`*(t: typedesc[VirtualKeyboardAPI3], value: int32) =
     VirtualKeyboardAPI3_MIN_APISet = true
@@ -76,10 +83,17 @@ export HideVirtualKeyboardRunnableModule
 
 var VirtualKeyboardAPI3_MAX_APIValue: int32
 var VirtualKeyboardAPI3_MAX_APISet = false
+var VirtualKeyboardAPI3_MAX_APIFailed = false
 proc MAX_API*(t: typedesc[VirtualKeyboardAPI3]): int32 =
     if not VirtualKeyboardAPI3_MAX_APISet:
         VirtualKeyboardAPI3_MAX_APISet = true
-        VirtualKeyboardAPI3_MAX_APIValue = Integer.MAX_VALUE
+        try:
+            VirtualKeyboardAPI3_MAX_APIValue = Integer.MAX_VALUE
+        except JException:
+            VirtualKeyboardAPI3_MAX_APIFailed = true
+            raise
+    elif VirtualKeyboardAPI3_MAX_APIFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboardAPI3")
     VirtualKeyboardAPI3_MAX_APIValue
 proc `MAX_API=`*(t: typedesc[VirtualKeyboardAPI3], value: int32) =
     VirtualKeyboardAPI3_MAX_APISet = true
@@ -136,6 +150,11 @@ method hideVirtualKeyboard*(this: VirtualKeyboardAPI3) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckVirtualKeyboardAPI3() {.used.} =
+        discard VirtualKeyboardAPI3.MAX_API
+
+
+when defined(jClinits):
+    proc jclinitVirtualKeyboardAPI3*() =
         discard VirtualKeyboardAPI3.MAX_API
 
 

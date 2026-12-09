@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData {.dis
 
 var RemoteHighScoresData_SINGLETONValue: RemoteHighScoresData
 var RemoteHighScoresData_SINGLETONSet = false
+var RemoteHighScoresData_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData =
     if not RemoteHighScoresData_SINGLETONSet:
         RemoteHighScoresData_SINGLETONSet = true
-        RemoteHighScoresData_SINGLETONValue = newRemoteHighScoresData()
+        try:
+            RemoteHighScoresData_SINGLETONValue = newRemoteHighScoresData()
+        except JException:
+            RemoteHighScoresData_SINGLETONFailed = true
+            raise
+    elif RemoteHighScoresData_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RemoteHighScoresData")
     RemoteHighScoresData_SINGLETONValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData {.dis
 when defined(jStaticCheck):
     proc jStaticCheckRemoteHighScoresData() {.used.} =
         discard RemoteHighScoresData.getInstance()
+        discard RemoteHighScoresData.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitRemoteHighScoresData*() =
         discard RemoteHighScoresData.SINGLETON
 
 

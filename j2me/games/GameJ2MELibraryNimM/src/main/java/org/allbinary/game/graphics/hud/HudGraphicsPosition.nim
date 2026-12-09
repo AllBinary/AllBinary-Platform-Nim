@@ -37,10 +37,17 @@ export PointFactoryModule
 
 var HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue: HudGraphicsPosition
 var HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet = false
+var HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONFailed = false
 proc NULL_HUD_GRAPHICS_POSITION*(t: typedesc[HudGraphicsPosition]): HudGraphicsPosition =
     if not HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet:
         HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONSet = true
-        HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue = newHudGraphicsPosition(PointFactory.getInstance().ZERO_ZERO, 9)
+        try:
+            HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue = newHudGraphicsPosition(PointFactory.getInstance().ZERO_ZERO, 9)
+        except JException:
+            HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONFailed = true
+            raise
+    elif HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HudGraphicsPosition")
     HudGraphicsPosition_NULL_HUD_GRAPHICS_POSITIONValue
 
 
@@ -73,6 +80,11 @@ method setPoint*(this: HudGraphicsPosition, point: GPoint) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckHudGraphicsPosition() {.used.} =
+        discard HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION
+
+
+when defined(jClinits):
+    proc jclinitHudGraphicsPosition*() =
         discard HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION
 
 

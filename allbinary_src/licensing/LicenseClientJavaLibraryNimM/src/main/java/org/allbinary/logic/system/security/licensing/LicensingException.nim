@@ -28,10 +28,17 @@ proc initLicensingException*(this: LicensingException, msg: string)
 
 var LicensingException_serialVersionUIDValue: int64
 var LicensingException_serialVersionUIDSet = false
+var LicensingException_serialVersionUIDFailed = false
 proc serialVersionUID*(t: typedesc[LicensingException]): int64 =
     if not LicensingException_serialVersionUIDSet:
         LicensingException_serialVersionUIDSet = true
-        LicensingException_serialVersionUIDValue = 1'i64
+        try:
+            LicensingException_serialVersionUIDValue = 1'i64
+        except JException:
+            LicensingException_serialVersionUIDFailed = true
+            raise
+    elif LicensingException_serialVersionUIDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicensingException")
     LicensingException_serialVersionUIDValue
 
 

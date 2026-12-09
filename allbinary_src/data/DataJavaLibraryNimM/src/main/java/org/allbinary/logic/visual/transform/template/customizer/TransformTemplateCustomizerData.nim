@@ -26,10 +26,17 @@ proc initTransformTemplateCustomizerData*(this: TransformTemplateCustomizerData)
 
 var TransformTemplateCustomizerData_NAMEValue: string
 var TransformTemplateCustomizerData_NAMESet = false
+var TransformTemplateCustomizerData_NAMEFailed = false
 proc NAME*(t: typedesc[TransformTemplateCustomizerData]): string =
     if not TransformTemplateCustomizerData_NAMESet:
         TransformTemplateCustomizerData_NAMESet = true
-        TransformTemplateCustomizerData_NAMEValue = "TEMPLATE_CUSTOMIZER_NAME"
+        try:
+            TransformTemplateCustomizerData_NAMEValue = "TEMPLATE_CUSTOMIZER_NAME"
+        except JException:
+            TransformTemplateCustomizerData_NAMEFailed = true
+            raise
+    elif TransformTemplateCustomizerData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformTemplateCustomizerData")
     TransformTemplateCustomizerData_NAMEValue
 proc `NAME=`*(t: typedesc[TransformTemplateCustomizerData], value: string) =
     TransformTemplateCustomizerData_NAMESet = true

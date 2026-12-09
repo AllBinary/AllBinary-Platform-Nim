@@ -43,10 +43,17 @@ export CommonStringsModule
 
 var CapturedBufferedImagesCacheSingleton_cacheInterfaceValue: AutomaticCacheInterface
 var CapturedBufferedImagesCacheSingleton_cacheInterfaceSet = false
+var CapturedBufferedImagesCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[CapturedBufferedImagesCacheSingleton]): AutomaticCacheInterface =
     if not CapturedBufferedImagesCacheSingleton_cacheInterfaceSet:
         CapturedBufferedImagesCacheSingleton_cacheInterfaceSet = true
-        CapturedBufferedImagesCacheSingleton_cacheInterfaceValue = nil
+        try:
+            CapturedBufferedImagesCacheSingleton_cacheInterfaceValue = nil
+        except JException:
+            CapturedBufferedImagesCacheSingleton_cacheInterfaceFailed = true
+            raise
+    elif CapturedBufferedImagesCacheSingleton_cacheInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CapturedBufferedImagesCacheSingleton")
     CapturedBufferedImagesCacheSingleton_cacheInterfaceValue
 proc `cacheInterface=`*(t: typedesc[CapturedBufferedImagesCacheSingleton], value: AutomaticCacheInterface) =
     CapturedBufferedImagesCacheSingleton_cacheInterfaceSet = true
@@ -82,12 +89,18 @@ proc staticInitializerCapturedBufferedImagesCacheSingleton() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerCapturedBufferedImagesCacheSingleton()
+jStaticBlock("CapturedBufferedImagesCacheSingleton"):
+    staticInitializerCapturedBufferedImagesCacheSingleton()
 
 
 when defined(jStaticCheck):
     proc jStaticCheckCapturedBufferedImagesCacheSingleton() {.used.} =
         discard CapturedBufferedImagesCacheSingleton.getInstance()
+        discard CapturedBufferedImagesCacheSingleton.cacheInterface
+
+
+when defined(jClinits):
+    proc jclinitCapturedBufferedImagesCacheSingleton*() =
         discard CapturedBufferedImagesCacheSingleton.cacheInterface
 
 

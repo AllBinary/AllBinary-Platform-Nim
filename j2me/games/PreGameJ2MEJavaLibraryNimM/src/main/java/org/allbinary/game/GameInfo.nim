@@ -62,10 +62,17 @@ method toString*(this: GameInfo): string {.discardable.}
 
 var GameInfo_LEVEL_NAMEValue: string
 var GameInfo_LEVEL_NAMESet = false
+var GameInfo_LEVEL_NAMEFailed = false
 proc LEVEL_NAME*(t: typedesc[GameInfo]): string =
     if not GameInfo_LEVEL_NAMESet:
         GameInfo_LEVEL_NAMESet = true
-        GameInfo_LEVEL_NAMEValue = "LEVEL"
+        try:
+            GameInfo_LEVEL_NAMEValue = "LEVEL"
+        except JException:
+            GameInfo_LEVEL_NAMEFailed = true
+            raise
+    elif GameInfo_LEVEL_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInfo")
     GameInfo_LEVEL_NAMEValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -85,10 +92,17 @@ export PlayerTypesFactoryModule
 
 var GameInfo_NONEValue: GameInfo
 var GameInfo_NONESet = false
+var GameInfo_NONEFailed = false
 proc NONE*(t: typedesc[GameInfo]): GameInfo =
     if not GameInfo_NONESet:
         GameInfo_NONESet = true
-        GameInfo_NONEValue = newGameInfo(GameTypeFactory.getInstance().NONE, GameMode.NONE, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, -1, -1)
+        try:
+            GameInfo_NONEValue = newGameInfo(GameTypeFactory.getInstance().NONE, GameMode.NONE, PlayerTypesFactory.getInstance().PLAYER_TYPE_ONE, -1, -1)
+        except JException:
+            GameInfo_NONEFailed = true
+            raise
+    elif GameInfo_NONEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInfo")
     GameInfo_NONEValue
 
 
@@ -190,6 +204,11 @@ method toString*(this: GameInfo): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameInfo() {.used.} =
+        discard GameInfo.NONE
+
+
+when defined(jClinits):
+    proc jclinitGameInfo*() =
         discard GameInfo.NONE
 
 

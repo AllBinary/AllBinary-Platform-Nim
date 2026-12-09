@@ -50,10 +50,17 @@ export Graphics2DModule
 
 var ImageUnifierUtil_instanceValue: ImageUnifierUtil
 var ImageUnifierUtil_instanceSet = false
+var ImageUnifierUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageUnifierUtil]): ImageUnifierUtil =
     if not ImageUnifierUtil_instanceSet:
         ImageUnifierUtil_instanceSet = true
-        ImageUnifierUtil_instanceValue = newImageUnifierUtil()
+        try:
+            ImageUnifierUtil_instanceValue = newImageUnifierUtil()
+        except JException:
+            ImageUnifierUtil_instanceFailed = true
+            raise
+    elif ImageUnifierUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageUnifierUtil")
     ImageUnifierUtil_instanceValue
 
 
@@ -104,6 +111,11 @@ method getImage*(this: ImageUnifierUtil, bufferedImageArray: JArray[BufferedImag
 when defined(jStaticCheck):
     proc jStaticCheckImageUnifierUtil() {.used.} =
         discard ImageUnifierUtil.getInstance()
+        discard ImageUnifierUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageUnifierUtil*() =
         discard ImageUnifierUtil.instance
 
 

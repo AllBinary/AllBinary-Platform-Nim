@@ -39,10 +39,17 @@ export CommonStringsModule
 
 var PATH_GLOBALS_instanceValue: PATH_GLOBALS
 var PATH_GLOBALS_instanceSet = false
+var PATH_GLOBALS_instanceFailed = false
 proc instance*(t: typedesc[PATH_GLOBALS]): PATH_GLOBALS =
     if not PATH_GLOBALS_instanceSet:
         PATH_GLOBALS_instanceSet = true
-        PATH_GLOBALS_instanceValue = newPATH_GLOBALS()
+        try:
+            PATH_GLOBALS_instanceValue = newPATH_GLOBALS()
+        except JException:
+            PATH_GLOBALS_instanceFailed = true
+            raise
+    elif PATH_GLOBALS_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PATH_GLOBALS")
     PATH_GLOBALS_instanceValue
 
 
@@ -93,6 +100,11 @@ proc newPATH_GLOBALS*(): PATH_GLOBALS =
 when defined(jStaticCheck):
     proc jStaticCheckPATH_GLOBALS() {.used.} =
         discard PATH_GLOBALS.getInstance()
+        discard PATH_GLOBALS.instance
+
+
+when defined(jClinits):
+    proc jclinitPATH_GLOBALS*() =
         discard PATH_GLOBALS.instance
 
 

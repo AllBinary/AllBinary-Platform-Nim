@@ -31,10 +31,17 @@ proc getCenterPoint*(t: typedesc[PointHelper], rectangle: Rectangle): Point {.di
 
 var PointHelper_twoValue: float64
 var PointHelper_twoSet = false
+var PointHelper_twoFailed = false
 proc two*(t: typedesc[PointHelper]): float64 =
     if not PointHelper_twoSet:
         PointHelper_twoSet = true
-        PointHelper_twoValue = 2.0
+        try:
+            PointHelper_twoValue = 2.0
+        except JException:
+            PointHelper_twoFailed = true
+            raise
+    elif PointHelper_twoFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PointHelper")
     PointHelper_twoValue
 
 import org/allbinary/input/automation/PointFactory as PointFactoryModule

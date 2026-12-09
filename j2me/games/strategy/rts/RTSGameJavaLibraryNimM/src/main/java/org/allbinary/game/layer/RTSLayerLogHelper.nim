@@ -55,10 +55,17 @@ method notOnPath*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathF
 
 var RTSLayerLogHelper_instanceValue: RTSLayerLogHelper
 var RTSLayerLogHelper_instanceSet = false
+var RTSLayerLogHelper_instanceFailed = false
 proc instance*(t: typedesc[RTSLayerLogHelper]): RTSLayerLogHelper =
     if not RTSLayerLogHelper_instanceSet:
         RTSLayerLogHelper_instanceSet = true
-        RTSLayerLogHelper_instanceValue = newRTSLayerLogHelper()
+        try:
+            RTSLayerLogHelper_instanceValue = newRTSLayerLogHelper()
+        except JException:
+            RTSLayerLogHelper_instanceFailed = true
+            raise
+    elif RTSLayerLogHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayerLogHelper")
     RTSLayerLogHelper_instanceValue
 
 
@@ -123,6 +130,11 @@ method notOnPath*(this: RTSLayerLogHelper, associatedAdvancedRTSGameLayer: PathF
 when defined(jStaticCheck):
     proc jStaticCheckRTSLayerLogHelper() {.used.} =
         discard RTSLayerLogHelper.getInstance()
+        discard RTSLayerLogHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitRTSLayerLogHelper*() =
         discard RTSLayerLogHelper.instance
 
 

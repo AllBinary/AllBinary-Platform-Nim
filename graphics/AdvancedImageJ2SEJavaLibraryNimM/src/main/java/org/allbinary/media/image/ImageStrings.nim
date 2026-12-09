@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[ImageStrings]): ImageStrings {.discardable.}
 
 var ImageStrings_instanceValue: ImageStrings
 var ImageStrings_instanceSet = false
+var ImageStrings_instanceFailed = false
 proc instance*(t: typedesc[ImageStrings]): ImageStrings =
     if not ImageStrings_instanceSet:
         ImageStrings_instanceSet = true
-        ImageStrings_instanceValue = newImageStrings()
+        try:
+            ImageStrings_instanceValue = newImageStrings()
+        except JException:
+            ImageStrings_instanceFailed = true
+            raise
+    elif ImageStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageStrings")
     ImageStrings_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[ImageStrings]): ImageStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageStrings() {.used.} =
         discard ImageStrings.getInstance()
+        discard ImageStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitImageStrings*() =
         discard ImageStrings.instance
 
 

@@ -43,10 +43,17 @@ export BasicArrayListDModule
 
 var GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue: GameKeyCompleteMotionGestureInputEventFactory
 var GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet = false
+var GameKeyCompleteMotionGestureInputEventFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[GameKeyCompleteMotionGestureInputEventFactory]): GameKeyCompleteMotionGestureInputEventFactory =
     if not GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet:
         GameKeyCompleteMotionGestureInputEventFactory_SINGLETONSet = true
-        GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue = newGameKeyCompleteMotionGestureInputEventFactory()
+        try:
+            GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue = newGameKeyCompleteMotionGestureInputEventFactory()
+        except JException:
+            GameKeyCompleteMotionGestureInputEventFactory_SINGLETONFailed = true
+            raise
+    elif GameKeyCompleteMotionGestureInputEventFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKeyCompleteMotionGestureInputEventFactory")
     GameKeyCompleteMotionGestureInputEventFactory_SINGLETONValue
 
 
@@ -81,6 +88,11 @@ method updateAll*(this: GameKeyCompleteMotionGestureInputEventFactory) {.base.} 
 when defined(jStaticCheck):
     proc jStaticCheckGameKeyCompleteMotionGestureInputEventFactory() {.used.} =
         discard GameKeyCompleteMotionGestureInputEventFactory.getInstance()
+        discard GameKeyCompleteMotionGestureInputEventFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitGameKeyCompleteMotionGestureInputEventFactory*() =
         discard GameKeyCompleteMotionGestureInputEventFactory.SINGLETON
 
 

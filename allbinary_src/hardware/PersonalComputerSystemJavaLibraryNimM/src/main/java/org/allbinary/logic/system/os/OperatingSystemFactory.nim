@@ -65,10 +65,17 @@ export SystemPropertiesModule
 
 var OperatingSystemFactory_instanceValue: OperatingSystemFactory
 var OperatingSystemFactory_instanceSet = false
+var OperatingSystemFactory_instanceFailed = false
 proc instance*(t: typedesc[OperatingSystemFactory]): OperatingSystemFactory =
     if not OperatingSystemFactory_instanceSet:
         OperatingSystemFactory_instanceSet = true
-        OperatingSystemFactory_instanceValue = newOperatingSystemFactory()
+        try:
+            OperatingSystemFactory_instanceValue = newOperatingSystemFactory()
+        except JException:
+            OperatingSystemFactory_instanceFailed = true
+            raise
+    elif OperatingSystemFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OperatingSystemFactory")
     OperatingSystemFactory_instanceValue
 
 
@@ -131,6 +138,11 @@ method getOperatingSystemInstance*(this: OperatingSystemFactory): GenericOperati
 when defined(jStaticCheck):
     proc jStaticCheckOperatingSystemFactory() {.used.} =
         discard OperatingSystemFactory.getInstance()
+        discard OperatingSystemFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOperatingSystemFactory*() =
         discard OperatingSystemFactory.instance
 
 

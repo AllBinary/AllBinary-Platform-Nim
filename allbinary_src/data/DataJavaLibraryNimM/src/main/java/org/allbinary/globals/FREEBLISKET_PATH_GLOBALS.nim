@@ -46,10 +46,17 @@ export PATH_GLOBALSModule
 
 var FREEBLISKET_PATH_GLOBALS_instanceValue: FREEBLISKET_PATH_GLOBALS
 var FREEBLISKET_PATH_GLOBALS_instanceSet = false
+var FREEBLISKET_PATH_GLOBALS_instanceFailed = false
 proc instance*(t: typedesc[FREEBLISKET_PATH_GLOBALS]): FREEBLISKET_PATH_GLOBALS =
     if not FREEBLISKET_PATH_GLOBALS_instanceSet:
         FREEBLISKET_PATH_GLOBALS_instanceSet = true
-        FREEBLISKET_PATH_GLOBALS_instanceValue = newFREEBLISKET_PATH_GLOBALS()
+        try:
+            FREEBLISKET_PATH_GLOBALS_instanceValue = newFREEBLISKET_PATH_GLOBALS()
+        except JException:
+            FREEBLISKET_PATH_GLOBALS_instanceFailed = true
+            raise
+    elif FREEBLISKET_PATH_GLOBALS_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FREEBLISKET_PATH_GLOBALS")
     FREEBLISKET_PATH_GLOBALS_instanceValue
 
 
@@ -107,6 +114,11 @@ proc newFREEBLISKET_PATH_GLOBALS*(): FREEBLISKET_PATH_GLOBALS =
 when defined(jStaticCheck):
     proc jStaticCheckFREEBLISKET_PATH_GLOBALS() {.used.} =
         discard FREEBLISKET_PATH_GLOBALS.getInstance()
+        discard FREEBLISKET_PATH_GLOBALS.instance
+
+
+when defined(jClinits):
+    proc jclinitFREEBLISKET_PATH_GLOBALS*() =
         discard FREEBLISKET_PATH_GLOBALS.instance
 
 

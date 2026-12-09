@@ -36,10 +36,17 @@ export StringMakerModule
 
 var BufferedImageInfoFactory_hashMapValue: HashMap
 var BufferedImageInfoFactory_hashMapSet = false
+var BufferedImageInfoFactory_hashMapFailed = false
 proc hashMap*(t: typedesc[BufferedImageInfoFactory]): HashMap =
     if not BufferedImageInfoFactory_hashMapSet:
         BufferedImageInfoFactory_hashMapSet = true
-        BufferedImageInfoFactory_hashMapValue = StdUtil.getInstance().createHashMap()
+        try:
+            BufferedImageInfoFactory_hashMapValue = StdUtil.getInstance().createHashMap()
+        except JException:
+            BufferedImageInfoFactory_hashMapFailed = true
+            raise
+    elif BufferedImageInfoFactory_hashMapFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BufferedImageInfoFactory")
     BufferedImageInfoFactory_hashMapValue
 proc `hashMap=`*(t: typedesc[BufferedImageInfoFactory], value: HashMap) =
     BufferedImageInfoFactory_hashMapSet = true
@@ -69,6 +76,11 @@ proc getInstance*(t: typedesc[BufferedImageInfoFactory], width: int32, height: i
 when defined(jStaticCheck):
     proc jStaticCheckBufferedImageInfoFactory() {.used.} =
         discard BufferedImageInfoFactory.getInstance(default(int32), default(int32), default(int32))
+        discard BufferedImageInfoFactory.hashMap
+
+
+when defined(jClinits):
+    proc jclinitBufferedImageInfoFactory*() =
         discard BufferedImageInfoFactory.hashMap
 
 

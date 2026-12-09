@@ -46,10 +46,17 @@ export NullRotationAnimation2Module
 
 var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue: NullRotationAnimationFactory
 var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet = false
+var NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticFailed = false
 proc NULL_ROTATION_ANIMATION_FACTORYStatic*(t: typedesc[NullRotationAnimationFactory]): NullRotationAnimationFactory =
     if not NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet:
         NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet = true
-        NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue = newNullRotationAnimationFactory()
+        try:
+            NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue = newNullRotationAnimationFactory()
+        except JException:
+            NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticFailed = true
+            raise
+    elif NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRotationAnimationFactory")
     NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticValue
 proc `NULL_ROTATION_ANIMATION_FACTORYStatic=`*(t: typedesc[NullRotationAnimationFactory], value: NullRotationAnimationFactory) =
     NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORYStaticSet = true
@@ -85,6 +92,11 @@ method setInitialScale*(this: NullRotationAnimationFactory, scaleProperties: Sca
 when defined(jStaticCheck):
     proc jStaticCheckNullRotationAnimationFactory() {.used.} =
         discard NullRotationAnimationFactory.getFactoryInstance()
+        discard NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORYStatic
+
+
+when defined(jClinits):
+    proc jclinitNullRotationAnimationFactory*() =
         discard NullRotationAnimationFactory.NULL_ROTATION_ANIMATION_FACTORYStatic
 
 

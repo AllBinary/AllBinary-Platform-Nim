@@ -36,10 +36,17 @@ export RaceTrackGeographicMapCellTypeModule
 
 var EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue: EmptyRaceRaceTrackGeographicMapCellTypeFactory
 var EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet = false
+var EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[EmptyRaceRaceTrackGeographicMapCellTypeFactory]): EmptyRaceRaceTrackGeographicMapCellTypeFactory =
     if not EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet:
         EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCSet = true
-        EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+        try:
+            EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue = newEmptyRaceRaceTrackGeographicMapCellTypeFactory()
+        except JException:
+            EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCFailed = true
+            raise
+    elif EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmptyRaceRaceTrackGeographicMapCellTypeFactory")
     EmptyRaceRaceTrackGeographicMapCellTypeFactory_instanceCValue
 
 
@@ -60,6 +67,11 @@ proc newEmptyRaceRaceTrackGeographicMapCellTypeFactory*(): EmptyRaceRaceTrackGeo
 when defined(jStaticCheck):
     proc jStaticCheckEmptyRaceRaceTrackGeographicMapCellTypeFactory() {.used.} =
         discard EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance()
+        discard EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitEmptyRaceRaceTrackGeographicMapCellTypeFactory*() =
         discard EmptyRaceRaceTrackGeographicMapCellTypeFactory.instanceC
 
 

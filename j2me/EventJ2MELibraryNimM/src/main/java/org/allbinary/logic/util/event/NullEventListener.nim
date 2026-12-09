@@ -31,10 +31,17 @@ method onEvent*(this: NullEventListener, eventObject: AllBinaryEventObject)
 
 var NullEventListener_NULL_EVENT_LISTENERStaticValue: NullEventListener
 var NullEventListener_NULL_EVENT_LISTENERStaticSet = false
+var NullEventListener_NULL_EVENT_LISTENERStaticFailed = false
 proc NULL_EVENT_LISTENERStatic*(t: typedesc[NullEventListener]): NullEventListener =
     if not NullEventListener_NULL_EVENT_LISTENERStaticSet:
         NullEventListener_NULL_EVENT_LISTENERStaticSet = true
-        NullEventListener_NULL_EVENT_LISTENERStaticValue = newNullEventListener()
+        try:
+            NullEventListener_NULL_EVENT_LISTENERStaticValue = newNullEventListener()
+        except JException:
+            NullEventListener_NULL_EVENT_LISTENERStaticFailed = true
+            raise
+    elif NullEventListener_NULL_EVENT_LISTENERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullEventListener")
     NullEventListener_NULL_EVENT_LISTENERStaticValue
 
 
@@ -50,6 +57,11 @@ method onEvent*(this: NullEventListener, eventObject: AllBinaryEventObject) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullEventListener() {.used.} =
+        discard NullEventListener.NULL_EVENT_LISTENERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullEventListener*() =
         discard NullEventListener.NULL_EVENT_LISTENERStatic
 
 

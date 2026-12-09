@@ -33,10 +33,17 @@ export LimitCommandsVisitorModule
 
 var GameLimitedCommandTextItemArrayFactory_instanceValue: GameLimitedCommandTextItemArrayFactory
 var GameLimitedCommandTextItemArrayFactory_instanceSet = false
+var GameLimitedCommandTextItemArrayFactory_instanceFailed = false
 proc instance*(t: typedesc[GameLimitedCommandTextItemArrayFactory]): GameLimitedCommandTextItemArrayFactory =
     if not GameLimitedCommandTextItemArrayFactory_instanceSet:
         GameLimitedCommandTextItemArrayFactory_instanceSet = true
-        GameLimitedCommandTextItemArrayFactory_instanceValue = newGameLimitedCommandTextItemArrayFactory()
+        try:
+            GameLimitedCommandTextItemArrayFactory_instanceValue = newGameLimitedCommandTextItemArrayFactory()
+        except JException:
+            GameLimitedCommandTextItemArrayFactory_instanceFailed = true
+            raise
+    elif GameLimitedCommandTextItemArrayFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameLimitedCommandTextItemArrayFactory")
     GameLimitedCommandTextItemArrayFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method getCommandTextItemArrayFactory*(this: GameLimitedCommandTextItemArrayFact
 when defined(jStaticCheck):
     proc jStaticCheckGameLimitedCommandTextItemArrayFactory() {.used.} =
         discard GameLimitedCommandTextItemArrayFactory.getInstance()
+        discard GameLimitedCommandTextItemArrayFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameLimitedCommandTextItemArrayFactory*() =
         discard GameLimitedCommandTextItemArrayFactory.instance
 
 

@@ -43,10 +43,17 @@ export UserRoleFactoryModule
 
 var UserRoleB_roleVectorValue: BasicArrayList
 var UserRoleB_roleVectorSet = false
+var UserRoleB_roleVectorFailed = false
 proc roleVector*(t: typedesc[UserRoleB]): BasicArrayList =
     if not UserRoleB_roleVectorSet:
         UserRoleB_roleVectorSet = true
-        UserRoleB_roleVectorValue = newBasicArrayListD()
+        try:
+            UserRoleB_roleVectorValue = newBasicArrayListD()
+        except JException:
+            UserRoleB_roleVectorFailed = true
+            raise
+    elif UserRoleB_roleVectorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserRoleB")
     UserRoleB_roleVectorValue
 proc `roleVector=`*(t: typedesc[UserRoleB], value: BasicArrayList) =
     UserRoleB_roleVectorSet = true
@@ -83,6 +90,11 @@ when defined(jStaticCheck):
     proc jStaticCheckUserRoleB() {.used.} =
         discard UserRoleB.getRole(default(string))
         discard UserRoleB.getAll()
+        discard UserRoleB.roleVector
+
+
+when defined(jClinits):
+    proc jclinitUserRoleB*() =
         discard UserRoleB.roleVector
 
 

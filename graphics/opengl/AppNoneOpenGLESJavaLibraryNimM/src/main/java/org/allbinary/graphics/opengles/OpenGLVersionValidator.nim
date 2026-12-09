@@ -33,10 +33,17 @@ method setShaderComposite*(this: OpenGLVersionValidator, shaderComposite: Shader
 
 var OpenGLVersionValidator_instanceValue: OpenGLVersionValidator
 var OpenGLVersionValidator_instanceSet = false
+var OpenGLVersionValidator_instanceFailed = false
 proc instance*(t: typedesc[OpenGLVersionValidator]): OpenGLVersionValidator =
     if not OpenGLVersionValidator_instanceSet:
         OpenGLVersionValidator_instanceSet = true
-        OpenGLVersionValidator_instanceValue = newOpenGLVersionValidator()
+        try:
+            OpenGLVersionValidator_instanceValue = newOpenGLVersionValidator()
+        except JException:
+            OpenGLVersionValidator_instanceFailed = true
+            raise
+    elif OpenGLVersionValidator_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLVersionValidator")
     OpenGLVersionValidator_instanceValue
 
 
@@ -67,6 +74,11 @@ method setShaderComposite*(this: OpenGLVersionValidator, shaderComposite: Shader
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLVersionValidator() {.used.} =
         discard OpenGLVersionValidator.getInstance()
+        discard OpenGLVersionValidator.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLVersionValidator*() =
         discard OpenGLVersionValidator.instance
 
 

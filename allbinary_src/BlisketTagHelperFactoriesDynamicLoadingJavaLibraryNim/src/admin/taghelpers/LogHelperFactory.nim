@@ -31,18 +31,32 @@ method getInstance*(this: LogHelperFactory, hashMap: HashMap, pageContext: PageC
 
 var LogHelperFactory_CLASSNAMEValue: string
 var LogHelperFactory_CLASSNAMESet = false
+var LogHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[LogHelperFactory]): string =
     if not LogHelperFactory_CLASSNAMESet:
         LogHelperFactory_CLASSNAMESet = true
-        LogHelperFactory_CLASSNAMEValue = "admin.taghelpers.LogHelper"
+        try:
+            LogHelperFactory_CLASSNAMEValue = "admin.taghelpers.LogHelper"
+        except JException:
+            LogHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif LogHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogHelperFactory")
     LogHelperFactory_CLASSNAMEValue
 
 var LogHelperFactory_FACTORYNAMEValue: string
 var LogHelperFactory_FACTORYNAMESet = false
+var LogHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[LogHelperFactory]): string =
     if not LogHelperFactory_FACTORYNAMESet:
         LogHelperFactory_FACTORYNAMESet = true
-        LogHelperFactory_FACTORYNAMEValue = "LogelperFactory"
+        try:
+            LogHelperFactory_FACTORYNAMEValue = "LogelperFactory"
+        except JException:
+            LogHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif LogHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogHelperFactory")
     LogHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

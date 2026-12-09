@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[MotionGestureConfigurationFactory]): MotionGesture
 
 var MotionGestureConfigurationFactory_configValue: MotionGestureConfiguration
 var MotionGestureConfigurationFactory_configSet = false
+var MotionGestureConfigurationFactory_configFailed = false
 proc config*(t: typedesc[MotionGestureConfigurationFactory]): MotionGestureConfiguration =
     if not MotionGestureConfigurationFactory_configSet:
         MotionGestureConfigurationFactory_configSet = true
-        MotionGestureConfigurationFactory_configValue = newMotionGestureConfiguration()
+        try:
+            MotionGestureConfigurationFactory_configValue = newMotionGestureConfiguration()
+        except JException:
+            MotionGestureConfigurationFactory_configFailed = true
+            raise
+    elif MotionGestureConfigurationFactory_configFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MotionGestureConfigurationFactory")
     MotionGestureConfigurationFactory_configValue
 proc `config=`*(t: typedesc[MotionGestureConfigurationFactory], value: MotionGestureConfiguration) =
     MotionGestureConfigurationFactory_configSet = true
@@ -54,6 +61,11 @@ proc getInstance*(t: typedesc[MotionGestureConfigurationFactory]): MotionGesture
 when defined(jStaticCheck):
     proc jStaticCheckMotionGestureConfigurationFactory() {.used.} =
         discard MotionGestureConfigurationFactory.getInstance()
+        discard MotionGestureConfigurationFactory.config
+
+
+when defined(jClinits):
+    proc jclinitMotionGestureConfigurationFactory*() =
         discard MotionGestureConfigurationFactory.config
 
 

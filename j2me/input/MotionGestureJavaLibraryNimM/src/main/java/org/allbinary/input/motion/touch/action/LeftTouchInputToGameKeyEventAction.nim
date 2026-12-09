@@ -36,10 +36,17 @@ export NullUtilModule
 
 var LeftTouchInputToGameKeyEventAction_instanceValue: JObject
 var LeftTouchInputToGameKeyEventAction_instanceSet = false
+var LeftTouchInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[LeftTouchInputToGameKeyEventAction]): JObject =
     if not LeftTouchInputToGameKeyEventAction_instanceSet:
         LeftTouchInputToGameKeyEventAction_instanceSet = true
-        LeftTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            LeftTouchInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            LeftTouchInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif LeftTouchInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LeftTouchInputToGameKeyEventAction")
     LeftTouchInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[LeftTouchInputToGameKeyEventAction], value: JObject) =
     LeftTouchInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newLeftTouchInputToGameKeyEventAction*(): LeftTouchInputToGameKeyEventActio
 when defined(jStaticCheck):
     proc jStaticCheckLeftTouchInputToGameKeyEventAction() {.used.} =
         discard LeftTouchInputToGameKeyEventAction.getInstance()
+        discard LeftTouchInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitLeftTouchInputToGameKeyEventAction*() =
         discard LeftTouchInputToGameKeyEventAction.instance
 
 

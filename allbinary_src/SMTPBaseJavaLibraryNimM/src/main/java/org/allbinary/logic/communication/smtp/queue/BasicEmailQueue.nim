@@ -48,18 +48,32 @@ export LogConfigTypesModule
 
 var BasicEmailQueue_instanceValue: BasicEmailQueue
 var BasicEmailQueue_instanceSet = false
+var BasicEmailQueue_instanceFailed = false
 proc instance*(t: typedesc[BasicEmailQueue]): BasicEmailQueue =
     if not BasicEmailQueue_instanceSet:
         BasicEmailQueue_instanceSet = true
-        BasicEmailQueue_instanceValue = newBasicEmailQueue()
+        try:
+            BasicEmailQueue_instanceValue = newBasicEmailQueue()
+        except JException:
+            BasicEmailQueue_instanceFailed = true
+            raise
+    elif BasicEmailQueue_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicEmailQueue")
     BasicEmailQueue_instanceValue
 
 var BasicEmailQueue_basicEmailQueueValue: BasicEmailQueue
 var BasicEmailQueue_basicEmailQueueSet = false
+var BasicEmailQueue_basicEmailQueueFailed = false
 proc basicEmailQueue*(t: typedesc[BasicEmailQueue]): BasicEmailQueue =
     if not BasicEmailQueue_basicEmailQueueSet:
         BasicEmailQueue_basicEmailQueueSet = true
-        BasicEmailQueue_basicEmailQueueValue = nil
+        try:
+            BasicEmailQueue_basicEmailQueueValue = nil
+        except JException:
+            BasicEmailQueue_basicEmailQueueFailed = true
+            raise
+    elif BasicEmailQueue_basicEmailQueueFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicEmailQueue")
     BasicEmailQueue_basicEmailQueueValue
 proc `basicEmailQueue=`*(t: typedesc[BasicEmailQueue], value: BasicEmailQueue) =
     BasicEmailQueue_basicEmailQueueSet = true
@@ -129,6 +143,12 @@ method send*(this: BasicEmailQueue, emailInterface: EmailInterface): bool {.base
 when defined(jStaticCheck):
     proc jStaticCheckBasicEmailQueue() {.used.} =
         discard BasicEmailQueue.getInstance()
+        discard BasicEmailQueue.instance
+        discard BasicEmailQueue.basicEmailQueue
+
+
+when defined(jClinits):
+    proc jclinitBasicEmailQueue*() =
         discard BasicEmailQueue.instance
         discard BasicEmailQueue.basicEmailQueue
 

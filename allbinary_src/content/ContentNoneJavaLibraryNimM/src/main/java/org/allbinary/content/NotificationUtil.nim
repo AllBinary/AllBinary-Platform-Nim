@@ -30,10 +30,17 @@ method notify*(this: NotificationUtil, command: Command, resource: string, messa
 
 var NotificationUtil_SINGLETONValue: NotificationUtil
 var NotificationUtil_SINGLETONSet = false
+var NotificationUtil_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NotificationUtil]): NotificationUtil =
     if not NotificationUtil_SINGLETONSet:
         NotificationUtil_SINGLETONSet = true
-        NotificationUtil_SINGLETONValue = newNotificationUtil()
+        try:
+            NotificationUtil_SINGLETONValue = newNotificationUtil()
+        except JException:
+            NotificationUtil_SINGLETONFailed = true
+            raise
+    elif NotificationUtil_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NotificationUtil")
     NotificationUtil_SINGLETONValue
 
 
@@ -53,6 +60,11 @@ method notify*(this: NotificationUtil, command: Command, resource: string, messa
 when defined(jStaticCheck):
     proc jStaticCheckNotificationUtil() {.used.} =
         discard NotificationUtil.getInstance()
+        discard NotificationUtil.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNotificationUtil*() =
         discard NotificationUtil.SINGLETON
 
 

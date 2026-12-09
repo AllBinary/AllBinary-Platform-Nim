@@ -40,10 +40,17 @@ method setCommandListener*(this: NullAllBinaryGameCanvas, l: CommandListener)
 
 var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue: NullAllBinaryGameCanvas
 var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticSet = false
+var NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticFailed = false
 proc NULL_ALLBINARY_GAME_CANVASStatic*(t: typedesc[NullAllBinaryGameCanvas]): NullAllBinaryGameCanvas =
     if not NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticSet:
         NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticSet = true
-        NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue = newNullAllBinaryGameCanvas()
+        try:
+            NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue = newNullAllBinaryGameCanvas()
+        except JException:
+            NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticFailed = true
+            raise
+    elif NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullAllBinaryGameCanvas")
     NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVASStaticValue
 
 
@@ -74,6 +81,11 @@ method setCommandListener*(this: NullAllBinaryGameCanvas, l: CommandListener) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullAllBinaryGameCanvas() {.used.} =
+        discard NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVASStatic
+
+
+when defined(jClinits):
+    proc jclinitNullAllBinaryGameCanvas*() =
         discard NullAllBinaryGameCanvas.NULL_ALLBINARY_GAME_CANVASStatic
 
 

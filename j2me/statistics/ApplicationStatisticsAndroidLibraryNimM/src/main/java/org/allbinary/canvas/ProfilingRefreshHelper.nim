@@ -45,10 +45,17 @@ export StringMakerModule
 
 var ProfilingRefreshHelper_instanceValue: ProfilingRefreshHelper
 var ProfilingRefreshHelper_instanceSet = false
+var ProfilingRefreshHelper_instanceFailed = false
 proc instance*(t: typedesc[ProfilingRefreshHelper]): ProfilingRefreshHelper =
     if not ProfilingRefreshHelper_instanceSet:
         ProfilingRefreshHelper_instanceSet = true
-        ProfilingRefreshHelper_instanceValue = newProfilingRefreshHelper()
+        try:
+            ProfilingRefreshHelper_instanceValue = newProfilingRefreshHelper()
+        except JException:
+            ProfilingRefreshHelper_instanceFailed = true
+            raise
+    elif ProfilingRefreshHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ProfilingRefreshHelper")
     ProfilingRefreshHelper_instanceValue
 
 
@@ -95,6 +102,11 @@ method toString*(this: ProfilingRefreshHelper): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckProfilingRefreshHelper() {.used.} =
         discard ProfilingRefreshHelper.getInstance()
+        discard ProfilingRefreshHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitProfilingRefreshHelper*() =
         discard ProfilingRefreshHelper.instance
 
 

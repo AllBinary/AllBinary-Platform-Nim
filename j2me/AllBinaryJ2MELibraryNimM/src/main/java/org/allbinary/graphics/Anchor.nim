@@ -28,10 +28,17 @@ export GraphicsModule
 
 var Anchor_TOP_LEFTValue: int32
 var Anchor_TOP_LEFTSet = false
+var Anchor_TOP_LEFTFailed = false
 proc TOP_LEFT*(t: typedesc[Anchor]): int32 =
     if not Anchor_TOP_LEFTSet:
         Anchor_TOP_LEFTSet = true
-        Anchor_TOP_LEFTValue = Graphics.TOP and Graphics.LEFT
+        try:
+            Anchor_TOP_LEFTValue = Graphics.TOP and Graphics.LEFT
+        except JException:
+            Anchor_TOP_LEFTFailed = true
+            raise
+    elif Anchor_TOP_LEFTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Anchor")
     Anchor_TOP_LEFTValue
 proc `TOP_LEFT=`*(t: typedesc[Anchor], value: int32) =
     Anchor_TOP_LEFTSet = true
@@ -47,6 +54,11 @@ proc newAnchor*(): Anchor =
 
 when defined(jStaticCheck):
     proc jStaticCheckAnchor() {.used.} =
+        discard Anchor.TOP_LEFT
+
+
+when defined(jClinits):
+    proc jclinitAnchor*() =
         discard Anchor.TOP_LEFT
 
 

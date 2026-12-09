@@ -52,10 +52,17 @@ export StringUtilModule
 
 var CompositeShaderUpdater_instanceCValue: CompositeShaderUpdater
 var CompositeShaderUpdater_instanceCSet = false
+var CompositeShaderUpdater_instanceCFailed = false
 proc instanceC*(t: typedesc[CompositeShaderUpdater]): CompositeShaderUpdater =
     if not CompositeShaderUpdater_instanceCSet:
         CompositeShaderUpdater_instanceCSet = true
-        CompositeShaderUpdater_instanceCValue = newCompositeShaderUpdater(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
+        try:
+            CompositeShaderUpdater_instanceCValue = newCompositeShaderUpdater(StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), StringUtil.getInstance().getArrayInstance(), NullUtil.getInstance().NULL_INT_ARRAY)
+        except JException:
+            CompositeShaderUpdater_instanceCFailed = true
+            raise
+    elif CompositeShaderUpdater_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CompositeShaderUpdater")
     CompositeShaderUpdater_instanceCValue
 
 
@@ -97,6 +104,11 @@ method onSurfaceDestroyed*(this: CompositeShaderUpdater, gl: GL10) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckCompositeShaderUpdater() {.used.} =
         discard CompositeShaderUpdater.getInstance()
+        discard CompositeShaderUpdater.instanceC
+
+
+when defined(jClinits):
+    proc jclinitCompositeShaderUpdater*() =
         discard CompositeShaderUpdater.instanceC
 
 

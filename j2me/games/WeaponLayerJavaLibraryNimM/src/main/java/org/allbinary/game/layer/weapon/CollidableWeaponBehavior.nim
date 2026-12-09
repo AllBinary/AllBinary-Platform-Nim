@@ -58,10 +58,17 @@ export NullUtilModule
 
 var CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORValue: JObject
 var CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORSet = false
+var CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORFailed = false
 proc NULL_COLLIDABLE_WEAPON_BEHAVIOR*(t: typedesc[CollidableWeaponBehavior]): JObject =
     if not CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORSet:
         CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORSet = true
-        CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORFailed = true
+            raise
+    elif CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollidableWeaponBehavior")
     CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORValue
 proc `NULL_COLLIDABLE_WEAPON_BEHAVIOR=`*(t: typedesc[CollidableWeaponBehavior], value: JObject) =
     CollidableWeaponBehavior_NULL_COLLIDABLE_WEAPON_BEHAVIORSet = true
@@ -130,6 +137,11 @@ method setCollided*(this: CollidableWeaponBehavior, collided: bool) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckCollidableWeaponBehavior() {.used.} =
         discard CollidableWeaponBehavior.getNullInstance()
+        discard CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR
+
+
+when defined(jClinits):
+    proc jclinitCollidableWeaponBehavior*() =
         discard CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR
 
 

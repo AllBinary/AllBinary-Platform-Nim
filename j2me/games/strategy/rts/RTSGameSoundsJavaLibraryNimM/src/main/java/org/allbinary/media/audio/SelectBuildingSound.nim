@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[SelectBuildingSound]): Sound {.discardable.}
 
 var SelectBuildingSound_soundInterfaceValue: Sound
 var SelectBuildingSound_soundInterfaceSet = false
+var SelectBuildingSound_soundInterfaceFailed = false
 proc soundInterface*(t: typedesc[SelectBuildingSound]): Sound =
     if not SelectBuildingSound_soundInterfaceSet:
         SelectBuildingSound_soundInterfaceSet = true
-        SelectBuildingSound_soundInterfaceValue = newSelectBuildingSound()
+        try:
+            SelectBuildingSound_soundInterfaceValue = newSelectBuildingSound()
+        except JException:
+            SelectBuildingSound_soundInterfaceFailed = true
+            raise
+    elif SelectBuildingSound_soundInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SelectBuildingSound")
     SelectBuildingSound_soundInterfaceValue
 proc `soundInterface=`*(t: typedesc[SelectBuildingSound], value: Sound) =
     SelectBuildingSound_soundInterfaceSet = true
@@ -54,6 +61,11 @@ proc getInstance*(t: typedesc[SelectBuildingSound]): Sound {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckSelectBuildingSound() {.used.} =
         discard SelectBuildingSound.getInstance()
+        discard SelectBuildingSound.soundInterface
+
+
+when defined(jClinits):
+    proc jclinitSelectBuildingSound*() =
         discard SelectBuildingSound.soundInterface
 
 

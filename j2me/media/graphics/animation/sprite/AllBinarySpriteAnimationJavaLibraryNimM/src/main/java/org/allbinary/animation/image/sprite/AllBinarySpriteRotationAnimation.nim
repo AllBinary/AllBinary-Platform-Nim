@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
@@ -33,8 +33,8 @@ export HackRotationSpriteIndexedAnimationModule
 type
     AllBinarySpriteRotationAnimation* = ref object of HackRotationSpriteIndexedAnimation
 
-proc newAllBinarySpriteRotationAnimation*(sprite: Sprite, image: Image, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation
-proc initAllBinarySpriteRotationAnimation*(this: AllBinarySpriteRotationAnimation, sprite: Sprite, image: Image, animationBehavior: AnimationBehavior)
+proc newAllBinarySpriteRotationAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation
+proc initAllBinarySpriteRotationAnimation*(this: AllBinarySpriteRotationAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior)
 method nextRotation*(this: AllBinarySpriteRotationAnimation)
 method previousRotation*(this: AllBinarySpriteRotationAnimation)
 method setFrameByDirection*(this: AllBinarySpriteRotationAnimation, direction: Direction)
@@ -49,11 +49,11 @@ import org/allbinary/math/AngleInfo as AngleInfoModule
 export AngleInfoModule
 
 
-proc initAllBinarySpriteRotationAnimation*(this: AllBinarySpriteRotationAnimation, sprite: Sprite, image: Image, animationBehavior: AnimationBehavior) =
+proc initAllBinarySpriteRotationAnimation*(this: AllBinarySpriteRotationAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior) =
         initHackRotationSpriteIndexedAnimation(this, sprite, image, AngleInfo.getInstance(jToInt16((int32(AngleFactory.getInstance().TOTAL_ANGLE) div sprite.getRawFrameCount()))), animationBehavior)
         this.angleInfo.adjustAngle(this.sprite.getFrame())
 
-proc newAllBinarySpriteRotationAnimation*(sprite: Sprite, image: Image, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation =
+proc newAllBinarySpriteRotationAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation =
     result = AllBinarySpriteRotationAnimation()
     initAllBinarySpriteRotationAnimation(result, sprite, image, animationBehavior)
 
@@ -83,5 +83,5 @@ method adjustFrame*(this: AllBinarySpriteRotationAnimation, angle: int16) =
         this.setFrame(this.frameUtil.getFrameForAngle(angle, int32(this.angleInfo.getAngleIncrementInfo().getAngleIncrement())))
 
 when declared(newAllBinarySpriteRotationAnimationHook3):
-    newAllBinarySpriteRotationAnimationHook3 = proc (sprite: Sprite, image: Image, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation = newAllBinarySpriteRotationAnimation(sprite, image, animationBehavior)
+    newAllBinarySpriteRotationAnimationHook3 = proc (sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation = newAllBinarySpriteRotationAnimation(sprite, image, animationBehavior)
 

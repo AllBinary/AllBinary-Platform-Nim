@@ -40,10 +40,17 @@ export WindowInsetsControllerCompatModule
 
 var ActivityFractureUtilAPI30_instance30Value: ActivityFractureUtilAPI30
 var ActivityFractureUtilAPI30_instance30Set = false
+var ActivityFractureUtilAPI30_instance30Failed = false
 proc instance30*(t: typedesc[ActivityFractureUtilAPI30]): ActivityFractureUtilAPI30 =
     if not ActivityFractureUtilAPI30_instance30Set:
         ActivityFractureUtilAPI30_instance30Set = true
-        ActivityFractureUtilAPI30_instance30Value = newActivityFractureUtilAPI30()
+        try:
+            ActivityFractureUtilAPI30_instance30Value = newActivityFractureUtilAPI30()
+        except JException:
+            ActivityFractureUtilAPI30_instance30Failed = true
+            raise
+    elif ActivityFractureUtilAPI30_instance30Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ActivityFractureUtilAPI30")
     ActivityFractureUtilAPI30_instance30Value
 
 
@@ -66,6 +73,11 @@ method setFullScreen*(this: ActivityFractureUtilAPI30, activity: Activity) =
 when defined(jStaticCheck):
     proc jStaticCheckActivityFractureUtilAPI30() {.used.} =
         discard ActivityFractureUtilAPI30.getInstance()
+        discard ActivityFractureUtilAPI30.instance30
+
+
+when defined(jClinits):
+    proc jclinitActivityFractureUtilAPI30*() =
         discard ActivityFractureUtilAPI30.instance30
 
 

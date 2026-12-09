@@ -41,10 +41,17 @@ export NoGameGameNotificationHudModule
 
 var NoGameNotificationHudSingleton_instanceValue: NoGameNotificationHudSingleton
 var NoGameNotificationHudSingleton_instanceSet = false
+var NoGameNotificationHudSingleton_instanceFailed = false
 proc instance*(t: typedesc[NoGameNotificationHudSingleton]): NoGameNotificationHudSingleton =
     if not NoGameNotificationHudSingleton_instanceSet:
         NoGameNotificationHudSingleton_instanceSet = true
-        NoGameNotificationHudSingleton_instanceValue = newNoGameNotificationHudSingleton()
+        try:
+            NoGameNotificationHudSingleton_instanceValue = newNoGameNotificationHudSingleton()
+        except JException:
+            NoGameNotificationHudSingleton_instanceFailed = true
+            raise
+    elif NoGameNotificationHudSingleton_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoGameNotificationHudSingleton")
     NoGameNotificationHudSingleton_instanceValue
 
 
@@ -77,6 +84,11 @@ method getGameNotificationHud*(this: NoGameNotificationHudSingleton): GameNotifi
 when defined(jStaticCheck):
     proc jStaticCheckNoGameNotificationHudSingleton() {.used.} =
         discard NoGameNotificationHudSingleton.getInstance()
+        discard NoGameNotificationHudSingleton.instance
+
+
+when defined(jClinits):
+    proc jclinitNoGameNotificationHudSingleton*() =
         discard NoGameNotificationHudSingleton.instance
 
 

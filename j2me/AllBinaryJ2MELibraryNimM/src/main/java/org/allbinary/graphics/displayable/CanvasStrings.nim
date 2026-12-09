@@ -49,10 +49,17 @@ export BasicArrayListUtilModule
 
 var CanvasStrings_instanceValue: CanvasStrings
 var CanvasStrings_instanceSet = false
+var CanvasStrings_instanceFailed = false
 proc instance*(t: typedesc[CanvasStrings]): CanvasStrings =
     if not CanvasStrings_instanceSet:
         CanvasStrings_instanceSet = true
-        CanvasStrings_instanceValue = newCanvasStrings()
+        try:
+            CanvasStrings_instanceValue = newCanvasStrings()
+        except JException:
+            CanvasStrings_instanceFailed = true
+            raise
+    elif CanvasStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasStrings")
     CanvasStrings_instanceValue
 
 
@@ -91,6 +98,11 @@ proc getInstance*(t: typedesc[CanvasStrings]): CanvasStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckCanvasStrings() {.used.} =
         discard CanvasStrings.getInstance()
+        discard CanvasStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitCanvasStrings*() =
         discard CanvasStrings.instance
 
 

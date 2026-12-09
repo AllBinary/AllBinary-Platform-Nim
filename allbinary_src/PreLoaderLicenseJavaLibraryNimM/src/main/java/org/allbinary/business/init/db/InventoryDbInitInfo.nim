@@ -30,10 +30,17 @@ proc initInventoryDbInitInfo*(this: InventoryDbInitInfo, read: bool)
 
 var InventoryDbInitInfo_INITFILEValue: string
 var InventoryDbInitInfo_INITFILESet = false
+var InventoryDbInitInfo_INITFILEFailed = false
 proc INITFILE*(t: typedesc[InventoryDbInitInfo]): string =
     if not InventoryDbInitInfo_INITFILESet:
         InventoryDbInitInfo_INITFILESet = true
-        InventoryDbInitInfo_INITFILEValue = "inventorydbinitdata.dat"
+        try:
+            InventoryDbInitInfo_INITFILEValue = "inventorydbinitdata.dat"
+        except JException:
+            InventoryDbInitInfo_INITFILEFailed = true
+            raise
+    elif InventoryDbInitInfo_INITFILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryDbInitInfo")
     InventoryDbInitInfo_INITFILEValue
 
 

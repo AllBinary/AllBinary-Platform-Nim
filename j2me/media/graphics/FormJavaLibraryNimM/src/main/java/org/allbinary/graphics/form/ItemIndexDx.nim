@@ -30,10 +30,17 @@ method getDx*(this: ItemIndexDx, index: int32, item: ABCustomItem, dx: int32, dy
 
 var ItemIndexDx_instanceValue: ItemIndexDx
 var ItemIndexDx_instanceSet = false
+var ItemIndexDx_instanceFailed = false
 proc instance*(t: typedesc[ItemIndexDx]): ItemIndexDx =
     if not ItemIndexDx_instanceSet:
         ItemIndexDx_instanceSet = true
-        ItemIndexDx_instanceValue = newItemIndexDx()
+        try:
+            ItemIndexDx_instanceValue = newItemIndexDx()
+        except JException:
+            ItemIndexDx_instanceFailed = true
+            raise
+    elif ItemIndexDx_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ItemIndexDx")
     ItemIndexDx_instanceValue
 
 
@@ -53,6 +60,11 @@ method getDx*(this: ItemIndexDx, index: int32, item: ABCustomItem, dx: int32, dy
 when defined(jStaticCheck):
     proc jStaticCheckItemIndexDx() {.used.} =
         discard ItemIndexDx.getInstance()
+        discard ItemIndexDx.instance
+
+
+when defined(jClinits):
+    proc jclinitItemIndexDx*() =
         discard ItemIndexDx.instance
 
 

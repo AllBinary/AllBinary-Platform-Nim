@@ -39,10 +39,17 @@ method getLevelString*(this: ResourceLoadingLevelFactory, level: int32): string 
 
 var ResourceLoadingLevelFactory_instanceValue: ResourceLoadingLevelFactory
 var ResourceLoadingLevelFactory_instanceSet = false
+var ResourceLoadingLevelFactory_instanceFailed = false
 proc instance*(t: typedesc[ResourceLoadingLevelFactory]): ResourceLoadingLevelFactory =
     if not ResourceLoadingLevelFactory_instanceSet:
         ResourceLoadingLevelFactory_instanceSet = true
-        ResourceLoadingLevelFactory_instanceValue = newResourceLoadingLevelFactory()
+        try:
+            ResourceLoadingLevelFactory_instanceValue = newResourceLoadingLevelFactory()
+        except JException:
+            ResourceLoadingLevelFactory_instanceFailed = true
+            raise
+    elif ResourceLoadingLevelFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ResourceLoadingLevelFactory")
     ResourceLoadingLevelFactory_instanceValue
 
 
@@ -79,6 +86,11 @@ method getLevelString*(this: ResourceLoadingLevelFactory, level: int32): string 
 when defined(jStaticCheck):
     proc jStaticCheckResourceLoadingLevelFactory() {.used.} =
         discard ResourceLoadingLevelFactory.getInstance()
+        discard ResourceLoadingLevelFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitResourceLoadingLevelFactory*() =
         discard ResourceLoadingLevelFactory.instance
 
 

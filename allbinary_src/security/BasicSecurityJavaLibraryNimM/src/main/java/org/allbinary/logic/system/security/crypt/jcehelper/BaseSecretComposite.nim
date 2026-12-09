@@ -30,10 +30,17 @@ export NullUtilModule
 
 var BaseSecretComposite_NULL_SECRET_COMPOSITEValue: BaseSecretComposite
 var BaseSecretComposite_NULL_SECRET_COMPOSITESet = false
+var BaseSecretComposite_NULL_SECRET_COMPOSITEFailed = false
 proc NULL_SECRET_COMPOSITE*(t: typedesc[BaseSecretComposite]): BaseSecretComposite =
     if not BaseSecretComposite_NULL_SECRET_COMPOSITESet:
         BaseSecretComposite_NULL_SECRET_COMPOSITESet = true
-        BaseSecretComposite_NULL_SECRET_COMPOSITEValue = newBaseSecretComposite()
+        try:
+            BaseSecretComposite_NULL_SECRET_COMPOSITEValue = newBaseSecretComposite()
+        except JException:
+            BaseSecretComposite_NULL_SECRET_COMPOSITEFailed = true
+            raise
+    elif BaseSecretComposite_NULL_SECRET_COMPOSITEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BaseSecretComposite")
     BaseSecretComposite_NULL_SECRET_COMPOSITEValue
 
 
@@ -52,6 +59,11 @@ method decrypt*(this: BaseSecretComposite, array: JArray[int8]): JArray[int8] {.
 
 when defined(jStaticCheck):
     proc jStaticCheckBaseSecretComposite() {.used.} =
+        discard BaseSecretComposite.NULL_SECRET_COMPOSITE
+
+
+when defined(jClinits):
+    proc jclinitBaseSecretComposite*() =
         discard BaseSecretComposite.NULL_SECRET_COMPOSITE
 
 

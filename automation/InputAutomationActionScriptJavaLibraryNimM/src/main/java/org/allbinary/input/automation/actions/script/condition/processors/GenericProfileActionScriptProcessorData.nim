@@ -26,10 +26,17 @@ proc initGenericProfileActionScriptProcessorData*(this: GenericProfileActionScri
 
 var GenericProfileActionScriptProcessorData_NAMEValue: string
 var GenericProfileActionScriptProcessorData_NAMESet = false
+var GenericProfileActionScriptProcessorData_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfileActionScriptProcessorData]): string =
     if not GenericProfileActionScriptProcessorData_NAMESet:
         GenericProfileActionScriptProcessorData_NAMESet = true
-        GenericProfileActionScriptProcessorData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_PROCESSOR_NAME"
+        try:
+            GenericProfileActionScriptProcessorData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_PROCESSOR_NAME"
+        except JException:
+            GenericProfileActionScriptProcessorData_NAMEFailed = true
+            raise
+    elif GenericProfileActionScriptProcessorData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptProcessorData")
     GenericProfileActionScriptProcessorData_NAMEValue
 proc `NAME=`*(t: typedesc[GenericProfileActionScriptProcessorData], value: string) =
     GenericProfileActionScriptProcessorData_NAMESet = true

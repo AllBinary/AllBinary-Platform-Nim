@@ -35,10 +35,17 @@ proc getInstance*(t: typedesc[URIResolverStrings]): URIResolverStrings {.discard
 
 var URIResolverStrings_instanceValue: URIResolverStrings
 var URIResolverStrings_instanceSet = false
+var URIResolverStrings_instanceFailed = false
 proc instance*(t: typedesc[URIResolverStrings]): URIResolverStrings =
     if not URIResolverStrings_instanceSet:
         URIResolverStrings_instanceSet = true
-        URIResolverStrings_instanceValue = newURIResolverStrings()
+        try:
+            URIResolverStrings_instanceValue = newURIResolverStrings()
+        except JException:
+            URIResolverStrings_instanceFailed = true
+            raise
+    elif URIResolverStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class URIResolverStrings")
     URIResolverStrings_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[URIResolverStrings]): URIResolverStrings {.discard
 when defined(jStaticCheck):
     proc jStaticCheckURIResolverStrings() {.used.} =
         discard URIResolverStrings.getInstance()
+        discard URIResolverStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitURIResolverStrings*() =
         discard URIResolverStrings.instance
 
 

@@ -41,10 +41,17 @@ method loadShader*(this: ShaderManager, gl: GL10, resource: string, stringList: 
 
 var ShaderManager_instanceValue: ShaderManager
 var ShaderManager_instanceSet = false
+var ShaderManager_instanceFailed = false
 proc instance*(t: typedesc[ShaderManager]): ShaderManager =
     if not ShaderManager_instanceSet:
         ShaderManager_instanceSet = true
-        ShaderManager_instanceValue = newShaderManager(-1, -1)
+        try:
+            ShaderManager_instanceValue = newShaderManager(-1, -1)
+        except JException:
+            ShaderManager_instanceFailed = true
+            raise
+    elif ShaderManager_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShaderManager")
     ShaderManager_instanceValue
 
 
@@ -78,6 +85,11 @@ method loadShader*(this: ShaderManager, gl: GL10, resource: string, stringList: 
 when defined(jStaticCheck):
     proc jStaticCheckShaderManager() {.used.} =
         discard ShaderManager.getInstance()
+        discard ShaderManager.instance
+
+
+when defined(jClinits):
+    proc jclinitShaderManager*() =
         discard ShaderManager.instance
 
 

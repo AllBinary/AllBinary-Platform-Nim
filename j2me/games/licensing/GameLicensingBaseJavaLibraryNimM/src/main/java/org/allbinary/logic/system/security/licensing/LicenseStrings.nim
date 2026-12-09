@@ -28,10 +28,17 @@ proc getInstance*(t: typedesc[LicenseStrings]): LicenseStrings {.discardable.}
 
 var LicenseStrings_instanceValue: LicenseStrings
 var LicenseStrings_instanceSet = false
+var LicenseStrings_instanceFailed = false
 proc instance*(t: typedesc[LicenseStrings]): LicenseStrings =
     if not LicenseStrings_instanceSet:
         LicenseStrings_instanceSet = true
-        LicenseStrings_instanceValue = newLicenseStrings()
+        try:
+            LicenseStrings_instanceValue = newLicenseStrings()
+        except JException:
+            LicenseStrings_instanceFailed = true
+            raise
+    elif LicenseStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseStrings")
     LicenseStrings_instanceValue
 
 
@@ -53,6 +60,11 @@ proc getInstance*(t: typedesc[LicenseStrings]): LicenseStrings {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckLicenseStrings() {.used.} =
         discard LicenseStrings.getInstance()
+        discard LicenseStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseStrings*() =
         discard LicenseStrings.instance
 
 

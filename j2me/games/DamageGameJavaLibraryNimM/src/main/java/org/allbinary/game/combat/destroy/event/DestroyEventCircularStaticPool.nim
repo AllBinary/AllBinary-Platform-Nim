@@ -41,10 +41,17 @@ export DestroyEventFactoryModule
 
 var DestroyEventCircularStaticPool_instanceValue: DestroyEventCircularStaticPool
 var DestroyEventCircularStaticPool_instanceSet = false
+var DestroyEventCircularStaticPool_instanceFailed = false
 proc instance*(t: typedesc[DestroyEventCircularStaticPool]): DestroyEventCircularStaticPool =
     if not DestroyEventCircularStaticPool_instanceSet:
         DestroyEventCircularStaticPool_instanceSet = true
-        DestroyEventCircularStaticPool_instanceValue = newDestroyEventCircularStaticPool()
+        try:
+            DestroyEventCircularStaticPool_instanceValue = newDestroyEventCircularStaticPool()
+        except JException:
+            DestroyEventCircularStaticPool_instanceFailed = true
+            raise
+    elif DestroyEventCircularStaticPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DestroyEventCircularStaticPool")
     DestroyEventCircularStaticPool_instanceValue
 
 
@@ -75,6 +82,11 @@ method getInstanceForLayer*(this: DestroyEventCircularStaticPool, layerInterface
 when defined(jStaticCheck):
     proc jStaticCheckDestroyEventCircularStaticPool() {.used.} =
         discard DestroyEventCircularStaticPool.getInstance()
+        discard DestroyEventCircularStaticPool.instance
+
+
+when defined(jClinits):
+    proc jclinitDestroyEventCircularStaticPool*() =
         discard DestroyEventCircularStaticPool.instance
 
 

@@ -31,18 +31,32 @@ method getInstance*(this: DownloadItemsHelperFactory, hashMap: HashMap, pageCont
 
 var DownloadItemsHelperFactory_CLASSNAMEValue: string
 var DownloadItemsHelperFactory_CLASSNAMESet = false
+var DownloadItemsHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[DownloadItemsHelperFactory]): string =
     if not DownloadItemsHelperFactory_CLASSNAMESet:
         DownloadItemsHelperFactory_CLASSNAMESet = true
-        DownloadItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.DownloadItemsHelper"
+        try:
+            DownloadItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.DownloadItemsHelper"
+        except JException:
+            DownloadItemsHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif DownloadItemsHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownloadItemsHelperFactory")
     DownloadItemsHelperFactory_CLASSNAMEValue
 
 var DownloadItemsHelperFactory_FACTORYNAMEValue: string
 var DownloadItemsHelperFactory_FACTORYNAMESet = false
+var DownloadItemsHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[DownloadItemsHelperFactory]): string =
     if not DownloadItemsHelperFactory_FACTORYNAMESet:
         DownloadItemsHelperFactory_FACTORYNAMESet = true
-        DownloadItemsHelperFactory_FACTORYNAMEValue = "DownloadItemsHelperFactory"
+        try:
+            DownloadItemsHelperFactory_FACTORYNAMEValue = "DownloadItemsHelperFactory"
+        except JException:
+            DownloadItemsHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif DownloadItemsHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownloadItemsHelperFactory")
     DownloadItemsHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

@@ -39,10 +39,17 @@ method completedTask*(this: PathFindingThreadPool, task: Runnable)
 
 var PathFindingThreadPool_instanceValue: ThreadPool
 var PathFindingThreadPool_instanceSet = false
+var PathFindingThreadPool_instanceFailed = false
 proc instance*(t: typedesc[PathFindingThreadPool]): ThreadPool =
     if not PathFindingThreadPool_instanceSet:
         PathFindingThreadPool_instanceSet = true
-        PathFindingThreadPool_instanceValue = newPathFindingThreadPool("PathFinding", 1, 1)
+        try:
+            PathFindingThreadPool_instanceValue = newPathFindingThreadPool("PathFinding", 1, 1)
+        except JException:
+            PathFindingThreadPool_instanceFailed = true
+            raise
+    elif PathFindingThreadPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingThreadPool")
     PathFindingThreadPool_instanceValue
 
 
@@ -71,6 +78,11 @@ method completedTask*(this: PathFindingThreadPool, task: Runnable) =
 when defined(jStaticCheck):
     proc jStaticCheckPathFindingThreadPool() {.used.} =
         discard PathFindingThreadPool.getInstance()
+        discard PathFindingThreadPool.instance
+
+
+when defined(jClinits):
+    proc jclinitPathFindingThreadPool*() =
         discard PathFindingThreadPool.instance
 
 

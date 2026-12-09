@@ -33,10 +33,17 @@ method setAllbinaryLayer*(this: ViewPositionBase, allbinaryLayer: JObject) {.bas
 
 var ViewPositionBase_NULL_VIEW_POSITIONValue: ViewPositionBase
 var ViewPositionBase_NULL_VIEW_POSITIONSet = false
+var ViewPositionBase_NULL_VIEW_POSITIONFailed = false
 proc NULL_VIEW_POSITION*(t: typedesc[ViewPositionBase]): ViewPositionBase =
     if not ViewPositionBase_NULL_VIEW_POSITIONSet:
         ViewPositionBase_NULL_VIEW_POSITIONSet = true
-        ViewPositionBase_NULL_VIEW_POSITIONValue = newViewPositionBase(0, 0, 0)
+        try:
+            ViewPositionBase_NULL_VIEW_POSITIONValue = newViewPositionBase(0, 0, 0)
+        except JException:
+            ViewPositionBase_NULL_VIEW_POSITIONFailed = true
+            raise
+    elif ViewPositionBase_NULL_VIEW_POSITIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ViewPositionBase")
     ViewPositionBase_NULL_VIEW_POSITIONValue
 
 
@@ -61,6 +68,11 @@ method setAllbinaryLayer*(this: ViewPositionBase, allbinaryLayer: JObject) {.bas
 
 when defined(jStaticCheck):
     proc jStaticCheckViewPositionBase() {.used.} =
+        discard ViewPositionBase.NULL_VIEW_POSITION
+
+
+when defined(jClinits):
+    proc jclinitViewPositionBase*() =
         discard ViewPositionBase.NULL_VIEW_POSITION
 
 

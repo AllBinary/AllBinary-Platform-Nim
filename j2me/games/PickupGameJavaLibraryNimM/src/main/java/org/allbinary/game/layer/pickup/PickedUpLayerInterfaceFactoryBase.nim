@@ -37,10 +37,17 @@ method getPickedUpLayerType*(this: PickedUpLayerInterfaceFactoryBase): PickedUpL
 
 var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue: PickedUpLayerInterfaceFactoryBase
 var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet = false
+var PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEFailed = false
 proc NULL_PICKED_UP_LAYER_FACTORY_BASE*(t: typedesc[PickedUpLayerInterfaceFactoryBase]): PickedUpLayerInterfaceFactoryBase =
     if not PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet:
         PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASESet = true
-        PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue = newPickedUpLayerInterfaceFactoryBase()
+        try:
+            PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue = newPickedUpLayerInterfaceFactoryBase()
+        except JException:
+            PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEFailed = true
+            raise
+    elif PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PickedUpLayerInterfaceFactoryBase")
     PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASEValue
 
 
@@ -62,6 +69,11 @@ method getPickedUpLayerType*(this: PickedUpLayerInterfaceFactoryBase): PickedUpL
 
 when defined(jStaticCheck):
     proc jStaticCheckPickedUpLayerInterfaceFactoryBase() {.used.} =
+        discard PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE
+
+
+when defined(jClinits):
+    proc jclinitPickedUpLayerInterfaceFactoryBase*() =
         discard PickedUpLayerInterfaceFactoryBase.NULL_PICKED_UP_LAYER_FACTORY_BASE
 
 

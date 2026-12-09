@@ -100,10 +100,17 @@ method isNextHardware*(this: LinuxHardware, nextLine: string): bool {.base, disc
 
 var LinuxHardware_PCIFILEValue: string
 var LinuxHardware_PCIFILESet = false
+var LinuxHardware_PCIFILEFailed = false
 proc PCIFILE*(t: typedesc[LinuxHardware]): string =
     if not LinuxHardware_PCIFILESet:
         LinuxHardware_PCIFILESet = true
-        LinuxHardware_PCIFILEValue = "/proc/pci"
+        try:
+            LinuxHardware_PCIFILEValue = "/proc/pci"
+        except JException:
+            LinuxHardware_PCIFILEFailed = true
+            raise
+    elif LinuxHardware_PCIFILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinuxHardware")
     LinuxHardware_PCIFILEValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule

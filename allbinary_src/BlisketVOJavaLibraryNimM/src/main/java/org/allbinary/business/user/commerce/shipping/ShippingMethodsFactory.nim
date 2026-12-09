@@ -41,10 +41,17 @@ method getDefaultInstance*(this: ShippingMethodsFactory): ShippingInterface {.ba
 
 var ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEValue: string
 var ShippingMethodsFactory_SHIPPINGMETHODSFILENAMESet = false
+var ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEFailed = false
 proc SHIPPINGMETHODSFILENAME*(t: typedesc[ShippingMethodsFactory]): string =
     if not ShippingMethodsFactory_SHIPPINGMETHODSFILENAMESet:
         ShippingMethodsFactory_SHIPPINGMETHODSFILENAMESet = true
-        ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEValue = "shippingMethods.xml"
+        try:
+            ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEValue = "shippingMethods.xml"
+        except JException:
+            ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEFailed = true
+            raise
+    elif ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodsFactory")
     ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEValue
 
 import org/allbinary/util/BasicArrayListD as BasicArrayListDModule
@@ -88,10 +95,17 @@ export ShippingMethodDataModule
 
 var ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGValue: string
 var ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet = false
+var ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGFailed = false
 proc SHIPPINGMETHODSFILEPATHSTRING*(t: typedesc[ShippingMethodsFactory]): string =
     if not ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet:
         ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet = true
-        ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGValue = ""
+        try:
+            ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGValue = ""
+        except JException:
+            ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGFailed = true
+            raise
+    elif ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodsFactory")
     ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGValue
 proc `SHIPPINGMETHODSFILEPATHSTRING=`*(t: typedesc[ShippingMethodsFactory], value: string) =
     ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet = true
@@ -115,7 +129,8 @@ proc staticInitializerShippingMethodsFactory() =
         stringBuffer.append("shipping")
         stringBuffer.append(sep)
         ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING = stringBuffer.toString()
-staticInitializerShippingMethodsFactory()
+jStaticBlock("ShippingMethodsFactory"):
+    staticInitializerShippingMethodsFactory()
 
 
 proc initShippingMethodsFactory*(this: ShippingMethodsFactory, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface) =
@@ -164,6 +179,11 @@ method getDefaultInstance*(this: ShippingMethodsFactory): ShippingInterface {.ba
 
 when defined(jStaticCheck):
     proc jStaticCheckShippingMethodsFactory() {.used.} =
+        discard ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING
+
+
+when defined(jClinits):
+    proc jclinitShippingMethodsFactory*() =
         discard ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING
 
 

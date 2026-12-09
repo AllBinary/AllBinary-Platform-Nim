@@ -51,10 +51,17 @@ export ResourceRelativeRelationshipFactoryInterfaceModule
 
 var FeaturedResourceRelativeRelationshipFactory_INSTANCEValue: FeaturedResourceRelativeRelationshipFactory
 var FeaturedResourceRelativeRelationshipFactory_INSTANCESet = false
+var FeaturedResourceRelativeRelationshipFactory_INSTANCEFailed = false
 proc INSTANCE*(t: typedesc[FeaturedResourceRelativeRelationshipFactory]): FeaturedResourceRelativeRelationshipFactory =
     if not FeaturedResourceRelativeRelationshipFactory_INSTANCESet:
         FeaturedResourceRelativeRelationshipFactory_INSTANCESet = true
-        FeaturedResourceRelativeRelationshipFactory_INSTANCEValue = newFeaturedResourceRelativeRelationshipFactory()
+        try:
+            FeaturedResourceRelativeRelationshipFactory_INSTANCEValue = newFeaturedResourceRelativeRelationshipFactory()
+        except JException:
+            FeaturedResourceRelativeRelationshipFactory_INSTANCEFailed = true
+            raise
+    elif FeaturedResourceRelativeRelationshipFactory_INSTANCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FeaturedResourceRelativeRelationshipFactory")
     FeaturedResourceRelativeRelationshipFactory_INSTANCEValue
 proc `INSTANCE=`*(t: typedesc[FeaturedResourceRelativeRelationshipFactory], value: FeaturedResourceRelativeRelationshipFactory) =
     FeaturedResourceRelativeRelationshipFactory_INSTANCESet = true
@@ -107,6 +114,11 @@ method duplicate*(this: FeaturedResourceRelativeRelationshipFactory, list: Basic
 when defined(jStaticCheck):
     proc jStaticCheckFeaturedResourceRelativeRelationshipFactory() {.used.} =
         discard FeaturedResourceRelativeRelationshipFactory.getInstance()
+        discard FeaturedResourceRelativeRelationshipFactory.INSTANCE
+
+
+when defined(jClinits):
+    proc jclinitFeaturedResourceRelativeRelationshipFactory*() =
         discard FeaturedResourceRelativeRelationshipFactory.INSTANCE
 
 

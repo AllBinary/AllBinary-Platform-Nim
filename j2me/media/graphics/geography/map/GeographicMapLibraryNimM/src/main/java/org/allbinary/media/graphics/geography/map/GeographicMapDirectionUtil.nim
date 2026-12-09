@@ -45,10 +45,17 @@ export CellPositionModule
 
 var GeographicMapDirectionUtil_instanceValue: GeographicMapDirectionUtil
 var GeographicMapDirectionUtil_instanceSet = false
+var GeographicMapDirectionUtil_instanceFailed = false
 proc instance*(t: typedesc[GeographicMapDirectionUtil]): GeographicMapDirectionUtil =
     if not GeographicMapDirectionUtil_instanceSet:
         GeographicMapDirectionUtil_instanceSet = true
-        GeographicMapDirectionUtil_instanceValue = newGeographicMapDirectionUtil()
+        try:
+            GeographicMapDirectionUtil_instanceValue = newGeographicMapDirectionUtil()
+        except JException:
+            GeographicMapDirectionUtil_instanceFailed = true
+            raise
+    elif GeographicMapDirectionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapDirectionUtil")
     GeographicMapDirectionUtil_instanceValue
 
 
@@ -177,6 +184,11 @@ method getEightDirectionFromCellPositionToCellPosition*(this: GeographicMapDirec
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapDirectionUtil() {.used.} =
         discard GeographicMapDirectionUtil.getInstance()
+        discard GeographicMapDirectionUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapDirectionUtil*() =
         discard GeographicMapDirectionUtil.instance
 
 

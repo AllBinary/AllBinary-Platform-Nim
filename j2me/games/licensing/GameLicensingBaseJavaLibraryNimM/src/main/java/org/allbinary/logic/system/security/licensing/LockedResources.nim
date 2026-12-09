@@ -28,10 +28,17 @@ proc getInstance*(t: typedesc[LockedResources]): LockedResources {.discardable.}
 
 var LockedResources_instanceValue: LockedResources
 var LockedResources_instanceSet = false
+var LockedResources_instanceFailed = false
 proc instance*(t: typedesc[LockedResources]): LockedResources =
     if not LockedResources_instanceSet:
         LockedResources_instanceSet = true
-        LockedResources_instanceValue = newLockedResources()
+        try:
+            LockedResources_instanceValue = newLockedResources()
+        except JException:
+            LockedResources_instanceFailed = true
+            raise
+    elif LockedResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LockedResources")
     LockedResources_instanceValue
 
 
@@ -53,6 +60,11 @@ proc getInstance*(t: typedesc[LockedResources]): LockedResources {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckLockedResources() {.used.} =
         discard LockedResources.getInstance()
+        discard LockedResources.instance
+
+
+when defined(jClinits):
+    proc jclinitLockedResources*() =
         discard LockedResources.instance
 
 

@@ -71,10 +71,17 @@ export ViewPositionBaseModule
 
 var BasicWeaponPart_NULL_BASIC_WEAPON_PARTValue: BasicWeaponPart
 var BasicWeaponPart_NULL_BASIC_WEAPON_PARTSet = false
+var BasicWeaponPart_NULL_BASIC_WEAPON_PARTFailed = false
 proc NULL_BASIC_WEAPON_PART*(t: typedesc[BasicWeaponPart]): BasicWeaponPart =
     if not BasicWeaponPart_NULL_BASIC_WEAPON_PARTSet:
         BasicWeaponPart_NULL_BASIC_WEAPON_PARTSet = true
-        BasicWeaponPart_NULL_BASIC_WEAPON_PARTValue = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance().getInstance(0))
+        try:
+            BasicWeaponPart_NULL_BASIC_WEAPON_PARTValue = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance().getInstance(0))
+        except JException:
+            BasicWeaponPart_NULL_BASIC_WEAPON_PARTFailed = true
+            raise
+    elif BasicWeaponPart_NULL_BASIC_WEAPON_PARTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicWeaponPart")
     BasicWeaponPart_NULL_BASIC_WEAPON_PARTValue
 
 
@@ -141,6 +148,11 @@ method setWeaponProperties*(this: BasicWeaponPart, weaponProperties: WeaponPrope
 when defined(jStaticCheck):
     proc jStaticCheckBasicWeaponPart() {.used.} =
         discard BasicWeaponPart.createBasicWeaponPart(default(Animation))
+        discard BasicWeaponPart.NULL_BASIC_WEAPON_PART
+
+
+when defined(jClinits):
+    proc jclinitBasicWeaponPart*() =
         discard BasicWeaponPart.NULL_BASIC_WEAPON_PART
 
 

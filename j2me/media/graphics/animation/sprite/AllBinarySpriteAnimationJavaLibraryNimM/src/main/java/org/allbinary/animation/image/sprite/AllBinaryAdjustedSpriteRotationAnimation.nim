@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
@@ -33,8 +33,8 @@ type
         dx*: int32
         dy*: int32
 
-proc newAllBinaryAdjustedSpriteRotationAnimation*(sprite: Sprite, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedSpriteRotationAnimation
-proc initAllBinaryAdjustedSpriteRotationAnimation*(this: AllBinaryAdjustedSpriteRotationAnimation, sprite: Sprite, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
+proc newAllBinaryAdjustedSpriteRotationAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedSpriteRotationAnimation
+proc initAllBinaryAdjustedSpriteRotationAnimation*(this: AllBinaryAdjustedSpriteRotationAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior)
 method paintXY*(this: AllBinaryAdjustedSpriteRotationAnimation, g: Graphics, x: int32, y: int32)
 
 
@@ -45,13 +45,13 @@ proc initFieldsAllBinaryAdjustedSpriteRotationAnimation(this: AllBinaryAdjustedS
     
     discard
 
-proc initAllBinaryAdjustedSpriteRotationAnimation*(this: AllBinaryAdjustedSpriteRotationAnimation, sprite: Sprite, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
+proc initAllBinaryAdjustedSpriteRotationAnimation*(this: AllBinaryAdjustedSpriteRotationAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
         initAllBinarySpriteRotationAnimation(this, sprite, image, animationBehavior)
         this.initFieldsAllBinaryAdjustedSpriteRotationAnimation()
         this.dx = dx
         this.dy = dy
 
-proc newAllBinaryAdjustedSpriteRotationAnimation*(sprite: Sprite, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedSpriteRotationAnimation =
+proc newAllBinaryAdjustedSpriteRotationAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedSpriteRotationAnimation =
     result = AllBinaryAdjustedSpriteRotationAnimation()
     initAllBinaryAdjustedSpriteRotationAnimation(result, sprite, image, dx, dy, animationBehavior)
 
@@ -60,5 +60,5 @@ method paintXY*(this: AllBinaryAdjustedSpriteRotationAnimation, g: Graphics, x: 
         this.paint(g)
 
 when declared(newAllBinaryAdjustedSpriteRotationAnimationHook5):
-    newAllBinaryAdjustedSpriteRotationAnimationHook5 = proc (sprite: Sprite, image: Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation = newAllBinaryAdjustedSpriteRotationAnimation(sprite, image, dx, dy, animationBehavior)
+    newAllBinaryAdjustedSpriteRotationAnimationHook5 = proc (sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation = newAllBinaryAdjustedSpriteRotationAnimation(sprite, image, dx, dy, animationBehavior)
 

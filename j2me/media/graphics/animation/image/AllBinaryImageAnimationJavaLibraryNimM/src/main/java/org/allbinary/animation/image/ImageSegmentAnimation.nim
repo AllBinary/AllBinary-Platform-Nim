@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
@@ -37,8 +37,8 @@ type
         circularIndexUtil*: CircularIndexUtil
         sequenceArray*: JArray[int32]
 
-proc newImageSegmentAnimation*(image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation
-proc initImageSegmentAnimation*(this: ImageSegmentAnimation, image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior)
+proc newImageSegmentAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation
+proc initImageSegmentAnimation*(this: ImageSegmentAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior)
 method nextFrame*(this: ImageSegmentAnimation)
 method previousFrame*(this: ImageSegmentAnimation)
 method setFrame*(this: ImageSegmentAnimation, index: int32)
@@ -68,7 +68,7 @@ proc initFieldsImageSegmentAnimation(this: ImageSegmentAnimation) =
     
     discard
 
-proc initImageSegmentAnimation*(this: ImageSegmentAnimation, image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior) =
+proc initImageSegmentAnimation*(this: ImageSegmentAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior) =
         initImageAnimation(this, image, animationBehavior)
         this.initFieldsImageSegmentAnimation()
         this.startX = 0
@@ -78,7 +78,7 @@ proc initImageSegmentAnimation*(this: ImageSegmentAnimation, image: Image, seque
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.drawHeight)
         this.sequenceArray = sequenceArray
 
-proc newImageSegmentAnimation*(image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation =
+proc newImageSegmentAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation =
     result = ImageSegmentAnimation()
     initImageSegmentAnimation(result, image, sequenceArray, animationBehavior)
 
@@ -131,5 +131,5 @@ method setDrawHeight*(this: ImageSegmentAnimation, drawHeight: int32) {.base.} =
         this.drawHeight = drawHeight
 
 when declared(newImageSegmentAnimationHook3):
-    newImageSegmentAnimationHook3 = proc (image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageAnimation = newImageSegmentAnimation(image, sequenceArray, animationBehavior)
+    newImageSegmentAnimationHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageAnimation = newImageSegmentAnimation(image, sequenceArray, animationBehavior)
 

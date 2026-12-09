@@ -31,8 +31,8 @@ import java/awt/geom/AffineTransform as AffineTransformModule
 export AffineTransformModule
 import java/awt/image/BufferedImage as BufferedImageModule
 export BufferedImageModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/string/CommonSeps as CommonSepsModule
 export CommonSepsModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
@@ -58,7 +58,7 @@ method createBufferedImage*(this: ImageUtil, bufferedImage: BufferedImage, newWi
 method createBufferedImageAllowTranslate*(this: ImageUtil, bufferedImage: BufferedImage, newWidth: int32, newHeight: int32, scale: bool, allowTranslate: bool): BufferedImage {.base, discardable.}
 method createBufferedImageWithLargerCanvas*(this: ImageUtil, bufferedImage: BufferedImage, newWidth: int32, newHeight: int32): BufferedImage {.base, discardable.}
 method convertToBufferedImage*(this: ImageUtil, toolkitImage: Image): BufferedImage {.base, discardable.}
-method getBufferedImage*(this: ImageUtil, image: Image): BufferedImage {.base, discardable.}
+method getBufferedImage*(this: ImageUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): BufferedImage {.base, discardable.}
 method toString*(this: ImageUtil, bufferedImage: BufferedImage): string {.base, discardable.}
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule
@@ -72,10 +72,17 @@ export J2SEMutableImageModule
 
 var ImageUtil_instanceValue: ImageUtil
 var ImageUtil_instanceSet = false
+var ImageUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageUtil]): ImageUtil =
     if not ImageUtil_instanceSet:
         ImageUtil_instanceSet = true
-        ImageUtil_instanceValue = newImageUtil()
+        try:
+            ImageUtil_instanceValue = newImageUtil()
+        except JException:
+            ImageUtil_instanceFailed = true
+            raise
+    elif ImageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageUtil")
     ImageUtil_instanceValue
 
 
@@ -200,7 +207,7 @@ method convertToBufferedImage*(this: ImageUtil, toolkitImage: Image): BufferedIm
         g2d.dispose()
         return bufferedImage
 
-method getBufferedImage*(this: ImageUtil, image: Image): BufferedImage {.base, discardable.} =
+method getBufferedImage*(this: ImageUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): BufferedImage {.base, discardable.} =
         var bufferedImage: BufferedImage = nil
         if image.isMutable():
             let j2seImage: J2SEMutableImage = J2SEMutableImage(JObject(image))
@@ -226,6 +233,11 @@ method toString*(this: ImageUtil, bufferedImage: BufferedImage): string {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckImageUtil() {.used.} =
         discard ImageUtil.getInstance()
+        discard ImageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageUtil*() =
         discard ImageUtil.instance
 
 

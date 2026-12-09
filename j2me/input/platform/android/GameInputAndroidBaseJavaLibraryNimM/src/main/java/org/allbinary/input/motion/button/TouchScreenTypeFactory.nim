@@ -40,10 +40,17 @@ export TouchScreenTypesFactoryModule
 
 var TouchScreenTypeFactory_instanceValue: TouchScreenTypeFactory
 var TouchScreenTypeFactory_instanceSet = false
+var TouchScreenTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[TouchScreenTypeFactory]): TouchScreenTypeFactory =
     if not TouchScreenTypeFactory_instanceSet:
         TouchScreenTypeFactory_instanceSet = true
-        TouchScreenTypeFactory_instanceValue = newTouchScreenTypeFactory()
+        try:
+            TouchScreenTypeFactory_instanceValue = newTouchScreenTypeFactory()
+        except JException:
+            TouchScreenTypeFactory_instanceFailed = true
+            raise
+    elif TouchScreenTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchScreenTypeFactory")
     TouchScreenTypeFactory_instanceValue
 
 
@@ -82,6 +89,11 @@ method update*(this: TouchScreenTypeFactory, activity: Activity) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckTouchScreenTypeFactory() {.used.} =
         discard TouchScreenTypeFactory.getInstance()
+        discard TouchScreenTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchScreenTypeFactory*() =
         discard TouchScreenTypeFactory.instance
 
 

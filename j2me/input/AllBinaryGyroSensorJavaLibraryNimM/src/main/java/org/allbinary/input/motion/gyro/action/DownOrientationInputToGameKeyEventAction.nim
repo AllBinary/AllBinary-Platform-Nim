@@ -36,10 +36,17 @@ export NullUtilModule
 
 var DownOrientationInputToGameKeyEventAction_instanceValue: JObject
 var DownOrientationInputToGameKeyEventAction_instanceSet = false
+var DownOrientationInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[DownOrientationInputToGameKeyEventAction]): JObject =
     if not DownOrientationInputToGameKeyEventAction_instanceSet:
         DownOrientationInputToGameKeyEventAction_instanceSet = true
-        DownOrientationInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            DownOrientationInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            DownOrientationInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif DownOrientationInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownOrientationInputToGameKeyEventAction")
     DownOrientationInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[DownOrientationInputToGameKeyEventAction], value: JObject) =
     DownOrientationInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newDownOrientationInputToGameKeyEventAction*(): DownOrientationInputToGameK
 when defined(jStaticCheck):
     proc jStaticCheckDownOrientationInputToGameKeyEventAction() {.used.} =
         discard DownOrientationInputToGameKeyEventAction.getInstance()
+        discard DownOrientationInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitDownOrientationInputToGameKeyEventAction*() =
         discard DownOrientationInputToGameKeyEventAction.instance
 
 

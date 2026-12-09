@@ -33,10 +33,17 @@ method create*(this: CustomMapGeneratorBaseFactory, raceTrackGeographicMap: Race
 
 var CustomMapGeneratorBaseFactory_instanceValue: CustomMapGeneratorBaseFactory
 var CustomMapGeneratorBaseFactory_instanceSet = false
+var CustomMapGeneratorBaseFactory_instanceFailed = false
 proc instance*(t: typedesc[CustomMapGeneratorBaseFactory]): CustomMapGeneratorBaseFactory =
     if not CustomMapGeneratorBaseFactory_instanceSet:
         CustomMapGeneratorBaseFactory_instanceSet = true
-        CustomMapGeneratorBaseFactory_instanceValue = newCustomMapGeneratorBaseFactory()
+        try:
+            CustomMapGeneratorBaseFactory_instanceValue = newCustomMapGeneratorBaseFactory()
+        except JException:
+            CustomMapGeneratorBaseFactory_instanceFailed = true
+            raise
+    elif CustomMapGeneratorBaseFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomMapGeneratorBaseFactory")
     CustomMapGeneratorBaseFactory_instanceValue
 
 
@@ -57,6 +64,11 @@ method create*(this: CustomMapGeneratorBaseFactory, raceTrackGeographicMap: Race
 when defined(jStaticCheck):
     proc jStaticCheckCustomMapGeneratorBaseFactory() {.used.} =
         discard CustomMapGeneratorBaseFactory.getInstance()
+        discard CustomMapGeneratorBaseFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCustomMapGeneratorBaseFactory*() =
         discard CustomMapGeneratorBaseFactory.instance
 
 

@@ -26,10 +26,17 @@ proc initCustomizerTransformInfoData*(this: CustomizerTransformInfoData)
 
 var CustomizerTransformInfoData_NAMEValue: string
 var CustomizerTransformInfoData_NAMESet = false
+var CustomizerTransformInfoData_NAMEFailed = false
 proc NAME*(t: typedesc[CustomizerTransformInfoData]): string =
     if not CustomizerTransformInfoData_NAMESet:
         CustomizerTransformInfoData_NAMESet = true
-        CustomizerTransformInfoData_NAMEValue = "CUSTOMIZER_TRANSFORM_INFO_NAME"
+        try:
+            CustomizerTransformInfoData_NAMEValue = "CUSTOMIZER_TRANSFORM_INFO_NAME"
+        except JException:
+            CustomizerTransformInfoData_NAMEFailed = true
+            raise
+    elif CustomizerTransformInfoData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CustomizerTransformInfoData")
     CustomizerTransformInfoData_NAMEValue
 
 

@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[NullUtil]): NullUtil {.discardable.}
 
 var NullUtil_instanceValue: NullUtil
 var NullUtil_instanceSet = false
+var NullUtil_instanceFailed = false
 proc instance*(t: typedesc[NullUtil]): NullUtil =
     if not NullUtil_instanceSet:
         NullUtil_instanceSet = true
-        NullUtil_instanceValue = newNullUtil()
+        try:
+            NullUtil_instanceValue = newNullUtil()
+        except JException:
+            NullUtil_instanceFailed = true
+            raise
+    elif NullUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullUtil")
     NullUtil_instanceValue
 
 
@@ -72,6 +79,11 @@ proc getInstance*(t: typedesc[NullUtil]): NullUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckNullUtil() {.used.} =
         discard NullUtil.getInstance()
+        discard NullUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitNullUtil*() =
         discard NullUtil.instance
 
 

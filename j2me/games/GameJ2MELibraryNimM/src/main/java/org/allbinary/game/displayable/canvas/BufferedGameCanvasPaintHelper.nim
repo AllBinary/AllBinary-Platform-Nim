@@ -21,8 +21,8 @@ import javax/microedition/lcdui/Canvas as CanvasModule
 export CanvasModule
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/paint/ProcessPaintable as ProcessPaintableModule
 export ProcessPaintableModule
 import org/allbinary/util/CircularIndexUtil as CircularIndexUtilModule
@@ -33,8 +33,8 @@ export AllBinaryGameCanvasModule
 type
     BufferedGameCanvasPaintHelper* = ref object of ProcessPaintable
         gameCanvas*: Canvas
-        offScreenImage*: JArray[Image]
-        previousImage*: Image
+        offScreenImage*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        previousImage*: JQ_javax_microedition_lcdui_ImageModule.Image
         circularIndexUtil*: CircularIndexUtil
         drawCircularIndexUtil*: CircularIndexUtil
         anchor*: int32
@@ -46,10 +46,17 @@ method paint*(this: BufferedGameCanvasPaintHelper, graphics: Graphics)
 
 var BufferedGameCanvasPaintHelper_MAX_IMAGESValue: int32
 var BufferedGameCanvasPaintHelper_MAX_IMAGESSet = false
+var BufferedGameCanvasPaintHelper_MAX_IMAGESFailed = false
 proc MAX_IMAGESPrivate*(t: typedesc[BufferedGameCanvasPaintHelper]): int32 =
     if not BufferedGameCanvasPaintHelper_MAX_IMAGESSet:
         BufferedGameCanvasPaintHelper_MAX_IMAGESSet = true
-        BufferedGameCanvasPaintHelper_MAX_IMAGESValue = 4
+        try:
+            BufferedGameCanvasPaintHelper_MAX_IMAGESValue = 4
+        except JException:
+            BufferedGameCanvasPaintHelper_MAX_IMAGESFailed = true
+            raise
+    elif BufferedGameCanvasPaintHelper_MAX_IMAGESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BufferedGameCanvasPaintHelper")
     BufferedGameCanvasPaintHelper_MAX_IMAGESValue
 
 import javax/microedition/lcdui/NullCanvas as NullCanvasModule
@@ -65,7 +72,7 @@ export MyCanvasModule
 # Java field initializers run after the base initializer
 proc initFieldsBufferedGameCanvasPaintHelper(this: BufferedGameCanvasPaintHelper) =
     this.gameCanvas = NullCanvas.NULL_CANVASStatic
-    this.offScreenImage = newJArray[Image](BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate, default(Image))
+    this.offScreenImage = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate, default(JQ_javax_microedition_lcdui_ImageModule.Image))
     this.previousImage = NullImage.NULL_IMAGEStatic
     this.circularIndexUtil = CircularIndexUtil.createInstance(BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate)
     this.drawCircularIndexUtil = CircularIndexUtil.createInstanceAt(BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate -% 1, BufferedGameCanvasPaintHelper.MAX_IMAGESPrivate)

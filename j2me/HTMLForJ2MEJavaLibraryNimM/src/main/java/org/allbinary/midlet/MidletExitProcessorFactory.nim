@@ -38,10 +38,17 @@ export MidletExitProcessorModule
 
 var MidletExitProcessorFactory_instanceValue: MidletExitProcessorFactory
 var MidletExitProcessorFactory_instanceSet = false
+var MidletExitProcessorFactory_instanceFailed = false
 proc instance*(t: typedesc[MidletExitProcessorFactory]): MidletExitProcessorFactory =
     if not MidletExitProcessorFactory_instanceSet:
         MidletExitProcessorFactory_instanceSet = true
-        MidletExitProcessorFactory_instanceValue = newMidletExitProcessorFactory()
+        try:
+            MidletExitProcessorFactory_instanceValue = newMidletExitProcessorFactory()
+        except JException:
+            MidletExitProcessorFactory_instanceFailed = true
+            raise
+    elif MidletExitProcessorFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MidletExitProcessorFactory")
     MidletExitProcessorFactory_instanceValue
 
 
@@ -64,6 +71,11 @@ method getExitInstance*(this: MidletExitProcessorFactory, midlet: MIDlet): Proce
 when defined(jStaticCheck):
     proc jStaticCheckMidletExitProcessorFactory() {.used.} =
         discard MidletExitProcessorFactory.getInstance()
+        discard MidletExitProcessorFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitMidletExitProcessorFactory*() =
         discard MidletExitProcessorFactory.instance
 
 

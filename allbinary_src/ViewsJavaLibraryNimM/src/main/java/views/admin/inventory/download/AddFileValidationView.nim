@@ -62,18 +62,32 @@ method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInt
 
 var AddFileValidationView_ADDPRODUCTValue: string
 var AddFileValidationView_ADDPRODUCTSet = false
+var AddFileValidationView_ADDPRODUCTFailed = false
 proc ADDPRODUCT*(t: typedesc[AddFileValidationView]): string =
     if not AddFileValidationView_ADDPRODUCTSet:
         AddFileValidationView_ADDPRODUCTSet = true
-        AddFileValidationView_ADDPRODUCTValue = "Finish"
+        try:
+            AddFileValidationView_ADDPRODUCTValue = "Finish"
+        except JException:
+            AddFileValidationView_ADDPRODUCTFailed = true
+            raise
+    elif AddFileValidationView_ADDPRODUCTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AddFileValidationView")
     AddFileValidationView_ADDPRODUCTValue
 
 var AddFileValidationView_ADDANOTHERDOWNLOADABLEValue: string
 var AddFileValidationView_ADDANOTHERDOWNLOADABLESet = false
+var AddFileValidationView_ADDANOTHERDOWNLOADABLEFailed = false
 proc ADDANOTHERDOWNLOADABLE*(t: typedesc[AddFileValidationView]): string =
     if not AddFileValidationView_ADDANOTHERDOWNLOADABLESet:
         AddFileValidationView_ADDANOTHERDOWNLOADABLESet = true
-        AddFileValidationView_ADDANOTHERDOWNLOADABLEValue = "Add Another"
+        try:
+            AddFileValidationView_ADDANOTHERDOWNLOADABLEValue = "Add Another"
+        except JException:
+            AddFileValidationView_ADDANOTHERDOWNLOADABLEFailed = true
+            raise
+    elif AddFileValidationView_ADDANOTHERDOWNLOADABLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AddFileValidationView")
     AddFileValidationView_ADDANOTHERDOWNLOADABLEValue
 
 import org/allbinary/business/context/modules/storefront/StoreFrontFactory as StoreFrontFactoryModule

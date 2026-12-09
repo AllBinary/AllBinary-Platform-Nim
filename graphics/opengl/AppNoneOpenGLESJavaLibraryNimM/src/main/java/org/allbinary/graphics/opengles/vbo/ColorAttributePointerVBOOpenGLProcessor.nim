@@ -33,10 +33,17 @@ method process*(this: ColorAttributePointerVBOOpenGLProcessor, gl: GL10, anyType
 
 var ColorAttributePointerVBOOpenGLProcessor_instanceValue: ColorAttributePointerVBOOpenGLProcessor
 var ColorAttributePointerVBOOpenGLProcessor_instanceSet = false
+var ColorAttributePointerVBOOpenGLProcessor_instanceFailed = false
 proc instance*(t: typedesc[ColorAttributePointerVBOOpenGLProcessor]): ColorAttributePointerVBOOpenGLProcessor =
     if not ColorAttributePointerVBOOpenGLProcessor_instanceSet:
         ColorAttributePointerVBOOpenGLProcessor_instanceSet = true
-        ColorAttributePointerVBOOpenGLProcessor_instanceValue = newColorAttributePointerVBOOpenGLProcessor()
+        try:
+            ColorAttributePointerVBOOpenGLProcessor_instanceValue = newColorAttributePointerVBOOpenGLProcessor()
+        except JException:
+            ColorAttributePointerVBOOpenGLProcessor_instanceFailed = true
+            raise
+    elif ColorAttributePointerVBOOpenGLProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ColorAttributePointerVBOOpenGLProcessor")
     ColorAttributePointerVBOOpenGLProcessor_instanceValue
 
 
@@ -58,6 +65,11 @@ method process*(this: ColorAttributePointerVBOOpenGLProcessor, gl: GL10, anyType
 when defined(jStaticCheck):
     proc jStaticCheckColorAttributePointerVBOOpenGLProcessor() {.used.} =
         discard ColorAttributePointerVBOOpenGLProcessor.getInstance()
+        discard ColorAttributePointerVBOOpenGLProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitColorAttributePointerVBOOpenGLProcessor*() =
         discard ColorAttributePointerVBOOpenGLProcessor.instance
 
 

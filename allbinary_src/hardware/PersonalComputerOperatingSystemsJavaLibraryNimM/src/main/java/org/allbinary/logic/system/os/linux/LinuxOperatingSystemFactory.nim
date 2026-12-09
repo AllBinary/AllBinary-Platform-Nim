@@ -48,10 +48,17 @@ export LinuxOSModule
 
 var LinuxOperatingSystemFactory_instanceValue: LinuxOperatingSystemFactory
 var LinuxOperatingSystemFactory_instanceSet = false
+var LinuxOperatingSystemFactory_instanceFailed = false
 proc instance*(t: typedesc[LinuxOperatingSystemFactory]): LinuxOperatingSystemFactory =
     if not LinuxOperatingSystemFactory_instanceSet:
         LinuxOperatingSystemFactory_instanceSet = true
-        LinuxOperatingSystemFactory_instanceValue = newLinuxOperatingSystemFactory()
+        try:
+            LinuxOperatingSystemFactory_instanceValue = newLinuxOperatingSystemFactory()
+        except JException:
+            LinuxOperatingSystemFactory_instanceFailed = true
+            raise
+    elif LinuxOperatingSystemFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinuxOperatingSystemFactory")
     LinuxOperatingSystemFactory_instanceValue
 
 
@@ -96,6 +103,11 @@ method getOperatingSystemInstance*(this: LinuxOperatingSystemFactory): GenericOp
 when defined(jStaticCheck):
     proc jStaticCheckLinuxOperatingSystemFactory() {.used.} =
         discard LinuxOperatingSystemFactory.getInstance()
+        discard LinuxOperatingSystemFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLinuxOperatingSystemFactory*() =
         discard LinuxOperatingSystemFactory.instance
 
 

@@ -89,10 +89,17 @@ export BasicArrayListDModule
 
 var HighScoreNamePersistanceSingleton_SINGLETONValue: HighScoreNamePersistanceSingleton
 var HighScoreNamePersistanceSingleton_SINGLETONSet = false
+var HighScoreNamePersistanceSingleton_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[HighScoreNamePersistanceSingleton]): HighScoreNamePersistanceSingleton =
     if not HighScoreNamePersistanceSingleton_SINGLETONSet:
         HighScoreNamePersistanceSingleton_SINGLETONSet = true
-        HighScoreNamePersistanceSingleton_SINGLETONValue = newHighScoreNamePersistanceSingleton()
+        try:
+            HighScoreNamePersistanceSingleton_SINGLETONValue = newHighScoreNamePersistanceSingleton()
+        except JException:
+            HighScoreNamePersistanceSingleton_SINGLETONFailed = true
+            raise
+    elif HighScoreNamePersistanceSingleton_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HighScoreNamePersistanceSingleton")
     HighScoreNamePersistanceSingleton_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[HighScoreNamePersistanceSingleton], value: HighScoreNamePersistanceSingleton) =
     HighScoreNamePersistanceSingleton_SINGLETONSet = true
@@ -221,6 +228,11 @@ method save*(this: HighScoreNamePersistanceSingleton, abeClientInformation: AbeC
 when defined(jStaticCheck):
     proc jStaticCheckHighScoreNamePersistanceSingleton() {.used.} =
         discard HighScoreNamePersistanceSingleton.getInstance()
+        discard HighScoreNamePersistanceSingleton.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitHighScoreNamePersistanceSingleton*() =
         discard HighScoreNamePersistanceSingleton.SINGLETON
 
 

@@ -55,10 +55,17 @@ export HealthResourcesModule
 
 var HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue: PickedUpLayerInterfaceFactoryInterface
 var HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = false
+var HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = false
 proc pickedUpLayerInterfaceFactoryInterface*(t: typedesc[HealPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface =
     if not HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet:
         HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
-        HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        try:
+            HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY
+        except JException:
+            HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed = true
+            raise
+    elif HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HealPickedUpLayerInterfaceFactory")
     HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceValue
 proc `pickedUpLayerInterfaceFactoryInterface=`*(t: typedesc[HealPickedUpLayerInterfaceFactory], value: PickedUpLayerInterfaceFactoryInterface) =
     HealPickedUpLayerInterfaceFactory_pickedUpLayerInterfaceFactoryInterfaceSet = true
@@ -94,6 +101,11 @@ when defined(jStaticCheck):
     proc jStaticCheckHealPickedUpLayerInterfaceFactory() {.used.} =
         HealPickedUpLayerInterfaceFactory.init()
         discard HealPickedUpLayerInterfaceFactory.getInstance()
+        discard HealPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
+
+
+when defined(jClinits):
+    proc jclinitHealPickedUpLayerInterfaceFactory*() =
         discard HealPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface
 
 

@@ -99,10 +99,17 @@ export UpdateMyFontProcessorModule
 
 var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue: JArray[GeographicMapCellHistory]
 var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet = false
+var GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYFailed = false
 proc NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY*(t: typedesc[GeographicMapCellHistory]): JArray[GeographicMapCellHistory] =
     if not GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet:
         GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet = true
-        GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue = newJArray[GeographicMapCellHistory](0, default(GeographicMapCellHistory))
+        try:
+            GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue = newJArray[GeographicMapCellHistory](0, default(GeographicMapCellHistory))
+        except JException:
+            GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYFailed = true
+            raise
+    elif GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellHistory")
     GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue
 
 
@@ -307,6 +314,11 @@ method init*(this: GeographicMapCellHistory) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellHistory() {.used.} =
+        discard GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellHistory*() =
         discard GeographicMapCellHistory.NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
 
 

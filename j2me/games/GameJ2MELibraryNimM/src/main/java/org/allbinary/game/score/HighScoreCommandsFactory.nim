@@ -34,10 +34,17 @@ export HighScoreCommandsModule
 
 var HighScoreCommandsFactory_instanceValue: HighScoreCommandsFactory
 var HighScoreCommandsFactory_instanceSet = false
+var HighScoreCommandsFactory_instanceFailed = false
 proc instance*(t: typedesc[HighScoreCommandsFactory]): HighScoreCommandsFactory =
     if not HighScoreCommandsFactory_instanceSet:
         HighScoreCommandsFactory_instanceSet = true
-        HighScoreCommandsFactory_instanceValue = newHighScoreCommandsFactory()
+        try:
+            HighScoreCommandsFactory_instanceValue = newHighScoreCommandsFactory()
+        except JException:
+            HighScoreCommandsFactory_instanceFailed = true
+            raise
+    elif HighScoreCommandsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HighScoreCommandsFactory")
     HighScoreCommandsFactory_instanceValue
 
 
@@ -54,6 +61,11 @@ proc newHighScoreCommandsFactory*(): HighScoreCommandsFactory =
 when defined(jStaticCheck):
     proc jStaticCheckHighScoreCommandsFactory() {.used.} =
         discard HighScoreCommandsFactory.getInstance()
+        discard HighScoreCommandsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitHighScoreCommandsFactory*() =
         discard HighScoreCommandsFactory.instance
 
 

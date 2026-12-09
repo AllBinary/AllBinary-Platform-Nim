@@ -36,10 +36,17 @@ method paint*(this: LinePathRelativeAnimation, graphics: Graphics, point: GPoint
 
 var LinePathRelativeAnimation_instanceCValue: LinePathRelativeAnimation
 var LinePathRelativeAnimation_instanceCSet = false
+var LinePathRelativeAnimation_instanceCFailed = false
 proc instanceC*(t: typedesc[LinePathRelativeAnimation]): LinePathRelativeAnimation =
     if not LinePathRelativeAnimation_instanceCSet:
         LinePathRelativeAnimation_instanceCSet = true
-        LinePathRelativeAnimation_instanceCValue = newLinePathRelativeAnimation()
+        try:
+            LinePathRelativeAnimation_instanceCValue = newLinePathRelativeAnimation()
+        except JException:
+            LinePathRelativeAnimation_instanceCFailed = true
+            raise
+    elif LinePathRelativeAnimation_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LinePathRelativeAnimation")
     LinePathRelativeAnimation_instanceCValue
 
 
@@ -59,6 +66,11 @@ method paint*(this: LinePathRelativeAnimation, graphics: Graphics, point: GPoint
 when defined(jStaticCheck):
     proc jStaticCheckLinePathRelativeAnimation() {.used.} =
         discard LinePathRelativeAnimation.getInstance()
+        discard LinePathRelativeAnimation.instanceC
+
+
+when defined(jClinits):
+    proc jclinitLinePathRelativeAnimation*() =
         discard LinePathRelativeAnimation.instanceC
 
 

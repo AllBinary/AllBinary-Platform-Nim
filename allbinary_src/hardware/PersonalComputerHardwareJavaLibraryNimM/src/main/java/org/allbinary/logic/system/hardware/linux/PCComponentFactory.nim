@@ -60,10 +60,17 @@ export CommonStringsModule
 
 var PCComponentFactory_instanceValue: PCComponentFactory
 var PCComponentFactory_instanceSet = false
+var PCComponentFactory_instanceFailed = false
 proc instance*(t: typedesc[PCComponentFactory]): PCComponentFactory =
     if not PCComponentFactory_instanceSet:
         PCComponentFactory_instanceSet = true
-        PCComponentFactory_instanceValue = newPCComponentFactory()
+        try:
+            PCComponentFactory_instanceValue = newPCComponentFactory()
+        except JException:
+            PCComponentFactory_instanceFailed = true
+            raise
+    elif PCComponentFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PCComponentFactory")
     PCComponentFactory_instanceValue
 
 
@@ -133,6 +140,11 @@ method getComponentType*(this: PCComponentFactory, component: string): string {.
 when defined(jStaticCheck):
     proc jStaticCheckPCComponentFactory() {.used.} =
         discard PCComponentFactory.getInstance()
+        discard PCComponentFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPCComponentFactory*() =
         discard PCComponentFactory.instance
 
 

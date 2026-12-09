@@ -33,10 +33,17 @@ proc getInstance*(t: typedesc[TransformInfosData]): TransformInfosData {.discard
 
 var TransformInfosData_instanceValue: TransformInfosData
 var TransformInfosData_instanceSet = false
+var TransformInfosData_instanceFailed = false
 proc instance*(t: typedesc[TransformInfosData]): TransformInfosData =
     if not TransformInfosData_instanceSet:
         TransformInfosData_instanceSet = true
-        TransformInfosData_instanceValue = newTransformInfosData()
+        try:
+            TransformInfosData_instanceValue = newTransformInfosData()
+        except JException:
+            TransformInfosData_instanceFailed = true
+            raise
+    elif TransformInfosData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfosData")
     TransformInfosData_instanceValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[TransformInfosData]): TransformInfosData {.discard
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfosData() {.used.} =
         discard TransformInfosData.getInstance()
+        discard TransformInfosData.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfosData*() =
         discard TransformInfosData.instance
 
 

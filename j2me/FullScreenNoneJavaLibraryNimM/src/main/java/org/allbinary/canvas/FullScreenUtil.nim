@@ -39,10 +39,17 @@ export MainFeatureFactoryModule
 
 var FullScreenUtil_instanceValue: FullScreenUtil
 var FullScreenUtil_instanceSet = false
+var FullScreenUtil_instanceFailed = false
 proc instance*(t: typedesc[FullScreenUtil]): FullScreenUtil =
     if not FullScreenUtil_instanceSet:
         FullScreenUtil_instanceSet = true
-        FullScreenUtil_instanceValue = newFullScreenUtil()
+        try:
+            FullScreenUtil_instanceValue = newFullScreenUtil()
+        except JException:
+            FullScreenUtil_instanceFailed = true
+            raise
+    elif FullScreenUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FullScreenUtil")
     FullScreenUtil_instanceValue
 
 
@@ -76,6 +83,11 @@ method isScreenChangeCanvas*(this: FullScreenUtil, fullScreenInterface: Canvas):
 when defined(jStaticCheck):
     proc jStaticCheckFullScreenUtil() {.used.} =
         discard FullScreenUtil.getInstance()
+        discard FullScreenUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFullScreenUtil*() =
         discard FullScreenUtil.instance
 
 

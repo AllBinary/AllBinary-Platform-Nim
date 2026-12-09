@@ -39,10 +39,17 @@ method toString*(this: AngleInfo): string {.discardable.}
 
 var AngleInfo_ANGLEValue: string
 var AngleInfo_ANGLESet = false
+var AngleInfo_ANGLEFailed = false
 proc ANGLE*(t: typedesc[AngleInfo]): string =
     if not AngleInfo_ANGLESet:
         AngleInfo_ANGLESet = true
-        AngleInfo_ANGLEValue = "Angle: "
+        try:
+            AngleInfo_ANGLEValue = "Angle: "
+        except JException:
+            AngleInfo_ANGLEFailed = true
+            raise
+    elif AngleInfo_ANGLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AngleInfo")
     AngleInfo_ANGLEValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule

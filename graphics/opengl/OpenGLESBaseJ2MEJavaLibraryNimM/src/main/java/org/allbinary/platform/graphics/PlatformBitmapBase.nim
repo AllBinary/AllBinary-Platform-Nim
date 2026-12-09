@@ -17,14 +17,14 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     PlatformBitmapBase* = ref object of JObject
 
 proc newPlatformBitmapBase*(): PlatformBitmapBase
-method getImage*(this: PlatformBitmapBase): Image {.base, discardable.}
+method getImage*(this: PlatformBitmapBase): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import javax/microedition/lcdui/NullImage as NullImageModule
 export NullImageModule
@@ -37,6 +37,6 @@ proc newPlatformBitmapBase*(): PlatformBitmapBase =
     result = PlatformBitmapBase()
     initPlatformBitmapBase(result)
 
-method getImage*(this: PlatformBitmapBase): Image {.base, discardable.} =
+method getImage*(this: PlatformBitmapBase): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return NullImage.NULL_IMAGEStatic
 

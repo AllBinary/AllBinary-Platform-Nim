@@ -32,10 +32,17 @@ method isFile*(this: FileFactory, path: string): bool {.base, discardable.}
 
 var FileFactory_instanceValue: FileFactory
 var FileFactory_instanceSet = false
+var FileFactory_instanceFailed = false
 proc instance*(t: typedesc[FileFactory]): FileFactory =
     if not FileFactory_instanceSet:
         FileFactory_instanceSet = true
-        FileFactory_instanceValue = newFileFactory()
+        try:
+            FileFactory_instanceValue = newFileFactory()
+        except JException:
+            FileFactory_instanceFailed = true
+            raise
+    elif FileFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileFactory")
     FileFactory_instanceValue
 
 
@@ -65,6 +72,11 @@ method isFile*(this: FileFactory, path: string): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckFileFactory() {.used.} =
         discard FileFactory.getInstance()
+        discard FileFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitFileFactory*() =
         discard FileFactory.instance
 
 

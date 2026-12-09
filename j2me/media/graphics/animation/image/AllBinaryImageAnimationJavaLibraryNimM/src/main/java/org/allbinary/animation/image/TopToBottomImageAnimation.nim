@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/ImageSegmentAnimation as ImageSegmentAnimationModule
@@ -31,8 +31,8 @@ type
         currentHeight*: int32
         anchorOfTopToBottomImageAnimation*: int32
 
-proc newTopToBottomImageAnimation*(image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): TopToBottomImageAnimation
-proc initTopToBottomImageAnimation*(this: TopToBottomImageAnimation, image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior)
+proc newTopToBottomImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): TopToBottomImageAnimation
+proc initTopToBottomImageAnimation*(this: TopToBottomImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior)
 method nextFrame*(this: TopToBottomImageAnimation)
 method previousFrame*(this: TopToBottomImageAnimation)
 method setFrame*(this: TopToBottomImageAnimation, index: int32)
@@ -51,14 +51,14 @@ proc initFieldsTopToBottomImageAnimation(this: TopToBottomImageAnimation) =
     this.anchorOfTopToBottomImageAnimation = Anchor.TOP_LEFT
     discard
 
-proc initTopToBottomImageAnimation*(this: TopToBottomImageAnimation, image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior) =
+proc initTopToBottomImageAnimation*(this: TopToBottomImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior) =
         initImageSegmentAnimation(this, image, sequenceArray, animationBehavior)
         this.initFieldsTopToBottomImageAnimation()
         this.currentHeight = 0
         if this.getSequence()[0] == -1:
             this.setFrame(this.getSize() -% 1)
 
-proc newTopToBottomImageAnimation*(image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): TopToBottomImageAnimation =
+proc newTopToBottomImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): TopToBottomImageAnimation =
     result = TopToBottomImageAnimation()
     initTopToBottomImageAnimation(result, image, sequenceArray, animationBehavior)
 
@@ -89,5 +89,5 @@ method paintXY*(this: TopToBottomImageAnimation, graphics: Graphics, x: int32, y
         graphics.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y, this.anchorOfTopToBottomImageAnimation)
 
 when declared(newTopToBottomImageAnimationHook3):
-    newTopToBottomImageAnimationHook3 = proc (image: Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation = newTopToBottomImageAnimation(image, sequenceArray, animationBehavior)
+    newTopToBottomImageAnimationHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation = newTopToBottomImageAnimation(image, sequenceArray, animationBehavior)
 

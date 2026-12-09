@@ -5,8 +5,8 @@
 import allbinary_java
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     OpenGLLogUtil* = ref object of JObject
@@ -17,7 +17,7 @@ type
 proc newOpenGLLogUtil*(): OpenGLLogUtil
 proc getInstance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil {.discardable.}
 method logError*(this: OpenGLLogUtil, gl: GL10) {.base.}
-method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.}
+method logError*(this: OpenGLLogUtil, gl: GL10, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 
 import org/allbinary/image/opengles/OpenGLStrings as OpenGLStringsModule
 export OpenGLStringsModule
@@ -30,10 +30,17 @@ export PreLogUtilModule
 
 var OpenGLLogUtil_instanceValue: OpenGLLogUtil
 var OpenGLLogUtil_instanceSet = false
+var OpenGLLogUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil =
     if not OpenGLLogUtil_instanceSet:
         OpenGLLogUtil_instanceSet = true
-        OpenGLLogUtil_instanceValue = newOpenGLLogUtil()
+        try:
+            OpenGLLogUtil_instanceValue = newOpenGLLogUtil()
+        except JException:
+            OpenGLLogUtil_instanceFailed = true
+            raise
+    elif OpenGLLogUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLLogUtil")
     OpenGLLogUtil_instanceValue
 
 
@@ -71,7 +78,7 @@ method logError*(this: OpenGLLogUtil, gl: GL10) {.base.} =
             else:
                 ForcedLogUtil.log(stringBuffer.toString(), this)
 
-method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.} =
+method logError*(this: OpenGLLogUtil, gl: GL10, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         let error: int32 = gl.glGetError()
         if error != GL10.GL_NO_ERROR:
             let stringBuffer: StringMaker = newStringMaker()
@@ -89,6 +96,11 @@ method logError*(this: OpenGLLogUtil, gl: GL10, image: Image) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLLogUtil() {.used.} =
         discard OpenGLLogUtil.getInstance()
+        discard OpenGLLogUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLLogUtil*() =
         discard OpenGLLogUtil.instance
 
 

@@ -44,10 +44,17 @@ export CommonStringsModule
 
 var ComponentFactory_instanceValue: ComponentFactory
 var ComponentFactory_instanceSet = false
+var ComponentFactory_instanceFailed = false
 proc instance*(t: typedesc[ComponentFactory]): ComponentFactory =
     if not ComponentFactory_instanceSet:
         ComponentFactory_instanceSet = true
-        ComponentFactory_instanceValue = newComponentFactory()
+        try:
+            ComponentFactory_instanceValue = newComponentFactory()
+        except JException:
+            ComponentFactory_instanceFailed = true
+            raise
+    elif ComponentFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ComponentFactory")
     ComponentFactory_instanceValue
 
 
@@ -81,6 +88,11 @@ proc getInstance*(t: typedesc[ComponentFactory]): ComponentFactory {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckComponentFactory() {.used.} =
         discard ComponentFactory.getInstance()
+        discard ComponentFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitComponentFactory*() =
         discard ComponentFactory.instance
 
 

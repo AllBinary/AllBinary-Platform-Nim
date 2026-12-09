@@ -33,10 +33,17 @@ method shouldWait*(this: LicenseUtil, commandListener: CommandListener): bool {.
 
 var LicenseUtil_instanceValue: LicenseUtil
 var LicenseUtil_instanceSet = false
+var LicenseUtil_instanceFailed = false
 proc instance*(t: typedesc[LicenseUtil]): LicenseUtil =
     if not LicenseUtil_instanceSet:
         LicenseUtil_instanceSet = true
-        LicenseUtil_instanceValue = newLicenseUtil()
+        try:
+            LicenseUtil_instanceValue = newLicenseUtil()
+        except JException:
+            LicenseUtil_instanceFailed = true
+            raise
+    elif LicenseUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseUtil")
     LicenseUtil_instanceValue
 
 
@@ -65,6 +72,11 @@ method shouldWait*(this: LicenseUtil, commandListener: CommandListener): bool {.
 when defined(jStaticCheck):
     proc jStaticCheckLicenseUtil() {.used.} =
         discard LicenseUtil.getInstance()
+        discard LicenseUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseUtil*() =
         discard LicenseUtil.instance
 
 

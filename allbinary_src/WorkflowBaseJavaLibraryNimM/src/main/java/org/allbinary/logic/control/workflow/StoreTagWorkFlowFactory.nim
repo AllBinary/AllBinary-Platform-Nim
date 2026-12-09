@@ -52,10 +52,17 @@ export LogConfigTypesModule
 
 var StoreTagWorkFlowFactory_instanceValue: StoreTagWorkFlowFactory
 var StoreTagWorkFlowFactory_instanceSet = false
+var StoreTagWorkFlowFactory_instanceFailed = false
 proc instance*(t: typedesc[StoreTagWorkFlowFactory]): StoreTagWorkFlowFactory =
     if not StoreTagWorkFlowFactory_instanceSet:
         StoreTagWorkFlowFactory_instanceSet = true
-        StoreTagWorkFlowFactory_instanceValue = newStoreTagWorkFlowFactory()
+        try:
+            StoreTagWorkFlowFactory_instanceValue = newStoreTagWorkFlowFactory()
+        except JException:
+            StoreTagWorkFlowFactory_instanceFailed = true
+            raise
+    elif StoreTagWorkFlowFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreTagWorkFlowFactory")
     StoreTagWorkFlowFactory_instanceValue
 
 
@@ -123,6 +130,11 @@ method getInstance*(this: StoreTagWorkFlowFactory, abeClientInformation: AbeClie
 when defined(jStaticCheck):
     proc jStaticCheckStoreTagWorkFlowFactory() {.used.} =
         discard StoreTagWorkFlowFactory.getInstance()
+        discard StoreTagWorkFlowFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStoreTagWorkFlowFactory*() =
         discard StoreTagWorkFlowFactory.instance
 
 

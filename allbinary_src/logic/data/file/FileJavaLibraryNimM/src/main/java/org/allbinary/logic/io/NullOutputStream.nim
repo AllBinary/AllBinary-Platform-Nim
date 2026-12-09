@@ -33,10 +33,17 @@ method close*(this: NullOutputStream)
 
 var NullOutputStream_NULL_OUTPUT_STREAMStaticValue: NullOutputStream
 var NullOutputStream_NULL_OUTPUT_STREAMStaticSet = false
+var NullOutputStream_NULL_OUTPUT_STREAMStaticFailed = false
 proc NULL_OUTPUT_STREAMStatic*(t: typedesc[NullOutputStream]): NullOutputStream =
     if not NullOutputStream_NULL_OUTPUT_STREAMStaticSet:
         NullOutputStream_NULL_OUTPUT_STREAMStaticSet = true
-        NullOutputStream_NULL_OUTPUT_STREAMStaticValue = newNullOutputStream()
+        try:
+            NullOutputStream_NULL_OUTPUT_STREAMStaticValue = newNullOutputStream()
+        except JException:
+            NullOutputStream_NULL_OUTPUT_STREAMStaticFailed = true
+            raise
+    elif NullOutputStream_NULL_OUTPUT_STREAMStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullOutputStream")
     NullOutputStream_NULL_OUTPUT_STREAMStaticValue
 
 
@@ -58,6 +65,11 @@ method close*(this: NullOutputStream) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullOutputStream() {.used.} =
+        discard NullOutputStream.NULL_OUTPUT_STREAMStatic
+
+
+when defined(jClinits):
+    proc jclinitNullOutputStream*() =
         discard NullOutputStream.NULL_OUTPUT_STREAMStatic
 
 

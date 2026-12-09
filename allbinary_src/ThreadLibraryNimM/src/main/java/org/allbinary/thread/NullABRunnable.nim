@@ -30,10 +30,17 @@ method isRunning*(this: NullABRunnable): bool {.discardable.}
 
 var NullABRunnable_instanceValue: NullABRunnable
 var NullABRunnable_instanceSet = false
+var NullABRunnable_instanceFailed = false
 proc instance*(t: typedesc[NullABRunnable]): NullABRunnable =
     if not NullABRunnable_instanceSet:
         NullABRunnable_instanceSet = true
-        NullABRunnable_instanceValue = newNullABRunnable()
+        try:
+            NullABRunnable_instanceValue = newNullABRunnable()
+        except JException:
+            NullABRunnable_instanceFailed = true
+            raise
+    elif NullABRunnable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullABRunnable")
     NullABRunnable_instanceValue
 
 
@@ -53,6 +60,11 @@ method isRunning*(this: NullABRunnable): bool {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckNullABRunnable() {.used.} =
         discard NullABRunnable.getInstance()
+        discard NullABRunnable.instance
+
+
+when defined(jClinits):
+    proc jclinitNullABRunnable*() =
         discard NullABRunnable.instance
 
 

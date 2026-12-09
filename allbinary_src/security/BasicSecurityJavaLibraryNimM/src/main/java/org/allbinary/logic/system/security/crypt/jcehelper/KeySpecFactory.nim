@@ -44,10 +44,17 @@ export CommonStringsModule
 
 var KeySpecFactory_instanceValue: KeySpecFactory
 var KeySpecFactory_instanceSet = false
+var KeySpecFactory_instanceFailed = false
 proc instance*(t: typedesc[KeySpecFactory]): KeySpecFactory =
     if not KeySpecFactory_instanceSet:
         KeySpecFactory_instanceSet = true
-        KeySpecFactory_instanceValue = newKeySpecFactory()
+        try:
+            KeySpecFactory_instanceValue = newKeySpecFactory()
+        except JException:
+            KeySpecFactory_instanceFailed = true
+            raise
+    elif KeySpecFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class KeySpecFactory")
     KeySpecFactory_instanceValue
 
 
@@ -87,6 +94,11 @@ method getInstance*(this: KeySpecFactory, algorithm: string, keyData: JArray[int
 when defined(jStaticCheck):
     proc jStaticCheckKeySpecFactory() {.used.} =
         discard KeySpecFactory.getInstance()
+        discard KeySpecFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitKeySpecFactory*() =
         discard KeySpecFactory.instance
 
 

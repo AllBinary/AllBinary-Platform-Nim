@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[HudResources]): HudResources {.discardable.}
 
 var HudResources_instanceValue: HudResources
 var HudResources_instanceSet = false
+var HudResources_instanceFailed = false
 proc instance*(t: typedesc[HudResources]): HudResources =
     if not HudResources_instanceSet:
         HudResources_instanceSet = true
-        HudResources_instanceValue = newHudResources()
+        try:
+            HudResources_instanceValue = newHudResources()
+        except JException:
+            HudResources_instanceFailed = true
+            raise
+    elif HudResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HudResources")
     HudResources_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newHudResources*(): HudResources =
 when defined(jStaticCheck):
     proc jStaticCheckHudResources() {.used.} =
         discard HudResources.getInstance()
+        discard HudResources.instance
+
+
+when defined(jClinits):
+    proc jclinitHudResources*() =
         discard HudResources.instance
 
 

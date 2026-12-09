@@ -44,10 +44,17 @@ proc getInstance*(t: typedesc[AbeClientInformationData]): AbeClientInformationDa
 
 var AbeClientInformationData_instanceValue: AbeClientInformationData
 var AbeClientInformationData_instanceSet = false
+var AbeClientInformationData_instanceFailed = false
 proc instance*(t: typedesc[AbeClientInformationData]): AbeClientInformationData =
     if not AbeClientInformationData_instanceSet:
         AbeClientInformationData_instanceSet = true
-        AbeClientInformationData_instanceValue = newAbeClientInformationData()
+        try:
+            AbeClientInformationData_instanceValue = newAbeClientInformationData()
+        except JException:
+            AbeClientInformationData_instanceFailed = true
+            raise
+    elif AbeClientInformationData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbeClientInformationData")
     AbeClientInformationData_instanceValue
 
 
@@ -85,6 +92,11 @@ proc newAbeClientInformationData*(): AbeClientInformationData =
 when defined(jStaticCheck):
     proc jStaticCheckAbeClientInformationData() {.used.} =
         discard AbeClientInformationData.getInstance()
+        discard AbeClientInformationData.instance
+
+
+when defined(jClinits):
+    proc jclinitAbeClientInformationData*() =
         discard AbeClientInformationData.instance
 
 

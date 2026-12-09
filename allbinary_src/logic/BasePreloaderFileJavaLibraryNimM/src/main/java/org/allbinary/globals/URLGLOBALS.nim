@@ -35,10 +35,17 @@ export AppUrlGlobalsModule
 
 var URLGLOBALS_urlGlobalsInterfaceValue: UrlGlobalsInterface
 var URLGLOBALS_urlGlobalsInterfaceSet = false
+var URLGLOBALS_urlGlobalsInterfaceFailed = false
 proc urlGlobalsInterface*(t: typedesc[URLGLOBALS]): UrlGlobalsInterface =
     if not URLGLOBALS_urlGlobalsInterfaceSet:
         URLGLOBALS_urlGlobalsInterfaceSet = true
-        URLGLOBALS_urlGlobalsInterfaceValue = AppUrlGlobals.NULL_APP_URL_GLOBALS
+        try:
+            URLGLOBALS_urlGlobalsInterfaceValue = AppUrlGlobals.NULL_APP_URL_GLOBALS
+        except JException:
+            URLGLOBALS_urlGlobalsInterfaceFailed = true
+            raise
+    elif URLGLOBALS_urlGlobalsInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class URLGLOBALS")
     URLGLOBALS_urlGlobalsInterfaceValue
 proc `urlGlobalsInterface=`*(t: typedesc[URLGLOBALS], value: UrlGlobalsInterface) =
     URLGLOBALS_urlGlobalsInterfaceSet = true
@@ -74,6 +81,11 @@ when defined(jStaticCheck):
         discard URLGLOBALS.getWebappPath()
         discard URLGLOBALS.getTestHtmlPath()
         discard URLGLOBALS.getMainPath()
+        discard URLGLOBALS.urlGlobalsInterface
+
+
+when defined(jClinits):
+    proc jclinitURLGLOBALS*() =
         discard URLGLOBALS.urlGlobalsInterface
 
 

@@ -51,10 +51,17 @@ export StreamUtilModule
 
 var FileLockUtil_instanceValue: FileLockUtil
 var FileLockUtil_instanceSet = false
+var FileLockUtil_instanceFailed = false
 proc instance*(t: typedesc[FileLockUtil]): FileLockUtil =
     if not FileLockUtil_instanceSet:
         FileLockUtil_instanceSet = true
-        FileLockUtil_instanceValue = newFileLockUtil()
+        try:
+            FileLockUtil_instanceValue = newFileLockUtil()
+        except JException:
+            FileLockUtil_instanceFailed = true
+            raise
+    elif FileLockUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileLockUtil")
     FileLockUtil_instanceValue
 
 
@@ -140,6 +147,11 @@ method getLock*(this: FileLockUtil, fileChannel: FileChannel): FileLock {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckFileLockUtil() {.used.} =
         discard FileLockUtil.getInstance()
+        discard FileLockUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitFileLockUtil*() =
         discard FileLockUtil.instance
 
 

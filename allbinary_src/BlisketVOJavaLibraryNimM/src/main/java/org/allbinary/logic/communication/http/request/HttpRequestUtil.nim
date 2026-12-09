@@ -32,10 +32,17 @@ export AbPathDataModule
 
 var HttpRequestUtil_instanceValue: HttpRequestUtil
 var HttpRequestUtil_instanceSet = false
+var HttpRequestUtil_instanceFailed = false
 proc instance*(t: typedesc[HttpRequestUtil]): HttpRequestUtil =
     if not HttpRequestUtil_instanceSet:
         HttpRequestUtil_instanceSet = true
-        HttpRequestUtil_instanceValue = newHttpRequestUtil()
+        try:
+            HttpRequestUtil_instanceValue = newHttpRequestUtil()
+        except JException:
+            HttpRequestUtil_instanceFailed = true
+            raise
+    elif HttpRequestUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HttpRequestUtil")
     HttpRequestUtil_instanceValue
 
 
@@ -66,6 +73,11 @@ method generateFileName*(this: HttpRequestUtil, requestPath: string): string {.b
 when defined(jStaticCheck):
     proc jStaticCheckHttpRequestUtil() {.used.} =
         discard HttpRequestUtil.getInstance()
+        discard HttpRequestUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitHttpRequestUtil*() =
         discard HttpRequestUtil.instance
 
 

@@ -216,18 +216,32 @@ proc main*(t: typedesc[MyFrame], args: JArray[string])
 
 var MyFrame_MAXWORKAREASValue: int32
 var MyFrame_MAXWORKAREASSet = false
+var MyFrame_MAXWORKAREASFailed = false
 proc MAXWORKAREAS*(t: typedesc[MyFrame]): int32 =
     if not MyFrame_MAXWORKAREASSet:
         MyFrame_MAXWORKAREASSet = true
-        MyFrame_MAXWORKAREASValue = 10
+        try:
+            MyFrame_MAXWORKAREASValue = 10
+        except JException:
+            MyFrame_MAXWORKAREASFailed = true
+            raise
+    elif MyFrame_MAXWORKAREASFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFrame")
     MyFrame_MAXWORKAREASValue
 
 var MyFrame_numberOfWorkAreasValue: int32
 var MyFrame_numberOfWorkAreasSet = false
+var MyFrame_numberOfWorkAreasFailed = false
 proc numberOfWorkAreas*(t: typedesc[MyFrame]): int32 =
     if not MyFrame_numberOfWorkAreasSet:
         MyFrame_numberOfWorkAreasSet = true
-        MyFrame_numberOfWorkAreasValue = 0
+        try:
+            MyFrame_numberOfWorkAreasValue = 0
+        except JException:
+            MyFrame_numberOfWorkAreasFailed = true
+            raise
+    elif MyFrame_numberOfWorkAreasFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFrame")
     MyFrame_numberOfWorkAreasValue
 proc `numberOfWorkAreas=`*(t: typedesc[MyFrame], value: int32) =
     MyFrame_numberOfWorkAreasSet = true
@@ -235,10 +249,17 @@ proc `numberOfWorkAreas=`*(t: typedesc[MyFrame], value: int32) =
 
 var MyFrame_PATHValue: string
 var MyFrame_PATHSet = false
+var MyFrame_PATHFailed = false
 proc PATH*(t: typedesc[MyFrame]): string =
     if not MyFrame_PATHSet:
         MyFrame_PATHSet = true
-        MyFrame_PATHValue = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
+        try:
+            MyFrame_PATHValue = "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"
+        except JException:
+            MyFrame_PATHFailed = true
+            raise
+    elif MyFrame_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFrame")
     MyFrame_PATHValue
 
 import org/allbinary/dom/DomHelper as DomHelperModule
@@ -268,26 +289,47 @@ export DocumentModule
 
 var MyFrame_SAVE_PATHValue: string
 var MyFrame_SAVE_PATHSet = false
+var MyFrame_SAVE_PATHFailed = false
 proc SAVE_PATH*(t: typedesc[MyFrame]): string =
     if not MyFrame_SAVE_PATHSet:
         MyFrame_SAVE_PATHSet = true
-        MyFrame_SAVE_PATHValue = jstr(MyFrame.PATH) & jstr("/save")
+        try:
+            MyFrame_SAVE_PATHValue = jstr(MyFrame.PATH) & jstr("/save")
+        except JException:
+            MyFrame_SAVE_PATHFailed = true
+            raise
+    elif MyFrame_SAVE_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFrame")
     MyFrame_SAVE_PATHValue
 
 var MyFrame_TEMPLATE_EXPORT_PATHValue: string
 var MyFrame_TEMPLATE_EXPORT_PATHSet = false
+var MyFrame_TEMPLATE_EXPORT_PATHFailed = false
 proc TEMPLATE_EXPORT_PATH*(t: typedesc[MyFrame]): string =
     if not MyFrame_TEMPLATE_EXPORT_PATHSet:
         MyFrame_TEMPLATE_EXPORT_PATHSet = true
-        MyFrame_TEMPLATE_EXPORT_PATHValue = jstr(MyFrame.PATH) & jstr("/templates/export")
+        try:
+            MyFrame_TEMPLATE_EXPORT_PATHValue = jstr(MyFrame.PATH) & jstr("/templates/export")
+        except JException:
+            MyFrame_TEMPLATE_EXPORT_PATHFailed = true
+            raise
+    elif MyFrame_TEMPLATE_EXPORT_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFrame")
     MyFrame_TEMPLATE_EXPORT_PATHValue
 
 var MyFrame_statusJLabelValue: JLabel
 var MyFrame_statusJLabelSet = false
+var MyFrame_statusJLabelFailed = false
 proc statusJLabel*(t: typedesc[MyFrame]): JLabel =
     if not MyFrame_statusJLabelSet:
         MyFrame_statusJLabelSet = true
-        MyFrame_statusJLabelValue = nil
+        try:
+            MyFrame_statusJLabelValue = nil
+        except JException:
+            MyFrame_statusJLabelFailed = true
+            raise
+    elif MyFrame_statusJLabelFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MyFrame")
     MyFrame_statusJLabelValue
 proc `statusJLabel=`*(t: typedesc[MyFrame], value: JLabel) =
     MyFrame_statusJLabelSet = true
@@ -727,6 +769,13 @@ proc main*(t: typedesc[MyFrame], args: JArray[string]) =
 when defined(jStaticCheck):
     proc jStaticCheckMyFrame() {.used.} =
         MyFrame.main(default(JArray[string]))
+        discard MyFrame.SAVE_PATH
+        discard MyFrame.TEMPLATE_EXPORT_PATH
+        discard MyFrame.statusJLabel
+
+
+when defined(jClinits):
+    proc jclinitMyFrame*() =
         discard MyFrame.SAVE_PATH
         discard MyFrame.TEMPLATE_EXPORT_PATH
         discard MyFrame.statusJLabel

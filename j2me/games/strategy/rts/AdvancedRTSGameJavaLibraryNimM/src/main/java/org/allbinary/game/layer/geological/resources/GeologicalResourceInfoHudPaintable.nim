@@ -37,10 +37,17 @@ method paint*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics)
 
 var GeologicalResourceInfoHudPaintable_RESOURCESValue: string
 var GeologicalResourceInfoHudPaintable_RESOURCESSet = false
+var GeologicalResourceInfoHudPaintable_RESOURCESFailed = false
 proc RESOURCES*(t: typedesc[GeologicalResourceInfoHudPaintable]): string =
     if not GeologicalResourceInfoHudPaintable_RESOURCESSet:
         GeologicalResourceInfoHudPaintable_RESOURCESSet = true
-        GeologicalResourceInfoHudPaintable_RESOURCESValue = "Resources: "
+        try:
+            GeologicalResourceInfoHudPaintable_RESOURCESValue = "Resources: "
+        except JException:
+            GeologicalResourceInfoHudPaintable_RESOURCESFailed = true
+            raise
+    elif GeologicalResourceInfoHudPaintable_RESOURCESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeologicalResourceInfoHudPaintable")
     GeologicalResourceInfoHudPaintable_RESOURCESValue
 
 import javax/microedition/lcdui/Font as FontModule

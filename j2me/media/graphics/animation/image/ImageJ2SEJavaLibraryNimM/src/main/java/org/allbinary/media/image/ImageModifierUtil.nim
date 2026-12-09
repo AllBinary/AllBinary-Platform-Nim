@@ -23,8 +23,8 @@ import java/awt/image/ColorModel as ColorModelModule
 export ColorModelModule
 import java/awt/image/WritableRaster as WritableRasterModule
 export WritableRasterModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/media/image/ImageUtil as ImageUtilModule
@@ -38,11 +38,11 @@ type
 proc newImageModifierUtil*(): ImageModifierUtil
 proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.}
 method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.}
-method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
-method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.}
-method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.}
-method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.}
-method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.}
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.}
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, alphaInt: int32) {.base.}
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.}
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method reset*(this: ImageModifierUtil) {.base.}
 
 import org/allbinary/graphics/Anchor as AnchorModule
@@ -56,10 +56,17 @@ export ImageCreationUtilModule
 
 var ImageModifierUtil_instanceValue: ImageModifierUtil
 var ImageModifierUtil_instanceSet = false
+var ImageModifierUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageModifierUtil]): ImageModifierUtil =
     if not ImageModifierUtil_instanceSet:
         ImageModifierUtil_instanceSet = true
-        ImageModifierUtil_instanceValue = newImageModifierUtil()
+        try:
+            ImageModifierUtil_instanceValue = newImageModifierUtil()
+        except JException:
+            ImageModifierUtil_instanceFailed = true
+            raise
+    elif ImageModifierUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageModifierUtil")
     ImageModifierUtil_instanceValue
 
 
@@ -82,7 +89,7 @@ proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.d
 method setBasicColorP*(this: ImageModifierUtil, basicColor: BasicColor) {.base.} =
         discard
 
-method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+method setColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
         let newBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(image)
         let r: int16 = basicColor.red
         let g: int16 = basicColor.green
@@ -112,7 +119,7 @@ method setColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Ima
                         if rx != 0 or gx != 0 or bx != 0:
                             newBufferedImage.setRGB(index, index2, (ax shl 24) or ((int32(r) shl 16)) or ((int32(g) shl 8)) or int32((b)))
 
-method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
+method changeColor*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, basicColor: BasicColor) {.base.} =
         let newBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(image)
         let MAX: float32 = 255'f32
         let r: float32 = (float32(basicColor.red)) / MAX
@@ -145,7 +152,7 @@ method changeColor*(this: ImageModifierUtil, unusedOriginalImage: Image, image: 
                         bx = jToInt32(float64(float32(bx) * b))
                         newBufferedImage.setRGB(index, index2, (ax shl 24) or (rx shl 16) or (gx shl 8) or (bx))
 
-method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Image, imageIndex: int32, alphaInt: int32) {.base.} =
+method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, imageIndex: int32, alphaInt: int32) {.base.} =
         var alpha: int8 = jToInt8(alphaInt)
         let newBufferedImage: BufferedImage = this.imageUtil.getBufferedImage(image)
         let width: int32 = image.getWidth()
@@ -163,17 +170,17 @@ method setAlpha*(this: ImageModifierUtil, unusedOriginalImage: Image, image: Ima
                         this.colorArray[0] = int32(alpha) and this.colorArray[0]
                         raster.setPixel(index, index2, this.colorArray)
 
-method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]): JArray[Image] {.base, discardable.} =
+method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =
         try:
-            let newImageArray: JArray[Image] = newJArray[Image](originalImageArray.length, default(Image))
+            let newImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](originalImageArray.length, default(JQ_javax_microedition_lcdui_ImageModule.Image))
             let size: int32 = newImageArray.length
-            var originalImage: Image = nil
+            var originalImage: JQ_javax_microedition_lcdui_ImageModule.Image = nil
             block:
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
                     originalImage = originalImageArray[index]
-                    let image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+                    let image: JQ_javax_microedition_lcdui_ImageModule.Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
                     image.getGraphics().drawImage(originalImage, 0, 0, Anchor.TOP_LEFT)
                     newImageArray[index] = image
             return newImageArray
@@ -183,7 +190,7 @@ method getImageArray*(this: ImageModifierUtil, originalImageArray: JArray[Image]
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "getImageArray", e)
             return originalImageArray
 
-method handleImage*(this: ImageModifierUtil, imageArray: JArray[Image], index: int32, image: Image) {.base.} =
+method handleImage*(this: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         discard
 
 method reset*(this: ImageModifierUtil) {.base.} =
@@ -192,6 +199,11 @@ method reset*(this: ImageModifierUtil) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageModifierUtil() {.used.} =
         discard ImageModifierUtil.getInstanceOrCreate()
+        discard ImageModifierUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageModifierUtil*() =
         discard ImageModifierUtil.instance
 
 

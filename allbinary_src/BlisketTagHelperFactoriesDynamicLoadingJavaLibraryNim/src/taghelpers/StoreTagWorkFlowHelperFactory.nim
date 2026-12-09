@@ -31,18 +31,32 @@ method getInstance*(this: StoreTagWorkFlowHelperFactory, propertiesHashMap: Hash
 
 var StoreTagWorkFlowHelperFactory_CLASSNAMEValue: string
 var StoreTagWorkFlowHelperFactory_CLASSNAMESet = false
+var StoreTagWorkFlowHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[StoreTagWorkFlowHelperFactory]): string =
     if not StoreTagWorkFlowHelperFactory_CLASSNAMESet:
         StoreTagWorkFlowHelperFactory_CLASSNAMESet = true
-        StoreTagWorkFlowHelperFactory_CLASSNAMEValue = "taghelpers.StoreTagWorkFlowHelper"
+        try:
+            StoreTagWorkFlowHelperFactory_CLASSNAMEValue = "taghelpers.StoreTagWorkFlowHelper"
+        except JException:
+            StoreTagWorkFlowHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif StoreTagWorkFlowHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreTagWorkFlowHelperFactory")
     StoreTagWorkFlowHelperFactory_CLASSNAMEValue
 
 var StoreTagWorkFlowHelperFactory_FACTORYNAMEValue: string
 var StoreTagWorkFlowHelperFactory_FACTORYNAMESet = false
+var StoreTagWorkFlowHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[StoreTagWorkFlowHelperFactory]): string =
     if not StoreTagWorkFlowHelperFactory_FACTORYNAMESet:
         StoreTagWorkFlowHelperFactory_FACTORYNAMESet = true
-        StoreTagWorkFlowHelperFactory_FACTORYNAMEValue = "taghelpers.StoreTagWorkFlowHelperFactory"
+        try:
+            StoreTagWorkFlowHelperFactory_FACTORYNAMEValue = "taghelpers.StoreTagWorkFlowHelperFactory"
+        except JException:
+            StoreTagWorkFlowHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif StoreTagWorkFlowHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreTagWorkFlowHelperFactory")
     StoreTagWorkFlowHelperFactory_FACTORYNAMEValue
 
 import admin/taghelpers/HelperFactory as HelperFactoryModule

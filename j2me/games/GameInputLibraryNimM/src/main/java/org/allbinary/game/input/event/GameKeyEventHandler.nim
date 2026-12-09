@@ -48,10 +48,17 @@ method removeListener*(this: GameKeyEventHandler, eventListenerInterface: EventL
 
 var GameKeyEventHandler_instanceValue: GameKeyEventHandler
 var GameKeyEventHandler_instanceSet = false
+var GameKeyEventHandler_instanceFailed = false
 proc instance*(t: typedesc[GameKeyEventHandler]): GameKeyEventHandler =
     if not GameKeyEventHandler_instanceSet:
         GameKeyEventHandler_instanceSet = true
-        GameKeyEventHandler_instanceValue = newGameKeyEventHandler()
+        try:
+            GameKeyEventHandler_instanceValue = newGameKeyEventHandler()
+        except JException:
+            GameKeyEventHandler_instanceFailed = true
+            raise
+    elif GameKeyEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKeyEventHandler")
     GameKeyEventHandler_instanceValue
 
 
@@ -100,6 +107,11 @@ method removeListener*(this: GameKeyEventHandler, eventListenerInterface: EventL
 when defined(jStaticCheck):
     proc jStaticCheckGameKeyEventHandler() {.used.} =
         discard GameKeyEventHandler.getInstance()
+        discard GameKeyEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitGameKeyEventHandler*() =
         discard GameKeyEventHandler.instance
 
 

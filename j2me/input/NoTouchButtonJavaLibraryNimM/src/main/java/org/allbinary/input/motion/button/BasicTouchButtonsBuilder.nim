@@ -39,10 +39,17 @@ export BasicArrayListUtilModule
 
 var BasicTouchButtonsBuilder_SINGLETONValue: BasicTouchButtonsBuilder
 var BasicTouchButtonsBuilder_SINGLETONSet = false
+var BasicTouchButtonsBuilder_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[BasicTouchButtonsBuilder]): BasicTouchButtonsBuilder =
     if not BasicTouchButtonsBuilder_SINGLETONSet:
         BasicTouchButtonsBuilder_SINGLETONSet = true
-        BasicTouchButtonsBuilder_SINGLETONValue = newBasicTouchButtonsBuilder()
+        try:
+            BasicTouchButtonsBuilder_SINGLETONValue = newBasicTouchButtonsBuilder()
+        except JException:
+            BasicTouchButtonsBuilder_SINGLETONFailed = true
+            raise
+    elif BasicTouchButtonsBuilder_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicTouchButtonsBuilder")
     BasicTouchButtonsBuilder_SINGLETONValue
 
 
@@ -75,6 +82,11 @@ method getList*(this: BasicTouchButtonsBuilder): BasicArrayList {.discardable.} 
 when defined(jStaticCheck):
     proc jStaticCheckBasicTouchButtonsBuilder() {.used.} =
         discard BasicTouchButtonsBuilder.getInstance()
+        discard BasicTouchButtonsBuilder.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitBasicTouchButtonsBuilder*() =
         discard BasicTouchButtonsBuilder.SINGLETON
 
 

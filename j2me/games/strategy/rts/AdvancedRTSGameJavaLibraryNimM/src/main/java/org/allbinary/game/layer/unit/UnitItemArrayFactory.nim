@@ -46,8 +46,8 @@ method getItems*(this: UnitItemArrayFactory): JArray[ABCustomItem] {.discardable
 method getResources*(this: UnitItemArrayFactory): JArray[BasicGameResources] {.base, discardable.}
 method indexOf*(this: UnitItemArrayFactory, basicGameResources: BasicGameResources): int32 {.base, discardable.}
 
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/ImageItem as ImageItemModule
 export ImageItemModule
 import org/allbinary/game/layer/RTSGameStrings as RTSGameStringsModule
@@ -69,10 +69,17 @@ export ImageCacheModule
 
 var UnitItemArrayFactory_ITEMSValue: JArray[ABCustomItem]
 var UnitItemArrayFactory_ITEMSSet = false
+var UnitItemArrayFactory_ITEMSFailed = false
 proc ITEMS*(t: typedesc[UnitItemArrayFactory]): JArray[ABCustomItem] =
     if not UnitItemArrayFactory_ITEMSSet:
         UnitItemArrayFactory_ITEMSSet = true
-        UnitItemArrayFactory_ITEMSValue = CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY
+        try:
+            UnitItemArrayFactory_ITEMSValue = CustomItemUtil.getInstance().CUSTOM_ITEM_ARRAY
+        except JException:
+            UnitItemArrayFactory_ITEMSFailed = true
+            raise
+    elif UnitItemArrayFactory_ITEMSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitItemArrayFactory")
     UnitItemArrayFactory_ITEMSValue
 
 
@@ -100,7 +107,7 @@ method createFlagItem*(this: UnitItemArrayFactory, flagResources: FlagGameResour
 
 method createNamedFlagItem*(this: UnitItemArrayFactory, flagResources: FlagGameResources, name: string, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): ABCustomItem {.base, discardable.} =
         let IMAGE_CACHE: ImageCache = GameFeatureImageCacheFactory.getInstance()
-        let image: Image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = IMAGE_CACHE.getWithKey(flagResources.RESOURCE_ICON)
         let item: ABCustomItem = newLayerInterfaceFactoryImageItem(name, image, ImageItem.LAYOUT_DEFAULT, flagResources.NAME, this.basicColor, newJArrayFromRefs[Animation](newRTSLayerTextAnimation(RTSGameStrings.getInstance().DRAGGABLE, image)), layerInterfaceFactoryInterface)
         return item
 
@@ -121,6 +128,11 @@ method indexOf*(this: UnitItemArrayFactory, basicGameResources: BasicGameResourc
 
 when defined(jStaticCheck):
     proc jStaticCheckUnitItemArrayFactory() {.used.} =
+        discard UnitItemArrayFactory.ITEMS
+
+
+when defined(jClinits):
+    proc jclinitUnitItemArrayFactory*() =
         discard UnitItemArrayFactory.ITEMS
 
 

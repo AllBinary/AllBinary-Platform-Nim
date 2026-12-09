@@ -51,10 +51,17 @@ export BasicArrayListDModule
 
 var CheatGameInputProcessor_inputProcessorValue: SpecialGameInputInterface
 var CheatGameInputProcessor_inputProcessorSet = false
+var CheatGameInputProcessor_inputProcessorFailed = false
 proc inputProcessor*(t: typedesc[CheatGameInputProcessor]): SpecialGameInputInterface =
     if not CheatGameInputProcessor_inputProcessorSet:
         CheatGameInputProcessor_inputProcessorSet = true
-        CheatGameInputProcessor_inputProcessorValue = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT
+        try:
+            CheatGameInputProcessor_inputProcessorValue = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT
+        except JException:
+            CheatGameInputProcessor_inputProcessorFailed = true
+            raise
+    elif CheatGameInputProcessor_inputProcessorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CheatGameInputProcessor")
     CheatGameInputProcessor_inputProcessorValue
 proc `inputProcessor=`*(t: typedesc[CheatGameInputProcessor], value: SpecialGameInputInterface) =
     CheatGameInputProcessor_inputProcessorSet = true
@@ -119,6 +126,11 @@ method update*(this: CheatGameInputProcessor) =
 
 when defined(jStaticCheck):
     proc jStaticCheckCheatGameInputProcessor() {.used.} =
+        discard CheatGameInputProcessor.inputProcessor
+
+
+when defined(jClinits):
+    proc jclinitCheatGameInputProcessor*() =
         discard CheatGameInputProcessor.inputProcessor
 
 

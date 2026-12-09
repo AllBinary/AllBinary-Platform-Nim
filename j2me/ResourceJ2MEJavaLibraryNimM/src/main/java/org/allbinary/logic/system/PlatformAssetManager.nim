@@ -33,10 +33,17 @@ export ResourceUtilModule
 
 var PlatformAssetManager_instanceValue: PlatformAssetManager
 var PlatformAssetManager_instanceSet = false
+var PlatformAssetManager_instanceFailed = false
 proc instance*(t: typedesc[PlatformAssetManager]): PlatformAssetManager =
     if not PlatformAssetManager_instanceSet:
         PlatformAssetManager_instanceSet = true
-        PlatformAssetManager_instanceValue = newPlatformAssetManager()
+        try:
+            PlatformAssetManager_instanceValue = newPlatformAssetManager()
+        except JException:
+            PlatformAssetManager_instanceFailed = true
+            raise
+    elif PlatformAssetManager_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlatformAssetManager")
     PlatformAssetManager_instanceValue
 
 
@@ -58,6 +65,11 @@ method getResourceAsStream*(this: PlatformAssetManager, resource: string): Input
 when defined(jStaticCheck):
     proc jStaticCheckPlatformAssetManager() {.used.} =
         discard PlatformAssetManager.getInstance()
+        discard PlatformAssetManager.instance
+
+
+when defined(jClinits):
+    proc jclinitPlatformAssetManager*() =
         discard PlatformAssetManager.instance
 
 

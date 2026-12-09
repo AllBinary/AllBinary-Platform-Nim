@@ -44,10 +44,17 @@ export BasicArrayListDModule
 
 var BasicLayerProcessor_NULL_LAYER_PROCESSORValue: BasicLayerProcessor
 var BasicLayerProcessor_NULL_LAYER_PROCESSORSet = false
+var BasicLayerProcessor_NULL_LAYER_PROCESSORFailed = false
 proc NULL_LAYER_PROCESSOR*(t: typedesc[BasicLayerProcessor]): BasicLayerProcessor =
     if not BasicLayerProcessor_NULL_LAYER_PROCESSORSet:
         BasicLayerProcessor_NULL_LAYER_PROCESSORSet = true
-        BasicLayerProcessor_NULL_LAYER_PROCESSORValue = newBasicLayerProcessor()
+        try:
+            BasicLayerProcessor_NULL_LAYER_PROCESSORValue = newBasicLayerProcessor()
+        except JException:
+            BasicLayerProcessor_NULL_LAYER_PROCESSORFailed = true
+            raise
+    elif BasicLayerProcessor_NULL_LAYER_PROCESSORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicLayerProcessor")
     BasicLayerProcessor_NULL_LAYER_PROCESSORValue
 
 
@@ -77,6 +84,11 @@ method getList*(this: BasicLayerProcessor): BasicArrayList {.base, discardable.}
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicLayerProcessor() {.used.} =
+        discard BasicLayerProcessor.NULL_LAYER_PROCESSOR
+
+
+when defined(jClinits):
+    proc jclinitBasicLayerProcessor*() =
         discard BasicLayerProcessor.NULL_LAYER_PROCESSOR
 
 

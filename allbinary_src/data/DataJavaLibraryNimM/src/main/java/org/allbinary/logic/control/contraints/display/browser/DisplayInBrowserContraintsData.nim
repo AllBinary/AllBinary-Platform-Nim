@@ -26,42 +26,77 @@ proc initDisplayInBrowserContraintsData*(this: DisplayInBrowserContraintsData)
 
 var DisplayInBrowserContraintsData_NAMEValue: string
 var DisplayInBrowserContraintsData_NAMESet = false
+var DisplayInBrowserContraintsData_NAMEFailed = false
 proc NAME*(t: typedesc[DisplayInBrowserContraintsData]): string =
     if not DisplayInBrowserContraintsData_NAMESet:
         DisplayInBrowserContraintsData_NAMESet = true
-        DisplayInBrowserContraintsData_NAMEValue = "DISPLAYBROWSERCONSTRAINTS_NAME"
+        try:
+            DisplayInBrowserContraintsData_NAMEValue = "DISPLAYBROWSERCONSTRAINTS_NAME"
+        except JException:
+            DisplayInBrowserContraintsData_NAMEFailed = true
+            raise
+    elif DisplayInBrowserContraintsData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayInBrowserContraintsData")
     DisplayInBrowserContraintsData_NAMEValue
 
 var DisplayInBrowserContraintsData_FRAMEABLEValue: string
 var DisplayInBrowserContraintsData_FRAMEABLESet = false
+var DisplayInBrowserContraintsData_FRAMEABLEFailed = false
 proc FRAMEABLE*(t: typedesc[DisplayInBrowserContraintsData]): string =
     if not DisplayInBrowserContraintsData_FRAMEABLESet:
         DisplayInBrowserContraintsData_FRAMEABLESet = true
-        DisplayInBrowserContraintsData_FRAMEABLEValue = "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE"
+        try:
+            DisplayInBrowserContraintsData_FRAMEABLEValue = "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE"
+        except JException:
+            DisplayInBrowserContraintsData_FRAMEABLEFailed = true
+            raise
+    elif DisplayInBrowserContraintsData_FRAMEABLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayInBrowserContraintsData")
     DisplayInBrowserContraintsData_FRAMEABLEValue
 
 var DisplayInBrowserContraintsData_MOUNTABLEValue: string
 var DisplayInBrowserContraintsData_MOUNTABLESet = false
+var DisplayInBrowserContraintsData_MOUNTABLEFailed = false
 proc MOUNTABLE*(t: typedesc[DisplayInBrowserContraintsData]): string =
     if not DisplayInBrowserContraintsData_MOUNTABLESet:
         DisplayInBrowserContraintsData_MOUNTABLESet = true
-        DisplayInBrowserContraintsData_MOUNTABLEValue = "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE"
+        try:
+            DisplayInBrowserContraintsData_MOUNTABLEValue = "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE"
+        except JException:
+            DisplayInBrowserContraintsData_MOUNTABLEFailed = true
+            raise
+    elif DisplayInBrowserContraintsData_MOUNTABLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayInBrowserContraintsData")
     DisplayInBrowserContraintsData_MOUNTABLEValue
 
 var DisplayInBrowserContraintsData_QUICKFRAMEABLEValue: string
 var DisplayInBrowserContraintsData_QUICKFRAMEABLESet = false
+var DisplayInBrowserContraintsData_QUICKFRAMEABLEFailed = false
 proc QUICKFRAMEABLE*(t: typedesc[DisplayInBrowserContraintsData]): string =
     if not DisplayInBrowserContraintsData_QUICKFRAMEABLESet:
         DisplayInBrowserContraintsData_QUICKFRAMEABLESet = true
-        DisplayInBrowserContraintsData_QUICKFRAMEABLEValue = "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE"
+        try:
+            DisplayInBrowserContraintsData_QUICKFRAMEABLEValue = "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE"
+        except JException:
+            DisplayInBrowserContraintsData_QUICKFRAMEABLEFailed = true
+            raise
+    elif DisplayInBrowserContraintsData_QUICKFRAMEABLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayInBrowserContraintsData")
     DisplayInBrowserContraintsData_QUICKFRAMEABLEValue
 
 var DisplayInBrowserContraintsData_MOUNTABLELINKValue: string
 var DisplayInBrowserContraintsData_MOUNTABLELINKSet = false
+var DisplayInBrowserContraintsData_MOUNTABLELINKFailed = false
 proc MOUNTABLELINK*(t: typedesc[DisplayInBrowserContraintsData]): string =
     if not DisplayInBrowserContraintsData_MOUNTABLELINKSet:
         DisplayInBrowserContraintsData_MOUNTABLELINKSet = true
-        DisplayInBrowserContraintsData_MOUNTABLELINKValue = "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK"
+        try:
+            DisplayInBrowserContraintsData_MOUNTABLELINKValue = "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK"
+        except JException:
+            DisplayInBrowserContraintsData_MOUNTABLELINKFailed = true
+            raise
+    elif DisplayInBrowserContraintsData_MOUNTABLELINKFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DisplayInBrowserContraintsData")
     DisplayInBrowserContraintsData_MOUNTABLELINKValue
 
 

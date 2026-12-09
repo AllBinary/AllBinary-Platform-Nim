@@ -35,10 +35,17 @@ method close*(this: NullReader)
 
 var NullReader_NULL_READERStaticValue: NullReader
 var NullReader_NULL_READERStaticSet = false
+var NullReader_NULL_READERStaticFailed = false
 proc NULL_READERStatic*(t: typedesc[NullReader]): NullReader =
     if not NullReader_NULL_READERStaticSet:
         NullReader_NULL_READERStaticSet = true
-        NullReader_NULL_READERStaticValue = newNullReader()
+        try:
+            NullReader_NULL_READERStaticValue = newNullReader()
+        except JException:
+            NullReader_NULL_READERStaticFailed = true
+            raise
+    elif NullReader_NULL_READERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullReader")
     NullReader_NULL_READERStaticValue
 
 
@@ -66,6 +73,11 @@ method close*(this: NullReader) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullReader() {.used.} =
+        discard NullReader.NULL_READERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullReader*() =
         discard NullReader.NULL_READERStatic
 
 

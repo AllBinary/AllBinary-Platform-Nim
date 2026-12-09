@@ -48,10 +48,17 @@ export LicenseStringsModule
 
 var LockedFeatureNotificationUtil_instanceValue: LockedFeatureNotificationUtil
 var LockedFeatureNotificationUtil_instanceSet = false
+var LockedFeatureNotificationUtil_instanceFailed = false
 proc instance*(t: typedesc[LockedFeatureNotificationUtil]): LockedFeatureNotificationUtil =
     if not LockedFeatureNotificationUtil_instanceSet:
         LockedFeatureNotificationUtil_instanceSet = true
-        LockedFeatureNotificationUtil_instanceValue = newLockedFeatureNotificationUtil()
+        try:
+            LockedFeatureNotificationUtil_instanceValue = newLockedFeatureNotificationUtil()
+        except JException:
+            LockedFeatureNotificationUtil_instanceFailed = true
+            raise
+    elif LockedFeatureNotificationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LockedFeatureNotificationUtil")
     LockedFeatureNotificationUtil_instanceValue
 
 
@@ -82,6 +89,11 @@ method fireWithColor*(this: LockedFeatureNotificationUtil, basicColor: BasicColo
 when defined(jStaticCheck):
     proc jStaticCheckLockedFeatureNotificationUtil() {.used.} =
         discard LockedFeatureNotificationUtil.getInstance()
+        discard LockedFeatureNotificationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLockedFeatureNotificationUtil*() =
         discard LockedFeatureNotificationUtil.instance
 
 

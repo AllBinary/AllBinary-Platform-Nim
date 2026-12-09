@@ -28,19 +28,33 @@ proc reset*(t: typedesc[FinalPositionRaceTrackFactory])
 
 var FinalPositionRaceTrackFactory_FIRST_POSITIONValue: int32
 var FinalPositionRaceTrackFactory_FIRST_POSITIONSet = false
+var FinalPositionRaceTrackFactory_FIRST_POSITIONFailed = false
 proc FIRST_POSITION*(t: typedesc[FinalPositionRaceTrackFactory]): int32 =
     if not FinalPositionRaceTrackFactory_FIRST_POSITIONSet:
         FinalPositionRaceTrackFactory_FIRST_POSITIONSet = true
-        FinalPositionRaceTrackFactory_FIRST_POSITIONValue = 1
+        try:
+            FinalPositionRaceTrackFactory_FIRST_POSITIONValue = 1
+        except JException:
+            FinalPositionRaceTrackFactory_FIRST_POSITIONFailed = true
+            raise
+    elif FinalPositionRaceTrackFactory_FIRST_POSITIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FinalPositionRaceTrackFactory")
     FinalPositionRaceTrackFactory_FIRST_POSITIONValue
 
 
 var FinalPositionRaceTrackFactory_indexValue: int32
 var FinalPositionRaceTrackFactory_indexSet = false
+var FinalPositionRaceTrackFactory_indexFailed = false
 proc index*(t: typedesc[FinalPositionRaceTrackFactory]): int32 =
     if not FinalPositionRaceTrackFactory_indexSet:
         FinalPositionRaceTrackFactory_indexSet = true
-        FinalPositionRaceTrackFactory_indexValue = FinalPositionRaceTrackFactory.FIRST_POSITION
+        try:
+            FinalPositionRaceTrackFactory_indexValue = FinalPositionRaceTrackFactory.FIRST_POSITION
+        except JException:
+            FinalPositionRaceTrackFactory_indexFailed = true
+            raise
+    elif FinalPositionRaceTrackFactory_indexFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FinalPositionRaceTrackFactory")
     FinalPositionRaceTrackFactory_indexValue
 proc `index=`*(t: typedesc[FinalPositionRaceTrackFactory], value: int32) =
     FinalPositionRaceTrackFactory_indexSet = true
@@ -65,6 +79,11 @@ when defined(jStaticCheck):
     proc jStaticCheckFinalPositionRaceTrackFactory() {.used.} =
         discard FinalPositionRaceTrackFactory.getInstance()
         FinalPositionRaceTrackFactory.reset()
+        discard FinalPositionRaceTrackFactory.index
+
+
+when defined(jClinits):
+    proc jclinitFinalPositionRaceTrackFactory*() =
         discard FinalPositionRaceTrackFactory.index
 
 

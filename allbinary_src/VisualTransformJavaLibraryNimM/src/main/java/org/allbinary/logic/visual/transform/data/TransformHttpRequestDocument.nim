@@ -49,18 +49,32 @@ method log*(this: TransformHttpRequestDocument): string {.base, discardable.}
 
 var TransformHttpRequestDocument_languageValue: string
 var TransformHttpRequestDocument_languageSet = false
+var TransformHttpRequestDocument_languageFailed = false
 proc language*(t: typedesc[TransformHttpRequestDocument]): string =
     if not TransformHttpRequestDocument_languageSet:
         TransformHttpRequestDocument_languageSet = true
-        TransformHttpRequestDocument_languageValue = "en"
+        try:
+            TransformHttpRequestDocument_languageValue = "en"
+        except JException:
+            TransformHttpRequestDocument_languageFailed = true
+            raise
+    elif TransformHttpRequestDocument_languageFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformHttpRequestDocument")
     TransformHttpRequestDocument_languageValue
 
 var TransformHttpRequestDocument_localValue: string
 var TransformHttpRequestDocument_localSet = false
+var TransformHttpRequestDocument_localFailed = false
 proc local*(t: typedesc[TransformHttpRequestDocument]): string =
     if not TransformHttpRequestDocument_localSet:
         TransformHttpRequestDocument_localSet = true
-        TransformHttpRequestDocument_localValue = "US"
+        try:
+            TransformHttpRequestDocument_localValue = "US"
+        except JException:
+            TransformHttpRequestDocument_localFailed = true
+            raise
+    elif TransformHttpRequestDocument_localFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformHttpRequestDocument")
     TransformHttpRequestDocument_localValue
 
 import org/allbinary/data/tree/dom/document/DomDocumentHelper as DomDocumentHelperModule

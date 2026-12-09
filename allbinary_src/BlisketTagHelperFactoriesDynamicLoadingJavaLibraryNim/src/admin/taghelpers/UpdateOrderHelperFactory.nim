@@ -31,18 +31,32 @@ method getInstance*(this: UpdateOrderHelperFactory, hashMap: HashMap, pageContex
 
 var UpdateOrderHelperFactory_CLASSNAMEValue: string
 var UpdateOrderHelperFactory_CLASSNAMESet = false
+var UpdateOrderHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[UpdateOrderHelperFactory]): string =
     if not UpdateOrderHelperFactory_CLASSNAMESet:
         UpdateOrderHelperFactory_CLASSNAMESet = true
-        UpdateOrderHelperFactory_CLASSNAMEValue = "admin.taghelpers.UpdateOrderHelper"
+        try:
+            UpdateOrderHelperFactory_CLASSNAMEValue = "admin.taghelpers.UpdateOrderHelper"
+        except JException:
+            UpdateOrderHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif UpdateOrderHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpdateOrderHelperFactory")
     UpdateOrderHelperFactory_CLASSNAMEValue
 
 var UpdateOrderHelperFactory_FACTORYNAMEValue: string
 var UpdateOrderHelperFactory_FACTORYNAMESet = false
+var UpdateOrderHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[UpdateOrderHelperFactory]): string =
     if not UpdateOrderHelperFactory_FACTORYNAMESet:
         UpdateOrderHelperFactory_FACTORYNAMESet = true
-        UpdateOrderHelperFactory_FACTORYNAMEValue = "UpdateOrderHelperFactory"
+        try:
+            UpdateOrderHelperFactory_FACTORYNAMEValue = "UpdateOrderHelperFactory"
+        except JException:
+            UpdateOrderHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif UpdateOrderHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UpdateOrderHelperFactory")
     UpdateOrderHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

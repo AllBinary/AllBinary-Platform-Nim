@@ -89,14 +89,21 @@ method toString*(this: LazyImageRotationAnimation): string {.discardable.}
 
 var LazyImageRotationAnimation_SET_REAL_ANIMATIONValue: string
 var LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = false
+var LazyImageRotationAnimation_SET_REAL_ANIMATIONFailed = false
 proc SET_REAL_ANIMATION*(t: typedesc[LazyImageRotationAnimation]): string =
     if not LazyImageRotationAnimation_SET_REAL_ANIMATIONSet:
         LazyImageRotationAnimation_SET_REAL_ANIMATIONSet = true
-        LazyImageRotationAnimation_SET_REAL_ANIMATIONValue = "setRealAnimation"
+        try:
+            LazyImageRotationAnimation_SET_REAL_ANIMATIONValue = "setRealAnimation"
+        except JException:
+            LazyImageRotationAnimation_SET_REAL_ANIMATIONFailed = true
+            raise
+    elif LazyImageRotationAnimation_SET_REAL_ANIMATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LazyImageRotationAnimation")
     LazyImageRotationAnimation_SET_REAL_ANIMATIONValue
 
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/NullRotationAnimationFactory as NullRotationAnimationFactoryModule
 export NullRotationAnimationFactoryModule
 import org/allbinary/image/ImageCache as ImageCacheModule
@@ -270,7 +277,7 @@ method paintThreedXYZ*(this: LazyImageRotationAnimation, graphics: Graphics, x: 
 
 method toString*(this: LazyImageRotationAnimation): string {.discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
-        let image: Image = this.animationInterfaceFactoryInterface.getImage()
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationInterfaceFactoryInterface.getImage()
         return newStringMaker().append(procCall RotationAnimation(this).toString()).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(int32(image.getWidth())).append(commonSeps.SPACE).appendint(image.getHeight()).toString()
 
 when declared(newLazyImageRotationAnimationHook5):

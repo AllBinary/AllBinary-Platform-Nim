@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[ServiceClientInformationInterfaceFactory]): AbeCli
 
 var ServiceClientInformationInterfaceFactory_instanceValue: TestClientInformation
 var ServiceClientInformationInterfaceFactory_instanceSet = false
+var ServiceClientInformationInterfaceFactory_instanceFailed = false
 proc instance*(t: typedesc[ServiceClientInformationInterfaceFactory]): TestClientInformation =
     if not ServiceClientInformationInterfaceFactory_instanceSet:
         ServiceClientInformationInterfaceFactory_instanceSet = true
-        ServiceClientInformationInterfaceFactory_instanceValue = newTestClientInformation()
+        try:
+            ServiceClientInformationInterfaceFactory_instanceValue = newTestClientInformation()
+        except JException:
+            ServiceClientInformationInterfaceFactory_instanceFailed = true
+            raise
+    elif ServiceClientInformationInterfaceFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ServiceClientInformationInterfaceFactory")
     ServiceClientInformationInterfaceFactory_instanceValue
 
 
@@ -51,6 +58,11 @@ proc getInstance*(t: typedesc[ServiceClientInformationInterfaceFactory]): AbeCli
 when defined(jStaticCheck):
     proc jStaticCheckServiceClientInformationInterfaceFactory() {.used.} =
         discard ServiceClientInformationInterfaceFactory.getInstance()
+        discard ServiceClientInformationInterfaceFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitServiceClientInformationInterfaceFactory*() =
         discard ServiceClientInformationInterfaceFactory.instance
 
 

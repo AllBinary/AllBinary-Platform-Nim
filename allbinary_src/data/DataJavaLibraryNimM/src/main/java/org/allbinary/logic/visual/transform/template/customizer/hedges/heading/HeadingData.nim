@@ -26,10 +26,17 @@ proc initHeadingData*(this: HeadingData)
 
 var HeadingData_NAMEValue: string
 var HeadingData_NAMESet = false
+var HeadingData_NAMEFailed = false
 proc NAME*(t: typedesc[HeadingData]): string =
     if not HeadingData_NAMESet:
         HeadingData_NAMESet = true
-        HeadingData_NAMEValue = "HEADER_NAME"
+        try:
+            HeadingData_NAMEValue = "HEADER_NAME"
+        except JException:
+            HeadingData_NAMEFailed = true
+            raise
+    elif HeadingData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HeadingData")
     HeadingData_NAMEValue
 
 

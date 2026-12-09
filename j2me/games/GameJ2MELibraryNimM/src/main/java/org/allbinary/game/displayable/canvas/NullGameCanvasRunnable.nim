@@ -70,10 +70,17 @@ export StringUtilModule
 
 var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue: NullGameCanvasRunnable
 var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticSet = false
+var NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticFailed = false
 proc NULL_GAME_CANVAS_RUNNABLEStatic*(t: typedesc[NullGameCanvasRunnable]): NullGameCanvasRunnable =
     if not NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticSet:
         NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticSet = true
-        NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue = newNullGameCanvasRunnable()
+        try:
+            NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue = newNullGameCanvasRunnable()
+        except JException:
+            NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticFailed = true
+            raise
+    elif NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullGameCanvasRunnable")
     NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLEStaticValue
 
 
@@ -160,6 +167,11 @@ method run*(this: NullGameCanvasRunnable) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullGameCanvasRunnable() {.used.} =
+        discard NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic
+
+
+when defined(jClinits):
+    proc jclinitNullGameCanvasRunnable*() =
         discard NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLEStatic
 
 

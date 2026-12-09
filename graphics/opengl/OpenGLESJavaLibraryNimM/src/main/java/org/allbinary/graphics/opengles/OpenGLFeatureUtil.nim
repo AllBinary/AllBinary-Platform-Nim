@@ -36,10 +36,17 @@ export OpenGLFeatureFactoryModule
 
 var OpenGLFeatureUtil_instanceValue: OpenGLFeatureUtil
 var OpenGLFeatureUtil_instanceSet = false
+var OpenGLFeatureUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLFeatureUtil]): OpenGLFeatureUtil =
     if not OpenGLFeatureUtil_instanceSet:
         OpenGLFeatureUtil_instanceSet = true
-        OpenGLFeatureUtil_instanceValue = newOpenGLFeatureUtil()
+        try:
+            OpenGLFeatureUtil_instanceValue = newOpenGLFeatureUtil()
+        except JException:
+            OpenGLFeatureUtil_instanceFailed = true
+            raise
+    elif OpenGLFeatureUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLFeatureUtil")
     OpenGLFeatureUtil_instanceValue
 
 
@@ -68,6 +75,11 @@ method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLFeatureUtil() {.used.} =
         discard OpenGLFeatureUtil.getInstance()
+        discard OpenGLFeatureUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLFeatureUtil*() =
         discard OpenGLFeatureUtil.instance
 
 

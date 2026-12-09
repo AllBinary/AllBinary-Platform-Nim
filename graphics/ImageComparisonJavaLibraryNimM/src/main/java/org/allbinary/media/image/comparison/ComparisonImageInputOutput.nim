@@ -39,10 +39,17 @@ method save*(this: ComparisonImageInputOutput, imageComparisonResult: ImageCompa
 
 var ComparisonImageInputOutput_ROOT_NAMEValue: string
 var ComparisonImageInputOutput_ROOT_NAMESet = false
+var ComparisonImageInputOutput_ROOT_NAMEFailed = false
 proc ROOT_NAMEPrivate*(t: typedesc[ComparisonImageInputOutput]): string =
     if not ComparisonImageInputOutput_ROOT_NAMESet:
         ComparisonImageInputOutput_ROOT_NAMESet = true
-        ComparisonImageInputOutput_ROOT_NAMEValue = "_Changed_"
+        try:
+            ComparisonImageInputOutput_ROOT_NAMEValue = "_Changed_"
+        except JException:
+            ComparisonImageInputOutput_ROOT_NAMEFailed = true
+            raise
+    elif ComparisonImageInputOutput_ROOT_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ComparisonImageInputOutput")
     ComparisonImageInputOutput_ROOT_NAMEValue
 
 import org/allbinary/input/automation/ImageOutputData as ImageOutputDataModule

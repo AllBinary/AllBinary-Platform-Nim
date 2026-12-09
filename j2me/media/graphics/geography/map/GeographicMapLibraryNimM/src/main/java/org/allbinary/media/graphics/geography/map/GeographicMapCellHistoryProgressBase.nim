@@ -30,10 +30,17 @@ method isAnyProgress*(this: GeographicMapCellHistoryProgressBase): bool {.base, 
 
 var GeographicMapCellHistoryProgressBase_instanceValue: GeographicMapCellHistoryProgressBase
 var GeographicMapCellHistoryProgressBase_instanceSet = false
+var GeographicMapCellHistoryProgressBase_instanceFailed = false
 proc instance*(t: typedesc[GeographicMapCellHistoryProgressBase]): GeographicMapCellHistoryProgressBase =
     if not GeographicMapCellHistoryProgressBase_instanceSet:
         GeographicMapCellHistoryProgressBase_instanceSet = true
-        GeographicMapCellHistoryProgressBase_instanceValue = newGeographicMapCellHistoryProgressBase()
+        try:
+            GeographicMapCellHistoryProgressBase_instanceValue = newGeographicMapCellHistoryProgressBase()
+        except JException:
+            GeographicMapCellHistoryProgressBase_instanceFailed = true
+            raise
+    elif GeographicMapCellHistoryProgressBase_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GeographicMapCellHistoryProgressBase")
     GeographicMapCellHistoryProgressBase_instanceValue
 
 
@@ -57,6 +64,11 @@ method isAnyProgress*(this: GeographicMapCellHistoryProgressBase): bool {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckGeographicMapCellHistoryProgressBase() {.used.} =
         discard GeographicMapCellHistoryProgressBase.getInstance()
+        discard GeographicMapCellHistoryProgressBase.instance
+
+
+when defined(jClinits):
+    proc jclinitGeographicMapCellHistoryProgressBase*() =
         discard GeographicMapCellHistoryProgressBase.instance
 
 

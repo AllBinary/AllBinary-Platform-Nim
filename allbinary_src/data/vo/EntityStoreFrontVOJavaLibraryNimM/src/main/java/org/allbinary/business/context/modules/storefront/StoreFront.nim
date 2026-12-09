@@ -228,10 +228,17 @@ export StoreFrontDataModule
 
 var StoreFront_RESOURCESValue: string
 var StoreFront_RESOURCESSet = false
+var StoreFront_RESOURCESFailed = false
 proc RESOURCES*(t: typedesc[StoreFront]): string =
     if not StoreFront_RESOURCESSet:
         StoreFront_RESOURCESSet = true
-        StoreFront_RESOURCESValue = jstr(" Resources") & jstr(AbPathData.getInstance().SEPARATOR)
+        try:
+            StoreFront_RESOURCESValue = jstr(" Resources") & jstr(AbPathData.getInstance().SEPARATOR)
+        except JException:
+            StoreFront_RESOURCESFailed = true
+            raise
+    elif StoreFront_RESOURCESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFront")
     StoreFront_RESOURCESValue
 
 
@@ -893,6 +900,11 @@ method setContextConfigurationInterface*(this: StoreFront, contextConfigurationI
 
 when defined(jStaticCheck):
     proc jStaticCheckStoreFront() {.used.} =
+        discard StoreFront.RESOURCES
+
+
+when defined(jClinits):
+    proc jclinitStoreFront*() =
         discard StoreFront.RESOURCES
 
 

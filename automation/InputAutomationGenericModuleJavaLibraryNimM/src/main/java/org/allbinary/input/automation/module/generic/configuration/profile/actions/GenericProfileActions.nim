@@ -103,10 +103,17 @@ export GenericProfileActionDataModule
 
 var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue: string
 var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHSet = false
+var GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHFailed = false
 proc DEFAULT_PROFILE_ACTIONS_PATH*(t: typedesc[GenericProfileActions]): string =
     if not GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHSet:
         GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHSet = true
-        GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("actions/")
+        try:
+            GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue = jstr(GenericProfiles.DEFAULT_PROFILES_PATH) & jstr("actions/")
+        except JException:
+            GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHFailed = true
+            raise
+    elif GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActions")
     GenericProfileActions_DEFAULT_PROFILE_ACTIONS_PATHValue
 
 
@@ -273,6 +280,11 @@ method setName*(this: GenericProfileActions, name: string) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGenericProfileActions() {.used.} =
+        discard GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH
+
+
+when defined(jClinits):
+    proc jclinitGenericProfileActions*() =
         discard GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH
 
 

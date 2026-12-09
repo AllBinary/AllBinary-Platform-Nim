@@ -36,10 +36,17 @@ export PointFactoryModule
 
 var GameGlobalsFactory_instanceValue: GameGlobalsFactory
 var GameGlobalsFactory_instanceSet = false
+var GameGlobalsFactory_instanceFailed = false
 proc instance*(t: typedesc[GameGlobalsFactory]): GameGlobalsFactory =
     if not GameGlobalsFactory_instanceSet:
         GameGlobalsFactory_instanceSet = true
-        GameGlobalsFactory_instanceValue = newGameGlobalsFactory()
+        try:
+            GameGlobalsFactory_instanceValue = newGameGlobalsFactory()
+        except JException:
+            GameGlobalsFactory_instanceFailed = true
+            raise
+    elif GameGlobalsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameGlobalsFactory")
     GameGlobalsFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[GameGlobalsFactory]): GameGlobalsFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckGameGlobalsFactory() {.used.} =
         discard GameGlobalsFactory.getInstance()
+        discard GameGlobalsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameGlobalsFactory*() =
         discard GameGlobalsFactory.instance
 
 

@@ -36,10 +36,17 @@ export ErrorSoundModule
 
 var EarlySoundsFactory_instanceValue: EarlySoundsFactory
 var EarlySoundsFactory_instanceSet = false
+var EarlySoundsFactory_instanceFailed = false
 proc instance*(t: typedesc[EarlySoundsFactory]): EarlySoundsFactory =
     if not EarlySoundsFactory_instanceSet:
         EarlySoundsFactory_instanceSet = true
-        EarlySoundsFactory_instanceValue = newEarlySoundsFactory()
+        try:
+            EarlySoundsFactory_instanceValue = newEarlySoundsFactory()
+        except JException:
+            EarlySoundsFactory_instanceFailed = true
+            raise
+    elif EarlySoundsFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EarlySoundsFactory")
     EarlySoundsFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ proc getInstance*(t: typedesc[EarlySoundsFactory]): EarlySoundsFactory {.discard
 when defined(jStaticCheck):
     proc jStaticCheckEarlySoundsFactory() {.used.} =
         discard EarlySoundsFactory.getInstance()
+        discard EarlySoundsFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitEarlySoundsFactory*() =
         discard EarlySoundsFactory.instance
 
 

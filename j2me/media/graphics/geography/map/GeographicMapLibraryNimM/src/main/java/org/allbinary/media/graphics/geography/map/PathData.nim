@@ -28,10 +28,17 @@ proc getInstance*(t: typedesc[PathData]): PathData {.discardable.}
 
 var PathData_instanceValue: PathData
 var PathData_instanceSet = false
+var PathData_instanceFailed = false
 proc instance*(t: typedesc[PathData]): PathData =
     if not PathData_instanceSet:
         PathData_instanceSet = true
-        PathData_instanceValue = newPathData()
+        try:
+            PathData_instanceValue = newPathData()
+        except JException:
+            PathData_instanceFailed = true
+            raise
+    elif PathData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathData")
     PathData_instanceValue
 
 
@@ -53,6 +60,11 @@ proc getInstance*(t: typedesc[PathData]): PathData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckPathData() {.used.} =
         discard PathData.getInstance()
+        discard PathData.instance
+
+
+when defined(jClinits):
+    proc jclinitPathData*() =
         discard PathData.instance
 
 

@@ -15,10 +15,17 @@ method setParameter*(this: BouncyCastleProvider, parameterName: string, paramete
 
 var BouncyCastleProvider_infoValue: string
 var BouncyCastleProvider_infoSet = false
+var BouncyCastleProvider_infoFailed = false
 proc info*(t: typedesc[BouncyCastleProvider]): string =
     if not BouncyCastleProvider_infoSet:
         BouncyCastleProvider_infoSet = true
-        BouncyCastleProvider_infoValue = "BouncyCastle Security Provider v1.41"
+        try:
+            BouncyCastleProvider_infoValue = "BouncyCastle Security Provider v1.41"
+        except JException:
+            BouncyCastleProvider_infoFailed = true
+            raise
+    elif BouncyCastleProvider_infoFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BouncyCastleProvider")
     BouncyCastleProvider_infoValue
 proc `info=`*(t: typedesc[BouncyCastleProvider], value: string) =
     BouncyCastleProvider_infoSet = true
@@ -26,10 +33,17 @@ proc `info=`*(t: typedesc[BouncyCastleProvider], value: string) =
 
 var BouncyCastleProvider_PROVIDER_NAMEValue: string
 var BouncyCastleProvider_PROVIDER_NAMESet = false
+var BouncyCastleProvider_PROVIDER_NAMEFailed = false
 proc PROVIDER_NAME*(t: typedesc[BouncyCastleProvider]): string =
     if not BouncyCastleProvider_PROVIDER_NAMESet:
         BouncyCastleProvider_PROVIDER_NAMESet = true
-        BouncyCastleProvider_PROVIDER_NAMEValue = "BC"
+        try:
+            BouncyCastleProvider_PROVIDER_NAMEValue = "BC"
+        except JException:
+            BouncyCastleProvider_PROVIDER_NAMEFailed = true
+            raise
+    elif BouncyCastleProvider_PROVIDER_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BouncyCastleProvider")
     BouncyCastleProvider_PROVIDER_NAMEValue
 proc `PROVIDER_NAME=`*(t: typedesc[BouncyCastleProvider], value: string) =
     BouncyCastleProvider_PROVIDER_NAMESet = true

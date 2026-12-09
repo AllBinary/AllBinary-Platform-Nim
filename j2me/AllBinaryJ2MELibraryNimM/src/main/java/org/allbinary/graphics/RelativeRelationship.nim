@@ -44,10 +44,17 @@ export PointFactoryModule
 
 var RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue: RelativeRelationship
 var RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet = false
+var RelativeRelationship_NULL_RELATIVE_RELATIONSHIPFailed = false
 proc NULL_RELATIVE_RELATIONSHIP*(t: typedesc[RelativeRelationship]): RelativeRelationship =
     if not RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet:
         RelativeRelationship_NULL_RELATIVE_RELATIONSHIPSet = true
-        RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue = newRelativeRelationship(PointFactory.getInstance().ZERO_ZERO, BasicArrayListUtil.getInstance().getImmutableInstance())
+        try:
+            RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue = newRelativeRelationship(PointFactory.getInstance().ZERO_ZERO, BasicArrayListUtil.getInstance().getImmutableInstance())
+        except JException:
+            RelativeRelationship_NULL_RELATIVE_RELATIONSHIPFailed = true
+            raise
+    elif RelativeRelationship_NULL_RELATIVE_RELATIONSHIPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RelativeRelationship")
     RelativeRelationship_NULL_RELATIVE_RELATIONSHIPValue
 
 
@@ -87,6 +94,11 @@ method setTypesAllowedList*(this: RelativeRelationship, typesAllowedList: BasicA
 
 when defined(jStaticCheck):
     proc jStaticCheckRelativeRelationship() {.used.} =
+        discard RelativeRelationship.NULL_RELATIVE_RELATIONSHIP
+
+
+when defined(jClinits):
+    proc jclinitRelativeRelationship*() =
         discard RelativeRelationship.NULL_RELATIVE_RELATIONSHIP
 
 

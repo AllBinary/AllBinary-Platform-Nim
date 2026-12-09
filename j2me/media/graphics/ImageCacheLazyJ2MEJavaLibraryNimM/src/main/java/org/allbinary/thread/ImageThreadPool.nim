@@ -39,10 +39,17 @@ method completedTask*(this: ImageThreadPool, task: Runnable)
 
 var ImageThreadPool_instanceValue: ThreadPool
 var ImageThreadPool_instanceSet = false
+var ImageThreadPool_instanceFailed = false
 proc instance*(t: typedesc[ImageThreadPool]): ThreadPool =
     if not ImageThreadPool_instanceSet:
         ImageThreadPool_instanceSet = true
-        ImageThreadPool_instanceValue = newImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
+        try:
+            ImageThreadPool_instanceValue = newImageThreadPool("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
+        except JException:
+            ImageThreadPool_instanceFailed = true
+            raise
+    elif ImageThreadPool_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageThreadPool")
     ImageThreadPool_instanceValue
 
 
@@ -74,6 +81,11 @@ method completedTask*(this: ImageThreadPool, task: Runnable) =
 when defined(jStaticCheck):
     proc jStaticCheckImageThreadPool() {.used.} =
         discard ImageThreadPool.getInstance()
+        discard ImageThreadPool.instance
+
+
+when defined(jClinits):
+    proc jclinitImageThreadPool*() =
         discard ImageThreadPool.instance
 
 

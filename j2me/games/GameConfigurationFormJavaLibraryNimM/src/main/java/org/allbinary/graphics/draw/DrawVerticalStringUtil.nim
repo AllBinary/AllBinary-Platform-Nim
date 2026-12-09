@@ -56,10 +56,17 @@ export StringUtilModule
 
 var DrawVerticalStringUtil_instanceValue: DrawVerticalStringUtil
 var DrawVerticalStringUtil_instanceSet = false
+var DrawVerticalStringUtil_instanceFailed = false
 proc instance*(t: typedesc[DrawVerticalStringUtil]): DrawVerticalStringUtil =
     if not DrawVerticalStringUtil_instanceSet:
         DrawVerticalStringUtil_instanceSet = true
-        DrawVerticalStringUtil_instanceValue = newDrawVerticalStringUtil()
+        try:
+            DrawVerticalStringUtil_instanceValue = newDrawVerticalStringUtil()
+        except JException:
+            DrawVerticalStringUtil_instanceFailed = true
+            raise
+    elif DrawVerticalStringUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DrawVerticalStringUtil")
     DrawVerticalStringUtil_instanceValue
 
 
@@ -158,6 +165,11 @@ method drawCenterStrings*(this: DrawVerticalStringUtil, graphics: Graphics, stri
 when defined(jStaticCheck):
     proc jStaticCheckDrawVerticalStringUtil() {.used.} =
         discard DrawVerticalStringUtil.getInstance()
+        discard DrawVerticalStringUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitDrawVerticalStringUtil*() =
         discard DrawVerticalStringUtil.instance
 
 

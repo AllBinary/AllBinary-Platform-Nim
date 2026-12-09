@@ -20,10 +20,17 @@ export FixedPointModule
 
 var PolygonRasterizer_instanceValue: PolygonRasterizer
 var PolygonRasterizer_instanceSet = false
+var PolygonRasterizer_instanceFailed = false
 proc instance*(t: typedesc[PolygonRasterizer]): PolygonRasterizer =
     if not PolygonRasterizer_instanceSet:
         PolygonRasterizer_instanceSet = true
-        PolygonRasterizer_instanceValue = newPolygonRasterizer()
+        try:
+            PolygonRasterizer_instanceValue = newPolygonRasterizer()
+        except JException:
+            PolygonRasterizer_instanceFailed = true
+            raise
+    elif PolygonRasterizer_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PolygonRasterizer")
     PolygonRasterizer_instanceValue
 
 
@@ -131,6 +138,11 @@ method main*(this: PolygonRasterizer, args: JArray[string]) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckPolygonRasterizer() {.used.} =
         discard PolygonRasterizer.getInstance()
+        discard PolygonRasterizer.instance
+
+
+when defined(jClinits):
+    proc jclinitPolygonRasterizer*() =
         discard PolygonRasterizer.instance
 
 

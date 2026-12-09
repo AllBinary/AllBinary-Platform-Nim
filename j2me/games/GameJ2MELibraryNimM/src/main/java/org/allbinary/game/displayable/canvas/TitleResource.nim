@@ -25,10 +25,17 @@ proc newTitleResource*(): TitleResource
 
 var TitleResource_RESOURCE_TITLEValue: string
 var TitleResource_RESOURCE_TITLESet = false
+var TitleResource_RESOURCE_TITLEFailed = false
 proc RESOURCE_TITLE*(t: typedesc[TitleResource]): string =
     if not TitleResource_RESOURCE_TITLESet:
         TitleResource_RESOURCE_TITLESet = true
-        TitleResource_RESOURCE_TITLEValue = "/title_sprite_100_by_100.png"
+        try:
+            TitleResource_RESOURCE_TITLEValue = "/title_sprite_100_by_100.png"
+        except JException:
+            TitleResource_RESOURCE_TITLEFailed = true
+            raise
+    elif TitleResource_RESOURCE_TITLEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TitleResource")
     TitleResource_RESOURCE_TITLEValue
 
 

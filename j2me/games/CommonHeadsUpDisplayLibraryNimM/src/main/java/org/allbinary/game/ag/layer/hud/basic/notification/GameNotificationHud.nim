@@ -63,10 +63,17 @@ export GameNotificationModule
 
 var GameNotificationHud_NULL_GAME_NOTIFICATIONValue: GameNotificationHud
 var GameNotificationHud_NULL_GAME_NOTIFICATIONSet = false
+var GameNotificationHud_NULL_GAME_NOTIFICATIONFailed = false
 proc NULL_GAME_NOTIFICATION*(t: typedesc[GameNotificationHud]): GameNotificationHud =
     if not GameNotificationHud_NULL_GAME_NOTIFICATIONSet:
         GameNotificationHud_NULL_GAME_NOTIFICATIONSet = true
-        GameNotificationHud_NULL_GAME_NOTIFICATIONValue = newGameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 0, BasicColorFactory.getInstance().RED)
+        try:
+            GameNotificationHud_NULL_GAME_NOTIFICATIONValue = newGameNotificationHud(BasicHudFactory.getInstance().TOPCENTER, BasicHudFactory.getInstance().HORIZONTAL, 0, BasicColorFactory.getInstance().RED)
+        except JException:
+            GameNotificationHud_NULL_GAME_NOTIFICATIONFailed = true
+            raise
+    elif GameNotificationHud_NULL_GAME_NOTIFICATIONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameNotificationHud")
     GameNotificationHud_NULL_GAME_NOTIFICATIONValue
 
 
@@ -107,6 +114,11 @@ method clear*(this: GameNotificationHud) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameNotificationHud() {.used.} =
+        discard GameNotificationHud.NULL_GAME_NOTIFICATION
+
+
+when defined(jClinits):
+    proc jclinitGameNotificationHud*() =
         discard GameNotificationHud.NULL_GAME_NOTIFICATION
 
 

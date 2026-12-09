@@ -140,10 +140,17 @@ method getGrid*(this: CanvasJPanel): Grid {.discardable.}
 
 var CanvasJPanel_frameValue: int32
 var CanvasJPanel_frameSet = false
+var CanvasJPanel_frameFailed = false
 proc frame*(t: typedesc[CanvasJPanel]): int32 =
     if not CanvasJPanel_frameSet:
         CanvasJPanel_frameSet = true
-        CanvasJPanel_frameValue = 0
+        try:
+            CanvasJPanel_frameValue = 0
+        except JException:
+            CanvasJPanel_frameFailed = true
+            raise
+    elif CanvasJPanel_frameFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasJPanel")
     CanvasJPanel_frameValue
 proc `frame=`*(t: typedesc[CanvasJPanel], value: int32) =
     CanvasJPanel_frameSet = true
@@ -196,18 +203,32 @@ export BasicArrayListDModule
 
 var CanvasJPanel_gridColorValue: Color
 var CanvasJPanel_gridColorSet = false
+var CanvasJPanel_gridColorFailed = false
 proc gridColor*(t: typedesc[CanvasJPanel]): Color =
     if not CanvasJPanel_gridColorSet:
         CanvasJPanel_gridColorSet = true
-        CanvasJPanel_gridColorValue = newColor(BasicColorFactory.getInstance().WHITE.intValue())
+        try:
+            CanvasJPanel_gridColorValue = newColor(BasicColorFactory.getInstance().WHITE.intValue())
+        except JException:
+            CanvasJPanel_gridColorFailed = true
+            raise
+    elif CanvasJPanel_gridColorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasJPanel")
     CanvasJPanel_gridColorValue
 
 var CanvasJPanel_backgroundColorValue: Color
 var CanvasJPanel_backgroundColorSet = false
+var CanvasJPanel_backgroundColorFailed = false
 proc backgroundColor*(t: typedesc[CanvasJPanel]): Color =
     if not CanvasJPanel_backgroundColorSet:
         CanvasJPanel_backgroundColorSet = true
-        CanvasJPanel_backgroundColorValue = newColor(BasicColorFactory.getInstance().CLEAR_COLOR.intValue())
+        try:
+            CanvasJPanel_backgroundColorValue = newColor(BasicColorFactory.getInstance().CLEAR_COLOR.intValue())
+        except JException:
+            CanvasJPanel_backgroundColorFailed = true
+            raise
+    elif CanvasJPanel_backgroundColorFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CanvasJPanel")
     CanvasJPanel_backgroundColorValue
 
 
@@ -678,6 +699,12 @@ method getGrid*(this: CanvasJPanel): Grid {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckCanvasJPanel() {.used.} =
+        discard CanvasJPanel.gridColor
+        discard CanvasJPanel.backgroundColor
+
+
+when defined(jClinits):
+    proc jclinitCanvasJPanel*() =
         discard CanvasJPanel.gridColor
         discard CanvasJPanel.backgroundColor
 

@@ -36,10 +36,17 @@ proc getInstance*(t: typedesc[AudioContentTypeDataFactory]): AudioContentTypeDat
 
 var AudioContentTypeDataFactory_instanceValue: AudioContentTypeDataFactory
 var AudioContentTypeDataFactory_instanceSet = false
+var AudioContentTypeDataFactory_instanceFailed = false
 proc instance*(t: typedesc[AudioContentTypeDataFactory]): AudioContentTypeDataFactory =
     if not AudioContentTypeDataFactory_instanceSet:
         AudioContentTypeDataFactory_instanceSet = true
-        AudioContentTypeDataFactory_instanceValue = newAudioContentTypeDataFactory()
+        try:
+            AudioContentTypeDataFactory_instanceValue = newAudioContentTypeDataFactory()
+        except JException:
+            AudioContentTypeDataFactory_instanceFailed = true
+            raise
+    elif AudioContentTypeDataFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AudioContentTypeDataFactory")
     AudioContentTypeDataFactory_instanceValue
 
 
@@ -67,6 +74,11 @@ proc newAudioContentTypeDataFactory*(): AudioContentTypeDataFactory =
 when defined(jStaticCheck):
     proc jStaticCheckAudioContentTypeDataFactory() {.used.} =
         discard AudioContentTypeDataFactory.getInstance()
+        discard AudioContentTypeDataFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAudioContentTypeDataFactory*() =
         discard AudioContentTypeDataFactory.instance
 
 

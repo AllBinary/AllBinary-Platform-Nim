@@ -45,10 +45,17 @@ export AbFileLocalInputStreamModule
 
 var CloudStreamUtil_instanceValue: CloudStreamUtil
 var CloudStreamUtil_instanceSet = false
+var CloudStreamUtil_instanceFailed = false
 proc instance*(t: typedesc[CloudStreamUtil]): CloudStreamUtil =
     if not CloudStreamUtil_instanceSet:
         CloudStreamUtil_instanceSet = true
-        CloudStreamUtil_instanceValue = newCloudStreamUtil()
+        try:
+            CloudStreamUtil_instanceValue = newCloudStreamUtil()
+        except JException:
+            CloudStreamUtil_instanceFailed = true
+            raise
+    elif CloudStreamUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CloudStreamUtil")
     CloudStreamUtil_instanceValue
 
 
@@ -100,6 +107,11 @@ method getFileLocal*(this: CloudStreamUtil, file: AbFile): InputStream {.base, d
 when defined(jStaticCheck):
     proc jStaticCheckCloudStreamUtil() {.used.} =
         discard CloudStreamUtil.getInstance()
+        discard CloudStreamUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitCloudStreamUtil*() =
         discard CloudStreamUtil.instance
 
 

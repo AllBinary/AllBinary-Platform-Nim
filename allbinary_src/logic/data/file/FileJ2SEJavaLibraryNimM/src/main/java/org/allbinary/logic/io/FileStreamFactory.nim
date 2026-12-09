@@ -41,10 +41,17 @@ export AbPathModule
 
 var FileStreamFactory_SINGLETONValue: JObject
 var FileStreamFactory_SINGLETONSet = false
+var FileStreamFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[FileStreamFactory]): JObject =
     if not FileStreamFactory_SINGLETONSet:
         FileStreamFactory_SINGLETONSet = true
-        FileStreamFactory_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            FileStreamFactory_SINGLETONValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            FileStreamFactory_SINGLETONFailed = true
+            raise
+    elif FileStreamFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileStreamFactory")
     FileStreamFactory_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[FileStreamFactory], value: JObject) =
     FileStreamFactory_SINGLETONSet = true
@@ -85,6 +92,11 @@ method delete*(this: FileStreamFactory, path: string, fileName: string) {.base.}
 when defined(jStaticCheck):
     proc jStaticCheckFileStreamFactory() {.used.} =
         discard FileStreamFactory.getInstance()
+        discard FileStreamFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitFileStreamFactory*() =
         discard FileStreamFactory.SINGLETON
 
 

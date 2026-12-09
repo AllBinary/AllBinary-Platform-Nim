@@ -17,23 +17,30 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 
 type
     ScaleBaseProcessor* = ref object of JObject
 
 proc newScaleBaseProcessor*(): ScaleBaseProcessor
 proc getInstance*(t: typedesc[ScaleBaseProcessor]): ScaleBaseProcessor {.discardable.}
-method update*(this: ScaleBaseProcessor, originalImage: Image, originalImageArray: JArray[Image], imageToShowArray: JArray[Image], index: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.}
+method update*(this: ScaleBaseProcessor, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], imageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.}
 
 
 var ScaleBaseProcessor_instanceValue: ScaleBaseProcessor
 var ScaleBaseProcessor_instanceSet = false
+var ScaleBaseProcessor_instanceFailed = false
 proc instance*(t: typedesc[ScaleBaseProcessor]): ScaleBaseProcessor =
     if not ScaleBaseProcessor_instanceSet:
         ScaleBaseProcessor_instanceSet = true
-        ScaleBaseProcessor_instanceValue = newScaleBaseProcessor()
+        try:
+            ScaleBaseProcessor_instanceValue = newScaleBaseProcessor()
+        except JException:
+            ScaleBaseProcessor_instanceFailed = true
+            raise
+    elif ScaleBaseProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ScaleBaseProcessor")
     ScaleBaseProcessor_instanceValue
 
 
@@ -47,12 +54,17 @@ proc newScaleBaseProcessor*(): ScaleBaseProcessor =
 proc getInstance*(t: typedesc[ScaleBaseProcessor]): ScaleBaseProcessor {.discardable.} =
         return ScaleBaseProcessor.instance
 
-method update*(this: ScaleBaseProcessor, originalImage: Image, originalImageArray: JArray[Image], imageToShowArray: JArray[Image], index: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.} =
+method update*(this: ScaleBaseProcessor, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], imageToShowArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, scaleX: float32, scaleY: float32, maxScaleX: float32, maxScaleY: float32) {.base.} =
         discard
 
 when defined(jStaticCheck):
     proc jStaticCheckScaleBaseProcessor() {.used.} =
         discard ScaleBaseProcessor.getInstance()
+        discard ScaleBaseProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitScaleBaseProcessor*() =
         discard ScaleBaseProcessor.instance
 
 

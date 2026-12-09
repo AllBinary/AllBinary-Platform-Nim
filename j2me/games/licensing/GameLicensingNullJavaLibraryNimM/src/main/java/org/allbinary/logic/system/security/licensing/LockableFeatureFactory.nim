@@ -33,10 +33,17 @@ export BasicArrayListDModule
 
 var LockableFeatureFactory_instanceValue: LockableFeatureFactory
 var LockableFeatureFactory_instanceSet = false
+var LockableFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[LockableFeatureFactory]): LockableFeatureFactory =
     if not LockableFeatureFactory_instanceSet:
         LockableFeatureFactory_instanceSet = true
-        LockableFeatureFactory_instanceValue = newLockableFeatureFactory()
+        try:
+            LockableFeatureFactory_instanceValue = newLockableFeatureFactory()
+        except JException:
+            LockableFeatureFactory_instanceFailed = true
+            raise
+    elif LockableFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LockableFeatureFactory")
     LockableFeatureFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method getList*(this: LockableFeatureFactory): BasicArrayList {.base, discardabl
 when defined(jStaticCheck):
     proc jStaticCheckLockableFeatureFactory() {.used.} =
         discard LockableFeatureFactory.getInstance()
+        discard LockableFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLockableFeatureFactory*() =
         discard LockableFeatureFactory.instance
 
 

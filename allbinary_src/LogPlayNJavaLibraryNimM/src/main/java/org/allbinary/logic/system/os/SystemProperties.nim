@@ -36,10 +36,17 @@ method getUserHomePath*(this: SystemProperties): string {.base, discardable.}
 
 var SystemProperties_instanceValue: SystemProperties
 var SystemProperties_instanceSet = false
+var SystemProperties_instanceFailed = false
 proc instance*(t: typedesc[SystemProperties]): SystemProperties =
     if not SystemProperties_instanceSet:
         SystemProperties_instanceSet = true
-        SystemProperties_instanceValue = newSystemProperties()
+        try:
+            SystemProperties_instanceValue = newSystemProperties()
+        except JException:
+            SystemProperties_instanceFailed = true
+            raise
+    elif SystemProperties_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SystemProperties")
     SystemProperties_instanceValue
 
 
@@ -76,6 +83,11 @@ method getUserHomePath*(this: SystemProperties): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckSystemProperties() {.used.} =
         discard SystemProperties.getInstance()
+        discard SystemProperties.instance
+
+
+when defined(jClinits):
+    proc jclinitSystemProperties*() =
         discard SystemProperties.instance
 
 

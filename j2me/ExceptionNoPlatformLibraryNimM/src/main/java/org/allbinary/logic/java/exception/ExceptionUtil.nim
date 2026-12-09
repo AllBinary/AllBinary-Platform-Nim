@@ -31,10 +31,17 @@ method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discar
 
 var ExceptionUtil_instanceValue: ExceptionUtil
 var ExceptionUtil_instanceSet = false
+var ExceptionUtil_instanceFailed = false
 proc instance*(t: typedesc[ExceptionUtil]): ExceptionUtil =
     if not ExceptionUtil_instanceSet:
         ExceptionUtil_instanceSet = true
-        ExceptionUtil_instanceValue = newExceptionUtil()
+        try:
+            ExceptionUtil_instanceValue = newExceptionUtil()
+        except JException:
+            ExceptionUtil_instanceFailed = true
+            raise
+    elif ExceptionUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ExceptionUtil")
     ExceptionUtil_instanceValue
 
 
@@ -60,6 +67,11 @@ method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discar
 when defined(jStaticCheck):
     proc jStaticCheckExceptionUtil() {.used.} =
         discard ExceptionUtil.getInstance()
+        discard ExceptionUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitExceptionUtil*() =
         discard ExceptionUtil.instance
 
 

@@ -34,10 +34,17 @@ method init*(this: ShakeEventFactory) {.base.}
 
 var ShakeEventFactory_instanceValue: ShakeEventFactory
 var ShakeEventFactory_instanceSet = false
+var ShakeEventFactory_instanceFailed = false
 proc instance*(t: typedesc[ShakeEventFactory]): ShakeEventFactory =
     if not ShakeEventFactory_instanceSet:
         ShakeEventFactory_instanceSet = true
-        ShakeEventFactory_instanceValue = newShakeEventFactory()
+        try:
+            ShakeEventFactory_instanceValue = newShakeEventFactory()
+        except JException:
+            ShakeEventFactory_instanceFailed = true
+            raise
+    elif ShakeEventFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ShakeEventFactory")
     ShakeEventFactory_instanceValue
 
 
@@ -65,6 +72,11 @@ method init*(this: ShakeEventFactory) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckShakeEventFactory() {.used.} =
         discard ShakeEventFactory.getInstance()
+        discard ShakeEventFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitShakeEventFactory*() =
         discard ShakeEventFactory.instance
 
 

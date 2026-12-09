@@ -80,34 +80,62 @@ method set*(this: Initializer) {.base.}
 
 var Initializer_MAXDBValue: int32
 var Initializer_MAXDBSet = false
+var Initializer_MAXDBFailed = false
 proc MAXDB*(t: typedesc[Initializer]): int32 =
     if not Initializer_MAXDBSet:
         Initializer_MAXDBSet = true
-        Initializer_MAXDBValue = 30
+        try:
+            Initializer_MAXDBValue = 30
+        except JException:
+            Initializer_MAXDBFailed = true
+            raise
+    elif Initializer_MAXDBFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Initializer")
     Initializer_MAXDBValue
 
 var Initializer_MAXValue: int32
 var Initializer_MAXSet = false
+var Initializer_MAXFailed = false
 proc MAX*(t: typedesc[Initializer]): int32 =
     if not Initializer_MAXSet:
         Initializer_MAXSet = true
-        Initializer_MAXValue = 16
+        try:
+            Initializer_MAXValue = 16
+        except JException:
+            Initializer_MAXFailed = true
+            raise
+    elif Initializer_MAXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Initializer")
     Initializer_MAXValue
 
 var Initializer_MINValue: int32
 var Initializer_MINSet = false
+var Initializer_MINFailed = false
 proc MIN*(t: typedesc[Initializer]): int32 =
     if not Initializer_MINSet:
         Initializer_MINSet = true
-        Initializer_MINValue = 4
+        try:
+            Initializer_MINValue = 4
+        except JException:
+            Initializer_MINFailed = true
+            raise
+    elif Initializer_MINFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Initializer")
     Initializer_MINValue
 
 var Initializer_MINPASSWORDValue: int32
 var Initializer_MINPASSWORDSet = false
+var Initializer_MINPASSWORDFailed = false
 proc MINPASSWORD*(t: typedesc[Initializer]): int32 =
     if not Initializer_MINPASSWORDSet:
         Initializer_MINPASSWORDSet = true
-        Initializer_MINPASSWORDValue = 0
+        try:
+            Initializer_MINPASSWORDValue = 0
+        except JException:
+            Initializer_MINPASSWORDFailed = true
+            raise
+    elif Initializer_MINPASSWORDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Initializer")
     Initializer_MINPASSWORDValue
 
 import org/allbinary/business/init/db/HistoryDbInitInfo as HistoryDbInitInfoModule

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonBlankResource]): TouchButtonResource {.
 
 var TouchButtonBlankResource_instanceValue: TouchButtonResource
 var TouchButtonBlankResource_instanceSet = false
+var TouchButtonBlankResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonBlankResource]): TouchButtonResource =
     if not TouchButtonBlankResource_instanceSet:
         TouchButtonBlankResource_instanceSet = true
-        TouchButtonBlankResource_instanceValue = newTouchButtonBlankResource()
+        try:
+            TouchButtonBlankResource_instanceValue = newTouchButtonBlankResource()
+        except JException:
+            TouchButtonBlankResource_instanceFailed = true
+            raise
+    elif TouchButtonBlankResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonBlankResource")
     TouchButtonBlankResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonBlankResource*(): TouchButtonBlankResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonBlankResource() {.used.} =
         discard TouchButtonBlankResource.getInstance()
+        discard TouchButtonBlankResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonBlankResource*() =
         discard TouchButtonBlankResource.instance
 
 

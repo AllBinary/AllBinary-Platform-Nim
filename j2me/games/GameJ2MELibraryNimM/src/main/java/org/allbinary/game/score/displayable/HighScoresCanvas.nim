@@ -82,10 +82,17 @@ method setPaintable*(this: HighScoresCanvas, paintable: Paintable) {.base.}
 
 var HighScoresCanvas_NAMEValue: string
 var HighScoresCanvas_NAMESet = false
+var HighScoresCanvas_NAMEFailed = false
 proc NAME*(t: typedesc[HighScoresCanvas]): string =
     if not HighScoresCanvas_NAMESet:
         HighScoresCanvas_NAMESet = true
-        HighScoresCanvas_NAMEValue = "HighScoresCanvas"
+        try:
+            HighScoresCanvas_NAMEValue = "HighScoresCanvas"
+        except JException:
+            HighScoresCanvas_NAMEFailed = true
+            raise
+    elif HighScoresCanvas_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class HighScoresCanvas")
     HighScoresCanvas_NAMEValue
 
 import org/allbinary/game/commands/GameCommandsFactory as GameCommandsFactoryModule

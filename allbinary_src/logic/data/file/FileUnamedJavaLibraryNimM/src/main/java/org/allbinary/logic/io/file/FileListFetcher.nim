@@ -53,10 +53,17 @@ export AbFileModule
 
 var FileListFetcher_instanceValue: FileListFetcher
 var FileListFetcher_instanceSet = false
+var FileListFetcher_instanceFailed = false
 proc instance*(t: typedesc[FileListFetcher]): FileListFetcher =
     if not FileListFetcher_instanceSet:
         FileListFetcher_instanceSet = true
-        FileListFetcher_instanceValue = newFileListFetcher()
+        try:
+            FileListFetcher_instanceValue = newFileListFetcher()
+        except JException:
+            FileListFetcher_instanceFailed = true
+            raise
+    elif FileListFetcher_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileListFetcher")
     FileListFetcher_instanceValue
 
 
@@ -174,6 +181,11 @@ method getDirectories*(this: FileListFetcher, path: string): BasicArrayList {.ba
 when defined(jStaticCheck):
     proc jStaticCheckFileListFetcher() {.used.} =
         discard FileListFetcher.getInstance()
+        discard FileListFetcher.instance
+
+
+when defined(jClinits):
+    proc jclinitFileListFetcher*() =
         discard FileListFetcher.instance
 
 

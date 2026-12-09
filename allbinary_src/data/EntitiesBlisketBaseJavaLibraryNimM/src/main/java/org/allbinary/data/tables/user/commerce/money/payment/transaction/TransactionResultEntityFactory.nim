@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var TransactionResultEntityFactory_instanceValue: TransactionResultEntityFactory
 var TransactionResultEntityFactory_instanceSet = false
+var TransactionResultEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[TransactionResultEntityFactory]): TransactionResultEntityFactory =
     if not TransactionResultEntityFactory_instanceSet:
         TransactionResultEntityFactory_instanceSet = true
-        TransactionResultEntityFactory_instanceValue = newTransactionResultEntityFactory()
+        try:
+            TransactionResultEntityFactory_instanceValue = newTransactionResultEntityFactory()
+        except JException:
+            TransactionResultEntityFactory_instanceFailed = true
+            raise
+    elif TransactionResultEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransactionResultEntityFactory")
     TransactionResultEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getTransactionResultEntityInstance*(this: TransactionResultEntityFactory)
 when defined(jStaticCheck):
     proc jStaticCheckTransactionResultEntityFactory() {.used.} =
         discard TransactionResultEntityFactory.getInstance()
+        discard TransactionResultEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransactionResultEntityFactory*() =
         discard TransactionResultEntityFactory.instance
 
 

@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenc
 
 var NullServiceReferenceFactory_instanceValue: NullServiceReferenceFactory
 var NullServiceReferenceFactory_instanceSet = false
+var NullServiceReferenceFactory_instanceFailed = false
 proc instance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenceFactory =
     if not NullServiceReferenceFactory_instanceSet:
         NullServiceReferenceFactory_instanceSet = true
-        NullServiceReferenceFactory_instanceValue = newNullServiceReferenceFactory()
+        try:
+            NullServiceReferenceFactory_instanceValue = newNullServiceReferenceFactory()
+        except JException:
+            NullServiceReferenceFactory_instanceFailed = true
+            raise
+    elif NullServiceReferenceFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullServiceReferenceFactory")
     NullServiceReferenceFactory_instanceValue
 
 
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenc
 when defined(jStaticCheck):
     proc jStaticCheckNullServiceReferenceFactory() {.used.} =
         discard NullServiceReferenceFactory.getInstance()
+        discard NullServiceReferenceFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitNullServiceReferenceFactory*() =
         discard NullServiceReferenceFactory.instance
 
 

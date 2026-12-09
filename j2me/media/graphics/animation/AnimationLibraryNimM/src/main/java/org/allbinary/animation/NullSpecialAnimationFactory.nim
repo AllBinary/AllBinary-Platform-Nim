@@ -42,10 +42,17 @@ export SpecialAnimationModule
 
 var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue: NullSpecialAnimationFactory
 var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet = false
+var NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticFailed = false
 proc NULL_SPECIAL_ANIMATION_FACTORYStatic*(t: typedesc[NullSpecialAnimationFactory]): NullSpecialAnimationFactory =
     if not NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet:
         NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet = true
-        NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue = newNullSpecialAnimationFactory()
+        try:
+            NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue = newNullSpecialAnimationFactory()
+        except JException:
+            NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticFailed = true
+            raise
+    elif NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullSpecialAnimationFactory")
     NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticValue
 proc `NULL_SPECIAL_ANIMATION_FACTORYStatic=`*(t: typedesc[NullSpecialAnimationFactory], value: NullSpecialAnimationFactory) =
     NullSpecialAnimationFactory_NULL_SPECIAL_ANIMATION_FACTORYStaticSet = true
@@ -75,6 +82,11 @@ method setInitialScale*(this: NullSpecialAnimationFactory, scaleProperties: Scal
 when defined(jStaticCheck):
     proc jStaticCheckNullSpecialAnimationFactory() {.used.} =
         discard NullSpecialAnimationFactory.getFactoryInstance()
+        discard NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORYStatic
+
+
+when defined(jClinits):
+    proc jclinitNullSpecialAnimationFactory*() =
         discard NullSpecialAnimationFactory.NULL_SPECIAL_ANIMATION_FACTORYStatic
 
 

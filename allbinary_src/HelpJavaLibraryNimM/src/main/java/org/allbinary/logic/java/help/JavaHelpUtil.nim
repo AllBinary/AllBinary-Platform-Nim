@@ -55,10 +55,17 @@ export JLabelModule
 
 var JavaHelpUtil_instanceValue: JavaHelpUtil
 var JavaHelpUtil_instanceSet = false
+var JavaHelpUtil_instanceFailed = false
 proc instance*(t: typedesc[JavaHelpUtil]): JavaHelpUtil =
     if not JavaHelpUtil_instanceSet:
         JavaHelpUtil_instanceSet = true
-        JavaHelpUtil_instanceValue = newJavaHelpUtil()
+        try:
+            JavaHelpUtil_instanceValue = newJavaHelpUtil()
+        except JException:
+            JavaHelpUtil_instanceFailed = true
+            raise
+    elif JavaHelpUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class JavaHelpUtil")
     JavaHelpUtil_instanceValue
 
 
@@ -122,6 +129,11 @@ when defined(jStaticCheck):
     proc jStaticCheckJavaHelpUtil() {.used.} =
         discard JavaHelpUtil.getInstance()
         JavaHelpUtil.main(default(JArray[string]))
+        discard JavaHelpUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitJavaHelpUtil*() =
         discard JavaHelpUtil.instance
 
 

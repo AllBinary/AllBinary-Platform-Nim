@@ -45,10 +45,17 @@ export BasicArrayListDModule
 
 var WaypointCellPositionHistory_SINGLETONValue: WaypointCellPositionHistory
 var WaypointCellPositionHistory_SINGLETONSet = false
+var WaypointCellPositionHistory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[WaypointCellPositionHistory]): WaypointCellPositionHistory =
     if not WaypointCellPositionHistory_SINGLETONSet:
         WaypointCellPositionHistory_SINGLETONSet = true
-        WaypointCellPositionHistory_SINGLETONValue = newWaypointCellPositionHistory()
+        try:
+            WaypointCellPositionHistory_SINGLETONValue = newWaypointCellPositionHistory()
+        except JException:
+            WaypointCellPositionHistory_SINGLETONFailed = true
+            raise
+    elif WaypointCellPositionHistory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointCellPositionHistory")
     WaypointCellPositionHistory_SINGLETONValue
 
 
@@ -119,6 +126,11 @@ method getLayerInterface*(this: WaypointCellPositionHistory, cellPosition: CellP
 when defined(jStaticCheck):
     proc jStaticCheckWaypointCellPositionHistory() {.used.} =
         discard WaypointCellPositionHistory.getInstance()
+        discard WaypointCellPositionHistory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitWaypointCellPositionHistory*() =
         discard WaypointCellPositionHistory.SINGLETON
 
 

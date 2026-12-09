@@ -31,18 +31,32 @@ method getInstance*(this: StoreFrontsHelperFactory, hashMap: HashMap, pageContex
 
 var StoreFrontsHelperFactory_CLASSNAMEValue: string
 var StoreFrontsHelperFactory_CLASSNAMESet = false
+var StoreFrontsHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[StoreFrontsHelperFactory]): string =
     if not StoreFrontsHelperFactory_CLASSNAMESet:
         StoreFrontsHelperFactory_CLASSNAMESet = true
-        StoreFrontsHelperFactory_CLASSNAMEValue = "admin.taghelpers.StoreFrontsHelper"
+        try:
+            StoreFrontsHelperFactory_CLASSNAMEValue = "admin.taghelpers.StoreFrontsHelper"
+        except JException:
+            StoreFrontsHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif StoreFrontsHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontsHelperFactory")
     StoreFrontsHelperFactory_CLASSNAMEValue
 
 var StoreFrontsHelperFactory_FACTORYNAMEValue: string
 var StoreFrontsHelperFactory_FACTORYNAMESet = false
+var StoreFrontsHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[StoreFrontsHelperFactory]): string =
     if not StoreFrontsHelperFactory_FACTORYNAMESet:
         StoreFrontsHelperFactory_FACTORYNAMESet = true
-        StoreFrontsHelperFactory_FACTORYNAMEValue = "StoreFrontsHelperFactory"
+        try:
+            StoreFrontsHelperFactory_FACTORYNAMEValue = "StoreFrontsHelperFactory"
+        except JException:
+            StoreFrontsHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif StoreFrontsHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StoreFrontsHelperFactory")
     StoreFrontsHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

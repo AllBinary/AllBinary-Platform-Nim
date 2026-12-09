@@ -57,10 +57,17 @@ export LayerModule
 
 var LayerInterfaceFactory_SINGLETONValue: LayerInterfaceFactory
 var LayerInterfaceFactory_SINGLETONSet = false
+var LayerInterfaceFactory_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[LayerInterfaceFactory]): LayerInterfaceFactory =
     if not LayerInterfaceFactory_SINGLETONSet:
         LayerInterfaceFactory_SINGLETONSet = true
-        LayerInterfaceFactory_SINGLETONValue = newLayerInterfaceFactory()
+        try:
+            LayerInterfaceFactory_SINGLETONValue = newLayerInterfaceFactory()
+        except JException:
+            LayerInterfaceFactory_SINGLETONFailed = true
+            raise
+    elif LayerInterfaceFactory_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LayerInterfaceFactory")
     LayerInterfaceFactory_SINGLETONValue
 
 
@@ -97,6 +104,11 @@ method add*(this: LayerInterfaceFactory, layerInterfaceFactoryInterface: LayerIn
 when defined(jStaticCheck):
     proc jStaticCheckLayerInterfaceFactory() {.used.} =
         discard LayerInterfaceFactory.getInstance()
+        discard LayerInterfaceFactory.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitLayerInterfaceFactory*() =
         discard LayerInterfaceFactory.SINGLETON
 
 

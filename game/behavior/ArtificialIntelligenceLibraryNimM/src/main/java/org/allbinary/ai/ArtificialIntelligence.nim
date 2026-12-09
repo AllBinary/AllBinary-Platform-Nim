@@ -33,19 +33,33 @@ method getId*(this: ArtificialIntelligence): int32 {.discardable.}
 
 var ArtificialIntelligence_AI_IDValue: int32
 var ArtificialIntelligence_AI_IDSet = false
+var ArtificialIntelligence_AI_IDFailed = false
 proc AI_ID*(t: typedesc[ArtificialIntelligence]): int32 =
     if not ArtificialIntelligence_AI_IDSet:
         ArtificialIntelligence_AI_IDSet = true
-        ArtificialIntelligence_AI_IDValue = 2
+        try:
+            ArtificialIntelligence_AI_IDValue = 2
+        except JException:
+            ArtificialIntelligence_AI_IDFailed = true
+            raise
+    elif ArtificialIntelligence_AI_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ArtificialIntelligence")
     ArtificialIntelligence_AI_IDValue
 
 
 var ArtificialIntelligence_instanceValue: ArtificialIntelligence
 var ArtificialIntelligence_instanceSet = false
+var ArtificialIntelligence_instanceFailed = false
 proc instance*(t: typedesc[ArtificialIntelligence]): ArtificialIntelligence =
     if not ArtificialIntelligence_instanceSet:
         ArtificialIntelligence_instanceSet = true
-        ArtificialIntelligence_instanceValue = newArtificialIntelligence()
+        try:
+            ArtificialIntelligence_instanceValue = newArtificialIntelligence()
+        except JException:
+            ArtificialIntelligence_instanceFailed = true
+            raise
+    elif ArtificialIntelligence_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ArtificialIntelligence")
     ArtificialIntelligence_instanceValue
 
 
@@ -69,6 +83,11 @@ method getId*(this: ArtificialIntelligence): int32 {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckArtificialIntelligence() {.used.} =
         discard ArtificialIntelligence.getInstance()
+        discard ArtificialIntelligence.instance
+
+
+when defined(jClinits):
+    proc jclinitArtificialIntelligence*() =
         discard ArtificialIntelligence.instance
 
 

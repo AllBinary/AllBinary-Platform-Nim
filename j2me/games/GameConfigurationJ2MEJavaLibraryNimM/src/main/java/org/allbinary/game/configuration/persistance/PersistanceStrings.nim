@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[PersistanceStrings]): PersistanceStrings {.discard
 
 var PersistanceStrings_instanceValue: PersistanceStrings
 var PersistanceStrings_instanceSet = false
+var PersistanceStrings_instanceFailed = false
 proc instance*(t: typedesc[PersistanceStrings]): PersistanceStrings =
     if not PersistanceStrings_instanceSet:
         PersistanceStrings_instanceSet = true
-        PersistanceStrings_instanceValue = newPersistanceStrings()
+        try:
+            PersistanceStrings_instanceValue = newPersistanceStrings()
+        except JException:
+            PersistanceStrings_instanceFailed = true
+            raise
+    elif PersistanceStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PersistanceStrings")
     PersistanceStrings_instanceValue
 
 
@@ -73,6 +80,11 @@ proc getInstance*(t: typedesc[PersistanceStrings]): PersistanceStrings {.discard
 when defined(jStaticCheck):
     proc jStaticCheckPersistanceStrings() {.used.} =
         discard PersistanceStrings.getInstance()
+        discard PersistanceStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitPersistanceStrings*() =
         discard PersistanceStrings.instance
 
 

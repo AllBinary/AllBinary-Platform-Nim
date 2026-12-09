@@ -34,10 +34,17 @@ method isRunning*(this: NoDebug): bool {.discardable.}
 
 var NoDebug_SINGLETONValue: DebugInterface
 var NoDebug_SINGLETONSet = false
+var NoDebug_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NoDebug]): DebugInterface =
     if not NoDebug_SINGLETONSet:
         NoDebug_SINGLETONSet = true
-        NoDebug_SINGLETONValue = newNoDebug()
+        try:
+            NoDebug_SINGLETONValue = newNoDebug()
+        except JException:
+            NoDebug_SINGLETONFailed = true
+            raise
+    elif NoDebug_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoDebug")
     NoDebug_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[NoDebug], value: DebugInterface) =
     NoDebug_SINGLETONSet = true
@@ -72,6 +79,11 @@ method isRunning*(this: NoDebug): bool {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckNoDebug() {.used.} =
         discard NoDebug.getInstance()
+        discard NoDebug.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNoDebug*() =
         discard NoDebug.SINGLETON
 
 

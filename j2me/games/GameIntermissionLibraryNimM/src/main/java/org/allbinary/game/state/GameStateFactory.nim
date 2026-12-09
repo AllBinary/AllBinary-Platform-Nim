@@ -38,10 +38,17 @@ export NullUtilModule
 
 var GameStateFactory_instanceValue: JObject
 var GameStateFactory_instanceSet = false
+var GameStateFactory_instanceFailed = false
 proc instance*(t: typedesc[GameStateFactory]): JObject =
     if not GameStateFactory_instanceSet:
         GameStateFactory_instanceSet = true
-        GameStateFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameStateFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameStateFactory_instanceFailed = true
+            raise
+    elif GameStateFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameStateFactory")
     GameStateFactory_instanceValue
 proc `instance=`*(t: typedesc[GameStateFactory], value: JObject) =
     GameStateFactory_instanceSet = true
@@ -76,6 +83,11 @@ method createGameState*(this: GameStateFactory, name: string): GameState {.base,
 when defined(jStaticCheck):
     proc jStaticCheckGameStateFactory() {.used.} =
         discard GameStateFactory.getInstance()
+        discard GameStateFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameStateFactory*() =
         discard GameStateFactory.instance
 
 

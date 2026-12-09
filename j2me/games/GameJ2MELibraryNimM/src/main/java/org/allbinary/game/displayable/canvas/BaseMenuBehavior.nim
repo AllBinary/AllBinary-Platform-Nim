@@ -39,10 +39,17 @@ export NullPaintableModule
 
 var BaseMenuBehavior_instanceValue: BaseMenuBehavior
 var BaseMenuBehavior_instanceSet = false
+var BaseMenuBehavior_instanceFailed = false
 proc instance*(t: typedesc[BaseMenuBehavior]): BaseMenuBehavior =
     if not BaseMenuBehavior_instanceSet:
         BaseMenuBehavior_instanceSet = true
-        BaseMenuBehavior_instanceValue = newBaseMenuBehavior()
+        try:
+            BaseMenuBehavior_instanceValue = newBaseMenuBehavior()
+        except JException:
+            BaseMenuBehavior_instanceFailed = true
+            raise
+    elif BaseMenuBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BaseMenuBehavior")
     BaseMenuBehavior_instanceValue
 
 
@@ -77,6 +84,11 @@ method closeMenu*(this: BaseMenuBehavior, allBinaryGameCanvas: AllBinaryGameCanv
 when defined(jStaticCheck):
     proc jStaticCheckBaseMenuBehavior() {.used.} =
         discard BaseMenuBehavior.getInstance()
+        discard BaseMenuBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitBaseMenuBehavior*() =
         discard BaseMenuBehavior.instance
 
 

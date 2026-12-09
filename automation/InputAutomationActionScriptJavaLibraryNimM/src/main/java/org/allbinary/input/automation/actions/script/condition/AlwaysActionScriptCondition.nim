@@ -58,10 +58,17 @@ method log*(this: AlwaysActionScriptCondition)
 
 var AlwaysActionScriptCondition_NAMEValue: string
 var AlwaysActionScriptCondition_NAMESet = false
+var AlwaysActionScriptCondition_NAMEFailed = false
 proc NAME*(t: typedesc[AlwaysActionScriptCondition]): string =
     if not AlwaysActionScriptCondition_NAMESet:
         AlwaysActionScriptCondition_NAMESet = true
-        AlwaysActionScriptCondition_NAMEValue = "Always On/Off"
+        try:
+            AlwaysActionScriptCondition_NAMEValue = "Always On/Off"
+        except JException:
+            AlwaysActionScriptCondition_NAMEFailed = true
+            raise
+    elif AlwaysActionScriptCondition_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AlwaysActionScriptCondition")
     AlwaysActionScriptCondition_NAMEValue
 
 import org/allbinary/data/tree/dom/DomNodeHelper as DomNodeHelperModule

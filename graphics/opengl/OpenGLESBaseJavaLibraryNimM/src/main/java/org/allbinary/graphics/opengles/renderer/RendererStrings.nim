@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[RendererStrings]): RendererStrings {.discardable.}
 
 var RendererStrings_instanceValue: RendererStrings
 var RendererStrings_instanceSet = false
+var RendererStrings_instanceFailed = false
 proc instance*(t: typedesc[RendererStrings]): RendererStrings =
     if not RendererStrings_instanceSet:
         RendererStrings_instanceSet = true
-        RendererStrings_instanceValue = newRendererStrings()
+        try:
+            RendererStrings_instanceValue = newRendererStrings()
+        except JException:
+            RendererStrings_instanceFailed = true
+            raise
+    elif RendererStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RendererStrings")
     RendererStrings_instanceValue
 
 
@@ -61,6 +68,11 @@ proc getInstance*(t: typedesc[RendererStrings]): RendererStrings {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckRendererStrings() {.used.} =
         discard RendererStrings.getInstance()
+        discard RendererStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitRendererStrings*() =
         discard RendererStrings.instance
 
 

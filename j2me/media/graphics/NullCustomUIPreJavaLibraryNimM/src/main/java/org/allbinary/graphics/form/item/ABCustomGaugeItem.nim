@@ -21,10 +21,17 @@ export StringUtilModule
 
 var ABCustomGaugeItem_NULL_GAUGE_ITEMValue: ABCustomGaugeItem
 var ABCustomGaugeItem_NULL_GAUGE_ITEMSet = false
+var ABCustomGaugeItem_NULL_GAUGE_ITEMFailed = false
 proc NULL_GAUGE_ITEM*(t: typedesc[ABCustomGaugeItem]): ABCustomGaugeItem =
     if not ABCustomGaugeItem_NULL_GAUGE_ITEMSet:
         ABCustomGaugeItem_NULL_GAUGE_ITEMSet = true
-        ABCustomGaugeItem_NULL_GAUGE_ITEMValue = newABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, 1, 0, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
+        try:
+            ABCustomGaugeItem_NULL_GAUGE_ITEMValue = newABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, 1, 0, BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE)
+        except JException:
+            ABCustomGaugeItem_NULL_GAUGE_ITEMFailed = true
+            raise
+    elif ABCustomGaugeItem_NULL_GAUGE_ITEMFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ABCustomGaugeItem")
     ABCustomGaugeItem_NULL_GAUGE_ITEMValue
 
 
@@ -37,6 +44,11 @@ proc newABCustomGaugeItem*(label: string, maxValue: int32, initialValue: int32, 
 
 when defined(jStaticCheck):
     proc jStaticCheckABCustomGaugeItem() {.used.} =
+        discard ABCustomGaugeItem.NULL_GAUGE_ITEM
+
+
+when defined(jClinits):
+    proc jclinitABCustomGaugeItem*() =
         discard ABCustomGaugeItem.NULL_GAUGE_ITEM
 
 

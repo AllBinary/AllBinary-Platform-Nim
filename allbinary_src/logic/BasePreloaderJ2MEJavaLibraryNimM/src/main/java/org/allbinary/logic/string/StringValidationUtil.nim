@@ -42,10 +42,17 @@ method isEmpty*(this: StringValidationUtil, string: string): bool {.base, discar
 
 var StringValidationUtil_instanceValue: StringValidationUtil
 var StringValidationUtil_instanceSet = false
+var StringValidationUtil_instanceFailed = false
 proc instance*(t: typedesc[StringValidationUtil]): StringValidationUtil =
     if not StringValidationUtil_instanceSet:
         StringValidationUtil_instanceSet = true
-        StringValidationUtil_instanceValue = newStringValidationUtil()
+        try:
+            StringValidationUtil_instanceValue = newStringValidationUtil()
+        except JException:
+            StringValidationUtil_instanceFailed = true
+            raise
+    elif StringValidationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StringValidationUtil")
     StringValidationUtil_instanceValue
 
 
@@ -126,6 +133,11 @@ method isEmpty*(this: StringValidationUtil, string: string): bool {.base, discar
 when defined(jStaticCheck):
     proc jStaticCheckStringValidationUtil() {.used.} =
         discard StringValidationUtil.getInstance()
+        discard StringValidationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitStringValidationUtil*() =
         discard StringValidationUtil.instance
 
 

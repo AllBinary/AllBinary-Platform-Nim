@@ -40,10 +40,17 @@ export NullUtilModule
 
 var OrientationMotionGestureFactory_instanceValue: JObject
 var OrientationMotionGestureFactory_instanceSet = false
+var OrientationMotionGestureFactory_instanceFailed = false
 proc instance*(t: typedesc[OrientationMotionGestureFactory]): JObject =
     if not OrientationMotionGestureFactory_instanceSet:
         OrientationMotionGestureFactory_instanceSet = true
-        OrientationMotionGestureFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            OrientationMotionGestureFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            OrientationMotionGestureFactory_instanceFailed = true
+            raise
+    elif OrientationMotionGestureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OrientationMotionGestureFactory")
     OrientationMotionGestureFactory_instanceValue
 proc `instance=`*(t: typedesc[OrientationMotionGestureFactory], value: JObject) =
     OrientationMotionGestureFactory_instanceSet = true
@@ -82,6 +89,11 @@ proc newOrientationMotionGestureFactory*(): OrientationMotionGestureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckOrientationMotionGestureFactory() {.used.} =
         discard OrientationMotionGestureFactory.getInstance()
+        discard OrientationMotionGestureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOrientationMotionGestureFactory*() =
         discard OrientationMotionGestureFactory.instance
 
 

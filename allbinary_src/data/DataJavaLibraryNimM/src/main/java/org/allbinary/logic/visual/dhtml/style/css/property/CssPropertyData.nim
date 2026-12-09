@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[CssPropertyData]): CssPropertyData {.discardable.}
 
 var CssPropertyData_instanceValue: CssPropertyData
 var CssPropertyData_instanceSet = false
+var CssPropertyData_instanceFailed = false
 proc instance*(t: typedesc[CssPropertyData]): CssPropertyData =
     if not CssPropertyData_instanceSet:
         CssPropertyData_instanceSet = true
-        CssPropertyData_instanceValue = newCssPropertyData()
+        try:
+            CssPropertyData_instanceValue = newCssPropertyData()
+        except JException:
+            CssPropertyData_instanceFailed = true
+            raise
+    elif CssPropertyData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CssPropertyData")
     CssPropertyData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc newCssPropertyData*(): CssPropertyData =
 when defined(jStaticCheck):
     proc jStaticCheckCssPropertyData() {.used.} =
         discard CssPropertyData.getInstance()
+        discard CssPropertyData.instance
+
+
+when defined(jClinits):
+    proc jclinitCssPropertyData*() =
         discard CssPropertyData.instance
 
 

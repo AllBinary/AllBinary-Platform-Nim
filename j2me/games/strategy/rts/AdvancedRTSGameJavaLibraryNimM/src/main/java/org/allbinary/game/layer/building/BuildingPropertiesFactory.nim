@@ -61,10 +61,17 @@ export StdUtilModule
 
 var BuildingPropertiesFactory_instanceValue: BuildingPropertiesFactory
 var BuildingPropertiesFactory_instanceSet = false
+var BuildingPropertiesFactory_instanceFailed = false
 proc instance*(t: typedesc[BuildingPropertiesFactory]): BuildingPropertiesFactory =
     if not BuildingPropertiesFactory_instanceSet:
         BuildingPropertiesFactory_instanceSet = true
-        BuildingPropertiesFactory_instanceValue = newBuildingPropertiesFactory()
+        try:
+            BuildingPropertiesFactory_instanceValue = newBuildingPropertiesFactory()
+        except JException:
+            BuildingPropertiesFactory_instanceFailed = true
+            raise
+    elif BuildingPropertiesFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BuildingPropertiesFactory")
     BuildingPropertiesFactory_instanceValue
 
 
@@ -111,6 +118,11 @@ method getTrackingEvent*(this: BuildingPropertiesFactory, buildingLayer: Buildin
 when defined(jStaticCheck):
     proc jStaticCheckBuildingPropertiesFactory() {.used.} =
         discard BuildingPropertiesFactory.getInstance()
+        discard BuildingPropertiesFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBuildingPropertiesFactory*() =
         discard BuildingPropertiesFactory.instance
 
 

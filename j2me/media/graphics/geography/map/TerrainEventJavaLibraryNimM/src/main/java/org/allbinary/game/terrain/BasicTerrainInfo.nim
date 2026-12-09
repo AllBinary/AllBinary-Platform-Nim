@@ -34,10 +34,17 @@ export AngleFactoryModule
 
 var BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue: BasicTerrainInfo
 var BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet = false
+var BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOFailed = false
 proc NULL_BASIC_TERRAIN_INFO*(t: typedesc[BasicTerrainInfo]): BasicTerrainInfo =
     if not BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet:
         BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOSet = true
-        BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue = newBasicTerrainInfo(AngleFactory.getInstance().NOT_ANGLE)
+        try:
+            BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue = newBasicTerrainInfo(AngleFactory.getInstance().NOT_ANGLE)
+        except JException:
+            BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOFailed = true
+            raise
+    elif BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicTerrainInfo")
     BasicTerrainInfo_NULL_BASIC_TERRAIN_INFOValue
 
 
@@ -62,6 +69,11 @@ method setAngle*(this: BasicTerrainInfo, angle: Angle) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicTerrainInfo() {.used.} =
+        discard BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO
+
+
+when defined(jClinits):
+    proc jclinitBasicTerrainInfo*() =
         discard BasicTerrainInfo.NULL_BASIC_TERRAIN_INFO
 
 

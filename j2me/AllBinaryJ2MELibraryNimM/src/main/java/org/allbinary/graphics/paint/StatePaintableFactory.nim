@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[StatePaintableFactory]): StatePaintable {.discarda
 
 var StatePaintableFactory_instanceValue: StatePaintable
 var StatePaintableFactory_instanceSet = false
+var StatePaintableFactory_instanceFailed = false
 proc instance*(t: typedesc[StatePaintableFactory]): StatePaintable =
     if not StatePaintableFactory_instanceSet:
         StatePaintableFactory_instanceSet = true
-        StatePaintableFactory_instanceValue = newStatePaintable()
+        try:
+            StatePaintableFactory_instanceValue = newStatePaintable()
+        except JException:
+            StatePaintableFactory_instanceFailed = true
+            raise
+    elif StatePaintableFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StatePaintableFactory")
     StatePaintableFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[StatePaintableFactory]): StatePaintable {.discarda
 when defined(jStaticCheck):
     proc jStaticCheckStatePaintableFactory() {.used.} =
         discard StatePaintableFactory.getInstance()
+        discard StatePaintableFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStatePaintableFactory*() =
         discard StatePaintableFactory.instance
 
 

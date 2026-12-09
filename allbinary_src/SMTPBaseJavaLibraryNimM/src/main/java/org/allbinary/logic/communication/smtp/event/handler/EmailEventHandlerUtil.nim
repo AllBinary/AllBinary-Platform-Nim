@@ -61,10 +61,17 @@ export LogConfigTypesModule
 
 var EmailEventHandlerUtil_instanceValue: EmailEventHandlerUtil
 var EmailEventHandlerUtil_instanceSet = false
+var EmailEventHandlerUtil_instanceFailed = false
 proc instance*(t: typedesc[EmailEventHandlerUtil]): EmailEventHandlerUtil =
     if not EmailEventHandlerUtil_instanceSet:
         EmailEventHandlerUtil_instanceSet = true
-        EmailEventHandlerUtil_instanceValue = newEmailEventHandlerUtil()
+        try:
+            EmailEventHandlerUtil_instanceValue = newEmailEventHandlerUtil()
+        except JException:
+            EmailEventHandlerUtil_instanceFailed = true
+            raise
+    elif EmailEventHandlerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class EmailEventHandlerUtil")
     EmailEventHandlerUtil_instanceValue
 
 
@@ -116,6 +123,11 @@ when defined(jStaticCheck):
     proc jStaticCheckEmailEventHandlerUtil() {.used.} =
         discard EmailEventHandlerUtil.getInstance()
         discard EmailEventHandlerUtil.getUserEmailEventListenerVector(default(AbeClientInformationInterface), default(UserEmailEventNameData), default(UserInterface))
+        discard EmailEventHandlerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitEmailEventHandlerUtil*() =
         discard EmailEventHandlerUtil.instance
 
 

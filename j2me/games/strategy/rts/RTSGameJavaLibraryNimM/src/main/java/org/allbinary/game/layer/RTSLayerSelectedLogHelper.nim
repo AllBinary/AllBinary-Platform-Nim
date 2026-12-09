@@ -73,10 +73,17 @@ export StringUtilModule
 
 var RTSLayerSelectedLogHelper_instanceCValue: RTSLayerSelectedLogHelper
 var RTSLayerSelectedLogHelper_instanceCSet = false
+var RTSLayerSelectedLogHelper_instanceCFailed = false
 proc instanceC*(t: typedesc[RTSLayerSelectedLogHelper]): RTSLayerSelectedLogHelper =
     if not RTSLayerSelectedLogHelper_instanceCSet:
         RTSLayerSelectedLogHelper_instanceCSet = true
-        RTSLayerSelectedLogHelper_instanceCValue = newRTSLayerSelectedLogHelper()
+        try:
+            RTSLayerSelectedLogHelper_instanceCValue = newRTSLayerSelectedLogHelper()
+        except JException:
+            RTSLayerSelectedLogHelper_instanceCFailed = true
+            raise
+    elif RTSLayerSelectedLogHelper_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayerSelectedLogHelper")
     RTSLayerSelectedLogHelper_instanceCValue
 
 
@@ -189,6 +196,11 @@ method notOnPath*(this: RTSLayerSelectedLogHelper, associatedAdvancedRTSGameLaye
 when defined(jStaticCheck):
     proc jStaticCheckRTSLayerSelectedLogHelper() {.used.} =
         discard RTSLayerSelectedLogHelper.getInstance()
+        discard RTSLayerSelectedLogHelper.instanceC
+
+
+when defined(jClinits):
+    proc jclinitRTSLayerSelectedLogHelper*() =
         discard RTSLayerSelectedLogHelper.instanceC
 
 

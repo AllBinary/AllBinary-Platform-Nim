@@ -39,10 +39,17 @@ method isPixelDeltaLikelyPartOfMotionRectangle*(this: AllMotionRectangles, motio
 
 var AllMotionRectangles_NAMEValue: string
 var AllMotionRectangles_NAMESet = false
+var AllMotionRectangles_NAMEFailed = false
 proc NAME*(t: typedesc[AllMotionRectangles]): string =
     if not AllMotionRectangles_NAMESet:
         AllMotionRectangles_NAMESet = true
-        AllMotionRectangles_NAMEValue = "allMotionRectangles_"
+        try:
+            AllMotionRectangles_NAMEValue = "allMotionRectangles_"
+        except JException:
+            AllMotionRectangles_NAMEFailed = true
+            raise
+    elif AllMotionRectangles_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllMotionRectangles")
     AllMotionRectangles_NAMEValue
 
 import org/allbinary/util/BasicArrayList as BasicArrayListModule

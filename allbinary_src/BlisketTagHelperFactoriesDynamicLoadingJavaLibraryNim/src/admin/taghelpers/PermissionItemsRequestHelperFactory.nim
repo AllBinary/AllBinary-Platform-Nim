@@ -31,18 +31,32 @@ method getInstance*(this: PermissionItemsRequestHelperFactory, hashMap: HashMap,
 
 var PermissionItemsRequestHelperFactory_CLASSNAMEValue: string
 var PermissionItemsRequestHelperFactory_CLASSNAMESet = false
+var PermissionItemsRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[PermissionItemsRequestHelperFactory]): string =
     if not PermissionItemsRequestHelperFactory_CLASSNAMESet:
         PermissionItemsRequestHelperFactory_CLASSNAMESet = true
-        PermissionItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.PermissionItemsRequestHelper"
+        try:
+            PermissionItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.PermissionItemsRequestHelper"
+        except JException:
+            PermissionItemsRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif PermissionItemsRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PermissionItemsRequestHelperFactory")
     PermissionItemsRequestHelperFactory_CLASSNAMEValue
 
 var PermissionItemsRequestHelperFactory_FACTORYNAMEValue: string
 var PermissionItemsRequestHelperFactory_FACTORYNAMESet = false
+var PermissionItemsRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[PermissionItemsRequestHelperFactory]): string =
     if not PermissionItemsRequestHelperFactory_FACTORYNAMESet:
         PermissionItemsRequestHelperFactory_FACTORYNAMESet = true
-        PermissionItemsRequestHelperFactory_FACTORYNAMEValue = "PermissionItemsRequestHelperFactory"
+        try:
+            PermissionItemsRequestHelperFactory_FACTORYNAMEValue = "PermissionItemsRequestHelperFactory"
+        except JException:
+            PermissionItemsRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif PermissionItemsRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PermissionItemsRequestHelperFactory")
     PermissionItemsRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

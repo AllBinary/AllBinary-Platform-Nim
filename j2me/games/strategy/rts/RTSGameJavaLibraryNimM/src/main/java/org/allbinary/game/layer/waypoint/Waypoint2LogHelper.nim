@@ -56,10 +56,17 @@ method targetMovedSoRetarget*(this: Waypoint2LogHelper, associatedAdvancedRTSGam
 
 var Waypoint2LogHelper_instanceValue: Waypoint2LogHelper
 var Waypoint2LogHelper_instanceSet = false
+var Waypoint2LogHelper_instanceFailed = false
 proc instance*(t: typedesc[Waypoint2LogHelper]): Waypoint2LogHelper =
     if not Waypoint2LogHelper_instanceSet:
         Waypoint2LogHelper_instanceSet = true
-        Waypoint2LogHelper_instanceValue = newWaypoint2LogHelper()
+        try:
+            Waypoint2LogHelper_instanceValue = newWaypoint2LogHelper()
+        except JException:
+            Waypoint2LogHelper_instanceFailed = true
+            raise
+    elif Waypoint2LogHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Waypoint2LogHelper")
     Waypoint2LogHelper_instanceValue
 
 
@@ -139,6 +146,11 @@ method targetMovedSoRetarget*(this: Waypoint2LogHelper, associatedAdvancedRTSGam
 when defined(jStaticCheck):
     proc jStaticCheckWaypoint2LogHelper() {.used.} =
         discard Waypoint2LogHelper.getInstance()
+        discard Waypoint2LogHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitWaypoint2LogHelper*() =
         discard Waypoint2LogHelper.instance
 
 

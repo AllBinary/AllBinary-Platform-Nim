@@ -33,10 +33,17 @@ export StdUtilModule
 
 var KeyValueFactory_instanceValue: KeyValueFactory
 var KeyValueFactory_instanceSet = false
+var KeyValueFactory_instanceFailed = false
 proc instance*(t: typedesc[KeyValueFactory]): KeyValueFactory =
     if not KeyValueFactory_instanceSet:
         KeyValueFactory_instanceSet = true
-        KeyValueFactory_instanceValue = newKeyValueFactory()
+        try:
+            KeyValueFactory_instanceValue = newKeyValueFactory()
+        except JException:
+            KeyValueFactory_instanceFailed = true
+            raise
+    elif KeyValueFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class KeyValueFactory")
     KeyValueFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ method get*(this: KeyValueFactory, key: string): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckKeyValueFactory() {.used.} =
         discard KeyValueFactory.getInstance()
+        discard KeyValueFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitKeyValueFactory*() =
         discard KeyValueFactory.instance
 
 

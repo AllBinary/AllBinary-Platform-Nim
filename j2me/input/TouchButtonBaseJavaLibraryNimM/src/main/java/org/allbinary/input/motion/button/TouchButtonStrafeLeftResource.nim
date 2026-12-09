@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[TouchButtonStrafeLeftResource]): TouchButtonResour
 
 var TouchButtonStrafeLeftResource_instanceValue: TouchButtonResource
 var TouchButtonStrafeLeftResource_instanceSet = false
+var TouchButtonStrafeLeftResource_instanceFailed = false
 proc instance*(t: typedesc[TouchButtonStrafeLeftResource]): TouchButtonResource =
     if not TouchButtonStrafeLeftResource_instanceSet:
         TouchButtonStrafeLeftResource_instanceSet = true
-        TouchButtonStrafeLeftResource_instanceValue = newTouchButtonStrafeLeftResource()
+        try:
+            TouchButtonStrafeLeftResource_instanceValue = newTouchButtonStrafeLeftResource()
+        except JException:
+            TouchButtonStrafeLeftResource_instanceFailed = true
+            raise
+    elif TouchButtonStrafeLeftResource_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TouchButtonStrafeLeftResource")
     TouchButtonStrafeLeftResource_instanceValue
 
 
@@ -50,6 +57,11 @@ proc newTouchButtonStrafeLeftResource*(): TouchButtonStrafeLeftResource =
 when defined(jStaticCheck):
     proc jStaticCheckTouchButtonStrafeLeftResource() {.used.} =
         discard TouchButtonStrafeLeftResource.getInstance()
+        discard TouchButtonStrafeLeftResource.instance
+
+
+when defined(jClinits):
+    proc jclinitTouchButtonStrafeLeftResource*() =
         discard TouchButtonStrafeLeftResource.instance
 
 

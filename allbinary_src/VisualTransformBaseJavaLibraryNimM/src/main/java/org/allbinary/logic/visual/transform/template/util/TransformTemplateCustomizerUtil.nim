@@ -64,10 +64,17 @@ export LogConfigTypesModule
 
 var TransformTemplateCustomizerUtil_instanceValue: TransformTemplateCustomizerUtil
 var TransformTemplateCustomizerUtil_instanceSet = false
+var TransformTemplateCustomizerUtil_instanceFailed = false
 proc instance*(t: typedesc[TransformTemplateCustomizerUtil]): TransformTemplateCustomizerUtil =
     if not TransformTemplateCustomizerUtil_instanceSet:
         TransformTemplateCustomizerUtil_instanceSet = true
-        TransformTemplateCustomizerUtil_instanceValue = newTransformTemplateCustomizerUtil()
+        try:
+            TransformTemplateCustomizerUtil_instanceValue = newTransformTemplateCustomizerUtil()
+        except JException:
+            TransformTemplateCustomizerUtil_instanceFailed = true
+            raise
+    elif TransformTemplateCustomizerUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformTemplateCustomizerUtil")
     TransformTemplateCustomizerUtil_instanceValue
 
 
@@ -127,6 +134,11 @@ method getPageNameHack*(this: TransformTemplateCustomizerUtil, viewName: string,
 when defined(jStaticCheck):
     proc jStaticCheckTransformTemplateCustomizerUtil() {.used.} =
         discard TransformTemplateCustomizerUtil.getInstance()
+        discard TransformTemplateCustomizerUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformTemplateCustomizerUtil*() =
         discard TransformTemplateCustomizerUtil.instance
 
 

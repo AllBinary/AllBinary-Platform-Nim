@@ -48,10 +48,17 @@ export StringMakerModule
 
 var RTSLayer2SelectedLogHelper_instanceCValue: RTSLayer2SelectedLogHelper
 var RTSLayer2SelectedLogHelper_instanceCSet = false
+var RTSLayer2SelectedLogHelper_instanceCFailed = false
 proc instanceC*(t: typedesc[RTSLayer2SelectedLogHelper]): RTSLayer2SelectedLogHelper =
     if not RTSLayer2SelectedLogHelper_instanceCSet:
         RTSLayer2SelectedLogHelper_instanceCSet = true
-        RTSLayer2SelectedLogHelper_instanceCValue = newRTSLayer2SelectedLogHelper()
+        try:
+            RTSLayer2SelectedLogHelper_instanceCValue = newRTSLayer2SelectedLogHelper()
+        except JException:
+            RTSLayer2SelectedLogHelper_instanceCFailed = true
+            raise
+    elif RTSLayer2SelectedLogHelper_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSLayer2SelectedLogHelper")
     RTSLayer2SelectedLogHelper_instanceCValue
 
 
@@ -106,6 +113,11 @@ method buildingRight*(this: RTSLayer2SelectedLogHelper, pathFindingLayerInterfac
 when defined(jStaticCheck):
     proc jStaticCheckRTSLayer2SelectedLogHelper() {.used.} =
         discard RTSLayer2SelectedLogHelper.getInstance()
+        discard RTSLayer2SelectedLogHelper.instanceC
+
+
+when defined(jClinits):
+    proc jclinitRTSLayer2SelectedLogHelper*() =
         discard RTSLayer2SelectedLogHelper.instanceC
 
 

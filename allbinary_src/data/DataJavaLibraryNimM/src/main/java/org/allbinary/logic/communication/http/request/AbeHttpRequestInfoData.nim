@@ -34,10 +34,17 @@ proc getInstance*(t: typedesc[AbeHttpRequestInfoData]): AbeHttpRequestInfoData {
 
 var AbeHttpRequestInfoData_instanceValue: AbeHttpRequestInfoData
 var AbeHttpRequestInfoData_instanceSet = false
+var AbeHttpRequestInfoData_instanceFailed = false
 proc instance*(t: typedesc[AbeHttpRequestInfoData]): AbeHttpRequestInfoData =
     if not AbeHttpRequestInfoData_instanceSet:
         AbeHttpRequestInfoData_instanceSet = true
-        AbeHttpRequestInfoData_instanceValue = newAbeHttpRequestInfoData()
+        try:
+            AbeHttpRequestInfoData_instanceValue = newAbeHttpRequestInfoData()
+        except JException:
+            AbeHttpRequestInfoData_instanceFailed = true
+            raise
+    elif AbeHttpRequestInfoData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbeHttpRequestInfoData")
     AbeHttpRequestInfoData_instanceValue
 
 
@@ -65,6 +72,11 @@ proc newAbeHttpRequestInfoData*(): AbeHttpRequestInfoData =
 when defined(jStaticCheck):
     proc jStaticCheckAbeHttpRequestInfoData() {.used.} =
         discard AbeHttpRequestInfoData.getInstance()
+        discard AbeHttpRequestInfoData.instance
+
+
+when defined(jClinits):
+    proc jclinitAbeHttpRequestInfoData*() =
         discard AbeHttpRequestInfoData.instance
 
 

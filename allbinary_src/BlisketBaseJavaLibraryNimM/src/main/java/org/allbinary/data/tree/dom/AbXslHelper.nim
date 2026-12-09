@@ -38,10 +38,17 @@ export XslHelperModule
 
 var AbXslHelper_instanceValue: AbXslHelper
 var AbXslHelper_instanceSet = false
+var AbXslHelper_instanceFailed = false
 proc instance*(t: typedesc[AbXslHelper]): AbXslHelper =
     if not AbXslHelper_instanceSet:
         AbXslHelper_instanceSet = true
-        AbXslHelper_instanceValue = newAbXslHelper()
+        try:
+            AbXslHelper_instanceValue = newAbXslHelper()
+        except JException:
+            AbXslHelper_instanceFailed = true
+            raise
+    elif AbXslHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbXslHelper")
     AbXslHelper_instanceValue
 
 
@@ -72,6 +79,11 @@ method translate*(this: AbXslHelper, xsltFilePath: string, xmlFilePath: string):
 when defined(jStaticCheck):
     proc jStaticCheckAbXslHelper() {.used.} =
         discard AbXslHelper.getInstance()
+        discard AbXslHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitAbXslHelper*() =
         discard AbXslHelper.instance
 
 

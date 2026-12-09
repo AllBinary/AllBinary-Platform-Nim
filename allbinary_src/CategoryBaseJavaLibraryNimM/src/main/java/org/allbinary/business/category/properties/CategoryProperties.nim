@@ -64,10 +64,17 @@ method validationInfo*(this: CategoryProperties): string {.base, discardable.}
 
 var CategoryProperties_MAXDEPTHValue: int32
 var CategoryProperties_MAXDEPTHSet = false
+var CategoryProperties_MAXDEPTHFailed = false
 proc MAXDEPTH*(t: typedesc[CategoryProperties]): int32 =
     if not CategoryProperties_MAXDEPTHSet:
         CategoryProperties_MAXDEPTHSet = true
-        CategoryProperties_MAXDEPTHValue = 100
+        try:
+            CategoryProperties_MAXDEPTHValue = 100
+        except JException:
+            CategoryProperties_MAXDEPTHFailed = true
+            raise
+    elif CategoryProperties_MAXDEPTHFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CategoryProperties")
     CategoryProperties_MAXDEPTHValue
 
 import org/allbinary/business/category/CategoryData as CategoryDataModule

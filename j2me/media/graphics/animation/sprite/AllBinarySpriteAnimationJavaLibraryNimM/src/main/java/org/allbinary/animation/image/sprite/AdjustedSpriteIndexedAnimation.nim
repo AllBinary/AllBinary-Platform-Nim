@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/game/Sprite as SpriteModule
 export SpriteModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
@@ -35,8 +35,8 @@ type
         dx*: int32
         dy*: int32
 
-proc newAdjustedSpriteIndexedAnimation*(sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedSpriteIndexedAnimation
-proc initAdjustedSpriteIndexedAnimation*(this: AdjustedSpriteIndexedAnimation, sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior)
+proc newAdjustedSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedSpriteIndexedAnimation
+proc initAdjustedSpriteIndexedAnimation*(this: AdjustedSpriteIndexedAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior)
 method paintFrame*(this: AdjustedSpriteIndexedAnimation, graphics: Graphics, frame: int32, x: int32, y: int32)
 method paintXY*(this: AdjustedSpriteIndexedAnimation, g: Graphics, x: int32, y: int32)
 method paint*(this: AdjustedSpriteIndexedAnimation, g: Graphics)
@@ -49,13 +49,13 @@ proc initFieldsAdjustedSpriteIndexedAnimation(this: AdjustedSpriteIndexedAnimati
     
     discard
 
-proc initAdjustedSpriteIndexedAnimation*(this: AdjustedSpriteIndexedAnimation, sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
+proc initAdjustedSpriteIndexedAnimation*(this: AdjustedSpriteIndexedAnimation, sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
         initSpriteIndexedAnimation(this, sprite, image, basicColorArray, animationBehavior)
         this.initFieldsAdjustedSpriteIndexedAnimation()
         this.dx = dx
         this.dy = dy
 
-proc newAdjustedSpriteIndexedAnimation*(sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedSpriteIndexedAnimation =
+proc newAdjustedSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedSpriteIndexedAnimation =
     result = AdjustedSpriteIndexedAnimation()
     initAdjustedSpriteIndexedAnimation(result, sprite, image, basicColorArray, dx, dy, animationBehavior)
 
@@ -73,5 +73,5 @@ method paint*(this: AdjustedSpriteIndexedAnimation, g: Graphics) =
         jSuperStatement(procCall SpriteIndexedAnimation(this).paint(g))
 
 when declared(newAdjustedSpriteIndexedAnimationHook6):
-    newAdjustedSpriteIndexedAnimationHook6 = proc (sprite: Sprite, image: Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior): SpriteIndexedAnimation = newAdjustedSpriteIndexedAnimation(sprite, image, basicColorArray, dx, dy, animationBehavior)
+    newAdjustedSpriteIndexedAnimationHook6 = proc (sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], dx: int32, dy: int32, animationBehavior: AnimationBehavior): SpriteIndexedAnimation = newAdjustedSpriteIndexedAnimation(sprite, image, basicColorArray, dx, dy, animationBehavior)
 

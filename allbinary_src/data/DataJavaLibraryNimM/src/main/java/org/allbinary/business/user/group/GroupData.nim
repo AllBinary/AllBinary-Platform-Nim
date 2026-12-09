@@ -26,10 +26,17 @@ proc initGroupData*(this: GroupData)
 
 var GroupData_NAMEValue: string
 var GroupData_NAMESet = false
+var GroupData_NAMEFailed = false
 proc NAME*(t: typedesc[GroupData]): string =
     if not GroupData_NAMESet:
         GroupData_NAMESet = true
-        GroupData_NAMEValue = "GROUP_NAME"
+        try:
+            GroupData_NAMEValue = "GROUP_NAME"
+        except JException:
+            GroupData_NAMEFailed = true
+            raise
+    elif GroupData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GroupData")
     GroupData_NAMEValue
 
 

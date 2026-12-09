@@ -26,10 +26,17 @@ proc initGenericProfileActionScriptConditionData*(this: GenericProfileActionScri
 
 var GenericProfileActionScriptConditionData_NAMEValue: string
 var GenericProfileActionScriptConditionData_NAMESet = false
+var GenericProfileActionScriptConditionData_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfileActionScriptConditionData]): string =
     if not GenericProfileActionScriptConditionData_NAMESet:
         GenericProfileActionScriptConditionData_NAMESet = true
-        GenericProfileActionScriptConditionData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME"
+        try:
+            GenericProfileActionScriptConditionData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME"
+        except JException:
+            GenericProfileActionScriptConditionData_NAMEFailed = true
+            raise
+    elif GenericProfileActionScriptConditionData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionScriptConditionData")
     GenericProfileActionScriptConditionData_NAMEValue
 proc `NAME=`*(t: typedesc[GenericProfileActionScriptConditionData], value: string) =
     GenericProfileActionScriptConditionData_NAMESet = true

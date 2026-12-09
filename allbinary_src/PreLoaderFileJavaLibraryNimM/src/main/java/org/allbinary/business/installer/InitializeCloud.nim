@@ -30,18 +30,32 @@ method initialize*(this: InitializeCloud, cloud: string, overwriteNewer: bool, o
 
 var InitializeCloud_CLOUDValue: string
 var InitializeCloud_CLOUDSet = false
+var InitializeCloud_CLOUDFailed = false
 proc CLOUD*(t: typedesc[InitializeCloud]): string =
     if not InitializeCloud_CLOUDSet:
         InitializeCloud_CLOUDSet = true
-        InitializeCloud_CLOUDValue = "cloud/"
+        try:
+            InitializeCloud_CLOUDValue = "cloud/"
+        except JException:
+            InitializeCloud_CLOUDFailed = true
+            raise
+    elif InitializeCloud_CLOUDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializeCloud")
     InitializeCloud_CLOUDValue
 
 var InitializeCloud_CLOUD_UPDATEValue: string
 var InitializeCloud_CLOUD_UPDATESet = false
+var InitializeCloud_CLOUD_UPDATEFailed = false
 proc CLOUD_UPDATE*(t: typedesc[InitializeCloud]): string =
     if not InitializeCloud_CLOUD_UPDATESet:
         InitializeCloud_CLOUD_UPDATESet = true
-        InitializeCloud_CLOUD_UPDATEValue = "cloudupdate/"
+        try:
+            InitializeCloud_CLOUD_UPDATEValue = "cloudupdate/"
+        except JException:
+            InitializeCloud_CLOUD_UPDATEFailed = true
+            raise
+    elif InitializeCloud_CLOUD_UPDATEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InitializeCloud")
     InitializeCloud_CLOUD_UPDATEValue
 
 import org/allbinary/globals/PATH_GLOBALS as PATH_GLOBALSModule

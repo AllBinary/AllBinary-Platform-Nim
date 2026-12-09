@@ -38,10 +38,17 @@ export PlayerModule
 
 var PlayerStateUtil_instanceValue: PlayerStateUtil
 var PlayerStateUtil_instanceSet = false
+var PlayerStateUtil_instanceFailed = false
 proc instance*(t: typedesc[PlayerStateUtil]): PlayerStateUtil =
     if not PlayerStateUtil_instanceSet:
         PlayerStateUtil_instanceSet = true
-        PlayerStateUtil_instanceValue = newPlayerStateUtil()
+        try:
+            PlayerStateUtil_instanceValue = newPlayerStateUtil()
+        except JException:
+            PlayerStateUtil_instanceFailed = true
+            raise
+    elif PlayerStateUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlayerStateUtil")
     PlayerStateUtil_instanceValue
 
 
@@ -81,6 +88,11 @@ method convert*(this: PlayerStateUtil, state: int32): string {.base, discardable
 when defined(jStaticCheck):
     proc jStaticCheckPlayerStateUtil() {.used.} =
         discard PlayerStateUtil.getInstance()
+        discard PlayerStateUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPlayerStateUtil*() =
         discard PlayerStateUtil.instance
 
 

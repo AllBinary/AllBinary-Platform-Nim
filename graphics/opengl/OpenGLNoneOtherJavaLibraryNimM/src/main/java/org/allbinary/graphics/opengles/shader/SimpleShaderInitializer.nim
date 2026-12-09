@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer
 
 var SimpleShaderInitializer_instanceCValue: SimpleShaderInitializer
 var SimpleShaderInitializer_instanceCSet = false
+var SimpleShaderInitializer_instanceCFailed = false
 proc instanceC*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer =
     if not SimpleShaderInitializer_instanceCSet:
         SimpleShaderInitializer_instanceCSet = true
-        SimpleShaderInitializer_instanceCValue = newSimpleShaderInitializer()
+        try:
+            SimpleShaderInitializer_instanceCValue = newSimpleShaderInitializer()
+        except JException:
+            SimpleShaderInitializer_instanceCFailed = true
+            raise
+    elif SimpleShaderInitializer_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SimpleShaderInitializer")
     SimpleShaderInitializer_instanceCValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer
 when defined(jStaticCheck):
     proc jStaticCheckSimpleShaderInitializer() {.used.} =
         discard SimpleShaderInitializer.getInstance()
+        discard SimpleShaderInitializer.instanceC
+
+
+when defined(jClinits):
+    proc jclinitSimpleShaderInitializer*() =
         discard SimpleShaderInitializer.instanceC
 
 

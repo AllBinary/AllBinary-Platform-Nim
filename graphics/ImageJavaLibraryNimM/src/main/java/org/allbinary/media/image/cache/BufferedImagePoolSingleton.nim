@@ -42,10 +42,17 @@ export BufferedImageCacheableFactoryModule
 
 var BufferedImagePoolSingleton_poolInterfaceValue: PoolInterface
 var BufferedImagePoolSingleton_poolInterfaceSet = false
+var BufferedImagePoolSingleton_poolInterfaceFailed = false
 proc poolInterface*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface =
     if not BufferedImagePoolSingleton_poolInterfaceSet:
         BufferedImagePoolSingleton_poolInterfaceSet = true
-        BufferedImagePoolSingleton_poolInterfaceValue = nil
+        try:
+            BufferedImagePoolSingleton_poolInterfaceValue = nil
+        except JException:
+            BufferedImagePoolSingleton_poolInterfaceFailed = true
+            raise
+    elif BufferedImagePoolSingleton_poolInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BufferedImagePoolSingleton")
     BufferedImagePoolSingleton_poolInterfaceValue
 proc `poolInterface=`*(t: typedesc[BufferedImagePoolSingleton], value: PoolInterface) =
     BufferedImagePoolSingleton_poolInterfaceSet = true
@@ -65,7 +72,8 @@ proc staticInitializerBufferedImagePoolSingleton() =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             logUtil.put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-staticInitializerBufferedImagePoolSingleton()
+jStaticBlock("BufferedImagePoolSingleton"):
+    staticInitializerBufferedImagePoolSingleton()
 
 
 proc initBufferedImagePoolSingleton*(this: BufferedImagePoolSingleton) =
@@ -82,6 +90,11 @@ proc getInstance*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface {.disc
 when defined(jStaticCheck):
     proc jStaticCheckBufferedImagePoolSingleton() {.used.} =
         discard BufferedImagePoolSingleton.getInstance()
+        discard BufferedImagePoolSingleton.poolInterface
+
+
+when defined(jClinits):
+    proc jclinitBufferedImagePoolSingleton*() =
         discard BufferedImagePoolSingleton.poolInterface
 
 

@@ -34,26 +34,47 @@ method getCanvasNodes*(this: WorkAreaDom): BasicArrayList {.base, discardable.}
 
 var WorkAreaDom_WORKAREAValue: string
 var WorkAreaDom_WORKAREASet = false
+var WorkAreaDom_WORKAREAFailed = false
 proc WORKAREA*(t: typedesc[WorkAreaDom]): string =
     if not WorkAreaDom_WORKAREASet:
         WorkAreaDom_WORKAREASet = true
-        WorkAreaDom_WORKAREAValue = "workArea"
+        try:
+            WorkAreaDom_WORKAREAValue = "workArea"
+        except JException:
+            WorkAreaDom_WORKAREAFailed = true
+            raise
+    elif WorkAreaDom_WORKAREAFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkAreaDom")
     WorkAreaDom_WORKAREAValue
 
 var WorkAreaDom_NAMEValue: string
 var WorkAreaDom_NAMESet = false
+var WorkAreaDom_NAMEFailed = false
 proc NAME*(t: typedesc[WorkAreaDom]): string =
     if not WorkAreaDom_NAMESet:
         WorkAreaDom_NAMESet = true
-        WorkAreaDom_NAMEValue = "name"
+        try:
+            WorkAreaDom_NAMEValue = "name"
+        except JException:
+            WorkAreaDom_NAMEFailed = true
+            raise
+    elif WorkAreaDom_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkAreaDom")
     WorkAreaDom_NAMEValue
 
 var WorkAreaDom_FRAMESValue: string
 var WorkAreaDom_FRAMESSet = false
+var WorkAreaDom_FRAMESFailed = false
 proc FRAMES*(t: typedesc[WorkAreaDom]): string =
     if not WorkAreaDom_FRAMESSet:
         WorkAreaDom_FRAMESSet = true
-        WorkAreaDom_FRAMESValue = "frames"
+        try:
+            WorkAreaDom_FRAMESValue = "frames"
+        except JException:
+            WorkAreaDom_FRAMESFailed = true
+            raise
+    elif WorkAreaDom_FRAMESFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkAreaDom")
     WorkAreaDom_FRAMESValue
 
 import org/allbinary/dom/DomHelper as DomHelperModule

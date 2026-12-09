@@ -15,10 +15,17 @@ proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.}
 
 var OpenGLImageUtil_instanceValue: OpenGLImageUtil
 var OpenGLImageUtil_instanceSet = false
+var OpenGLImageUtil_instanceFailed = false
 proc instance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil =
     if not OpenGLImageUtil_instanceSet:
         OpenGLImageUtil_instanceSet = true
-        OpenGLImageUtil_instanceValue = newOpenGLImageUtil()
+        try:
+            OpenGLImageUtil_instanceValue = newOpenGLImageUtil()
+        except JException:
+            OpenGLImageUtil_instanceFailed = true
+            raise
+    elif OpenGLImageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLImageUtil")
     OpenGLImageUtil_instanceValue
 
 
@@ -35,6 +42,11 @@ proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLImageUtil() {.used.} =
         discard OpenGLImageUtil.getInstance()
+        discard OpenGLImageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLImageUtil*() =
         discard OpenGLImageUtil.instance
 
 

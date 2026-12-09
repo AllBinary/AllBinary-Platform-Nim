@@ -34,10 +34,17 @@ export ViewModule
 
 var ActivityFractureUtilAPI19_instance19Value: ActivityFractureUtilAPI19
 var ActivityFractureUtilAPI19_instance19Set = false
+var ActivityFractureUtilAPI19_instance19Failed = false
 proc instance19*(t: typedesc[ActivityFractureUtilAPI19]): ActivityFractureUtilAPI19 =
     if not ActivityFractureUtilAPI19_instance19Set:
         ActivityFractureUtilAPI19_instance19Set = true
-        ActivityFractureUtilAPI19_instance19Value = newActivityFractureUtilAPI19()
+        try:
+            ActivityFractureUtilAPI19_instance19Value = newActivityFractureUtilAPI19()
+        except JException:
+            ActivityFractureUtilAPI19_instance19Failed = true
+            raise
+    elif ActivityFractureUtilAPI19_instance19Failed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ActivityFractureUtilAPI19")
     ActivityFractureUtilAPI19_instance19Value
 
 
@@ -59,6 +66,11 @@ method setFullScreen*(this: ActivityFractureUtilAPI19, activity: Activity) =
 when defined(jStaticCheck):
     proc jStaticCheckActivityFractureUtilAPI19() {.used.} =
         discard ActivityFractureUtilAPI19.getInstance()
+        discard ActivityFractureUtilAPI19.instance19
+
+
+when defined(jClinits):
+    proc jclinitActivityFractureUtilAPI19*() =
         discard ActivityFractureUtilAPI19.instance19
 
 

@@ -30,10 +30,17 @@ export NullUtilModule
 
 var ModelViewProjection_instanceValue: ModelViewProjection
 var ModelViewProjection_instanceSet = false
+var ModelViewProjection_instanceFailed = false
 proc instance*(t: typedesc[ModelViewProjection]): ModelViewProjection =
     if not ModelViewProjection_instanceSet:
         ModelViewProjection_instanceSet = true
-        ModelViewProjection_instanceValue = newModelViewProjection()
+        try:
+            ModelViewProjection_instanceValue = newModelViewProjection()
+        except JException:
+            ModelViewProjection_instanceFailed = true
+            raise
+    elif ModelViewProjection_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ModelViewProjection")
     ModelViewProjection_instanceValue
 
 
@@ -53,6 +60,11 @@ method get*(this: ModelViewProjection): JArray[float32] {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckModelViewProjection() {.used.} =
         discard ModelViewProjection.getInstance()
+        discard ModelViewProjection.instance
+
+
+when defined(jClinits):
+    proc jclinitModelViewProjection*() =
         discard ModelViewProjection.instance
 
 

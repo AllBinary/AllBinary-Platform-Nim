@@ -52,10 +52,17 @@ method setPath*(this: AbPath, path: string) {.base.}
 
 var AbPath_NETWORK_SEPValue: string
 var AbPath_NETWORK_SEPSet = false
+var AbPath_NETWORK_SEPFailed = false
 proc NETWORK_SEPPrivate*(t: typedesc[AbPath]): string =
     if not AbPath_NETWORK_SEPSet:
         AbPath_NETWORK_SEPSet = true
-        AbPath_NETWORK_SEPValue = ":/"
+        try:
+            AbPath_NETWORK_SEPValue = ":/"
+        except JException:
+            AbPath_NETWORK_SEPFailed = true
+            raise
+    elif AbPath_NETWORK_SEPFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbPath")
     AbPath_NETWORK_SEPValue
 
 import org/allbinary/logic/io/file/FilePathData as FilePathDataModule

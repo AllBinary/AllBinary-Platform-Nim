@@ -36,10 +36,17 @@ proc getInstance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFacto
 
 var AuthorizationTypeFactory_instanceValue: AuthorizationTypeFactory
 var AuthorizationTypeFactory_instanceSet = false
+var AuthorizationTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFactory =
     if not AuthorizationTypeFactory_instanceSet:
         AuthorizationTypeFactory_instanceSet = true
-        AuthorizationTypeFactory_instanceValue = newAuthorizationTypeFactory()
+        try:
+            AuthorizationTypeFactory_instanceValue = newAuthorizationTypeFactory()
+        except JException:
+            AuthorizationTypeFactory_instanceFailed = true
+            raise
+    elif AuthorizationTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AuthorizationTypeFactory")
     AuthorizationTypeFactory_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFacto
 when defined(jStaticCheck):
     proc jStaticCheckAuthorizationTypeFactory() {.used.} =
         discard AuthorizationTypeFactory.getInstance()
+        discard AuthorizationTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAuthorizationTypeFactory*() =
         discard AuthorizationTypeFactory.instance
 
 

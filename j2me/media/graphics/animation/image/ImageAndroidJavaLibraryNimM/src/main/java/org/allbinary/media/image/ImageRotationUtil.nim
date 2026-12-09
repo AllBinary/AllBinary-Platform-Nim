@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import android/graphics/Matrix as MatrixModule
 export MatrixModule
 
@@ -30,7 +30,7 @@ type
 proc newImageRotationUtil*(): ImageRotationUtil
 proc initImageRotationUtil*(this: ImageRotationUtil)
 proc getInstance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil {.discardable.}
-method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.}
+method createRotatedImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, rotationInDegrees: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 
 import org/allbinary/graphics/Anchor as AnchorModule
 export AnchorModule
@@ -45,10 +45,17 @@ export ImageCreationUtilModule
 
 var ImageRotationUtil_instanceValue: ImageRotationUtil
 var ImageRotationUtil_instanceSet = false
+var ImageRotationUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageRotationUtil]): ImageRotationUtil =
     if not ImageRotationUtil_instanceSet:
         ImageRotationUtil_instanceSet = true
-        ImageRotationUtil_instanceValue = newImageRotationUtil()
+        try:
+            ImageRotationUtil_instanceValue = newImageRotationUtil()
+        except JException:
+            ImageRotationUtil_instanceFailed = true
+            raise
+    elif ImageRotationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageRotationUtil")
     ImageRotationUtil_instanceValue
 
 
@@ -69,8 +76,8 @@ proc newImageRotationUtil*(): ImageRotationUtil =
     result = ImageRotationUtil()
     initImageRotationUtil(result)
 
-method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotationInDegrees: int32): Image {.base, discardable.} =
-        let image: Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
+method createRotatedImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, rotationInDegrees: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = ImageCreationUtil.getInstance().createImageWH(originalImage.getWidth(), originalImage.getHeight())
         if image.isMutable():
             let bitmap: Bitmap = (AndroidImageInterface(JObject(image))).getBitmap()
             let width: int32 = bitmap.getWidth()
@@ -86,6 +93,11 @@ method createRotatedImage*(this: ImageRotationUtil, originalImage: Image, rotati
 when defined(jStaticCheck):
     proc jStaticCheckImageRotationUtil() {.used.} =
         discard ImageRotationUtil.getInstance()
+        discard ImageRotationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageRotationUtil*() =
         discard ImageRotationUtil.instance
 
 

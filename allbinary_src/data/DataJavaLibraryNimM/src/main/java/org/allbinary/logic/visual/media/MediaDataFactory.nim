@@ -49,10 +49,17 @@ proc getInstance*(t: typedesc[MediaDataFactory]): MediaDataFactory {.discardable
 
 var MediaDataFactory_instanceValue: MediaDataFactory
 var MediaDataFactory_instanceSet = false
+var MediaDataFactory_instanceFailed = false
 proc instance*(t: typedesc[MediaDataFactory]): MediaDataFactory =
     if not MediaDataFactory_instanceSet:
         MediaDataFactory_instanceSet = true
-        MediaDataFactory_instanceValue = newMediaDataFactory()
+        try:
+            MediaDataFactory_instanceValue = newMediaDataFactory()
+        except JException:
+            MediaDataFactory_instanceFailed = true
+            raise
+    elif MediaDataFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MediaDataFactory")
     MediaDataFactory_instanceValue
 
 
@@ -93,6 +100,11 @@ proc getInstance*(t: typedesc[MediaDataFactory]): MediaDataFactory {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckMediaDataFactory() {.used.} =
         discard MediaDataFactory.getInstance()
+        discard MediaDataFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitMediaDataFactory*() =
         discard MediaDataFactory.instance
 
 

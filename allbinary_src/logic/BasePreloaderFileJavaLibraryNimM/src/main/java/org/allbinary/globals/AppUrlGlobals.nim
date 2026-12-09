@@ -37,10 +37,17 @@ export StringUtilModule
 
 var AppUrlGlobals_NULL_APP_URL_GLOBALSValue: AppUrlGlobals
 var AppUrlGlobals_NULL_APP_URL_GLOBALSSet = false
+var AppUrlGlobals_NULL_APP_URL_GLOBALSFailed = false
 proc NULL_APP_URL_GLOBALS*(t: typedesc[AppUrlGlobals]): AppUrlGlobals =
     if not AppUrlGlobals_NULL_APP_URL_GLOBALSSet:
         AppUrlGlobals_NULL_APP_URL_GLOBALSSet = true
-        AppUrlGlobals_NULL_APP_URL_GLOBALSValue = newAppUrlGlobals()
+        try:
+            AppUrlGlobals_NULL_APP_URL_GLOBALSValue = newAppUrlGlobals()
+        except JException:
+            AppUrlGlobals_NULL_APP_URL_GLOBALSFailed = true
+            raise
+    elif AppUrlGlobals_NULL_APP_URL_GLOBALSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AppUrlGlobals")
     AppUrlGlobals_NULL_APP_URL_GLOBALSValue
 
 
@@ -76,6 +83,11 @@ method getMainPath*(this: AppUrlGlobals): string {.discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckAppUrlGlobals() {.used.} =
+        discard AppUrlGlobals.NULL_APP_URL_GLOBALS
+
+
+when defined(jClinits):
+    proc jclinitAppUrlGlobals*() =
         discard AppUrlGlobals.NULL_APP_URL_GLOBALS
 
 

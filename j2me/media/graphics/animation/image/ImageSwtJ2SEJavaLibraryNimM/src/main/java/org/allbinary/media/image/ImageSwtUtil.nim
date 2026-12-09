@@ -27,10 +27,17 @@ proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.}
 
 var ImageSwtUtil_instanceValue: ImageSwtUtil
 var ImageSwtUtil_instanceSet = false
+var ImageSwtUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil =
     if not ImageSwtUtil_instanceSet:
         ImageSwtUtil_instanceSet = true
-        ImageSwtUtil_instanceValue = newImageSwtUtil()
+        try:
+            ImageSwtUtil_instanceValue = newImageSwtUtil()
+        except JException:
+            ImageSwtUtil_instanceFailed = true
+            raise
+    elif ImageSwtUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageSwtUtil")
     ImageSwtUtil_instanceValue
 
 
@@ -47,6 +54,11 @@ proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckImageSwtUtil() {.used.} =
         discard ImageSwtUtil.getInstance()
+        discard ImageSwtUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageSwtUtil*() =
         discard ImageSwtUtil.instance
 
 

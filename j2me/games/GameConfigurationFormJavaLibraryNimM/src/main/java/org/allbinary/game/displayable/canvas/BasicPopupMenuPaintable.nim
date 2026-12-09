@@ -58,10 +58,17 @@ method paint*(this: BasicPopupMenuPaintable, graphics: Graphics)
 
 var BasicPopupMenuPaintable_NAMEValue: string
 var BasicPopupMenuPaintable_NAMESet = false
+var BasicPopupMenuPaintable_NAMEFailed = false
 proc NAME*(t: typedesc[BasicPopupMenuPaintable]): string =
     if not BasicPopupMenuPaintable_NAMESet:
         BasicPopupMenuPaintable_NAMESet = true
-        BasicPopupMenuPaintable_NAMEValue = "MENU"
+        try:
+            BasicPopupMenuPaintable_NAMEValue = "MENU"
+        except JException:
+            BasicPopupMenuPaintable_NAMEFailed = true
+            raise
+    elif BasicPopupMenuPaintable_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicPopupMenuPaintable")
     BasicPopupMenuPaintable_NAMEValue
 
 import javax/microedition/lcdui/Font as FontModule

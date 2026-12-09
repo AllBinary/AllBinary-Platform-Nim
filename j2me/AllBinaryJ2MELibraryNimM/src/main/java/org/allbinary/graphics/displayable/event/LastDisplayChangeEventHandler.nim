@@ -39,10 +39,17 @@ export DisplayChangeEventModule
 
 var LastDisplayChangeEventHandler_SINGLETONValue: LastDisplayChangeEventHandler
 var LastDisplayChangeEventHandler_SINGLETONSet = false
+var LastDisplayChangeEventHandler_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[LastDisplayChangeEventHandler]): LastDisplayChangeEventHandler =
     if not LastDisplayChangeEventHandler_SINGLETONSet:
         LastDisplayChangeEventHandler_SINGLETONSet = true
-        LastDisplayChangeEventHandler_SINGLETONValue = newLastDisplayChangeEventHandler()
+        try:
+            LastDisplayChangeEventHandler_SINGLETONValue = newLastDisplayChangeEventHandler()
+        except JException:
+            LastDisplayChangeEventHandler_SINGLETONFailed = true
+            raise
+    elif LastDisplayChangeEventHandler_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LastDisplayChangeEventHandler")
     LastDisplayChangeEventHandler_SINGLETONValue
 
 
@@ -65,6 +72,11 @@ method process*(this: LastDisplayChangeEventHandler, eventObject: AllBinaryEvent
 when defined(jStaticCheck):
     proc jStaticCheckLastDisplayChangeEventHandler() {.used.} =
         discard LastDisplayChangeEventHandler.getInstance()
+        discard LastDisplayChangeEventHandler.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitLastDisplayChangeEventHandler*() =
         discard LastDisplayChangeEventHandler.SINGLETON
 
 

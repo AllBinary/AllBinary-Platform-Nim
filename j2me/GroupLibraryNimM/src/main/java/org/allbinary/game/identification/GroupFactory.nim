@@ -46,10 +46,17 @@ export BasicArrayListDModule
 
 var GroupFactory_instanceValue: GroupFactory
 var GroupFactory_instanceSet = false
+var GroupFactory_instanceFailed = false
 proc instance*(t: typedesc[GroupFactory]): GroupFactory =
     if not GroupFactory_instanceSet:
         GroupFactory_instanceSet = true
-        GroupFactory_instanceValue = newGroupFactory()
+        try:
+            GroupFactory_instanceValue = newGroupFactory()
+        except JException:
+            GroupFactory_instanceFailed = true
+            raise
+    elif GroupFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GroupFactory")
     GroupFactory_instanceValue
 
 
@@ -103,6 +110,11 @@ method init*(this: GroupFactory, groups: int16, nameArray: JArray[string]) {.bas
 when defined(jStaticCheck):
     proc jStaticCheckGroupFactory() {.used.} =
         discard GroupFactory.getInstance()
+        discard GroupFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGroupFactory*() =
         discard GroupFactory.instance
 
 

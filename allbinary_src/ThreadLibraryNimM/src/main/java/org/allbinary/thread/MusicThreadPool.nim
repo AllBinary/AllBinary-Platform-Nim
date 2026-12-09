@@ -41,10 +41,17 @@ export StringUtilModule
 
 var MusicThreadPool_THREAD_POOLValue: ThreadPool
 var MusicThreadPool_THREAD_POOLSet = false
+var MusicThreadPool_THREAD_POOLFailed = false
 proc THREAD_POOLPrivate*(t: typedesc[MusicThreadPool]): ThreadPool =
     if not MusicThreadPool_THREAD_POOLSet:
         MusicThreadPool_THREAD_POOLSet = true
-        MusicThreadPool_THREAD_POOLValue = newThreadPool("Music", 2, ThreadPool.NORMAL_PRIORITY)
+        try:
+            MusicThreadPool_THREAD_POOLValue = newThreadPool("Music", 2, ThreadPool.NORMAL_PRIORITY)
+        except JException:
+            MusicThreadPool_THREAD_POOLFailed = true
+            raise
+    elif MusicThreadPool_THREAD_POOLFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MusicThreadPool")
     MusicThreadPool_THREAD_POOLValue
 
 
@@ -71,6 +78,11 @@ method completedTask*(this: MusicThreadPool, task: Runnable) =
 when defined(jStaticCheck):
     proc jStaticCheckMusicThreadPool() {.used.} =
         discard MusicThreadPool.getInstance()
+        discard MusicThreadPool.THREAD_POOLPrivate
+
+
+when defined(jClinits):
+    proc jclinitMusicThreadPool*() =
         discard MusicThreadPool.THREAD_POOLPrivate
 
 

@@ -50,10 +50,17 @@ export BasicArrayListDModule
 
 var GameNotification_NULL_GAME_NOTIFICATION_EVENTValue: GameNotificationEvent
 var GameNotification_NULL_GAME_NOTIFICATION_EVENTSet = false
+var GameNotification_NULL_GAME_NOTIFICATION_EVENTFailed = false
 proc NULL_GAME_NOTIFICATION_EVENT*(t: typedesc[GameNotification]): GameNotificationEvent =
     if not GameNotification_NULL_GAME_NOTIFICATION_EVENTSet:
         GameNotification_NULL_GAME_NOTIFICATION_EVENTSet = true
-        GameNotification_NULL_GAME_NOTIFICATION_EVENTValue = newGameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE)
+        try:
+            GameNotification_NULL_GAME_NOTIFICATION_EVENTValue = newGameNotificationEvent(NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, 0, BasicColorFactory.getInstance().RED, BooleanFactory.getInstance().FALSE)
+        except JException:
+            GameNotification_NULL_GAME_NOTIFICATION_EVENTFailed = true
+            raise
+    elif GameNotification_NULL_GAME_NOTIFICATION_EVENTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameNotification")
     GameNotification_NULL_GAME_NOTIFICATION_EVENTValue
 
 
@@ -87,6 +94,11 @@ method getSize*(this: GameNotification): int32 {.base, discardable.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameNotification() {.used.} =
+        discard GameNotification.NULL_GAME_NOTIFICATION_EVENT
+
+
+when defined(jClinits):
+    proc jclinitGameNotification*() =
         discard GameNotification.NULL_GAME_NOTIFICATION_EVENT
 
 

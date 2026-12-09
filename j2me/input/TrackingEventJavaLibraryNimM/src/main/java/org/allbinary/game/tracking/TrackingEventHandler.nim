@@ -39,10 +39,17 @@ export TrackingEventModule
 
 var TrackingEventHandler_instanceValue: TrackingEventHandler
 var TrackingEventHandler_instanceSet = false
+var TrackingEventHandler_instanceFailed = false
 proc instance*(t: typedesc[TrackingEventHandler]): TrackingEventHandler =
     if not TrackingEventHandler_instanceSet:
         TrackingEventHandler_instanceSet = true
-        TrackingEventHandler_instanceValue = newTrackingEventHandler()
+        try:
+            TrackingEventHandler_instanceValue = newTrackingEventHandler()
+        except JException:
+            TrackingEventHandler_instanceFailed = true
+            raise
+    elif TrackingEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrackingEventHandler")
     TrackingEventHandler_instanceValue
 
 
@@ -65,6 +72,11 @@ method process*(this: TrackingEventHandler, eventObject: AllBinaryEventObject, e
 when defined(jStaticCheck):
     proc jStaticCheckTrackingEventHandler() {.used.} =
         discard TrackingEventHandler.getInstance()
+        discard TrackingEventHandler.instance
+
+
+when defined(jClinits):
+    proc jclinitTrackingEventHandler*() =
         discard TrackingEventHandler.instance
 
 

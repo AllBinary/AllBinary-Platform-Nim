@@ -29,10 +29,17 @@ method onHealthChange*(this: NullHealthListener)
 
 var NullHealthListener_NULL_HEALTH_LISTENERStaticValue: NullHealthListener
 var NullHealthListener_NULL_HEALTH_LISTENERStaticSet = false
+var NullHealthListener_NULL_HEALTH_LISTENERStaticFailed = false
 proc NULL_HEALTH_LISTENERStatic*(t: typedesc[NullHealthListener]): NullHealthListener =
     if not NullHealthListener_NULL_HEALTH_LISTENERStaticSet:
         NullHealthListener_NULL_HEALTH_LISTENERStaticSet = true
-        NullHealthListener_NULL_HEALTH_LISTENERStaticValue = newNullHealthListener()
+        try:
+            NullHealthListener_NULL_HEALTH_LISTENERStaticValue = newNullHealthListener()
+        except JException:
+            NullHealthListener_NULL_HEALTH_LISTENERStaticFailed = true
+            raise
+    elif NullHealthListener_NULL_HEALTH_LISTENERStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullHealthListener")
     NullHealthListener_NULL_HEALTH_LISTENERStaticValue
 
 
@@ -48,6 +55,11 @@ method onHealthChange*(this: NullHealthListener) =
 
 when defined(jStaticCheck):
     proc jStaticCheckNullHealthListener() {.used.} =
+        discard NullHealthListener.NULL_HEALTH_LISTENERStatic
+
+
+when defined(jClinits):
+    proc jclinitNullHealthListener*() =
         discard NullHealthListener.NULL_HEALTH_LISTENERStatic
 
 

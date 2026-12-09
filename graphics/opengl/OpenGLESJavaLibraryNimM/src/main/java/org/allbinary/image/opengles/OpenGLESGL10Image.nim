@@ -27,8 +27,8 @@ import javax/microedition/khronos/opengles/GL as GLModule
 export GLModule
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/platform/graphics/PlatformBitmapBaseFactory as PlatformBitmapBaseFactoryModule
 export PlatformBitmapBaseFactoryModule
 import org/allbinary/platform/opengles/PlatformTextureBaseFactory as PlatformTextureBaseFactoryModule
@@ -46,8 +46,8 @@ type
         realOpenGLESImageDraw*: OpenGLESImageDraw
         openGLESImageDraw*: OpenGLESImageDraw
 
-proc newOpenGLESGL10Image*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL10Image
-proc initOpenGLESGL10Image*(this: OpenGLESGL10Image, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
+proc newOpenGLESGL10Image*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL10Image
+proc initOpenGLESGL10Image*(this: OpenGLESGL10Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory)
 method initVertices*(this: OpenGLESGL10Image) {.base.}
 method set*(this: OpenGLESGL10Image, gl: GL)
 method drawRegion*(this: OpenGLESGL10Image, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32)
@@ -72,12 +72,12 @@ proc initFieldsOpenGLESGL10Image(this: OpenGLESGL10Image) =
     this.openGLESImageDraw = OpenGLESImageDraw.getInstance()
     discard
 
-proc initOpenGLESGL10Image*(this: OpenGLESGL10Image, image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
+proc initOpenGLESGL10Image*(this: OpenGLESGL10Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory) =
         initOpenGLESImage(this, image, bitmapFactory, textureFactory)
         this.initFieldsOpenGLESGL10Image()
         this.initVertices()
 
-proc newOpenGLESGL10Image*(image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL10Image =
+proc newOpenGLESGL10Image*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL10Image =
     result = OpenGLESGL10Image()
     initOpenGLESGL10Image(result, image, bitmapFactory, textureFactory)
 
@@ -107,5 +107,5 @@ method draw*(this: OpenGLESGL10Image, gl: GL10, x: int32, y: int32, z: int32) =
         this.openGLESImageDraw.draw(gl, x, y, z)
 
 when declared(newOpenGLESGL10ImageHook3):
-    newOpenGLESGL10ImageHook3 = proc (image: Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
+    newOpenGLESGL10ImageHook3 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage = newOpenGLESGL10Image(image, bitmapFactory, textureFactory)
 

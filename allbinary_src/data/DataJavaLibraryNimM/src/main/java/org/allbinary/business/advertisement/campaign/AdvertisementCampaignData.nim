@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[AdvertisementCampaignData]): AdvertisementCampaign
 
 var AdvertisementCampaignData_instanceValue: AdvertisementCampaignData
 var AdvertisementCampaignData_instanceSet = false
+var AdvertisementCampaignData_instanceFailed = false
 proc instance*(t: typedesc[AdvertisementCampaignData]): AdvertisementCampaignData =
     if not AdvertisementCampaignData_instanceSet:
         AdvertisementCampaignData_instanceSet = true
-        AdvertisementCampaignData_instanceValue = newAdvertisementCampaignData()
+        try:
+            AdvertisementCampaignData_instanceValue = newAdvertisementCampaignData()
+        except JException:
+            AdvertisementCampaignData_instanceFailed = true
+            raise
+    elif AdvertisementCampaignData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdvertisementCampaignData")
     AdvertisementCampaignData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc newAdvertisementCampaignData*(): AdvertisementCampaignData =
 when defined(jStaticCheck):
     proc jStaticCheckAdvertisementCampaignData() {.used.} =
         discard AdvertisementCampaignData.getInstance()
+        discard AdvertisementCampaignData.instance
+
+
+when defined(jClinits):
+    proc jclinitAdvertisementCampaignData*() =
         discard AdvertisementCampaignData.instance
 
 

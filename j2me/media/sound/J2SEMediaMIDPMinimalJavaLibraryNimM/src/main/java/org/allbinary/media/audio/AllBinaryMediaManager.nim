@@ -49,18 +49,32 @@ proc isInitialized*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.}
 
 var AllBinaryMediaManager_THISValue: string
 var AllBinaryMediaManager_THISSet = false
+var AllBinaryMediaManager_THISFailed = false
 proc THIS*(t: typedesc[AllBinaryMediaManager]): string =
     if not AllBinaryMediaManager_THISSet:
         AllBinaryMediaManager_THISSet = true
-        AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerPC"
+        try:
+            AllBinaryMediaManager_THISValue = "AllBinaryMediaManagerPC"
+        except JException:
+            AllBinaryMediaManager_THISFailed = true
+            raise
+    elif AllBinaryMediaManager_THISFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMediaManager")
     AllBinaryMediaManager_THISValue
 
 var AllBinaryMediaManager_CREATE_PLAYERValue: string
 var AllBinaryMediaManager_CREATE_PLAYERSet = false
+var AllBinaryMediaManager_CREATE_PLAYERFailed = false
 proc CREATE_PLAYERPrivate*(t: typedesc[AllBinaryMediaManager]): string =
     if not AllBinaryMediaManager_CREATE_PLAYERSet:
         AllBinaryMediaManager_CREATE_PLAYERSet = true
-        AllBinaryMediaManager_CREATE_PLAYERValue = "createPlayer"
+        try:
+            AllBinaryMediaManager_CREATE_PLAYERValue = "createPlayer"
+        except JException:
+            AllBinaryMediaManager_CREATE_PLAYERFailed = true
+            raise
+    elif AllBinaryMediaManager_CREATE_PLAYERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryMediaManager")
     AllBinaryMediaManager_CREATE_PLAYERValue
 
 import javax/microedition/media/Manager as ManagerModule

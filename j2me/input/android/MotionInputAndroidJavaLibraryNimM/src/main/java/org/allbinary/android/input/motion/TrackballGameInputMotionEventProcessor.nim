@@ -50,10 +50,17 @@ export UpTrackballInputToGameKeyEventActionModule
 
 var TrackballGameInputMotionEventProcessor_PROCESSORValue: TrackballGameInputMotionEventProcessor
 var TrackballGameInputMotionEventProcessor_PROCESSORSet = false
+var TrackballGameInputMotionEventProcessor_PROCESSORFailed = false
 proc PROCESSOR*(t: typedesc[TrackballGameInputMotionEventProcessor]): TrackballGameInputMotionEventProcessor =
     if not TrackballGameInputMotionEventProcessor_PROCESSORSet:
         TrackballGameInputMotionEventProcessor_PROCESSORSet = true
-        TrackballGameInputMotionEventProcessor_PROCESSORValue = newTrackballGameInputMotionEventProcessor()
+        try:
+            TrackballGameInputMotionEventProcessor_PROCESSORValue = newTrackballGameInputMotionEventProcessor()
+        except JException:
+            TrackballGameInputMotionEventProcessor_PROCESSORFailed = true
+            raise
+    elif TrackballGameInputMotionEventProcessor_PROCESSORFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrackballGameInputMotionEventProcessor")
     TrackballGameInputMotionEventProcessor_PROCESSORValue
 proc `PROCESSOR=`*(t: typedesc[TrackballGameInputMotionEventProcessor], value: TrackballGameInputMotionEventProcessor) =
     TrackballGameInputMotionEventProcessor_PROCESSORSet = true
@@ -100,6 +107,11 @@ method process*(this: TrackballGameInputMotionEventProcessor, motionEvent: Motio
 when defined(jStaticCheck):
     proc jStaticCheckTrackballGameInputMotionEventProcessor() {.used.} =
         discard TrackballGameInputMotionEventProcessor.getInstance()
+        discard TrackballGameInputMotionEventProcessor.PROCESSOR
+
+
+when defined(jClinits):
+    proc jclinitTrackballGameInputMotionEventProcessor*() =
         discard TrackballGameInputMotionEventProcessor.PROCESSOR
 
 

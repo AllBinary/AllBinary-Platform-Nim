@@ -53,10 +53,17 @@ export CommonStringsModule
 
 var ResourceUtil_classLoaderValue: JObject
 var ResourceUtil_classLoaderSet = false
+var ResourceUtil_classLoaderFailed = false
 proc classLoader*(t: typedesc[ResourceUtil]): JObject =
     if not ResourceUtil_classLoaderSet:
         ResourceUtil_classLoaderSet = true
-        ResourceUtil_classLoaderValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            ResourceUtil_classLoaderValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            ResourceUtil_classLoaderFailed = true
+            raise
+    elif ResourceUtil_classLoaderFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ResourceUtil")
     ResourceUtil_classLoaderValue
 proc `classLoader=`*(t: typedesc[ResourceUtil], value: JObject) =
     ResourceUtil_classLoaderSet = true
@@ -64,10 +71,17 @@ proc `classLoader=`*(t: typedesc[ResourceUtil], value: JObject) =
 
 var ResourceUtil_instanceValue: ResourceUtil
 var ResourceUtil_instanceSet = false
+var ResourceUtil_instanceFailed = false
 proc instance*(t: typedesc[ResourceUtil]): ResourceUtil =
     if not ResourceUtil_instanceSet:
         ResourceUtil_instanceSet = true
-        ResourceUtil_instanceValue = newResourceUtil()
+        try:
+            ResourceUtil_instanceValue = newResourceUtil()
+        except JException:
+            ResourceUtil_instanceFailed = true
+            raise
+    elif ResourceUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ResourceUtil")
     ResourceUtil_instanceValue
 
 
@@ -124,6 +138,12 @@ method addResource*(this: ResourceUtil, resource: string, value: int32) {.base.}
 when defined(jStaticCheck):
     proc jStaticCheckResourceUtil() {.used.} =
         discard ResourceUtil.getInstance()
+        discard ResourceUtil.classLoader
+        discard ResourceUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitResourceUtil*() =
         discard ResourceUtil.classLoader
         discard ResourceUtil.instance
 

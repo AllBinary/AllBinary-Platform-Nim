@@ -27,10 +27,17 @@ export ViewGroupModule
 
 var ViewSwapper_NULL_VIEW_ARRAYValue: JArray[View]
 var ViewSwapper_NULL_VIEW_ARRAYSet = false
+var ViewSwapper_NULL_VIEW_ARRAYFailed = false
 proc NULL_VIEW_ARRAY*(t: typedesc[ViewSwapper]): JArray[View] =
     if not ViewSwapper_NULL_VIEW_ARRAYSet:
         ViewSwapper_NULL_VIEW_ARRAYSet = true
-        ViewSwapper_NULL_VIEW_ARRAYValue = newJArray[View](0, default(View))
+        try:
+            ViewSwapper_NULL_VIEW_ARRAYValue = newJArray[View](0, default(View))
+        except JException:
+            ViewSwapper_NULL_VIEW_ARRAYFailed = true
+            raise
+    elif ViewSwapper_NULL_VIEW_ARRAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ViewSwapper")
     ViewSwapper_NULL_VIEW_ARRAYValue
 
 
@@ -87,6 +94,11 @@ method setMainView*(this: ViewSwapper, id: int32) {.base.} =
 
 when defined(jStaticCheck):
     proc jStaticCheckViewSwapper() {.used.} =
+        discard ViewSwapper.NULL_VIEW_ARRAY
+
+
+when defined(jClinits):
+    proc jclinitViewSwapper*() =
         discard ViewSwapper.NULL_VIEW_ARRAY
 
 

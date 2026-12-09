@@ -31,18 +31,32 @@ method getInstance*(this: XmlOptionItemsHelperFactory, hashMap: HashMap, pageCon
 
 var XmlOptionItemsHelperFactory_CLASSNAMEValue: string
 var XmlOptionItemsHelperFactory_CLASSNAMESet = false
+var XmlOptionItemsHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[XmlOptionItemsHelperFactory]): string =
     if not XmlOptionItemsHelperFactory_CLASSNAMESet:
         XmlOptionItemsHelperFactory_CLASSNAMESet = true
-        XmlOptionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.XmlOptionItemsHelper"
+        try:
+            XmlOptionItemsHelperFactory_CLASSNAMEValue = "admin.taghelpers.XmlOptionItemsHelper"
+        except JException:
+            XmlOptionItemsHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif XmlOptionItemsHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemsHelperFactory")
     XmlOptionItemsHelperFactory_CLASSNAMEValue
 
 var XmlOptionItemsHelperFactory_FACTORYNAMEValue: string
 var XmlOptionItemsHelperFactory_FACTORYNAMESet = false
+var XmlOptionItemsHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[XmlOptionItemsHelperFactory]): string =
     if not XmlOptionItemsHelperFactory_FACTORYNAMESet:
         XmlOptionItemsHelperFactory_FACTORYNAMESet = true
-        XmlOptionItemsHelperFactory_FACTORYNAMEValue = "XmlOptionHelperFactory"
+        try:
+            XmlOptionItemsHelperFactory_FACTORYNAMEValue = "XmlOptionHelperFactory"
+        except JException:
+            XmlOptionItemsHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif XmlOptionItemsHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class XmlOptionItemsHelperFactory")
     XmlOptionItemsHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

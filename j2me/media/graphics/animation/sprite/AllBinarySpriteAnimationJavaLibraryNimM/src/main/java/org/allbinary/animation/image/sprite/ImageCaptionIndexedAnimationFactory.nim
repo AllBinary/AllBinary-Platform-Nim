@@ -17,8 +17,8 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/Animation as AnimationModule
 export AnimationModule
 import org/allbinary/animation/AnimationBehaviorFactory as AnimationBehaviorFactoryModule
@@ -38,8 +38,8 @@ type
     ImageCaptionIndexedAnimationFactory* = ref object of AnimationInterfaceFactoryInterface
         animationFactoryImageScaleUtil*: AnimationFactoryImageScaleUtil
         animationFactorySpriteScaleUtil*: AnimationFactorySpriteScaleUtil
-        captionImage*: Image
-        spriteMovieImage*: Image
+        captionImage*: JQ_javax_microedition_lcdui_ImageModule.Image
+        spriteMovieImage*: JQ_javax_microedition_lcdui_ImageModule.Image
         frameWidth*: int32
         frameHeight*: int32
         captionDx*: int32
@@ -51,8 +51,8 @@ type
         scaleProperties*: ScaleProperties
         animationBehaviorFactory*: AnimationBehaviorFactory
 
-proc newImageCaptionIndexedAnimationFactory*(captionImage: Image, spriteMovieImage: Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageCaptionIndexedAnimationFactory
-proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimationFactory, captionImage: Image, spriteMovieImage: Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory)
+proc newImageCaptionIndexedAnimationFactory*(captionImage: JQ_javax_microedition_lcdui_ImageModule.Image, spriteMovieImage: JQ_javax_microedition_lcdui_ImageModule.Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageCaptionIndexedAnimationFactory
+proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimationFactory, captionImage: JQ_javax_microedition_lcdui_ImageModule.Image, spriteMovieImage: JQ_javax_microedition_lcdui_ImageModule.Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 method getInstance*(this: ImageCaptionIndexedAnimationFactory, instanceId: int32): Animation {.discardable.}
 method setInitialScale*(this: ImageCaptionIndexedAnimationFactory, scaleProperties: ScaleProperties)
 
@@ -92,7 +92,7 @@ proc initFieldsImageCaptionIndexedAnimationFactory(this: ImageCaptionIndexedAnim
     
     discard
 
-proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimationFactory, captionImage: Image, spriteMovieImage: Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
+proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimationFactory, captionImage: JQ_javax_microedition_lcdui_ImageModule.Image, spriteMovieImage: JQ_javax_microedition_lcdui_ImageModule.Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory) =
         this.initFieldsImageCaptionIndexedAnimationFactory()
         if (jSame(animationBehaviorFactory, AnimationBehaviorFactory.getInstance())):
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
@@ -108,12 +108,12 @@ proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimation
         this.soundInterface = soundInterface
         this.animationBehaviorFactory = animationBehaviorFactory
 
-proc newImageCaptionIndexedAnimationFactory*(captionImage: Image, spriteMovieImage: Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageCaptionIndexedAnimationFactory =
+proc newImageCaptionIndexedAnimationFactory*(captionImage: JQ_javax_microedition_lcdui_ImageModule.Image, spriteMovieImage: JQ_javax_microedition_lcdui_ImageModule.Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageCaptionIndexedAnimationFactory =
     result = ImageCaptionIndexedAnimationFactory()
     initImageCaptionIndexedAnimationFactory(result, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory)
 
 method getInstance*(this: ImageCaptionIndexedAnimationFactory, instanceId: int32): Animation {.discardable.} =
-        let scaledImage: Image = this.animationFactoryImageScaleUtil.createImage(this.captionImage, this.captionImage.getWidth(), this.captionImage.getHeight(), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
+        let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationFactoryImageScaleUtil.createImage(this.captionImage, this.captionImage.getWidth(), this.captionImage.getHeight(), this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         let animationInterface: Animation = newImageAnimation(scaledImage, this.animationBehaviorFactory.getOrCreateInstance())
         let sprite: Sprite = this.animationFactorySpriteScaleUtil.createImage(this.spriteMovieImage, this.frameWidth, this.frameHeight, this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight)
         let movieIndexedAnimationInterface: IndexedAnimation = newSpriteIndexedAnimation(sprite, this.spriteMovieImage, BasicColorUtil.getInstance().ZERO_ARRAY, this.animationBehaviorFactory.getOrCreateInstance())

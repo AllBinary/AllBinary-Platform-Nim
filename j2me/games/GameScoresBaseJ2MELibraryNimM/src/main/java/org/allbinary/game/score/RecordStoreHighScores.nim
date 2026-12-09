@@ -100,10 +100,17 @@ export ScoreComparatorModule
 
 var RecordStoreHighScores_hashTableValue: ABHashtable
 var RecordStoreHighScores_hashTableSet = false
+var RecordStoreHighScores_hashTableFailed = false
 proc hashTable*(t: typedesc[RecordStoreHighScores]): ABHashtable =
     if not RecordStoreHighScores_hashTableSet:
         RecordStoreHighScores_hashTableSet = true
-        RecordStoreHighScores_hashTableValue = StdUtil.getInstance().createHashtable()
+        try:
+            RecordStoreHighScores_hashTableValue = StdUtil.getInstance().createHashtable()
+        except JException:
+            RecordStoreHighScores_hashTableFailed = true
+            raise
+    elif RecordStoreHighScores_hashTableFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RecordStoreHighScores")
     RecordStoreHighScores_hashTableValue
 
 
@@ -336,6 +343,11 @@ method toString*(this: RecordStoreHighScores): string {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckRecordStoreHighScores() {.used.} =
         discard RecordStoreHighScores.getInstance(default(AbeClientInformationInterface), default(GameInfo), default(string), default(string), default(string), default(RecordComparator))
+        discard RecordStoreHighScores.hashTable
+
+
+when defined(jClinits):
+    proc jclinitRecordStoreHighScores*() =
         discard RecordStoreHighScores.hashTable
 
 

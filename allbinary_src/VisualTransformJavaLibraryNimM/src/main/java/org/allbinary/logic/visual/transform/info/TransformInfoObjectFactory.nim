@@ -50,10 +50,17 @@ export LogConfigTypesModule
 
 var TransformInfoObjectFactory_instanceValue: TransformInfoObjectFactory
 var TransformInfoObjectFactory_instanceSet = false
+var TransformInfoObjectFactory_instanceFailed = false
 proc instance*(t: typedesc[TransformInfoObjectFactory]): TransformInfoObjectFactory =
     if not TransformInfoObjectFactory_instanceSet:
         TransformInfoObjectFactory_instanceSet = true
-        TransformInfoObjectFactory_instanceValue = newTransformInfoObjectFactory()
+        try:
+            TransformInfoObjectFactory_instanceValue = newTransformInfoObjectFactory()
+        except JException:
+            TransformInfoObjectFactory_instanceFailed = true
+            raise
+    elif TransformInfoObjectFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TransformInfoObjectFactory")
     TransformInfoObjectFactory_instanceValue
 
 
@@ -118,6 +125,11 @@ method getInstance*(this: TransformInfoObjectFactory, abeClientInformation: AbeC
 when defined(jStaticCheck):
     proc jStaticCheckTransformInfoObjectFactory() {.used.} =
         discard TransformInfoObjectFactory.getInstance()
+        discard TransformInfoObjectFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTransformInfoObjectFactory*() =
         discard TransformInfoObjectFactory.instance
 
 

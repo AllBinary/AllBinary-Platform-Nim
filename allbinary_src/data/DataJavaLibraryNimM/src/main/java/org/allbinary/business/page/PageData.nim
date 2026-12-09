@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[PageData]): PageData {.discardable.}
 
 var PageData_instanceValue: PageData
 var PageData_instanceSet = false
+var PageData_instanceFailed = false
 proc instance*(t: typedesc[PageData]): PageData =
     if not PageData_instanceSet:
         PageData_instanceSet = true
-        PageData_instanceValue = newPageData()
+        try:
+            PageData_instanceValue = newPageData()
+        except JException:
+            PageData_instanceFailed = true
+            raise
+    elif PageData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PageData")
     PageData_instanceValue
 
 
@@ -55,6 +62,11 @@ proc newPageData*(): PageData =
 when defined(jStaticCheck):
     proc jStaticCheckPageData() {.used.} =
         discard PageData.getInstance()
+        discard PageData.instance
+
+
+when defined(jClinits):
+    proc jclinitPageData*() =
         discard PageData.instance
 
 

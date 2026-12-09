@@ -32,18 +32,32 @@ method getInstance*(this: AuthenticationRequestHelperFactory, hashMap: HashMap, 
 
 var AuthenticationRequestHelperFactory_CLASSNAMEValue: string
 var AuthenticationRequestHelperFactory_CLASSNAMESet = false
+var AuthenticationRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[AuthenticationRequestHelperFactory]): string =
     if not AuthenticationRequestHelperFactory_CLASSNAMESet:
         AuthenticationRequestHelperFactory_CLASSNAMESet = true
-        AuthenticationRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.AuthenticationRequestHelper"
+        try:
+            AuthenticationRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.AuthenticationRequestHelper"
+        except JException:
+            AuthenticationRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif AuthenticationRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AuthenticationRequestHelperFactory")
     AuthenticationRequestHelperFactory_CLASSNAMEValue
 
 var AuthenticationRequestHelperFactory_FACTORYNAMEValue: string
 var AuthenticationRequestHelperFactory_FACTORYNAMESet = false
+var AuthenticationRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[AuthenticationRequestHelperFactory]): string =
     if not AuthenticationRequestHelperFactory_FACTORYNAMESet:
         AuthenticationRequestHelperFactory_FACTORYNAMESet = true
-        AuthenticationRequestHelperFactory_FACTORYNAMEValue = "AuthenticationRequestHelperFactory"
+        try:
+            AuthenticationRequestHelperFactory_FACTORYNAMEValue = "AuthenticationRequestHelperFactory"
+        except JException:
+            AuthenticationRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif AuthenticationRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AuthenticationRequestHelperFactory")
     AuthenticationRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

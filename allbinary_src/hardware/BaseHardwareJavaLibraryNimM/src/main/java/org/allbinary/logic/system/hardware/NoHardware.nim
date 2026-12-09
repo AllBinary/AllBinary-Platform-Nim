@@ -41,10 +41,17 @@ export NoHardwareComponentModule
 
 var NoHardware_instanceValue: HardwareInterface
 var NoHardware_instanceSet = false
+var NoHardware_instanceFailed = false
 proc instance*(t: typedesc[NoHardware]): HardwareInterface =
     if not NoHardware_instanceSet:
         NoHardware_instanceSet = true
-        NoHardware_instanceValue = newNoHardware()
+        try:
+            NoHardware_instanceValue = newNoHardware()
+        except JException:
+            NoHardware_instanceFailed = true
+            raise
+    elif NoHardware_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoHardware")
     NoHardware_instanceValue
 
 
@@ -73,6 +80,11 @@ method difference*(this: NoHardware, hardwareInterface: HardwareInterface): ABHa
 when defined(jStaticCheck):
     proc jStaticCheckNoHardware() {.used.} =
         discard NoHardware.getInstance()
+        discard NoHardware.instance
+
+
+when defined(jClinits):
+    proc jclinitNoHardware*() =
         discard NoHardware.instance
 
 

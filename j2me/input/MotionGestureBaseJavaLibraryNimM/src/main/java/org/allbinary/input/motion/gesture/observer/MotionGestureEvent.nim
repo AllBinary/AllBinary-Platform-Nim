@@ -47,18 +47,32 @@ method getId*(this: MotionGestureEvent): int32 {.base, discardable.}
 
 var MotionGestureEvent_PREVIOUSValue: string
 var MotionGestureEvent_PREVIOUSSet = false
+var MotionGestureEvent_PREVIOUSFailed = false
 proc PREVIOUS*(t: typedesc[MotionGestureEvent]): string =
     if not MotionGestureEvent_PREVIOUSSet:
         MotionGestureEvent_PREVIOUSSet = true
-        MotionGestureEvent_PREVIOUSValue = " Previous: "
+        try:
+            MotionGestureEvent_PREVIOUSValue = " Previous: "
+        except JException:
+            MotionGestureEvent_PREVIOUSFailed = true
+            raise
+    elif MotionGestureEvent_PREVIOUSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MotionGestureEvent")
     MotionGestureEvent_PREVIOUSValue
 
 var MotionGestureEvent_HASHCODEValue: string
 var MotionGestureEvent_HASHCODESet = false
+var MotionGestureEvent_HASHCODEFailed = false
 proc HASHCODE*(t: typedesc[MotionGestureEvent]): string =
     if not MotionGestureEvent_HASHCODESet:
         MotionGestureEvent_HASHCODESet = true
-        MotionGestureEvent_HASHCODEValue = " hashcode: "
+        try:
+            MotionGestureEvent_HASHCODEValue = " hashcode: "
+        except JException:
+            MotionGestureEvent_HASHCODEFailed = true
+            raise
+    elif MotionGestureEvent_HASHCODEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MotionGestureEvent")
     MotionGestureEvent_HASHCODEValue
 
 import org/allbinary/graphics/PointFactory as PointFactoryModule

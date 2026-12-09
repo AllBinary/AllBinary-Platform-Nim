@@ -100,10 +100,17 @@ export OpenGLFeatureFactoryModule
 
 var CurrentDisplayableFactory_instanceValue: CurrentDisplayableFactory
 var CurrentDisplayableFactory_instanceSet = false
+var CurrentDisplayableFactory_instanceFailed = false
 proc instance*(t: typedesc[CurrentDisplayableFactory]): CurrentDisplayableFactory =
     if not CurrentDisplayableFactory_instanceSet:
         CurrentDisplayableFactory_instanceSet = true
-        CurrentDisplayableFactory_instanceValue = newCurrentDisplayableFactory()
+        try:
+            CurrentDisplayableFactory_instanceValue = newCurrentDisplayableFactory()
+        except JException:
+            CurrentDisplayableFactory_instanceFailed = true
+            raise
+    elif CurrentDisplayableFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CurrentDisplayableFactory")
     CurrentDisplayableFactory_instanceValue
 
 
@@ -206,6 +213,11 @@ method setUsedRunnable*(this: CurrentDisplayableFactory, usedRunnable: GameRunna
 when defined(jStaticCheck):
     proc jStaticCheckCurrentDisplayableFactory() {.used.} =
         discard CurrentDisplayableFactory.getInstance()
+        discard CurrentDisplayableFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCurrentDisplayableFactory*() =
         discard CurrentDisplayableFactory.instance
 
 

@@ -44,10 +44,17 @@ var newBasicArrayListSHook1*: proc (a0: int32): BasicArrayList
 
 var BasicArrayList_SIZEValue: string
 var BasicArrayList_SIZESet = false
+var BasicArrayList_SIZEFailed = false
 proc SIZE*(t: typedesc[BasicArrayList]): string =
     if not BasicArrayList_SIZESet:
         BasicArrayList_SIZESet = true
-        BasicArrayList_SIZEValue = ", Size: "
+        try:
+            BasicArrayList_SIZEValue = ", Size: "
+        except JException:
+            BasicArrayList_SIZEFailed = true
+            raise
+    elif BasicArrayList_SIZEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicArrayList")
     BasicArrayList_SIZEValue
 
 import org/allbinary/logic/string/StringMaker as StringMakerModule

@@ -33,10 +33,17 @@ export LimitCommandsVisitorModule
 
 var DemoLimitedCommandTextItemArrayFactory_instanceValue: DemoLimitedCommandTextItemArrayFactory
 var DemoLimitedCommandTextItemArrayFactory_instanceSet = false
+var DemoLimitedCommandTextItemArrayFactory_instanceFailed = false
 proc instance*(t: typedesc[DemoLimitedCommandTextItemArrayFactory]): DemoLimitedCommandTextItemArrayFactory =
     if not DemoLimitedCommandTextItemArrayFactory_instanceSet:
         DemoLimitedCommandTextItemArrayFactory_instanceSet = true
-        DemoLimitedCommandTextItemArrayFactory_instanceValue = newDemoLimitedCommandTextItemArrayFactory()
+        try:
+            DemoLimitedCommandTextItemArrayFactory_instanceValue = newDemoLimitedCommandTextItemArrayFactory()
+        except JException:
+            DemoLimitedCommandTextItemArrayFactory_instanceFailed = true
+            raise
+    elif DemoLimitedCommandTextItemArrayFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoLimitedCommandTextItemArrayFactory")
     DemoLimitedCommandTextItemArrayFactory_instanceValue
 
 
@@ -61,6 +68,11 @@ method getCommandTextItemArrayFactory*(this: DemoLimitedCommandTextItemArrayFact
 when defined(jStaticCheck):
     proc jStaticCheckDemoLimitedCommandTextItemArrayFactory() {.used.} =
         discard DemoLimitedCommandTextItemArrayFactory.getInstance()
+        discard DemoLimitedCommandTextItemArrayFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitDemoLimitedCommandTextItemArrayFactory*() =
         discard DemoLimitedCommandTextItemArrayFactory.instance
 
 

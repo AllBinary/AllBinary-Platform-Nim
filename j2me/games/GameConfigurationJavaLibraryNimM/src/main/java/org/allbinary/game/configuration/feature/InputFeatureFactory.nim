@@ -38,10 +38,17 @@ export FeaturesModule
 
 var InputFeatureFactory_instanceValue: InputFeatureFactory
 var InputFeatureFactory_instanceSet = false
+var InputFeatureFactory_instanceFailed = false
 proc instance*(t: typedesc[InputFeatureFactory]): InputFeatureFactory =
     if not InputFeatureFactory_instanceSet:
         InputFeatureFactory_instanceSet = true
-        InputFeatureFactory_instanceValue = newInputFeatureFactory()
+        try:
+            InputFeatureFactory_instanceValue = newInputFeatureFactory()
+        except JException:
+            InputFeatureFactory_instanceFailed = true
+            raise
+    elif InputFeatureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InputFeatureFactory")
     InputFeatureFactory_instanceValue
 
 
@@ -75,6 +82,11 @@ method isSingleKeyProcessing*(this: InputFeatureFactory): bool {.base, discardab
 when defined(jStaticCheck):
     proc jStaticCheckInputFeatureFactory() {.used.} =
         discard InputFeatureFactory.getInstance()
+        discard InputFeatureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInputFeatureFactory*() =
         discard InputFeatureFactory.instance
 
 

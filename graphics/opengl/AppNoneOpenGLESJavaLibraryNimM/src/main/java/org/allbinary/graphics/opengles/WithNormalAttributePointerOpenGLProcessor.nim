@@ -33,10 +33,17 @@ method process*(this: WithNormalAttributePointerOpenGLProcessor, gl: GL10, aObje
 
 var WithNormalAttributePointerOpenGLProcessor_instanceValue: WithNormalAttributePointerOpenGLProcessor
 var WithNormalAttributePointerOpenGLProcessor_instanceSet = false
+var WithNormalAttributePointerOpenGLProcessor_instanceFailed = false
 proc instance*(t: typedesc[WithNormalAttributePointerOpenGLProcessor]): WithNormalAttributePointerOpenGLProcessor =
     if not WithNormalAttributePointerOpenGLProcessor_instanceSet:
         WithNormalAttributePointerOpenGLProcessor_instanceSet = true
-        WithNormalAttributePointerOpenGLProcessor_instanceValue = newWithNormalAttributePointerOpenGLProcessor()
+        try:
+            WithNormalAttributePointerOpenGLProcessor_instanceValue = newWithNormalAttributePointerOpenGLProcessor()
+        except JException:
+            WithNormalAttributePointerOpenGLProcessor_instanceFailed = true
+            raise
+    elif WithNormalAttributePointerOpenGLProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WithNormalAttributePointerOpenGLProcessor")
     WithNormalAttributePointerOpenGLProcessor_instanceValue
 
 
@@ -58,6 +65,11 @@ method process*(this: WithNormalAttributePointerOpenGLProcessor, gl: GL10, aObje
 when defined(jStaticCheck):
     proc jStaticCheckWithNormalAttributePointerOpenGLProcessor() {.used.} =
         discard WithNormalAttributePointerOpenGLProcessor.getInstance()
+        discard WithNormalAttributePointerOpenGLProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitWithNormalAttributePointerOpenGLProcessor*() =
         discard WithNormalAttributePointerOpenGLProcessor.instance
 
 

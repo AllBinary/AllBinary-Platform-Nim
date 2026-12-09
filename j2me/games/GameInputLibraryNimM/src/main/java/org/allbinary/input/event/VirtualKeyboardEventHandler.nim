@@ -47,10 +47,17 @@ export VirtualKeyboardEventListenerInterfaceModule
 
 var VirtualKeyboardEventHandler_gameKeyEventHandlerValue: VirtualKeyboardEventHandler
 var VirtualKeyboardEventHandler_gameKeyEventHandlerSet = false
+var VirtualKeyboardEventHandler_gameKeyEventHandlerFailed = false
 proc gameKeyEventHandler*(t: typedesc[VirtualKeyboardEventHandler]): VirtualKeyboardEventHandler =
     if not VirtualKeyboardEventHandler_gameKeyEventHandlerSet:
         VirtualKeyboardEventHandler_gameKeyEventHandlerSet = true
-        VirtualKeyboardEventHandler_gameKeyEventHandlerValue = newVirtualKeyboardEventHandler()
+        try:
+            VirtualKeyboardEventHandler_gameKeyEventHandlerValue = newVirtualKeyboardEventHandler()
+        except JException:
+            VirtualKeyboardEventHandler_gameKeyEventHandlerFailed = true
+            raise
+    elif VirtualKeyboardEventHandler_gameKeyEventHandlerFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VirtualKeyboardEventHandler")
     VirtualKeyboardEventHandler_gameKeyEventHandlerValue
 
 
@@ -95,6 +102,11 @@ method close*(this: VirtualKeyboardEventHandler) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckVirtualKeyboardEventHandler() {.used.} =
         discard VirtualKeyboardEventHandler.getInstance()
+        discard VirtualKeyboardEventHandler.gameKeyEventHandler
+
+
+when defined(jClinits):
+    proc jclinitVirtualKeyboardEventHandler*() =
         discard VirtualKeyboardEventHandler.gameKeyEventHandler
 
 

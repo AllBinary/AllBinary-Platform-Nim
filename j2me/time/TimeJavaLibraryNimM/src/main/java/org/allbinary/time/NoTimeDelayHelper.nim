@@ -33,10 +33,17 @@ method isTimeSince*(this: NoTimeDelayHelper, delay: int32, currentTime: int64): 
 
 var NoTimeDelayHelper_SINGLETONValue: NoTimeDelayHelper
 var NoTimeDelayHelper_SINGLETONSet = false
+var NoTimeDelayHelper_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[NoTimeDelayHelper]): NoTimeDelayHelper =
     if not NoTimeDelayHelper_SINGLETONSet:
         NoTimeDelayHelper_SINGLETONSet = true
-        NoTimeDelayHelper_SINGLETONValue = newNoTimeDelayHelper()
+        try:
+            NoTimeDelayHelper_SINGLETONValue = newNoTimeDelayHelper()
+        except JException:
+            NoTimeDelayHelper_SINGLETONFailed = true
+            raise
+    elif NoTimeDelayHelper_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoTimeDelayHelper")
     NoTimeDelayHelper_SINGLETONValue
 
 
@@ -61,6 +68,11 @@ method isTimeSince*(this: NoTimeDelayHelper, delay: int32, currentTime: int64): 
 
 when defined(jStaticCheck):
     proc jStaticCheckNoTimeDelayHelper() {.used.} =
+        discard NoTimeDelayHelper.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitNoTimeDelayHelper*() =
         discard NoTimeDelayHelper.SINGLETON
 
 

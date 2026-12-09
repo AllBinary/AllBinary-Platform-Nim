@@ -28,10 +28,17 @@ proc newSpecialGameInputFactory*(): SpecialGameInputFactory
 
 var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue: SpecialGameInput
 var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet = false
+var SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTFailed = false
 proc NO_SPECIAL_GAME_INPUT*(t: typedesc[SpecialGameInputFactory]): SpecialGameInput =
     if not SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet:
         SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTSet = true
-        SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue = newSpecialGameInput()
+        try:
+            SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue = newSpecialGameInput()
+        except JException:
+            SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTFailed = true
+            raise
+    elif SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpecialGameInputFactory")
     SpecialGameInputFactory_NO_SPECIAL_GAME_INPUTValue
 
 
@@ -44,6 +51,11 @@ proc newSpecialGameInputFactory*(): SpecialGameInputFactory =
 
 when defined(jStaticCheck):
     proc jStaticCheckSpecialGameInputFactory() {.used.} =
+        discard SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT
+
+
+when defined(jClinits):
+    proc jclinitSpecialGameInputFactory*() =
         discard SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT
 
 

@@ -37,10 +37,17 @@ export DropCellPositionHistoryModule
 
 var RTSGameLayerPositionFinder_instanceValue: RTSGameLayerPositionFinder
 var RTSGameLayerPositionFinder_instanceSet = false
+var RTSGameLayerPositionFinder_instanceFailed = false
 proc instance*(t: typedesc[RTSGameLayerPositionFinder]): RTSGameLayerPositionFinder =
     if not RTSGameLayerPositionFinder_instanceSet:
         RTSGameLayerPositionFinder_instanceSet = true
-        RTSGameLayerPositionFinder_instanceValue = newRTSGameLayerPositionFinder()
+        try:
+            RTSGameLayerPositionFinder_instanceValue = newRTSGameLayerPositionFinder()
+        except JException:
+            RTSGameLayerPositionFinder_instanceFailed = true
+            raise
+    elif RTSGameLayerPositionFinder_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RTSGameLayerPositionFinder")
     RTSGameLayerPositionFinder_instanceValue
 
 
@@ -61,6 +68,11 @@ method getLayerInterface*(this: RTSGameLayerPositionFinder, geographicMapCellPos
 when defined(jStaticCheck):
     proc jStaticCheckRTSGameLayerPositionFinder() {.used.} =
         discard RTSGameLayerPositionFinder.getInstance()
+        discard RTSGameLayerPositionFinder.instance
+
+
+when defined(jClinits):
+    proc jclinitRTSGameLayerPositionFinder*() =
         discard RTSGameLayerPositionFinder.instance
 
 

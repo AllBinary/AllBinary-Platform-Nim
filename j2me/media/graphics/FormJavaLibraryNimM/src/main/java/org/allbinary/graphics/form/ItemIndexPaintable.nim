@@ -32,10 +32,17 @@ method paint*(this: ItemIndexPaintable, graphics: Graphics, index: int32, item: 
 
 var ItemIndexPaintable_instanceValue: ItemIndexPaintable
 var ItemIndexPaintable_instanceSet = false
+var ItemIndexPaintable_instanceFailed = false
 proc instance*(t: typedesc[ItemIndexPaintable]): ItemIndexPaintable =
     if not ItemIndexPaintable_instanceSet:
         ItemIndexPaintable_instanceSet = true
-        ItemIndexPaintable_instanceValue = newItemIndexPaintable()
+        try:
+            ItemIndexPaintable_instanceValue = newItemIndexPaintable()
+        except JException:
+            ItemIndexPaintable_instanceFailed = true
+            raise
+    elif ItemIndexPaintable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ItemIndexPaintable")
     ItemIndexPaintable_instanceValue
 
 
@@ -55,6 +62,11 @@ method paint*(this: ItemIndexPaintable, graphics: Graphics, index: int32, item: 
 when defined(jStaticCheck):
     proc jStaticCheckItemIndexPaintable() {.used.} =
         discard ItemIndexPaintable.getInstance()
+        discard ItemIndexPaintable.instance
+
+
+when defined(jClinits):
+    proc jclinitItemIndexPaintable*() =
         discard ItemIndexPaintable.instance
 
 

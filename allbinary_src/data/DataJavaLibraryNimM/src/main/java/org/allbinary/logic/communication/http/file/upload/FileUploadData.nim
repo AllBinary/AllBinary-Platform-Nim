@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[FileUploadData]): FileUploadData {.discardable.}
 
 var FileUploadData_instanceValue: FileUploadData
 var FileUploadData_instanceSet = false
+var FileUploadData_instanceFailed = false
 proc instance*(t: typedesc[FileUploadData]): FileUploadData =
     if not FileUploadData_instanceSet:
         FileUploadData_instanceSet = true
-        FileUploadData_instanceValue = newFileUploadData()
+        try:
+            FileUploadData_instanceValue = newFileUploadData()
+        except JException:
+            FileUploadData_instanceFailed = true
+            raise
+    elif FileUploadData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class FileUploadData")
     FileUploadData_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[FileUploadData]): FileUploadData {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckFileUploadData() {.used.} =
         discard FileUploadData.getInstance()
+        discard FileUploadData.instance
+
+
+when defined(jClinits):
+    proc jclinitFileUploadData*() =
         discard FileUploadData.instance
 
 

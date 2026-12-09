@@ -47,10 +47,17 @@ method paint*(this: GameInputMappingInstructionsCanvas, graphics: Graphics)
 
 var GameInputMappingInstructionsCanvas_NAMEValue: string
 var GameInputMappingInstructionsCanvas_NAMESet = false
+var GameInputMappingInstructionsCanvas_NAMEFailed = false
 proc NAME*(t: typedesc[GameInputMappingInstructionsCanvas]): string =
     if not GameInputMappingInstructionsCanvas_NAMESet:
         GameInputMappingInstructionsCanvas_NAMESet = true
-        GameInputMappingInstructionsCanvas_NAMEValue = "GameInputMappingInstructionsCanvas"
+        try:
+            GameInputMappingInstructionsCanvas_NAMEValue = "GameInputMappingInstructionsCanvas"
+        except JException:
+            GameInputMappingInstructionsCanvas_NAMEFailed = true
+            raise
+    elif GameInputMappingInstructionsCanvas_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMappingInstructionsCanvas")
     GameInputMappingInstructionsCanvas_NAMEValue
 
 import org/allbinary/game/paint/ColorFillPaintableFactory as ColorFillPaintableFactoryModule
@@ -62,18 +69,32 @@ export StringUtilModule
 
 var GameInputMappingInstructionsCanvas_DISPLAYValue: Command
 var GameInputMappingInstructionsCanvas_DISPLAYSet = false
+var GameInputMappingInstructionsCanvas_DISPLAYFailed = false
 proc DISPLAY*(t: typedesc[GameInputMappingInstructionsCanvas]): Command =
     if not GameInputMappingInstructionsCanvas_DISPLAYSet:
         GameInputMappingInstructionsCanvas_DISPLAYSet = true
-        GameInputMappingInstructionsCanvas_DISPLAYValue = newCommand("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        try:
+            GameInputMappingInstructionsCanvas_DISPLAYValue = newCommand("Help", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        except JException:
+            GameInputMappingInstructionsCanvas_DISPLAYFailed = true
+            raise
+    elif GameInputMappingInstructionsCanvas_DISPLAYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMappingInstructionsCanvas")
     GameInputMappingInstructionsCanvas_DISPLAYValue
 
 var GameInputMappingInstructionsCanvas_CLOSEValue: Command
 var GameInputMappingInstructionsCanvas_CLOSESet = false
+var GameInputMappingInstructionsCanvas_CLOSEFailed = false
 proc CLOSE*(t: typedesc[GameInputMappingInstructionsCanvas]): Command =
     if not GameInputMappingInstructionsCanvas_CLOSESet:
         GameInputMappingInstructionsCanvas_CLOSESet = true
-        GameInputMappingInstructionsCanvas_CLOSEValue = newCommand("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        try:
+            GameInputMappingInstructionsCanvas_CLOSEValue = newCommand("Close", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 1)
+        except JException:
+            GameInputMappingInstructionsCanvas_CLOSEFailed = true
+            raise
+    elif GameInputMappingInstructionsCanvas_CLOSEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInputMappingInstructionsCanvas")
     GameInputMappingInstructionsCanvas_CLOSEValue
 
 
@@ -113,6 +134,12 @@ method paint*(this: GameInputMappingInstructionsCanvas, graphics: Graphics) =
 
 when defined(jStaticCheck):
     proc jStaticCheckGameInputMappingInstructionsCanvas() {.used.} =
+        discard GameInputMappingInstructionsCanvas.DISPLAY
+        discard GameInputMappingInstructionsCanvas.CLOSE
+
+
+when defined(jClinits):
+    proc jclinitGameInputMappingInstructionsCanvas*() =
         discard GameInputMappingInstructionsCanvas.DISPLAY
         discard GameInputMappingInstructionsCanvas.CLOSE
 

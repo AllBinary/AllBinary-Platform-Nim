@@ -25,18 +25,32 @@ proc newSpecialItemData*(): SpecialItemData
 
 var SpecialItemData_START_TIMEValue: string
 var SpecialItemData_START_TIMESet = false
+var SpecialItemData_START_TIMEFailed = false
 proc START_TIME*(t: typedesc[SpecialItemData]): string =
     if not SpecialItemData_START_TIMESet:
         SpecialItemData_START_TIMESet = true
-        SpecialItemData_START_TIMEValue = "SPECIALITEM_START_TIME"
+        try:
+            SpecialItemData_START_TIMEValue = "SPECIALITEM_START_TIME"
+        except JException:
+            SpecialItemData_START_TIMEFailed = true
+            raise
+    elif SpecialItemData_START_TIMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpecialItemData")
     SpecialItemData_START_TIMEValue
 
 var SpecialItemData_END_TIMEValue: string
 var SpecialItemData_END_TIMESet = false
+var SpecialItemData_END_TIMEFailed = false
 proc END_TIME*(t: typedesc[SpecialItemData]): string =
     if not SpecialItemData_END_TIMESet:
         SpecialItemData_END_TIMESet = true
-        SpecialItemData_END_TIMEValue = "SPECIALITEM_END_TIME"
+        try:
+            SpecialItemData_END_TIMEValue = "SPECIALITEM_END_TIME"
+        except JException:
+            SpecialItemData_END_TIMEFailed = true
+            raise
+    elif SpecialItemData_END_TIMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SpecialItemData")
     SpecialItemData_END_TIMEValue
 
 

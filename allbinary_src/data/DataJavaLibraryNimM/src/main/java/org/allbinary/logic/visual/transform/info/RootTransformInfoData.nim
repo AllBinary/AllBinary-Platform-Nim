@@ -26,10 +26,17 @@ proc initRootTransformInfoData*(this: RootTransformInfoData)
 
 var RootTransformInfoData_NAMEValue: string
 var RootTransformInfoData_NAMESet = false
+var RootTransformInfoData_NAMEFailed = false
 proc NAME*(t: typedesc[RootTransformInfoData]): string =
     if not RootTransformInfoData_NAMESet:
         RootTransformInfoData_NAMESet = true
-        RootTransformInfoData_NAMEValue = "ROOT_TRANSFORM_INFO_NAME"
+        try:
+            RootTransformInfoData_NAMEValue = "ROOT_TRANSFORM_INFO_NAME"
+        except JException:
+            RootTransformInfoData_NAMEFailed = true
+            raise
+    elif RootTransformInfoData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RootTransformInfoData")
     RootTransformInfoData_NAMEValue
 
 

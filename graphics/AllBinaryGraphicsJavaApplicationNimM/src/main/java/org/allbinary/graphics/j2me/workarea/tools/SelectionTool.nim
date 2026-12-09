@@ -99,10 +99,17 @@ method duplicate*(this: SelectionTool): GraphicItemInterface {.discardable.}
 
 var SelectionTool_NAMEValue: string
 var SelectionTool_NAMESet = false
+var SelectionTool_NAMEFailed = false
 proc NAME*(t: typedesc[SelectionTool]): string =
     if not SelectionTool_NAMESet:
         SelectionTool_NAMESet = true
-        SelectionTool_NAMEValue = "Selection Tool"
+        try:
+            SelectionTool_NAMEValue = "Selection Tool"
+        except JException:
+            SelectionTool_NAMEFailed = true
+            raise
+    elif SelectionTool_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SelectionTool")
     SelectionTool_NAMEValue
 
 import org/allbinary/graphics/PointFactory as PointFactoryModule

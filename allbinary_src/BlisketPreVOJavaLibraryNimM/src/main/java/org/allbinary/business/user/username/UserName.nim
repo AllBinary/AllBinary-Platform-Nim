@@ -56,10 +56,17 @@ export LogConfigTypesModule
 
 var UserName_instanceValue: UserName
 var UserName_instanceSet = false
+var UserName_instanceFailed = false
 proc instance*(t: typedesc[UserName]): UserName =
     if not UserName_instanceSet:
         UserName_instanceSet = true
-        UserName_instanceValue = newUserName()
+        try:
+            UserName_instanceValue = newUserName()
+        except JException:
+            UserName_instanceFailed = true
+            raise
+    elif UserName_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UserName")
     UserName_instanceValue
 
 
@@ -127,6 +134,11 @@ when defined(jStaticCheck):
     proc jStaticCheckUserName() {.used.} =
         discard UserName.getInstance()
         discard UserName.getValidationInfo(default(string))
+        discard UserName.instance
+
+
+when defined(jClinits):
+    proc jclinitUserName*() =
         discard UserName.instance
 
 

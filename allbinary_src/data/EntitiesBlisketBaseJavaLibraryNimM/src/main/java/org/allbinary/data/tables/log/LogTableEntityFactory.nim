@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var LogTableEntityFactory_instanceValue: LogTableEntityFactory
 var LogTableEntityFactory_instanceSet = false
+var LogTableEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[LogTableEntityFactory]): LogTableEntityFactory =
     if not LogTableEntityFactory_instanceSet:
         LogTableEntityFactory_instanceSet = true
-        LogTableEntityFactory_instanceValue = newLogTableEntityFactory()
+        try:
+            LogTableEntityFactory_instanceValue = newLogTableEntityFactory()
+        except JException:
+            LogTableEntityFactory_instanceFailed = true
+            raise
+    elif LogTableEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogTableEntityFactory")
     LogTableEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getLogTableEntityInstance*(this: LogTableEntityFactory): LogTableEntity {
 when defined(jStaticCheck):
     proc jStaticCheckLogTableEntityFactory() {.used.} =
         discard LogTableEntityFactory.getInstance()
+        discard LogTableEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitLogTableEntityFactory*() =
         discard LogTableEntityFactory.instance
 
 

@@ -32,10 +32,17 @@ export AbeNoLicenseModule
 
 var LicenseInterfaceSingleton_licenseInterfaceValue: AbeLicenseInterface
 var LicenseInterfaceSingleton_licenseInterfaceSet = false
+var LicenseInterfaceSingleton_licenseInterfaceFailed = false
 proc licenseInterface*(t: typedesc[LicenseInterfaceSingleton]): AbeLicenseInterface =
     if not LicenseInterfaceSingleton_licenseInterfaceSet:
         LicenseInterfaceSingleton_licenseInterfaceSet = true
-        LicenseInterfaceSingleton_licenseInterfaceValue = AbeNoLicense.getInstance()
+        try:
+            LicenseInterfaceSingleton_licenseInterfaceValue = AbeNoLicense.getInstance()
+        except JException:
+            LicenseInterfaceSingleton_licenseInterfaceFailed = true
+            raise
+    elif LicenseInterfaceSingleton_licenseInterfaceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseInterfaceSingleton")
     LicenseInterfaceSingleton_licenseInterfaceValue
 proc `licenseInterface=`*(t: typedesc[LicenseInterfaceSingleton], value: AbeLicenseInterface) =
     LicenseInterfaceSingleton_licenseInterfaceSet = true
@@ -60,6 +67,11 @@ when defined(jStaticCheck):
     proc jStaticCheckLicenseInterfaceSingleton() {.used.} =
         discard LicenseInterfaceSingleton.getInstance()
         LicenseInterfaceSingleton.init(default(AbeLicenseInterface))
+        discard LicenseInterfaceSingleton.licenseInterface
+
+
+when defined(jClinits):
+    proc jclinitLicenseInterfaceSingleton*() =
         discard LicenseInterfaceSingleton.licenseInterface
 
 

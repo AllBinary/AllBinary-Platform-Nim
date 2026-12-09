@@ -50,10 +50,17 @@ export GameInitializationInterfaceModule
 
 var GameInitializationUtil_instanceValue: GameInitializationUtil
 var GameInitializationUtil_instanceSet = false
+var GameInitializationUtil_instanceFailed = false
 proc instance*(t: typedesc[GameInitializationUtil]): GameInitializationUtil =
     if not GameInitializationUtil_instanceSet:
         GameInitializationUtil_instanceSet = true
-        GameInitializationUtil_instanceValue = newGameInitializationUtil()
+        try:
+            GameInitializationUtil_instanceValue = newGameInitializationUtil()
+        except JException:
+            GameInitializationUtil_instanceFailed = true
+            raise
+    elif GameInitializationUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameInitializationUtil")
     GameInitializationUtil_instanceValue
 
 
@@ -101,6 +108,11 @@ proc getInstance*(t: typedesc[GameInitializationUtil]): GameInitializationUtil {
 when defined(jStaticCheck):
     proc jStaticCheckGameInitializationUtil() {.used.} =
         discard GameInitializationUtil.getInstance()
+        discard GameInitializationUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGameInitializationUtil*() =
         discard GameInitializationUtil.instance
 
 

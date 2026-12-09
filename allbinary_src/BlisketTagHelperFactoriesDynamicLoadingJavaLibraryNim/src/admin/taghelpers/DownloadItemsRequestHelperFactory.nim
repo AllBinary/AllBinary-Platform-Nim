@@ -31,18 +31,32 @@ method getInstance*(this: DownloadItemsRequestHelperFactory, hashMap: HashMap, p
 
 var DownloadItemsRequestHelperFactory_CLASSNAMEValue: string
 var DownloadItemsRequestHelperFactory_CLASSNAMESet = false
+var DownloadItemsRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[DownloadItemsRequestHelperFactory]): string =
     if not DownloadItemsRequestHelperFactory_CLASSNAMESet:
         DownloadItemsRequestHelperFactory_CLASSNAMESet = true
-        DownloadItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.DownloadItemsRequestHelper"
+        try:
+            DownloadItemsRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.DownloadItemsRequestHelper"
+        except JException:
+            DownloadItemsRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif DownloadItemsRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownloadItemsRequestHelperFactory")
     DownloadItemsRequestHelperFactory_CLASSNAMEValue
 
 var DownloadItemsRequestHelperFactory_FACTORYNAMEValue: string
 var DownloadItemsRequestHelperFactory_FACTORYNAMESet = false
+var DownloadItemsRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[DownloadItemsRequestHelperFactory]): string =
     if not DownloadItemsRequestHelperFactory_FACTORYNAMESet:
         DownloadItemsRequestHelperFactory_FACTORYNAMESet = true
-        DownloadItemsRequestHelperFactory_FACTORYNAMEValue = "DownloadItemsRequestHelperFactory"
+        try:
+            DownloadItemsRequestHelperFactory_FACTORYNAMEValue = "DownloadItemsRequestHelperFactory"
+        except JException:
+            DownloadItemsRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif DownloadItemsRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownloadItemsRequestHelperFactory")
     DownloadItemsRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

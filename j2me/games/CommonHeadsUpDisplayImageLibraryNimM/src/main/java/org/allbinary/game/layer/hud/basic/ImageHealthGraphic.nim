@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationInterface as AnimationInterfaceModule
 export AnimationInterfaceModule
 import org/allbinary/game/health/HealthInterface as HealthInterfaceModule
@@ -30,7 +30,7 @@ export HealthGraphicModule
 
 type
     ImageHealthGraphic* = ref object of HealthGraphic
-        image*: JArray[Image]
+        image*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
 
 proc newImageHealthGraphic*(animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32): ImageHealthGraphic
 proc initImageHealthGraphic*(this: ImageHealthGraphic, animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32)
@@ -50,7 +50,7 @@ proc initFieldsImageHealthGraphic(this: ImageHealthGraphic) =
 proc initImageHealthGraphic*(this: ImageHealthGraphic, animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32) =
         initHealthGraphic(this, animationInterface, healthInterface, location, direction)
         this.initFieldsImageHealthGraphic()
-        this.image = newJArray[Image](this.healthInterface.getMaxHealth(), default(Image))
+        this.image = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](this.healthInterface.getMaxHealth(), default(JQ_javax_microedition_lcdui_ImageModule.Image))
         var imageCacheFactory: ImageCacheFactory = ImageCacheFactory.getInstance()
         block:
             var numOfHealth: int32 = 0

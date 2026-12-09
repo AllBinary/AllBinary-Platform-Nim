@@ -25,10 +25,17 @@ proc newAdminConfigurationData*(): AdminConfigurationData
 
 var AdminConfigurationData_CONTEXTNAMEValue: string
 var AdminConfigurationData_CONTEXTNAMESet = false
+var AdminConfigurationData_CONTEXTNAMEFailed = false
 proc CONTEXTNAME*(t: typedesc[AdminConfigurationData]): string =
     if not AdminConfigurationData_CONTEXTNAMESet:
         AdminConfigurationData_CONTEXTNAMESet = true
-        AdminConfigurationData_CONTEXTNAMEValue = "Admin"
+        try:
+            AdminConfigurationData_CONTEXTNAMEValue = "Admin"
+        except JException:
+            AdminConfigurationData_CONTEXTNAMEFailed = true
+            raise
+    elif AdminConfigurationData_CONTEXTNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AdminConfigurationData")
     AdminConfigurationData_CONTEXTNAMEValue
 
 

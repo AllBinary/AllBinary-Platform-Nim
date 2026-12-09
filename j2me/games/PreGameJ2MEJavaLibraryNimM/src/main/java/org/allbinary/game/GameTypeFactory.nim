@@ -36,10 +36,17 @@ export StringUtilModule
 
 var GameTypeFactory_instanceValue: GameTypeFactory
 var GameTypeFactory_instanceSet = false
+var GameTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[GameTypeFactory]): GameTypeFactory =
     if not GameTypeFactory_instanceSet:
         GameTypeFactory_instanceSet = true
-        GameTypeFactory_instanceValue = newGameTypeFactory()
+        try:
+            GameTypeFactory_instanceValue = newGameTypeFactory()
+        except JException:
+            GameTypeFactory_instanceFailed = true
+            raise
+    elif GameTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameTypeFactory")
     GameTypeFactory_instanceValue
 
 
@@ -65,6 +72,11 @@ proc getInstance*(t: typedesc[GameTypeFactory]): GameTypeFactory {.discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckGameTypeFactory() {.used.} =
         discard GameTypeFactory.getInstance()
+        discard GameTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameTypeFactory*() =
         discard GameTypeFactory.instance
 
 

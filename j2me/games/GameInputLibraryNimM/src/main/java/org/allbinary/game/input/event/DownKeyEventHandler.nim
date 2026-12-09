@@ -40,18 +40,32 @@ method removeListener*(this: DownKeyEventHandler, eventListenerInterface: EventL
 
 var DownKeyEventHandler_instanceValue: DownKeyEventHandler
 var DownKeyEventHandler_instanceSet = false
+var DownKeyEventHandler_instanceFailed = false
 proc instance*(t: typedesc[DownKeyEventHandler]): DownKeyEventHandler =
     if not DownKeyEventHandler_instanceSet:
         DownKeyEventHandler_instanceSet = true
-        DownKeyEventHandler_instanceValue = newDownKeyEventHandler()
+        try:
+            DownKeyEventHandler_instanceValue = newDownKeyEventHandler()
+        except JException:
+            DownKeyEventHandler_instanceFailed = true
+            raise
+    elif DownKeyEventHandler_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownKeyEventHandler")
     DownKeyEventHandler_instanceValue
 
 var DownKeyEventHandler_instanceArrayValue: JArray[DownKeyEventHandlerBase]
 var DownKeyEventHandler_instanceArraySet = false
+var DownKeyEventHandler_instanceArrayFailed = false
 proc instanceArray*(t: typedesc[DownKeyEventHandler]): JArray[DownKeyEventHandlerBase] =
     if not DownKeyEventHandler_instanceArraySet:
         DownKeyEventHandler_instanceArraySet = true
-        DownKeyEventHandler_instanceArrayValue = newJArrayFromRefs[DownKeyEventHandlerBase](newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase())
+        try:
+            DownKeyEventHandler_instanceArrayValue = newJArrayFromRefs[DownKeyEventHandlerBase](newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase(), newDownKeyEventHandlerBase())
+        except JException:
+            DownKeyEventHandler_instanceArrayFailed = true
+            raise
+    elif DownKeyEventHandler_instanceArrayFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DownKeyEventHandler")
     DownKeyEventHandler_instanceArrayValue
 
 
@@ -106,6 +120,12 @@ method removeListener*(this: DownKeyEventHandler, eventListenerInterface: EventL
 when defined(jStaticCheck):
     proc jStaticCheckDownKeyEventHandler() {.used.} =
         discard DownKeyEventHandler.getInstance()
+        discard DownKeyEventHandler.instance
+        discard DownKeyEventHandler.instanceArray
+
+
+when defined(jClinits):
+    proc jclinitDownKeyEventHandler*() =
         discard DownKeyEventHandler.instance
         discard DownKeyEventHandler.instanceArray
 

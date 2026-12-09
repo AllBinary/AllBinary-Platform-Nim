@@ -53,10 +53,17 @@ export StringMakerModule
 
 var SmallIntegerSingletonFactory_instanceValue: SmallIntegerSingletonFactory
 var SmallIntegerSingletonFactory_instanceSet = false
+var SmallIntegerSingletonFactory_instanceFailed = false
 proc instance*(t: typedesc[SmallIntegerSingletonFactory]): SmallIntegerSingletonFactory =
     if not SmallIntegerSingletonFactory_instanceSet:
         SmallIntegerSingletonFactory_instanceSet = true
-        SmallIntegerSingletonFactory_instanceValue = newSmallIntegerSingletonFactory()
+        try:
+            SmallIntegerSingletonFactory_instanceValue = newSmallIntegerSingletonFactory()
+        except JException:
+            SmallIntegerSingletonFactory_instanceFailed = true
+            raise
+    elif SmallIntegerSingletonFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SmallIntegerSingletonFactory")
     SmallIntegerSingletonFactory_instanceValue
 
 
@@ -166,6 +173,11 @@ method getString*(this: SmallIntegerSingletonFactory, index: int32): string {.ba
 when defined(jStaticCheck):
     proc jStaticCheckSmallIntegerSingletonFactory() {.used.} =
         discard SmallIntegerSingletonFactory.getInstance()
+        discard SmallIntegerSingletonFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitSmallIntegerSingletonFactory*() =
         discard SmallIntegerSingletonFactory.instance
 
 

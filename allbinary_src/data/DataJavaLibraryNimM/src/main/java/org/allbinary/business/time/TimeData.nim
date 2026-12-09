@@ -31,10 +31,17 @@ proc getInstance*(t: typedesc[TimeData]): TimeData {.discardable.}
 
 var TimeData_instanceValue: TimeData
 var TimeData_instanceSet = false
+var TimeData_instanceFailed = false
 proc instance*(t: typedesc[TimeData]): TimeData =
     if not TimeData_instanceSet:
         TimeData_instanceSet = true
-        TimeData_instanceValue = newTimeData()
+        try:
+            TimeData_instanceValue = newTimeData()
+        except JException:
+            TimeData_instanceFailed = true
+            raise
+    elif TimeData_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TimeData")
     TimeData_instanceValue
 
 
@@ -59,6 +66,11 @@ proc newTimeData*(): TimeData =
 when defined(jStaticCheck):
     proc jStaticCheckTimeData() {.used.} =
         discard TimeData.getInstance()
+        discard TimeData.instance
+
+
+when defined(jClinits):
+    proc jclinitTimeData*() =
         discard TimeData.instance
 
 

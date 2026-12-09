@@ -40,10 +40,17 @@ export KeySpecFactoryModule
 
 var AbCryptUtil_instanceValue: AbCryptUtil
 var AbCryptUtil_instanceSet = false
+var AbCryptUtil_instanceFailed = false
 proc instance*(t: typedesc[AbCryptUtil]): AbCryptUtil =
     if not AbCryptUtil_instanceSet:
         AbCryptUtil_instanceSet = true
-        AbCryptUtil_instanceValue = newAbCryptUtil()
+        try:
+            AbCryptUtil_instanceValue = newAbCryptUtil()
+        except JException:
+            AbCryptUtil_instanceFailed = true
+            raise
+    elif AbCryptUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbCryptUtil")
     AbCryptUtil_instanceValue
 
 
@@ -77,6 +84,11 @@ method decrypt*(this: AbCryptUtil, inputStream: InputStream, key: string): JArra
 when defined(jStaticCheck):
     proc jStaticCheckAbCryptUtil() {.used.} =
         discard AbCryptUtil.getInstance()
+        discard AbCryptUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitAbCryptUtil*() =
         discard AbCryptUtil.instance
 
 

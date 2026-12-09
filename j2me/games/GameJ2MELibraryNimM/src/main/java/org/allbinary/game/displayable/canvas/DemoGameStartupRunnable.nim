@@ -36,10 +36,17 @@ method getType*(this: DemoGameStartupRunnable): int32 {.discardable.}
 
 var DemoGameStartupRunnable_TYPEValue: int32
 var DemoGameStartupRunnable_TYPESet = false
+var DemoGameStartupRunnable_TYPEFailed = false
 proc TYPE*(t: typedesc[DemoGameStartupRunnable]): int32 =
     if not DemoGameStartupRunnable_TYPESet:
         DemoGameStartupRunnable_TYPESet = true
-        DemoGameStartupRunnable_TYPEValue = 4
+        try:
+            DemoGameStartupRunnable_TYPEValue = 4
+        except JException:
+            DemoGameStartupRunnable_TYPEFailed = true
+            raise
+    elif DemoGameStartupRunnable_TYPEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DemoGameStartupRunnable")
     DemoGameStartupRunnable_TYPEValue
 
 import org/allbinary/string/CommonStrings as CommonStringsModule

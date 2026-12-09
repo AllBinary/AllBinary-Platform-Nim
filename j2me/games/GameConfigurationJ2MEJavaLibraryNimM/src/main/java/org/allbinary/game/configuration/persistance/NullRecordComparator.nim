@@ -29,10 +29,17 @@ method compare*(this: NullRecordComparator, rec1: JArray[int8], rec2: JArray[int
 
 var NullRecordComparator_NULL_RECORD_COMPARATORStaticValue: NullRecordComparator
 var NullRecordComparator_NULL_RECORD_COMPARATORStaticSet = false
+var NullRecordComparator_NULL_RECORD_COMPARATORStaticFailed = false
 proc NULL_RECORD_COMPARATORStatic*(t: typedesc[NullRecordComparator]): NullRecordComparator =
     if not NullRecordComparator_NULL_RECORD_COMPARATORStaticSet:
         NullRecordComparator_NULL_RECORD_COMPARATORStaticSet = true
-        NullRecordComparator_NULL_RECORD_COMPARATORStaticValue = newNullRecordComparator()
+        try:
+            NullRecordComparator_NULL_RECORD_COMPARATORStaticValue = newNullRecordComparator()
+        except JException:
+            NullRecordComparator_NULL_RECORD_COMPARATORStaticFailed = true
+            raise
+    elif NullRecordComparator_NULL_RECORD_COMPARATORStaticFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NullRecordComparator")
     NullRecordComparator_NULL_RECORD_COMPARATORStaticValue
 
 
@@ -48,6 +55,11 @@ method compare*(this: NullRecordComparator, rec1: JArray[int8], rec2: JArray[int
 
 when defined(jStaticCheck):
     proc jStaticCheckNullRecordComparator() {.used.} =
+        discard NullRecordComparator.NULL_RECORD_COMPARATORStatic
+
+
+when defined(jClinits):
+    proc jclinitNullRecordComparator*() =
         discard NullRecordComparator.NULL_RECORD_COMPARATORStatic
 
 

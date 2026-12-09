@@ -14,10 +14,17 @@ method decrypt*(this: SuperCrypt, value: string): string {.base, discardable.}
 
 var SuperCrypt_KEYMAXValue: int32
 var SuperCrypt_KEYMAXSet = false
+var SuperCrypt_KEYMAXFailed = false
 proc KEYMAX*(t: typedesc[SuperCrypt]): int32 =
     if not SuperCrypt_KEYMAXSet:
         SuperCrypt_KEYMAXSet = true
-        SuperCrypt_KEYMAXValue = 0
+        try:
+            SuperCrypt_KEYMAXValue = 0
+        except JException:
+            SuperCrypt_KEYMAXFailed = true
+            raise
+    elif SuperCrypt_KEYMAXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SuperCrypt")
     SuperCrypt_KEYMAXValue
 proc `KEYMAX=`*(t: typedesc[SuperCrypt], value: int32) =
     SuperCrypt_KEYMAXSet = true

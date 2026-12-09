@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericT
 
 var GenericTrackingLayerCircularStaticPool_SINGLETONValue: GenericTrackingLayerCircularStaticPool
 var GenericTrackingLayerCircularStaticPool_SINGLETONSet = false
+var GenericTrackingLayerCircularStaticPool_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericTrackingLayerCircularStaticPool =
     if not GenericTrackingLayerCircularStaticPool_SINGLETONSet:
         GenericTrackingLayerCircularStaticPool_SINGLETONSet = true
-        GenericTrackingLayerCircularStaticPool_SINGLETONValue = newGenericTrackingLayerCircularStaticPool()
+        try:
+            GenericTrackingLayerCircularStaticPool_SINGLETONValue = newGenericTrackingLayerCircularStaticPool()
+        except JException:
+            GenericTrackingLayerCircularStaticPool_SINGLETONFailed = true
+            raise
+    elif GenericTrackingLayerCircularStaticPool_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericTrackingLayerCircularStaticPool")
     GenericTrackingLayerCircularStaticPool_SINGLETONValue
 proc `SINGLETON=`*(t: typedesc[GenericTrackingLayerCircularStaticPool], value: GenericTrackingLayerCircularStaticPool) =
     GenericTrackingLayerCircularStaticPool_SINGLETONSet = true
@@ -55,6 +62,11 @@ proc getInstance*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericT
 when defined(jStaticCheck):
     proc jStaticCheckGenericTrackingLayerCircularStaticPool() {.used.} =
         discard GenericTrackingLayerCircularStaticPool.getInstance()
+        discard GenericTrackingLayerCircularStaticPool.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitGenericTrackingLayerCircularStaticPool*() =
         discard GenericTrackingLayerCircularStaticPool.SINGLETON
 
 

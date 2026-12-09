@@ -221,18 +221,32 @@ method getType*(this: StartCanvas): int32 {.discardable.}
 
 var StartCanvas_idValue: int32
 var StartCanvas_idSet = false
+var StartCanvas_idFailed = false
 proc id*(t: typedesc[StartCanvas]): int32 =
     if not StartCanvas_idSet:
         StartCanvas_idSet = true
-        StartCanvas_idValue = 0
+        try:
+            StartCanvas_idValue = 0
+        except JException:
+            StartCanvas_idFailed = true
+            raise
+    elif StartCanvas_idFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StartCanvas")
     StartCanvas_idValue
 
 var StartCanvas_BOT_GAME_STATSValue: string
 var StartCanvas_BOT_GAME_STATSSet = false
+var StartCanvas_BOT_GAME_STATSFailed = false
 proc BOT_GAME_STATSPrivate*(t: typedesc[StartCanvas]): string =
     if not StartCanvas_BOT_GAME_STATSSet:
         StartCanvas_BOT_GAME_STATSSet = true
-        StartCanvas_BOT_GAME_STATSValue = "Bot Game Statistics: "
+        try:
+            StartCanvas_BOT_GAME_STATSValue = "Bot Game Statistics: "
+        except JException:
+            StartCanvas_BOT_GAME_STATSFailed = true
+            raise
+    elif StartCanvas_BOT_GAME_STATSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StartCanvas")
     StartCanvas_BOT_GAME_STATSValue
 
 import javax/microedition/lcdui/Command as CommandModule

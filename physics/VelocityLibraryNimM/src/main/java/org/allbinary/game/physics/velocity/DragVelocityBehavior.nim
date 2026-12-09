@@ -35,10 +35,17 @@ export BasicDecimalModule
 
 var DragVelocityBehavior_instanceValue: DragVelocityBehavior
 var DragVelocityBehavior_instanceSet = false
+var DragVelocityBehavior_instanceFailed = false
 proc instance*(t: typedesc[DragVelocityBehavior]): DragVelocityBehavior =
     if not DragVelocityBehavior_instanceSet:
         DragVelocityBehavior_instanceSet = true
-        DragVelocityBehavior_instanceValue = newDragVelocityBehavior()
+        try:
+            DragVelocityBehavior_instanceValue = newDragVelocityBehavior()
+        except JException:
+            DragVelocityBehavior_instanceFailed = true
+            raise
+    elif DragVelocityBehavior_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DragVelocityBehavior")
     DragVelocityBehavior_instanceValue
 
 
@@ -73,6 +80,11 @@ method reduceY*(this: DragVelocityBehavior, velocityProperties: BasicVelocityPro
 
 when defined(jStaticCheck):
     proc jStaticCheckDragVelocityBehavior() {.used.} =
+        discard DragVelocityBehavior.instance
+
+
+when defined(jClinits):
+    proc jclinitDragVelocityBehavior*() =
         discard DragVelocityBehavior.instance
 
 

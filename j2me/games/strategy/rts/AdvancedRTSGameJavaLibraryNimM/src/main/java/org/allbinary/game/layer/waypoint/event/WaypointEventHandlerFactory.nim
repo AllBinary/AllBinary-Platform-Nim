@@ -32,10 +32,17 @@ proc removeAll*(t: typedesc[WaypointEventHandlerFactory])
 
 var WaypointEventHandlerFactory_eventHandlerArrayValue: JArray[WaypointEventHandler]
 var WaypointEventHandlerFactory_eventHandlerArraySet = false
+var WaypointEventHandlerFactory_eventHandlerArrayFailed = false
 proc eventHandlerArray*(t: typedesc[WaypointEventHandlerFactory]): JArray[WaypointEventHandler] =
     if not WaypointEventHandlerFactory_eventHandlerArraySet:
         WaypointEventHandlerFactory_eventHandlerArraySet = true
-        WaypointEventHandlerFactory_eventHandlerArrayValue = newJArrayFromRefs[WaypointEventHandler](newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler())
+        try:
+            WaypointEventHandlerFactory_eventHandlerArrayValue = newJArrayFromRefs[WaypointEventHandler](newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler(), newWaypointEventHandler())
+        except JException:
+            WaypointEventHandlerFactory_eventHandlerArrayFailed = true
+            raise
+    elif WaypointEventHandlerFactory_eventHandlerArrayFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WaypointEventHandlerFactory")
     WaypointEventHandlerFactory_eventHandlerArrayValue
 
 
@@ -61,6 +68,11 @@ when defined(jStaticCheck):
     proc jStaticCheckWaypointEventHandlerFactory() {.used.} =
         discard WaypointEventHandlerFactory.getInstance(default(Group))
         WaypointEventHandlerFactory.removeAll()
+        discard WaypointEventHandlerFactory.eventHandlerArray
+
+
+when defined(jClinits):
+    proc jclinitWaypointEventHandlerFactory*() =
         discard WaypointEventHandlerFactory.eventHandlerArray
 
 

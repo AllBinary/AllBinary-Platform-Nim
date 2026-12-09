@@ -38,10 +38,17 @@ export NullUtilModule
 
 var TrackballMotionGestureFactory_instanceValue: JObject
 var TrackballMotionGestureFactory_instanceSet = false
+var TrackballMotionGestureFactory_instanceFailed = false
 proc instance*(t: typedesc[TrackballMotionGestureFactory]): JObject =
     if not TrackballMotionGestureFactory_instanceSet:
         TrackballMotionGestureFactory_instanceSet = true
-        TrackballMotionGestureFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            TrackballMotionGestureFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            TrackballMotionGestureFactory_instanceFailed = true
+            raise
+    elif TrackballMotionGestureFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrackballMotionGestureFactory")
     TrackballMotionGestureFactory_instanceValue
 proc `instance=`*(t: typedesc[TrackballMotionGestureFactory], value: JObject) =
     TrackballMotionGestureFactory_instanceSet = true
@@ -76,6 +83,11 @@ proc newTrackballMotionGestureFactory*(): TrackballMotionGestureFactory =
 when defined(jStaticCheck):
     proc jStaticCheckTrackballMotionGestureFactory() {.used.} =
         discard TrackballMotionGestureFactory.getInstance()
+        discard TrackballMotionGestureFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTrackballMotionGestureFactory*() =
         discard TrackballMotionGestureFactory.instance
 
 

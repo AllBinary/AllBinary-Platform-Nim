@@ -32,10 +32,17 @@ export HelperTagModule
 
 var ParentInventoryTagHelper_instanceValue: ParentInventoryTagHelper
 var ParentInventoryTagHelper_instanceSet = false
+var ParentInventoryTagHelper_instanceFailed = false
 proc instance*(t: typedesc[ParentInventoryTagHelper]): ParentInventoryTagHelper =
     if not ParentInventoryTagHelper_instanceSet:
         ParentInventoryTagHelper_instanceSet = true
-        ParentInventoryTagHelper_instanceValue = newParentInventoryTagHelper()
+        try:
+            ParentInventoryTagHelper_instanceValue = newParentInventoryTagHelper()
+        except JException:
+            ParentInventoryTagHelper_instanceFailed = true
+            raise
+    elif ParentInventoryTagHelper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ParentInventoryTagHelper")
     ParentInventoryTagHelper_instanceValue
 
 
@@ -64,6 +71,11 @@ method isValid*(this: ParentInventoryTagHelper, tagClass: JObject, parentTag: Ta
 when defined(jStaticCheck):
     proc jStaticCheckParentInventoryTagHelper() {.used.} =
         discard ParentInventoryTagHelper.getInstance()
+        discard ParentInventoryTagHelper.instance
+
+
+when defined(jClinits):
+    proc jclinitParentInventoryTagHelper*() =
         discard ParentInventoryTagHelper.instance
 
 

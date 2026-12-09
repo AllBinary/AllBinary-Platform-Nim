@@ -44,10 +44,17 @@ export StringUtilModule
 
 var InApplicationPurchaseFactory_instanceValue: InApplicationPurchaseFactory
 var InApplicationPurchaseFactory_instanceSet = false
+var InApplicationPurchaseFactory_instanceFailed = false
 proc instance*(t: typedesc[InApplicationPurchaseFactory]): InApplicationPurchaseFactory =
     if not InApplicationPurchaseFactory_instanceSet:
         InApplicationPurchaseFactory_instanceSet = true
-        InApplicationPurchaseFactory_instanceValue = newInApplicationPurchaseFactory()
+        try:
+            InApplicationPurchaseFactory_instanceValue = newInApplicationPurchaseFactory()
+        except JException:
+            InApplicationPurchaseFactory_instanceFailed = true
+            raise
+    elif InApplicationPurchaseFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InApplicationPurchaseFactory")
     InApplicationPurchaseFactory_instanceValue
 
 
@@ -101,6 +108,11 @@ method isEnabled*(this: InApplicationPurchaseFactory): bool {.base, discardable.
 when defined(jStaticCheck):
     proc jStaticCheckInApplicationPurchaseFactory() {.used.} =
         discard InApplicationPurchaseFactory.getInstance()
+        discard InApplicationPurchaseFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitInApplicationPurchaseFactory*() =
         discard InApplicationPurchaseFactory.instance
 
 

@@ -33,8 +33,8 @@ method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.}
 
 import javax/microedition/lcdui/ChoiceGroupImageFactory as ChoiceGroupImageFactoryModule
 export ChoiceGroupImageFactoryModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/opengles/OpenGLFeatureFactory as OpenGLFeatureFactoryModule
 export OpenGLFeatureFactoryModule
 import org/allbinary/game/configuration/feature/Features as FeaturesModule
@@ -44,10 +44,17 @@ export PreResourceImageUtilModule
 
 var ChoiceGroupImageUtil_instanceValue: ChoiceGroupImageUtil
 var ChoiceGroupImageUtil_instanceSet = false
+var ChoiceGroupImageUtil_instanceFailed = false
 proc instance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil =
     if not ChoiceGroupImageUtil_instanceSet:
         ChoiceGroupImageUtil_instanceSet = true
-        ChoiceGroupImageUtil_instanceValue = newChoiceGroupImageUtil()
+        try:
+            ChoiceGroupImageUtil_instanceValue = newChoiceGroupImageUtil()
+        except JException:
+            ChoiceGroupImageUtil_instanceFailed = true
+            raise
+    elif ChoiceGroupImageUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ChoiceGroupImageUtil")
     ChoiceGroupImageUtil_instanceValue
 
 
@@ -64,7 +71,7 @@ proc getInstance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil {.dis
 method init*(this: ChoiceGroupImageUtil) {.base.} =
         let features: Features = Features.getInstance()
         let choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
-        let imageArray: JArray[Image] = choiceGroupFactory.getImageArray()
+        let imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = choiceGroupFactory.getImageArray()
         if features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
             let preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
             let size: int32 = imageArray.length
@@ -78,7 +85,7 @@ method init*(this: ChoiceGroupImageUtil) {.base.} =
 method update*(this: ChoiceGroupImageUtil, gl: GL) {.base.} =
         let features: Features = Features.getInstance()
         let choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
-        let imageArray: JArray[Image] = choiceGroupFactory.getImageArray()
+        let imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = choiceGroupFactory.getImageArray()
         if features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
             let preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
             let size: int32 = imageArray.length
@@ -92,7 +99,7 @@ method update*(this: ChoiceGroupImageUtil, gl: GL) {.base.} =
 method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.} =
         let features: Features = Features.getInstance()
         let choiceGroupFactory: ChoiceGroupImageFactory = ChoiceGroupImageFactory.getInstance()
-        let imageArray: JArray[Image] = choiceGroupFactory.getImageArray()
+        let imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image] = choiceGroupFactory.getImageArray()
         if features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL):
             let preResourceImageUtil: PreResourceImageUtil = PreResourceImageUtil.getInstance()
             let size: int32 = imageArray.length
@@ -106,6 +113,11 @@ method update*(this: ChoiceGroupImageUtil, graphics: Graphics) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckChoiceGroupImageUtil() {.used.} =
         discard ChoiceGroupImageUtil.getInstance()
+        discard ChoiceGroupImageUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitChoiceGroupImageUtil*() =
         discard ChoiceGroupImageUtil.instance
 
 

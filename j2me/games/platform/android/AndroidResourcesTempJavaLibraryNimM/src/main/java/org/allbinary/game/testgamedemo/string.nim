@@ -18,10 +18,17 @@ proc newstring*(): string
 
 var string_progressbar_in_title_stringValue: int32
 var string_progressbar_in_title_stringSet = false
+var string_progressbar_in_title_stringFailed = false
 proc progressbar_in_title_string*(t: typedesc[string]): int32 =
     if not string_progressbar_in_title_stringSet:
         string_progressbar_in_title_stringSet = true
-        string_progressbar_in_title_stringValue = 0x7f050001
+        try:
+            string_progressbar_in_title_stringValue = 0x7f050001
+        except JException:
+            string_progressbar_in_title_stringFailed = true
+            raise
+    elif string_progressbar_in_title_stringFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class string")
     string_progressbar_in_title_stringValue
 
 

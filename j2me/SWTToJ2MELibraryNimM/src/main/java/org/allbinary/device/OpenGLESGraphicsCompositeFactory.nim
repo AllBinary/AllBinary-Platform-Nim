@@ -32,10 +32,17 @@ method get*(this: OpenGLESGraphicsCompositeFactory): OpenGLESGraphicsFactory {.b
 
 var OpenGLESGraphicsCompositeFactory_instanceValue: OpenGLESGraphicsCompositeFactory
 var OpenGLESGraphicsCompositeFactory_instanceSet = false
+var OpenGLESGraphicsCompositeFactory_instanceFailed = false
 proc instance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphicsCompositeFactory =
     if not OpenGLESGraphicsCompositeFactory_instanceSet:
         OpenGLESGraphicsCompositeFactory_instanceSet = true
-        OpenGLESGraphicsCompositeFactory_instanceValue = newOpenGLESGraphicsCompositeFactory()
+        try:
+            OpenGLESGraphicsCompositeFactory_instanceValue = newOpenGLESGraphicsCompositeFactory()
+        except JException:
+            OpenGLESGraphicsCompositeFactory_instanceFailed = true
+            raise
+    elif OpenGLESGraphicsCompositeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class OpenGLESGraphicsCompositeFactory")
     OpenGLESGraphicsCompositeFactory_instanceValue
 
 
@@ -63,6 +70,11 @@ method get*(this: OpenGLESGraphicsCompositeFactory): OpenGLESGraphicsFactory {.b
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESGraphicsCompositeFactory() {.used.} =
         discard OpenGLESGraphicsCompositeFactory.getInstance()
+        discard OpenGLESGraphicsCompositeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitOpenGLESGraphicsCompositeFactory*() =
         discard OpenGLESGraphicsCompositeFactory.instance
 
 

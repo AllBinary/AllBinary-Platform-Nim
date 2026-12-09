@@ -28,10 +28,17 @@ export AppNameLicensingAdConfigurationModule
 
 var GameAdStateFactory_instanceValue: GameAdStateFactory
 var GameAdStateFactory_instanceSet = false
+var GameAdStateFactory_instanceFailed = false
 proc instance*(t: typedesc[GameAdStateFactory]): GameAdStateFactory =
     if not GameAdStateFactory_instanceSet:
         GameAdStateFactory_instanceSet = true
-        GameAdStateFactory_instanceValue = newGameAdStateFactory()
+        try:
+            GameAdStateFactory_instanceValue = newGameAdStateFactory()
+        except JException:
+            GameAdStateFactory_instanceFailed = true
+            raise
+    elif GameAdStateFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameAdStateFactory")
     GameAdStateFactory_instanceValue
 
 
@@ -64,6 +71,11 @@ method isEnabled*(this: GameAdStateFactory): bool {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameAdStateFactory() {.used.} =
         discard GameAdStateFactory.getInstance()
+        discard GameAdStateFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameAdStateFactory*() =
         discard GameAdStateFactory.instance
 
 

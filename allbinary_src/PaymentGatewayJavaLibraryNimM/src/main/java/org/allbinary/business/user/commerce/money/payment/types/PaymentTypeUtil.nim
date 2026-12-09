@@ -86,10 +86,17 @@ export LogConfigTypesModule
 
 var PaymentTypeUtil_instanceValue: PaymentTypeUtil
 var PaymentTypeUtil_instanceSet = false
+var PaymentTypeUtil_instanceFailed = false
 proc instance*(t: typedesc[PaymentTypeUtil]): PaymentTypeUtil =
     if not PaymentTypeUtil_instanceSet:
         PaymentTypeUtil_instanceSet = true
-        PaymentTypeUtil_instanceValue = newPaymentTypeUtil()
+        try:
+            PaymentTypeUtil_instanceValue = newPaymentTypeUtil()
+        except JException:
+            PaymentTypeUtil_instanceFailed = true
+            raise
+    elif PaymentTypeUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PaymentTypeUtil")
     PaymentTypeUtil_instanceValue
 
 
@@ -106,7 +113,8 @@ proc initFieldsPaymentTypeUtil(this: PaymentTypeUtil) =
 # Java initializer: call it from the static field getters or the init proc
 proc staticInitializerPaymentTypeUtil() =
         discard
-staticInitializerPaymentTypeUtil()
+jStaticBlock("PaymentTypeUtil"):
+    staticInitializerPaymentTypeUtil()
 
 
 proc getInstance*(t: typedesc[PaymentTypeUtil]): PaymentTypeUtil {.discardable.} =
@@ -201,6 +209,11 @@ method difference*(this: PaymentTypeUtil, a_PaymentTypeVector: BasicArrayList): 
 when defined(jStaticCheck):
     proc jStaticCheckPaymentTypeUtil() {.used.} =
         discard PaymentTypeUtil.getInstance()
+        discard PaymentTypeUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPaymentTypeUtil*() =
         discard PaymentTypeUtil.instance
 
 

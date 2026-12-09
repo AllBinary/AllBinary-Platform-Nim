@@ -82,10 +82,17 @@ export ABHashtableModule
 
 var PersistentInputMapping_instanceValue: JObject
 var PersistentInputMapping_instanceSet = false
+var PersistentInputMapping_instanceFailed = false
 proc instance*(t: typedesc[PersistentInputMapping]): JObject =
     if not PersistentInputMapping_instanceSet:
         PersistentInputMapping_instanceSet = true
-        PersistentInputMapping_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            PersistentInputMapping_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            PersistentInputMapping_instanceFailed = true
+            raise
+    elif PersistentInputMapping_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PersistentInputMapping")
     PersistentInputMapping_instanceValue
 proc `instance=`*(t: typedesc[PersistentInputMapping], value: JObject) =
     PersistentInputMapping_instanceSet = true
@@ -193,6 +200,11 @@ method isSystemInput*(this: PersistentInputMapping, input: Input): bool {.base, 
 when defined(jStaticCheck):
     proc jStaticCheckPersistentInputMapping() {.used.} =
         discard PersistentInputMapping.getNullInstance()
+        discard PersistentInputMapping.instance
+
+
+when defined(jClinits):
+    proc jclinitPersistentInputMapping*() =
         discard PersistentInputMapping.instance
 
 

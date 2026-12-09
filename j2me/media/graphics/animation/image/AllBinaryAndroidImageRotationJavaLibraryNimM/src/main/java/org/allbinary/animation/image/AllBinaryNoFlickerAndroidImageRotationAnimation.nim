@@ -19,8 +19,8 @@
 import allbinary_java
 import android/graphics/Matrix as MatrixModule
 export MatrixModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
 import org/allbinary/math/AngleInfo as AngleInfoModule
@@ -44,13 +44,13 @@ type
         halfWidth*: int32
         halfHeight*: int32
         increment*: int16
-        originalImage*: Image
-        twoImages*: JArray[Image]
-        imageToShow*: Image
+        originalImage*: JQ_javax_microedition_lcdui_ImageModule.Image
+        twoImages*: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]
+        imageToShow*: JQ_javax_microedition_lcdui_ImageModule.Image
         bufferedImageIndex*: int32
 
-proc newAllBinaryNoFlickerAndroidImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryNoFlickerAndroidImageRotationAnimation
-proc initAllBinaryNoFlickerAndroidImageRotationAnimation*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
+proc newAllBinaryNoFlickerAndroidImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryNoFlickerAndroidImageRotationAnimation
+proc initAllBinaryNoFlickerAndroidImageRotationAnimation*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior)
 method setBasicColorP*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, basicColor: BasicColor)
 method changeBasicColor*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, basicColor: BasicColor)
 method setAlpha*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, alpha: int32)
@@ -74,12 +74,12 @@ proc initFieldsAllBinaryNoFlickerAndroidImageRotationAnimation(this: AllBinaryNo
     
     
     
-    this.twoImages = newJArray[Image](2, default(Image))
+    this.twoImages = newJArray[JQ_javax_microedition_lcdui_ImageModule.Image](2, default(JQ_javax_microedition_lcdui_ImageModule.Image))
     
     this.bufferedImageIndex = 0
     discard
 
-proc initAllBinaryNoFlickerAndroidImageRotationAnimation*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
+proc initAllBinaryNoFlickerAndroidImageRotationAnimation*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior) =
         initImageBaseRotationAnimation(this, image, angleInfo, totalAngle, animationBehavior)
         this.initFieldsAllBinaryNoFlickerAndroidImageRotationAnimation()
         this.originalImage = originalImage
@@ -90,7 +90,7 @@ proc initAllBinaryNoFlickerAndroidImageRotationAnimation*(this: AllBinaryNoFlick
         this.twoImages[0] = image
         this.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
 
-proc newAllBinaryNoFlickerAndroidImageRotationAnimation*(originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryNoFlickerAndroidImageRotationAnimation =
+proc newAllBinaryNoFlickerAndroidImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryNoFlickerAndroidImageRotationAnimation =
     result = AllBinaryNoFlickerAndroidImageRotationAnimation()
     initAllBinaryNoFlickerAndroidImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
 
@@ -151,5 +151,5 @@ method paintXY*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, graphics:
         graphics.drawImage(this.imageToShow, x, y, this.anchor)
 
 when declared(newAllBinaryNoFlickerAndroidImageRotationAnimationHook5):
-    newAllBinaryNoFlickerAndroidImageRotationAnimationHook5 = proc (originalImage: Image, image: Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryNoFlickerAndroidImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
+    newAllBinaryNoFlickerAndroidImageRotationAnimationHook5 = proc (originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation = newAllBinaryNoFlickerAndroidImageRotationAnimation(originalImage, image, angleInfo, totalAngle, animationBehavior)
 

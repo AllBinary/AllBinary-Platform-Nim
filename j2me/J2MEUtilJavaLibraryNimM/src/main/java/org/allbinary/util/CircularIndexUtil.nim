@@ -43,10 +43,17 @@ export CommonLabelsModule
 
 var CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILValue: CircularIndexUtil
 var CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILSet = false
+var CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILFailed = false
 proc NULL_CIRCULAR_INDEX_UTIL*(t: typedesc[CircularIndexUtil]): CircularIndexUtil =
     if not CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILSet:
         CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILSet = true
-        CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILValue = newCircularIndexUtil(0, 0)
+        try:
+            CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILValue = newCircularIndexUtil(0, 0)
+        except JException:
+            CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILFailed = true
+            raise
+    elif CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CircularIndexUtil")
     CircularIndexUtil_NULL_CIRCULAR_INDEX_UTILValue
 
 
@@ -111,6 +118,11 @@ when defined(jStaticCheck):
     proc jStaticCheckCircularIndexUtil() {.used.} =
         discard CircularIndexUtil.createInstance(default(int32))
         discard CircularIndexUtil.createInstanceAt(default(int32), default(int32))
+        discard CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL
+
+
+when defined(jClinits):
+    proc jclinitCircularIndexUtil*() =
         discard CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL
 
 

@@ -31,18 +31,32 @@ method getInstance*(this: WorkFlowRequestHelperFactory, hashMap: HashMap, pageCo
 
 var WorkFlowRequestHelperFactory_CLASSNAMEValue: string
 var WorkFlowRequestHelperFactory_CLASSNAMESet = false
+var WorkFlowRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[WorkFlowRequestHelperFactory]): string =
     if not WorkFlowRequestHelperFactory_CLASSNAMESet:
         WorkFlowRequestHelperFactory_CLASSNAMESet = true
-        WorkFlowRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.WorkFlowHelper"
+        try:
+            WorkFlowRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.WorkFlowHelper"
+        except JException:
+            WorkFlowRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif WorkFlowRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkFlowRequestHelperFactory")
     WorkFlowRequestHelperFactory_CLASSNAMEValue
 
 var WorkFlowRequestHelperFactory_FACTORYNAMEValue: string
 var WorkFlowRequestHelperFactory_FACTORYNAMESet = false
+var WorkFlowRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[WorkFlowRequestHelperFactory]): string =
     if not WorkFlowRequestHelperFactory_FACTORYNAMESet:
         WorkFlowRequestHelperFactory_FACTORYNAMESet = true
-        WorkFlowRequestHelperFactory_FACTORYNAMEValue = "WorkFlowHelperFactory"
+        try:
+            WorkFlowRequestHelperFactory_FACTORYNAMEValue = "WorkFlowHelperFactory"
+        except JException:
+            WorkFlowRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif WorkFlowRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class WorkFlowRequestHelperFactory")
     WorkFlowRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

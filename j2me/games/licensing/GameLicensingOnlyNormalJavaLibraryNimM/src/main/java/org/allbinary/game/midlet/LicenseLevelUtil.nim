@@ -28,10 +28,17 @@ method getMaxLevel*(this: LicenseLevelUtil, maxLevel: int32, demoLevel: int32): 
 
 var LicenseLevelUtil_instanceValue: LicenseLevelUtil
 var LicenseLevelUtil_instanceSet = false
+var LicenseLevelUtil_instanceFailed = false
 proc instance*(t: typedesc[LicenseLevelUtil]): LicenseLevelUtil =
     if not LicenseLevelUtil_instanceSet:
         LicenseLevelUtil_instanceSet = true
-        LicenseLevelUtil_instanceValue = newLicenseLevelUtil()
+        try:
+            LicenseLevelUtil_instanceValue = newLicenseLevelUtil()
+        except JException:
+            LicenseLevelUtil_instanceFailed = true
+            raise
+    elif LicenseLevelUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LicenseLevelUtil")
     LicenseLevelUtil_instanceValue
 
 
@@ -51,6 +58,11 @@ method getMaxLevel*(this: LicenseLevelUtil, maxLevel: int32, demoLevel: int32): 
 when defined(jStaticCheck):
     proc jStaticCheckLicenseLevelUtil() {.used.} =
         discard LicenseLevelUtil.getInstance()
+        discard LicenseLevelUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLicenseLevelUtil*() =
         discard LicenseLevelUtil.instance
 
 

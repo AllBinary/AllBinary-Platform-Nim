@@ -64,10 +64,17 @@ export GameFeatureUtilModule
 
 var GameFeatureFormUtil_instanceValue: GameFeatureFormUtil
 var GameFeatureFormUtil_instanceSet = false
+var GameFeatureFormUtil_instanceFailed = false
 proc instance*(t: typedesc[GameFeatureFormUtil]): GameFeatureFormUtil =
     if not GameFeatureFormUtil_instanceSet:
         GameFeatureFormUtil_instanceSet = true
-        GameFeatureFormUtil_instanceValue = newGameFeatureFormUtil()
+        try:
+            GameFeatureFormUtil_instanceValue = newGameFeatureFormUtil()
+        except JException:
+            GameFeatureFormUtil_instanceFailed = true
+            raise
+    elif GameFeatureFormUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameFeatureFormUtil")
     GameFeatureFormUtil_instanceValue
 
 
@@ -139,6 +146,11 @@ method setDefault*(this: GameFeatureFormUtil, form: CommandForm) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameFeatureFormUtil() {.used.} =
         discard GameFeatureFormUtil.getInstance()
+        discard GameFeatureFormUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitGameFeatureFormUtil*() =
         discard GameFeatureFormUtil.instance
 
 

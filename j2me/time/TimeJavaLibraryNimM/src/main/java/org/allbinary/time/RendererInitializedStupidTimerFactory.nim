@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTim
 
 var RendererInitializedStupidTimerFactory_instanceValue: StupidTimer
 var RendererInitializedStupidTimerFactory_instanceSet = false
+var RendererInitializedStupidTimerFactory_instanceFailed = false
 proc instance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTimer =
     if not RendererInitializedStupidTimerFactory_instanceSet:
         RendererInitializedStupidTimerFactory_instanceSet = true
-        RendererInitializedStupidTimerFactory_instanceValue = newStupidTimer()
+        try:
+            RendererInitializedStupidTimerFactory_instanceValue = newStupidTimer()
+        except JException:
+            RendererInitializedStupidTimerFactory_instanceFailed = true
+            raise
+    elif RendererInitializedStupidTimerFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RendererInitializedStupidTimerFactory")
     RendererInitializedStupidTimerFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTim
 when defined(jStaticCheck):
     proc jStaticCheckRendererInitializedStupidTimerFactory() {.used.} =
         discard RendererInitializedStupidTimerFactory.getInstance()
+        discard RendererInitializedStupidTimerFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitRendererInitializedStupidTimerFactory*() =
         discard RendererInitializedStupidTimerFactory.instance
 
 

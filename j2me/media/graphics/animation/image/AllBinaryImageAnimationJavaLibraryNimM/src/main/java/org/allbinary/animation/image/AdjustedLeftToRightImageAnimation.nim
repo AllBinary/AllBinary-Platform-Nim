@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/animation/AnimationBehavior as AnimationBehaviorModule
 export AnimationBehaviorModule
 import org/allbinary/animation/image/LeftToRightImageAnimation as LeftToRightImageAnimationModule
@@ -31,8 +31,8 @@ type
         dx*: int32
         dy*: int32
 
-proc newAdjustedLeftToRightImageAnimation*(image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedLeftToRightImageAnimation
-proc initAdjustedLeftToRightImageAnimation*(this: AdjustedLeftToRightImageAnimation, image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior)
+proc newAdjustedLeftToRightImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedLeftToRightImageAnimation
+proc initAdjustedLeftToRightImageAnimation*(this: AdjustedLeftToRightImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior)
 method init*(this: AdjustedLeftToRightImageAnimation, dx: int32, dy: int32) {.base.}
 method paintXY*(this: AdjustedLeftToRightImageAnimation, graphics: Graphics, x: int32, y: int32)
 
@@ -44,12 +44,12 @@ proc initFieldsAdjustedLeftToRightImageAnimation(this: AdjustedLeftToRightImageA
     this.dy = 0
     discard
 
-proc initAdjustedLeftToRightImageAnimation*(this: AdjustedLeftToRightImageAnimation, image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
+proc initAdjustedLeftToRightImageAnimation*(this: AdjustedLeftToRightImageAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior) =
         initLeftToRightImageAnimation(this, image, sequenceArray, animationBehavior)
         this.initFieldsAdjustedLeftToRightImageAnimation()
         this.init(dx, dy)
 
-proc newAdjustedLeftToRightImageAnimation*(image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedLeftToRightImageAnimation =
+proc newAdjustedLeftToRightImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedLeftToRightImageAnimation =
     result = AdjustedLeftToRightImageAnimation()
     initAdjustedLeftToRightImageAnimation(result, image, sequenceArray, dx, dy, animationBehavior)
 
@@ -61,5 +61,5 @@ method paintXY*(this: AdjustedLeftToRightImageAnimation, graphics: Graphics, x: 
         jSuperStatement(procCall LeftToRightImageAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
 
 when declared(newAdjustedLeftToRightImageAnimationHook5):
-    newAdjustedLeftToRightImageAnimationHook5 = proc (image: Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior): LeftToRightImageAnimation = newAdjustedLeftToRightImageAnimation(image, sequenceArray, dx, dy, animationBehavior)
+    newAdjustedLeftToRightImageAnimationHook5 = proc (image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehavior: AnimationBehavior): LeftToRightImageAnimation = newAdjustedLeftToRightImageAnimation(image, sequenceArray, dx, dy, animationBehavior)
 

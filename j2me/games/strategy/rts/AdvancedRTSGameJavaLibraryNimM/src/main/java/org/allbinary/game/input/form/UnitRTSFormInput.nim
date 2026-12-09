@@ -95,10 +95,17 @@ export PlayersSingletonFactoryModule
 
 var UnitRTSFormInput_DECAL_IDValue: int32
 var UnitRTSFormInput_DECAL_IDSet = false
+var UnitRTSFormInput_DECAL_IDFailed = false
 proc DECAL_ID*(t: typedesc[UnitRTSFormInput]): int32 =
     if not UnitRTSFormInput_DECAL_IDSet:
         UnitRTSFormInput_DECAL_IDSet = true
-        UnitRTSFormInput_DECAL_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(23)
+        try:
+            UnitRTSFormInput_DECAL_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(23)
+        except JException:
+            UnitRTSFormInput_DECAL_IDFailed = true
+            raise
+    elif UnitRTSFormInput_DECAL_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class UnitRTSFormInput")
     UnitRTSFormInput_DECAL_IDValue
 
 
@@ -180,6 +187,11 @@ method attemptBuild*(this: UnitRTSFormInput, associatedRtsLayer: RTSLayer, rtsPl
 
 when defined(jStaticCheck):
     proc jStaticCheckUnitRTSFormInput() {.used.} =
+        discard UnitRTSFormInput.DECAL_ID
+
+
+when defined(jClinits):
+    proc jclinitUnitRTSFormInput*() =
         discard UnitRTSFormInput.DECAL_ID
 
 

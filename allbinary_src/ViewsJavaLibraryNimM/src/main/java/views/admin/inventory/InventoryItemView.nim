@@ -65,10 +65,17 @@ method getRequestHashMap*(this: InventoryItemView): HashMap {.base, discardable.
 
 var InventoryItemView_TYPE_IDValue: int32
 var InventoryItemView_TYPE_IDSet = false
+var InventoryItemView_TYPE_IDFailed = false
 proc TYPE_ID*(t: typedesc[InventoryItemView]): int32 =
     if not InventoryItemView_TYPE_IDSet:
         InventoryItemView_TYPE_IDSet = true
-        InventoryItemView_TYPE_IDValue = 10
+        try:
+            InventoryItemView_TYPE_IDValue = 10
+        except JException:
+            InventoryItemView_TYPE_IDFailed = true
+            raise
+    elif InventoryItemView_TYPE_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class InventoryItemView")
     InventoryItemView_TYPE_IDValue
 proc `TYPE_ID=`*(t: typedesc[InventoryItemView], value: int32) =
     InventoryItemView_TYPE_IDSet = true

@@ -32,10 +32,17 @@ proc getInstance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory {.discardab
 
 var TenderTypeFactory_instanceValue: TenderTypeFactory
 var TenderTypeFactory_instanceSet = false
+var TenderTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory =
     if not TenderTypeFactory_instanceSet:
         TenderTypeFactory_instanceSet = true
-        TenderTypeFactory_instanceValue = newTenderTypeFactory()
+        try:
+            TenderTypeFactory_instanceValue = newTenderTypeFactory()
+        except JException:
+            TenderTypeFactory_instanceFailed = true
+            raise
+    elif TenderTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TenderTypeFactory")
     TenderTypeFactory_instanceValue
 
 
@@ -59,6 +66,11 @@ proc getInstance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory {.discardab
 when defined(jStaticCheck):
     proc jStaticCheckTenderTypeFactory() {.used.} =
         discard TenderTypeFactory.getInstance()
+        discard TenderTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitTenderTypeFactory*() =
         discard TenderTypeFactory.instance
 
 

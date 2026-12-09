@@ -31,10 +31,17 @@ method currentTimeMillis*(this: ABSystemWrapper): int64 {.base, discardable.}
 
 var ABSystemWrapper_instanceValue: ABSystemWrapper
 var ABSystemWrapper_instanceSet = false
+var ABSystemWrapper_instanceFailed = false
 proc instance*(t: typedesc[ABSystemWrapper]): ABSystemWrapper =
     if not ABSystemWrapper_instanceSet:
         ABSystemWrapper_instanceSet = true
-        ABSystemWrapper_instanceValue = newABSystemWrapper()
+        try:
+            ABSystemWrapper_instanceValue = newABSystemWrapper()
+        except JException:
+            ABSystemWrapper_instanceFailed = true
+            raise
+    elif ABSystemWrapper_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ABSystemWrapper")
     ABSystemWrapper_instanceValue
 
 
@@ -57,6 +64,11 @@ method currentTimeMillis*(this: ABSystemWrapper): int64 {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckABSystemWrapper() {.used.} =
         discard ABSystemWrapper.getInstance()
+        discard ABSystemWrapper.instance
+
+
+when defined(jClinits):
+    proc jclinitABSystemWrapper*() =
         discard ABSystemWrapper.instance
 
 

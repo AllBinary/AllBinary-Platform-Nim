@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var PermissionItemsEntityFactory_instanceValue: PermissionItemsEntityFactory
 var PermissionItemsEntityFactory_instanceSet = false
+var PermissionItemsEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[PermissionItemsEntityFactory]): PermissionItemsEntityFactory =
     if not PermissionItemsEntityFactory_instanceSet:
         PermissionItemsEntityFactory_instanceSet = true
-        PermissionItemsEntityFactory_instanceValue = newPermissionItemsEntityFactory()
+        try:
+            PermissionItemsEntityFactory_instanceValue = newPermissionItemsEntityFactory()
+        except JException:
+            PermissionItemsEntityFactory_instanceFailed = true
+            raise
+    elif PermissionItemsEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PermissionItemsEntityFactory")
     PermissionItemsEntityFactory_instanceValue
 
 
@@ -78,6 +85,11 @@ when defined(jStaticCheck):
     proc jStaticCheckPermissionItemsEntityFactory() {.used.} =
         discard PermissionItemsEntityFactory.getInstance()
         discard PermissionItemsEntityFactory.getPermissionItemsEntityInstance()
+        discard PermissionItemsEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPermissionItemsEntityFactory*() =
         discard PermissionItemsEntityFactory.instance
 
 

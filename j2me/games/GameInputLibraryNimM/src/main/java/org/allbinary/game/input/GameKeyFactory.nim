@@ -61,10 +61,17 @@ export InputFactoryModule
 
 var GameKeyFactory_instanceValue: JObject
 var GameKeyFactory_instanceSet = false
+var GameKeyFactory_instanceFailed = false
 proc instance*(t: typedesc[GameKeyFactory]): JObject =
     if not GameKeyFactory_instanceSet:
         GameKeyFactory_instanceSet = true
-        GameKeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            GameKeyFactory_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            GameKeyFactory_instanceFailed = true
+            raise
+    elif GameKeyFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameKeyFactory")
     GameKeyFactory_instanceValue
 proc `instance=`*(t: typedesc[GameKeyFactory], value: JObject) =
     GameKeyFactory_instanceSet = true
@@ -114,6 +121,11 @@ proc getInstance*(t: typedesc[GameKeyFactory]): GameKeyFactory {.discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckGameKeyFactory() {.used.} =
         discard GameKeyFactory.getInstance()
+        discard GameKeyFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameKeyFactory*() =
         discard GameKeyFactory.instance
 
 

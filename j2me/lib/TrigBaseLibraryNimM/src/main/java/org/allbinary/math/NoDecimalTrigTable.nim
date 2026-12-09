@@ -56,10 +56,17 @@ export AngleModule
 
 var NoDecimalTrigTable_instanceValue: NoDecimalTrigTable
 var NoDecimalTrigTable_instanceSet = false
+var NoDecimalTrigTable_instanceFailed = false
 proc instance*(t: typedesc[NoDecimalTrigTable]): NoDecimalTrigTable =
     if not NoDecimalTrigTable_instanceSet:
         NoDecimalTrigTable_instanceSet = true
-        NoDecimalTrigTable_instanceValue = newNoDecimalTrigTable()
+        try:
+            NoDecimalTrigTable_instanceValue = newNoDecimalTrigTable()
+        except JException:
+            NoDecimalTrigTable_instanceFailed = true
+            raise
+    elif NoDecimalTrigTable_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoDecimalTrigTable")
     NoDecimalTrigTable_instanceValue
 
 
@@ -1271,6 +1278,11 @@ method antiTanDebug*(this: NoDecimalTrigTable, screenX: int32, screenY: int32, t
 when defined(jStaticCheck):
     proc jStaticCheckNoDecimalTrigTable() {.used.} =
         discard NoDecimalTrigTable.getInstance()
+        discard NoDecimalTrigTable.instance
+
+
+when defined(jClinits):
+    proc jclinitNoDecimalTrigTable*() =
         discard NoDecimalTrigTable.instance
 
 

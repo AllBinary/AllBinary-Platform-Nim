@@ -36,10 +36,17 @@ export NullUtilModule
 
 var RightOrientationInputToGameKeyEventAction_instanceValue: JObject
 var RightOrientationInputToGameKeyEventAction_instanceSet = false
+var RightOrientationInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[RightOrientationInputToGameKeyEventAction]): JObject =
     if not RightOrientationInputToGameKeyEventAction_instanceSet:
         RightOrientationInputToGameKeyEventAction_instanceSet = true
-        RightOrientationInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            RightOrientationInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            RightOrientationInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif RightOrientationInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RightOrientationInputToGameKeyEventAction")
     RightOrientationInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[RightOrientationInputToGameKeyEventAction], value: JObject) =
     RightOrientationInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newRightOrientationInputToGameKeyEventAction*(): RightOrientationInputToGam
 when defined(jStaticCheck):
     proc jStaticCheckRightOrientationInputToGameKeyEventAction() {.used.} =
         discard RightOrientationInputToGameKeyEventAction.getInstance()
+        discard RightOrientationInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitRightOrientationInputToGameKeyEventAction*() =
         discard RightOrientationInputToGameKeyEventAction.instance
 
 

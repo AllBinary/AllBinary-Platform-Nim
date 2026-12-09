@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings {.discardab
 
 var ThreadPoolStrings_instanceValue: ThreadPoolStrings
 var ThreadPoolStrings_instanceSet = false
+var ThreadPoolStrings_instanceFailed = false
 proc instance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings =
     if not ThreadPoolStrings_instanceSet:
         ThreadPoolStrings_instanceSet = true
-        ThreadPoolStrings_instanceValue = newThreadPoolStrings()
+        try:
+            ThreadPoolStrings_instanceValue = newThreadPoolStrings()
+        except JException:
+            ThreadPoolStrings_instanceFailed = true
+            raise
+    elif ThreadPoolStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ThreadPoolStrings")
     ThreadPoolStrings_instanceValue
 
 
@@ -57,6 +64,11 @@ proc getInstance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings {.discardab
 when defined(jStaticCheck):
     proc jStaticCheckThreadPoolStrings() {.used.} =
         discard ThreadPoolStrings.getInstance()
+        discard ThreadPoolStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitThreadPoolStrings*() =
         discard ThreadPoolStrings.instance
 
 

@@ -21,10 +21,17 @@ export StringUtilModule
 
 var CacheTypeFactory_instanceValue: CacheTypeFactory
 var CacheTypeFactory_instanceSet = false
+var CacheTypeFactory_instanceFailed = false
 proc instance*(t: typedesc[CacheTypeFactory]): CacheTypeFactory =
     if not CacheTypeFactory_instanceSet:
         CacheTypeFactory_instanceSet = true
-        CacheTypeFactory_instanceValue = newCacheTypeFactory()
+        try:
+            CacheTypeFactory_instanceValue = newCacheTypeFactory()
+        except JException:
+            CacheTypeFactory_instanceFailed = true
+            raise
+    elif CacheTypeFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CacheTypeFactory")
     CacheTypeFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[CacheTypeFactory]): CacheTypeFactory {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckCacheTypeFactory() {.used.} =
         discard CacheTypeFactory.getInstance()
+        discard CacheTypeFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitCacheTypeFactory*() =
         discard CacheTypeFactory.instance
 
 

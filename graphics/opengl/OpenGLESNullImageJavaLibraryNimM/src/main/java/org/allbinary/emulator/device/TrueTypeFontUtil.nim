@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
 export BasicColorModule
 import org/allbinary/image/opengles/OpenGLESImage as OpenGLESImageModule
@@ -37,18 +37,25 @@ proc initTrueTypeFontUtil*(this: TrueTypeFontUtil)
 proc getInstance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil {.discardable.}
 method getAsTextureSize*(this: TrueTypeFontUtil, textureSize: int32): int32 {.discardable.}
 method getCellSize*(this: TrueTypeFontUtil, cellSize: int32): int32 {.discardable.}
-method getFontBitmap*(this: TrueTypeFontUtil, filename: string, fontSize: int32, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.}
+method getFontBitmap*(this: TrueTypeFontUtil, filename: string, fontSize: int32, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.}
-method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.}
+method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
 method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32): JArray[int32] {.base, discardable.}
 
 
 var TrueTypeFontUtil_instanceValue: TrueTypeFontUtil
 var TrueTypeFontUtil_instanceSet = false
+var TrueTypeFontUtil_instanceFailed = false
 proc instance*(t: typedesc[TrueTypeFontUtil]): TrueTypeFontUtil =
     if not TrueTypeFontUtil_instanceSet:
         TrueTypeFontUtil_instanceSet = true
-        TrueTypeFontUtil_instanceValue = newTrueTypeFontUtil()
+        try:
+            TrueTypeFontUtil_instanceValue = newTrueTypeFontUtil()
+        except JException:
+            TrueTypeFontUtil_instanceFailed = true
+            raise
+    elif TrueTypeFontUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class TrueTypeFontUtil")
     TrueTypeFontUtil_instanceValue
 
 
@@ -74,13 +81,13 @@ method getAsTextureSize*(this: TrueTypeFontUtil, textureSize: int32): int32 {.di
 method getCellSize*(this: TrueTypeFontUtil, cellSize: int32): int32 {.discardable.} =
         raise newJException("RuntimeException", "")
 
-method getFontBitmap*(this: TrueTypeFontUtil, filename: string, fontSize: int32, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.} =
+method getFontBitmap*(this: TrueTypeFontUtil, filename: string, fontSize: int32, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
 method saveFontAtlasAsFile*(this: TrueTypeFontUtil) {.base.} =
         discard
 
-method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): Image {.base, discardable.} =
+method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
 method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32): JArray[int32] {.base, discardable.} =
@@ -89,6 +96,11 @@ method getFontWidths*(this: TrueTypeFontUtil, filename: string, fontSize: int32)
 when defined(jStaticCheck):
     proc jStaticCheckTrueTypeFontUtil() {.used.} =
         discard TrueTypeFontUtil.getInstance()
+        discard TrueTypeFontUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitTrueTypeFontUtil*() =
         discard TrueTypeFontUtil.instance
 
 

@@ -30,10 +30,17 @@ method add*(this: DamageFloaters, damage: int32) {.base.}
 
 var DamageFloaters_SINGLETONValue: DamageFloaters
 var DamageFloaters_SINGLETONSet = false
+var DamageFloaters_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[DamageFloaters]): DamageFloaters =
     if not DamageFloaters_SINGLETONSet:
         DamageFloaters_SINGLETONSet = true
-        DamageFloaters_SINGLETONValue = newDamageFloaters()
+        try:
+            DamageFloaters_SINGLETONValue = newDamageFloaters()
+        except JException:
+            DamageFloaters_SINGLETONFailed = true
+            raise
+    elif DamageFloaters_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class DamageFloaters")
     DamageFloaters_SINGLETONValue
 
 
@@ -53,6 +60,11 @@ method add*(this: DamageFloaters, damage: int32) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckDamageFloaters() {.used.} =
         discard DamageFloaters.getInstance()
+        discard DamageFloaters.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitDamageFloaters*() =
         discard DamageFloaters.SINGLETON
 
 

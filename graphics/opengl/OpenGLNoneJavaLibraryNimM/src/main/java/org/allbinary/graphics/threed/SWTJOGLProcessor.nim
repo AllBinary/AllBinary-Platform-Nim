@@ -56,10 +56,17 @@ method substringWidth*(this: SWTJOGLProcessor, font: Font, str: string, offset: 
 
 var SWTJOGLProcessor_instanceValue: SWTJOGLProcessor
 var SWTJOGLProcessor_instanceSet = false
+var SWTJOGLProcessor_instanceFailed = false
 proc instance*(t: typedesc[SWTJOGLProcessor]): SWTJOGLProcessor =
     if not SWTJOGLProcessor_instanceSet:
         SWTJOGLProcessor_instanceSet = true
-        SWTJOGLProcessor_instanceValue = newSWTJOGLProcessor()
+        try:
+            SWTJOGLProcessor_instanceValue = newSWTJOGLProcessor()
+        except JException:
+            SWTJOGLProcessor_instanceFailed = true
+            raise
+    elif SWTJOGLProcessor_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class SWTJOGLProcessor")
     SWTJOGLProcessor_instanceValue
 
 
@@ -136,6 +143,11 @@ method substringWidth*(this: SWTJOGLProcessor, font: Font, str: string, offset: 
 when defined(jStaticCheck):
     proc jStaticCheckSWTJOGLProcessor() {.used.} =
         discard SWTJOGLProcessor.getInstance()
+        discard SWTJOGLProcessor.instance
+
+
+when defined(jClinits):
+    proc jclinitSWTJOGLProcessor*() =
         discard SWTJOGLProcessor.instance
 
 

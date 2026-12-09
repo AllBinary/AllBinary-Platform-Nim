@@ -36,10 +36,17 @@ export StringUtilModule
 
 var LogFactory_LOGValue: Log
 var LogFactory_LOGSet = false
+var LogFactory_LOGFailed = false
 proc LOG*(t: typedesc[LogFactory]): Log =
     if not LogFactory_LOGSet:
         LogFactory_LOGSet = true
-        LogFactory_LOGValue = newLog(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
+        try:
+            LogFactory_LOGValue = newLog(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
+        except JException:
+            LogFactory_LOGFailed = true
+            raise
+    elif LogFactory_LOGFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogFactory")
     LogFactory_LOGValue
 
 
@@ -66,6 +73,11 @@ when defined(jStaticCheck):
         discard LogFactory.getInstanceD()
         discard LogFactory.getInstance(default(string), default(JObject), default(string), default(JObject))
         discard LogFactory.getInstanceF(default(string), default(JObject), default(string))
+        discard LogFactory.LOG
+
+
+when defined(jClinits):
+    proc jclinitLogFactory*() =
         discard LogFactory.LOG
 
 

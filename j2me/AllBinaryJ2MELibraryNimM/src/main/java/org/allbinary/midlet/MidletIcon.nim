@@ -25,10 +25,17 @@ proc newMidletIcon*(): MidletIcon
 
 var MidletIcon_RESOURCEValue: string
 var MidletIcon_RESOURCESet = false
+var MidletIcon_RESOURCEFailed = false
 proc RESOURCE*(t: typedesc[MidletIcon]): string =
     if not MidletIcon_RESOURCESet:
         MidletIcon_RESOURCESet = true
-        MidletIcon_RESOURCEValue = "icon"
+        try:
+            MidletIcon_RESOURCEValue = "icon"
+        except JException:
+            MidletIcon_RESOURCEFailed = true
+            raise
+    elif MidletIcon_RESOURCEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MidletIcon")
     MidletIcon_RESOURCEValue
 proc `RESOURCE=`*(t: typedesc[MidletIcon], value: string) =
     MidletIcon_RESOURCESet = true

@@ -40,10 +40,17 @@ export LogConfigTypesModule
 
 var StaticPagesEntityFactory_instanceValue: StaticPagesEntityFactory
 var StaticPagesEntityFactory_instanceSet = false
+var StaticPagesEntityFactory_instanceFailed = false
 proc instance*(t: typedesc[StaticPagesEntityFactory]): StaticPagesEntityFactory =
     if not StaticPagesEntityFactory_instanceSet:
         StaticPagesEntityFactory_instanceSet = true
-        StaticPagesEntityFactory_instanceValue = newStaticPagesEntityFactory()
+        try:
+            StaticPagesEntityFactory_instanceValue = newStaticPagesEntityFactory()
+        except JException:
+            StaticPagesEntityFactory_instanceFailed = true
+            raise
+    elif StaticPagesEntityFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StaticPagesEntityFactory")
     StaticPagesEntityFactory_instanceValue
 
 
@@ -76,6 +83,11 @@ method getStaticPagesEntityInstance*(this: StaticPagesEntityFactory): StaticPage
 when defined(jStaticCheck):
     proc jStaticCheckStaticPagesEntityFactory() {.used.} =
         discard StaticPagesEntityFactory.getInstance()
+        discard StaticPagesEntityFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitStaticPagesEntityFactory*() =
         discard StaticPagesEntityFactory.instance
 
 

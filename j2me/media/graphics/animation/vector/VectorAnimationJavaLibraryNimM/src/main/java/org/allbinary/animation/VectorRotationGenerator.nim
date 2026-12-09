@@ -56,10 +56,17 @@ export BasicArrayListSModule
 
 var VectorRotationGenerator_instanceValue: VectorRotationGenerator
 var VectorRotationGenerator_instanceSet = false
+var VectorRotationGenerator_instanceFailed = false
 proc instance*(t: typedesc[VectorRotationGenerator]): VectorRotationGenerator =
     if not VectorRotationGenerator_instanceSet:
         VectorRotationGenerator_instanceSet = true
-        VectorRotationGenerator_instanceValue = newVectorRotationGenerator()
+        try:
+            VectorRotationGenerator_instanceValue = newVectorRotationGenerator()
+        except JException:
+            VectorRotationGenerator_instanceFailed = true
+            raise
+    elif VectorRotationGenerator_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class VectorRotationGenerator")
     VectorRotationGenerator_instanceValue
 
 
@@ -120,6 +127,11 @@ method getListAtAngle*(this: VectorRotationGenerator, width: int32, height: int3
 when defined(jStaticCheck):
     proc jStaticCheckVectorRotationGenerator() {.used.} =
         discard VectorRotationGenerator.getInstance()
+        discard VectorRotationGenerator.instance
+
+
+when defined(jClinits):
+    proc jclinitVectorRotationGenerator*() =
         discard VectorRotationGenerator.instance
 
 

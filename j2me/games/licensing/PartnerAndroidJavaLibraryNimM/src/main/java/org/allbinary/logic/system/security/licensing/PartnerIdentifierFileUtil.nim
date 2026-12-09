@@ -43,10 +43,17 @@ export CommonStringsModule
 
 var PartnerIdentifierFileUtil_instanceValue: PartnerIdentifierFileUtil
 var PartnerIdentifierFileUtil_instanceSet = false
+var PartnerIdentifierFileUtil_instanceFailed = false
 proc instance*(t: typedesc[PartnerIdentifierFileUtil]): PartnerIdentifierFileUtil =
     if not PartnerIdentifierFileUtil_instanceSet:
         PartnerIdentifierFileUtil_instanceSet = true
-        PartnerIdentifierFileUtil_instanceValue = newPartnerIdentifierFileUtil()
+        try:
+            PartnerIdentifierFileUtil_instanceValue = newPartnerIdentifierFileUtil()
+        except JException:
+            PartnerIdentifierFileUtil_instanceFailed = true
+            raise
+    elif PartnerIdentifierFileUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PartnerIdentifierFileUtil")
     PartnerIdentifierFileUtil_instanceValue
 
 
@@ -87,6 +94,11 @@ method get*(this: PartnerIdentifierFileUtil): string {.base, discardable.} =
 when defined(jStaticCheck):
     proc jStaticCheckPartnerIdentifierFileUtil() {.used.} =
         discard PartnerIdentifierFileUtil.getInstance()
+        discard PartnerIdentifierFileUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitPartnerIdentifierFileUtil*() =
         discard PartnerIdentifierFileUtil.instance
 
 

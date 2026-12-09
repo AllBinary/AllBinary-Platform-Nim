@@ -29,10 +29,17 @@ method processt*(this: Processor, timeDelta: int64) {.base.}
 
 var Processor_SINGLETONValue: Processor
 var Processor_SINGLETONSet = false
+var Processor_SINGLETONFailed = false
 proc SINGLETON*(t: typedesc[Processor]): Processor =
     if not Processor_SINGLETONSet:
         Processor_SINGLETONSet = true
-        Processor_SINGLETONValue = newProcessor()
+        try:
+            Processor_SINGLETONValue = newProcessor()
+        except JException:
+            Processor_SINGLETONFailed = true
+            raise
+    elif Processor_SINGLETONFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class Processor")
     Processor_SINGLETONValue
 
 
@@ -55,6 +62,11 @@ method processt*(this: Processor, timeDelta: int64) {.base.} =
 when defined(jStaticCheck):
     proc jStaticCheckProcessor() {.used.} =
         discard Processor.getInstance()
+        discard Processor.SINGLETON
+
+
+when defined(jClinits):
+    proc jclinitProcessor*() =
         discard Processor.SINGLETON
 
 

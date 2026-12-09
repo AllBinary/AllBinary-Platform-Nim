@@ -36,10 +36,17 @@ export NullUtilModule
 
 var LeftTrackballInputToGameKeyEventAction_instanceValue: JObject
 var LeftTrackballInputToGameKeyEventAction_instanceSet = false
+var LeftTrackballInputToGameKeyEventAction_instanceFailed = false
 proc instance*(t: typedesc[LeftTrackballInputToGameKeyEventAction]): JObject =
     if not LeftTrackballInputToGameKeyEventAction_instanceSet:
         LeftTrackballInputToGameKeyEventAction_instanceSet = true
-        LeftTrackballInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            LeftTrackballInputToGameKeyEventAction_instanceValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            LeftTrackballInputToGameKeyEventAction_instanceFailed = true
+            raise
+    elif LeftTrackballInputToGameKeyEventAction_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LeftTrackballInputToGameKeyEventAction")
     LeftTrackballInputToGameKeyEventAction_instanceValue
 proc `instance=`*(t: typedesc[LeftTrackballInputToGameKeyEventAction], value: JObject) =
     LeftTrackballInputToGameKeyEventAction_instanceSet = true
@@ -61,6 +68,11 @@ proc newLeftTrackballInputToGameKeyEventAction*(): LeftTrackballInputToGameKeyEv
 when defined(jStaticCheck):
     proc jStaticCheckLeftTrackballInputToGameKeyEventAction() {.used.} =
         discard LeftTrackballInputToGameKeyEventAction.getInstance()
+        discard LeftTrackballInputToGameKeyEventAction.instance
+
+
+when defined(jClinits):
+    proc jclinitLeftTrackballInputToGameKeyEventAction*() =
         discard LeftTrackballInputToGameKeyEventAction.instance
 
 

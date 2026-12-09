@@ -29,10 +29,17 @@ proc getInstance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput {.dis
 
 var NoButtonsTouchInputFactory_instanceValue: BaseTouchInput
 var NoButtonsTouchInputFactory_instanceSet = false
+var NoButtonsTouchInputFactory_instanceFailed = false
 proc instance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput =
     if not NoButtonsTouchInputFactory_instanceSet:
         NoButtonsTouchInputFactory_instanceSet = true
-        NoButtonsTouchInputFactory_instanceValue = newBaseTouchInput()
+        try:
+            NoButtonsTouchInputFactory_instanceValue = newBaseTouchInput()
+        except JException:
+            NoButtonsTouchInputFactory_instanceFailed = true
+            raise
+    elif NoButtonsTouchInputFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class NoButtonsTouchInputFactory")
     NoButtonsTouchInputFactory_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput {.dis
 when defined(jStaticCheck):
     proc jStaticCheckNoButtonsTouchInputFactory() {.used.} =
         discard NoButtonsTouchInputFactory.getInstance()
+        discard NoButtonsTouchInputFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitNoButtonsTouchInputFactory*() =
         discard NoButtonsTouchInputFactory.instance
 
 

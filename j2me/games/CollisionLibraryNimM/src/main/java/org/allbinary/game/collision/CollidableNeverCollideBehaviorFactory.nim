@@ -35,10 +35,17 @@ method createBehavior*(this: CollidableNeverCollideBehaviorFactory): CollidableB
 
 var CollidableNeverCollideBehaviorFactory_instanceCValue: CollidableNeverCollideBehaviorFactory
 var CollidableNeverCollideBehaviorFactory_instanceCSet = false
+var CollidableNeverCollideBehaviorFactory_instanceCFailed = false
 proc instanceC*(t: typedesc[CollidableNeverCollideBehaviorFactory]): CollidableNeverCollideBehaviorFactory =
     if not CollidableNeverCollideBehaviorFactory_instanceCSet:
         CollidableNeverCollideBehaviorFactory_instanceCSet = true
-        CollidableNeverCollideBehaviorFactory_instanceCValue = newCollidableNeverCollideBehaviorFactory()
+        try:
+            CollidableNeverCollideBehaviorFactory_instanceCValue = newCollidableNeverCollideBehaviorFactory()
+        except JException:
+            CollidableNeverCollideBehaviorFactory_instanceCFailed = true
+            raise
+    elif CollidableNeverCollideBehaviorFactory_instanceCFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CollidableNeverCollideBehaviorFactory")
     CollidableNeverCollideBehaviorFactory_instanceCValue
 
 
@@ -64,6 +71,11 @@ method createBehavior*(this: CollidableNeverCollideBehaviorFactory): CollidableB
 when defined(jStaticCheck):
     proc jStaticCheckCollidableNeverCollideBehaviorFactory() {.used.} =
         discard CollidableNeverCollideBehaviorFactory.getInstance()
+        discard CollidableNeverCollideBehaviorFactory.instanceC
+
+
+when defined(jClinits):
+    proc jclinitCollidableNeverCollideBehaviorFactory*() =
         discard CollidableNeverCollideBehaviorFactory.instanceC
 
 

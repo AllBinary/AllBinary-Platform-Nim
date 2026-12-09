@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/lcdui/Graphics as GraphicsModule
 export GraphicsModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/form/item/ABCustomImageItem as ABCustomImageItemModule
 export ABCustomImageItemModule
 import org/allbinary/graphics/color/BasicColor as BasicColorModule
@@ -53,8 +53,8 @@ type
         adjustedLevelY*: int32
 
 converter jAsUpdateMyFontInterface*(value: TechnologyRTSInterfaceImageItem): UpdateMyFontInterface = cast[UpdateMyFontInterface](value)
-proc newTechnologyRTSInterfaceImageItem*(label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): TechnologyRTSInterfaceImageItem
-proc initTechnologyRTSInterfaceImageItem*(this: TechnologyRTSInterfaceImageItem, label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface)
+proc newTechnologyRTSInterfaceImageItem*(label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): TechnologyRTSInterfaceImageItem
+proc initTechnologyRTSInterfaceImageItem*(this: TechnologyRTSInterfaceImageItem, label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface)
 method updateMeasurement*(this: TechnologyRTSInterfaceImageItem, graphics: Graphics)
 method getRtsInterface*(this: TechnologyRTSInterfaceImageItem): RTSInterface {.base, discardable.}
 method update*(this: TechnologyRTSInterfaceImageItem) {.base.}
@@ -89,13 +89,13 @@ proc initFieldsTechnologyRTSInterfaceImageItem(this: TechnologyRTSInterfaceImage
     this.adjustedLevelY = 0
     discard
 
-proc initTechnologyRTSInterfaceImageItem*(this: TechnologyRTSInterfaceImageItem, label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface) =
+proc initTechnologyRTSInterfaceImageItem*(this: TechnologyRTSInterfaceImageItem, label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface) =
         initABCustomImageItem(this, label, img, layout, altText, basicColor, 0)
         this.initFieldsTechnologyRTSInterfaceImageItem()
         this.rtsInterface = rtsInterface
         this.update()
 
-proc newTechnologyRTSInterfaceImageItem*(label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): TechnologyRTSInterfaceImageItem =
+proc newTechnologyRTSInterfaceImageItem*(label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): TechnologyRTSInterfaceImageItem =
     result = TechnologyRTSInterfaceImageItem()
     initTechnologyRTSInterfaceImageItem(result, label, img, layout, altText, basicColor, rtsInterface)
 
@@ -103,7 +103,7 @@ method updateMeasurement*(this: TechnologyRTSInterfaceImageItem, graphics: Graph
         let font: Font = graphics.getFont()
         let fontHeight: int32 = font.getHeight()
         var imageHeight: int32 = 0
-        let image: Image = this.getImage()
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getImage()
         if (not jSame(image, NullImage.NULL_IMAGEStatic)):
             imageHeight = image.getHeight()
         this.adjustedCostLabelY = -this.yOffset +% imageHeight -% (3 *% fontHeight)
@@ -131,5 +131,5 @@ method paintXY*(this: TechnologyRTSInterfaceImageItem, graphics: Graphics, x: in
         graphics.drawChars(this.levelString, 0, this.levelLength, x +% this.adjustedLevelX, y +% this.adjustedLevelY, 0)
 
 when declared(newTechnologyRTSInterfaceImageItemHook6):
-    newTechnologyRTSInterfaceImageItemHook6 = proc (label: string, img: Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): ABCustomImageItem = newTechnologyRTSInterfaceImageItem(label, img, layout, altText, basicColor, rtsInterface)
+    newTechnologyRTSInterfaceImageItemHook6 = proc (label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): ABCustomImageItem = newTechnologyRTSInterfaceImageItem(label, img, layout, altText, basicColor, rtsInterface)
 

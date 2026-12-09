@@ -41,10 +41,17 @@ method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionNam
 
 var LogUtil_LOG_SUCCESSValue: string
 var LogUtil_LOG_SUCCESSSet = false
+var LogUtil_LOG_SUCCESSFailed = false
 proc LOG_SUCCESSPrivate*(t: typedesc[LogUtil]): string =
     if not LogUtil_LOG_SUCCESSSet:
         LogUtil_LOG_SUCCESSSet = true
-        LogUtil_LOG_SUCCESSValue = "org.allbinary: "
+        try:
+            LogUtil_LOG_SUCCESSValue = "org.allbinary: "
+        except JException:
+            LogUtil_LOG_SUCCESSFailed = true
+            raise
+    elif LogUtil_LOG_SUCCESSFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogUtil")
     LogUtil_LOG_SUCCESSValue
 
 import org/allbinary/logic/TsUtil as TsUtilModule
@@ -58,10 +65,17 @@ export CommonStringsModule
 
 var LogUtil_instanceValue: LogUtil
 var LogUtil_instanceSet = false
+var LogUtil_instanceFailed = false
 proc instance*(t: typedesc[LogUtil]): LogUtil =
     if not LogUtil_instanceSet:
         LogUtil_instanceSet = true
-        LogUtil_instanceValue = newLogUtil()
+        try:
+            LogUtil_instanceValue = newLogUtil()
+        except JException:
+            LogUtil_instanceFailed = true
+            raise
+    elif LogUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogUtil")
     LogUtil_instanceValue
 
 
@@ -114,6 +128,11 @@ method put*(this: LogUtil, specialMessage: string, anyType: JObject, functionNam
 when defined(jStaticCheck):
     proc jStaticCheckLogUtil() {.used.} =
         discard LogUtil.getInstance()
+        discard LogUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitLogUtil*() =
         discard LogUtil.instance
 
 

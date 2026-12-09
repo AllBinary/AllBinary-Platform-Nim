@@ -31,18 +31,32 @@ method getInstance*(this: CategoryRequestHelperFactory, hashMap: HashMap, pageCo
 
 var CategoryRequestHelperFactory_CLASSNAMEValue: string
 var CategoryRequestHelperFactory_CLASSNAMESet = false
+var CategoryRequestHelperFactory_CLASSNAMEFailed = false
 proc CLASSNAME*(t: typedesc[CategoryRequestHelperFactory]): string =
     if not CategoryRequestHelperFactory_CLASSNAMESet:
         CategoryRequestHelperFactory_CLASSNAMESet = true
-        CategoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.CategoryRequestHelper"
+        try:
+            CategoryRequestHelperFactory_CLASSNAMEValue = "admin.taghelpers.CategoryRequestHelper"
+        except JException:
+            CategoryRequestHelperFactory_CLASSNAMEFailed = true
+            raise
+    elif CategoryRequestHelperFactory_CLASSNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CategoryRequestHelperFactory")
     CategoryRequestHelperFactory_CLASSNAMEValue
 
 var CategoryRequestHelperFactory_FACTORYNAMEValue: string
 var CategoryRequestHelperFactory_FACTORYNAMESet = false
+var CategoryRequestHelperFactory_FACTORYNAMEFailed = false
 proc FACTORYNAME*(t: typedesc[CategoryRequestHelperFactory]): string =
     if not CategoryRequestHelperFactory_FACTORYNAMESet:
         CategoryRequestHelperFactory_FACTORYNAMESet = true
-        CategoryRequestHelperFactory_FACTORYNAMEValue = "CategoryRequestHelperFactory"
+        try:
+            CategoryRequestHelperFactory_FACTORYNAMEValue = "CategoryRequestHelperFactory"
+        except JException:
+            CategoryRequestHelperFactory_FACTORYNAMEFailed = true
+            raise
+    elif CategoryRequestHelperFactory_FACTORYNAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class CategoryRequestHelperFactory")
     CategoryRequestHelperFactory_FACTORYNAMEValue
 
 import org/allbinary/logic/system/security/licensing/LicensingException as LicensingExceptionModule

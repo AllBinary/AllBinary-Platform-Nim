@@ -38,10 +38,17 @@ proc getInstance*(t: typedesc[BasicHudFactory]): BasicHudFactory {.discardable.}
 
 var BasicHudFactory_instanceValue: BasicHudFactory
 var BasicHudFactory_instanceSet = false
+var BasicHudFactory_instanceFailed = false
 proc instance*(t: typedesc[BasicHudFactory]): BasicHudFactory =
     if not BasicHudFactory_instanceSet:
         BasicHudFactory_instanceSet = true
-        BasicHudFactory_instanceValue = newBasicHudFactory()
+        try:
+            BasicHudFactory_instanceValue = newBasicHudFactory()
+        except JException:
+            BasicHudFactory_instanceFailed = true
+            raise
+    elif BasicHudFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicHudFactory")
     BasicHudFactory_instanceValue
 
 
@@ -73,6 +80,11 @@ proc newBasicHudFactory*(): BasicHudFactory =
 when defined(jStaticCheck):
     proc jStaticCheckBasicHudFactory() {.used.} =
         discard BasicHudFactory.getInstance()
+        discard BasicHudFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicHudFactory*() =
         discard BasicHudFactory.instance
 
 

@@ -33,10 +33,17 @@ method isSurfaceChanged*(this: RendererStateFactory): bool {.base, discardable.}
 
 var RendererStateFactory_instanceValue: RendererStateFactory
 var RendererStateFactory_instanceSet = false
+var RendererStateFactory_instanceFailed = false
 proc instance*(t: typedesc[RendererStateFactory]): RendererStateFactory =
     if not RendererStateFactory_instanceSet:
         RendererStateFactory_instanceSet = true
-        RendererStateFactory_instanceValue = newRendererStateFactory()
+        try:
+            RendererStateFactory_instanceValue = newRendererStateFactory()
+        except JException:
+            RendererStateFactory_instanceFailed = true
+            raise
+    elif RendererStateFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class RendererStateFactory")
     RendererStateFactory_instanceValue
 
 
@@ -71,6 +78,11 @@ method isSurfaceChanged*(this: RendererStateFactory): bool {.base, discardable.}
 when defined(jStaticCheck):
     proc jStaticCheckRendererStateFactory() {.used.} =
         discard RendererStateFactory.getInstance()
+        discard RendererStateFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitRendererStateFactory*() =
         discard RendererStateFactory.instance
 
 

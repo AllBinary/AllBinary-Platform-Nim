@@ -19,15 +19,15 @@
 import allbinary_java
 import java/lang/Integer as IntegerModule
 export IntegerModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/graphics/CellPosition as CellPositionModule
 export CellPositionModule
 
 type
     RaceTrackData* = ref object of JObject
-        tileSetImage*: Image
-        miniTileSetImage*: Image
+        tileSetImage*: JQ_javax_microedition_lcdui_ImageModule.Image
+        miniTileSetImage*: JQ_javax_microedition_lcdui_ImageModule.Image
         cellWidth*: int32
         cellHeight*: int32
         miniCellWidth*: int32
@@ -50,10 +50,10 @@ method setCellHeight*(this: RaceTrackData, cellHeight: int32) {.base.}
 method getCellHeight*(this: RaceTrackData): int32 {.base, discardable.}
 method getOverPassGeographicMapCellPositionArray*(this: RaceTrackData): JArray[CellPosition] {.base, discardable.}
 method setOverPassGeographicMapCellPositionArray*(this: RaceTrackData, overPassGeographicMapCellPositionArray: JArray[CellPosition]) {.base.}
-method getTileSetImage*(this: RaceTrackData): Image {.base, discardable.}
-method setTileSetImage*(this: RaceTrackData, tileSetImage: Image) {.base.}
-method getMiniTileSetImage*(this: RaceTrackData): Image {.base, discardable.}
-method setMiniTileSetImage*(this: RaceTrackData, miniTileSetImage: Image) {.base.}
+method getTileSetImage*(this: RaceTrackData): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method setTileSetImage*(this: RaceTrackData, tileSetImage: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
+method getMiniTileSetImage*(this: RaceTrackData): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method setMiniTileSetImage*(this: RaceTrackData, miniTileSetImage: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.}
 method getMiniCellWidth*(this: RaceTrackData): int32 {.base, discardable.}
 method setMiniCellWidth*(this: RaceTrackData, miniCellWidth: int32) {.base.}
 method getMiniCellHeight*(this: RaceTrackData): int32 {.base, discardable.}
@@ -126,16 +126,16 @@ method getOverPassGeographicMapCellPositionArray*(this: RaceTrackData): JArray[C
 method setOverPassGeographicMapCellPositionArray*(this: RaceTrackData, overPassGeographicMapCellPositionArray: JArray[CellPosition]) {.base.} =
         this.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
 
-method getTileSetImage*(this: RaceTrackData): Image {.base, discardable.} =
+method getTileSetImage*(this: RaceTrackData): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.tileSetImage
 
-method setTileSetImage*(this: RaceTrackData, tileSetImage: Image) {.base.} =
+method setTileSetImage*(this: RaceTrackData, tileSetImage: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         this.tileSetImage = tileSetImage
 
-method getMiniTileSetImage*(this: RaceTrackData): Image {.base, discardable.} =
+method getMiniTileSetImage*(this: RaceTrackData): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.miniTileSetImage
 
-method setMiniTileSetImage*(this: RaceTrackData, miniTileSetImage: Image) {.base.} =
+method setMiniTileSetImage*(this: RaceTrackData, miniTileSetImage: JQ_javax_microedition_lcdui_ImageModule.Image) {.base.} =
         this.miniTileSetImage = miniTileSetImage
 
 method getMiniCellWidth*(this: RaceTrackData): int32 {.base, discardable.} =

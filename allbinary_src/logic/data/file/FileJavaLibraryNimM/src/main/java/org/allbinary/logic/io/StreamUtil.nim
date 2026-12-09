@@ -44,10 +44,17 @@ export CommonStringsModule
 
 var StreamUtil_instanceValue: StreamUtil
 var StreamUtil_instanceSet = false
+var StreamUtil_instanceFailed = false
 proc instance*(t: typedesc[StreamUtil]): StreamUtil =
     if not StreamUtil_instanceSet:
         StreamUtil_instanceSet = true
-        StreamUtil_instanceValue = newStreamUtil()
+        try:
+            StreamUtil_instanceValue = newStreamUtil()
+        except JException:
+            StreamUtil_instanceFailed = true
+            raise
+    elif StreamUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class StreamUtil")
     StreamUtil_instanceValue
 
 
@@ -103,6 +110,11 @@ method close*(this: StreamUtil, closeable: Closeable): bool {.base, discardable.
 when defined(jStaticCheck):
     proc jStaticCheckStreamUtil() {.used.} =
         discard StreamUtil.getInstance()
+        discard StreamUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitStreamUtil*() =
         discard StreamUtil.instance
 
 

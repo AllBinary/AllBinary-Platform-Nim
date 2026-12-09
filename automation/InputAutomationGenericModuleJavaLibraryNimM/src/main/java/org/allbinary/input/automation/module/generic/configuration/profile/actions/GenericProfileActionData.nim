@@ -26,10 +26,17 @@ proc initGenericProfileActionData*(this: GenericProfileActionData)
 
 var GenericProfileActionData_NAMEValue: string
 var GenericProfileActionData_NAMESet = false
+var GenericProfileActionData_NAMEFailed = false
 proc NAME*(t: typedesc[GenericProfileActionData]): string =
     if not GenericProfileActionData_NAMESet:
         GenericProfileActionData_NAMESet = true
-        GenericProfileActionData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_NAME"
+        try:
+            GenericProfileActionData_NAMEValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_NAME"
+        except JException:
+            GenericProfileActionData_NAMEFailed = true
+            raise
+    elif GenericProfileActionData_NAMEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionData")
     GenericProfileActionData_NAMEValue
 proc `NAME=`*(t: typedesc[GenericProfileActionData], value: string) =
     GenericProfileActionData_NAMESet = true
@@ -37,10 +44,17 @@ proc `NAME=`*(t: typedesc[GenericProfileActionData], value: string) =
 
 var GenericProfileActionData_SCRIPTValue: string
 var GenericProfileActionData_SCRIPTSet = false
+var GenericProfileActionData_SCRIPTFailed = false
 proc SCRIPT*(t: typedesc[GenericProfileActionData]): string =
     if not GenericProfileActionData_SCRIPTSet:
         GenericProfileActionData_SCRIPTSet = true
-        GenericProfileActionData_SCRIPTValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT"
+        try:
+            GenericProfileActionData_SCRIPTValue = "GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT"
+        except JException:
+            GenericProfileActionData_SCRIPTFailed = true
+            raise
+    elif GenericProfileActionData_SCRIPTFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GenericProfileActionData")
     GenericProfileActionData_SCRIPTValue
 proc `SCRIPT=`*(t: typedesc[GenericProfileActionData], value: string) =
     GenericProfileActionData_SCRIPTSet = true

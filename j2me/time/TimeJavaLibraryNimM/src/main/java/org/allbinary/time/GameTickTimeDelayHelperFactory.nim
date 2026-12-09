@@ -30,10 +30,17 @@ proc getInstance*(t: typedesc[GameTickTimeDelayHelperFactory]): GameTickTimeDela
 
 var GameTickTimeDelayHelperFactory_instanceValue: GameTickTimeDelayHelper
 var GameTickTimeDelayHelperFactory_instanceSet = false
+var GameTickTimeDelayHelperFactory_instanceFailed = false
 proc instance*(t: typedesc[GameTickTimeDelayHelperFactory]): GameTickTimeDelayHelper =
     if not GameTickTimeDelayHelperFactory_instanceSet:
         GameTickTimeDelayHelperFactory_instanceSet = true
-        GameTickTimeDelayHelperFactory_instanceValue = newGameTickTimeDelayHelper(-1)
+        try:
+            GameTickTimeDelayHelperFactory_instanceValue = newGameTickTimeDelayHelper(-1)
+        except JException:
+            GameTickTimeDelayHelperFactory_instanceFailed = true
+            raise
+    elif GameTickTimeDelayHelperFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GameTickTimeDelayHelperFactory")
     GameTickTimeDelayHelperFactory_instanceValue
 
 
@@ -51,6 +58,11 @@ proc newGameTickTimeDelayHelperFactory*(): GameTickTimeDelayHelperFactory =
 when defined(jStaticCheck):
     proc jStaticCheckGameTickTimeDelayHelperFactory() {.used.} =
         discard GameTickTimeDelayHelperFactory.getInstance()
+        discard GameTickTimeDelayHelperFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitGameTickTimeDelayHelperFactory*() =
         discard GameTickTimeDelayHelperFactory.instance
 
 

@@ -30,10 +30,17 @@ proc initLogDbInitInfo*(this: LogDbInitInfo, read: bool)
 
 var LogDbInitInfo_INITFILEValue: string
 var LogDbInitInfo_INITFILESet = false
+var LogDbInitInfo_INITFILEFailed = false
 proc INITFILE*(t: typedesc[LogDbInitInfo]): string =
     if not LogDbInitInfo_INITFILESet:
         LogDbInitInfo_INITFILESet = true
-        LogDbInitInfo_INITFILEValue = "logdbinitdata.dat"
+        try:
+            LogDbInitInfo_INITFILEValue = "logdbinitdata.dat"
+        except JException:
+            LogDbInitInfo_INITFILEFailed = true
+            raise
+    elif LogDbInitInfo_INITFILEFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class LogDbInitInfo")
     LogDbInitInfo_INITFILEValue
 
 

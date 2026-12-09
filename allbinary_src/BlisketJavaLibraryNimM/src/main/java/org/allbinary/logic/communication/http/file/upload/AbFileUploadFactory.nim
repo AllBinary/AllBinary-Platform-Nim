@@ -57,10 +57,17 @@ export AbFileItemModule
 
 var AbFileUploadFactory_instanceValue: AbFileUploadFactory
 var AbFileUploadFactory_instanceSet = false
+var AbFileUploadFactory_instanceFailed = false
 proc instance*(t: typedesc[AbFileUploadFactory]): AbFileUploadFactory =
     if not AbFileUploadFactory_instanceSet:
         AbFileUploadFactory_instanceSet = true
-        AbFileUploadFactory_instanceValue = newAbFileUploadFactory()
+        try:
+            AbFileUploadFactory_instanceValue = newAbFileUploadFactory()
+        except JException:
+            AbFileUploadFactory_instanceFailed = true
+            raise
+    elif AbFileUploadFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AbFileUploadFactory")
     AbFileUploadFactory_instanceValue
 
 
@@ -112,6 +119,11 @@ method getFileItemList*(this: AbFileUploadFactory, httpServletRequest: HttpServl
 when defined(jStaticCheck):
     proc jStaticCheckAbFileUploadFactory() {.used.} =
         discard AbFileUploadFactory.getInstance()
+        discard AbFileUploadFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitAbFileUploadFactory*() =
         discard AbFileUploadFactory.instance
 
 

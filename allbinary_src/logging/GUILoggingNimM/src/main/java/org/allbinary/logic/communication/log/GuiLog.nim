@@ -47,10 +47,17 @@ export PreLogUtilModule
 
 var GuiLog_instanceValue: GuiLog
 var GuiLog_instanceSet = false
+var GuiLog_instanceFailed = false
 proc instance*(t: typedesc[GuiLog]): GuiLog =
     if not GuiLog_instanceSet:
         GuiLog_instanceSet = true
-        GuiLog_instanceValue = newGuiLog()
+        try:
+            GuiLog_instanceValue = newGuiLog()
+        except JException:
+            GuiLog_instanceFailed = true
+            raise
+    elif GuiLog_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class GuiLog")
     GuiLog_instanceValue
 
 
@@ -120,6 +127,11 @@ method put*(this: GuiLog, specialMessage: string, className: string, functionNam
 when defined(jStaticCheck):
     proc jStaticCheckGuiLog() {.used.} =
         discard GuiLog.getInstance()
+        discard GuiLog.instance
+
+
+when defined(jClinits):
+    proc jclinitGuiLog*() =
         discard GuiLog.instance
 
 

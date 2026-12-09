@@ -21,8 +21,8 @@ import java/lang/Float as FloatModule
 export FloatModule
 import android/graphics/Matrix as MatrixModule
 export MatrixModule
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/image/ImageCache as ImageCacheModule
 export ImageCacheModule
 import org/allbinary/logic/communication/log/LogUtil as LogUtilModule
@@ -45,11 +45,11 @@ type
 proc newImageScaleUtil*(): ImageScaleUtil
 proc initImageScaleUtil*(this: ImageScaleUtil)
 proc getInstance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil {.discardable.}
-method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.}
-method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.}
-method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleX: float32, scaleY: float32, cached: bool): Image {.base, discardable.}
-method getScaledImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleX: float32, scaleY: float32, width: int32, height: int32, cached: bool): Image {.base, discardable.}
-method scale*(this: ImageScaleUtil, image: Image, matrix: Matrix, scaleX: float32, scaleY: float32) {.base.}
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleX: float32, scaleY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method getScaledImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleX: float32, scaleY: float32, width: int32, height: int32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
+method scale*(this: ImageScaleUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, matrix: Matrix, scaleX: float32, scaleY: float32) {.base.}
 
 import android/graphics/Bitmap as BitmapModule
 export BitmapModule
@@ -66,10 +66,17 @@ export AndroidImageInterfaceModule
 
 var ImageScaleUtil_instanceValue: ImageScaleUtil
 var ImageScaleUtil_instanceSet = false
+var ImageScaleUtil_instanceFailed = false
 proc instance*(t: typedesc[ImageScaleUtil]): ImageScaleUtil =
     if not ImageScaleUtil_instanceSet:
         ImageScaleUtil_instanceSet = true
-        ImageScaleUtil_instanceValue = newImageScaleUtil()
+        try:
+            ImageScaleUtil_instanceValue = newImageScaleUtil()
+        except JException:
+            ImageScaleUtil_instanceFailed = true
+            raise
+    elif ImageScaleUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class ImageScaleUtil")
     ImageScaleUtil_instanceValue
 
 
@@ -95,15 +102,15 @@ proc newImageScaleUtil*(): ImageScaleUtil =
     result = ImageScaleUtil()
     initImageScaleUtil(result)
 
-method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): Image {.base, discardable.} =
+method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         return this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
 
-method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): Image {.base, discardable.} =
+method createImage3*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool, mutable: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         var scaleX: float32 = scaleNominatorX / scaleDenominatorX
         var scaleY: float32 = scaleNominatorY / scaleDenominatorY
         return this.createImage(imageCache, originalImage, scaleX, scaleY, cached)
 
-method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleX: float32, scaleY: float32, cached: bool): Image {.base, discardable.} =
+method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleX: float32, scaleY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let originalAndroidImage: AndroidImageInterface = AndroidImageInterface(JObject(originalImage))
         let originalBitmap: Bitmap = originalAndroidImage.getBitmap()
         let width: int32 = jToInt32(float64((float32(float32(originalBitmap.getWidth())) * scaleX)))
@@ -118,17 +125,17 @@ method createImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage:
             if scaleX2 == scaleX and scaleY2 == scaleY:
                 alreadyAvailable = true
         if alreadyAvailable:
-            return Image(JObject(this.scaledImageBasicArrayList.get(index)))
+            return JQ_javax_microedition_lcdui_ImageModule.Image(JObject(this.scaledImageBasicArrayList.get(index)))
         else:
-            let scaledImage: Image = this.getScaledImage(imageCache, originalImage, scaleX, scaleY, width, height, cached)
+            let scaledImage: JQ_javax_microedition_lcdui_ImageModule.Image = this.getScaledImage(imageCache, originalImage, scaleX, scaleY, width, height, cached)
             this.imageBasicArrayList.add(originalImage)
             this.scaledImageBasicArrayList.add(scaledImage)
             this.scaleXBasicArrayList.add(scaleX)
             this.scaleYBasicArrayList.add(scaleY)
             return scaledImage
 
-method getScaledImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: Image, scaleX: float32, scaleY: float32, width: int32, height: int32, cached: bool): Image {.base, discardable.} =
-        var image: Image = NullImage.NULL_IMAGEStatic
+method getScaledImage*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleX: float32, scaleY: float32, width: int32, height: int32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+        var image: JQ_javax_microedition_lcdui_ImageModule.Image = NullImage.NULL_IMAGEStatic
         if cached:
             image = imageCache.get(jClassName(this), width, height)
             discard
@@ -142,7 +149,7 @@ method getScaledImage*(this: ImageScaleUtil, imageCache: ImageCache, originalIma
         else:
             raise newJException("Exception", "Not Mutable")
 
-method scale*(this: ImageScaleUtil, image: Image, matrix: Matrix, scaleX: float32, scaleY: float32) {.base.} =
+method scale*(this: ImageScaleUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, matrix: Matrix, scaleX: float32, scaleY: float32) {.base.} =
         matrix.setScale(scaleX, scaleY)
         let canvas: Canvas = (AndroidImageInterface(JObject(image))).getCanvas()
         canvas.concat(matrix)
@@ -150,6 +157,11 @@ method scale*(this: ImageScaleUtil, image: Image, matrix: Matrix, scaleX: float3
 when defined(jStaticCheck):
     proc jStaticCheckImageScaleUtil() {.used.} =
         discard ImageScaleUtil.getInstance()
+        discard ImageScaleUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitImageScaleUtil*() =
         discard ImageScaleUtil.instance
 
 

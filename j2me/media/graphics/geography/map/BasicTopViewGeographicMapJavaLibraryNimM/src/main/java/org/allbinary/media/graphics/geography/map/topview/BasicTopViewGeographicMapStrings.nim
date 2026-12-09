@@ -35,10 +35,17 @@ proc getInstance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGe
 
 var BasicTopViewGeographicMapStrings_instanceValue: BasicTopViewGeographicMapStrings
 var BasicTopViewGeographicMapStrings_instanceSet = false
+var BasicTopViewGeographicMapStrings_instanceFailed = false
 proc instance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGeographicMapStrings =
     if not BasicTopViewGeographicMapStrings_instanceSet:
         BasicTopViewGeographicMapStrings_instanceSet = true
-        BasicTopViewGeographicMapStrings_instanceValue = newBasicTopViewGeographicMapStrings()
+        try:
+            BasicTopViewGeographicMapStrings_instanceValue = newBasicTopViewGeographicMapStrings()
+        except JException:
+            BasicTopViewGeographicMapStrings_instanceFailed = true
+            raise
+    elif BasicTopViewGeographicMapStrings_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class BasicTopViewGeographicMapStrings")
     BasicTopViewGeographicMapStrings_instanceValue
 
 
@@ -67,6 +74,11 @@ proc getInstance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGe
 when defined(jStaticCheck):
     proc jStaticCheckBasicTopViewGeographicMapStrings() {.used.} =
         discard BasicTopViewGeographicMapStrings.getInstance()
+        discard BasicTopViewGeographicMapStrings.instance
+
+
+when defined(jClinits):
+    proc jclinitBasicTopViewGeographicMapStrings*() =
         discard BasicTopViewGeographicMapStrings.instance
 
 

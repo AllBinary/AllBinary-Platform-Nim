@@ -19,8 +19,8 @@
 import allbinary_java
 import javax/microedition/khronos/opengles/GL10 as GL10Module
 export GL10Module
-import javax/microedition/lcdui/Image as ImageModule
-export ImageModule
+import javax/microedition/lcdui/Image as JQ_javax_microedition_lcdui_ImageModule
+export JQ_javax_microedition_lcdui_ImageModule
 import org/allbinary/string/CommonStrings as CommonStringsModule
 export CommonStringsModule
 
@@ -29,15 +29,22 @@ type
         commonStrings*: CommonStrings
 
 proc newPlatformTextureBaseFactory*(): PlatformTextureBaseFactory
-method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: Image, border: int32, flip: bool) {.base.}
+method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, border: int32, flip: bool) {.base.}
 
 
 var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue: PlatformTextureBaseFactory
 var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYSet = false
+var PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYFailed = false
 proc NULL_PLATFORM_TEXTURE_BASE_FACTORY*(t: typedesc[PlatformTextureBaseFactory]): PlatformTextureBaseFactory =
     if not PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYSet:
         PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYSet = true
-        PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue = newPlatformTextureBaseFactory()
+        try:
+            PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue = newPlatformTextureBaseFactory()
+        except JException:
+            PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYFailed = true
+            raise
+    elif PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PlatformTextureBaseFactory")
     PlatformTextureBaseFactory_NULL_PLATFORM_TEXTURE_BASE_FACTORYValue
 
 
@@ -53,11 +60,16 @@ proc newPlatformTextureBaseFactory*(): PlatformTextureBaseFactory =
     result = PlatformTextureBaseFactory()
     initPlatformTextureBaseFactory(result)
 
-method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: Image, border: int32, flip: bool) {.base.} =
+method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, border: int32, flip: bool) {.base.} =
         discard
 
 when defined(jStaticCheck):
     proc jStaticCheckPlatformTextureBaseFactory() {.used.} =
+        discard PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY
+
+
+when defined(jClinits):
+    proc jclinitPlatformTextureBaseFactory*() =
         discard PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY
 
 

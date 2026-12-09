@@ -67,10 +67,17 @@ export SmallIntegerSingletonFactoryModule
 
 var AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERValue: JObject
 var AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERSet = false
+var AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERFailed = false
 proc NULL_ALLBINARY_LAYER_MANAGER*(t: typedesc[AllBinaryGameLayerManager]): JObject =
     if not AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERSet:
         AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERSet = true
-        AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERValue = NullUtil.getInstance().NULL_OBJECT
+        try:
+            AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERValue = NullUtil.getInstance().NULL_OBJECT
+        except JException:
+            AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERFailed = true
+            raise
+    elif AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryGameLayerManager")
     AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERValue
 proc `NULL_ALLBINARY_LAYER_MANAGER=`*(t: typedesc[AllBinaryGameLayerManager], value: JObject) =
     AllBinaryGameLayerManager_NULL_ALLBINARY_LAYER_MANAGERSet = true
@@ -78,10 +85,17 @@ proc `NULL_ALLBINARY_LAYER_MANAGER=`*(t: typedesc[AllBinaryGameLayerManager], va
 
 var AllBinaryGameLayerManager_IDValue: int32
 var AllBinaryGameLayerManager_IDSet = false
+var AllBinaryGameLayerManager_IDFailed = false
 proc ID*(t: typedesc[AllBinaryGameLayerManager]): int32 =
     if not AllBinaryGameLayerManager_IDSet:
         AllBinaryGameLayerManager_IDSet = true
-        AllBinaryGameLayerManager_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(22)
+        try:
+            AllBinaryGameLayerManager_IDValue = SmallIntegerSingletonFactory.getInstance().getAt(22)
+        except JException:
+            AllBinaryGameLayerManager_IDFailed = true
+            raise
+    elif AllBinaryGameLayerManager_IDFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AllBinaryGameLayerManager")
     AllBinaryGameLayerManager_IDValue
 
 
@@ -157,6 +171,12 @@ method getPlayerGameInputCompositeInterface*(this: AllBinaryGameLayerManager): P
 when defined(jStaticCheck):
     proc jStaticCheckAllBinaryGameLayerManager() {.used.} =
         discard AllBinaryGameLayerManager.getNullInstance()
+        discard AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
+        discard AllBinaryGameLayerManager.ID
+
+
+when defined(jClinits):
+    proc jclinitAllBinaryGameLayerManager*() =
         discard AllBinaryGameLayerManager.NULL_ALLBINARY_LAYER_MANAGER
         discard AllBinaryGameLayerManager.ID
 

@@ -45,10 +45,17 @@ method buildPathFindingNodes*(this: PathFindingInfoFactory, geographicMapInterfa
 
 var PathFindingInfoFactory_MAXValue: int32
 var PathFindingInfoFactory_MAXSet = false
+var PathFindingInfoFactory_MAXFailed = false
 proc MAX*(t: typedesc[PathFindingInfoFactory]): int32 =
     if not PathFindingInfoFactory_MAXSet:
         PathFindingInfoFactory_MAXSet = true
-        PathFindingInfoFactory_MAXValue = 32768
+        try:
+            PathFindingInfoFactory_MAXValue = 32768
+        except JException:
+            PathFindingInfoFactory_MAXFailed = true
+            raise
+    elif PathFindingInfoFactory_MAXFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingInfoFactory")
     PathFindingInfoFactory_MAXValue
 proc `MAX=`*(t: typedesc[PathFindingInfoFactory], value: int32) =
     PathFindingInfoFactory_MAXSet = true
@@ -67,10 +74,17 @@ export BasicArrayListSModule
 
 var PathFindingInfoFactory_instanceValue: PathFindingInfoFactory
 var PathFindingInfoFactory_instanceSet = false
+var PathFindingInfoFactory_instanceFailed = false
 proc instance*(t: typedesc[PathFindingInfoFactory]): PathFindingInfoFactory =
     if not PathFindingInfoFactory_instanceSet:
         PathFindingInfoFactory_instanceSet = true
-        PathFindingInfoFactory_instanceValue = newPathFindingInfoFactory()
+        try:
+            PathFindingInfoFactory_instanceValue = newPathFindingInfoFactory()
+        except JException:
+            PathFindingInfoFactory_instanceFailed = true
+            raise
+    elif PathFindingInfoFactory_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class PathFindingInfoFactory")
     PathFindingInfoFactory_instanceValue
 
 
@@ -130,6 +144,11 @@ when defined(jStaticCheck):
     proc jStaticCheckPathFindingInfoFactory() {.used.} =
         discard PathFindingInfoFactory.getInstance()
         PathFindingInfoFactory.initMax(default(int32))
+        discard PathFindingInfoFactory.instance
+
+
+when defined(jClinits):
+    proc jclinitPathFindingInfoFactory*() =
         discard PathFindingInfoFactory.instance
 
 

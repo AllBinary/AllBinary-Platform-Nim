@@ -21,10 +21,17 @@ method max*(this: MathUtil, value: int32, value2: int32): int32 {.base, discarda
 
 var MathUtil_instanceValue: MathUtil
 var MathUtil_instanceSet = false
+var MathUtil_instanceFailed = false
 proc instance*(t: typedesc[MathUtil]): MathUtil =
     if not MathUtil_instanceSet:
         MathUtil_instanceSet = true
-        MathUtil_instanceValue = newMathUtil()
+        try:
+            MathUtil_instanceValue = newMathUtil()
+        except JException:
+            MathUtil_instanceFailed = true
+            raise
+    elif MathUtil_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class MathUtil")
     MathUtil_instanceValue
 
 
@@ -90,6 +97,11 @@ method max*(this: MathUtil, value: int32, value2: int32): int32 {.base, discarda
 when defined(jStaticCheck):
     proc jStaticCheckMathUtil() {.used.} =
         discard MathUtil.getInstance()
+        discard MathUtil.instance
+
+
+when defined(jClinits):
+    proc jclinitMathUtil*() =
         discard MathUtil.instance
 
 

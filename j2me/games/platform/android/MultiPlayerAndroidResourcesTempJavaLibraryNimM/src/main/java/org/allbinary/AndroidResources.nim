@@ -20,10 +20,17 @@ proc getInstance*(t: typedesc[AndroidResources]): AndroidResources {.discardable
 
 var AndroidResources_instanceValue: AndroidResources
 var AndroidResources_instanceSet = false
+var AndroidResources_instanceFailed = false
 proc instance*(t: typedesc[AndroidResources]): AndroidResources =
     if not AndroidResources_instanceSet:
         AndroidResources_instanceSet = true
-        AndroidResources_instanceValue = newAndroidResources()
+        try:
+            AndroidResources_instanceValue = newAndroidResources()
+        except JException:
+            AndroidResources_instanceFailed = true
+            raise
+    elif AndroidResources_instanceFailed:
+        raise newJException("NoClassDefFoundError", "Could not initialize class AndroidResources")
     AndroidResources_instanceValue
 
 
@@ -49,6 +56,11 @@ proc getInstance*(t: typedesc[AndroidResources]): AndroidResources {.discardable
 when defined(jStaticCheck):
     proc jStaticCheckAndroidResources() {.used.} =
         discard AndroidResources.getInstance()
+        discard AndroidResources.instance
+
+
+when defined(jClinits):
+    proc jclinitAndroidResources*() =
         discard AndroidResources.instance
 
 
