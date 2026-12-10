@@ -205,6 +205,16 @@
 
         </dependency>
 
+        <!-- Nim c6 12-10: BasePreloaderFile's AbFilePath calls AbPathData.getNameFromPath, which only LogJ2SE's AbPathData
+             has (a superset of LogJ2ME's, c4 NimPomDependencyAfter precedent); last, so it wins the last-wins unpack -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

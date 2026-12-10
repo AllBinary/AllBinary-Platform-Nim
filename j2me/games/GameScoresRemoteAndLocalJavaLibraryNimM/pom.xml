@@ -36,6 +36,68 @@
 
 
     <dependencies>
+        <!-- Nim c6 12-10: GameConfiguration's optional dependencies (its Features imports NoSystem's OperatingSystemFactory);
+             optional dependencies are not transitive and the linked check program needs them. First, so they only fill
+             in files. -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoSystemJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ApplicationStatisticsJ2MELibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Nim c5 12-09 (LLM tools nim.NimPomOptionalProviderClosure): GameConfigurationJ2MEJavaLibraryNim (in this module's dependency closure) imports a module only its optional TempJavaLibraryNim provides; optional dependencies are not transitive and the Nim program links every dependency file -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Nim c5 12-09 (LLM tools nim.NimPomOptionalProviderClosure): AllBinaryJ2MELibraryNim (in this module's dependency closure) imports a module only its optional TouchJ2MENoneJavaLibraryNim provides; optional dependencies are not transitive and the Nim program links every dependency file -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Nim c5 12-09 (LLM tools nim.NimPomOptionalProviderClosure): LoggingJ2MEAllNim (in this module's dependency closure) imports a module only its optional TempBaseJavaLibraryNim provides; optional dependencies are not transitive and the Nim program links every dependency file -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempBaseJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
@@ -229,6 +291,17 @@
         </dependency>
         -->
 
+        <!-- Nim c6 12-10: GameConfigurationJ2ME's KeyValuePersistance calls TsUtil.getRecord, which only J2MEOnly's TsUtil has
+             (TempBase's, added first by the c6 provider closure, lacks it); optional dependencies are not transitive and
+             the unpack is last-wins, so it comes last (XmlRpc c5 precedent) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

@@ -44,6 +44,9 @@ var ColorCacheFactory_cacheInterfaceValue: AutomaticCacheInterface
 var ColorCacheFactory_cacheInterfaceSet = false
 var ColorCacheFactory_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface =
+    when defined(jClinits):
+        if jStaticBlockFailed("ColorCacheFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class ColorCacheFactory")
     if not ColorCacheFactory_cacheInterfaceSet:
         ColorCacheFactory_cacheInterfaceSet = true
         try:

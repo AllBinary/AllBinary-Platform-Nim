@@ -213,6 +213,18 @@
             <!-- AllBinary Platform Version End -->
 
         </dependency>
+        <!-- Nim c3: AnimationLibraryNim's Animation imports javax/microedition/khronos/opengles/GL, which its optional
+             OpenGLNoneJavaLibraryNim has (an optional dependency of a dependency is not transitive; the Nim program links
+             every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
 
     </dependencies>
 

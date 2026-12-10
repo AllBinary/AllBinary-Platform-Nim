@@ -53,12 +53,6 @@
         </dependency>
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>J2MEOnlyJavaLibraryNim</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.allbinary</groupId>
             <artifactId>LogJ2MEJavaLibraryNim</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
@@ -102,6 +96,13 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>TempBaseJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- Nim c4 12-09 (LLM tools nim.NimPomDependencyAfter): J2MEOnlyJavaLibraryNim after TempBaseJavaLibraryNim so its superset modules win the last-wins unpack (C3 order) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryNim</artifactId>
             <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>

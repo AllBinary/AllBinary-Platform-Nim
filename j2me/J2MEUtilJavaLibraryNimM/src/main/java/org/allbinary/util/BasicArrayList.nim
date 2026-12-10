@@ -292,3 +292,6 @@ method toString*(this: BasicArrayList): string {.discardable.} =
                 stringBuffer.append(COMMA_SEP)
         return stringBuffer.toString()
 
+# The subclass module that sets the newBasicArrayListSHook procs (Nim c2)
+import org/allbinary/util/BasicArrayListS as JHook_BasicArrayListSModule
+

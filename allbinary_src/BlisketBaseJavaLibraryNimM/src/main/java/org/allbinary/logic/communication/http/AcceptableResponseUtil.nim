@@ -42,6 +42,9 @@ var AcceptableResponseUtil_instanceValue: AcceptableResponseUtil
 var AcceptableResponseUtil_instanceSet = false
 var AcceptableResponseUtil_instanceFailed = false
 proc instance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil =
+    when defined(jClinits):
+        if jStaticBlockFailed("AcceptableResponseUtil"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class AcceptableResponseUtil")
     if not AcceptableResponseUtil_instanceSet:
         AcceptableResponseUtil_instanceSet = true
         try:

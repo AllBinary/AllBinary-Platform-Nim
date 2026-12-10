@@ -43,6 +43,9 @@ var ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEValue: string
 var ShippingMethodsFactory_SHIPPINGMETHODSFILENAMESet = false
 var ShippingMethodsFactory_SHIPPINGMETHODSFILENAMEFailed = false
 proc SHIPPINGMETHODSFILENAME*(t: typedesc[ShippingMethodsFactory]): string =
+    when defined(jClinits):
+        if jStaticBlockFailed("ShippingMethodsFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodsFactory")
     if not ShippingMethodsFactory_SHIPPINGMETHODSFILENAMESet:
         ShippingMethodsFactory_SHIPPINGMETHODSFILENAMESet = true
         try:
@@ -97,6 +100,9 @@ var ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGValue: string
 var ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet = false
 var ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGFailed = false
 proc SHIPPINGMETHODSFILEPATHSTRING*(t: typedesc[ShippingMethodsFactory]): string =
+    when defined(jClinits):
+        if jStaticBlockFailed("ShippingMethodsFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class ShippingMethodsFactory")
     if not ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet:
         ShippingMethodsFactory_SHIPPINGMETHODSFILEPATHSTRINGSet = true
         try:

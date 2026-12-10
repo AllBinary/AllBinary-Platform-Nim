@@ -338,14 +338,6 @@
             <optional>true</optional>
         </dependency>
         <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>LogJ2SEJavaLibraryNim</artifactId>
-            <!-- AllBinary Platform Version Start -->
-            <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
-            <optional>true</optional>
-        </dependency>
-        <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>3.8.1</version>
@@ -362,6 +354,15 @@
             <groupId>org.allbinary</groupId>
             <artifactId>LogJ2MEJavaLibraryNim</artifactId>
             <version>${project.version}</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- Nim c4 12-09 (LLM tools nim.NimPomDependencyAfter): LogJ2SEJavaLibraryNim after LogJ2MEJavaLibraryNim so its superset modules win the last-wins unpack (C3 order) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
 

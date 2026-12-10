@@ -44,6 +44,9 @@ var BufferedImagePoolSingleton_poolInterfaceValue: PoolInterface
 var BufferedImagePoolSingleton_poolInterfaceSet = false
 var BufferedImagePoolSingleton_poolInterfaceFailed = false
 proc poolInterface*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface =
+    when defined(jClinits):
+        if jStaticBlockFailed("BufferedImagePoolSingleton"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class BufferedImagePoolSingleton")
     if not BufferedImagePoolSingleton_poolInterfaceSet:
         BufferedImagePoolSingleton_poolInterfaceSet = true
         try:

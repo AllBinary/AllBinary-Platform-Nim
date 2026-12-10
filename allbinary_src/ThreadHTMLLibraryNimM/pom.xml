@@ -33,6 +33,25 @@
 
 
   <dependencies>
+        <!-- Nim c6 12-10: LoggingJ2MEAll's LogUtil imports LogFormatUtil, which only a Log implementation (optional there,
+             not transitive) has; the linked check program needs one. LogJ2ME, like the ThreadJ2ME sibling. First, so it
+             only fills in files. LogUtil also imports org/allbinary/TsUtil: TempBase, as ThreadJ2ME has. -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempBaseJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2MEJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>

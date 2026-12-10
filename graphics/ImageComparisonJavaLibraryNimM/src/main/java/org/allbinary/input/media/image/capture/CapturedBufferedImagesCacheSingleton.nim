@@ -45,6 +45,9 @@ var CapturedBufferedImagesCacheSingleton_cacheInterfaceValue: AutomaticCacheInte
 var CapturedBufferedImagesCacheSingleton_cacheInterfaceSet = false
 var CapturedBufferedImagesCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[CapturedBufferedImagesCacheSingleton]): AutomaticCacheInterface =
+    when defined(jClinits):
+        if jStaticBlockFailed("CapturedBufferedImagesCacheSingleton"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class CapturedBufferedImagesCacheSingleton")
     if not CapturedBufferedImagesCacheSingleton_cacheInterfaceSet:
         CapturedBufferedImagesCacheSingleton_cacheInterfaceSet = true
         try:

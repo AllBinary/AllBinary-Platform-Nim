@@ -43,6 +43,9 @@ var ImageComparisonResultCacheSingleton_cacheInterfaceValue: CacheInterface
 var ImageComparisonResultCacheSingleton_cacheInterfaceSet = false
 var ImageComparisonResultCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ImageComparisonResultCacheSingleton]): CacheInterface =
+    when defined(jClinits):
+        if jStaticBlockFailed("ImageComparisonResultCacheSingleton"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class ImageComparisonResultCacheSingleton")
     if not ImageComparisonResultCacheSingleton_cacheInterfaceSet:
         ImageComparisonResultCacheSingleton_cacheInterfaceSet = true
         try:

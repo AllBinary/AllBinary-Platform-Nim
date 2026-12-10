@@ -53,6 +53,9 @@ var PixelDeltaFactory_cacheInterfaceValue: AutomaticCacheInterface
 var PixelDeltaFactory_cacheInterfaceSet = false
 var PixelDeltaFactory_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[PixelDeltaFactory]): AutomaticCacheInterface =
+    when defined(jClinits):
+        if jStaticBlockFailed("PixelDeltaFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class PixelDeltaFactory")
     if not PixelDeltaFactory_cacheInterfaceSet:
         PixelDeltaFactory_cacheInterfaceSet = true
         try:

@@ -41,6 +41,9 @@ var BasicPaymentTypeUtil_instanceValue: BasicPaymentTypeUtil
 var BasicPaymentTypeUtil_instanceSet = false
 var BasicPaymentTypeUtil_instanceFailed = false
 proc instance*(t: typedesc[BasicPaymentTypeUtil]): BasicPaymentTypeUtil =
+    when defined(jClinits):
+        if jStaticBlockFailed("BasicPaymentTypeUtil"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class BasicPaymentTypeUtil")
     if not BasicPaymentTypeUtil_instanceSet:
         BasicPaymentTypeUtil_instanceSet = true
         try:

@@ -244,6 +244,17 @@
             <!-- AllBinary Platform Version End -->
 
         </dependency>
+        <!-- Nim c4: AnimationLibraryNim's Animation imports javax/microedition/khronos/opengles/GL, which its optional
+             OpenGLNoneJavaLibraryNim has (same as the c3 AnimationResource fix) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
 
     </dependencies>
 

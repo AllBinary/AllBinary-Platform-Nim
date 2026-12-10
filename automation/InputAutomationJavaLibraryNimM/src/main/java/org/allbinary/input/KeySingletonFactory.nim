@@ -45,6 +45,9 @@ var KeySingletonFactory_keyStringHashtableValue: ABHashtable
 var KeySingletonFactory_keyStringHashtableSet = false
 var KeySingletonFactory_keyStringHashtableFailed = false
 proc keyStringHashtable*(t: typedesc[KeySingletonFactory]): ABHashtable =
+    when defined(jClinits):
+        if jStaticBlockFailed("KeySingletonFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class KeySingletonFactory")
     if not KeySingletonFactory_keyStringHashtableSet:
         KeySingletonFactory_keyStringHashtableSet = true
         try:
@@ -63,6 +66,9 @@ var KeySingletonFactory_keyArrayValue: JArray[int32]
 var KeySingletonFactory_keyArraySet = false
 var KeySingletonFactory_keyArrayFailed = false
 proc keyArray*(t: typedesc[KeySingletonFactory]): JArray[int32] =
+    when defined(jClinits):
+        if jStaticBlockFailed("KeySingletonFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class KeySingletonFactory")
     if not KeySingletonFactory_keyArraySet:
         KeySingletonFactory_keyArraySet = true
         try:

@@ -43,6 +43,9 @@ var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceValue: CacheI
 var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = false
 var ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceFailed = false
 proc cacheInterface*(t: typedesc[ConstrainedMotionRectanglesResultsCacheSingleton]): CacheInterface =
+    when defined(jClinits):
+        if jStaticBlockFailed("ConstrainedMotionRectanglesResultsCacheSingleton"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class ConstrainedMotionRectanglesResultsCacheSingleton")
     if not ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet:
         ConstrainedMotionRectanglesResultsCacheSingleton_cacheInterfaceSet = true
         try:

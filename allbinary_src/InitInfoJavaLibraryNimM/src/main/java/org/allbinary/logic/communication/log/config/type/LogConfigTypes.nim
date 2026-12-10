@@ -36,6 +36,9 @@ var LogConfigTypes_JSP_ERROR_NO_FUNCTIONValue: string
 var LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet = false
 var LogConfigTypes_JSP_ERROR_NO_FUNCTIONFailed = false
 proc JSP_ERROR_NO_FUNCTION*(t: typedesc[LogConfigTypes]): string =
+    when defined(jClinits):
+        if jStaticBlockFailed("LogConfigTypes"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigTypes")
     if not LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet:
         LogConfigTypes_JSP_ERROR_NO_FUNCTIONSet = true
         try:
@@ -66,6 +69,9 @@ var LogConfigTypes_LOGGINGValue: BasicArrayList
 var LogConfigTypes_LOGGINGSet = false
 var LogConfigTypes_LOGGINGFailed = false
 proc LOGGING*(t: typedesc[LogConfigTypes]): BasicArrayList =
+    when defined(jClinits):
+        if jStaticBlockFailed("LogConfigTypes"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class LogConfigTypes")
     if not LogConfigTypes_LOGGINGSet:
         LogConfigTypes_LOGGINGSet = true
         try:

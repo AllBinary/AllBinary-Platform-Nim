@@ -325,3 +325,12 @@ when declared(newBasicProfileActionScriptConditionHook2):
 when declared(newBasicProfileActionScriptConditionHook1):
     newBasicProfileActionScriptConditionHook1 = proc (label: string): ProfileActionScriptItem = newBasicProfileActionScriptCondition(label)
 
+# The subclass module that sets the newTimeIntervalActionScriptConditionHook procs (Nim c2)
+import org/allbinary/input/automation/actions/script/condition/TimeIntervalActionScriptCondition as JHook_TimeIntervalActionScriptConditionModule
+
+# The subclass module that sets the newAlwaysActionScriptConditionHook procs (Nim c2)
+import org/allbinary/input/automation/actions/script/condition/AlwaysActionScriptCondition as JHook_AlwaysActionScriptConditionModule
+
+# The subclass module that sets the newColorAtActionScriptConditionHook procs (Nim c2)
+import org/allbinary/input/automation/actions/script/condition/ColorAtActionScriptCondition as JHook_ColorAtActionScriptConditionModule
+

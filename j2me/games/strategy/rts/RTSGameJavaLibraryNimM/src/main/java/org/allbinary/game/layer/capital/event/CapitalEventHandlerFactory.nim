@@ -34,6 +34,9 @@ var CapitalEventHandlerFactory_capitalEventHandlerArrayValue: JArray[CapitalEven
 var CapitalEventHandlerFactory_capitalEventHandlerArraySet = false
 var CapitalEventHandlerFactory_capitalEventHandlerArrayFailed = false
 proc capitalEventHandlerArray*(t: typedesc[CapitalEventHandlerFactory]): JArray[CapitalEventHandler] =
+    when defined(jClinits):
+        if jStaticBlockFailed("CapitalEventHandlerFactory"):
+            raise newJException("NoClassDefFoundError", "Could not initialize class CapitalEventHandlerFactory")
     if not CapitalEventHandlerFactory_capitalEventHandlerArraySet:
         CapitalEventHandlerFactory_capitalEventHandlerArraySet = true
         try:

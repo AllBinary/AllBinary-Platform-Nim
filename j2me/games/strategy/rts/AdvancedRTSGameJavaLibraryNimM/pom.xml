@@ -23,14 +23,6 @@
         <!-- Nim c2 12-09 (LLM tools nim.NimPomAddedDepsFirst): the Teal optional dependencies NimPomDepsFromTeal added, first so the dependencies below win the last-wins unpack -->
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>LogJ2SEJavaLibraryNim</artifactId>
-            <!-- AllBinary Platform Version Start -->
-            <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.allbinary</groupId>
             <artifactId>NotDeviceSpecificNoMediaMIDP1LibraryNim</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
@@ -429,6 +421,15 @@
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>LogJ2MEJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- Nim c4 12-09 (LLM tools nim.NimPomDependencyAfter): LogJ2SEJavaLibraryNim after LogJ2MEJavaLibraryNim so its superset modules win the last-wins unpack (C3 order) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryNim</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
