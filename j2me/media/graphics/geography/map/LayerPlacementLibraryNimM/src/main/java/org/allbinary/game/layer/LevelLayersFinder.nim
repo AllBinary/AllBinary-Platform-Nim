@@ -68,7 +68,7 @@ proc initLevelLayersFinder*(this: LevelLayersFinder) =
     this.initFieldsLevelLayersFinder()
 
 proc newLevelLayersFinder*(): LevelLayersFinder =
-    result = LevelLayersFinder()
+    result = jnewNamed(LevelLayersFinder(), "org.allbinary.game.layer.LevelLayersFinder")
     initLevelLayersFinder(result)
 
 proc getInstance*(t: typedesc[LevelLayersFinder]): LevelLayersFinder {.discardable.} =

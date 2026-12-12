@@ -101,7 +101,7 @@ proc initRTSLayerUtil*(this: RTSLayerUtil) =
     this.initFieldsRTSLayerUtil()
 
 proc newRTSLayerUtil*(): RTSLayerUtil =
-    result = RTSLayerUtil()
+    result = jnewNamed(RTSLayerUtil(), "org.allbinary.game.layer.RTSLayerUtil")
     initRTSLayerUtil(result)
 
 proc getInstance*(t: typedesc[RTSLayerUtil]): RTSLayerUtil {.discardable.} =

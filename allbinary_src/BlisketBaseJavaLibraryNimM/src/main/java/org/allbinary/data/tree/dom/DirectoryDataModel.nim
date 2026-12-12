@@ -76,7 +76,7 @@ proc initDirectoryDataModel*(this: DirectoryDataModel, file: AbFile) =
         this.transformDocumentInterface = TransformDocumentInterface(JObject(TransformDocumentFactory.getInstance()))
 
 proc newDirectoryDataModel*(file: AbFile): DirectoryDataModel =
-    result = DirectoryDataModel()
+    result = jnewNamed(DirectoryDataModel(), "org.allbinary.data.tree.dom.DirectoryDataModel")
     initDirectoryDataModel(result, file)
 
 method getTypeId*(this: DirectoryDataModel): int32 {.base, discardable.} =

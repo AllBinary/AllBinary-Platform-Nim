@@ -54,7 +54,7 @@ proc initInputProcessorFactory*(this: InputProcessorFactory) =
     this.initFieldsInputProcessorFactory()
 
 proc newInputProcessorFactory*(): InputProcessorFactory =
-    result = InputProcessorFactory()
+    result = jnewNamed(InputProcessorFactory(), "org.allbinary.game.input.InputProcessorFactory")
     initInputProcessorFactory(result)
 
 proc getInstance*(t: typedesc[InputProcessorFactory]): InputProcessorFactory {.discardable.} =

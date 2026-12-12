@@ -72,7 +72,7 @@ proc initMirrorImageUtil*(this: MirrorImageUtil) =
         discard
 
 proc newMirrorImageUtil*(): MirrorImageUtil =
-    result = MirrorImageUtil()
+    result = jnewNamed(MirrorImageUtil(), "org.allbinary.media.image.MirrorImageUtil")
     initMirrorImageUtil(result)
 
 method getImage*(this: MirrorImageUtil, bufferedImage: BufferedImage, verticle: bool, horizontal: bool): BufferedImage {.base, discardable.} =

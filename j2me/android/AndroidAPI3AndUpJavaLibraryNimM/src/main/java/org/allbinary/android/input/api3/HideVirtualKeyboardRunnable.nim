@@ -60,7 +60,7 @@ proc initHideVirtualKeyboardRunnable*(this: HideVirtualKeyboardRunnable, activit
         this.activity = activity
 
 proc newHideVirtualKeyboardRunnable*(activity: Activity): HideVirtualKeyboardRunnable =
-    result = HideVirtualKeyboardRunnable()
+    result = jnewNamed(HideVirtualKeyboardRunnable(), "org.allbinary.android.input.api3.HideVirtualKeyboardRunnable")
     initHideVirtualKeyboardRunnable(result, activity)
 
 method run*(this: HideVirtualKeyboardRunnable) =

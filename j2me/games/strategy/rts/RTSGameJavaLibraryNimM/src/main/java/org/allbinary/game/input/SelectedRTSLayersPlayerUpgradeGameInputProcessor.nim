@@ -39,7 +39,7 @@ proc initSelectedRTSLayersPlayerUpgradeGameInputProcessor*(this: SelectedRTSLaye
         initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
 
 proc newSelectedRTSLayersPlayerUpgradeGameInputProcessor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectedRTSLayersPlayerUpgradeGameInputProcessor =
-    result = SelectedRTSLayersPlayerUpgradeGameInputProcessor()
+    result = jnewNamed(SelectedRTSLayersPlayerUpgradeGameInputProcessor(), "org.allbinary.game.input.SelectedRTSLayersPlayerUpgradeGameInputProcessor")
     initSelectedRTSLayersPlayerUpgradeGameInputProcessor(result, selectedRTSLayersPlayerGameInput)
 
 method processEvent*(this: SelectedRTSLayersPlayerUpgradeGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

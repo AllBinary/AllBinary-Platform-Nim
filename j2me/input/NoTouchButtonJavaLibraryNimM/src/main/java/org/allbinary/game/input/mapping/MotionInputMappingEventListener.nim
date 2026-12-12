@@ -41,7 +41,7 @@ proc initMotionInputMappingEventListener*(this: MotionInputMappingEventListener)
     discard
 
 proc newMotionInputMappingEventListener*(): MotionInputMappingEventListener =
-    result = MotionInputMappingEventListener()
+    result = jnewNamed(MotionInputMappingEventListener(), "org.allbinary.game.input.mapping.MotionInputMappingEventListener")
     initMotionInputMappingEventListener(result)
 
 method onEvent*(this: MotionInputMappingEventListener, eventObject: AllBinaryEventObject) =

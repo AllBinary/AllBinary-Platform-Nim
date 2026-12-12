@@ -36,7 +36,7 @@ proc initNoLicense*(this: NoLicense) =
         discard
 
 proc newNoLicense*(): NoLicense =
-    result = NoLicense()
+    result = jnewNamed(NoLicense(), "org.allbinary.init.NoLicense")
     initNoLicense(result)
 
 proc init*(t: typedesc[NoLicense], classLoader: ClassLoader, pathString: string) =

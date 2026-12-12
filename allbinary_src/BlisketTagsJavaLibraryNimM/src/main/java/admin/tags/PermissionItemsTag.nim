@@ -38,7 +38,7 @@ proc initPermissionItemsTag*(this: PermissionItemsTag) =
         this.setTagRequestHelperFactory(newPermissionItemsRequestHelperFactory())
 
 proc newPermissionItemsTag*(): PermissionItemsTag =
-    result = PermissionItemsTag()
+    result = jnewNamed(PermissionItemsTag(), "admin.tags.PermissionItemsTag")
     initPermissionItemsTag(result)
 
 when declared(newPermissionItemsTagHook0):

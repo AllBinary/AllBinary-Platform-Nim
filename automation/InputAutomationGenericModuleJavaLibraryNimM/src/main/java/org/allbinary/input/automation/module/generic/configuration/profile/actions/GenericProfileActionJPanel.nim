@@ -93,7 +93,7 @@ proc initGenericProfileActionJPanel*(this: GenericProfileActionJPanel) =
         this.initComponents()
 
 proc newGenericProfileActionJPanel*(): GenericProfileActionJPanel =
-    result = GenericProfileActionJPanel()
+    result = jnewNamed(GenericProfileActionJPanel(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel")
     initGenericProfileActionJPanel(result)
 
 method updateProfileActionUI*(this: GenericProfileActionJPanel) =

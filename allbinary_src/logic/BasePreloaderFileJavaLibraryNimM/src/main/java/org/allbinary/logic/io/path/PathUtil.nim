@@ -83,7 +83,7 @@ proc initPathUtil*(this: PathUtil) =
         discard
 
 proc newPathUtil*(): PathUtil =
-    result = PathUtil()
+    result = jnewNamed(PathUtil(), "org.allbinary.logic.io.path.PathUtil")
     initPathUtil(result)
 
 method getExtensionWithAbFilePath*(this: PathUtil, abFilePath: AbFilePath): string {.base, discardable.} =

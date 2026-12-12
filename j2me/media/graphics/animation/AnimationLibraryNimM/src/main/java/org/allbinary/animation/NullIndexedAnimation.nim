@@ -21,7 +21,7 @@ proc initNullIndexedAnimation*(this: NullIndexedAnimation, animationBehavior: An
         initIndexedAnimation(this, animationBehavior)
 
 proc newNullIndexedAnimation*(animationBehavior: AnimationBehavior): NullIndexedAnimation =
-    result = NullIndexedAnimation()
+    result = jnewNamed(NullIndexedAnimation(), "org.allbinary.animation.NullIndexedAnimation")
     initNullIndexedAnimation(result, animationBehavior)
 
 method getAnimationSize*(this: NullIndexedAnimation): int32 {.discardable.} =

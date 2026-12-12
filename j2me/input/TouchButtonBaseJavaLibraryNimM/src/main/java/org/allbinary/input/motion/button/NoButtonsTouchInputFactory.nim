@@ -47,7 +47,7 @@ proc initNoButtonsTouchInputFactory*(this: NoButtonsTouchInputFactory) =
     discard
 
 proc newNoButtonsTouchInputFactory*(): NoButtonsTouchInputFactory =
-    result = NoButtonsTouchInputFactory()
+    result = jnewNamed(NoButtonsTouchInputFactory(), "org.allbinary.input.motion.button.NoButtonsTouchInputFactory")
     initNoButtonsTouchInputFactory(result)
 
 proc getInstance*(t: typedesc[NoButtonsTouchInputFactory]): BaseTouchInput {.discardable.} =

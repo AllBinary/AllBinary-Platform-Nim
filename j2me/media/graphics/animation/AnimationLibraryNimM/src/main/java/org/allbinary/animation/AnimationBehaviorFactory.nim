@@ -48,7 +48,7 @@ proc initAnimationBehaviorFactory*(this: AnimationBehaviorFactory) =
     discard
 
 proc newAnimationBehaviorFactory*(): AnimationBehaviorFactory =
-    result = AnimationBehaviorFactory()
+    result = jnewNamed(AnimationBehaviorFactory(), "org.allbinary.animation.AnimationBehaviorFactory")
     initAnimationBehaviorFactory(result)
 
 proc getInstance*(t: typedesc[AnimationBehaviorFactory]): AnimationBehaviorFactory {.discardable.} =

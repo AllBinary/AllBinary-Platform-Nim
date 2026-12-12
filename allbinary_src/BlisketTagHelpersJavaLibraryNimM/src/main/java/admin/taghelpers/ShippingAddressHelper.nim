@@ -95,7 +95,7 @@ proc initShippingAddressHelper*(this: ShippingAddressHelper, hashMap: HashMap, p
         this.getAddressForm()
 
 proc newShippingAddressHelper*(hashMap: HashMap, pageContext: PageContext): ShippingAddressHelper =
-    result = ShippingAddressHelper()
+    result = jnewNamed(ShippingAddressHelper(), "admin.taghelpers.ShippingAddressHelper")
     initShippingAddressHelper(result, hashMap, pageContext)
 
 method getAddressForm*(this: ShippingAddressHelper) {.base.} =

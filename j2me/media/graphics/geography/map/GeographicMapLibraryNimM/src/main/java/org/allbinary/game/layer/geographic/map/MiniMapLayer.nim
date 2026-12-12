@@ -109,7 +109,7 @@ proc initMiniMapLayer*(this: MiniMapLayer, geographicMapInterface: BasicGeograph
         this.init()
 
 proc newMiniMapLayer*(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase): MiniMapLayer =
-    result = MiniMapLayer()
+    result = jnewNamed(MiniMapLayer(), "org.allbinary.game.layer.geographic.map.MiniMapLayer")
     initMiniMapLayer(result, geographicMapInterface, viewPosition)
 
 method init*(this: MiniMapLayer) {.base.} =

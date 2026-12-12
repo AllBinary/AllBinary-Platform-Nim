@@ -75,7 +75,7 @@ proc initCssProperty*(this: CssProperty, name: string) =
         this.cssPropertyValues = newCssPropertyValues()
 
 proc newCssProperty*(name: string): CssProperty =
-    result = CssProperty()
+    result = jnewNamed(CssProperty(), "org.allbinary.logic.visual.dhtml.style.css.property.CssProperty")
     initCssProperty(result, name)
 
 proc initCssProperty*(this: CssProperty, node: Node) =
@@ -88,7 +88,7 @@ proc initCssProperty*(this: CssProperty, node: Node) =
         this.cssPropertyValues = newCssPropertyValues(propertyValuesNode)
 
 proc newCssProperty*(node: Node): CssProperty =
-    result = CssProperty()
+    result = jnewNamed(CssProperty(), "org.allbinary.logic.visual.dhtml.style.css.property.CssProperty")
     initCssProperty(result, node)
 
 method getName*(this: CssProperty): string {.base, discardable.} =

@@ -37,7 +37,7 @@ proc initGameFeatureCanvas*(this: GameFeatureCanvas) =
         discard
 
 proc newGameFeatureCanvas*(): GameFeatureCanvas =
-    result = GameFeatureCanvas()
+    result = jnewNamed(GameFeatureCanvas(), "org.allbinary.game.configuration.feature.GameFeatureCanvas")
     initGameFeatureCanvas(result)
 
 method paint*(this: GameFeatureCanvas, graphics: Graphics) =

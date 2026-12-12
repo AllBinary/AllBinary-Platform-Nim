@@ -31,6 +31,6 @@ proc initDemoGameMidletState*(this: DemoGameMidletState) =
         discard
 
 proc newDemoGameMidletState*(): DemoGameMidletState =
-    result = DemoGameMidletState()
+    result = jnewNamed(DemoGameMidletState(), "org.allbinary.game.midlet.DemoGameMidletState")
     initDemoGameMidletState(result)
 

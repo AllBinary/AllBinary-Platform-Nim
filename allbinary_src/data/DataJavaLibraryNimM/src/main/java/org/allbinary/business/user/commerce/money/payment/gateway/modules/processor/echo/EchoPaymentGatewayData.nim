@@ -1291,6 +1291,6 @@ proc initEchoPaymentGatewayData*(this: EchoPaymentGatewayData) =
         discard
 
 proc newEchoPaymentGatewayData*(): EchoPaymentGatewayData =
-    result = EchoPaymentGatewayData()
+    result = jnewNamed(EchoPaymentGatewayData(), "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.EchoPaymentGatewayData")
     initEchoPaymentGatewayData(result)
 

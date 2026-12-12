@@ -44,7 +44,7 @@ proc initMonitor*(this: Monitor, data: string) =
         this.data = data
 
 proc newMonitor*(data: string): Monitor =
-    result = Monitor()
+    result = jnewNamed(Monitor(), "org.allbinary.logic.system.hardware.components.linux.Monitor")
     initMonitor(result, data)
 
 method compareTo*(this: Monitor, componentInterface: HardwareComponentInterface): bool {.discardable.} =

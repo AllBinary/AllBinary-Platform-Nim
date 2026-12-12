@@ -104,7 +104,7 @@ proc initMeteredGameObject*(this: MeteredGameObject, bufferedImage: JArray[Buffe
             this.setDropping(false)
 
 proc newMeteredGameObject*(bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32): MeteredGameObject =
-    result = MeteredGameObject()
+    result = jnewNamed(MeteredGameObject(), "org.allbinary.input.automation.module.game.MeteredGameObject")
     initMeteredGameObject(result, bufferedImage, minX, maxX, y)
 
 method isGood*(this: MeteredGameObject): bool {.discardable.} =

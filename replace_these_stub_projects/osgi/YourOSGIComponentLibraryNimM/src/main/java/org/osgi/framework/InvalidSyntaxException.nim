@@ -15,7 +15,7 @@ proc initInvalidSyntaxException*(this: InvalidSyntaxException) =
     when declared(initException): initException(this)
 
 proc newInvalidSyntaxException*(): InvalidSyntaxException =
-    result = InvalidSyntaxException()
+    result = jnewNamed(InvalidSyntaxException(), "org.osgi.framework.InvalidSyntaxException")
     initInvalidSyntaxException(result)
 
 when declared(newInvalidSyntaxExceptionHook0):

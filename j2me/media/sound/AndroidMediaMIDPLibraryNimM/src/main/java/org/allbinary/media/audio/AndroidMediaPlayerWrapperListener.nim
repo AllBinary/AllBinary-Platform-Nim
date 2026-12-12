@@ -75,6 +75,6 @@ proc initAndroidMediaPlayerWrapperListener*(this: AndroidMediaPlayerWrapperListe
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newAndroidMediaPlayerWrapperListener*(androidMediaPlayerWrapper: AndroidMediaPlayerWrapper): AndroidMediaPlayerWrapperListener =
-    result = AndroidMediaPlayerWrapperListener()
+    result = jnewNamed(AndroidMediaPlayerWrapperListener(), "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener")
     initAndroidMediaPlayerWrapperListener(result, androidMediaPlayerWrapper)
 

@@ -82,14 +82,14 @@ proc initVirtualKeyboardAPI1*(this: VirtualKeyboardAPI1, activity: Activity) =
         discard
 
 proc newVirtualKeyboardAPI1*(activity: Activity): VirtualKeyboardAPI1 =
-    result = VirtualKeyboardAPI1()
+    result = jnewNamed(VirtualKeyboardAPI1(), "org.allbinary.android.input.api1.VirtualKeyboardAPI1")
     initVirtualKeyboardAPI1(result, activity)
 
 method onVirtualKeyboardEvent*(this: VirtualKeyboardAPI1, virtualKeyboardEvent: VirtualKeyboardEvent) =
-        jSuperStatement(procCall VirtualKeyboard(this).onVirtualKeyboardEvent(virtualKeyboardEvent))
+        jSuperStatement(procCall(VirtualKeyboard(this).onVirtualKeyboardEvent(virtualKeyboardEvent)))
 
 method onEvent*(this: VirtualKeyboardAPI1, eventObject: AllBinaryEventObject) =
-        jSuperStatement(procCall VirtualKeyboard(this).onEvent(eventObject))
+        jSuperStatement(procCall(VirtualKeyboard(this).onEvent(eventObject)))
 
 when declared(newVirtualKeyboardAPI1Hook1):
     newVirtualKeyboardAPI1Hook1 = proc (activity: Activity): VirtualKeyboard = newVirtualKeyboardAPI1(activity)

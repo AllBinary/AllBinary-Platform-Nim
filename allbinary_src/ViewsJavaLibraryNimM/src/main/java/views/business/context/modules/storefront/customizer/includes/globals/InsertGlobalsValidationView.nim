@@ -72,7 +72,7 @@ proc initInsertGlobalsValidationView*(this: InsertGlobalsValidationView, transfo
         this.initFieldsInsertGlobalsValidationView()
 
 proc newInsertGlobalsValidationView*(transformInfoInterface: TransformInfoInterface): InsertGlobalsValidationView =
-    result = InsertGlobalsValidationView()
+    result = jnewNamed(InsertGlobalsValidationView(), "views.business.context.modules.storefront.customizer.includes.globals.InsertGlobalsValidationView")
     initInsertGlobalsValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: InsertGlobalsValidationView): Document {.discardable.} =
@@ -106,7 +106,7 @@ method toValidationInfoNode*(this: InsertGlobalsValidationView, document: Docume
         return nil
 
 method getTransformInfoInterface*(this: InsertGlobalsValidationView): TransformInfoInterface {.discardable.} =
-        return procCall GlobalsView(this).getTransformInfoInterface()
+        return procCall(GlobalsView(this).getTransformInfoInterface())
 
 when declared(newInsertGlobalsValidationViewHook1):
     newInsertGlobalsValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): GlobalsView = newInsertGlobalsValidationView(transformInfoInterface)

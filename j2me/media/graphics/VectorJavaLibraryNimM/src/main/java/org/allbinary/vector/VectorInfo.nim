@@ -54,7 +54,7 @@ proc initVectorInfo*(this: VectorInfo, width: int32, height: int32, points: JArr
         this.totalFrames = totalFrames
 
 proc newVectorInfo*(width: int32, height: int32, points: JArray[JArray[int32]], totalFrames: int32): VectorInfo =
-    result = VectorInfo()
+    result = jnewNamed(VectorInfo(), "org.allbinary.vector.VectorInfo")
     initVectorInfo(result, width, height, points, totalFrames)
 
 method getWidth*(this: VectorInfo): int32 {.base, discardable.} =

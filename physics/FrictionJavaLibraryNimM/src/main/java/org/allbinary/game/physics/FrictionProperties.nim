@@ -38,7 +38,7 @@ proc initFrictionProperties*(this: FrictionProperties) =
         discard
 
 proc newFrictionProperties*(): FrictionProperties =
-    result = FrictionProperties()
+    result = jnewNamed(FrictionProperties(), "org.allbinary.game.physics.FrictionProperties")
     initFrictionProperties(result)
 
 method friction*(this: FrictionProperties, velocityProperties: VelocityProperties, nominator: int32) {.base.} =

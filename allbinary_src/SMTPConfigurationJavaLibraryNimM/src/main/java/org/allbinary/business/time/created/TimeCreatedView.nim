@@ -56,7 +56,7 @@ proc initTimeCreatedView*(this: TimeCreatedView, timeCreated: TimeCreated) =
         this.setTimeCreated(timeCreated)
 
 proc newTimeCreatedView*(timeCreated: TimeCreated): TimeCreatedView =
-    result = TimeCreatedView()
+    result = jnewNamed(TimeCreatedView(), "org.allbinary.business.time.created.TimeCreatedView")
     initTimeCreatedView(result, timeCreated)
 
 proc initTimeCreatedView*(this: TimeCreatedView, node: Node) =
@@ -64,7 +64,7 @@ proc initTimeCreatedView*(this: TimeCreatedView, node: Node) =
         this.setTimeCreated(newTimeCreated(DomNodeHelper.getTextNodeValue(node)))
 
 proc newTimeCreatedView*(node: Node): TimeCreatedView =
-    result = TimeCreatedView()
+    result = jnewNamed(TimeCreatedView(), "org.allbinary.business.time.created.TimeCreatedView")
     initTimeCreatedView(result, node)
 
 method toXmlNode*(this: TimeCreatedView, document: Document): Node {.discardable.} =

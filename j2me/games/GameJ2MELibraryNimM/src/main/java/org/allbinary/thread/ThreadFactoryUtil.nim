@@ -87,7 +87,7 @@ proc initThreadFactoryUtil*(this: ThreadFactoryUtil) =
     this.initFieldsThreadFactoryUtil()
 
 proc newThreadFactoryUtil*(): ThreadFactoryUtil =
-    result = ThreadFactoryUtil()
+    result = jnewNamed(ThreadFactoryUtil(), "org.allbinary.thread.ThreadFactoryUtil")
     initThreadFactoryUtil(result)
 
 proc getInstance*(t: typedesc[ThreadFactoryUtil]): ThreadFactoryUtil {.discardable.} =

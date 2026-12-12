@@ -62,7 +62,7 @@ proc initCategoryPropertiesFactory*(this: CategoryPropertiesFactory, name: strin
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newCategoryProperties(name)))
 
 proc newCategoryPropertiesFactory*(name: string): CategoryPropertiesFactory =
-    result = CategoryPropertiesFactory()
+    result = jnewNamed(CategoryPropertiesFactory(), "org.allbinary.business.category.properties.CategoryPropertiesFactory")
     initCategoryPropertiesFactory(result, name)
 
 proc initCategoryPropertiesFactory*(this: CategoryPropertiesFactory, node: Node) =
@@ -70,7 +70,7 @@ proc initCategoryPropertiesFactory*(this: CategoryPropertiesFactory, node: Node)
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newCategoryProperties(node)))
 
 proc newCategoryPropertiesFactory*(node: Node): CategoryPropertiesFactory =
-    result = CategoryPropertiesFactory()
+    result = jnewNamed(CategoryPropertiesFactory(), "org.allbinary.business.category.properties.CategoryPropertiesFactory")
     initCategoryPropertiesFactory(result, node)
 
 proc initCategoryPropertiesFactory*(this: CategoryPropertiesFactory, categoryPropertiesHashMap: HashMap) =
@@ -78,7 +78,7 @@ proc initCategoryPropertiesFactory*(this: CategoryPropertiesFactory, categoryPro
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newCategoryProperties(categoryPropertiesHashMap)))
 
 proc newCategoryPropertiesFactory*(categoryPropertiesHashMap: HashMap): CategoryPropertiesFactory =
-    result = CategoryPropertiesFactory()
+    result = jnewNamed(CategoryPropertiesFactory(), "org.allbinary.business.category.properties.CategoryPropertiesFactory")
     initCategoryPropertiesFactory(result, categoryPropertiesHashMap)
 
 method getInstance*(this: CategoryPropertiesFactory): CategoryPropertiesInterface {.discardable.} =

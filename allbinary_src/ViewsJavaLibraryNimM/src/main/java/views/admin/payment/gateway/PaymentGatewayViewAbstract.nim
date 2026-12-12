@@ -49,7 +49,7 @@ proc initPaymentGatewayViewAbstract*(this: PaymentGatewayViewAbstract, transform
         this.getFormData(HttpServletRequest(JObject(this.getPageContext().getRequest())))
 
 proc newPaymentGatewayViewAbstract*(transformInfoInterface: TransformInfoInterface): PaymentGatewayViewAbstract =
-    result = PaymentGatewayViewAbstract()
+    result = jnewNamed(PaymentGatewayViewAbstract(), "views.admin.payment.gateway.PaymentGatewayViewAbstract")
     initPaymentGatewayViewAbstract(result, transformInfoInterface)
 
 method getFormData*(this: PaymentGatewayViewAbstract, request: HttpServletRequest) {.base.} =

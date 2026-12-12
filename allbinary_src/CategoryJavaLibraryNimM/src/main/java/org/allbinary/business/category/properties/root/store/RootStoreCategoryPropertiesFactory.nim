@@ -68,7 +68,7 @@ proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFa
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreCategoryProperties(transformInfoInterface)))
 
 proc newRootStoreCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface): RootStoreCategoryPropertiesFactory =
-    result = RootStoreCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory")
     initRootStoreCategoryPropertiesFactory(result, transformInfoInterface)
 
 proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, abPath: AbPath) =
@@ -76,7 +76,7 @@ proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFa
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreCategoryProperties(transformInfoInterface, abPath)))
 
 proc newRootStoreCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, abPath: AbPath): RootStoreCategoryPropertiesFactory =
-    result = RootStoreCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory")
     initRootStoreCategoryPropertiesFactory(result, transformInfoInterface, abPath)
 
 proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, node: Node) =
@@ -84,7 +84,7 @@ proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFa
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreCategoryProperties(transformInfoInterface, node)))
 
 proc newRootStoreCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreCategoryPropertiesFactory =
-    result = RootStoreCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory")
     initRootStoreCategoryPropertiesFactory(result, transformInfoInterface, node)
 
 proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) =
@@ -92,7 +92,7 @@ proc initRootStoreCategoryPropertiesFactory*(this: RootStoreCategoryPropertiesFa
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreCategoryProperties(transformInfoInterface, categoryPropertiesHashMap)))
 
 proc newRootStoreCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreCategoryPropertiesFactory =
-    result = RootStoreCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory")
     initRootStoreCategoryPropertiesFactory(result, transformInfoInterface, categoryPropertiesHashMap)
 
 method getInstance*(this: RootStoreCategoryPropertiesFactory): CategoryPropertiesInterface {.discardable.} =

@@ -87,7 +87,7 @@ proc initVectorCenterGenerator*(this: VectorCenterGenerator) =
         discard
 
 proc newVectorCenterGenerator*(): VectorCenterGenerator =
-    result = VectorCenterGenerator()
+    result = jnewNamed(VectorCenterGenerator(), "org.allbinary.animation.vector.VectorCenterGenerator")
     initVectorCenterGenerator(result)
 
 method calculate*(this: VectorCenterGenerator, hashMap: HashMap) {.base.} =

@@ -51,7 +51,7 @@ proc initLicenseUtil*(this: LicenseUtil) =
     discard
 
 proc newLicenseUtil*(): LicenseUtil =
-    result = LicenseUtil()
+    result = jnewNamed(LicenseUtil(), "org.allbinary.logic.system.security.licensing.LicenseUtil")
     initLicenseUtil(result)
 
 proc getInstance*(t: typedesc[LicenseUtil]): LicenseUtil {.discardable.} =

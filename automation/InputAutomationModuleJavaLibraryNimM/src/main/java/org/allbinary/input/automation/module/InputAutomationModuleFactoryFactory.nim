@@ -78,7 +78,7 @@ proc initInputAutomationModuleFactoryFactory*(this: InputAutomationModuleFactory
         this.logUtil.putF(jstr(jstr(jstr(jstr("Loaded ") & jstr(this.hashMap.size())) & jstr("/")) & jstr(this.defaultListModelHelper.getListModel().getSize())) & jstr(" Input Automation Modules"), this, "Contructor")
 
 proc newInputAutomationModuleFactoryFactory*(inputAutomationModuleConfigurations: InputAutomationModuleConfigurations, helpSetListenerInterface: HelpSetListener): InputAutomationModuleFactoryFactory =
-    result = InputAutomationModuleFactoryFactory()
+    result = jnewNamed(InputAutomationModuleFactoryFactory(), "org.allbinary.input.automation.module.InputAutomationModuleFactoryFactory")
     initInputAutomationModuleFactoryFactory(result, inputAutomationModuleConfigurations, helpSetListenerInterface)
 
 method add*(this: InputAutomationModuleFactoryFactory, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) {.base.} =

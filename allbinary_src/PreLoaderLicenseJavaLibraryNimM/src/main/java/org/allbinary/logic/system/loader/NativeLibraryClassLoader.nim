@@ -39,7 +39,7 @@ proc initNativeLibraryClassLoader*(this: NativeLibraryClassLoader, parent: Class
         this.initFieldsNativeLibraryClassLoader()
 
 proc newNativeLibraryClassLoader*(parent: ClassLoader): NativeLibraryClassLoader =
-    result = NativeLibraryClassLoader()
+    result = jnewNamed(NativeLibraryClassLoader(), "org.allbinary.logic.system.loader.NativeLibraryClassLoader")
     initNativeLibraryClassLoader(result, parent)
 
 when declared(newNativeLibraryClassLoaderHook1):

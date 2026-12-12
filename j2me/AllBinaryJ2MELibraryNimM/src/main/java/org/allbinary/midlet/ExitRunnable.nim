@@ -60,7 +60,7 @@ proc initExitRunnable*(this: ExitRunnable, midlet: AllBinaryMidlet, processor: P
         this.processor = processor
 
 proc newExitRunnable*(midlet: AllBinaryMidlet, processor: Processor, isProgress: bool): ExitRunnable =
-    result = ExitRunnable()
+    result = jnewNamed(ExitRunnable(), "org.allbinary.midlet.ExitRunnable")
     initExitRunnable(result, midlet, processor, isProgress)
 
 method run*(this: ExitRunnable) =

@@ -93,7 +93,7 @@ proc initAndroidSystemProperties*(this: AndroidSystemProperties, context: Contex
         discard
 
 proc newAndroidSystemProperties*(context: Context): AndroidSystemProperties =
-    result = AndroidSystemProperties()
+    result = jnewNamed(AndroidSystemProperties(), "org.allbinary.logic.system.os.android.AndroidSystemProperties")
     initAndroidSystemProperties(result, context)
 
 method getDeviceId*(this: AndroidSystemProperties): string {.base, discardable.} =

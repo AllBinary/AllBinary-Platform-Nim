@@ -80,7 +80,7 @@ proc initCustomTextBoxIndexedAnimation*(this: CustomTextBoxIndexedAnimation, cus
         this.customTextBox = customTextBox
 
 proc newCustomTextBoxIndexedAnimation*(customTextBox: CustomTextBox): CustomTextBoxIndexedAnimation =
-    result = CustomTextBoxIndexedAnimation()
+    result = jnewNamed(CustomTextBoxIndexedAnimation(), "org.allbinary.animation.text.CustomTextBoxIndexedAnimation")
     initCustomTextBoxIndexedAnimation(result, customTextBox)
 
 method setBasicColorP*(this: CustomTextBoxIndexedAnimation, basicColor: BasicColor) =
@@ -120,7 +120,7 @@ method paintThreedXYZ*(this: CustomTextBoxIndexedAnimation, graphics: Graphics, 
         discard
 
 method getWidth*(this: CustomTextBoxIndexedAnimation): int32 {.discardable.} =
-        return procCall IndexedAnimation(this).getWidth()
+        return procCall(IndexedAnimation(this).getWidth())
 
 when declared(newCustomTextBoxIndexedAnimationHook1):
     newCustomTextBoxIndexedAnimationHook1 = proc (customTextBox: CustomTextBox): IndexedAnimation = newCustomTextBoxIndexedAnimation(customTextBox)

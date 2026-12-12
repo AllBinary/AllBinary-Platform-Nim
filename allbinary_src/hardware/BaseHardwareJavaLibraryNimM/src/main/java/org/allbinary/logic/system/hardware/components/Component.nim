@@ -38,7 +38,7 @@ proc initComponent*(this: Component, componentName: string) =
         this.name = componentName
 
 proc newComponent*(componentName: string): Component =
-    result = Component()
+    result = jnewNamed(Component(), "org.allbinary.logic.system.hardware.components.Component")
     initComponent(result, componentName)
 
 method toString*(this: Component): string {.discardable.} =

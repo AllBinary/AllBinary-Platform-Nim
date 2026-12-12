@@ -42,7 +42,7 @@ proc initOpenGLGLUUtils*(this: OpenGLGLUUtils) =
     discard
 
 proc newOpenGLGLUUtils*(): OpenGLGLUUtils =
-    result = OpenGLGLUUtils()
+    result = jnewNamed(OpenGLGLUUtils(), "org.platform.opengl.OpenGLGLUUtils")
     initOpenGLGLUUtils(result)
 
 proc getInstance*(t: typedesc[OpenGLGLUUtils]): OpenGLGLUUtils {.discardable.} =

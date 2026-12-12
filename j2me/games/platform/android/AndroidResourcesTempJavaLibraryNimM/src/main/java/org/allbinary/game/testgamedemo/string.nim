@@ -37,6 +37,6 @@ proc initstring*(this: string) =
     discard
 
 proc newstring*(): string =
-    result = string()
+    result = jnewNamed(string(), "org.allbinary.game.testgamedemo.string")
     initstring(result)
 

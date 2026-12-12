@@ -138,11 +138,11 @@ proc initWeaponLayer*(this: WeaponLayer, name: string, remoteInfo: RemoteInfo, m
         this.multiPlayerType = multiPlayerType
 
 proc newWeaponLayer*(name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): WeaponLayer =
-    result = WeaponLayer()
+    result = jnewNamed(WeaponLayer(), "org.allbinary.game.layer.weapon.WeaponLayer")
     initWeaponLayer(result, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
 
 method setCollidableInferface*(this: WeaponLayer, collidableInferface: CollidableBaseBehavior) =
-        jSuperStatement(procCall MultiPlayerGameLayer(this).setCollidableInferface(collidableInferface))
+        jSuperStatement(procCall(MultiPlayerGameLayer(this).setCollidableInferface(collidableInferface)))
         this.collidableWeaponBehavior = CollidableWeaponBehavior(JObject(this.getCollidableInferface()))
 
 method initXYZ*(this: WeaponLayer, x: int32, y: int32, z: int32) {.base.} =

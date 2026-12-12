@@ -61,7 +61,7 @@ proc initGameGlobalsFactory*(this: GameGlobalsFactory) =
     this.initFieldsGameGlobalsFactory()
 
 proc newGameGlobalsFactory*(): GameGlobalsFactory =
-    result = GameGlobalsFactory()
+    result = jnewNamed(GameGlobalsFactory(), "org.allbinary.canvas.GameGlobalsFactory")
     initGameGlobalsFactory(result)
 
 proc getInstance*(t: typedesc[GameGlobalsFactory]): GameGlobalsFactory {.discardable.} =

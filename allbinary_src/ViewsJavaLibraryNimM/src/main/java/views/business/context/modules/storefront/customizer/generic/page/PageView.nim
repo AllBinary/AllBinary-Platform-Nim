@@ -51,12 +51,12 @@ proc initPageView*(this: PageView, transformInfoInterface: TransformInfoInterfac
             this.logUtilOfPageView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newPageView*(transformInfoInterface: TransformInfoInterface): PageView =
-    result = PageView()
+    result = jnewNamed(PageView(), "views.business.context.modules.storefront.customizer.generic.page.PageView")
     initPageView(result, transformInfoInterface)
 
 method view*(this: PageView): string {.discardable.} =
         try:
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

@@ -72,7 +72,7 @@ proc initBottomLimiter*(this: BottomLimiter) =
         discard
 
 proc newBottomLimiter*(): BottomLimiter =
-    result = BottomLimiter()
+    result = jnewNamed(BottomLimiter(), "org.allbinary.business.advertisement.BottomLimiter")
     initBottomLimiter(result)
 
 method init*(this: BottomLimiter, lower: int32, higher: int32) {.base.} =

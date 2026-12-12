@@ -39,7 +39,7 @@ proc initSelectedRTSLayersPlayerDowngradeGameInputProcessor*(this: SelectedRTSLa
         initSelectedRTSLayersPlayerGameInputProcessor(this, selectedRTSLayersPlayerGameInput)
 
 proc newSelectedRTSLayersPlayerDowngradeGameInputProcessor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectedRTSLayersPlayerDowngradeGameInputProcessor =
-    result = SelectedRTSLayersPlayerDowngradeGameInputProcessor()
+    result = jnewNamed(SelectedRTSLayersPlayerDowngradeGameInputProcessor(), "org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor")
     initSelectedRTSLayersPlayerDowngradeGameInputProcessor(result, selectedRTSLayersPlayerGameInput)
 
 method processEvent*(this: SelectedRTSLayersPlayerDowngradeGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

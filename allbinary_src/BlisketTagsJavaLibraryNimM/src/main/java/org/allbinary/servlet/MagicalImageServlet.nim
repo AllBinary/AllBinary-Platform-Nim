@@ -66,7 +66,7 @@ proc initMagicalImageServlet*(this: MagicalImageServlet) =
     this.initFieldsMagicalImageServlet()
 
 proc newMagicalImageServlet*(): MagicalImageServlet =
-    result = MagicalImageServlet()
+    result = jnewNamed(MagicalImageServlet(), "org.allbinary.servlet.MagicalImageServlet")
     initMagicalImageServlet(result)
 
 method processRequest*(this: MagicalImageServlet, request: HttpServletRequest, response: HttpServletResponse) =

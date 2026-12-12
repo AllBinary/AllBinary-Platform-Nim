@@ -42,7 +42,7 @@ proc initRandomPatrolAIFactory*(this: RandomPatrolAIFactory) =
     discard
 
 proc newRandomPatrolAIFactory*(): RandomPatrolAIFactory =
-    result = RandomPatrolAIFactory()
+    result = jnewNamed(RandomPatrolAIFactory(), "org.allbinary.game.ag.ai.scroller.RandomPatrolAIFactory")
     initRandomPatrolAIFactory(result)
 
 method getInstance*(this: RandomPatrolAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

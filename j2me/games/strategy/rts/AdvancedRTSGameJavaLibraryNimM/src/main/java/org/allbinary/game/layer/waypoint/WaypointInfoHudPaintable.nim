@@ -61,11 +61,11 @@ proc initWaypointInfoHudPaintable*(this: WaypointInfoHudPaintable) =
         this.keyvalueDrawString = newKeyValueDrawString("Owner: ", this.textX)
 
 proc newWaypointInfoHudPaintable*(): WaypointInfoHudPaintable =
-    result = WaypointInfoHudPaintable()
+    result = jnewNamed(WaypointInfoHudPaintable(), "org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable")
     initWaypointInfoHudPaintable(result)
 
 method updateMeasurement*(this: WaypointInfoHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).updateMeasurement(graphics)))
         let font: Font = graphics.getFont()
         this.textLine2Y = (this.y +% font.getHeight())
 
@@ -82,7 +82,7 @@ method getRtsLayer*(this: WaypointInfoHudPaintable): PathFindingLayerInterface {
         return this.rtsLayerP
 
 method paint*(this: WaypointInfoHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).paint(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).paint(graphics)))
         this.keyvalueDrawString.paint(graphics, this.textLine2Y)
         this.getAnimationInterface().paintXY(graphics, this.imageX, this.y)
 

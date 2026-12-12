@@ -54,7 +54,7 @@ proc initAdjustedImageAnimation*(this: AdjustedImageAnimation, image: JQ_javax_m
         this.init(dx, dy)
 
 proc newAdjustedImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageAnimation =
-    result = AdjustedImageAnimation()
+    result = jnewNamed(AdjustedImageAnimation(), "org.allbinary.animation.image.AdjustedImageAnimation")
     initAdjustedImageAnimation(result, image, dx, dy, animationBehavior)
 
 method init*(this: AdjustedImageAnimation, dx: int32, dy: int32) {.base.} =
@@ -62,7 +62,7 @@ method init*(this: AdjustedImageAnimation, dx: int32, dy: int32) {.base.} =
         this.setDy(dy)
 
 method paintXY*(this: AdjustedImageAnimation, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall ImageAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+        jSuperStatement(procCall(ImageAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy)))
 
 method setDx*(this: AdjustedImageAnimation, dx: int32) =
         this.dx = dx

@@ -53,7 +53,7 @@ proc initBasicGroupItemsRequestHelperFactory*(this: BasicGroupItemsRequestHelper
         discard
 
 proc newBasicGroupItemsRequestHelperFactory*(): BasicGroupItemsRequestHelperFactory =
-    result = BasicGroupItemsRequestHelperFactory()
+    result = jnewNamed(BasicGroupItemsRequestHelperFactory(), "admin.taghelpers.BasicGroupItemsRequestHelperFactory")
     initBasicGroupItemsRequestHelperFactory(result)
 
 method getInstance*(this: BasicGroupItemsRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -60,7 +60,7 @@ proc initNumberOnOwnGroupSequenceAIFactory*(this: NumberOnOwnGroupSequenceAIFact
     this.initFieldsNumberOnOwnGroupSequenceAIFactory()
 
 proc newNumberOnOwnGroupSequenceAIFactory*(): NumberOnOwnGroupSequenceAIFactory =
-    result = NumberOnOwnGroupSequenceAIFactory()
+    result = jnewNamed(NumberOnOwnGroupSequenceAIFactory(), "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAIFactory")
     initNumberOnOwnGroupSequenceAIFactory(result)
 
 method getInstance*(this: NumberOnOwnGroupSequenceAIFactory, hashtable: ABHashtable, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.base, discardable.} =

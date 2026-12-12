@@ -129,7 +129,7 @@ proc initGameInfo*(this: GameInfo, gameType: GameType, gameMode: GameMode, playe
         this.playerType = playerType
 
 proc newGameInfo*(gameType: GameType, gameMode: GameMode, playerType: PlayerType, highestLevel: int32, currentLevel: int32): GameInfo =
-    result = GameInfo()
+    result = jnewNamed(GameInfo(), "org.allbinary.game.GameInfo")
     initGameInfo(result, gameType, gameMode, playerType, highestLevel, currentLevel)
 
 method getGameType*(this: GameInfo): GameType {.base, discardable.} =

@@ -36,7 +36,7 @@ proc initNoCacheableFactory*(this: NoCacheableFactory) =
         discard
 
 proc newNoCacheableFactory*(): NoCacheableFactory =
-    result = NoCacheableFactory()
+    result = jnewNamed(NoCacheableFactory(), "org.allbinary.logic.util.cache.NoCacheableFactory")
     initNoCacheableFactory(result)
 
 method getInstance*(this: NoCacheableFactory, key: JObject): CacheableInterface {.discardable.} =

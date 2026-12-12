@@ -46,44 +46,44 @@ proc initABHashtable*(this: ABHashtable) =
         when declared(initHashtable): initHashtable(this)
 
 proc newABHashtable*(): ABHashtable =
-    result = ABHashtable()
+    result = jnewNamed(ABHashtable(), "org.allbinary.util.ABHashtable")
     initABHashtable(result)
 
 method size*(this: ABHashtable): int32 {.discardable.} =
-        return procCall Hashtable(this).size()
+        return procCall(Hashtable(this).size())
 
 method isEmpty*(this: ABHashtable): bool {.discardable.} =
-        return procCall Hashtable(this).isEmpty()
+        return procCall(Hashtable(this).isEmpty())
 
 method elements*(this: ABHashtable): Enumeration {.discardable.} =
-        return procCall Hashtable(this).elements()
+        return procCall(Hashtable(this).elements())
 
 method contains*(this: ABHashtable, value: JObject): bool {.discardable.} =
-        return procCall Hashtable(this).contains(value)
+        return procCall(Hashtable(this).contains(value))
 
 method containsValue*(this: ABHashtable, value: JObject): bool {.discardable.} =
-        return procCall Hashtable(this).containsValue(value)
+        return procCall(Hashtable(this).containsValue(value))
 
 method containsKey*(this: ABHashtable, key: JObject): bool {.discardable.} =
-        return procCall Hashtable(this).containsKey(key)
+        return procCall(Hashtable(this).containsKey(key))
 
 method get*(this: ABHashtable, key: JObject): JObject {.discardable.} =
-        return procCall Hashtable(this).get(key)
+        return procCall(Hashtable(this).get(key))
 
 method clear*(this: ABHashtable) =
-        jSuperStatement(procCall Hashtable(this).clear())
+        jSuperStatement(procCall(Hashtable(this).clear()))
 
 method clone*(this: ABHashtable): JObject {.discardable.} =
-        return procCall Hashtable(this).clone()
+        return procCall(Hashtable(this).clone())
 
 method toString*(this: ABHashtable): string {.discardable.} =
-        return procCall Hashtable(this).toString()
+        return procCall(Hashtable(this).toString())
 
 method equals*(this: ABHashtable, obj: JObject): bool {.discardable.} =
-        return procCall Hashtable(this).equals(obj)
+        return procCall(Hashtable(this).equals(obj))
 
 method hashCode*(this: ABHashtable): int32 {.discardable.} =
-        return procCall Hashtable(this).hashCode()
+        return procCall(Hashtable(this).hashCode())
 
 when declared(newABHashtableHook0):
     newABHashtableHook0 = proc (): Hashtable = newABHashtable()

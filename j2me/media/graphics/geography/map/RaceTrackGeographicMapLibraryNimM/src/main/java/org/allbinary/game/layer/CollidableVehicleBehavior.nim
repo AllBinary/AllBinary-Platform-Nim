@@ -67,7 +67,7 @@ proc initCollidableVehicleBehavior*(this: CollidableVehicleBehavior, collidable:
         this.initFieldsCollidableVehicleBehavior()
 
 proc newCollidableVehicleBehavior*(collidable: bool): CollidableVehicleBehavior =
-    result = CollidableVehicleBehavior()
+    result = jnewNamed(CollidableVehicleBehavior(), "org.allbinary.game.layer.CollidableVehicleBehavior")
     initCollidableVehicleBehavior(result, collidable)
 
 method collide*(this: CollidableVehicleBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =
@@ -78,7 +78,7 @@ method collide*(this: CollidableVehicleBehavior, ownerLayer: CollidableComposite
             collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(PickedUpLayerInterface(JObject(collidableInterfaceCompositeInterface)))
             discard
         elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
-            jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
+            jSuperStatement(procCall(CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface)))
             discard
         else:
             this.collideVehicle(ownerLayer, VehiclePropertiesCompositeInterface(JObject(collidableInterfaceCompositeInterface)))

@@ -64,7 +64,7 @@ proc initPointFactory*(this: PointFactory) =
         discard
 
 proc newPointFactory*(): PointFactory =
-    result = PointFactory()
+    result = jnewNamed(PointFactory(), "org.allbinary.graphics.PointFactory")
     initPointFactory(result)
 
 method createXY*(this: PointFactory, x: int32, y: int32): GPoint {.base, discardable.} =

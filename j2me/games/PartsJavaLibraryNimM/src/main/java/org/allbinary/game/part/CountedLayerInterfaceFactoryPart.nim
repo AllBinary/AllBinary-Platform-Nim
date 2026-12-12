@@ -108,7 +108,7 @@ proc initCountedLayerInterfaceFactoryPart*(this: CountedLayerInterfaceFactoryPar
         this.init(total, countedPickedUpLayerInterfaceFactory)
 
 proc newCountedLayerInterfaceFactoryPart*(total: int32, countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory): CountedLayerInterfaceFactoryPart =
-    result = CountedLayerInterfaceFactoryPart()
+    result = jnewNamed(CountedLayerInterfaceFactoryPart(), "org.allbinary.game.part.CountedLayerInterfaceFactoryPart")
     initCountedLayerInterfaceFactoryPart(result, total, countedPickedUpLayerInterfaceFactory)
 
 method updateMeasurement*(this: CountedLayerInterfaceFactoryPart, graphics: Graphics) =

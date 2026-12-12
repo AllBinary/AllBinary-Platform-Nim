@@ -150,7 +150,7 @@ proc initDateRangeOrderHistoryView*(this: DateRangeOrderHistoryView, transformIn
         this.getFormData()
 
 proc newDateRangeOrderHistoryView*(transformInfoInterface: TransformInfoInterface): DateRangeOrderHistoryView =
-    result = DateRangeOrderHistoryView()
+    result = jnewNamed(DateRangeOrderHistoryView(), "views.admin.orderhistory.DateRangeOrderHistoryView")
     initDateRangeOrderHistoryView(result, transformInfoInterface)
 
 method getFormData*(this: DateRangeOrderHistoryView) {.base.} =
@@ -176,7 +176,7 @@ method addDomNodeInterfaces*(this: DateRangeOrderHistoryView) {.base.} =
 method view*(this: DateRangeOrderHistoryView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
@@ -343,7 +343,7 @@ method validationInfo*(this: DateRangeOrderHistoryView): string {.base, discarda
             return "Error Getting Validation Info"
 
 method getTransformInfoInterface*(this: DateRangeOrderHistoryView): TransformInfoInterface {.discardable.} =
-        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
+        return procCall(HttpStoreComponentView(this).getTransformInfoInterface())
 
 when declared(newDateRangeOrderHistoryViewHook1):
     newDateRangeOrderHistoryViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newDateRangeOrderHistoryView(transformInfoInterface)

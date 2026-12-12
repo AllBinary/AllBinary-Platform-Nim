@@ -39,7 +39,7 @@ proc initNoBasicConstantVelocityMovement*(this: NoBasicConstantVelocityMovement)
         initBasicConstantVelocityMovement(this, BasicDecimal.ZERO_BIGDECIMAL, newBasicVelocityProperties())
 
 proc newNoBasicConstantVelocityMovement*(): NoBasicConstantVelocityMovement =
-    result = NoBasicConstantVelocityMovement()
+    result = jnewNamed(NoBasicConstantVelocityMovement(), "org.allbinary.physics.movement.NoBasicConstantVelocityMovement")
     initNoBasicConstantVelocityMovement(result)
 
 method process*(this: NoBasicConstantVelocityMovement, layer: AllBinaryGameLayer) =

@@ -50,7 +50,7 @@ proc initVertex*(this: Vertex) =
         discard
 
 proc newVertex*(): Vertex =
-    result = Vertex()
+    result = jnewNamed(Vertex(), "org.allbinary.logic.math.vector.Vertex")
     initVertex(result)
 
 method toString*(this: Vertex): string {.discardable.} =

@@ -54,14 +54,14 @@ proc initAdvertisementCampaign*(this: AdvertisementCampaign, hashMap: HashMap) =
         this.hashMap = hashMap
 
 proc newAdvertisementCampaign*(hashMap: HashMap): AdvertisementCampaign =
-    result = AdvertisementCampaign()
+    result = jnewNamed(AdvertisementCampaign(), "org.allbinary.business.advertisement.campaign.AdvertisementCampaign")
     initAdvertisementCampaign(result, hashMap)
 
 method getComponent*(this: AdvertisementCampaign): JObject {.discardable.} =
         return nil
 
 method getName*(this: AdvertisementCampaign): string {.discardable.} =
-        return jstr(this.hashMap.get(AdvertisementCampaignData.getInstance().NAME))
+        return jCastString(this.hashMap.get(AdvertisementCampaignData.getInstance().NAME))
 
 method setComponentName*(this: AdvertisementCampaign, name: string) =
         this.hashMap.put(DynamicObjectData.NAME, name)

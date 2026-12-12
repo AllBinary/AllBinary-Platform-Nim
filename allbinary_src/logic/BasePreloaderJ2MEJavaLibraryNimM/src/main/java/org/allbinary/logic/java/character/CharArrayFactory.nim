@@ -52,7 +52,7 @@ proc initCharArrayFactory*(this: CharArrayFactory) =
     this.initFieldsCharArrayFactory()
 
 proc newCharArrayFactory*(): CharArrayFactory =
-    result = CharArrayFactory()
+    result = jnewNamed(CharArrayFactory(), "org.allbinary.logic.java.character.CharArrayFactory")
     initCharArrayFactory(result)
 
 proc getInstance*(t: typedesc[CharArrayFactory]): CharArrayFactory {.discardable.} =

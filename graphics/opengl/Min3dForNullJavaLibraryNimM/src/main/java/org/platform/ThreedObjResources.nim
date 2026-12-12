@@ -56,14 +56,14 @@ proc initThreedObjResources*(this: ThreedObjResources) =
     this.initFieldsThreedObjResources()
 
 proc newThreedObjResources*(): ThreedObjResources =
-    result = ThreedObjResources()
+    result = jnewNamed(ThreedObjResources(), "org.platform.ThreedObjResources")
     initThreedObjResources(result)
 
 proc getInstance*(t: typedesc[ThreedObjResources]): ThreedObjResources {.discardable.} =
         return ThreedObjResources.instance
 
 method get*(this: ThreedObjResources, resourceName: string): string {.base, discardable.} =
-        let resourceName2: string = jstr(this.hashtable.get(resourceName))
+        let resourceName2: string = jCastString(this.hashtable.get(resourceName))
         if (not jIsNil(resourceName2)):
             return resourceName2
         return resourceName

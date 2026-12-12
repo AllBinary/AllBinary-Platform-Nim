@@ -67,6 +67,6 @@ proc initTestInputAutomationWorker*(this: TestInputAutomationWorker) =
         this.captureWorker.addListenerInterface(this.imageComparisonWorker)
 
 proc newTestInputAutomationWorker*(): TestInputAutomationWorker =
-    result = TestInputAutomationWorker()
+    result = jnewNamed(TestInputAutomationWorker(), "org.allbinary.input.automation.module.TestInputAutomationWorker")
     initTestInputAutomationWorker(result)
 

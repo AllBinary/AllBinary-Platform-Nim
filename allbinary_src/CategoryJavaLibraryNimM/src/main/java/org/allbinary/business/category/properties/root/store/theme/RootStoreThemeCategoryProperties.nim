@@ -63,28 +63,28 @@ proc initRootStoreThemeCategoryProperties*(this: RootStoreThemeCategoryPropertie
         initRootStoreCategoryProperties(this, transformInfoInterface)
 
 proc newRootStoreThemeCategoryProperties*(transformInfoInterface: TransformInfoInterface): RootStoreThemeCategoryProperties =
-    result = RootStoreThemeCategoryProperties()
+    result = jnewNamed(RootStoreThemeCategoryProperties(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties")
     initRootStoreThemeCategoryProperties(result, transformInfoInterface)
 
 proc initRootStoreThemeCategoryProperties*(this: RootStoreThemeCategoryProperties, transformInfoInterface: TransformInfoInterface, abPath: AbPath) =
         initRootStoreCategoryProperties(this, transformInfoInterface, abPath)
 
 proc newRootStoreThemeCategoryProperties*(transformInfoInterface: TransformInfoInterface, abPath: AbPath): RootStoreThemeCategoryProperties =
-    result = RootStoreThemeCategoryProperties()
+    result = jnewNamed(RootStoreThemeCategoryProperties(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties")
     initRootStoreThemeCategoryProperties(result, transformInfoInterface, abPath)
 
 proc initRootStoreThemeCategoryProperties*(this: RootStoreThemeCategoryProperties, transformInfoInterface: TransformInfoInterface, node: Node) =
         initRootStoreCategoryProperties(this, transformInfoInterface, node)
 
 proc newRootStoreThemeCategoryProperties*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreThemeCategoryProperties =
-    result = RootStoreThemeCategoryProperties()
+    result = jnewNamed(RootStoreThemeCategoryProperties(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties")
     initRootStoreThemeCategoryProperties(result, transformInfoInterface, node)
 
 proc initRootStoreThemeCategoryProperties*(this: RootStoreThemeCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) =
         initRootStoreCategoryProperties(this, transformInfoInterface, categoryPropertiesHashMap)
 
 proc newRootStoreThemeCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreThemeCategoryProperties =
-    result = RootStoreThemeCategoryProperties()
+    result = jnewNamed(RootStoreThemeCategoryProperties(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties")
     initRootStoreThemeCategoryProperties(result, transformInfoInterface, categoryPropertiesHashMap)
 
 method initPath*(this: RootStoreThemeCategoryProperties) =

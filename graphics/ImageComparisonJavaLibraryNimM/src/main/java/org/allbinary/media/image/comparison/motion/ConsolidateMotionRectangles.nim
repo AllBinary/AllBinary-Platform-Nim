@@ -75,7 +75,7 @@ proc initConsolidateMotionRectangles*(this: ConsolidateMotionRectangles, motionR
         this.consolidateMotionRectangles()
 
 proc newConsolidateMotionRectangles*(motionRectangles: MotionRectangles): ConsolidateMotionRectangles =
-    result = ConsolidateMotionRectangles()
+    result = jnewNamed(ConsolidateMotionRectangles(), "org.allbinary.media.image.comparison.motion.ConsolidateMotionRectangles")
     initConsolidateMotionRectangles(result, motionRectangles)
 
 method consolidateMotionRectangles*(this: ConsolidateMotionRectangles) {.base.} =

@@ -53,7 +53,7 @@ proc initAbIOSystem*(this: AbIOSystem) =
     this.initFieldsAbIOSystem()
 
 proc newAbIOSystem*(): AbIOSystem =
-    result = AbIOSystem()
+    result = jnewNamed(AbIOSystem(), "org.allbinary.logic.io.AbIOSystem")
     initAbIOSystem(result)
 
 proc getInstance*(t: typedesc[AbIOSystem]): AbIOSystem {.discardable.} =

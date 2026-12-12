@@ -56,7 +56,7 @@ proc initMotionRectangles*(this: MotionRectangles, name: string, imageComparison
         this.setVector(newBasicArrayListD())
 
 proc newMotionRectangles*(name: string, imageComparisonResult: ImageComparisonResult): MotionRectangles =
-    result = MotionRectangles()
+    result = jnewNamed(MotionRectangles(), "org.allbinary.media.image.comparison.motion.MotionRectangles")
     initMotionRectangles(result, name, imageComparisonResult)
 
 method getVector*(this: MotionRectangles): BasicArrayList {.base, discardable.} =

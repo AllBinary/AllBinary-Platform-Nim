@@ -45,7 +45,7 @@ proc initInputAutomationJFrame_Anon_initComponents_6*(this: InputAutomationJFram
         this.jouter = jouter
 
 proc newInputAutomationJFrame_Anon_initComponents_6*(jouter: InputAutomationJFrame): InputAutomationJFrame_Anon_initComponents_6 =
-    result = InputAutomationJFrame_Anon_initComponents_6()
+    result = jnewNamed(InputAutomationJFrame_Anon_initComponents_6(), "org.allbinary.input.automation.InputAutomationJFrame_Anon_initComponents_6")
     initInputAutomationJFrame_Anon_initComponents_6(result, jouter)
 
 method actionPerformed*(this: InputAutomationJFrame_Anon_initComponents_6, evt: ActionEvent) =

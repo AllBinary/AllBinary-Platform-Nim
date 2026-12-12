@@ -65,7 +65,7 @@ proc initCustomizersValidationView*(this: CustomizersValidationView, transformIn
         this.initFieldsCustomizersValidationView()
 
 proc newCustomizersValidationView*(transformInfoInterface: TransformInfoInterface): CustomizersValidationView =
-    result = CustomizersValidationView()
+    result = jnewNamed(CustomizersValidationView(), "views.admin.customizers.CustomizersValidationView")
     initCustomizersValidationView(result, transformInfoInterface)
 
 method isValid*(this: CustomizersValidationView): bool {.base, discardable.} =
@@ -96,7 +96,7 @@ method toValidationInfoNode*(this: CustomizersValidationView, document: Document
         return nil
 
 method getTransformInfoInterface*(this: CustomizersValidationView): TransformInfoInterface {.discardable.} =
-        return procCall CustomizersView(this).getTransformInfoInterface()
+        return procCall(CustomizersView(this).getTransformInfoInterface())
 
 when declared(newCustomizersValidationViewHook1):
     newCustomizersValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): CustomizersView = newCustomizersValidationView(transformInfoInterface)

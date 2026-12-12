@@ -45,7 +45,7 @@ proc initFileJDialog_Anon_initComponents_1*(this: FileJDialog_Anon_initComponent
         this.jouter = jouter
 
 proc newFileJDialog_Anon_initComponents_1*(jouter: FileJDialog): FileJDialog_Anon_initComponents_1 =
-    result = FileJDialog_Anon_initComponents_1()
+    result = jnewNamed(FileJDialog_Anon_initComponents_1(), "org.allbinary.gui.dialog.FileJDialog_Anon_initComponents_1")
     initFileJDialog_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: FileJDialog_Anon_initComponents_1, evt: ActionEvent) =

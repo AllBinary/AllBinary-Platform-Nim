@@ -50,7 +50,7 @@ proc initParentInventoryTagHelper*(this: ParentInventoryTagHelper) =
     discard
 
 proc newParentInventoryTagHelper*(): ParentInventoryTagHelper =
-    result = ParentInventoryTagHelper()
+    result = jnewNamed(ParentInventoryTagHelper(), "admin.tags.ParentInventoryTagHelper")
     initParentInventoryTagHelper(result)
 
 proc getInstance*(t: typedesc[ParentInventoryTagHelper]): ParentInventoryTagHelper {.discardable.} =

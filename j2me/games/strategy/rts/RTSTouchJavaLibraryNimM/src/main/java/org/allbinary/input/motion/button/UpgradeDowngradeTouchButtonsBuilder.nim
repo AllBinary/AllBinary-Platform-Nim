@@ -63,7 +63,7 @@ proc initUpgradeDowngradeTouchButtonsBuilder*(this: UpgradeDowngradeTouchButtons
     this.initFieldsUpgradeDowngradeTouchButtonsBuilder()
 
 proc newUpgradeDowngradeTouchButtonsBuilder*(): UpgradeDowngradeTouchButtonsBuilder =
-    result = UpgradeDowngradeTouchButtonsBuilder()
+    result = jnewNamed(UpgradeDowngradeTouchButtonsBuilder(), "org.allbinary.input.motion.button.UpgradeDowngradeTouchButtonsBuilder")
     initUpgradeDowngradeTouchButtonsBuilder(result)
 
 method getList*(this: UpgradeDowngradeTouchButtonsBuilder): BasicArrayList {.discardable.} =

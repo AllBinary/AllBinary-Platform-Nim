@@ -44,7 +44,7 @@ proc initKeyCharDefaultComboBoxModelFactory*(this: KeyCharDefaultComboBoxModelFa
         discard
 
 proc newKeyCharDefaultComboBoxModelFactory*(): KeyCharDefaultComboBoxModelFactory =
-    result = KeyCharDefaultComboBoxModelFactory()
+    result = jnewNamed(KeyCharDefaultComboBoxModelFactory(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyCharDefaultComboBoxModelFactory")
     initKeyCharDefaultComboBoxModelFactory(result)
 
 proc getInstance*(t: typedesc[KeyCharDefaultComboBoxModelFactory]): DefaultComboBoxModel {.discardable.} =

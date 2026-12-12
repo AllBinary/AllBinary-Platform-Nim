@@ -71,7 +71,7 @@ proc initArtificialIntelligence*(this: ArtificialIntelligence) =
         discard
 
 proc newArtificialIntelligence*(): ArtificialIntelligence =
-    result = ArtificialIntelligence()
+    result = jnewNamed(ArtificialIntelligence(), "org.allbinary.ai.ArtificialIntelligence")
     initArtificialIntelligence(result)
 
 method processAI*(this: ArtificialIntelligence, layerManager: AllBinaryLayerManager) =

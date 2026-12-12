@@ -83,7 +83,7 @@ proc initGameFeatureChoiceGroups*(this: GameFeatureChoiceGroups) =
         discard
 
 proc newGameFeatureChoiceGroups*(): GameFeatureChoiceGroups =
-    result = GameFeatureChoiceGroups()
+    result = jnewNamed(GameFeatureChoiceGroups(), "org.allbinary.game.configuration.feature.GameFeatureChoiceGroups")
     initGameFeatureChoiceGroups(result)
 
 proc getExclusiveInstance*(t: typedesc[GameFeatureChoiceGroups]): GameFeatureChoiceGroups {.discardable.} =

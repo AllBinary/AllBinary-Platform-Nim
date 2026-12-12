@@ -53,7 +53,7 @@ proc initFullTouchButton*(this: FullTouchButton, touchButtonInput: TouchButtonIn
         initTouchButton(this, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
 
 proc newFullTouchButton*(touchButtonInput: TouchButtonInput, animationInterface: Animation, hintAnimationInterface: Animation, rawRectangle: Rectangle, cellPosition: CellPosition, xBorder: int32, yBorder: int32): FullTouchButton =
-    result = FullTouchButton()
+    result = jnewNamed(FullTouchButton(), "org.allbinary.input.motion.button.FullTouchButton")
     initFullTouchButton(result, touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder)
 
 method updateRectangle*(this: FullTouchButton) =

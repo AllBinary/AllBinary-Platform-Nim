@@ -69,7 +69,7 @@ proc initNumberStringHudFactory*(this: NumberStringHudFactory) =
     this.initFieldsNumberStringHudFactory()
 
 proc newNumberStringHudFactory*(): NumberStringHudFactory =
-    result = NumberStringHudFactory()
+    result = jnewNamed(NumberStringHudFactory(), "org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory")
     initNumberStringHudFactory(result)
 
 proc getInstance*(t: typedesc[NumberStringHudFactory]): NumberStringHudFactory {.discardable.} =

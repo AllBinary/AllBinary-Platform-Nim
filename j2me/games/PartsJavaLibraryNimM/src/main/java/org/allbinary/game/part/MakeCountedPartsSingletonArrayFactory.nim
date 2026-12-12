@@ -74,7 +74,7 @@ proc initMakeCountedPartsSingletonArrayFactory*(this: MakeCountedPartsSingletonA
     this.initFieldsMakeCountedPartsSingletonArrayFactory()
 
 proc newMakeCountedPartsSingletonArrayFactory*(): MakeCountedPartsSingletonArrayFactory =
-    result = MakeCountedPartsSingletonArrayFactory()
+    result = jnewNamed(MakeCountedPartsSingletonArrayFactory(), "org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory")
     initMakeCountedPartsSingletonArrayFactory(result)
 
 proc getInstance*(t: typedesc[MakeCountedPartsSingletonArrayFactory]): MakeCountedPartsSingletonArrayFactory {.discardable.} =

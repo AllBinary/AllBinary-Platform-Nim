@@ -144,7 +144,7 @@ proc initImageActionScriptOutput*(this: ImageActionScriptOutput, node: Node) =
         this.actionScriptOutputJPanel = newImageActionScriptOutputJPanel(this)
 
 proc newImageActionScriptOutput*(node: Node): ImageActionScriptOutput =
-    result = ImageActionScriptOutput()
+    result = jnewNamed(ImageActionScriptOutput(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput")
     initImageActionScriptOutput(result, node)
 
 proc initImageActionScriptOutput*(this: ImageActionScriptOutput) =
@@ -155,7 +155,7 @@ proc initImageActionScriptOutput*(this: ImageActionScriptOutput) =
         this.actionScriptOutputJPanel = newImageActionScriptOutputJPanel(this)
 
 proc newImageActionScriptOutput*(): ImageActionScriptOutput =
-    result = ImageActionScriptOutput()
+    result = jnewNamed(ImageActionScriptOutput(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput")
     initImageActionScriptOutput(result)
 
 method getActionScriptOutputJPanel*(this: ImageActionScriptOutput): ImageActionScriptOutputJPanel {.discardable.} =
@@ -169,7 +169,7 @@ method toHashMap*(this: ImageActionScriptOutput): HashMap {.discardable.} =
         return hashMap
 
 method toXmlNode*(this: ImageActionScriptOutput, document: Document): Node {.discardable.} =
-        var node: Node = procCall BasicProfileActionScriptOutput(this).toXmlNode(document)
+        var node: Node = procCall(BasicProfileActionScriptOutput(this).toXmlNode(document))
         var newNode: Node = ModDomHelper.createNodeWithValueNodes(document, ImageActionScriptOutputData.NAME, this.toHashMap())
         newNode.appendChild(this.getImageTypes().toXmlNode(document))
         node.appendChild(newNode)

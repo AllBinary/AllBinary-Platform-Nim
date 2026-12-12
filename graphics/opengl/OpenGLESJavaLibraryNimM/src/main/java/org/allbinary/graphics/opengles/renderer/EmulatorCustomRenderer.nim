@@ -56,7 +56,7 @@ proc initEmulatorCustomRenderer*(this: EmulatorCustomRenderer) =
     this.initFieldsEmulatorCustomRenderer()
 
 proc newEmulatorCustomRenderer*(): EmulatorCustomRenderer =
-    result = EmulatorCustomRenderer()
+    result = jnewNamed(EmulatorCustomRenderer(), "org.allbinary.graphics.opengles.renderer.EmulatorCustomRenderer")
     initEmulatorCustomRenderer(result)
 
 method onSurfaceCreated*(this: EmulatorCustomRenderer, gl: GL10, eglConfig: EGLConfig) {.base.} =

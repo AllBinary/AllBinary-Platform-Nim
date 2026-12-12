@@ -62,7 +62,7 @@ proc initChoiceGroupImageUtil*(this: ChoiceGroupImageUtil) =
     discard
 
 proc newChoiceGroupImageUtil*(): ChoiceGroupImageUtil =
-    result = ChoiceGroupImageUtil()
+    result = jnewNamed(ChoiceGroupImageUtil(), "org.allbinary.image.ChoiceGroupImageUtil")
     initChoiceGroupImageUtil(result)
 
 proc getInstance*(t: typedesc[ChoiceGroupImageUtil]): ChoiceGroupImageUtil {.discardable.} =

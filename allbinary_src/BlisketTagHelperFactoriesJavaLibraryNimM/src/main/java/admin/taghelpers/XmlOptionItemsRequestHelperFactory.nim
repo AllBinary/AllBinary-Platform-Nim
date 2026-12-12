@@ -53,7 +53,7 @@ proc initXmlOptionItemsRequestHelperFactory*(this: XmlOptionItemsRequestHelperFa
         discard
 
 proc newXmlOptionItemsRequestHelperFactory*(): XmlOptionItemsRequestHelperFactory =
-    result = XmlOptionItemsRequestHelperFactory()
+    result = jnewNamed(XmlOptionItemsRequestHelperFactory(), "admin.taghelpers.XmlOptionItemsRequestHelperFactory")
     initXmlOptionItemsRequestHelperFactory(result)
 
 method getInstance*(this: XmlOptionItemsRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

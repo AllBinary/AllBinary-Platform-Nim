@@ -76,12 +76,12 @@ proc initCustomItemsEntity*(this: CustomItemsEntity) =
         this.setTableName(this.tableNameOfCustomItemsEntity)
 
 proc newCustomItemsEntity*(): CustomItemsEntity =
-    result = CustomItemsEntity()
+    result = jnewNamed(CustomItemsEntity(), "org.allbinary.data.tables.user.commerce.inventory.item.customs.CustomItemsEntity")
     initCustomItemsEntity(result)
 
 method insert*(this: CustomItemsEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfCustomItemsEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -91,7 +91,7 @@ method insert*(this: CustomItemsEntity, values: BasicArrayList) =
 
 method delete*(this: CustomItemsEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.ID, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(this.basicItemData.ID, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfCustomItemsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -105,13 +105,13 @@ method createTableStatement*(this: CustomItemsEntity): string {.base, discardabl
         return stringBuffer.toString()
 
 method createTable*(this: CustomItemsEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method update*(this: CustomItemsEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.ID, jstr(updatedValues.get(this.basicItemData.ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(this.basicItemData.ID, jCastString(updatedValues.get(this.basicItemData.ID)), updatedValues)))
 
 method dropTable*(this: CustomItemsEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newCustomItemsEntityHook0):
     newCustomItemsEntityHook0 = proc (): AbSqlBean = newCustomItemsEntity()

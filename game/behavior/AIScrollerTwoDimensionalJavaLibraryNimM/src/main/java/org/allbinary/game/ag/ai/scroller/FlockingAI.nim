@@ -67,7 +67,7 @@ proc initFlockingAI*(this: FlockingAI, hashtable: ABHashtable, ownerLayerInterfa
         this.allowedDistance = allowedDistance.intValue()
 
 proc newFlockingAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): FlockingAI =
-    result = FlockingAI()
+    result = jnewNamed(FlockingAI(), "org.allbinary.game.ag.ai.scroller.FlockingAI")
     initFlockingAI(result, hashtable, ownerLayerInterface, gameInput)
 
 method processAI*(this: FlockingAI, allBinaryLayerManager: AllBinaryLayerManager) =

@@ -40,18 +40,18 @@ proc initWholesaleUser*(this: WholesaleUser) =
         initUser(this)
 
 proc newWholesaleUser*(): WholesaleUser =
-    result = WholesaleUser()
+    result = jnewNamed(WholesaleUser(), "org.allbinary.business.user.modules.customer.wholesale.WholesaleUser")
     initWholesaleUser(result)
 
 proc initWholesaleUser*(this: WholesaleUser, userHashMap: HashMap) =
         initUser(this, userHashMap)
 
 proc newWholesaleUser*(userHashMap: HashMap): WholesaleUser =
-    result = WholesaleUser()
+    result = jnewNamed(WholesaleUser(), "org.allbinary.business.user.modules.customer.wholesale.WholesaleUser")
     initWholesaleUser(result, userHashMap)
 
 method validateSession*(this: WholesaleUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: WholesaleUser, weblisketSession: WeblisketSessionInterface) =

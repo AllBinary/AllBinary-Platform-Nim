@@ -51,7 +51,7 @@ proc initAdvertisementProduct*(this: AdvertisementProduct) =
         discard
 
 proc newAdvertisementProduct*(): AdvertisementProduct =
-    result = AdvertisementProduct()
+    result = jnewNamed(AdvertisementProduct(), "org.allbinary.business.advertisement.product.AdvertisementProduct")
     initAdvertisementProduct(result)
 
 method getType*(this: AdvertisementProduct): string {.discardable.} =

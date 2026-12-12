@@ -70,7 +70,7 @@ proc initCircularIndexUtil*(this: CircularIndexUtil, index: int32, size: int32) 
         this.setIndex(index)
 
 proc newCircularIndexUtil*(index: int32, size: int32): CircularIndexUtil =
-    result = CircularIndexUtil()
+    result = jnewNamed(CircularIndexUtil(), "org.allbinary.util.CircularIndexUtil")
     initCircularIndexUtil(result, index, size)
 
 method next*(this: CircularIndexUtil): int32 {.base, discardable.} =

@@ -32,7 +32,7 @@ proc initABCharacter*(this: ABCharacter) =
     discard
 
 proc newABCharacter*(): ABCharacter =
-    result = ABCharacter()
+    result = jnewNamed(ABCharacter(), "org.allbinary.util.ABCharacter")
     initABCharacter(result)
 
 proc toString*(t: typedesc[ABCharacter], ch: uint16): string {.discardable.} =

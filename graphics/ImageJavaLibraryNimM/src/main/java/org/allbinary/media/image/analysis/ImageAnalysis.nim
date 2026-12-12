@@ -84,7 +84,7 @@ proc initImageAnalysis*(this: ImageAnalysis) =
         discard
 
 proc newImageAnalysis*(): ImageAnalysis =
-    result = ImageAnalysis()
+    result = jnewNamed(ImageAnalysis(), "org.allbinary.media.image.analysis.ImageAnalysis")
     initImageAnalysis(result)
 
 method process*(this: ImageAnalysis, bufferedImageArray: JArray[BufferedImage], colorRangeInterface: ColorRangeInterface): JArray[ImageAnalysisResults] {.base, discardable.} =

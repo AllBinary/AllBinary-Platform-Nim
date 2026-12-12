@@ -153,7 +153,7 @@ proc initCommonStrings*(this: CommonStrings) =
     this.initFieldsCommonStrings()
 
 proc newCommonStrings*(): CommonStrings =
-    result = CommonStrings()
+    result = jnewNamed(CommonStrings(), "org.allbinary.string.CommonStrings")
     initCommonStrings(result)
 
 proc getInstance*(t: typedesc[CommonStrings]): CommonStrings {.discardable.} =

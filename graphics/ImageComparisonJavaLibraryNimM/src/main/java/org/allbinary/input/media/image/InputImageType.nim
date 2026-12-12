@@ -142,7 +142,7 @@ proc initInputImageType*(this: InputImageType, name: string, index: int32) =
         InputImageType.hashMap.put(this.getName(), this)
 
 proc newInputImageType*(name: string, index: int32): InputImageType =
-    result = InputImageType()
+    result = jnewNamed(InputImageType(), "org.allbinary.input.media.image.InputImageType")
     initInputImageType(result, name, index)
 
 method toString*(this: InputImageType): string {.discardable.} =

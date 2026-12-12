@@ -57,7 +57,7 @@ proc initNullTickable*(this: NullTickable) =
     this.initFieldsNullTickable()
 
 proc newNullTickable*(): NullTickable =
-    result = NullTickable()
+    result = jnewNamed(NullTickable(), "org.allbinary.game.tick.NullTickable")
     initNullTickable(result)
 
 proc getInstance*(t: typedesc[NullTickable]): NullTickable {.discardable.} =

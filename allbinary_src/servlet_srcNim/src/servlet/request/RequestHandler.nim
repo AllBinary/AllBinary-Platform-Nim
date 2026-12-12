@@ -72,11 +72,11 @@ proc initRequestHandler*(this: RequestHandler) =
     this.initFieldsRequestHandler()
 
 proc newRequestHandler*(): RequestHandler =
-    result = RequestHandler()
+    result = jnewNamed(RequestHandler(), "servlet.request.RequestHandler")
     initRequestHandler(result)
 
 method init*(this: RequestHandler, config: ServletConfig) =
-        jSuperStatement(procCall HttpServlet(this).init(config))
+        jSuperStatement(procCall(HttpServlet(this).init(config)))
 
 method destroy*(this: RequestHandler) =
         discard

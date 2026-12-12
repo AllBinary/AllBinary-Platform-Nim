@@ -57,7 +57,7 @@ proc initVectorAnimationUtil*(this: VectorAnimationUtil) =
         discard
 
 proc newVectorAnimationUtil*(): VectorAnimationUtil =
-    result = VectorAnimationUtil()
+    result = jnewNamed(VectorAnimationUtil(), "org.allbinary.animation.VectorAnimationUtil")
     initVectorAnimationUtil(result)
 
 method toAnimationArrayFromListOfPointListWithPointsPerFrame*(this: VectorAnimationUtil, vector: BasicArrayList, pointsPerFrame: int32): JArray[JArray[JArray[int32]]] {.base, discardable.} =

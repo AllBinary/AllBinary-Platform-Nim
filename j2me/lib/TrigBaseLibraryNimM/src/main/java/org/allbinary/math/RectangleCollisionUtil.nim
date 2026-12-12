@@ -52,7 +52,7 @@ proc initRectangleCollisionUtil*(this: RectangleCollisionUtil) =
         discard
 
 proc newRectangleCollisionUtil*(): RectangleCollisionUtil =
-    result = RectangleCollisionUtil()
+    result = jnewNamed(RectangleCollisionUtil(), "org.allbinary.math.RectangleCollisionUtil")
     initRectangleCollisionUtil(result)
 
 method isCollision*(this: RectangleCollisionUtil, rectX1: int32, rectY1: int32, rectX2: int32, rectY2: int32, rect2X1: int32, rect2Y1: int32, rect2X2: int32, rect2Y2: int32): bool {.base, discardable.} =

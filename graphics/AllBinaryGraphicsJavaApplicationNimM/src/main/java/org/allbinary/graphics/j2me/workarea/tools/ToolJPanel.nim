@@ -133,7 +133,7 @@ proc initToolJPanel*(this: ToolJPanel) =
         this.initComponents()
 
 proc newToolJPanel*(): ToolJPanel =
-    result = ToolJPanel()
+    result = jnewNamed(ToolJPanel(), "org.allbinary.graphics.j2me.workarea.tools.ToolJPanel")
     initToolJPanel(result)
 
 method initComponents*(this: ToolJPanel) =

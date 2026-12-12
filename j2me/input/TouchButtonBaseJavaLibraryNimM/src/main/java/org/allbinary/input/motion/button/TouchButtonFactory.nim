@@ -70,7 +70,7 @@ proc initTouchButtonFactory*(this: TouchButtonFactory) =
         discard
 
 proc newTouchButtonFactory*(): TouchButtonFactory =
-    result = TouchButtonFactory()
+    result = jnewNamed(TouchButtonFactory(), "org.allbinary.input.motion.button.TouchButtonFactory")
     initTouchButtonFactory(result)
 
 method defaultList*(this: TouchButtonFactory) {.base.} =

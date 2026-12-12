@@ -57,7 +57,7 @@ proc initGamePersistanceStrings*(this: GamePersistanceStrings) =
     this.initFieldsGamePersistanceStrings()
 
 proc newGamePersistanceStrings*(): GamePersistanceStrings =
-    result = GamePersistanceStrings()
+    result = jnewNamed(GamePersistanceStrings(), "org.allbinary.game.configuration.persistance.GamePersistanceStrings")
     initGamePersistanceStrings(result)
 
 proc getInstance*(t: typedesc[GamePersistanceStrings]): GamePersistanceStrings {.discardable.} =

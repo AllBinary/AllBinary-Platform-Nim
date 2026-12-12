@@ -38,7 +38,7 @@ proc initHighScoresCanvasChangeLevelInputProcessorFactory*(this: HighScoresCanva
     discard
 
 proc newHighScoresCanvasChangeLevelInputProcessorFactory*(): HighScoresCanvasChangeLevelInputProcessorFactory =
-    result = HighScoresCanvasChangeLevelInputProcessorFactory()
+    result = jnewNamed(HighScoresCanvasChangeLevelInputProcessorFactory(), "org.allbinary.game.score.HighScoresCanvasChangeLevelInputProcessorFactory")
     initHighScoresCanvasChangeLevelInputProcessorFactory(result)
 
 method getInstance*(this: HighScoresCanvasChangeLevelInputProcessorFactory, highScoresCanvas: HighScoresCanvas): HighScoresCanvasInputProcessor {.discardable.} =

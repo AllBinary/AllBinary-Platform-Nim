@@ -49,7 +49,7 @@ proc initGameRunnable*(this: GameRunnable) =
         discard
 
 proc newGameRunnable*(): GameRunnable =
-    result = GameRunnable()
+    result = jnewNamed(GameRunnable(), "org.allbinary.game.displayable.canvas.GameRunnable")
     initGameRunnable(result)
 
 method run*(this: GameRunnable) =

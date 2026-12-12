@@ -47,7 +47,7 @@ proc initBasicOptionItemsTag*(this: BasicOptionItemsTag) =
         this.setTagRequestHelperFactory(newBasicOptionItemsRequestHelperFactory())
 
 proc newBasicOptionItemsTag*(): BasicOptionItemsTag =
-    result = BasicOptionItemsTag()
+    result = jnewNamed(BasicOptionItemsTag(), "admin.tags.BasicOptionItemsTag")
     initBasicOptionItemsTag(result)
 
 when declared(newBasicOptionItemsTagHook0):

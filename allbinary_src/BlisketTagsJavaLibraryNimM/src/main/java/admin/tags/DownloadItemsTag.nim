@@ -47,7 +47,7 @@ proc initDownloadItemsTag*(this: DownloadItemsTag) =
         this.setTagRequestHelperFactory(newDownloadItemsRequestHelperFactory())
 
 proc newDownloadItemsTag*(): DownloadItemsTag =
-    result = DownloadItemsTag()
+    result = jnewNamed(DownloadItemsTag(), "admin.tags.DownloadItemsTag")
     initDownloadItemsTag(result)
 
 method doStartTag*(this: DownloadItemsTag): int32 {.discardable.} =
@@ -58,7 +58,7 @@ method doStartTag*(this: DownloadItemsTag): int32 {.discardable.} =
                         var parentTag: Tag = this.getParent()
                         ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
                         this.getPropertiesHashMap().put(AbTagData.PARENT, parentTag)
-                    return procCall TableTag(this).doStartTag()
+                    return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let e = jToException(jcaught)

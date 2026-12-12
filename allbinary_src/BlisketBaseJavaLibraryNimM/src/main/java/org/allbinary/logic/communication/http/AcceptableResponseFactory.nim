@@ -57,7 +57,7 @@ proc initAcceptableResponseFactory*(this: AcceptableResponseFactory) =
     this.initFieldsAcceptableResponseFactory()
 
 proc newAcceptableResponseFactory*(): AcceptableResponseFactory =
-    result = AcceptableResponseFactory()
+    result = jnewNamed(AcceptableResponseFactory(), "org.allbinary.logic.communication.http.AcceptableResponseFactory")
     initAcceptableResponseFactory(result)
 
 proc getInstance*(t: typedesc[AcceptableResponseFactory]): AcceptableResponseFactory {.discardable.} =

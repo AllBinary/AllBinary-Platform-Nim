@@ -49,7 +49,7 @@ proc initGameInitializedEvent*(this: GameInitializedEvent, anyType: JObject) =
         this.initFieldsGameInitializedEvent()
 
 proc newGameInitializedEvent*(anyType: JObject): GameInitializedEvent =
-    result = GameInitializedEvent()
+    result = jnewNamed(GameInitializedEvent(), "org.allbinary.game.configuration.event.GameInitializedEvent")
     initGameInitializedEvent(result, anyType)
 
 method setLevel*(this: GameInitializedEvent, level: int32) {.base.} =

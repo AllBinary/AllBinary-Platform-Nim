@@ -106,7 +106,7 @@ proc initStoreFrontsRequestHelper*(this: StoreFrontsRequestHelper, hashMap: Hash
         this.getFormData()
 
 proc newStoreFrontsRequestHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontsRequestHelper =
-    result = StoreFrontsRequestHelper()
+    result = jnewNamed(StoreFrontsRequestHelper(), "admin.taghelpers.StoreFrontsRequestHelper")
     initStoreFrontsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: StoreFrontsRequestHelper) {.base.} =

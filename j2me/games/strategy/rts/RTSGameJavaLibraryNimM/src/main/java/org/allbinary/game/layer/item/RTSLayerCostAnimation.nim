@@ -98,7 +98,7 @@ proc initRTSLayerCostAnimation*(this: RTSLayerCostAnimation, image: JQ_javax_mic
         this.update()
 
 proc newRTSLayerCostAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface): RTSLayerCostAnimation =
-    result = RTSLayerCostAnimation()
+    result = jnewNamed(RTSLayerCostAnimation(), "org.allbinary.game.layer.item.RTSLayerCostAnimation")
     initRTSLayerCostAnimation(result, image, layerInterfaceFactoryInterface)
 
 method updateMeasurement*(this: RTSLayerCostAnimation, graphics: Graphics) =
@@ -125,7 +125,7 @@ method update*(this: RTSLayerCostAnimation) {.base.} =
 
 method paintXY*(this: RTSLayerCostAnimation, graphics: Graphics, x: int32, y: int32) =
         this.myFontProcessor.process(graphics)
-        jSuperStatement(procCall Animation(this).paintXY(graphics, x, y))
+        jSuperStatement(procCall(Animation(this).paintXY(graphics, x, y)))
         let adjustedCostY: int32 = this.image.getHeight() -% this.fontHeight
         var xa: int32 = x +% 2
         graphics.drawString(this.DOLLAR, xa, y +% adjustedCostY, 0)

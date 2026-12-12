@@ -75,7 +75,7 @@ proc initCustomLoaderHelperFactory*(this: CustomLoaderHelperFactory) =
         discard
 
 proc newCustomLoaderHelperFactory*(): CustomLoaderHelperFactory =
-    result = CustomLoaderHelperFactory()
+    result = jnewNamed(CustomLoaderHelperFactory(), "admin.taghelpers.CustomLoaderHelperFactory")
     initCustomLoaderHelperFactory(result)
 
 method getInstance*(this: CustomLoaderHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -60,7 +60,7 @@ proc initLogConfigData*(this: LogConfigData) =
         discard
 
 proc newLogConfigData*(): LogConfigData =
-    result = LogConfigData()
+    result = jnewNamed(LogConfigData(), "org.allbinary.logic.communication.log.config.LogConfigData")
     initLogConfigData(result)
 
 when defined(jStaticCheck):

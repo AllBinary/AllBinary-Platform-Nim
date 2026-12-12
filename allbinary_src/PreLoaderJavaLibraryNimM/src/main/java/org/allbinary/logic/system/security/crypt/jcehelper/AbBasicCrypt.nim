@@ -75,7 +75,7 @@ proc initAbBasicCrypt*(this: AbBasicCrypt, algorithm: string, key: string) =
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "AbCrypt(alg,key)", e)
 
 proc newAbBasicCrypt*(algorithm: string, key: string): AbBasicCrypt =
-    result = AbBasicCrypt()
+    result = jnewNamed(AbBasicCrypt(), "org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt")
     initAbBasicCrypt(result, algorithm, key)
 
 method init*(this: AbBasicCrypt) {.base.} =

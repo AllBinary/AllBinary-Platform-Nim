@@ -49,7 +49,7 @@ proc initDemoCanvasBasicStartInputProcessor*(this: DemoCanvasBasicStartInputProc
         initBasicMenuInputProcessor(this, gameKeyEventList, -1, gameCanvas)
 
 proc newDemoCanvasBasicStartInputProcessor*(gameKeyEventList: BasicArrayList, gameCanvas: RunnableCanvas): DemoCanvasBasicStartInputProcessor =
-    result = DemoCanvasBasicStartInputProcessor()
+    result = jnewNamed(DemoCanvasBasicStartInputProcessor(), "org.allbinary.game.displayable.canvas.DemoCanvasBasicStartInputProcessor")
     initDemoCanvasBasicStartInputProcessor(result, gameKeyEventList, gameCanvas)
 
 method processInputList*(this: DemoCanvasBasicStartInputProcessor): int32 {.discardable.} =

@@ -74,7 +74,7 @@ proc initEditValidationUserView*(this: EditValidationUserView, transformInfoInte
         this.userName = this.getWeblisketSession().getUserName()
 
 proc newEditValidationUserView*(transformInfoInterface: TransformInfoInterface): EditValidationUserView =
-    result = EditValidationUserView()
+    result = jnewNamed(EditValidationUserView(), "views.generic.user.EditValidationUserView")
     initEditValidationUserView(result, transformInfoInterface)
 
 method isValid*(this: EditValidationUserView): bool {.discardable.} =
@@ -124,7 +124,7 @@ method toValidationInfoNode*(this: EditValidationUserView, document: Document): 
         return nil
 
 method getTransformInfoInterface*(this: EditValidationUserView): TransformInfoInterface {.discardable.} =
-        return procCall UserView(this).getTransformInfoInterface()
+        return procCall(UserView(this).getTransformInfoInterface())
 
 when declared(newEditValidationUserViewHook1):
     newEditValidationUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UserView = newEditValidationUserView(transformInfoInterface)

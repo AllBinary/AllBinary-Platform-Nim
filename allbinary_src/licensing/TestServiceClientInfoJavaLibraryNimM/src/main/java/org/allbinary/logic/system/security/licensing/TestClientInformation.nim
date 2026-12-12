@@ -32,7 +32,7 @@ proc initTestClientInformation*(this: TestClientInformation) =
         initAbeClientInformation(this, "Test App Name", "0.0.1", "Test App Name 0.0.1", "TA")
 
 proc newTestClientInformation*(): TestClientInformation =
-    result = TestClientInformation()
+    result = jnewNamed(TestClientInformation(), "org.allbinary.logic.system.security.licensing.TestClientInformation")
     initTestClientInformation(result)
 
 when declared(newTestClientInformationHook0):

@@ -51,7 +51,7 @@ proc initVisualWaypointLayer*(this: VisualWaypointLayer, remoteInfo: RemoteInfo,
         initWaypointLayer(this, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
 
 proc newVisualWaypointLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: JArray[Group], rootName: string, name: string, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): VisualWaypointLayer =
-    result = VisualWaypointLayer()
+    result = jnewNamed(VisualWaypointLayer(), "org.allbinary.game.layer.waypoint.VisualWaypointLayer")
     initVisualWaypointLayer(result, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
 
 method createHudPaintable*(this: VisualWaypointLayer): SelectionHudPaintable {.discardable.} =

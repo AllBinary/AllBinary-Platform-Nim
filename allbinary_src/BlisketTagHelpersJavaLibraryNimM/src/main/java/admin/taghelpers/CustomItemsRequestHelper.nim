@@ -92,7 +92,7 @@ proc initCustomItemsRequestHelper*(this: CustomItemsRequestHelper, hashMap: Hash
         this.getFormData()
 
 proc newCustomItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): CustomItemsRequestHelper =
-    result = CustomItemsRequestHelper()
+    result = jnewNamed(CustomItemsRequestHelper(), "admin.taghelpers.CustomItemsRequestHelper")
     initCustomItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: CustomItemsRequestHelper) {.base.} =

@@ -64,7 +64,7 @@ proc initHtmlNameMathData*(this: HtmlNameMathData) =
         discard
 
 proc newHtmlNameMathData*(): HtmlNameMathData =
-    result = HtmlNameMathData()
+    result = jnewNamed(HtmlNameMathData(), "org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData")
     initHtmlNameMathData(result)
 
 when defined(jStaticCheck):

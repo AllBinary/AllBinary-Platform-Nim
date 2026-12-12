@@ -71,7 +71,7 @@ proc initShaderManager*(this: ShaderManager, GL_VERTEX_SHADER: int32, GL_FRAGMEN
         this.GL_FRAGMENT_SHADER = GL_FRAGMENT_SHADER
 
 proc newShaderManager*(GL_VERTEX_SHADER: int32, GL_FRAGMENT_SHADER: int32): ShaderManager =
-    result = ShaderManager()
+    result = jnewNamed(ShaderManager(), "org.allbinary.graphics.opengles.shader.ShaderManager")
     initShaderManager(result, GL_VERTEX_SHADER, GL_FRAGMENT_SHADER)
 
 method load*(this: ShaderManager, gl: GL10, resource: string, shaderAsStringArray: JArray[string], shaderType: int32): int32 {.base, discardable.} =

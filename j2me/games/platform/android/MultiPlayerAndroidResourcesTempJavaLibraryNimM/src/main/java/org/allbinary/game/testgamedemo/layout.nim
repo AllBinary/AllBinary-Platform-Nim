@@ -67,6 +67,6 @@ proc initlayout*(this: layout) =
     discard
 
 proc newlayout*(): layout =
-    result = layout()
+    result = jnewNamed(layout(), "org.allbinary.game.testgamedemo.layout")
     initlayout(result)
 

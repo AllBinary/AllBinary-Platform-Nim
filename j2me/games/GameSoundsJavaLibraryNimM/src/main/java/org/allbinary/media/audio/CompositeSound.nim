@@ -37,7 +37,7 @@ proc initCompositeSound*(this: CompositeSound, resource: string) =
         initSound(this, resource)
 
 proc newCompositeSound*(resource: string): CompositeSound =
-    result = CompositeSound()
+    result = jnewNamed(CompositeSound(), "org.allbinary.media.audio.CompositeSound")
     initCompositeSound(result, resource)
 
 method init*(this: CompositeSound) =

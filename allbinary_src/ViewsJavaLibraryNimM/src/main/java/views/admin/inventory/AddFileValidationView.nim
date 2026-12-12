@@ -135,12 +135,12 @@ proc initAddFileValidationView*(this: AddFileValidationView, transformInfoInterf
         this.initFieldsAddFileValidationView()
 
 proc newAddFileValidationView*(transformInfoInterface: TransformInfoInterface): AddFileValidationView =
-    result = AddFileValidationView()
+    result = jnewNamed(AddFileValidationView(), "views.admin.inventory.AddFileValidationView")
     initAddFileValidationView(result, transformInfoInterface)
 
 method isValid*(this: AddFileValidationView): bool {.base, discardable.} =
         try:
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if StringValidationUtil.getInstance().isEmpty(command) or (jCompareTo(command, AddFileValidationView.ADDPRODUCT) != 0 and jCompareTo(command, AddFileValidationView.NEXTSTEP) != 0):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     var stringBuffer: StringMaker = newStringMaker()
@@ -193,7 +193,7 @@ method toValidationInfoNode*(this: AddFileValidationView, document: Document): N
 method validationInfo*(this: AddFileValidationView): string {.base, discardable.} =
         try:
             var stringBuffer: StringMaker = newStringMaker()
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if StringValidationUtil.getInstance().isEmpty(command) or (jCompareTo(command, AddFileValidationView.ADDPRODUCT) != 0 and jCompareTo(command, AddFileValidationView.NEXTSTEP) != 0):
                 return StringUtil.getInstance().EMPTY_STRING
             var basicItemValidation: BasicItemValidation = newBasicItemValidation(this.itemInterface)
@@ -302,7 +302,7 @@ method validationInfo*(this: AddFileValidationView, stringBuffer: StringMaker, f
             stringBuffer.append("<br/>")
 
 method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInterface {.discardable.} =
-        return procCall InventoryItemView(this).getTransformInfoInterface()
+        return procCall(InventoryItemView(this).getTransformInfoInterface())
 
 when defined(jStaticCheck):
     proc jStaticCheckAddFileValidationView() {.used.} =

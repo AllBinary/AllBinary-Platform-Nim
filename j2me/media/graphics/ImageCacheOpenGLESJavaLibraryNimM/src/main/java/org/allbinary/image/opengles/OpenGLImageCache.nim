@@ -81,7 +81,7 @@ proc initOpenGLImageCache*(this: OpenGLImageCache) =
         discard
 
 proc newOpenGLImageCache*(): OpenGLImageCache =
-    result = OpenGLImageCache()
+    result = jnewNamed(OpenGLImageCache(), "org.allbinary.image.opengles.OpenGLImageCache")
     initOpenGLImageCache(result)
 
 method addListener*(this: OpenGLImageCache, renderer: JObject) =

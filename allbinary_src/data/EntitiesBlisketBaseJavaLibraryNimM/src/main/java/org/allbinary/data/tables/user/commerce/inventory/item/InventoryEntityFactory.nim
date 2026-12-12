@@ -67,7 +67,7 @@ proc initInventoryEntityFactory*(this: InventoryEntityFactory) =
         discard
 
 proc newInventoryEntityFactory*(): InventoryEntityFactory =
-    result = InventoryEntityFactory()
+    result = jnewNamed(InventoryEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory")
     initInventoryEntityFactory(result)
 
 method getInventoryEntityInstance*(this: InventoryEntityFactory): InventoryEntity {.base, discardable.} =

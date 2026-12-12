@@ -37,7 +37,7 @@ proc initGenericInputAutomationAction*(this: GenericInputAutomationAction) =
         discard
 
 proc newGenericInputAutomationAction*(): GenericInputAutomationAction =
-    result = GenericInputAutomationAction()
+    result = jnewNamed(GenericInputAutomationAction(), "org.allbinary.input.automation.module.generic.GenericInputAutomationAction")
     initGenericInputAutomationAction(result)
 
 method test*(this: GenericInputAutomationAction) {.base.} =

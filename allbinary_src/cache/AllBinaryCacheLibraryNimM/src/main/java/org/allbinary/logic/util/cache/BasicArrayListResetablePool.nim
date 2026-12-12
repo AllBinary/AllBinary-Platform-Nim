@@ -38,7 +38,7 @@ proc initBasicArrayListResetablePool*(this: BasicArrayListResetablePool, cacheab
         initAbstractArrayListPool(this, cacheableInterfaceFactoryInterface)
 
 proc newBasicArrayListResetablePool*(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface): BasicArrayListResetablePool =
-    result = BasicArrayListResetablePool()
+    result = jnewNamed(BasicArrayListResetablePool(), "org.allbinary.logic.util.cache.BasicArrayListResetablePool")
     initBasicArrayListResetablePool(result, cacheableInterfaceFactoryInterface)
 
 method clear*(this: BasicArrayListResetablePool) =

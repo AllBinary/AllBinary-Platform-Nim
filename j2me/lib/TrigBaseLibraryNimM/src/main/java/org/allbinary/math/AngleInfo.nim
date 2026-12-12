@@ -77,7 +77,7 @@ proc initAngleInfo*(this: AngleInfo, angleIncrementInfo: AngleIncrementInfo) =
         this.angleIncrementInfo = angleIncrementInfo
 
 proc newAngleInfo*(angleIncrementInfo: AngleIncrementInfo): AngleInfo =
-    result = AngleInfo()
+    result = jnewNamed(AngleInfo(), "org.allbinary.math.AngleInfo")
     initAngleInfo(result, angleIncrementInfo)
 
 method adjustAngle*(this: AngleInfo, frame: int32) {.base.} =

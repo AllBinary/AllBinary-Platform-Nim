@@ -73,7 +73,7 @@ proc initPathCacheFactory*(this: PathCacheFactory) =
         discard
 
 proc newPathCacheFactory*(): PathCacheFactory =
-    result = PathCacheFactory()
+    result = jnewNamed(PathCacheFactory(), "org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory")
     initPathCacheFactory(result)
 
 proc getInstance*(t: typedesc[PathCacheFactory]): PathCacheFactory {.discardable.} =

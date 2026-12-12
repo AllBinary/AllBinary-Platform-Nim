@@ -86,7 +86,7 @@ proc initFileData*(this: FileData) =
         discard
 
 proc newFileData*(): FileData =
-    result = FileData()
+    result = jnewNamed(FileData(), "org.allbinary.logic.io.file.FileData")
     initFileData(result)
 
 when defined(jStaticCheck):

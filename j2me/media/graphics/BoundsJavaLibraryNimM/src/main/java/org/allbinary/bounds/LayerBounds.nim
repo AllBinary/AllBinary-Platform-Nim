@@ -59,7 +59,7 @@ proc initLayerBounds*(this: LayerBounds, rectangle: Rectangle) =
         this.rectangle = rectangle
 
 proc newLayerBounds*(rectangle: Rectangle): LayerBounds =
-    result = LayerBounds()
+    result = jnewNamed(LayerBounds(), "org.allbinary.bounds.LayerBounds")
     initLayerBounds(result, rectangle)
 
 method getRectangleP*(this: LayerBounds): Rectangle {.base, discardable.} =

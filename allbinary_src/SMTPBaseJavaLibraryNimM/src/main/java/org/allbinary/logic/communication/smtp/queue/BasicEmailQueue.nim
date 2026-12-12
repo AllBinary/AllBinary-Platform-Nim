@@ -91,7 +91,7 @@ proc initBasicEmailQueue*(this: BasicEmailQueue) =
         discard
 
 proc newBasicEmailQueue*(): BasicEmailQueue =
-    result = BasicEmailQueue()
+    result = jnewNamed(BasicEmailQueue(), "org.allbinary.logic.communication.smtp.queue.BasicEmailQueue")
     initBasicEmailQueue(result)
 
 proc getInstance*(t: typedesc[BasicEmailQueue]): BasicEmailQueue {.discardable.} =

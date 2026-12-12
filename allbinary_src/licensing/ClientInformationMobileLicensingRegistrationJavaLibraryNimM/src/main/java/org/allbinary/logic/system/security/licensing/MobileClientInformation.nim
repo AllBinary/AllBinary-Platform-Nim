@@ -87,11 +87,11 @@ proc initMobileClientInformation*(this: MobileClientInformation, name: string, v
             this.logUtil.putF("Don't Use Hard Coded Selling", this, commonStrings.CONSTRUCTOR)
 
 proc newMobileClientInformation*(name: string, version: string, specialName: string, shortName: string): MobileClientInformation =
-    result = MobileClientInformation()
+    result = jnewNamed(MobileClientInformation(), "org.allbinary.logic.system.security.licensing.MobileClientInformation")
     initMobileClientInformation(result, name, version, specialName, shortName)
 
 method toHashtable*(this: MobileClientInformation): ABHashtable {.discardable.} =
-        let hashtable: ABHashtable = procCall AbeClientInformation(this).toHashtable()
+        let hashtable: ABHashtable = procCall(AbeClientInformation(this).toHashtable())
         let registrationConfiguration: RegistrationConfiguration = RegistrationConfiguration.getInstance()
         hashtable.put(registrationConfiguration.NAME, registrationConfiguration.getRegistrationCode())
         return hashtable

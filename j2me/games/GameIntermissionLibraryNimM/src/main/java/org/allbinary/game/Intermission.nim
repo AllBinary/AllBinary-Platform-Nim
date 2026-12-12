@@ -53,7 +53,7 @@ proc initIntermission*(this: Intermission) =
         discard
 
 proc newIntermission*(): Intermission =
-    result = Intermission()
+    result = jnewNamed(Intermission(), "org.allbinary.game.Intermission")
     initIntermission(result)
 
 method setListener*(this: Intermission, enableListener: IntermissionEnableListenerInterface) =

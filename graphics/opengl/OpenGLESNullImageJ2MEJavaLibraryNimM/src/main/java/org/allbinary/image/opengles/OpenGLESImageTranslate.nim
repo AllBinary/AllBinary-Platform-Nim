@@ -51,7 +51,7 @@ proc initOpenGLESImageTranslate*(this: OpenGLESImageTranslate) =
     discard
 
 proc newOpenGLESImageTranslate*(): OpenGLESImageTranslate =
-    result = OpenGLESImageTranslate()
+    result = jnewNamed(OpenGLESImageTranslate(), "org.allbinary.image.opengles.OpenGLESImageTranslate")
     initOpenGLESImageTranslate(result)
 
 proc getInstance*(t: typedesc[OpenGLESImageTranslate]): OpenGLESImageTranslate {.discardable.} =

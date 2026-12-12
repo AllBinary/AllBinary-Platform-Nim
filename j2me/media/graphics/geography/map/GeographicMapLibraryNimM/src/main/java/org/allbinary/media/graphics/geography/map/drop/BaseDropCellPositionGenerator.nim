@@ -43,7 +43,7 @@ proc initBaseDropCellPositionGenerator*(this: BaseDropCellPositionGenerator) =
     discard
 
 proc newBaseDropCellPositionGenerator*(): BaseDropCellPositionGenerator =
-    result = BaseDropCellPositionGenerator()
+    result = jnewNamed(BaseDropCellPositionGenerator(), "org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator")
     initBaseDropCellPositionGenerator(result)
 
 method getName*(this: BaseDropCellPositionGenerator): string {.discardable.} =

@@ -45,7 +45,7 @@ proc initProgressEndListener*(this: ProgressEndListener) =
     discard
 
 proc newProgressEndListener*(): ProgressEndListener =
-    result = ProgressEndListener()
+    result = jnewNamed(ProgressEndListener(), "org.allbinary.graphics.canvas.transition.progress.ProgressEndListener")
     initProgressEndListener(result)
 
 method onEndEvent*(this: ProgressEndListener) {.base.} =

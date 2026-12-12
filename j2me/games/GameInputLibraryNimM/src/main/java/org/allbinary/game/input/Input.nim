@@ -49,7 +49,7 @@ proc initInput*(this: Input, id: int32, name: string) =
         this.setName(name)
 
 proc newInput*(id: int32, name: string): Input =
-    result = Input()
+    result = jnewNamed(Input(), "org.allbinary.game.input.Input")
     initInput(result, id, name)
 
 method getId*(this: Input): int32 {.base, discardable.} =

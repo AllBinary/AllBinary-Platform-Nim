@@ -93,7 +93,7 @@ proc initMetaValidation*(this: MetaValidation, htmlMetaAttributeData: HtmlMetaAt
         this.content = contentValue
 
 proc newMetaValidation*(htmlMetaAttributeData: HtmlMetaAttributeData, label: string, attributeValue: string, contentValue: string): MetaValidation =
-    result = MetaValidation()
+    result = jnewNamed(MetaValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetaValidation")
     initMetaValidation(result, htmlMetaAttributeData, label, attributeValue, contentValue)
 
 proc initMetaValidation*(this: MetaValidation, document: Document) =
@@ -102,7 +102,7 @@ proc initMetaValidation*(this: MetaValidation, document: Document) =
         raise newJException("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED)
 
 proc newMetaValidation*(document: Document): MetaValidation =
-    result = MetaValidation()
+    result = jnewNamed(MetaValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetaValidation")
     initMetaValidation(result, document)
 
 method isValid*(this: MetaValidation): bool {.discardable.} =

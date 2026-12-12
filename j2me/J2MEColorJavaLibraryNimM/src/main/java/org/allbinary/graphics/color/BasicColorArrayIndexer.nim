@@ -47,7 +47,7 @@ proc initBasicColorArrayIndexer*(this: BasicColorArrayIndexer, basicColorArray: 
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.basicColorArray.length)
 
 proc newBasicColorArrayIndexer*(basicColorArray: JArray[BasicColor]): BasicColorArrayIndexer =
-    result = BasicColorArrayIndexer()
+    result = jnewNamed(BasicColorArrayIndexer(), "org.allbinary.graphics.color.BasicColorArrayIndexer")
     initBasicColorArrayIndexer(result, basicColorArray)
 
 method next*(this: BasicColorArrayIndexer) {.base.} =

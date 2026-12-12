@@ -59,7 +59,7 @@ proc initABToGBUtil*(this: ABToGBUtil) =
     this.initFieldsABToGBUtil()
 
 proc newABToGBUtil*(): ABToGBUtil =
-    result = ABToGBUtil()
+    result = jnewNamed(ABToGBUtil(), "org.allbinary.game.canvas.ABToGBUtil")
     initABToGBUtil(result)
 
 proc getInstance*(t: typedesc[ABToGBUtil]): ABToGBUtil {.discardable.} =

@@ -42,7 +42,7 @@ proc initScrollMapGameInputProcessor*(this: ScrollMapGameInputProcessor, scrollM
         this.scrollMapPlayerGameInput = scrollMapPlayerGameInput
 
 proc newScrollMapGameInputProcessor*(scrollMapPlayerGameInput: ScrollMapPlayerGameInput): ScrollMapGameInputProcessor =
-    result = ScrollMapGameInputProcessor()
+    result = jnewNamed(ScrollMapGameInputProcessor(), "org.allbinary.game.input.ScrollMapGameInputProcessor")
     initScrollMapGameInputProcessor(result, scrollMapPlayerGameInput)
 
 when declared(newScrollMapGameInputProcessorHook1):

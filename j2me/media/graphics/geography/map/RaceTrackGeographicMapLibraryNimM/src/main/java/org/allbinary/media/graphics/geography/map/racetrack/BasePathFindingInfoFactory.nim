@@ -65,7 +65,7 @@ proc initBasePathFindingInfoFactory*(this: BasePathFindingInfoFactory) =
     this.initFieldsBasePathFindingInfoFactory()
 
 proc newBasePathFindingInfoFactory*(): BasePathFindingInfoFactory =
-    result = BasePathFindingInfoFactory()
+    result = jnewNamed(BasePathFindingInfoFactory(), "org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory")
     initBasePathFindingInfoFactory(result)
 
 method init*(this: BasePathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]]) {.base.} =

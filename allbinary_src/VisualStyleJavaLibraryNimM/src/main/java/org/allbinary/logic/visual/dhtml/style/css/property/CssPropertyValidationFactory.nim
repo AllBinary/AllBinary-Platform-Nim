@@ -38,7 +38,7 @@ proc initCssPropertyValidationFactory*(this: CssPropertyValidationFactory) =
         discard
 
 proc newCssPropertyValidationFactory*(): CssPropertyValidationFactory =
-    result = CssPropertyValidationFactory()
+    result = jnewNamed(CssPropertyValidationFactory(), "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValidationFactory")
     initCssPropertyValidationFactory(result)
 
 proc getInstance*(t: typedesc[CssPropertyValidationFactory], node: Node): ValidationInterface {.discardable.} =

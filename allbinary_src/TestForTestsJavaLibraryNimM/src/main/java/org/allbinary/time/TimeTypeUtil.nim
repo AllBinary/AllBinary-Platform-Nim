@@ -47,7 +47,7 @@ proc initTimeTypeUtil*(this: TimeTypeUtil) =
     this.initFieldsTimeTypeUtil()
 
 proc newTimeTypeUtil*(): TimeTypeUtil =
-    result = TimeTypeUtil()
+    result = jnewNamed(TimeTypeUtil(), "org.allbinary.time.TimeTypeUtil")
     initTimeTypeUtil(result)
 
 proc getInstance*(t: typedesc[TimeTypeUtil]): TimeTypeUtil {.discardable.} =

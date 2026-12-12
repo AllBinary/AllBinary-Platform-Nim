@@ -50,7 +50,7 @@ proc initRTSLayerInfoPaintable*(this: RTSLayerInfoPaintable) =
         discard
 
 proc newRTSLayerInfoPaintable*(): RTSLayerInfoPaintable =
-    result = RTSLayerInfoPaintable()
+    result = jnewNamed(RTSLayerInfoPaintable(), "org.allbinary.game.layer.RTSLayerInfoPaintable")
     initRTSLayerInfoPaintable(result)
 
 method update*(this: RTSLayerInfoPaintable) =

@@ -69,7 +69,7 @@ proc initSpecialAnimation*(this: SpecialAnimation, animationBehavior: AnimationB
         initIndexedAnimation(this, animationBehavior)
 
 proc newSpecialAnimation*(animationBehavior: AnimationBehavior): SpecialAnimation =
-    result = SpecialAnimation()
+    result = jnewNamed(SpecialAnimation(), "org.allbinary.animation.special.SpecialAnimation")
     initSpecialAnimation(result, animationBehavior)
 
 method nextFrame*(this: SpecialAnimation) =

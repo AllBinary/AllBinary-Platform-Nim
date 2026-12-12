@@ -92,7 +92,7 @@ proc initImageCache*(this: ImageCache) =
         discard
 
 proc newImageCache*(): ImageCache =
-    result = ImageCache()
+    result = jnewNamed(ImageCache(), "org.allbinary.image.ImageCache")
     initImageCache(result)
 
 method addListener*(this: ImageCache, renderer: JObject) {.base.} =
@@ -130,10 +130,10 @@ method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_j
 
 method getWithKey*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-        let resourceId: int32 = jUnboxInteger(resourceUtil.getResourceId(jstr(key)))
+        let resourceId: int32 = jUnboxInteger(resourceUtil.getResourceId(jCastString(key)))
         var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getImage(resourceId)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
-            let inputStream: InputStream = resourceUtil.getResourceAsStream(jstr(key))
+            let inputStream: InputStream = resourceUtil.getResourceAsStream(jCastString(key))
             try:
                 this.logUtil.putF(Memory.getInfo(), this, this.commonStrings.GET)
                 image = this.createImageFromInputStream(key, inputStream)

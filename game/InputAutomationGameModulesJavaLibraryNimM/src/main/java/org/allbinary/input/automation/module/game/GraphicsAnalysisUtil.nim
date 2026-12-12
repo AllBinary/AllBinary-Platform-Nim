@@ -59,7 +59,7 @@ proc initGraphicsAnalysisUtil*(this: GraphicsAnalysisUtil) =
         discard
 
 proc newGraphicsAnalysisUtil*(): GraphicsAnalysisUtil =
-    result = GraphicsAnalysisUtil()
+    result = jnewNamed(GraphicsAnalysisUtil(), "org.allbinary.input.automation.module.game.GraphicsAnalysisUtil")
     initGraphicsAnalysisUtil(result)
 
 proc getNominator*(t: typedesc[GraphicsAnalysisUtil], bufferedImage: BufferedImage, min_x: int32, max_x: int32, y: int32): float64 {.discardable.} =

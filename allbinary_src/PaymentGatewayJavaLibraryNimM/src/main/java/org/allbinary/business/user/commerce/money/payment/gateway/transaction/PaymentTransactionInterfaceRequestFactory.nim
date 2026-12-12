@@ -116,7 +116,7 @@ proc initPaymentTransactionInterfaceRequestFactory*(this: PaymentTransactionInte
         discard
 
 proc newPaymentTransactionInterfaceRequestFactory*(): PaymentTransactionInterfaceRequestFactory =
-    result = PaymentTransactionInterfaceRequestFactory()
+    result = jnewNamed(PaymentTransactionInterfaceRequestFactory(), "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory")
     initPaymentTransactionInterfaceRequestFactory(result)
 
 method getInstance*(this: PaymentTransactionInterfaceRequestFactory, transformInfoInterface: TransformInfoInterface): PaymentTransactionInterface {.base, discardable.} =
@@ -157,7 +157,7 @@ method generateFromTestData*(this: PaymentTransactionInterfaceRequestFactory, tr
             var weblisketSession: WeblisketSession = newWeblisketSession(propertiesHashMap, pageContext)
             var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(weblisketSession.getStoreName())
             var httpServletRequest: HttpServletRequest = HttpServletRequest(JObject(pageContext.getRequest()))
-            var gatewayName: string = jstr(weblisketSession.getPaymentMethod())
+            var gatewayName: string = jCastString(weblisketSession.getPaymentMethod())
             if StringValidationUtil.getInstance().isEmpty(gatewayName):
                 gatewayName = httpServletRequest.getParameter(PaymentGatewayData.NAME.toString())
             var transactionType: string = httpServletRequest.getParameter(PaymentData.TRANSACTIONTYPE)

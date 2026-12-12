@@ -91,7 +91,7 @@ proc initAllBinarySensorManager*(this: AllBinarySensorManager) =
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newAllBinarySensorManager*(): AllBinarySensorManager =
-    result = AllBinarySensorManager()
+    result = jnewNamed(AllBinarySensorManager(), "org.allbinary.input.AllBinarySensorManager")
     initAllBinarySensorManager(result)
 
 method init*(this: AllBinarySensorManager) {.base.} =

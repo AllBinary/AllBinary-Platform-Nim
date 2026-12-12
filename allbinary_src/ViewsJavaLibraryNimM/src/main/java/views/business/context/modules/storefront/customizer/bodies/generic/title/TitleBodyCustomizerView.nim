@@ -90,7 +90,7 @@ proc initTitleBodyCustomizerView*(this: TitleBodyCustomizerView, transformInfoIn
         this.initFieldsTitleBodyCustomizerView()
 
 proc newTitleBodyCustomizerView*(transformInfoInterface: TransformInfoInterface): TitleBodyCustomizerView =
-    result = TitleBodyCustomizerView()
+    result = jnewNamed(TitleBodyCustomizerView(), "views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView")
     initTitleBodyCustomizerView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: TitleBodyCustomizerView) {.base.} =

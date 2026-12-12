@@ -32,7 +32,7 @@ proc initGameFeature*(this: GameFeature, name: string) =
         initFeature(this, name)
 
 proc newGameFeature*(name: string): GameFeature =
-    result = GameFeature()
+    result = jnewNamed(GameFeature(), "org.allbinary.game.configuration.feature.GameFeature")
     initGameFeature(result, name)
 
 when declared(newGameFeatureHook1):

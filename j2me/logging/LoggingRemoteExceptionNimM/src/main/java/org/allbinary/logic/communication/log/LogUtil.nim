@@ -95,7 +95,7 @@ proc initLogUtil*(this: LogUtil) =
         discard
 
 proc newLogUtil*(): LogUtil =
-    result = LogUtil()
+    result = jnewNamed(LogUtil(), "org.allbinary.logic.communication.log.LogUtil")
     initLogUtil(result)
 
 method putL*(this: LogUtil, log: Log) {.base.} =

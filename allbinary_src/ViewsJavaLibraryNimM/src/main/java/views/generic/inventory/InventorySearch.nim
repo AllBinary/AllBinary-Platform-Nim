@@ -92,7 +92,7 @@ proc initInventorySearch*(this: InventorySearch, searchRequest: SearchRequest) =
         this.searchRequest = searchRequest
 
 proc newInventorySearch*(searchRequest: SearchRequest): InventorySearch =
-    result = InventorySearch()
+    result = jnewNamed(InventorySearch(), "views.generic.inventory.InventorySearch")
     initInventorySearch(result, searchRequest)
 
 method searchSingleStaticPage*(this: InventorySearch): string {.discardable.} =
@@ -100,7 +100,7 @@ method searchSingleStaticPage*(this: InventorySearch): string {.discardable.} =
             var storeFront: StoreFrontInterface = this.searchRequest.getStoreFront()
             var searchParams: SearchParams = this.searchRequest.getParams()
             var columnValueHashMap: HashMap = searchParams.get()
-            var file: string = newStaticPagesEntity().getFile(storeFront.getName(), newReplace("-", CommonSeps.getInstance().SPACE).all(jstr(columnValueHashMap.get(this.basicItemData.KEYWORDS))))
+            var file: string = newStaticPagesEntity().getFile(storeFront.getName(), newReplace("-", CommonSeps.getInstance().SPACE).all(jCastString(columnValueHashMap.get(this.basicItemData.KEYWORDS))))
             if StringValidationUtil.getInstance().isEmpty(file):
                 return ""
             else:

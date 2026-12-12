@@ -97,7 +97,7 @@ proc initSimpleFileUtil*(this: SimpleFileUtil) =
     this.initFieldsSimpleFileUtil()
 
 proc newSimpleFileUtil*(): SimpleFileUtil =
-    result = SimpleFileUtil()
+    result = jnewNamed(SimpleFileUtil(), "org.allbinary.logic.io.file.SimpleFileUtil")
     initSimpleFileUtil(result)
 
 proc getInstance*(t: typedesc[SimpleFileUtil]): SimpleFileUtil {.discardable.} =

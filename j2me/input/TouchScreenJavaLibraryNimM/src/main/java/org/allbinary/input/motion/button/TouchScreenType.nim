@@ -39,7 +39,7 @@ proc initTouchScreenType*(this: TouchScreenType, name: string) =
         this.name = name
 
 proc newTouchScreenType*(name: string): TouchScreenType =
-    result = TouchScreenType()
+    result = jnewNamed(TouchScreenType(), "org.allbinary.input.motion.button.TouchScreenType")
     initTouchScreenType(result, name)
 
 method getName*(this: TouchScreenType): string {.base, discardable.} =

@@ -70,7 +70,7 @@ proc initStaticPagesRequestHelperFactory*(this: StaticPagesRequestHelperFactory)
         discard
 
 proc newStaticPagesRequestHelperFactory*(): StaticPagesRequestHelperFactory =
-    result = StaticPagesRequestHelperFactory()
+    result = jnewNamed(StaticPagesRequestHelperFactory(), "admin.taghelpers.StaticPagesRequestHelperFactory")
     initStaticPagesRequestHelperFactory(result)
 
 method getInstance*(this: StaticPagesRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

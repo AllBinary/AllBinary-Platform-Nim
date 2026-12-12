@@ -58,7 +58,7 @@ proc initNullPlayerGameInputComposite*(this: NullPlayerGameInputComposite) =
     discard
 
 proc newNullPlayerGameInputComposite*(): NullPlayerGameInputComposite =
-    result = NullPlayerGameInputComposite()
+    result = jnewNamed(NullPlayerGameInputComposite(), "org.allbinary.game.input.NullPlayerGameInputComposite")
     initNullPlayerGameInputComposite(result)
 
 method getName*(this: NullPlayerGameInputComposite): string {.discardable.} =

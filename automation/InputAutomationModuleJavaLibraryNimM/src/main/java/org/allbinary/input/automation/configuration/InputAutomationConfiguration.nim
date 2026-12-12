@@ -84,7 +84,7 @@ proc initInputAutomationConfiguration*(this: InputAutomationConfiguration) =
         discard
 
 proc newInputAutomationConfiguration*(): InputAutomationConfiguration =
-    result = InputAutomationConfiguration()
+    result = jnewNamed(InputAutomationConfiguration(), "org.allbinary.input.automation.configuration.InputAutomationConfiguration")
     initInputAutomationConfiguration(result)
 
 proc getFile*(t: typedesc[InputAutomationConfiguration]): JFile {.discardable.} =

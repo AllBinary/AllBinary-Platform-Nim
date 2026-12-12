@@ -45,7 +45,7 @@ proc initThirdPartyStore*(this: ThirdPartyStore, name: string) =
         this.name = name
 
 proc newThirdPartyStore*(name: string): ThirdPartyStore =
-    result = ThirdPartyStore()
+    result = jnewNamed(ThirdPartyStore(), "org.allbinary.thirdparty.store.ThirdPartyStore")
     initThirdPartyStore(result, name)
 
 method authorize*(this: ThirdPartyStore, clientInformationInterface: AbeClientInformationInterface) {.base.} =

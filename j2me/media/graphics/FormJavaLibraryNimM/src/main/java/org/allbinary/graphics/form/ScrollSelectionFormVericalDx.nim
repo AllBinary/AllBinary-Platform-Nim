@@ -45,7 +45,7 @@ proc initScrollSelectionFormVericalDx*(this: ScrollSelectionFormVericalDx, scrol
         this.scrollSelectionForm = scrollSelectionForm
 
 proc newScrollSelectionFormVericalDx*(scrollSelectionForm: ScrollSelectionForm): ScrollSelectionFormVericalDx =
-    result = ScrollSelectionFormVericalDx()
+    result = jnewNamed(ScrollSelectionFormVericalDx(), "org.allbinary.graphics.form.ScrollSelectionFormVericalDx")
     initScrollSelectionFormVericalDx(result, scrollSelectionForm)
 
 method getDx*(this: ScrollSelectionFormVericalDx, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.} =

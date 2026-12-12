@@ -63,12 +63,12 @@ proc initSecondaryThreadPool*(this: SecondaryThreadPool, poolName: string, numTh
         initThreadPool(this, poolName, numThreads, priority)
 
 proc newSecondaryThreadPool*(poolName: string, numThreads: int32, priority: int32): SecondaryThreadPool =
-    result = SecondaryThreadPool()
+    result = jnewNamed(SecondaryThreadPool(), "org.allbinary.thread.SecondaryThreadPool")
     initSecondaryThreadPool(result, poolName, numThreads, priority)
 
 method runTask*(this: SecondaryThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(StringUtil.getInstance().toString(task)).appendlong(jCurrentTimeMillis()).toString(), this, this.threadPoolStrings.ADD_TASK)
-        jSuperStatement(procCall ThreadPool(this).runTask(task))
+        jSuperStatement(procCall(ThreadPool(this).runTask(task)))
 
 method startTask*(this: SecondaryThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(this.threadPoolStrings.START_TASK).append(StringUtil.getInstance().toString(task)).appendlong(jCurrentTimeMillis()).toString(), this, this.commonStrings.RUN)

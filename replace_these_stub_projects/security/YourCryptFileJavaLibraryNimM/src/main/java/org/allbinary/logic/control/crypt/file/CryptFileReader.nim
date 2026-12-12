@@ -23,7 +23,7 @@ proc initCryptFileReader*(this: CryptFileReader, decryptedExtension: string, enc
         discard
 
 proc newCryptFileReader*(decryptedExtension: string, encryptedExtension: string): CryptFileReader =
-    result = CryptFileReader()
+    result = jnewNamed(CryptFileReader(), "org.allbinary.logic.control.crypt.file.CryptFileReader")
     initCryptFileReader(result, decryptedExtension, encryptedExtension)
 
 method get*(this: CryptFileReader, fileAbPath: AbPath): string {.base, discardable.} =

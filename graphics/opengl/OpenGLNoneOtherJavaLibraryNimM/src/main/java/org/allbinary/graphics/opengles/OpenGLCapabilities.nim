@@ -86,7 +86,7 @@ proc initOpenGLCapabilities*(this: OpenGLCapabilities) =
         discard
 
 proc newOpenGLCapabilities*(): OpenGLCapabilities =
-    result = OpenGLCapabilities()
+    result = jnewNamed(OpenGLCapabilities(), "org.allbinary.graphics.opengles.OpenGLCapabilities")
     initOpenGLCapabilities(result)
 
 method isInitialized*(this: OpenGLCapabilities): bool {.base, discardable.} =

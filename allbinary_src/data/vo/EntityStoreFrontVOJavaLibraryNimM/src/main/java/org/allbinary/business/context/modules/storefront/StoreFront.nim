@@ -289,7 +289,7 @@ proc initStoreFront*(this: StoreFront) =
         this.contextConfigurationInterface = newContextConfiguration()
 
 proc newStoreFront*(): StoreFront =
-    result = StoreFront()
+    result = jnewNamed(StoreFront(), "org.allbinary.business.context.modules.storefront.StoreFront")
     initStoreFront(result)
 
 proc initStoreFront*(this: StoreFront, request: HttpServletRequest) =
@@ -300,19 +300,19 @@ proc initStoreFront*(this: StoreFront, request: HttpServletRequest) =
         this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance("Admin"))
 
 proc newStoreFront*(request: HttpServletRequest): StoreFront =
-    result = StoreFront()
+    result = jnewNamed(StoreFront(), "org.allbinary.business.context.modules.storefront.StoreFront")
     initStoreFront(result, request)
 
 proc initStoreFront*(this: StoreFront, hashMap: HashMap) =
         this.initFieldsStoreFront()
         this.getFormData(hashMap)
-        let domDocumentString: string = jstr(hashMap.get(StoreFrontData.getInstance().CONFIGURATION))
+        let domDocumentString: string = jCastString(hashMap.get(StoreFrontData.getInstance().CONFIGURATION))
         if (jIsNil(domDocumentString)):
             let document: Document = DomDocumentHelper.create(domDocumentString)
             this.setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance().getInstance(document))
 
 proc newStoreFront*(hashMap: HashMap): StoreFront =
-    result = StoreFront()
+    result = jnewNamed(StoreFront(), "org.allbinary.business.context.modules.storefront.StoreFront")
     initStoreFront(result, hashMap)
 
 method isColumn*(this: StoreFront, columnName: string): bool {.base, discardable.} =
@@ -331,44 +331,44 @@ method get*(this: StoreFront, key: string, hashMap: HashMap): string {.base, dis
         return this.create(this.EMPTY_STRING, key, hashMap)
 
 method create*(this: StoreFront, append: string, key: string, hashMap: HashMap): string {.base, discardable.} =
-        var path: string = jstr(hashMap.get(key))
+        var path: string = jCastString(hashMap.get(key))
         if StringValidationUtil.getInstance().isEmpty(path):
             return this.EMPTY_STRING
         else:
             if this.isColumn(path):
-                return jstr(jstr(hashMap.get(path))) & jstr(append)
+                return jstr(jCastString(hashMap.get(path))) & jstr(append)
             else:
                 return path
 
 method getFormData*(this: StoreFront, storeHashMap: HashMap) {.base.} =
         var storeFrontData: StoreFrontData = StoreFrontData.getInstance()
-        this.name = jstr(storeHashMap.get(storeFrontData.NAME))
-        this.basketName = jstr(storeHashMap.get(storeFrontData.NAME))
-        this.homeHostName = jstr(storeHashMap.get(storeFrontData.HOMEHOSTNAME))
+        this.name = jCastString(storeHashMap.get(storeFrontData.NAME))
+        this.basketName = jCastString(storeHashMap.get(storeFrontData.NAME))
+        this.homeHostName = jCastString(storeHashMap.get(storeFrontData.HOMEHOSTNAME))
         this.homeHostNamePath = this.createPath(storeFrontData.HOMEHOSTNAMEPATH, storeHashMap)
-        this.hostName = jstr(storeHashMap.get(storeFrontData.HOSTNAME))
+        this.hostName = jCastString(storeHashMap.get(storeFrontData.HOSTNAME))
         this.hostNamePath = this.createPath(storeFrontData.HOSTNAMEPATH, storeHashMap)
-        this.testHomeHostName = jstr(storeHashMap.get(storeFrontData.TESTHOMEHOSTNAME))
+        this.testHomeHostName = jCastString(storeHashMap.get(storeFrontData.TESTHOMEHOSTNAME))
         this.testHomeHostNamePath = this.createPath(storeFrontData.TESTHOMEHOSTNAMEPATH, storeHashMap)
-        this.testHostName = jstr(storeHashMap.get(storeFrontData.TESTHOSTNAME))
+        this.testHostName = jCastString(storeHashMap.get(storeFrontData.TESTHOSTNAME))
         this.testHostNamePath = this.createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
         this.imagePath = this.createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
         this.staticPath = this.createPath(jstr(" Products") & jstr(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
         this.categoryPath = this.createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
-        this.inventoryControl = jstr(storeHashMap.get(storeFrontData.INVENTORYCONTROL))
-        this.subStores = jstr(storeHashMap.get(storeFrontData.SUBSTORES))
-        this.tagLocation = jstr(storeHashMap.get(storeFrontData.TAGLOCATION))
-        this.packageLocation = jstr(storeHashMap.get(storeFrontData.PACKAGELOCATION))
-        this.ftp = jstr(storeHashMap.get(storeFrontData.FTP))
+        this.inventoryControl = jCastString(storeHashMap.get(storeFrontData.INVENTORYCONTROL))
+        this.subStores = jCastString(storeHashMap.get(storeFrontData.SUBSTORES))
+        this.tagLocation = jCastString(storeHashMap.get(storeFrontData.TAGLOCATION))
+        this.packageLocation = jCastString(storeHashMap.get(storeFrontData.PACKAGELOCATION))
+        this.ftp = jCastString(storeHashMap.get(storeFrontData.FTP))
         this.ftpPath = this.createPath(storeFrontData.FTPPATH, storeHashMap)
-        this.ftpUserName = jstr(storeHashMap.get(storeFrontData.FTPUSERNAME))
-        this.ftpPassword = jstr(storeHashMap.get(storeFrontData.FTPPASSWORD))
-        this.testFtp = jstr(storeHashMap.get(storeFrontData.TESTFTP))
+        this.ftpUserName = jCastString(storeHashMap.get(storeFrontData.FTPUSERNAME))
+        this.ftpPassword = jCastString(storeHashMap.get(storeFrontData.FTPPASSWORD))
+        this.testFtp = jCastString(storeHashMap.get(storeFrontData.TESTFTP))
         this.testFtpPath = this.createPath(storeFrontData.TESTFTPPATH, storeHashMap)
-        this.testFtpUserName = jstr(storeHashMap.get(storeFrontData.TESTFTPUSERNAME))
-        this.testFtpPassword = jstr(storeHashMap.get(storeFrontData.TESTFTPPASSWORD))
-        this.timeCreated = jstr(storeHashMap.get(EntryData.getInstance().TIMECREATED))
-        this.lastModified = jstr(storeHashMap.get(EntryData.getInstance().LASTMODIFIED))
+        this.testFtpUserName = jCastString(storeHashMap.get(storeFrontData.TESTFTPUSERNAME))
+        this.testFtpPassword = jCastString(storeHashMap.get(storeFrontData.TESTFTPPASSWORD))
+        this.timeCreated = jCastString(storeHashMap.get(EntryData.getInstance().TIMECREATED))
+        this.lastModified = jCastString(storeHashMap.get(EntryData.getInstance().LASTMODIFIED))
 
 method isNameValid*(this: StoreFront): bool {.discardable.} =
         if (not StringValidationUtil.getInstance().isValidRequired(this.name, this.MINSTORENAMELENGTH, this.MAXCHAR)):

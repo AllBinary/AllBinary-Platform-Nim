@@ -40,7 +40,7 @@ proc initTrackingEventFactory*(this: TrackingEventFactory) =
         discard
 
 proc newTrackingEventFactory*(): TrackingEventFactory =
-    result = TrackingEventFactory()
+    result = jnewNamed(TrackingEventFactory(), "org.allbinary.game.tracking.TrackingEventFactory")
     initTrackingEventFactory(result)
 
 method getInstance*(this: TrackingEventFactory): AllBinaryEventObject {.discardable.} =

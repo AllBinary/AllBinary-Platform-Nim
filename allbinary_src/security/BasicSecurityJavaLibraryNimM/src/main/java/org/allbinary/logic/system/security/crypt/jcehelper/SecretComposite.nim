@@ -57,7 +57,7 @@ proc initSecretComposite*(this: SecretComposite, secretKey: SecretKey, cipher: C
         this.key = key
 
 proc newSecretComposite*(secretKey: SecretKey, cipher: Cipher, key: JArray[int8]): SecretComposite =
-    result = SecretComposite()
+    result = jnewNamed(SecretComposite(), "org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite")
     initSecretComposite(result, secretKey, cipher, key)
 
 method encrypt*(this: SecretComposite, array: JArray[int8]): JArray[int8] {.discardable.} =

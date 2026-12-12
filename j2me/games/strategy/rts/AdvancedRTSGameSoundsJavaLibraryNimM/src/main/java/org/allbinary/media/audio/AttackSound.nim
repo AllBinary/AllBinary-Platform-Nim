@@ -52,7 +52,7 @@ proc initAttackSound*(this: AttackSound) =
         initCompositeSound(this, "resource:/wav/attack.wav")
 
 proc newAttackSound*(): AttackSound =
-    result = AttackSound()
+    result = jnewNamed(AttackSound(), "org.allbinary.media.audio.AttackSound")
     initAttackSound(result)
 
 proc getInstance*(t: typedesc[AttackSound]): Sound {.discardable.} =

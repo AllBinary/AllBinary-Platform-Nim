@@ -94,7 +94,7 @@ proc initImageCache*(this: ImageCache) =
         discard
 
 proc newImageCache*(): ImageCache =
-    result = ImageCache()
+    result = jnewNamed(ImageCache(), "org.allbinary.image.ImageCache")
     initImageCache(result)
 
 method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
@@ -116,7 +116,7 @@ method get*(this: ImageCache, caller: string, width: int32, height: int32): JQ_j
 
 method get*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
         let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-        let resourceId: int32 = jUnboxInteger(resourceUtil.getResourceId(jstr(key)))
+        let resourceId: int32 = jUnboxInteger(resourceUtil.getResourceId(jCastString(key)))
         var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getImage(resourceId)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
             let inputStream: InputStream = nil
@@ -149,7 +149,7 @@ method getIndex*(this: ImageCache, key: JObject): int32 {.base, discardable.} =
         raise newJException("RuntimeException", "")
 
 method createImage*(this: ImageCache, key: JObject, inputStream: InputStream): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
-        return JQ_javax_microedition_lcdui_ImageModule.Image.createImageLater(jstr(key), -1, -1)
+        return JQ_javax_microedition_lcdui_ImageModule.Image.createImageLater(jCastString(key), -1, -1)
 
 method isLazy*(this: ImageCache): bool {.base, discardable.} =
         raise newJException("RuntimeException", "")

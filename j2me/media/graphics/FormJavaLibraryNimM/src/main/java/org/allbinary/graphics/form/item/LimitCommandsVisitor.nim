@@ -52,7 +52,7 @@ proc initLimitCommandsVisitor*(this: LimitCommandsVisitor) =
         this.isNotSmallDisplay = (displayInfo.isPortrait() and displayInfo.getLastHeight() > ScreenInfo.getInstance().SMALL_WIDTH) or ((not displayInfo.isPortrait()) and displayInfo.getLastHeight() > ScreenInfo.getInstance().SMALL_HEIGHT)
 
 proc newLimitCommandsVisitor*(): LimitCommandsVisitor =
-    result = LimitCommandsVisitor()
+    result = jnewNamed(LimitCommandsVisitor(), "org.allbinary.graphics.form.item.LimitCommandsVisitor")
     initLimitCommandsVisitor(result)
 
 method visit*(this: LimitCommandsVisitor, anyType: JObject): JObject {.discardable.} =

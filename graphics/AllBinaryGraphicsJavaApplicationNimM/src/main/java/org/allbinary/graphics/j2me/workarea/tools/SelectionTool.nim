@@ -141,7 +141,7 @@ proc initSelectionTool*(this: SelectionTool, canvasJPanel: CanvasJPanel) =
         this.canvasJPanel = canvasJPanel
 
 proc newSelectionTool*(canvasJPanel: CanvasJPanel): SelectionTool =
-    result = SelectionTool()
+    result = jnewNamed(SelectionTool(), "org.allbinary.graphics.j2me.workarea.tools.SelectionTool")
     initSelectionTool(result, canvasJPanel)
 
 method setColor*(this: SelectionTool, color: Color) =

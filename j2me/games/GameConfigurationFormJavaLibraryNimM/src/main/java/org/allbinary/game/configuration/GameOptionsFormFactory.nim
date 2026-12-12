@@ -66,7 +66,7 @@ proc initGameOptionsFormFactory*(this: GameOptionsFormFactory) =
         discard
 
 proc newGameOptionsFormFactory*(): GameOptionsFormFactory =
-    result = GameOptionsFormFactory()
+    result = jnewNamed(GameOptionsFormFactory(), "org.allbinary.game.configuration.GameOptionsFormFactory")
     initGameOptionsFormFactory(result)
 
 proc getInstance*(t: typedesc[GameOptionsFormFactory]): GameOptionsFormFactory {.discardable.} =

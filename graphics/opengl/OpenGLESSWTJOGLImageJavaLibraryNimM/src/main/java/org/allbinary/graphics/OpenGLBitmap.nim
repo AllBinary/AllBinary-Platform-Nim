@@ -41,7 +41,7 @@ proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject) =
         this.image = JQ_javax_microedition_lcdui_ImageModule.Image(JObject(bitmap))
 
 proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap =
-    result = OpenGLBitmap()
+    result = jnewNamed(OpenGLBitmap(), "org.allbinary.graphics.OpenGLBitmap")
     initOpenGLBitmap(result, bitmap)
 
 method getImage*(this: OpenGLBitmap): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =

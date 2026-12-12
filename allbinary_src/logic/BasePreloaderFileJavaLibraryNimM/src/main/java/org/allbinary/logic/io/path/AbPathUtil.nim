@@ -53,7 +53,7 @@ proc initAbPathUtil*(this: AbPathUtil) =
     this.initFieldsAbPathUtil()
 
 proc newAbPathUtil*(): AbPathUtil =
-    result = AbPathUtil()
+    result = jnewNamed(AbPathUtil(), "org.allbinary.logic.io.path.AbPathUtil")
     initAbPathUtil(result)
 
 proc getInstance*(t: typedesc[AbPathUtil]): AbPathUtil {.discardable.} =

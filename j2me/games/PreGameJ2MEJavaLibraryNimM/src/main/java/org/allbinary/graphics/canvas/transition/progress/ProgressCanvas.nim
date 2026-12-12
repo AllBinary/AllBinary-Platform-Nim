@@ -160,7 +160,7 @@ proc initProgressCanvas*(this: ProgressCanvas, title: string, backgroundBasicCol
         this.gauge = newABCustomGaugeItem(StringUtil.getInstance().EMPTY_STRING, jToInt32(float64(this.maxValue)), 0, backgroundBasicColor, foregroundBasicColor)
 
 proc newProgressCanvas*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ProgressCanvas =
-    result = ProgressCanvas()
+    result = jnewNamed(ProgressCanvas(), "org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")
     initProgressCanvas(result, title, backgroundBasicColor, foregroundBasicColor)
 
 method updateMeasurement*(this: ProgressCanvas, graphics: Graphics) =

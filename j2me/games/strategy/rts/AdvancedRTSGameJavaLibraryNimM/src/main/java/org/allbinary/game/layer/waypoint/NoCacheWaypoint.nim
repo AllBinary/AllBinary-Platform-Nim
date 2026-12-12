@@ -94,11 +94,11 @@ proc initNoCacheWaypoint*(this: NoCacheWaypoint, ownerLayer: PathFindingLayerInt
         this.ownerLayer = ownerLayer
 
 proc newNoCacheWaypoint*(ownerLayer: PathFindingLayerInterface, sound: Sound): NoCacheWaypoint =
-    result = NoCacheWaypoint()
+    result = jnewNamed(NoCacheWaypoint(), "org.allbinary.game.layer.waypoint.NoCacheWaypoint")
     initNoCacheWaypoint(result, ownerLayer, sound)
 
 method setAllBinaryGameLayerManager*(this: NoCacheWaypoint, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall WaypointBase(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(WaypointBase(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
 
 method releaseCachedPaths*(this: NoCacheWaypoint) {.base.} =
         discard

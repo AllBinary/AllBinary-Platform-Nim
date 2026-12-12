@@ -91,7 +91,7 @@ proc initHighScoresPaintable*(this: HighScoresPaintable) =
         discard
 
 proc newHighScoresPaintable*(): HighScoresPaintable =
-    result = HighScoresPaintable()
+    result = jnewNamed(HighScoresPaintable(), "org.allbinary.game.score.HighScoresPaintable")
     initHighScoresPaintable(result)
 
 method updateMeasurement*(this: HighScoresPaintable, graphics: Graphics) =

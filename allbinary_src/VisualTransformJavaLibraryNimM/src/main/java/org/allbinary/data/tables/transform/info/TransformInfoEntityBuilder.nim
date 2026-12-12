@@ -40,7 +40,7 @@ proc initTransformInfoEntityBuilder*(this: TransformInfoEntityBuilder) =
     discard
 
 proc newTransformInfoEntityBuilder*(): TransformInfoEntityBuilder =
-    result = TransformInfoEntityBuilder()
+    result = jnewNamed(TransformInfoEntityBuilder(), "org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder")
     initTransformInfoEntityBuilder(result)
 
 proc getInstance*(t: typedesc[TransformInfoEntityBuilder]): TransformInfoEntity {.discardable.} =

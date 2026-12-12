@@ -104,7 +104,7 @@ proc initInputRobot*(this: InputRobot, graphicsDevice: GraphicsDevice) =
         this.robot = newRobot(graphicsDevice)
 
 proc newInputRobot*(graphicsDevice: GraphicsDevice): InputRobot =
-    result = InputRobot()
+    result = jnewNamed(InputRobot(), "org.allbinary.input.automation.robot.InputRobot")
     initInputRobot(result, graphicsDevice)
 
 method getName*(this: InputRobot): string {.discardable.} =

@@ -93,7 +93,7 @@ proc initNullGameCanvasRunnable*(this: NullGameCanvasRunnable) =
     this.initFieldsNullGameCanvasRunnable()
 
 proc newNullGameCanvasRunnable*(): NullGameCanvasRunnable =
-    result = NullGameCanvasRunnable()
+    result = jnewNamed(NullGameCanvasRunnable(), "org.allbinary.game.displayable.canvas.NullGameCanvasRunnable")
     initNullGameCanvasRunnable(result)
 
 method getTitle*(this: NullGameCanvasRunnable): string {.discardable.} =

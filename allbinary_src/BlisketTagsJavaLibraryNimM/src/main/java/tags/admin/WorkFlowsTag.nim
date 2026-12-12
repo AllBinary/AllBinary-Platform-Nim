@@ -39,7 +39,7 @@ proc initWorkFlowsTag*(this: WorkFlowsTag) =
         discard
 
 proc newWorkFlowsTag*(): WorkFlowsTag =
-    result = WorkFlowsTag()
+    result = jnewNamed(WorkFlowsTag(), "tags.admin.WorkFlowsTag")
     initWorkFlowsTag(result)
 
 method doStartTag*(this: WorkFlowsTag): int32 {.discardable.} =
@@ -79,7 +79,7 @@ method doStartTag*(this: WorkFlowsTag): int32 {.discardable.} =
                     raise newJException("Exception", "View not implemented")
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

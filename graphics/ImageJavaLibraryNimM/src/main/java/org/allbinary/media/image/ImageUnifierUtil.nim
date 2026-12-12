@@ -78,7 +78,7 @@ proc initImageUnifierUtil*(this: ImageUnifierUtil) =
         discard
 
 proc newImageUnifierUtil*(): ImageUnifierUtil =
-    result = ImageUnifierUtil()
+    result = jnewNamed(ImageUnifierUtil(), "org.allbinary.media.image.ImageUnifierUtil")
     initImageUnifierUtil(result)
 
 method getDefaultConfiguration*(this: ImageUnifierUtil): GraphicsConfiguration {.base, discardable.} =

@@ -116,7 +116,7 @@ proc initFrameLog*(this: FrameLog, frame: int64) =
         this.frame = frame
 
 proc newFrameLog*(frame: int64): FrameLog =
-    result = FrameLog()
+    result = jnewNamed(FrameLog(), "org.allbinary.input.automation.log.FrameLog")
     initFrameLog(result, frame)
 
 method addInfo*(this: FrameLog, infoString: string) {.base.} =
@@ -128,7 +128,7 @@ method addActions*(this: FrameLog, vectorOfStrings: BasicArrayList) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                this.addAction(jstr(vectorOfStrings.get(index)))
+                this.addAction(jCastString(vectorOfStrings.get(index)))
 
 method addAction*(this: FrameLog, action: string) {.base.} =
         this.actionsStringBuffer.append(action)

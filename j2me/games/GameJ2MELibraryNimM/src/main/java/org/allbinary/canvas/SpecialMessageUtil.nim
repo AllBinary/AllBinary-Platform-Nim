@@ -58,7 +58,7 @@ proc initSpecialMessageUtil*(this: SpecialMessageUtil) =
     discard
 
 proc newSpecialMessageUtil*(): SpecialMessageUtil =
-    result = SpecialMessageUtil()
+    result = jnewNamed(SpecialMessageUtil(), "org.allbinary.canvas.SpecialMessageUtil")
     initSpecialMessageUtil(result)
 
 proc getInstance*(t: typedesc[SpecialMessageUtil]): SpecialMessageUtil {.discardable.} =

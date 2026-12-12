@@ -57,7 +57,7 @@ proc initColorFillBasePaintable*(this: ColorFillBasePaintable, basicColor: Basic
         this.setBasicColorP(basicColor)
 
 proc newColorFillBasePaintable*(basicColor: BasicColor): ColorFillBasePaintable =
-    result = ColorFillBasePaintable()
+    result = jnewNamed(ColorFillBasePaintable(), "org.allbinary.game.paint.ColorFillBasePaintable")
     initColorFillBasePaintable(result, basicColor)
 
 method setBasicColorP*(this: ColorFillBasePaintable, basicColor: BasicColor) =

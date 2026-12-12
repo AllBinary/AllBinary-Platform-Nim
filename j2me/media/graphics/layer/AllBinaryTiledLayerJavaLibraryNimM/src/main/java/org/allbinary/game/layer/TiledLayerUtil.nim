@@ -51,7 +51,7 @@ proc initTiledLayerUtil*(this: TiledLayerUtil) =
     discard
 
 proc newTiledLayerUtil*(): TiledLayerUtil =
-    result = TiledLayerUtil()
+    result = jnewNamed(TiledLayerUtil(), "org.allbinary.game.layer.TiledLayerUtil")
     initTiledLayerUtil(result)
 
 proc getInstance*(t: typedesc[TiledLayerUtil]): TiledLayerUtil {.discardable.} =

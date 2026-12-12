@@ -39,10 +39,10 @@ export PointsLayerModule
 
 proc initPointsLayerCircularStaticPool*(this: PointsLayerCircularStaticPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32) =
         initAllBinaryLayerCircularPool(this)
-        jSuperStatement(procCall AllBinaryLayerCircularPool(this).initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total))
+        jSuperStatement(procCall(AllBinaryLayerCircularPool(this).initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)))
 
 proc newPointsLayerCircularStaticPool*(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32): PointsLayerCircularStaticPool =
-    result = PointsLayerCircularStaticPool()
+    result = jnewNamed(PointsLayerCircularStaticPool(), "org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool")
     initPointsLayerCircularStaticPool(result, allbinaryLayerFactoryInterface, total)
 
 method visit*(this: PointsLayerCircularStaticPool, sourceLayerInterface: AllBinaryLayer) {.base.} =

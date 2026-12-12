@@ -95,7 +95,7 @@ proc initPickupLayer*(this: PickupLayer, name: string, remoteInfo: RemoteInfo, t
         this.init(pickedUpLayerInterfaceFactoryInterface, animationInterface)
 
 proc newPickupLayer*(name: string, remoteInfo: RemoteInfo, total: int32, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): PickupLayer =
-    result = PickupLayer()
+    result = jnewNamed(PickupLayer(), "org.allbinary.game.layer.pickup.PickupLayer")
     initPickupLayer(result, name, remoteInfo, total, pickedUpLayerInterfaceFactoryInterface, animationInterface, rectangle, viewPosition)
 
 method init*(this: PickupLayer, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface, animationInterface: Animation) {.base.} =

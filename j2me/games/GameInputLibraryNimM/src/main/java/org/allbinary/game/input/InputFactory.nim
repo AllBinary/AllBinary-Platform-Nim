@@ -92,7 +92,7 @@ proc initInputFactory*(this: InputFactory) =
                 this.inputIntegerArray[index] = this.NO_INPUT
 
 proc newInputFactory*(): InputFactory =
-    result = InputFactory()
+    result = jnewNamed(InputFactory(), "org.allbinary.game.input.InputFactory")
     initInputFactory(result)
 
 method add*(this: InputFactory, id: int32, input: Input) {.base.} =

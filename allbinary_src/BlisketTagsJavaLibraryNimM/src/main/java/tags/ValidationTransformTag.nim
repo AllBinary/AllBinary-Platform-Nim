@@ -68,7 +68,7 @@ proc initValidationTransformTag*(this: ValidationTransformTag) =
         this.logic = true
 
 proc newValidationTransformTag*(): ValidationTransformTag =
-    result = ValidationTransformTag()
+    result = jnewNamed(ValidationTransformTag(), "tags.ValidationTransformTag")
     initValidationTransformTag(result)
 
 method setXsl*(this: ValidationTransformTag, value: string) =
@@ -94,7 +94,7 @@ method validationInfo*(this: ValidationTransformTag): string {.discardable.} =
         try:
             var addressHelperClass: string = jClassName(this.getHelper())
             var `method`: Method = addressHelperClass.getMethod("validationInfo", nil)
-            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            var jresult: string = jCastString(`method`.invoke(this.getHelper(), nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -116,7 +116,7 @@ method doStartTag*(this: ValidationTransformTag): int32 {.discardable.} =
                 this.logUtilOfValidationTransformTag.putF(stringBuffer.toString(), this, this.tagStrings.DO_START_TAG)
             this.setHelper()
             if this.isValid():
-                jSuperStatement(procCall TransformTag(this).doStartTag())
+                jSuperStatement(procCall(TransformTag(this).doStartTag()))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                     var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("View File: ")
@@ -157,7 +157,7 @@ method doEndTag*(this: ValidationTransformTag): int32 {.discardable.} =
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
             this.logUtilOfValidationTransformTag.putF("Tag Ended", this, "doEndTag")
         this.logic = true
-        return procCall TransformTag(this).doEndTag()
+        return procCall(TransformTag(this).doEndTag())
 
 when declared(newValidationTransformTagHook0):
     newValidationTransformTagHook0 = proc (): TransformTag = newValidationTransformTag()

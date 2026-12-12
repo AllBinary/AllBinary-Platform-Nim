@@ -83,7 +83,7 @@ proc initImageArrayBaseRotationAnimation*(this: ImageArrayBaseRotationAnimation,
         this.currentImage = this.imageArray[this.circularIndexUtil.getIndex()]
 
 proc newImageArrayBaseRotationAnimation*(originalImageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, animationBehavior: AnimationBehavior): ImageArrayBaseRotationAnimation =
-    result = ImageArrayBaseRotationAnimation()
+    result = jnewNamed(ImageArrayBaseRotationAnimation(), "org.allbinary.animation.image.ImageArrayBaseRotationAnimation")
     initImageArrayBaseRotationAnimation(result, originalImageArray, angleInfo, animationBehavior)
 
 method getAnimationSize*(this: ImageArrayBaseRotationAnimation): int32 {.discardable.} =
@@ -91,25 +91,25 @@ method getAnimationSize*(this: ImageArrayBaseRotationAnimation): int32 {.discard
 
 method setAlpha*(this: ImageArrayBaseRotationAnimation, alpha: int32) =
         if this.alphaP != alpha:
-            jSuperStatement(procCall RotationAnimation(this).setAlpha(alpha))
+            jSuperStatement(procCall(RotationAnimation(this).setAlpha(alpha)))
             this.imageModifierUtil.reset()
             let index: int32 = this.circularIndexUtil.getIndex()
             this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP)
 
 method nextRotation*(this: ImageArrayBaseRotationAnimation) =
-        jSuperStatement(procCall RotationAnimation(this).nextRotation())
+        jSuperStatement(procCall(RotationAnimation(this).nextRotation()))
         let index: int32 = this.circularIndexUtil.getIndex()
         this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP)
         this.currentImage = this.imageArray[index]
 
 method previousRotation*(this: ImageArrayBaseRotationAnimation) =
-        jSuperStatement(procCall RotationAnimation(this).previousRotation())
+        jSuperStatement(procCall(RotationAnimation(this).previousRotation()))
         let index: int32 = this.circularIndexUtil.getIndex()
         this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP)
         this.currentImage = this.imageArray[index]
 
 method setFrame*(this: ImageArrayBaseRotationAnimation, index2: int32) =
-        jSuperStatement(procCall RotationAnimation(this).setFrame(index2))
+        jSuperStatement(procCall(RotationAnimation(this).setFrame(index2)))
         let index: int32 = this.circularIndexUtil.getIndex()
         this.imageModifierUtil.setAlpha(this.originalImageArray[index], this.imageArray[index], index, this.alphaP)
         this.currentImage = this.imageArray[index]

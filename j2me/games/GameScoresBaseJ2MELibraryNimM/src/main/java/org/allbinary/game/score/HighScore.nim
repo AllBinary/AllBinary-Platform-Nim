@@ -69,7 +69,7 @@ proc initHighScore*(this: HighScore, id: int32, name: string, gameInfo: GameInfo
         this.scoreString = jstr(this.score)
 
 proc newHighScore*(id: int32, name: string, gameInfo: GameInfo, score: int64): HighScore =
-    result = HighScore()
+    result = jnewNamed(HighScore(), "org.allbinary.game.score.HighScore")
     initHighScore(result, id, name, gameInfo, score)
 
 method getId*(this: HighScore): int32 {.base, discardable.} =

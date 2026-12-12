@@ -67,7 +67,7 @@ proc initBasicOptionItemsEntityFactory*(this: BasicOptionItemsEntityFactory) =
         discard
 
 proc newBasicOptionItemsEntityFactory*(): BasicOptionItemsEntityFactory =
-    result = BasicOptionItemsEntityFactory()
+    result = jnewNamed(BasicOptionItemsEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory")
     initBasicOptionItemsEntityFactory(result)
 
 method getBasicOptionItemsEntityInstance*(this: BasicOptionItemsEntityFactory): BasicOptionItemsEntity {.base, discardable.} =

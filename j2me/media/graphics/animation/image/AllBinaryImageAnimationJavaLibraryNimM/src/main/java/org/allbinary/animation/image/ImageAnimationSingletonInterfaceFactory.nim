@@ -40,7 +40,7 @@ proc initImageAnimationSingletonInterfaceFactory*(this: ImageAnimationSingletonI
         initSingletonAnimationInterfaceFactory(this, newImageAnimation(AnimationFrameToImageUtil.getInstance().getInstanceWH(width, height, animationInterface), AnimationBehavior.getInstance()))
 
 proc newImageAnimationSingletonInterfaceFactory*(animationInterface: Animation, width: int32, height: int32): ImageAnimationSingletonInterfaceFactory =
-    result = ImageAnimationSingletonInterfaceFactory()
+    result = jnewNamed(ImageAnimationSingletonInterfaceFactory(), "org.allbinary.animation.image.ImageAnimationSingletonInterfaceFactory")
     initImageAnimationSingletonInterfaceFactory(result, animationInterface, width, height)
 
 when declared(newImageAnimationSingletonInterfaceFactoryHook3):

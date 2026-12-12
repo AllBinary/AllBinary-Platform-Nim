@@ -71,7 +71,7 @@ proc initEditCssValidationView*(this: EditCssValidationView, transformInfoInterf
         this.initFieldsEditCssValidationView()
 
 proc newEditCssValidationView*(transformInfoInterface: TransformInfoInterface): EditCssValidationView =
-    result = EditCssValidationView()
+    result = jnewNamed(EditCssValidationView(), "views.business.context.modules.storefront.customizer.includes.style.css.template.retail.EditCssValidationView")
     initEditCssValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditCssValidationView): bool {.base, discardable.} =
@@ -104,7 +104,7 @@ method toValidationInfoNode*(this: EditCssValidationView, document: Document): N
         return nil
 
 method getTransformInfoInterface*(this: EditCssValidationView): TransformInfoInterface {.discardable.} =
-        return procCall CssCustomizerView(this).getTransformInfoInterface()
+        return procCall(CssCustomizerView(this).getTransformInfoInterface())
 
 when declared(newEditCssValidationViewHook1):
     newEditCssValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): CssCustomizerView = newEditCssValidationView(transformInfoInterface)

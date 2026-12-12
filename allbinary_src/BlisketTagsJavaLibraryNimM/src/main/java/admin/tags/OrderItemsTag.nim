@@ -64,7 +64,7 @@ proc initOrderItemsTag*(this: OrderItemsTag) =
         this.setTagRequestHelperFactory(newOrderItemsRequestHelperFactory())
 
 proc newOrderItemsTag*(): OrderItemsTag =
-    result = OrderItemsTag()
+    result = jnewNamed(OrderItemsTag(), "admin.tags.OrderItemsTag")
     initOrderItemsTag(result)
 
 method setStatus*(this: OrderItemsTag, value: string) =
@@ -76,14 +76,14 @@ method setOrderStatus*(this: OrderItemsTag): string {.discardable.} =
             if (jIsNil(this.status)):
                 var helperClass: string = jClassName(anyType)
                 var `method`: Method = helperClass.getMethod("setOrderStatus", nil)
-                var jresult: string = jstr(`method`.invoke(anyType, nil))
+                var jresult: string = jCastString(`method`.invoke(anyType, nil))
                 return jresult
             else:
                 var helperClass: string = jClassName(anyType)
                 var methodParams: JArray[string] = newJArrayFrom[string]([jClassName(this.status)])
                 var `method`: Method = helperClass.getMethod("setOrderStatus", methodParams)
                 var methodArgs: JArray[JObject] = newJArrayFromRefs[JObject](this.status)
-                var jresult: string = jstr(`method`.invoke(anyType, methodArgs))
+                var jresult: string = jCastString(`method`.invoke(anyType, methodArgs))
                 return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -106,7 +106,7 @@ method doStartTag*(this: OrderItemsTag): int32 {.discardable.} =
                         this.pageContext.getOut().print(this.setOrderStatus())
                         discard
                     else:
-                        return procCall TableTag(this).doStartTag()
+                        return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

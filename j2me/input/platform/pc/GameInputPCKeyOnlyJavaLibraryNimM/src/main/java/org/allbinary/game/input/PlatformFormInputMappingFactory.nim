@@ -69,7 +69,7 @@ proc initPlatformFormInputMappingFactory*(this: PlatformFormInputMappingFactory)
     this.initFieldsPlatformFormInputMappingFactory()
 
 proc newPlatformFormInputMappingFactory*(): PlatformFormInputMappingFactory =
-    result = PlatformFormInputMappingFactory()
+    result = jnewNamed(PlatformFormInputMappingFactory(), "org.allbinary.game.input.PlatformFormInputMappingFactory")
     initPlatformFormInputMappingFactory(result)
 
 proc getInstance*(t: typedesc[PlatformFormInputMappingFactory]): PlatformFormInputMappingFactory {.discardable.} =

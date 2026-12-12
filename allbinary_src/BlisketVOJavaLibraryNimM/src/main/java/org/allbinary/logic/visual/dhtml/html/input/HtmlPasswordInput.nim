@@ -38,7 +38,7 @@ proc initHtmlPasswordInput*(this: HtmlPasswordInput, before: string, name: strin
         this.setMaxLength(128)
 
 proc newHtmlPasswordInput*(before: string, name: string, value: string, after: string): HtmlPasswordInput =
-    result = HtmlPasswordInput()
+    result = jnewNamed(HtmlPasswordInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlPasswordInput")
     initHtmlPasswordInput(result, before, name, value, after)
 
 when declared(newHtmlPasswordInputHook4):

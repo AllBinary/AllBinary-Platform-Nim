@@ -53,7 +53,7 @@ proc initLogHelperFactory*(this: LogHelperFactory) =
         discard
 
 proc newLogHelperFactory*(): LogHelperFactory =
-    result = LogHelperFactory()
+    result = jnewNamed(LogHelperFactory(), "admin.taghelpers.LogHelperFactory")
     initLogHelperFactory(result)
 
 method getInstance*(this: LogHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

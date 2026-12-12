@@ -46,6 +46,6 @@ proc initCustomizerTransformInfoData*(this: CustomizerTransformInfoData) =
         discard
 
 proc newCustomizerTransformInfoData*(): CustomizerTransformInfoData =
-    result = CustomizerTransformInfoData()
+    result = jnewNamed(CustomizerTransformInfoData(), "org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData")
     initCustomizerTransformInfoData(result)
 

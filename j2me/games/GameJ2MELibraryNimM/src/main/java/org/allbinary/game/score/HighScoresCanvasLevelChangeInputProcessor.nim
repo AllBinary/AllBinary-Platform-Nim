@@ -77,7 +77,7 @@ proc initHighScoresCanvasLevelChangeInputProcessor*(this: HighScoresCanvasLevelC
         this.initFieldsHighScoresCanvasLevelChangeInputProcessor()
 
 proc newHighScoresCanvasLevelChangeInputProcessor*(highScoresCanvas: HighScoresCanvas): HighScoresCanvasLevelChangeInputProcessor =
-    result = HighScoresCanvasLevelChangeInputProcessor()
+    result = jnewNamed(HighScoresCanvasLevelChangeInputProcessor(), "org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor")
     initHighScoresCanvasLevelChangeInputProcessor(result, highScoresCanvas)
 
 method updateMeasurement*(this: HighScoresCanvasLevelChangeInputProcessor, graphics: Graphics) =

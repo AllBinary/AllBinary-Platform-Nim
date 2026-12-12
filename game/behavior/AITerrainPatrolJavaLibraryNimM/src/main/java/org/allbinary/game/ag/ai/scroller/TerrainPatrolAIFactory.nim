@@ -46,7 +46,7 @@ proc initTerrainPatrolAIFactory*(this: TerrainPatrolAIFactory) =
     discard
 
 proc newTerrainPatrolAIFactory*(): TerrainPatrolAIFactory =
-    result = TerrainPatrolAIFactory()
+    result = jnewNamed(TerrainPatrolAIFactory(), "org.allbinary.game.ag.ai.scroller.TerrainPatrolAIFactory")
     initTerrainPatrolAIFactory(result)
 
 method getInstance*(this: TerrainPatrolAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

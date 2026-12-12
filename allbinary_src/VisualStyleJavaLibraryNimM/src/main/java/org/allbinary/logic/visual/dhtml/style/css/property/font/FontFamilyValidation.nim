@@ -62,7 +62,7 @@ proc initFontFamilyValidation*(this: FontFamilyValidation) =
         this.initFieldsFontFamilyValidation()
 
 proc newFontFamilyValidation*(): FontFamilyValidation =
-    result = FontFamilyValidation()
+    result = jnewNamed(FontFamilyValidation(), "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyValidation")
     initFontFamilyValidation(result)
 
 proc initFontFamilyValidation*(this: FontFamilyValidation, node: Node) =
@@ -70,7 +70,7 @@ proc initFontFamilyValidation*(this: FontFamilyValidation, node: Node) =
         this.initFieldsFontFamilyValidation()
 
 proc newFontFamilyValidation*(node: Node): FontFamilyValidation =
-    result = FontFamilyValidation()
+    result = jnewNamed(FontFamilyValidation(), "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyValidation")
     initFontFamilyValidation(result, node)
 
 method isValid*(this: FontFamilyValidation): bool {.base, discardable.} =

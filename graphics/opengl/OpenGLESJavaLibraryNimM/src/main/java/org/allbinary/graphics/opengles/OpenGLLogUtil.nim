@@ -55,7 +55,7 @@ proc initOpenGLLogUtil*(this: OpenGLLogUtil) =
     this.initFieldsOpenGLLogUtil()
 
 proc newOpenGLLogUtil*(): OpenGLLogUtil =
-    result = OpenGLLogUtil()
+    result = jnewNamed(OpenGLLogUtil(), "org.allbinary.graphics.opengles.OpenGLLogUtil")
     initOpenGLLogUtil(result)
 
 proc getInstance*(t: typedesc[OpenGLLogUtil]): OpenGLLogUtil {.discardable.} =

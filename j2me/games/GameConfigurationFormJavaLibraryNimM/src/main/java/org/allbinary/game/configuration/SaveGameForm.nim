@@ -85,7 +85,7 @@ proc initSaveGameForm*(this: SaveGameForm, commandListener: CommandListener, tit
         this.initCommands(commandListener)
 
 proc newSaveGameForm*(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): SaveGameForm =
-    result = SaveGameForm()
+    result = jnewNamed(SaveGameForm(), "org.allbinary.game.configuration.SaveGameForm")
     initSaveGameForm(result, commandListener, title, backgrounBasicColor, foregroundBasicColor)
 
 method initCommands*(this: SaveGameForm, cmdListener: CommandListener) =

@@ -62,7 +62,7 @@ proc initGeographicMapCellPositionTracking*(this: GeographicMapCellPositionTrack
         discard
 
 proc newGeographicMapCellPositionTracking*(): GeographicMapCellPositionTracking =
-    result = GeographicMapCellPositionTracking()
+    result = jnewNamed(GeographicMapCellPositionTracking(), "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
     initGeographicMapCellPositionTracking(result)
 
 method getCurrentOverCellType*(this: GeographicMapCellPositionTracking, geographicMap: BasicGeographicMap): GeographicMapCellType {.base, discardable.} =

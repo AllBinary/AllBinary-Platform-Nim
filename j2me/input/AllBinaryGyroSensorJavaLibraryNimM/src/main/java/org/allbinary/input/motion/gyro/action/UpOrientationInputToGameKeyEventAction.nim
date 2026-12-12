@@ -62,7 +62,7 @@ proc initUpOrientationInputToGameKeyEventAction*(this: UpOrientationInputToGameK
         initGameKeyCompleteMotionGestureInputEvent(this, "Up Action", OrientationMotionGestureFactory.getInstance().UP, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newUpOrientationInputToGameKeyEventAction*(): UpOrientationInputToGameKeyEventAction =
-    result = UpOrientationInputToGameKeyEventAction()
+    result = jnewNamed(UpOrientationInputToGameKeyEventAction(), "org.allbinary.input.motion.gyro.action.UpOrientationInputToGameKeyEventAction")
     initUpOrientationInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

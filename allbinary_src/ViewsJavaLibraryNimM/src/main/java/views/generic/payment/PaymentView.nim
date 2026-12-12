@@ -65,7 +65,7 @@ proc initPaymentView*(this: PaymentView, transformInfoInterface: TransformInfoIn
         this.initFieldsPaymentView()
 
 proc newPaymentView*(transformInfoInterface: TransformInfoInterface): PaymentView =
-    result = PaymentView()
+    result = jnewNamed(PaymentView(), "views.generic.payment.PaymentView")
     initPaymentView(result, transformInfoInterface)
 
 method toXmlNode*(this: PaymentView, document: Document): Node {.base, discardable.} =
@@ -93,7 +93,7 @@ method addDomNodeInterfaces*(this: PaymentView) {.base.} =
 method view*(this: PaymentView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             var error: string = "Failed to view Payment"

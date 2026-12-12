@@ -71,7 +71,7 @@ proc initToolFactory*(this: ToolFactory) =
     this.initFieldsToolFactory()
 
 proc newToolFactory*(): ToolFactory =
-    result = ToolFactory()
+    result = jnewNamed(ToolFactory(), "org.allbinary.graphics.j2me.workarea.tools.ToolFactory")
     initToolFactory(result)
 
 proc getInstance*(t: typedesc[ToolFactory]): ToolFactory {.discardable.} =

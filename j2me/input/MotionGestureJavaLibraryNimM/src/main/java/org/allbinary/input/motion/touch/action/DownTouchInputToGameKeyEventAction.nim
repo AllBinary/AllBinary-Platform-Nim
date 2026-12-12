@@ -62,7 +62,7 @@ proc initDownTouchInputToGameKeyEventAction*(this: DownTouchInputToGameKeyEventA
         initGameKeyCompleteMotionGestureInputEvent(this, "Down Action", TouchMotionGestureFactory.getInstance().DOWN, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newDownTouchInputToGameKeyEventAction*(): DownTouchInputToGameKeyEventAction =
-    result = DownTouchInputToGameKeyEventAction()
+    result = jnewNamed(DownTouchInputToGameKeyEventAction(), "org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction")
     initDownTouchInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

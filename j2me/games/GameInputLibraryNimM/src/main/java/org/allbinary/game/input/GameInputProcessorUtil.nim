@@ -34,7 +34,7 @@ proc initGameInputProcessorUtil*(this: GameInputProcessorUtil) =
     discard
 
 proc newGameInputProcessorUtil*(): GameInputProcessorUtil =
-    result = GameInputProcessorUtil()
+    result = jnewNamed(GameInputProcessorUtil(), "org.allbinary.game.input.GameInputProcessorUtil")
     initGameInputProcessorUtil(result)
 
 proc init*(t: typedesc[GameInputProcessorUtil], inputProcessorArray: JArray[GameInputProcessor]) =

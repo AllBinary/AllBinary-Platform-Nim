@@ -66,7 +66,7 @@ proc initCamelCaseUtil*(this: CamelCaseUtil) =
     this.initFieldsCamelCaseUtil()
 
 proc newCamelCaseUtil*(): CamelCaseUtil =
-    result = CamelCaseUtil()
+    result = jnewNamed(CamelCaseUtil(), "org.allbinary.data.CamelCaseUtil")
     initCamelCaseUtil(result)
 
 proc getInstance*(t: typedesc[CamelCaseUtil]): CamelCaseUtil {.discardable.} =
@@ -84,7 +84,7 @@ method getAsCamelCase*(this: CamelCaseUtil, string: string, stringBuilder: Strin
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                word = jstr(list.get(i))
+                word = jCastString(list.get(i))
                 word = (if stringValidationUtil.isEmpty(word): word else: newStringMaker().appendchar(Character.toUpperCase(jCharAt(word, 0))).append(jToLowerCase(jSubstring(word, 1))).toString())
                 stringBuilder.append(word)
         return stringBuilder.toString()

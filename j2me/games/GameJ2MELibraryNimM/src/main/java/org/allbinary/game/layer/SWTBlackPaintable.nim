@@ -49,7 +49,7 @@ proc initSWTBlackPaintable*(this: SWTBlackPaintable) =
     this.initFieldsSWTBlackPaintable()
 
 proc newSWTBlackPaintable*(): SWTBlackPaintable =
-    result = SWTBlackPaintable()
+    result = jnewNamed(SWTBlackPaintable(), "org.allbinary.game.layer.SWTBlackPaintable")
     initSWTBlackPaintable(result)
 
 method paint*(this: SWTBlackPaintable, graphics: Graphics) =

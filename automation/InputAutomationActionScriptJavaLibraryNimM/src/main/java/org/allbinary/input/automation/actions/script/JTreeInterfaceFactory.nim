@@ -47,7 +47,7 @@ proc initJTreeInterfaceFactory*(this: JTreeInterfaceFactory) =
     this.initFieldsJTreeInterfaceFactory()
 
 proc newJTreeInterfaceFactory*(): JTreeInterfaceFactory =
-    result = JTreeInterfaceFactory()
+    result = jnewNamed(JTreeInterfaceFactory(), "org.allbinary.input.automation.actions.script.JTreeInterfaceFactory")
     initJTreeInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[JTreeInterfaceFactory]): JTreeInterfaceFactory {.discardable.} =

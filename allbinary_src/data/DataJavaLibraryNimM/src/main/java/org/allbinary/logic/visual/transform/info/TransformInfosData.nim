@@ -61,7 +61,7 @@ proc initTransformInfosData*(this: TransformInfosData) =
         discard
 
 proc newTransformInfosData*(): TransformInfosData =
-    result = TransformInfosData()
+    result = jnewNamed(TransformInfosData(), "org.allbinary.logic.visual.transform.info.TransformInfosData")
     initTransformInfosData(result)
 
 proc getInstance*(t: typedesc[TransformInfosData]): TransformInfosData {.discardable.} =

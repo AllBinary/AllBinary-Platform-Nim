@@ -54,7 +54,7 @@ proc initHttpRequestUtil*(this: HttpRequestUtil) =
         discard
 
 proc newHttpRequestUtil*(): HttpRequestUtil =
-    result = HttpRequestUtil()
+    result = jnewNamed(HttpRequestUtil(), "org.allbinary.logic.communication.http.request.HttpRequestUtil")
     initHttpRequestUtil(result)
 
 method getLastSeparatorIndex*(this: HttpRequestUtil, requestPath: string): int32 {.base, discardable.} =

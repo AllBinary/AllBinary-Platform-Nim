@@ -63,7 +63,7 @@ proc initMiniBasketView*(this: MiniBasketView, transformInfoInterface: Transform
         this.initFieldsMiniBasketView()
 
 proc newMiniBasketView*(transformInfoInterface: TransformInfoInterface): MiniBasketView =
-    result = MiniBasketView()
+    result = jnewNamed(MiniBasketView(), "views.generic.basket.mini.MiniBasketView")
     initMiniBasketView(result, transformInfoInterface)
 
 method toXmlNode*(this: MiniBasketView, document: Document): Node {.base, discardable.} =
@@ -95,7 +95,7 @@ method addDomNodeInterfaces*(this: MiniBasketView) {.base.} =
 method view*(this: MiniBasketView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

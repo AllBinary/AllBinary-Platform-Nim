@@ -38,7 +38,7 @@ proc initInputAutomationRobotUtil*(this: InputAutomationRobotUtil) =
         discard
 
 proc newInputAutomationRobotUtil*(): InputAutomationRobotUtil =
-    result = InputAutomationRobotUtil()
+    result = jnewNamed(InputAutomationRobotUtil(), "org.allbinary.input.automation.robot.osgi.InputAutomationRobotUtil")
     initInputAutomationRobotUtil(result)
 
 proc getChangeEvent*(t: typedesc[InputAutomationRobotUtil], inputRobotInterface: InputRobotInterface): InputAutomationRobotChangeEvent {.discardable.} =

@@ -45,7 +45,7 @@ proc initOSGIActivatorUtil*(this: OSGIActivatorUtil) =
         discard
 
 proc newOSGIActivatorUtil*(): OSGIActivatorUtil =
-    result = OSGIActivatorUtil()
+    result = jnewNamed(OSGIActivatorUtil(), "org.allbinary.osgi.OSGIActivatorUtil")
     initOSGIActivatorUtil(result)
 
 proc registerAsService*(t: typedesc[OSGIActivatorUtil], bundleContext: BundleContext, anyType: JObject, serviceName: string) =

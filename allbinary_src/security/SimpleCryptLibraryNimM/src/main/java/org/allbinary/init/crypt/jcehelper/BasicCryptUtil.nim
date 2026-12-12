@@ -68,7 +68,7 @@ proc initBasicCryptUtil*(this: BasicCryptUtil) =
     this.initFieldsBasicCryptUtil()
 
 proc newBasicCryptUtil*(): BasicCryptUtil =
-    result = BasicCryptUtil()
+    result = jnewNamed(BasicCryptUtil(), "org.allbinary.init.crypt.jcehelper.BasicCryptUtil")
     initBasicCryptUtil(result)
 
 proc getInstance*(t: typedesc[BasicCryptUtil]): BasicCryptUtil {.discardable.} =

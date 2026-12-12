@@ -108,7 +108,7 @@ proc initNullPathFindingLayer*(this: NullPathFindingLayer) =
     discard
 
 proc newNullPathFindingLayer*(): NullPathFindingLayer =
-    result = NullPathFindingLayer()
+    result = jnewNamed(NullPathFindingLayer(), "org.allbinary.game.layer.NullPathFindingLayer")
     initNullPathFindingLayer(result)
 
 method getName*(this: NullPathFindingLayer): string {.discardable.} =

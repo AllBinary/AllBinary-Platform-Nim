@@ -39,7 +39,7 @@ proc initAdvertisementTag*(this: AdvertisementTag) =
         discard
 
 proc newAdvertisementTag*(): AdvertisementTag =
-    result = AdvertisementTag()
+    result = jnewNamed(AdvertisementTag(), "tags.generic.advertisement.AdvertisementTag")
     initAdvertisementTag(result)
 
 method doStartTag*(this: AdvertisementTag): int32 {.discardable.} =
@@ -51,7 +51,7 @@ method doStartTag*(this: AdvertisementTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

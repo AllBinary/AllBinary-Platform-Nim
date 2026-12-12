@@ -70,7 +70,7 @@ proc initInputPersistance*(this: InputPersistance, name: string) =
         this.initFieldsInputPersistance()
 
 proc newInputPersistance*(name: string): InputPersistance =
-    result = InputPersistance()
+    result = jnewNamed(InputPersistance(), "org.allbinary.game.input.InputPersistance")
     initInputPersistance(result, name)
 
 method loadAll*(this: InputPersistance, abeClientInformation: AbeClientInformationInterface) {.base.} =

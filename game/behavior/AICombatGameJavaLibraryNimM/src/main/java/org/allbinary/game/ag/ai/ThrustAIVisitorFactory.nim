@@ -47,7 +47,7 @@ proc initThrustAIVisitorFactory*(this: ThrustAIVisitorFactory) =
     discard
 
 proc newThrustAIVisitorFactory*(): ThrustAIVisitorFactory =
-    result = ThrustAIVisitorFactory()
+    result = jnewNamed(ThrustAIVisitorFactory(), "org.allbinary.game.ag.ai.ThrustAIVisitorFactory")
     initThrustAIVisitorFactory(result)
 
 proc getInstance*(t: typedesc[ThrustAIVisitorFactory]): ThrustAIVisitor {.discardable.} =

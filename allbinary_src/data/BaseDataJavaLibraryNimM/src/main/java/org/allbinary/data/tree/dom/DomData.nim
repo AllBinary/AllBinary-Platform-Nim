@@ -106,6 +106,6 @@ proc initDomData*(this: DomData) =
         discard
 
 proc newDomData*(): DomData =
-    result = DomData()
+    result = jnewNamed(DomData(), "org.allbinary.data.tree.dom.DomData")
     initDomData(result)
 

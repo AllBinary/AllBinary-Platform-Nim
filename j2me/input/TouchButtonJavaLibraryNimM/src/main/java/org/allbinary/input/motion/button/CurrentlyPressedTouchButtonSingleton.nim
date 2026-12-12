@@ -68,7 +68,7 @@ proc initCurrentlyPressedTouchButtonSingleton*(this: CurrentlyPressedTouchButton
         discard
 
 proc newCurrentlyPressedTouchButtonSingleton*(): CurrentlyPressedTouchButtonSingleton =
-    result = CurrentlyPressedTouchButtonSingleton()
+    result = jnewNamed(CurrentlyPressedTouchButtonSingleton(), "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton")
     initCurrentlyPressedTouchButtonSingleton(result)
 
 method size*(this: CurrentlyPressedTouchButtonSingleton): int32 {.base, discardable.} =

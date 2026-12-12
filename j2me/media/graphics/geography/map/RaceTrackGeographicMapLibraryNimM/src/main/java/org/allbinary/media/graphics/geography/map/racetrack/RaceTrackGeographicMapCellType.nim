@@ -44,7 +44,7 @@ proc initRaceTrackGeographicMapCellType*(this: RaceTrackGeographicMapCellType, n
         this.travelCost = travelCost
 
 proc newRaceTrackGeographicMapCellType*(name: string, `type`: int32, travelCost: int32, reset: int32): RaceTrackGeographicMapCellType =
-    result = RaceTrackGeographicMapCellType()
+    result = jnewNamed(RaceTrackGeographicMapCellType(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType")
     initRaceTrackGeographicMapCellType(result, name, `type`, travelCost, reset)
 
 method getTravelCost*(this: RaceTrackGeographicMapCellType): int32 {.base, discardable.} =

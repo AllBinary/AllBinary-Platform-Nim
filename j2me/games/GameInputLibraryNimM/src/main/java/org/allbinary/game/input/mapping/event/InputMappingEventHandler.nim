@@ -59,7 +59,7 @@ proc initInputMappingEventHandler*(this: InputMappingEventHandler) =
         discard
 
 proc newInputMappingEventHandler*(): InputMappingEventHandler =
-    result = InputMappingEventHandler()
+    result = jnewNamed(InputMappingEventHandler(), "org.allbinary.game.input.mapping.event.InputMappingEventHandler")
     initInputMappingEventHandler(result)
 
 proc getInstance*(t: typedesc[InputMappingEventHandler]): InputMappingEventHandler {.discardable.} =

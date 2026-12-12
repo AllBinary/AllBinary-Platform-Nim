@@ -43,7 +43,7 @@ proc initInputAutomationModuleService*(this: InputAutomationModuleService, input
         this.setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
 
 proc newInputAutomationModuleService*(inputAutomationModuleInterfaceArray: JArray[InputAutomationModuleFactoryInterface]): InputAutomationModuleService =
-    result = InputAutomationModuleService()
+    result = jnewNamed(InputAutomationModuleService(), "bundle.input.automation.module.InputAutomationModuleService")
     initInputAutomationModuleService(result, inputAutomationModuleInterfaceArray)
 
 method getInputAutomationModuleInterfaceArray*(this: InputAutomationModuleService): JArray[InputAutomationModuleFactoryInterface] {.discardable.} =

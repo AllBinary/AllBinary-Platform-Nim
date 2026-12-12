@@ -82,7 +82,7 @@ proc initDeleteValidationUserView*(this: DeleteValidationUserView, transformInfo
             this.logUtilOfDeleteValidationUserView.putF(jstr("User Name: ") & jstr(this.userName), this, this.commonStrings.CONSTRUCTOR)
 
 proc newDeleteValidationUserView*(transformInfoInterface: TransformInfoInterface): DeleteValidationUserView =
-    result = DeleteValidationUserView()
+    result = jnewNamed(DeleteValidationUserView(), "views.admin.user.DeleteValidationUserView")
     initDeleteValidationUserView(result, transformInfoInterface)
 
 method isValid*(this: DeleteValidationUserView): bool {.base, discardable.} =
@@ -123,7 +123,7 @@ method toValidationInfoNode*(this: DeleteValidationUserView, document: Document)
         return nil
 
 method getTransformInfoInterface*(this: DeleteValidationUserView): TransformInfoInterface {.discardable.} =
-        return procCall UserView(this).getTransformInfoInterface()
+        return procCall(UserView(this).getTransformInfoInterface())
 
 when declared(newDeleteValidationUserViewHook1):
     newDeleteValidationUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UserView = newDeleteValidationUserView(transformInfoInterface)

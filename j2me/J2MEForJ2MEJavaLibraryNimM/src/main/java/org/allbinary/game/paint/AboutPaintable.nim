@@ -88,7 +88,7 @@ proc initAboutPaintable*(this: AboutPaintable, info: JArray[string], developers:
         this.developersBeginWidth = newJArray[int32](this.developers.length, default(int32))
 
 proc newAboutPaintable*(info: JArray[string], developers: JArray[string]): AboutPaintable =
-    result = AboutPaintable()
+    result = jnewNamed(AboutPaintable(), "org.allbinary.game.paint.AboutPaintable")
     initAboutPaintable(result, info, developers)
 
 method updateMeasurement*(this: AboutPaintable, graphics: Graphics) =

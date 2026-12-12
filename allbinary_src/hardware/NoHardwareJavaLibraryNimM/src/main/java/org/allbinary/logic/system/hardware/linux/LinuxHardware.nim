@@ -79,7 +79,7 @@ proc initLinuxHardware*(this: LinuxHardware) =
         discard
 
 proc newLinuxHardware*(): LinuxHardware =
-    result = LinuxHardware()
+    result = jnewNamed(LinuxHardware(), "org.allbinary.logic.system.hardware.linux.LinuxHardware")
     initLinuxHardware(result)
 
 method getMultimedia*(this: LinuxHardware, index: int32): MediaInterface {.base, discardable.} =

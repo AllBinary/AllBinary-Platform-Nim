@@ -41,11 +41,11 @@ proc initPCGameKey*(this: PCGameKey, keyCode: int32, name: string) =
             InputFactory.getInstance().add(id, this)
 
 proc newPCGameKey*(keyCode: int32, name: string): PCGameKey =
-    result = PCGameKey()
+    result = jnewNamed(PCGameKey(), "org.allbinary.game.input.PCGameKey")
     initPCGameKey(result, keyCode, name)
 
 method toString*(this: PCGameKey): string {.discardable.} =
-        return jstr("PCGameKey: ") & jstr(procCall Input(this).toString())
+        return jstr("PCGameKey: ") & jstr(procCall(Input(this).toString()))
 
 proc getString*(t: typedesc[PCGameKey], keyCode: int32): string {.discardable.} =
         var input: Input = InputFactory.getInstance().getInstanceById(keyCode)

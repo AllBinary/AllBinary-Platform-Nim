@@ -172,7 +172,7 @@ proc initUnitWaypointBehavior*(this: UnitWaypointBehavior, associatedAdvancedRTS
         this.FAKE_WAYPOINT_LAYER = fakeWaypoint
 
 proc newUnitWaypointBehavior*(associatedAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: CollidableDestroyableDamageableLayer): UnitWaypointBehavior =
-    result = UnitWaypointBehavior()
+    result = jnewNamed(UnitWaypointBehavior(), "org.allbinary.game.layer.unit.UnitWaypointBehavior")
     initUnitWaypointBehavior(result, associatedAdvancedRTSGameLayer, fakeWaypoint)
 
 method initRange*(this: UnitWaypointBehavior, weaponRange: int32) {.base.} =

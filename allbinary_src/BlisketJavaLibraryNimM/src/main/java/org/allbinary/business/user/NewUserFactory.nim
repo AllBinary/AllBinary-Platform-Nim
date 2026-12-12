@@ -50,7 +50,7 @@ proc initNewUserFactory*(this: NewUserFactory) =
         discard
 
 proc newNewUserFactory*(): NewUserFactory =
-    result = NewUserFactory()
+    result = jnewNamed(NewUserFactory(), "org.allbinary.business.user.NewUserFactory")
     initNewUserFactory(result)
 
 proc getInstance*(t: typedesc[NewUserFactory]): UserInterface {.discardable.} =
@@ -60,14 +60,14 @@ proc getInstance*(t: typedesc[NewUserFactory], transformInfoInterface: Transform
         var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
         var httpServletRequest: HttpServletRequest = HttpServletRequest(JObject(httpTransformInfoInterface.getPageContext().getRequest()))
         var hashMap: HashMap = newRequestParams(httpServletRequest).toHashMap()
-        var role: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(UserRoleData.NAME.toString()))
+        var role: string = jCastString(httpTransformInfoInterface.getPropertiesHashMap().get(UserRoleData.NAME.toString()))
         hashMap.put(UserRoleData.NAME.toString(), role)
         return CreateUserFactory.getInstance(hashMap)
 
 proc getInstance*(t: typedesc[NewUserFactory], httpServletRequest: HttpServletRequest, propertiesHashMap: HashMap): UserInterface {.discardable.} =
         if (not jIsNil(propertiesHashMap)):
             var requestHashMap: HashMap = newRequestParams(httpServletRequest).toHashMap()
-            var roleString: string = jstr(propertiesHashMap.get(UserRoleData.NAME.toString()))
+            var roleString: string = jCastString(propertiesHashMap.get(UserRoleData.NAME.toString()))
             requestHashMap.put(UserRoleData.NAME.toString(), roleString)
             return CreateUserFactory.getInstance(requestHashMap)
         else:

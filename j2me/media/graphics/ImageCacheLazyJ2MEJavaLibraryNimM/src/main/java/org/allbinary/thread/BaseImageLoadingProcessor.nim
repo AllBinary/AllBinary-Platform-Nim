@@ -46,7 +46,7 @@ proc initBaseImageLoadingProcessor*(this: BaseImageLoadingProcessor) =
     discard
 
 proc newBaseImageLoadingProcessor*(): BaseImageLoadingProcessor =
-    result = BaseImageLoadingProcessor()
+    result = jnewNamed(BaseImageLoadingProcessor(), "org.allbinary.thread.BaseImageLoadingProcessor")
     initBaseImageLoadingProcessor(result)
 
 proc getInstance*(t: typedesc[BaseImageLoadingProcessor]): BaseImageLoadingProcessor {.discardable.} =

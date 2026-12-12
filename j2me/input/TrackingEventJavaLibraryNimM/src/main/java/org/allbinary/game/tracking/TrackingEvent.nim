@@ -52,7 +52,7 @@ proc initTrackingEvent*(this: TrackingEvent, allBinaryLayerInterface: JObject) =
             this.setLayerInterface(AllBinaryLayer(JObject(allBinaryLayerInterface)))
 
 proc newTrackingEvent*(allBinaryLayerInterface: JObject): TrackingEvent =
-    result = TrackingEvent()
+    result = jnewNamed(TrackingEvent(), "org.allbinary.game.tracking.TrackingEvent")
     initTrackingEvent(result, allBinaryLayerInterface)
 
 method init*(this: TrackingEvent, anyType: JObject) {.base.} =

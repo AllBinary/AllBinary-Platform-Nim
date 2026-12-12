@@ -55,7 +55,7 @@ proc initGenericViewTag*(this: GenericViewTag) =
             this.logUtilOfGenericViewTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newGenericViewTag*(): GenericViewTag =
-    result = GenericViewTag()
+    result = jnewNamed(GenericViewTag(), "tags.generic.GenericViewTag")
     initGenericViewTag(result)
 
 method setOutput*(this: GenericViewTag, value: string) =

@@ -47,7 +47,7 @@ proc initGenericProfileActionScriptJPanel_Anon_initComponents_1*(this: GenericPr
         this.jouter = jouter
 
 proc newGenericProfileActionScriptJPanel_Anon_initComponents_1*(jouter: GenericProfileActionScriptJPanel): GenericProfileActionScriptJPanel_Anon_initComponents_1 =
-    result = GenericProfileActionScriptJPanel_Anon_initComponents_1()
+    result = jnewNamed(GenericProfileActionScriptJPanel_Anon_initComponents_1(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel_Anon_initComponents_1")
     initGenericProfileActionScriptJPanel_Anon_initComponents_1(result, jouter)
 
 method mouseClicked*(this: GenericProfileActionScriptJPanel_Anon_initComponents_1, evt: MouseEvent) =

@@ -36,7 +36,7 @@ proc initPathFinderGraphVisitorBase*(this: PathFinderGraphVisitorBase) =
     discard
 
 proc newPathFinderGraphVisitorBase*(): PathFinderGraphVisitorBase =
-    result = PathFinderGraphVisitorBase()
+    result = jnewNamed(PathFinderGraphVisitorBase(), "org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase")
     initPathFinderGraphVisitorBase(result)
 
 method visit*(this: PathFinderGraphVisitorBase, graph: JObject, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList) {.base.} =

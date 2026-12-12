@@ -114,12 +114,12 @@ proc initUpdateFileValidationView*(this: UpdateFileValidationView, transformInfo
         this.initFieldsUpdateFileValidationView()
 
 proc newUpdateFileValidationView*(transformInfoInterface: TransformInfoInterface): UpdateFileValidationView =
-    result = UpdateFileValidationView()
+    result = jnewNamed(UpdateFileValidationView(), "views.admin.inventory.UpdateFileValidationView")
     initUpdateFileValidationView(result, transformInfoInterface)
 
 method isValid*(this: UpdateFileValidationView): bool {.base, discardable.} =
         try:
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if (jIsNil(command)) or jCompareTo(command, UpdateFileValidationView.UPDATEPRODUCT) != 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     this.logUtilOfUpdateFileValidationView.putF(jstr("Invalid AdminCommand=") & jstr(command), this, this.commonStrings.IS_VALID)
@@ -165,12 +165,12 @@ method toValidationInfoNode*(this: UpdateFileValidationView, document: Document)
 
 method validationInfo*(this: UpdateFileValidationView): string {.base, discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
-        var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+        var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
         if (jIsNil(command)) or jCompareTo(command, UpdateFileValidationView.UPDATEPRODUCT) != 0:
             return CommonSeps.getInstance().SPACE
         stringBuffer.append(newBasicItemValidation(this.itemInterface).validationInfo())
         var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
-        var fullCategory: string = jstr(jstr(jstr(URLGLOBALS.getWebappPath())) & jstr(storeFrontInterface.getCurrentHostNamePath())) & jstr(this.itemInterface.getCategory())
+        var fullCategory: string = jstr(jstr(jCastString(URLGLOBALS.getWebappPath())) & jstr(storeFrontInterface.getCurrentHostNamePath())) & jstr(this.itemInterface.getCategory())
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             this.logUtilOfUpdateFileValidationView.putF(jstr("Category: ") & jstr(fullCategory), this, "validationInfo()")
         try:
@@ -230,7 +230,7 @@ method validationInfo*(this: UpdateFileValidationView, stringBuffer: StringMaker
                     stringBuffer.append("<br />")
 
 method getTransformInfoInterface*(this: UpdateFileValidationView): TransformInfoInterface {.discardable.} =
-        return procCall InventoryItemView(this).getTransformInfoInterface()
+        return procCall(InventoryItemView(this).getTransformInfoInterface())
 
 when defined(jStaticCheck):
     proc jStaticCheckUpdateFileValidationView() {.used.} =

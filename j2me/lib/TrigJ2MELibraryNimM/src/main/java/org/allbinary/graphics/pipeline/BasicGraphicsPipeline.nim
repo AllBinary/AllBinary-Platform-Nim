@@ -58,7 +58,7 @@ proc initBasicGraphicsPipeline*(this: BasicGraphicsPipeline, points: BasicArrayL
         this.pointBasicArrayList = points
 
 proc newBasicGraphicsPipeline*(points: BasicArrayList): BasicGraphicsPipeline =
-    result = BasicGraphicsPipeline()
+    result = jnewNamed(BasicGraphicsPipeline(), "org.allbinary.graphics.pipeline.BasicGraphicsPipeline")
     initBasicGraphicsPipeline(result, points)
 
 method setInitMatrix*(this: BasicGraphicsPipeline, points: BasicArrayList) {.base.} =

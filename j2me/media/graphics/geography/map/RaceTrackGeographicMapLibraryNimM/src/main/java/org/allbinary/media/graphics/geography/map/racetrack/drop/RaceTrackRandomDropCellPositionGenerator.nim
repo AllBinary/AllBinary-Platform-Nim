@@ -98,11 +98,11 @@ proc initRaceTrackRandomDropCellPositionGenerator*(this: RaceTrackRandomDropCell
         discard
 
 proc newRaceTrackRandomDropCellPositionGenerator*(): RaceTrackRandomDropCellPositionGenerator =
-    result = RaceTrackRandomDropCellPositionGenerator()
+    result = jnewNamed(RaceTrackRandomDropCellPositionGenerator(), "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackRandomDropCellPositionGenerator")
     initRaceTrackRandomDropCellPositionGenerator(result)
 
 method update*(this: RaceTrackRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) =
-        jSuperStatement(procCall RaceTrackDropCellPositionGenerator(this).update(allBinaryGameLayerManager, geographicMapInterface))
+        jSuperStatement(procCall(RaceTrackDropCellPositionGenerator(this).update(allBinaryGameLayerManager, geographicMapInterface)))
         var tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         this.cellWidth = tiledLayer.getCellWidth() div this.cellsPerRowOrColumn
         this.cellHeight = tiledLayer.getCellHeight() div this.cellsPerRowOrColumn

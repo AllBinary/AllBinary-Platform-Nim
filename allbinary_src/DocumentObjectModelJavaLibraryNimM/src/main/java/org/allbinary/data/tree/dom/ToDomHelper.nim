@@ -34,7 +34,7 @@ proc initToDomHelper*(this: ToDomHelper) =
         discard
 
 proc newToDomHelper*(): ToDomHelper =
-    result = ToDomHelper()
+    result = jnewNamed(ToDomHelper(), "org.allbinary.data.tree.dom.ToDomHelper")
     initToDomHelper(result)
 
 proc convertNull*(t: typedesc[ToDomHelper], value: string): string {.discardable.} =

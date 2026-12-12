@@ -47,7 +47,7 @@ proc initLayerManagerNoDebug*(this: LayerManagerNoDebug) =
     initLayerManagerLoggingBase(this)
 
 proc newLayerManagerNoDebug*(): LayerManagerNoDebug =
-    result = LayerManagerNoDebug()
+    result = jnewNamed(LayerManagerNoDebug(), "org.allbinary.layer.LayerManagerNoDebug")
     initLayerManagerNoDebug(result)
 
 proc getInstance*(t: typedesc[LayerManagerNoDebug]): LayerManagerNoDebug {.discardable.} =

@@ -51,7 +51,7 @@ proc initOpenGLImageFactory*(this: OpenGLImageFactory) =
     discard
 
 proc newOpenGLImageFactory*(): OpenGLImageFactory =
-    result = OpenGLImageFactory()
+    result = jnewNamed(OpenGLImageFactory(), "org.allbinary.image.opengles.OpenGLImageFactory")
     initOpenGLImageFactory(result)
 
 method getInstance*(this: OpenGLImageFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

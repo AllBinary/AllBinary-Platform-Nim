@@ -59,7 +59,7 @@ proc initHighScoreCommands*(this: HighScoreCommands) =
     this.initFieldsHighScoreCommands()
 
 proc newHighScoreCommands*(): HighScoreCommands =
-    result = HighScoreCommands()
+    result = jnewNamed(HighScoreCommands(), "org.allbinary.game.score.HighScoreCommands")
     initHighScoreCommands(result)
 
 proc getInstance*(t: typedesc[HighScoreCommands]): HighScoreCommands {.discardable.} =

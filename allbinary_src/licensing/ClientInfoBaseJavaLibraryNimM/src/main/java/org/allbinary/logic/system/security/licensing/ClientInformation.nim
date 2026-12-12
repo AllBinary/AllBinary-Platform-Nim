@@ -104,7 +104,7 @@ proc initClientInformation*(this: ClientInformation, name: string, version: stri
         this.init()
 
 proc newClientInformation*(name: string, version: string, specialName: string, shortName: string): ClientInformation =
-    result = ClientInformation()
+    result = jnewNamed(ClientInformation(), "org.allbinary.logic.system.security.licensing.ClientInformation")
     initClientInformation(result, name, version, specialName, shortName)
 
 method init*(this: ClientInformation) =
@@ -129,7 +129,7 @@ method getLicenseServers*(this: ClientInformation): BasicArrayList {.discardable
         return this.licenseServers
 
 method getLicenseServer*(this: ClientInformation, index: int32): string {.discardable.} =
-        return jstr(this.licenseServers.objectArray[index])
+        return jCastString(this.licenseServers.objectArray[index])
 
 method getNumberOfLicenseServers*(this: ClientInformation): int32 {.discardable.} =
         return this.licenseServers.size()
@@ -166,12 +166,12 @@ method isLargerOrDifferentServerList*(this: ClientInformation, list: BasicArrayL
             var index: int32 = size
             while index >= 0:
                 defer: index = index -% 1
-                let newServerName: string = jstr(list.objectArray[index])
+                let newServerName: string = jCastString(list.objectArray[index])
                 block:
                     var index2: int32 = currentSize
                     while index2 >= 0:
                         defer: index2 = index2 -% 1
-                        let nextOldServerName: string = jstr(this.licenseServers.objectArray[index])
+                        let nextOldServerName: string = jCastString(this.licenseServers.objectArray[index])
                         if this.tsUtil.compareTo(newServerName, nextOldServerName) != 0:
                             return true
         return false

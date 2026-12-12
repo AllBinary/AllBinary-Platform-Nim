@@ -44,7 +44,7 @@ proc initIntegerDimension*(this: IntegerDimension, width: int32, height: int32) 
         this.setHeight(height)
 
 proc newIntegerDimension*(width: int32, height: int32): IntegerDimension =
-    result = IntegerDimension()
+    result = jnewNamed(IntegerDimension(), "org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension")
     initIntegerDimension(result, width, height)
 
 method getWidth*(this: IntegerDimension): int32 {.base, discardable.} =

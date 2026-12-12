@@ -38,7 +38,7 @@ proc initStatePaintable*(this: StatePaintable) =
         discard
 
 proc newStatePaintable*(): StatePaintable =
-    result = StatePaintable()
+    result = jnewNamed(StatePaintable(), "org.allbinary.graphics.paint.StatePaintable")
     initStatePaintable(result)
 
 method setState*(this: StatePaintable, state: int32) =

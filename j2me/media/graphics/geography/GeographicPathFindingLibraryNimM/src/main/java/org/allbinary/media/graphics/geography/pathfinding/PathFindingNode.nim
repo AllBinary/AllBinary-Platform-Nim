@@ -57,7 +57,7 @@ proc initPathFindingNode*(this: PathFindingNode, parent: JObject, geographicMapC
             raise newJException("Exception", "No GeographicMapCellPosition")
 
 proc newPathFindingNode*(parent: JObject, geographicMapCellPosition: GeographicMapCellPosition): PathFindingNode =
-    result = PathFindingNode()
+    result = jnewNamed(PathFindingNode(), "org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
     initPathFindingNode(result, parent, geographicMapCellPosition)
 
 method getParentP*(this: PathFindingNode): PathFindingNode {.base, discardable.} =

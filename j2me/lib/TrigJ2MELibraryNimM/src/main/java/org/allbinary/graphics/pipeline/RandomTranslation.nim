@@ -36,7 +36,7 @@ proc initRandomTranslation*(this: RandomTranslation) =
     discard
 
 proc newRandomTranslation*(): RandomTranslation =
-    result = RandomTranslation()
+    result = jnewNamed(RandomTranslation(), "org.allbinary.graphics.pipeline.RandomTranslation")
     initRandomTranslation(result)
 
 proc getInstance*(t: typedesc[RandomTranslation], vector: BasicArrayList, howMuch: int32): BasicArrayList {.discardable.} =

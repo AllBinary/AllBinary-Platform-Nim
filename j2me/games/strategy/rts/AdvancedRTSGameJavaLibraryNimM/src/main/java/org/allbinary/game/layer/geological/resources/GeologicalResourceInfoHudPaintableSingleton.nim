@@ -47,7 +47,7 @@ proc initGeologicalResourceInfoHudPaintableSingleton*(this: GeologicalResourceIn
     discard
 
 proc newGeologicalResourceInfoHudPaintableSingleton*(): GeologicalResourceInfoHudPaintableSingleton =
-    result = GeologicalResourceInfoHudPaintableSingleton()
+    result = jnewNamed(GeologicalResourceInfoHudPaintableSingleton(), "org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintableSingleton")
     initGeologicalResourceInfoHudPaintableSingleton(result)
 
 proc getInstance*(t: typedesc[GeologicalResourceInfoHudPaintableSingleton]): GeologicalResourceInfoHudPaintable {.discardable.} =

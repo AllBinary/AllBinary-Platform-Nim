@@ -45,7 +45,7 @@ proc initSimpleSteeringVisitor*(this: SimpleSteeringVisitor, jouter: CollidableU
     initSteeringVisitor(this)
 
 proc newSimpleSteeringVisitor*(jouter: CollidableUnitBehavior): SimpleSteeringVisitor =
-    result = SimpleSteeringVisitor()
+    result = jnewNamed(SimpleSteeringVisitor(), "org.allbinary.game.layer.unit.SimpleSteeringVisitor")
     initSimpleSteeringVisitor(result, jouter)
 
 method visit*(this: SimpleSteeringVisitor, anyType: JObject): JObject {.discardable.} =

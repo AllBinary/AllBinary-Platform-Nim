@@ -54,7 +54,7 @@ proc initFileUnamedUtil*(this: FileUnamedUtil) =
     this.initFieldsFileUnamedUtil()
 
 proc newFileUnamedUtil*(): FileUnamedUtil =
-    result = FileUnamedUtil()
+    result = jnewNamed(FileUnamedUtil(), "org.allbinary.logic.io.file.FileUnamedUtil")
     initFileUnamedUtil(result)
 
 proc getInstance*(t: typedesc[FileUnamedUtil]): FileUnamedUtil {.discardable.} =

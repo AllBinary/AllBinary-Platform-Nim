@@ -72,7 +72,7 @@ proc initIconLayer*(this: IconLayer, animationInterface: Animation, width: int32
         this.animationInterface = animationInterface
 
 proc newIconLayer*(animationInterface: Animation, width: int32, height: int32): IconLayer =
-    result = IconLayer()
+    result = jnewNamed(IconLayer(), "org.allbinary.game.layer.pickup.IconLayer")
     initIconLayer(result, animationInterface, width, height)
 
 method paint*(this: IconLayer, graphics: Graphics) =

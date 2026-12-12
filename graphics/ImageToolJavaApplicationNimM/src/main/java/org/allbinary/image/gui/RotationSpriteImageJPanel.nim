@@ -119,7 +119,7 @@ proc initRotationSpriteImageJPanel*(this: RotationSpriteImageJPanel, imageProces
         this.imageProcessorInput = imageProcessorInput
 
 proc newRotationSpriteImageJPanel*(imageProcessorInput: ImageProcessorInput): RotationSpriteImageJPanel =
-    result = RotationSpriteImageJPanel()
+    result = jnewNamed(RotationSpriteImageJPanel(), "org.allbinary.image.gui.RotationSpriteImageJPanel")
     initRotationSpriteImageJPanel(result, imageProcessorInput)
 
 method process*(this: RotationSpriteImageJPanel) =

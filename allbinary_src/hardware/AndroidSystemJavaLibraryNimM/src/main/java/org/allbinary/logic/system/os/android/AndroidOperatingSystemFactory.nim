@@ -75,7 +75,7 @@ proc initAndroidOperatingSystemFactory*(this: AndroidOperatingSystemFactory) =
         discard
 
 proc newAndroidOperatingSystemFactory*(): AndroidOperatingSystemFactory =
-    result = AndroidOperatingSystemFactory()
+    result = jnewNamed(AndroidOperatingSystemFactory(), "org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory")
     initAndroidOperatingSystemFactory(result)
 
 method getOperatingSystemInstance*(this: AndroidOperatingSystemFactory): GenericOperatingSystem {.base, discardable.} =

@@ -87,7 +87,7 @@ proc initEditThemeValidationView*(this: EditThemeValidationView, transformInfoIn
         this.initFieldsEditThemeValidationView()
 
 proc newEditThemeValidationView*(transformInfoInterface: TransformInfoInterface): EditThemeValidationView =
-    result = EditThemeValidationView()
+    result = jnewNamed(EditThemeValidationView(), "views.business.context.modules.storefront.customizer.includes.style.theme.EditThemeValidationView")
     initEditThemeValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditThemeValidationView): bool {.base, discardable.} =
@@ -131,7 +131,7 @@ method toValidationInfoNode*(this: EditThemeValidationView, document: Document):
         return nil
 
 method getTransformInfoInterface*(this: EditThemeValidationView): TransformInfoInterface {.discardable.} =
-        return procCall ThemeCustomizerView(this).getTransformInfoInterface()
+        return procCall(ThemeCustomizerView(this).getTransformInfoInterface())
 
 when declared(newEditThemeValidationViewHook1):
     newEditThemeValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): ThemeCustomizerView = newEditThemeValidationView(transformInfoInterface)

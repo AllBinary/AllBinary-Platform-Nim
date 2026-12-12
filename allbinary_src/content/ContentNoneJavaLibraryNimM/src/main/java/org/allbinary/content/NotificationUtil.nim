@@ -48,7 +48,7 @@ proc initNotificationUtil*(this: NotificationUtil) =
     discard
 
 proc newNotificationUtil*(): NotificationUtil =
-    result = NotificationUtil()
+    result = jnewNamed(NotificationUtil(), "org.allbinary.content.NotificationUtil")
     initNotificationUtil(result)
 
 proc getInstance*(t: typedesc[NotificationUtil]): NotificationUtil {.discardable.} =

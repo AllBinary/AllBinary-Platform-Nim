@@ -59,7 +59,7 @@ proc initWorkFlowWrapper*(this: WorkFlowWrapper, anyType: JObject) =
         this.anyType = anyType
 
 proc newWorkFlowWrapper*(anyType: JObject): WorkFlowWrapper =
-    result = WorkFlowWrapper()
+    result = jnewNamed(WorkFlowWrapper(), "org.allbinary.logic.control.workflow.WorkFlowWrapper")
     initWorkFlowWrapper(result, anyType)
 
 method getWorkFlowObject*(this: WorkFlowWrapper): JObject {.base, discardable.} =
@@ -69,7 +69,7 @@ method getName*(this: WorkFlowWrapper): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.anyType)
             var `method`: Method = helperClass.getMethod("getName", nil)
-            var jresult: string = jstr(`method`.invoke(this.anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(this.anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -82,7 +82,7 @@ method getStoreName*(this: WorkFlowWrapper): string {.base, discardable.} =
         try:
             var helperClass: string = jClassName(this.anyType)
             var `method`: Method = helperClass.getMethod("getStoreName", nil)
-            var jresult: string = jstr(`method`.invoke(this.anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(this.anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)

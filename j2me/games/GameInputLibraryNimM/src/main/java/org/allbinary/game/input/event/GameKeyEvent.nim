@@ -85,7 +85,7 @@ proc initGameKeyEvent*(this: GameKeyEvent, anyType: JObject, sourceId: int32, or
         this.setRepeatEvents(repeated)
 
 proc newGameKeyEvent*(anyType: JObject, sourceId: int32, originalKey: int32, gameActionKey: int32, key: int32, repeated: bool): GameKeyEvent =
-    result = GameKeyEvent()
+    result = jnewNamed(GameKeyEvent(), "org.allbinary.game.input.event.GameKeyEvent")
     initGameKeyEvent(result, anyType, sourceId, originalKey, gameActionKey, key, repeated)
 
 method init*(this: GameKeyEvent, anyType: JObject) {.base.} =

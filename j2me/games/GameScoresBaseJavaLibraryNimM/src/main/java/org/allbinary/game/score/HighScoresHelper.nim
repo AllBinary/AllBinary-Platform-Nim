@@ -47,11 +47,11 @@ proc initHighScoresHelper*(this: HighScoresHelper) =
     this.initFieldsHighScoresHelper()
 
 proc newHighScoresHelper*(): HighScoresHelper =
-    result = HighScoresHelper()
+    result = jnewNamed(HighScoresHelper(), "org.allbinary.game.score.HighScoresHelper")
     initHighScoresHelper(result)
 
 method setHighScoresArray*(this: HighScoresHelper, highScoresArrayP: JArray[HighScores]) =
-        jSuperStatement(procCall HighScoresHelperBase(this).setHighScoresArray(highScoresArrayP))
+        jSuperStatement(procCall(HighScoresHelperBase(this).setHighScoresArray(highScoresArrayP)))
         this.circularIndexUtil.setSize(this.highScoresArrayP.length)
 
 method getNextHighScores*(this: HighScoresHelper): HighScores {.discardable.} =

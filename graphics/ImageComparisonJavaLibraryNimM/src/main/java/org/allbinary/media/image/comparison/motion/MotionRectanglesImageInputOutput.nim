@@ -95,7 +95,7 @@ proc initMotionRectanglesImageInputOutput*(this: MotionRectanglesImageInputOutpu
         discard
 
 proc newMotionRectanglesImageInputOutput*(): MotionRectanglesImageInputOutput =
-    result = MotionRectanglesImageInputOutput()
+    result = jnewNamed(MotionRectanglesImageInputOutput(), "org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput")
     initMotionRectanglesImageInputOutput(result)
 
 method save*(this: MotionRectanglesImageInputOutput, frame: int64) =

@@ -104,11 +104,11 @@ proc initDbInitInfo*(this: DbInitInfo, initFileName: string, read: bool) =
             this.setHasRead(true)
 
 proc newDbInitInfo*(initFileName: string, read: bool): DbInitInfo =
-    result = DbInitInfo()
+    result = jnewNamed(DbInitInfo(), "org.allbinary.business.init.db.DbInitInfo")
     initDbInitInfo(result, initFileName, read)
 
 method getUrl*(this: DbInitInfo): string {.discardable.} =
-        var url: string = procCall DbConnectionInfo(this).getUrl()
+        var url: string = procCall(DbConnectionInfo(this).getUrl())
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
             PreLogUtil.put(jstr(this.httpData.URL_LABEL) & jstr(url), this, this.GET_URL)
         return url
@@ -194,30 +194,30 @@ method updateIfNeeded*(this: DbInitInfo) {.base.} =
 method getName*(this: DbInitInfo): string {.discardable.} =
         this.updateIfNeeded()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-            PreLogUtil.put(jstr("Name: ") & jstr(procCall DbConnectionInfo(this).getName()), this, "getName")
-        return procCall DbConnectionInfo(this).getName()
+            PreLogUtil.put(jstr("Name: ") & jstr(procCall(DbConnectionInfo(this).getName())), this, "getName")
+        return procCall(DbConnectionInfo(this).getName())
 
 method getUserName*(this: DbInitInfo): string {.discardable.} =
         this.updateIfNeeded()
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADER):
-            PreLogUtil.put(jstr("Name: ") & jstr(procCall DbConnectionInfo(this).getUserName()), this, "getUserName")
-        return procCall DbConnectionInfo(this).getUserName()
+            PreLogUtil.put(jstr("Name: ") & jstr(procCall(DbConnectionInfo(this).getUserName())), this, "getUserName")
+        return procCall(DbConnectionInfo(this).getUserName())
 
 method getPassword*(this: DbInitInfo): string {.discardable.} =
         this.updateIfNeeded()
-        return procCall DbConnectionInfo(this).getPassword()
+        return procCall(DbConnectionInfo(this).getPassword())
 
 method getSchema*(this: DbInitInfo): string {.discardable.} =
         this.updateIfNeeded()
-        return procCall DbConnectionInfo(this).getSchema()
+        return procCall(DbConnectionInfo(this).getSchema())
 
 method getServer*(this: DbInitInfo): string {.discardable.} =
         this.updateIfNeeded()
-        return procCall DbConnectionInfo(this).getServer()
+        return procCall(DbConnectionInfo(this).getServer())
 
 method getPort*(this: DbInitInfo): string {.discardable.} =
         this.updateIfNeeded()
-        return procCall DbConnectionInfo(this).getPort()
+        return procCall(DbConnectionInfo(this).getPort())
 
 when declared(newDbInitInfoHook2):
     newDbInitInfoHook2 = proc (initFileName: string, read: bool): DbConnectionInfo = newDbInitInfo(initFileName, read)

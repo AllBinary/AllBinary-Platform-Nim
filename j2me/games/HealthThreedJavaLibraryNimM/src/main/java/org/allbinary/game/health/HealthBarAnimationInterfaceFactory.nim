@@ -50,7 +50,7 @@ proc initHealthBarAnimationInterfaceFactory*(this: HealthBarAnimationInterfaceFa
         discard
 
 proc newHealthBarAnimationInterfaceFactory*(): HealthBarAnimationInterfaceFactory =
-    result = HealthBarAnimationInterfaceFactory()
+    result = jnewNamed(HealthBarAnimationInterfaceFactory(), "org.allbinary.game.health.HealthBarAnimationInterfaceFactory")
     initHealthBarAnimationInterfaceFactory(result)
 
 method getInstanceByLocation*(this: HealthBarAnimationInterfaceFactory, layerInterface: AllBinaryLayer, location: int32): HealthBarAnimation {.base, discardable.} =

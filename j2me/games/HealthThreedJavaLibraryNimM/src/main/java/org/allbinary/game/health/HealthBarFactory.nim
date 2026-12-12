@@ -44,7 +44,7 @@ proc initHealthBarFactory*(this: HealthBarFactory) =
     discard
 
 proc newHealthBarFactory*(): HealthBarFactory =
-    result = HealthBarFactory()
+    result = jnewNamed(HealthBarFactory(), "org.allbinary.game.health.HealthBarFactory")
     initHealthBarFactory(result)
 
 method getInstance*(this: HealthBarFactory, layerInterface: AllBinaryLayer, healthInterface: Health, location: int32, direction: int32): HealthBar {.base, discardable.} =

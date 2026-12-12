@@ -102,7 +102,7 @@ proc initImageUtil*(this: ImageUtil) =
         discard
 
 proc newImageUtil*(): ImageUtil =
-    result = ImageUtil()
+    result = jnewNamed(ImageUtil(), "org.allbinary.media.image.ImageUtil")
     initImageUtil(result)
 
 method getDefaultConfiguration*(this: ImageUtil): GraphicsConfiguration {.base, discardable.} =

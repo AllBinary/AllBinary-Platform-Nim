@@ -112,7 +112,7 @@ proc initInputRobotFactory*(this: InputRobotFactory) =
             this.logUtil.putF(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR)
 
 proc newInputRobotFactory*(): InputRobotFactory =
-    result = InputRobotFactory()
+    result = jnewNamed(InputRobotFactory(), "org.allbinary.input.automation.robot.InputRobotFactory")
     initInputRobotFactory(result)
 
 method addListener*(this: InputRobotFactory, helpSetListenerInterface: HelpSetListener) {.base.} =
@@ -141,7 +141,7 @@ method loadLibraries*(this: InputRobotFactory) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var inputRobotInterface: InputRobotInterface = InputRobotFactory.getInstance().get(jstr(nameArray[index]))
+                var inputRobotInterface: InputRobotInterface = InputRobotFactory.getInstance().get(jCastString(nameArray[index]))
                 InputRobotFactory.loadLibrary(inputRobotInterface)
 
 proc loadLibraries*(t: typedesc[InputRobotFactory], collection: Collection) =
@@ -168,7 +168,7 @@ method unloadLibraries*(this: InputRobotFactory) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                inputRobotInterface = this.get(jstr(inputRobotArray[index]))
+                inputRobotInterface = this.get(jCastString(inputRobotArray[index]))
                 if InterfaceUtil.isImplemented("SecuredNativeLibraryInterface", inputRobotInterface):
                     this.logUtil.putF(jstr("Unloading Library: ") & jstr(inputRobotInterface.getName()), this, "unloadLibraries")
                     var securedNativeLibraryInterface: SecuredNativeLibraryInterface = SecuredNativeLibraryInterface(JObject(inputRobotInterface))

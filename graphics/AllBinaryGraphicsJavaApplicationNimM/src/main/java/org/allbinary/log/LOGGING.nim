@@ -347,7 +347,7 @@ proc initLOGGING*(this: LOGGING, value: string) =
         LOGGING.logging.add(value)
 
 proc newLOGGING*(value: string): LOGGING =
-    result = LOGGING()
+    result = jnewNamed(LOGGING(), "org.allbinary.log.LOGGING")
     initLOGGING(result, value)
 
 proc contains*(t: typedesc[LOGGING], logType: LOGGING): bool {.discardable.} =

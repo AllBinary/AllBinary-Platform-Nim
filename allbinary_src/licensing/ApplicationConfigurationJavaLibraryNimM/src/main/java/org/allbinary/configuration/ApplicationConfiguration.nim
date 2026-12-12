@@ -108,7 +108,7 @@ proc initApplicationConfiguration*(this: ApplicationConfiguration) =
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
 proc newApplicationConfiguration*(): ApplicationConfiguration =
-    result = ApplicationConfiguration()
+    result = jnewNamed(ApplicationConfiguration(), "org.allbinary.configuration.ApplicationConfiguration")
     initApplicationConfiguration(result)
 
 method read*(this: ApplicationConfiguration) {.base.} =

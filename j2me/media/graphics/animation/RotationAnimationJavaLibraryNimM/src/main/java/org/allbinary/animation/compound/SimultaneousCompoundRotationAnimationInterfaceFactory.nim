@@ -48,7 +48,7 @@ proc initSimultaneousCompoundRotationAnimationInterfaceFactory*(this: Simultaneo
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
 
 proc newSimultaneousCompoundRotationAnimationInterfaceFactory*(basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface], animationBehaviorFactory: AnimationBehaviorFactory): SimultaneousCompoundRotationAnimationInterfaceFactory =
-    result = SimultaneousCompoundRotationAnimationInterfaceFactory()
+    result = jnewNamed(SimultaneousCompoundRotationAnimationInterfaceFactory(), "org.allbinary.animation.compound.SimultaneousCompoundRotationAnimationInterfaceFactory")
     initSimultaneousCompoundRotationAnimationInterfaceFactory(result, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
 
 method createArray*(this: SimultaneousCompoundRotationAnimationInterfaceFactory, size: int32): JArray[Animation] {.discardable.} =

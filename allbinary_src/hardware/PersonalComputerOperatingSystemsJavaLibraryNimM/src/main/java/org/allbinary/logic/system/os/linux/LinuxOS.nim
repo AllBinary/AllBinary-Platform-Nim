@@ -34,7 +34,7 @@ proc initLinuxOS*(this: LinuxOS) =
         this.scalable = true
 
 proc newLinuxOS*(): LinuxOS =
-    result = LinuxOS()
+    result = jnewNamed(LinuxOS(), "org.allbinary.logic.system.os.linux.LinuxOS")
     initLinuxOS(result)
 
 method isAutoHide*(this: LinuxOS): bool {.discardable.} =

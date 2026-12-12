@@ -79,7 +79,7 @@ proc initCommonButtons*(this: CommonButtons) =
         this.LARGE_BUTTON = newRectangle(PointFactory.getInstance().ZERO_ZERO, this.STANDARD_BUTTON_SIZE shl 1, this.STANDARD_BUTTON_SIZE shl 1)
 
 proc newCommonButtons*(): CommonButtons =
-    result = CommonButtons()
+    result = jnewNamed(CommonButtons(), "org.allbinary.input.motion.button.CommonButtons")
     initCommonButtons(result)
 
 when defined(jStaticCheck):

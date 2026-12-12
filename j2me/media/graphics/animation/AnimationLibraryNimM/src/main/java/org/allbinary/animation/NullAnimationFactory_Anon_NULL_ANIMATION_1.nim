@@ -35,7 +35,7 @@ proc initNullAnimationFactory_Anon_NULL_ANIMATION_1*(this: NullAnimationFactory_
         initAnimation(this)
 
 proc newNullAnimationFactory_Anon_NULL_ANIMATION_1*(): NullAnimationFactory_Anon_NULL_ANIMATION_1 =
-    result = NullAnimationFactory_Anon_NULL_ANIMATION_1()
+    result = jnewNamed(NullAnimationFactory_Anon_NULL_ANIMATION_1(), "org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1")
     initNullAnimationFactory_Anon_NULL_ANIMATION_1(result)
 
 method paintXY*(this: NullAnimationFactory_Anon_NULL_ANIMATION_1, graphics: Graphics, x: int32, y: int32) =

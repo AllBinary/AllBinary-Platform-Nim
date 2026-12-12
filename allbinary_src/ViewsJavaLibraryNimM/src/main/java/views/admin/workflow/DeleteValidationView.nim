@@ -76,7 +76,7 @@ proc initDeleteValidationView*(this: DeleteValidationView, transformInfoInterfac
             this.logUtilOfDeleteValidationView.putF(jstr("Name: ") & jstr(this.workFlowName), this, this.commonStrings.CONSTRUCTOR)
 
 proc newDeleteValidationView*(transformInfoInterface: TransformInfoInterface): DeleteValidationView =
-    result = DeleteValidationView()
+    result = jnewNamed(DeleteValidationView(), "views.admin.workflow.DeleteValidationView")
     initDeleteValidationView(result, transformInfoInterface)
 
 method isValid*(this: DeleteValidationView): bool {.base, discardable.} =
@@ -117,7 +117,7 @@ method toValidationInfoNode*(this: DeleteValidationView, document: Document): No
         return nil
 
 method getTransformInfoInterface*(this: DeleteValidationView): TransformInfoInterface {.discardable.} =
-        return procCall WorkFlowView(this).getTransformInfoInterface()
+        return procCall(WorkFlowView(this).getTransformInfoInterface())
 
 when declared(newDeleteValidationViewHook1):
     newDeleteValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): WorkFlowView = newDeleteValidationView(transformInfoInterface)

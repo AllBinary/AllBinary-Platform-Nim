@@ -123,7 +123,7 @@ proc initUserRoleFactory*(this: UserRoleFactory) =
     this.initFieldsUserRoleFactory()
 
 proc newUserRoleFactory*(): UserRoleFactory =
-    result = UserRoleFactory()
+    result = jnewNamed(UserRoleFactory(), "org.allbinary.business.user.role.UserRoleFactory")
     initUserRoleFactory(result)
 
 proc getInstance*(t: typedesc[UserRoleFactory]): UserRoleFactory {.discardable.} =

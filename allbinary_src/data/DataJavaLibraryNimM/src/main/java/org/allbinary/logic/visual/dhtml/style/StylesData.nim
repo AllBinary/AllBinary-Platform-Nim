@@ -56,7 +56,7 @@ proc initStylesData*(this: StylesData) =
         discard
 
 proc newStylesData*(): StylesData =
-    result = StylesData()
+    result = jnewNamed(StylesData(), "org.allbinary.logic.visual.dhtml.style.StylesData")
     initStylesData(result)
 
 when defined(jStaticCheck):

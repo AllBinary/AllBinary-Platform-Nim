@@ -308,7 +308,7 @@ proc initCpuInfo*(this: CpuInfo, name: string) =
         this.name = name
 
 proc newCpuInfo*(name: string): CpuInfo =
-    result = CpuInfo()
+    result = jnewNamed(CpuInfo(), "org.allbinary.logic.system.hardware.components.linux.CpuInfo")
     initCpuInfo(result, name)
 
 method toString*(this: CpuInfo): string {.discardable.} =

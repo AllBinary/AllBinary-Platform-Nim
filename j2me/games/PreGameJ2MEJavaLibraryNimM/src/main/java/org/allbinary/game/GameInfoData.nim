@@ -66,7 +66,7 @@ proc initGameInfoData*(this: GameInfoData) =
         discard
 
 proc newGameInfoData*(): GameInfoData =
-    result = GameInfoData()
+    result = jnewNamed(GameInfoData(), "org.allbinary.game.GameInfoData")
     initGameInfoData(result)
 
 when defined(jStaticCheck):

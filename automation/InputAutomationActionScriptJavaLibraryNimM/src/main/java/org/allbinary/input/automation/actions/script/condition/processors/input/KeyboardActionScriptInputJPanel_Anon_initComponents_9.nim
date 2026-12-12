@@ -45,7 +45,7 @@ proc initKeyboardActionScriptInputJPanel_Anon_initComponents_9*(this: KeyboardAc
         this.jouter = jouter
 
 proc newKeyboardActionScriptInputJPanel_Anon_initComponents_9*(jouter: KeyboardActionScriptInputJPanel): KeyboardActionScriptInputJPanel_Anon_initComponents_9 =
-    result = KeyboardActionScriptInputJPanel_Anon_initComponents_9()
+    result = jnewNamed(KeyboardActionScriptInputJPanel_Anon_initComponents_9(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputJPanel_Anon_initComponents_9")
     initKeyboardActionScriptInputJPanel_Anon_initComponents_9(result, jouter)
 
 method actionPerformed*(this: KeyboardActionScriptInputJPanel_Anon_initComponents_9, evt: ActionEvent) =

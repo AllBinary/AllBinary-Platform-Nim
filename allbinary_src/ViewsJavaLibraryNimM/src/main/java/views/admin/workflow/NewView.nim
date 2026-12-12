@@ -78,10 +78,10 @@ proc initNewView*(this: NewView, transformInfoInterface: TransformInfoInterface)
         initWorkFlowView(this, transformInfoInterface)
         this.initFieldsNewView()
         var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
-        this.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(this.abeClientInformationOfNewView, jstr(httpTransformInfoInterface.getPropertiesHashMap().get(DynamicObjectData.NAME)))
+        this.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(this.abeClientInformationOfNewView, jCastString(httpTransformInfoInterface.getPropertiesHashMap().get(DynamicObjectData.NAME)))
 
 proc newNewView*(transformInfoInterface: TransformInfoInterface): NewView =
-    result = NewView()
+    result = jnewNamed(NewView(), "views.admin.workflow.NewView")
     initNewView(result, transformInfoInterface)
 
 method isValid*(this: NewView): bool {.base, discardable.} =
@@ -111,7 +111,7 @@ method toValidationInfoNode*(this: NewView, document: Document): Node {.base, di
         return nil
 
 method getTransformInfoInterface*(this: NewView): TransformInfoInterface {.discardable.} =
-        return procCall WorkFlowView(this).getTransformInfoInterface()
+        return procCall(WorkFlowView(this).getTransformInfoInterface())
 
 when declared(newNewViewHook1):
     newNewViewHook1 = proc (transformInfoInterface: TransformInfoInterface): WorkFlowView = newNewView(transformInfoInterface)

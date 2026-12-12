@@ -62,7 +62,7 @@ proc initPaymentGatewayComponent*(this: PaymentGatewayComponent, transformInfoIn
         this.paymentGatewayInterface = paymentGatewayInterface
 
 proc newPaymentGatewayComponent*(transformInfoInterface: TransformInfoInterface, paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayComponent =
-    result = PaymentGatewayComponent()
+    result = jnewNamed(PaymentGatewayComponent(), "views.admin.payment.gateway.PaymentGatewayComponent")
     initPaymentGatewayComponent(result, transformInfoInterface, paymentGatewayInterface)
 
 method addDomNodeInterfaces*(this: PaymentGatewayComponent) {.base.} =
@@ -74,7 +74,7 @@ method addDomNodeInterfaces*(this: PaymentGatewayComponent) {.base.} =
 method view*(this: PaymentGatewayComponent): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             var error: string = "Failed to view payment gateway"

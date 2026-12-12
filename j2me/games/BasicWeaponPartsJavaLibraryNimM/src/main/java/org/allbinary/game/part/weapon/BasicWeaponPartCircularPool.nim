@@ -64,7 +64,7 @@ proc initBasicWeaponPartCircularPool*(this: BasicWeaponPartCircularPool) =
     this.initFieldsBasicWeaponPartCircularPool()
 
 proc newBasicWeaponPartCircularPool*(): BasicWeaponPartCircularPool =
-    result = BasicWeaponPartCircularPool()
+    result = jnewNamed(BasicWeaponPartCircularPool(), "org.allbinary.game.part.weapon.BasicWeaponPartCircularPool")
     initBasicWeaponPartCircularPool(result)
 
 method init*(this: BasicWeaponPartCircularPool, basicWeaponPartFactoryInterface: BasicWeaponPartFactoryInterface) {.base.} =

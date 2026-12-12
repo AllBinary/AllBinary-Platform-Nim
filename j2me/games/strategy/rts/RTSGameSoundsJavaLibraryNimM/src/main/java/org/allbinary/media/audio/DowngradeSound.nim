@@ -52,7 +52,7 @@ proc initDowngradeSound*(this: DowngradeSound) =
         initCompositeSound(this, "resource:/wav/downgrade.wav")
 
 proc newDowngradeSound*(): DowngradeSound =
-    result = DowngradeSound()
+    result = jnewNamed(DowngradeSound(), "org.allbinary.media.audio.DowngradeSound")
     initDowngradeSound(result)
 
 proc getInstance*(t: typedesc[DowngradeSound]): Sound {.discardable.} =

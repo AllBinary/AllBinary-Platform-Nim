@@ -87,7 +87,7 @@ proc initFeaturedResourceFactory*(this: FeaturedResourceFactory) =
         discard
 
 proc newFeaturedResourceFactory*(): FeaturedResourceFactory =
-    result = FeaturedResourceFactory()
+    result = jnewNamed(FeaturedResourceFactory(), "org.allbinary.game.resource.FeaturedResourceFactory")
     initFeaturedResourceFactory(result)
 
 method init*(this: FeaturedResourceFactory, level: int32) {.base.} =

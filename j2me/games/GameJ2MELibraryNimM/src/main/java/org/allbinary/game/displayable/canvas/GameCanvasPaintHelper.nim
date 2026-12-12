@@ -46,7 +46,7 @@ proc initGameCanvasPaintHelper*(this: GameCanvasPaintHelper, gameCanvas: AllBina
         this.gameCanvas = gameCanvas
 
 proc newGameCanvasPaintHelper*(gameCanvas: AllBinaryGameCanvas): GameCanvasPaintHelper =
-    result = GameCanvasPaintHelper()
+    result = jnewNamed(GameCanvasPaintHelper(), "org.allbinary.game.displayable.canvas.GameCanvasPaintHelper")
     initGameCanvasPaintHelper(result, gameCanvas)
 
 method process*(this: GameCanvasPaintHelper) =

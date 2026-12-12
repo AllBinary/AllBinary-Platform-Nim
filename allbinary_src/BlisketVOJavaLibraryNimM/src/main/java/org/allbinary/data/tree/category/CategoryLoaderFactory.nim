@@ -46,7 +46,7 @@ proc initCategoryLoaderFactory*(this: CategoryLoaderFactory) =
         discard
 
 proc newCategoryLoaderFactory*(): CategoryLoaderFactory =
-    result = CategoryLoaderFactory()
+    result = jnewNamed(CategoryLoaderFactory(), "org.allbinary.data.tree.category.CategoryLoaderFactory")
     initCategoryLoaderFactory(result)
 
 proc getInstance*(t: typedesc[CategoryLoaderFactory], categoryFactoryInterface: CategoryFactoryInterface): CategoryLoaderInterface {.discardable.} =

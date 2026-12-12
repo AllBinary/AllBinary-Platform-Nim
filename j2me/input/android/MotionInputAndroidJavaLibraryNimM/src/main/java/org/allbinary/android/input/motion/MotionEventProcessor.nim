@@ -34,7 +34,7 @@ proc initMotionEventProcessor*(this: MotionEventProcessor) =
         discard
 
 proc newMotionEventProcessor*(): MotionEventProcessor =
-    result = MotionEventProcessor()
+    result = jnewNamed(MotionEventProcessor(), "org.allbinary.android.input.motion.MotionEventProcessor")
     initMotionEventProcessor(result)
 
 method process*(this: MotionEventProcessor, motionEvent: MotionEvent) {.base.} =

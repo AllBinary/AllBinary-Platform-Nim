@@ -84,7 +84,7 @@ proc initGeographicMapCellPositionEventHandler*(this: GeographicMapCellPositionE
         discard
 
 proc newGeographicMapCellPositionEventHandler*(): GeographicMapCellPositionEventHandler =
-    result = GeographicMapCellPositionEventHandler()
+    result = jnewNamed(GeographicMapCellPositionEventHandler(), "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler")
     initGeographicMapCellPositionEventHandler(result)
 
 method addListener*(this: GeographicMapCellPositionEventHandler, miniMapLayer: MiniMapLayer) {.base.} =
@@ -93,11 +93,11 @@ method addListener*(this: GeographicMapCellPositionEventHandler, miniMapLayer: M
 
 method removeAllListeners*(this: GeographicMapCellPositionEventHandler) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListener*(this: GeographicMapCellPositionEventHandler, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject) =
         block:
@@ -109,7 +109,7 @@ method fireEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllB
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
-        jSuperStatement(procCall BasicEventHandler(this).fireEvent(eventObject))
+        jSuperStatement(procCall(BasicEventHandler(this).fireEvent(eventObject)))
 
 method fireRemoveEvent*(this: GeographicMapCellPositionEventHandler, eventObject: AllBinaryEventObject) {.base.} =
         var list: BasicArrayList = this.eventListenerInterfaceList

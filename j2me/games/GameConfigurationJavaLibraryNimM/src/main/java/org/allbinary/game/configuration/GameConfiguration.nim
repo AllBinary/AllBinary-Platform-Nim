@@ -99,7 +99,7 @@ proc initGameConfiguration*(this: GameConfiguration, name: string, defaultValue:
         GameConfigurationSingleton.getInstance().getHashtable().put(this.getName(), this)
 
 proc newGameConfiguration*(name: string, defaultValue: int32, minValue: int32, maxValue: int32): GameConfiguration =
-    result = GameConfiguration()
+    result = jnewNamed(GameConfiguration(), "org.allbinary.game.configuration.GameConfiguration")
     initGameConfiguration(result, name, defaultValue, minValue, maxValue)
 
 method setValue*(this: GameConfiguration, value: int32) {.base.} =

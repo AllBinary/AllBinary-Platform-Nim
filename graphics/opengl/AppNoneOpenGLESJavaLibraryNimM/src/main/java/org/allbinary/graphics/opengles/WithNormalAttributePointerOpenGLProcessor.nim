@@ -56,7 +56,7 @@ proc initWithNormalAttributePointerOpenGLProcessor*(this: WithNormalAttributePoi
         discard
 
 proc newWithNormalAttributePointerOpenGLProcessor*(): WithNormalAttributePointerOpenGLProcessor =
-    result = WithNormalAttributePointerOpenGLProcessor()
+    result = jnewNamed(WithNormalAttributePointerOpenGLProcessor(), "org.allbinary.graphics.opengles.WithNormalAttributePointerOpenGLProcessor")
     initWithNormalAttributePointerOpenGLProcessor(result)
 
 method process*(this: WithNormalAttributePointerOpenGLProcessor, gl: GL10, aObject3d: JObject) =

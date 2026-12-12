@@ -38,7 +38,7 @@ proc initGameInputMotionInfoFactory*(this: GameInputMotionInfoFactory) =
     discard
 
 proc newGameInputMotionInfoFactory*(): GameInputMotionInfoFactory =
-    result = GameInputMotionInfoFactory()
+    result = jnewNamed(GameInputMotionInfoFactory(), "org.allbinary.android.input.motion.GameInputMotionInfoFactory")
     initGameInputMotionInfoFactory(result)
 
 proc getInstance*(t: typedesc[GameInputMotionInfoFactory]): GameInputMotionInfo {.discardable.} =

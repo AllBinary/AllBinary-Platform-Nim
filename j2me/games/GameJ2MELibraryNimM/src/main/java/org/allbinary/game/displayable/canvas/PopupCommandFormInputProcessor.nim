@@ -44,14 +44,14 @@ proc initPopupCommandFormInputProcessor*(this: PopupCommandFormInputProcessor, g
         initCommandFormInputProcessor(this, gameKeyEventList, playerInputId, gameCanvas, form)
 
 proc newPopupCommandFormInputProcessor*(gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: MyCanvas, form: ScrollSelectionForm, popupMenuInputProcessor: PopupMenuInputProcessor): PopupCommandFormInputProcessor =
-    result = PopupCommandFormInputProcessor()
+    result = jnewNamed(PopupCommandFormInputProcessor(), "org.allbinary.game.displayable.canvas.PopupCommandFormInputProcessor")
     initPopupCommandFormInputProcessor(result, gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor)
 
 method processInput*(this: PopupCommandFormInputProcessor, key: int32): int32 {.discardable.} =
-        return procCall CommandFormInputProcessor(this).processInput(key)
+        return procCall(CommandFormInputProcessor(this).processInput(key))
 
 method processMotionInput*(this: PopupCommandFormInputProcessor, motionGestureEvent: MotionGestureEvent) =
-        jSuperStatement(procCall CommandFormInputProcessor(this).processMotionInput(motionGestureEvent))
+        jSuperStatement(procCall(CommandFormInputProcessor(this).processMotionInput(motionGestureEvent)))
 
 when declared(newPopupCommandFormInputProcessorHook5):
     newPopupCommandFormInputProcessorHook5 = proc (gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: MyCanvas, form: ScrollSelectionForm, popupMenuInputProcessor: PopupMenuInputProcessor): CommandFormInputProcessor = newPopupCommandFormInputProcessor(gameKeyEventList, playerInputId, gameCanvas, form, popupMenuInputProcessor)

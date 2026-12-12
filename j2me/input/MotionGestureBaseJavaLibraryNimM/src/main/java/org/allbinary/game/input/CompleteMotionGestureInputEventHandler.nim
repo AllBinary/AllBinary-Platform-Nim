@@ -80,7 +80,7 @@ proc initCompleteMotionGestureInputEventHandler*(this: CompleteMotionGestureInpu
         discard
 
 proc newCompleteMotionGestureInputEventHandler*(): CompleteMotionGestureInputEventHandler =
-    result = CompleteMotionGestureInputEventHandler()
+    result = jnewNamed(CompleteMotionGestureInputEventHandler(), "org.allbinary.game.input.CompleteMotionGestureInputEventHandler")
     initCompleteMotionGestureInputEventHandler(result)
 
 method addListener*(this: CompleteMotionGestureInputEventHandler, completeMotionGestureInputEventListener: CompleteMotionGestureInputEventListener) {.base.} =
@@ -89,11 +89,11 @@ method addListener*(this: CompleteMotionGestureInputEventHandler, completeMotion
 
 method removeAllListeners*(this: CompleteMotionGestureInputEventHandler) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListener*(this: CompleteMotionGestureInputEventHandler, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEvent*(this: CompleteMotionGestureInputEventHandler, eventObject: AllBinaryEventObject) =
         block:
@@ -105,7 +105,7 @@ method fireEvent*(this: CompleteMotionGestureInputEventHandler, eventObject: All
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
-        jSuperStatement(procCall BasicEventHandler(this).fireEvent(eventObject))
+        jSuperStatement(procCall(BasicEventHandler(this).fireEvent(eventObject)))
 
 method process*(this: CompleteMotionGestureInputEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let completeMotionGestureInputEventListenerInterface: CompleteMotionGestureInputEventListenerInterface = CompleteMotionGestureInputEventListenerInterface(JObject(eventListenerInterface))

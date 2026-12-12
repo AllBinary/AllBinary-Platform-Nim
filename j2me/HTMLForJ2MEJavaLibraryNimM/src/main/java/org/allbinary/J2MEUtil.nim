@@ -34,7 +34,7 @@ proc initJ2MEUtil*(this: J2MEUtil) =
         discard
 
 proc newJ2MEUtil*(): J2MEUtil =
-    result = J2MEUtil()
+    result = jnewNamed(J2MEUtil(), "org.allbinary.J2MEUtil")
     initJ2MEUtil(result)
 
 proc isJ2ME*(t: typedesc[J2MEUtil]): bool {.discardable.} =

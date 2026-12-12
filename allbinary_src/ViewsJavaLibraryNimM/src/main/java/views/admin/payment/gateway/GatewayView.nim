@@ -59,11 +59,11 @@ proc initGatewayView*(this: GatewayView, transformInfoInterface: TransformInfoIn
         this.initFieldsGatewayView()
 
 proc newGatewayView*(transformInfoInterface: TransformInfoInterface): GatewayView =
-    result = GatewayView()
+    result = jnewNamed(GatewayView(), "views.admin.payment.gateway.GatewayView")
     initGatewayView(result, transformInfoInterface)
 
 method getFormData*(this: GatewayView, request: HttpServletRequest) =
-        jSuperStatement(procCall PaymentGatewayViewAbstract(this).getFormData(request))
+        jSuperStatement(procCall(PaymentGatewayViewAbstract(this).getFormData(request)))
         if StringValidationUtil.getInstance().isEmpty(this.getPaymentGatewayPrimaryKey().getName()):
             this.getPaymentGatewayPrimaryKey().setName(this.getWeblisketSession().getPaymentMethod())
 

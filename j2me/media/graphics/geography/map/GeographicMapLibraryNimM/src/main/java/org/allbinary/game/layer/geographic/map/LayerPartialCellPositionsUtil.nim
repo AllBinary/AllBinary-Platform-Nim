@@ -57,7 +57,7 @@ proc initLayerPartialCellPositionsUtil*(this: LayerPartialCellPositionsUtil) =
     discard
 
 proc newLayerPartialCellPositionsUtil*(): LayerPartialCellPositionsUtil =
-    result = LayerPartialCellPositionsUtil()
+    result = jnewNamed(LayerPartialCellPositionsUtil(), "org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil")
     initLayerPartialCellPositionsUtil(result)
 
 method getAll*(this: LayerPartialCellPositionsUtil, geographicMapInterface: BasicGeographicMap, layerInterface: AllBinaryLayer, reusableList: BasicArrayList): BasicArrayList {.base, discardable.} =

@@ -63,7 +63,7 @@ proc initBillingAddressTag*(this: BillingAddressTag) =
         this.setTagRequestHelperFactory(newBillingAddressHelperFactory())
 
 proc newBillingAddressTag*(): BillingAddressTag =
-    result = BillingAddressTag()
+    result = jnewNamed(BillingAddressTag(), "admin.tags.BillingAddressTag")
     initBillingAddressTag(result)
 
 method setValue*(this: BillingAddressTag, value: string) =
@@ -74,7 +74,7 @@ method set*(this: BillingAddressTag): string {.discardable.} =
             var anyType: JObject = newBillingAddressHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("set", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -93,7 +93,7 @@ method setToShippingAddress*(this: BillingAddressTag): string {.discardable.} =
             var anyType: JObject = newBillingAddressHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("setToShippingAddress", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -118,7 +118,7 @@ method doStartTag*(this: BillingAddressTag): int32 {.discardable.} =
                         this.setToShippingAddress()
                         discard
                     else:
-                        return procCall TableTag(this).doStartTag()
+                        return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

@@ -60,7 +60,7 @@ proc initCategoryComponent*(this: CategoryComponent, categoryInterface: Category
         this.initFieldsCategoryComponent()
 
 proc newCategoryComponent*(categoryInterface: CategoryInterface): CategoryComponent =
-    result = CategoryComponent()
+    result = jnewNamed(CategoryComponent(), "org.allbinary.business.category.CategoryComponent")
     initCategoryComponent(result, categoryInterface)
 
 method getTypeId*(this: CategoryComponent): int32 {.base, discardable.} =

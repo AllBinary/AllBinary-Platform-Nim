@@ -48,7 +48,7 @@ proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, treeNo
         this.treeNode = treeNode
 
 proc newMyCanvasEventSource*(command: string, treeNode: MutableTreeNode): MyCanvasEventSource =
-    result = MyCanvasEventSource()
+    result = jnewNamed(MyCanvasEventSource(), "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource")
     initMyCanvasEventSource(result, command, treeNode)
 
 proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, angle: float64, treeNode: MutableTreeNode) =
@@ -58,7 +58,7 @@ proc initMyCanvasEventSource*(this: MyCanvasEventSource, command: string, angle:
         this.setAngle(angle)
 
 proc newMyCanvasEventSource*(command: string, angle: float64, treeNode: MutableTreeNode): MyCanvasEventSource =
-    result = MyCanvasEventSource()
+    result = jnewNamed(MyCanvasEventSource(), "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource")
     initMyCanvasEventSource(result, command, angle, treeNode)
 
 method getCommand*(this: MyCanvasEventSource): string {.base, discardable.} =

@@ -60,7 +60,7 @@ proc initOrderProcessorUtil*(this: OrderProcessorUtil) =
     this.initFieldsOrderProcessorUtil()
 
 proc newOrderProcessorUtil*(): OrderProcessorUtil =
-    result = OrderProcessorUtil()
+    result = jnewNamed(OrderProcessorUtil(), "org.allbinary.business.user.commerce.inventory.order.OrderProcessorUtil")
     initOrderProcessorUtil(result)
 
 proc getInstance*(t: typedesc[OrderProcessorUtil]): OrderProcessorUtil {.discardable.} =

@@ -61,7 +61,7 @@ proc initStatusFactory*(this: StatusFactory) =
     this.initFieldsStatusFactory()
 
 proc newStatusFactory*(): StatusFactory =
-    result = StatusFactory()
+    result = jnewNamed(StatusFactory(), "org.allbinary.graphics.j2me.StatusFactory")
     initStatusFactory(result)
 
 proc getInstance*(t: typedesc[StatusFactory]): StatusFactory {.discardable.} =

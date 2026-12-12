@@ -47,7 +47,7 @@ proc initVehicleProperties*(this: VehicleProperties, velocityProperties: Velocit
         this.vehicleFrictionProperties = vehicleFrictionProperties
 
 proc newVehicleProperties*(velocityProperties: VelocityProperties, vehicleFrictionProperties: VehicleFrictionProperties): VehicleProperties =
-    result = VehicleProperties()
+    result = jnewNamed(VehicleProperties(), "org.allbinary.game.layer.VehicleProperties")
     initVehicleProperties(result, velocityProperties, vehicleFrictionProperties)
 
 method getVehicleFrictionProperties*(this: VehicleProperties): VehicleFrictionProperties {.base, discardable.} =

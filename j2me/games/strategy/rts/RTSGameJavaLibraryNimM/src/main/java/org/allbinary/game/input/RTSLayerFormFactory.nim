@@ -36,7 +36,7 @@ proc initRTSLayerFormFactory*(this: RTSLayerFormFactory) =
     discard
 
 proc newRTSLayerFormFactory*(): RTSLayerFormFactory =
-    result = RTSLayerFormFactory()
+    result = jnewNamed(RTSLayerFormFactory(), "org.allbinary.game.input.RTSLayerFormFactory")
     initRTSLayerFormFactory(result)
 
 method getInstance*(this: RTSLayerFormFactory, rtsLayer: RTSLayer): ScrollSelectionForm {.discardable.} =

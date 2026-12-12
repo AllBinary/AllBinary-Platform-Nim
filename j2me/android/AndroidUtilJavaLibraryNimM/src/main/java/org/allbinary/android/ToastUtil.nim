@@ -52,7 +52,7 @@ proc initToastUtil*(this: ToastUtil) =
     this.initFieldsToastUtil()
 
 proc newToastUtil*(): ToastUtil =
-    result = ToastUtil()
+    result = jnewNamed(ToastUtil(), "org.allbinary.android.ToastUtil")
     initToastUtil(result)
 
 proc getInstance*(t: typedesc[ToastUtil]): ToastUtil {.discardable.} =

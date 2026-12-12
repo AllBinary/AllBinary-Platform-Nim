@@ -67,7 +67,7 @@ proc initSavedCaptureGenericProfileDataWorkerType*(this: SavedCaptureGenericProf
         this.setLastFrame(lastFrame)
 
 proc newSavedCaptureGenericProfileDataWorkerType*(name: string, path: string, lastFrame: int32): SavedCaptureGenericProfileDataWorkerType =
-    result = SavedCaptureGenericProfileDataWorkerType()
+    result = jnewNamed(SavedCaptureGenericProfileDataWorkerType(), "org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType")
     initSavedCaptureGenericProfileDataWorkerType(result, name, path, lastFrame)
 
 method getPath*(this: SavedCaptureGenericProfileDataWorkerType): string {.base, discardable.} =

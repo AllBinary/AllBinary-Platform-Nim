@@ -49,7 +49,7 @@ proc initRemoteErrorHighScoresSingletonFactory*(this: RemoteErrorHighScoresSingl
     discard
 
 proc newRemoteErrorHighScoresSingletonFactory*(): RemoteErrorHighScoresSingletonFactory =
-    result = RemoteErrorHighScoresSingletonFactory()
+    result = jnewNamed(RemoteErrorHighScoresSingletonFactory(), "org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory")
     initRemoteErrorHighScoresSingletonFactory(result)
 
 proc getInstance*(t: typedesc[RemoteErrorHighScoresSingletonFactory]): HighScores {.discardable.} =

@@ -76,7 +76,7 @@ proc initBasicPaymentTypeUtil*(this: BasicPaymentTypeUtil) =
         discard
 
 proc newBasicPaymentTypeUtil*(): BasicPaymentTypeUtil =
-    result = BasicPaymentTypeUtil()
+    result = jnewNamed(BasicPaymentTypeUtil(), "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil")
     initBasicPaymentTypeUtil(result)
 
 method add*(this: BasicPaymentTypeUtil, paymentType: BasicPaymentType) {.base.} =

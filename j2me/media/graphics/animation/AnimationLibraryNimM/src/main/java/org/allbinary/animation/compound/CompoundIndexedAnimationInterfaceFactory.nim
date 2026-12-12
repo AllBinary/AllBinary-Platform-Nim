@@ -42,7 +42,7 @@ proc initCompoundIndexedAnimationInterfaceFactory*(this: CompoundIndexedAnimatio
         initCompoundAnimationInterfaceFactory(this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
 
 proc newCompoundIndexedAnimationInterfaceFactory*(basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface], animationBehaviorFactory: AnimationBehaviorFactory): CompoundIndexedAnimationInterfaceFactory =
-    result = CompoundIndexedAnimationInterfaceFactory()
+    result = jnewNamed(CompoundIndexedAnimationInterfaceFactory(), "org.allbinary.animation.compound.CompoundIndexedAnimationInterfaceFactory")
     initCompoundIndexedAnimationInterfaceFactory(result, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
 
 method createArray*(this: CompoundIndexedAnimationInterfaceFactory, size: int32): JArray[Animation] {.discardable.} =

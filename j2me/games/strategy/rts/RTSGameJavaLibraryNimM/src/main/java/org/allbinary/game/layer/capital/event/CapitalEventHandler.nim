@@ -42,7 +42,7 @@ proc initCapitalEventHandler*(this: CapitalEventHandler) =
         discard
 
 proc newCapitalEventHandler*(): CapitalEventHandler =
-    result = CapitalEventHandler()
+    result = jnewNamed(CapitalEventHandler(), "org.allbinary.game.layer.capital.event.CapitalEventHandler")
     initCapitalEventHandler(result)
 
 method process*(this: CapitalEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

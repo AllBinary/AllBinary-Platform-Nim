@@ -74,7 +74,7 @@ proc initStoreCategoryFactory*(this: StoreCategoryFactory, transformInfoInterfac
         this.transformInfoInterface = transformInfoInterface
 
 proc newStoreCategoryFactory*(transformInfoInterface: TransformInfoInterface): StoreCategoryFactory =
-    result = StoreCategoryFactory()
+    result = jnewNamed(StoreCategoryFactory(), "org.allbinary.business.category.store.StoreCategoryFactory")
     initStoreCategoryFactory(result, transformInfoInterface)
 
 method getRootInstance*(this: StoreCategoryFactory): CategoryInterface {.discardable.} =

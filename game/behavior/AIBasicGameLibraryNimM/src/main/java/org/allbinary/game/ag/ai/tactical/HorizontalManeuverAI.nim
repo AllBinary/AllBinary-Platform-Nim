@@ -56,7 +56,7 @@ proc initHorizontalManeuverAI*(this: HorizontalManeuverAI, ownerLayerInterface: 
         this.currentSpeed = 5
 
 proc newHorizontalManeuverAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): HorizontalManeuverAI =
-    result = HorizontalManeuverAI()
+    result = jnewNamed(HorizontalManeuverAI(), "org.allbinary.game.ag.ai.tactical.HorizontalManeuverAI")
     initHorizontalManeuverAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: HorizontalManeuverAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -76,10 +76,10 @@ method processAI*(this: HorizontalManeuverAI, allBinaryLayerManager: AllBinaryLa
             x = x -% this.currentSpeed
         ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP())
         if this.currentRelativeAngle == 0:
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM0))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_NUM0)))
             discard
         elif this.currentRelativeAngle == 180:
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_POUND))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_POUND)))
 
 method reverse*(this: HorizontalManeuverAI) {.base.} =
         if this.currentRelativeAngle == 180:

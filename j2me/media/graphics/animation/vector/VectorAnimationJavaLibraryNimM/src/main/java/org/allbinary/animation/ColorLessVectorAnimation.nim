@@ -39,7 +39,7 @@ proc initColorLessVectorAnimation*(this: ColorLessVectorAnimation, currentPoints
         initVectorAnimation(this, currentPoints, BasicColorFactory.getInstance().WHITE, animationBehavior)
 
 proc newColorLessVectorAnimation*(currentPoints: JArray[JArray[JArray[int32]]], animationBehavior: AnimationBehavior): ColorLessVectorAnimation =
-    result = ColorLessVectorAnimation()
+    result = jnewNamed(ColorLessVectorAnimation(), "org.allbinary.animation.ColorLessVectorAnimation")
     initColorLessVectorAnimation(result, currentPoints, animationBehavior)
 
 method paintXY*(this: ColorLessVectorAnimation, graphics: Graphics, x: int32, y: int32) =

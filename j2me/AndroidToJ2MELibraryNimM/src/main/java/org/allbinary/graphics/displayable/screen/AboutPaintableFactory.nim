@@ -55,7 +55,7 @@ proc initAboutPaintableFactory*(this: AboutPaintableFactory) =
     this.initFieldsAboutPaintableFactory()
 
 proc newAboutPaintableFactory*(): AboutPaintableFactory =
-    result = AboutPaintableFactory()
+    result = jnewNamed(AboutPaintableFactory(), "org.allbinary.graphics.displayable.screen.AboutPaintableFactory")
     initAboutPaintableFactory(result)
 
 proc getInstance*(t: typedesc[AboutPaintableFactory]): AboutPaintableFactory {.discardable.} =

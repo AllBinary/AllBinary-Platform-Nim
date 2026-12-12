@@ -92,7 +92,7 @@ proc initOrderStatusEmail*(this: OrderStatusEmail, abeClientInformation: AbeClie
         this.user = UserEntityFactory.getInstance().getUser(orderHistory.getUserName())
 
 proc newOrderStatusEmail*(abeClientInformation: AbeClientInformationInterface, orderHistory: OrderHistory): OrderStatusEmail =
-    result = OrderStatusEmail()
+    result = jnewNamed(OrderStatusEmail(), "org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail")
     initOrderStatusEmail(result, abeClientInformation, orderHistory)
 
 method process*(this: OrderStatusEmail) {.base.} =

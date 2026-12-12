@@ -66,7 +66,7 @@ proc initAboutPaintableFactory*(this: AboutPaintableFactory) =
         this.paintableArray = AboutPaintable.getInstance(INFO, DEVELOPERS).getPaintableArrayInstance()
 
 proc newAboutPaintableFactory*(): AboutPaintableFactory =
-    result = AboutPaintableFactory()
+    result = jnewNamed(AboutPaintableFactory(), "org.allbinary.graphics.displayable.screen.AboutPaintableFactory")
     initAboutPaintableFactory(result)
 
 when defined(jStaticCheck):

@@ -44,7 +44,7 @@ proc initUrlGlobalsViewFactory*(this: UrlGlobalsViewFactory) =
         discard
 
 proc newUrlGlobalsViewFactory*(): UrlGlobalsViewFactory =
-    result = UrlGlobalsViewFactory()
+    result = jnewNamed(UrlGlobalsViewFactory(), "org.allbinary.globals.UrlGlobalsViewFactory")
     initUrlGlobalsViewFactory(result)
 
 proc getInstance*(t: typedesc[UrlGlobalsViewFactory]): DomNodeInterface {.discardable.} =

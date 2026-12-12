@@ -107,7 +107,7 @@ proc initInputAutomationBundleActivator*(this: InputAutomationBundleActivator) =
     this.initFieldsInputAutomationBundleActivator()
 
 proc newInputAutomationBundleActivator*(): InputAutomationBundleActivator =
-    result = InputAutomationBundleActivator()
+    result = jnewNamed(InputAutomationBundleActivator(), "bundle.input.automation.InputAutomationBundleActivator")
     initInputAutomationBundleActivator(result)
 
 proc getBundleContext*(t: typedesc[InputAutomationBundleActivator]): BundleContext {.discardable.} =

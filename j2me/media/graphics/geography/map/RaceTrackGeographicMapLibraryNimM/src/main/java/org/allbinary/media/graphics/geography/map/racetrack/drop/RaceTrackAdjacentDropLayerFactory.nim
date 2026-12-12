@@ -70,7 +70,7 @@ proc initRaceTrackAdjacentDropLayerFactory*(this: RaceTrackAdjacentDropLayerFact
         discard
 
 proc newRaceTrackAdjacentDropLayerFactory*(): RaceTrackAdjacentDropLayerFactory =
-    result = RaceTrackAdjacentDropLayerFactory()
+    result = jnewNamed(RaceTrackAdjacentDropLayerFactory(), "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory")
     initRaceTrackAdjacentDropLayerFactory(result)
 
 method clear*(this: RaceTrackAdjacentDropLayerFactory) {.base.} =

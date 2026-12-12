@@ -34,7 +34,7 @@ proc initCollidableBaseBehaviorFactory*(this: CollidableBaseBehaviorFactory) =
     discard
 
 proc newCollidableBaseBehaviorFactory*(): CollidableBaseBehaviorFactory =
-    result = CollidableBaseBehaviorFactory()
+    result = jnewNamed(CollidableBaseBehaviorFactory(), "org.allbinary.game.collision.CollidableBaseBehaviorFactory")
     initCollidableBaseBehaviorFactory(result)
 
 method createBehavior*(this: CollidableBaseBehaviorFactory): CollidableBaseBehavior {.discardable.} =

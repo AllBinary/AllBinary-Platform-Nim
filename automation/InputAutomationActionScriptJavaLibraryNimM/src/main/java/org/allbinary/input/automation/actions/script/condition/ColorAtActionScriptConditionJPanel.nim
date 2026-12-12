@@ -138,7 +138,7 @@ proc initColorAtActionScriptConditionJPanel*(this: ColorAtActionScriptConditionJ
         this.set()
 
 proc newColorAtActionScriptConditionJPanel*(colorAtActionScriptConditionInterface: ColorAtActionScriptConditionInterface): ColorAtActionScriptConditionJPanel =
-    result = ColorAtActionScriptConditionJPanel()
+    result = jnewNamed(ColorAtActionScriptConditionJPanel(), "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionJPanel")
     initColorAtActionScriptConditionJPanel(result, colorAtActionScriptConditionInterface)
 
 method set*(this: ColorAtActionScriptConditionJPanel) =

@@ -56,7 +56,7 @@ proc initOpenGLVersionValidator*(this: OpenGLVersionValidator) =
     this.initFieldsOpenGLVersionValidator()
 
 proc newOpenGLVersionValidator*(): OpenGLVersionValidator =
-    result = OpenGLVersionValidator()
+    result = jnewNamed(OpenGLVersionValidator(), "org.allbinary.graphics.opengles.OpenGLVersionValidator")
     initOpenGLVersionValidator(result)
 
 proc getInstance*(t: typedesc[OpenGLVersionValidator]): OpenGLVersionValidator {.discardable.} =

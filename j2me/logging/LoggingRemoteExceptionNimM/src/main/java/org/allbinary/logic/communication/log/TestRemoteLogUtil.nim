@@ -56,7 +56,7 @@ proc initTestRemoteLogUtil*(this: TestRemoteLogUtil) =
         logUtil.put(commonStrings.EXCEPTION, "Test", "TestClass", newJException("Exception", "Pretend Exception"))
 
 proc newTestRemoteLogUtil*(): TestRemoteLogUtil =
-    result = TestRemoteLogUtil()
+    result = jnewNamed(TestRemoteLogUtil(), "org.allbinary.logic.communication.log.TestRemoteLogUtil")
     initTestRemoteLogUtil(result)
 
 proc main*(t: typedesc[TestRemoteLogUtil], args: JArray[string]) =

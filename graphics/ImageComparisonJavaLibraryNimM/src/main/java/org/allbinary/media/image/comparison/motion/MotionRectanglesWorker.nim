@@ -98,7 +98,7 @@ proc initMotionRectanglesWorker*(this: MotionRectanglesWorker, motionRectangleCo
         this.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
 
 proc newMotionRectanglesWorker*(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): MotionRectanglesWorker =
-    result = MotionRectanglesWorker()
+    result = jnewNamed(MotionRectanglesWorker(), "org.allbinary.media.image.comparison.motion.MotionRectanglesWorker")
     initMotionRectanglesWorker(result, motionRectangleConstraintsInterface)
 
 method onImageComparisonResultsEvent*(this: MotionRectanglesWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.} =

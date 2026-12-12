@@ -34,7 +34,7 @@ proc initGameInputLayerManager*(this: GameInputLayerManager) =
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newGameInputLayerManager*(): GameInputLayerManager =
-    result = GameInputLayerManager()
+    result = jnewNamed(GameInputLayerManager(), "org.allbinary.game.input.GameInputLayerManager")
     initGameInputLayerManager(result)
 
 when declared(newGameInputLayerManagerHook0):

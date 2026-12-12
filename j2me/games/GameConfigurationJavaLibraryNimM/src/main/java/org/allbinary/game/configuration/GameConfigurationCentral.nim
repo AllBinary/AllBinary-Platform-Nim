@@ -138,7 +138,7 @@ proc initGameConfigurationCentral*(this: GameConfigurationCentral) =
         this.MAX_LAYERS = newGameConfiguration("Max Layers", smallIntegerSingletonFactory.getAt(20), smallIntegerSingletonFactory.getAt(1), smallIntegerSingletonFactory.getAt(50))
 
 proc newGameConfigurationCentral*(): GameConfigurationCentral =
-    result = GameConfigurationCentral()
+    result = jnewNamed(GameConfigurationCentral(), "org.allbinary.game.configuration.GameConfigurationCentral")
     initGameConfigurationCentral(result)
 
 method load*(this: GameConfigurationCentral, abeClientInformation: AbeClientInformationInterface) {.base.} =
@@ -152,7 +152,7 @@ method load*(this: GameConfigurationCentral, abeClientInformation: AbeClientInfo
             if list.size() > 0:
                 let hashtable: ABHashtable = keyValuePersistance.get(0)
                 let anyType: JObject = JObject(JObject(this.SCALE.getName()))
-                let value: string = jstr(hashtable.get(anyType))
+                let value: string = jCastString(hashtable.get(anyType))
                 this.SCALE.setValue(smallIntegerSingletonFactory.getAt(jValueOfInt(value).intValue()))
                 discard
             else:

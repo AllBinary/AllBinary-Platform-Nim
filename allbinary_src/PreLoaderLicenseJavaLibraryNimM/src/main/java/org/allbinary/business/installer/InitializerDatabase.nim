@@ -172,7 +172,7 @@ proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: A
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                let key: string = jstr(keyArray[index])
+                let key: string = jCastString(keyArray[index])
                 let values: JArray[string] = jObjectsToStrings(map.get(key))
                 hashMap.put(jNewString(key), jNewString(values[0]))
                 stringBuffer.delete(0, stringBuffer.length())
@@ -184,7 +184,7 @@ proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: A
         this.getFormData(abeClientInformation, hashMap)
 
 proc newInitializerDatabase*(abeClientInformation: AbeClientInformationInterface, map: Map): InitializerDatabase =
-    result = InitializerDatabase()
+    result = jnewNamed(InitializerDatabase(), "org.allbinary.business.installer.InitializerDatabase")
     initInitializerDatabase(result, abeClientInformation, map)
 
 proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap) =
@@ -192,18 +192,18 @@ proc initInitializerDatabase*(this: InitializerDatabase, abeClientInformation: A
         this.getFormData(abeClientInformation, initHashMap)
 
 proc newInitializerDatabase*(abeClientInformation: AbeClientInformationInterface, initHashMap: HashMap): InitializerDatabase =
-    result = InitializerDatabase()
+    result = jnewNamed(InitializerDatabase(), "org.allbinary.business.installer.InitializerDatabase")
     initInitializerDatabase(result, abeClientInformation, initHashMap)
 
 method getFormData*(this: InitializerDatabase, abeClientInformation: AbeClientInformationInterface, hashMap: HashMap) {.base.} =
         try:
             var initializerData: InitializerData = InitializerData.getInstance()
-            this.setAdminDbUserName(jstr(hashMap.get(initializerData.DBUSER)))
-            this.setAdminDbPassword(jstr(hashMap.get(initializerData.DBPASSWORD)))
-            this.setAdminJdbcDriver(jstr(hashMap.get(initializerData.ADMINJDBCDRIVER)))
-            this.setAdminSchema(jstr(hashMap.get(initializerData.ADMINSCHEMA)))
-            this.setAdminServer(jstr(hashMap.get(initializerData.ADMINSERVER)))
-            this.setAdminPort(jstr(hashMap.get(initializerData.ADMINPORT)))
+            this.setAdminDbUserName(jCastString(hashMap.get(initializerData.DBUSER)))
+            this.setAdminDbPassword(jCastString(hashMap.get(initializerData.DBPASSWORD)))
+            this.setAdminJdbcDriver(jCastString(hashMap.get(initializerData.ADMINJDBCDRIVER)))
+            this.setAdminSchema(jCastString(hashMap.get(initializerData.ADMINSCHEMA)))
+            this.setAdminServer(jCastString(hashMap.get(initializerData.ADMINSERVER)))
+            this.setAdminPort(jCastString(hashMap.get(initializerData.ADMINPORT)))
             var dbConnectionInfo: DbConnectionInfo = newDbConnectionInfo()
             var adminDbName: string = StringUtil.getInstance().EMPTY_STRING
             dbConnectionInfo.setJdbcDriver(this.getAdminJdbcDriver())

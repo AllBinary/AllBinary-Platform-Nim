@@ -58,7 +58,7 @@ proc initGeographicPathFinderBase*(this: GeographicPathFinderBase) =
     this.initFieldsGeographicPathFinderBase()
 
 proc newGeographicPathFinderBase*(): GeographicPathFinderBase =
-    result = GeographicPathFinderBase()
+    result = jnewNamed(GeographicPathFinderBase(), "org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase")
     initGeographicPathFinderBase(result)
 
 method searchTotalPath*(this: GeographicPathFinderBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList, totalPaths: int32): BasicArrayList {.base, discardable.} =

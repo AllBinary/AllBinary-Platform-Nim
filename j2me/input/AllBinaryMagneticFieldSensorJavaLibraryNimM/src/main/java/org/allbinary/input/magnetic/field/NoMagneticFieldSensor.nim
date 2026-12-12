@@ -38,7 +38,7 @@ proc initNoMagneticFieldSensor*(this: NoMagneticFieldSensor) =
     initAllBinaryMagneticFieldSensor(this)
 
 proc newNoMagneticFieldSensor*(): NoMagneticFieldSensor =
-    result = NoMagneticFieldSensor()
+    result = jnewNamed(NoMagneticFieldSensor(), "org.allbinary.input.magnetic.field.NoMagneticFieldSensor")
     initNoMagneticFieldSensor(result)
 
 method getOrientation*(this: NoMagneticFieldSensor): Orientation {.base, discardable.} =

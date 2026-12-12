@@ -88,7 +88,7 @@ proc initStoreAdminUserEmailEventHandlerSingletons*(this: StoreAdminUserEmailEve
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newStoreAdminUserEmailEventHandlerSingletons*(): StoreAdminUserEmailEventHandlerSingletons =
-    result = StoreAdminUserEmailEventHandlerSingletons()
+    result = jnewNamed(StoreAdminUserEmailEventHandlerSingletons(), "org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons")
     initStoreAdminUserEmailEventHandlerSingletons(result)
 
 method getInstance*(this: StoreAdminUserEmailEventHandlerSingletons, userEmailEventNameData: UserEmailEventNameData, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): UserEmailEventHandler {.base, discardable.} =

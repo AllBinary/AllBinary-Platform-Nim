@@ -37,26 +37,26 @@ proc initABStack*(this: ABStack) =
     when declared(initStack): initStack(this)
 
 proc newABStack*(): ABStack =
-    result = ABStack()
+    result = jnewNamed(ABStack(), "org.allbinary.util.ABStack")
     initABStack(result)
 
 method push*(this: ABStack, item: JObject): JObject {.discardable.} =
-        return procCall Stack(this).push(item)
+        return procCall(Stack(this).push(item))
 
 method pop*(this: ABStack): JObject {.discardable.} =
-        return procCall Stack(this).pop()
+        return procCall(Stack(this).pop())
 
 method peek*(this: ABStack): JObject {.discardable.} =
-        return procCall Stack(this).peek()
+        return procCall(Stack(this).peek())
 
 method empty*(this: ABStack): bool {.discardable.} =
-        return procCall Stack(this).empty()
+        return procCall(Stack(this).empty())
 
 method search*(this: ABStack, obj: JObject): int32 {.discardable.} =
-        return procCall Stack(this).search(obj)
+        return procCall(Stack(this).search(obj))
 
 method removeElement*(this: ABStack, obj: JObject): bool {.discardable.} =
-        return procCall Stack(this).removeElement(obj)
+        return procCall(Stack(this).removeElement(obj))
 
 when declared(newABStackHook0):
     newABStackHook0 = proc (): Stack = newABStack()

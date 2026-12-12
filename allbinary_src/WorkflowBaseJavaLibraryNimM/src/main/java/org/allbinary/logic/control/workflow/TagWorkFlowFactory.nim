@@ -79,12 +79,12 @@ proc initTagWorkFlowFactory*(this: TagWorkFlowFactory) =
         discard
 
 proc newTagWorkFlowFactory*(): TagWorkFlowFactory =
-    result = TagWorkFlowFactory()
+    result = jnewNamed(TagWorkFlowFactory(), "org.allbinary.logic.control.workflow.TagWorkFlowFactory")
     initTagWorkFlowFactory(result)
 
 method getInstance*(this: TagWorkFlowFactory, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext): WorkFlowInterface {.base, discardable.} =
         try:
-            let workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+            let workFlowClassName: string = jCastString(propertiesHashMap.get(DynamicObjectData.NAME))
             let params: JArray[JObject] = newJArray[JObject](2, default(JObject))
             let classes: JArray[string] = newJArray[system.string](2, "")
             classes[0] = jClassName(propertiesHashMap)
@@ -97,7 +97,7 @@ method getInstance*(this: TagWorkFlowFactory, abeClientInformation: AbeClientInf
             if jCatches(jexception, "LicensingException"):
                 let e = LicensingException(jexception)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                    let workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+                    let workFlowClassName: string = jCastString(propertiesHashMap.get(DynamicObjectData.NAME))
                     let stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Failed To Get Instance: ")
                     stringBuffer.append(workFlowClassName)
@@ -109,7 +109,7 @@ method getInstance*(this: TagWorkFlowFactory, abeClientInformation: AbeClientInf
             else:
                 let e = jexception
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                    let workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+                    let workFlowClassName: string = jCastString(propertiesHashMap.get(DynamicObjectData.NAME))
                     let stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Failed To Get Instance: ")
                     stringBuffer.append(workFlowClassName)

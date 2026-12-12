@@ -77,7 +77,7 @@ proc initEditValidationView*(this: EditValidationView, transformInfoInterface: T
         this.workFlowName = httpTransformInfoInterface.getPageContext().getRequest().getParameter(WorkFlowData.getInstance().NAME)
 
 proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView =
-    result = EditValidationView()
+    result = jnewNamed(EditValidationView(), "views.admin.workflow.EditValidationView")
     initEditValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditValidationView): bool {.base, discardable.} =
@@ -118,7 +118,7 @@ method toValidationInfoNode*(this: EditValidationView, document: Document): Node
         return nil
 
 method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.} =
-        return procCall WorkFlowView(this).getTransformInfoInterface()
+        return procCall(WorkFlowView(this).getTransformInfoInterface())
 
 when declared(newEditValidationViewHook1):
     newEditValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): WorkFlowView = newEditValidationView(transformInfoInterface)

@@ -43,7 +43,7 @@ proc initNextUnremoveableProcessor*(this: NextUnremoveableProcessor, updateMeasu
         this.updateMeasurementProcessor = updateMeasurementProcessor
 
 proc newNextUnremoveableProcessor*(updateMeasurementProcessor: PlayerGameNotificationHud): NextUnremoveableProcessor =
-    result = NextUnremoveableProcessor()
+    result = jnewNamed(NextUnremoveableProcessor(), "org.allbinary.game.ag.layer.hud.basic.NextUnremoveableProcessor")
     initNextUnremoveableProcessor(result, updateMeasurementProcessor)
 
 method process*(this: NextUnremoveableProcessor) =

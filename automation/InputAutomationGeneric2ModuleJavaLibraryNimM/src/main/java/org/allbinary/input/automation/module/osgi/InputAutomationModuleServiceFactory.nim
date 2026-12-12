@@ -59,7 +59,7 @@ proc initInputAutomationModuleServiceFactory*(this: InputAutomationModuleService
         discard
 
 proc newInputAutomationModuleServiceFactory*(): InputAutomationModuleServiceFactory =
-    result = InputAutomationModuleServiceFactory()
+    result = jnewNamed(InputAutomationModuleServiceFactory(), "org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceFactory")
     initInputAutomationModuleServiceFactory(result)
 
 method getService*(this: InputAutomationModuleServiceFactory, bundle: Bundle, registration: ServiceRegistration): JObject {.base, discardable.} =

@@ -52,7 +52,7 @@ proc initPropsTileMapPlacementVisitor*(this: PropsTileMapPlacementVisitor) =
     this.initFieldsPropsTileMapPlacementVisitor()
 
 proc newPropsTileMapPlacementVisitor*(): PropsTileMapPlacementVisitor =
-    result = PropsTileMapPlacementVisitor()
+    result = jnewNamed(PropsTileMapPlacementVisitor(), "org.allbinary.game.behavior.topview.placement.PropsTileMapPlacementVisitor")
     initPropsTileMapPlacementVisitor(result)
 
 method visit*(this: PropsTileMapPlacementVisitor, lastMap: TiledMap, mapData: JArray[JArray[int32]]) =

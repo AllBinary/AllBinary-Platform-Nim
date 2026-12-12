@@ -378,11 +378,11 @@ proc initRTSLayer*(this: RTSLayer, remoteInfo: RemoteInfo, groupInterface: JArra
         this.geographicMapCellPositionAreaBase = newGeographicMapCellPositionArea(this)
 
 proc newRTSLayer*(remoteInfo: RemoteInfo, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): RTSLayer =
-    result = RTSLayer()
+    result = jnewNamed(RTSLayer(), "org.allbinary.game.layer.RTSLayer")
     initRTSLayer(result, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
 
 method setAllBinaryGameLayerManager*(this: RTSLayer, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall MultiPlayerGameLayer(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(MultiPlayerGameLayer(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(this.allBinaryGameLayerManagerP))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         let tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
@@ -451,7 +451,7 @@ method onMovementFound*(this: RTSLayer, trackingEvent: TrackingEvent) {.base.} =
         discard
 
 method paint*(this: RTSLayer, graphics: Graphics) =
-        jSuperStatement(procCall MultiPlayerGameLayer(this).paintFirst(graphics))
+        jSuperStatement(procCall(MultiPlayerGameLayer(this).paintFirst(graphics)))
         let viewPosition: ViewPositionBase = this.getViewPosition()
         let viewX: int32 = viewPosition.getX()
         let viewY: int32 = viewPosition.getY()

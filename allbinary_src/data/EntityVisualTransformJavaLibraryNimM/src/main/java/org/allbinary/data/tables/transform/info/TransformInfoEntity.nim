@@ -106,12 +106,12 @@ proc initTransformInfoEntity*(this: TransformInfoEntity, transformInfoObjectConf
         this.transformInfoFactoryInterface = transformInfoFactoryInterface
 
 proc newTransformInfoEntity*(transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface): TransformInfoEntity =
-    result = TransformInfoEntity()
+    result = jnewNamed(TransformInfoEntity(), "org.allbinary.data.tables.transform.info.TransformInfoEntity")
     initTransformInfoEntity(result, transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)
 
 method insert*(this: TransformInfoEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfTransformInfoEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -121,7 +121,7 @@ method insert*(this: TransformInfoEntity, values: BasicArrayList) =
 
 method delete*(this: TransformInfoEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(TransformInfoData.getInstance().NAME, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(TransformInfoData.getInstance().NAME, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfTransformInfoEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -133,15 +133,15 @@ method get*(this: TransformInfoEntity, name: string, propertiesHashMap: HashMap,
         var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(transformInfoData.NAME, name)
-        var hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        var hashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
         if (not jIsNil(hashMap)):
             var anyType: JObject = hashMap.get(transformInfoData.OBJECTCONFIG)
             if (not jIsNil(anyType)):
-                var string: string = jstr(anyType)
+                var string: string = jCastString(anyType)
                 hashMap.put(transformInfoData.OBJECTCONFIG, jNewString(Encoder.decode(string)))
             var objectData: JObject = hashMap.get(transformInfoData.DATA)
             if (not jIsNil(objectData)):
-                var string: string = jstr(objectData)
+                var string: string = jCastString(objectData)
                 hashMap.put(transformInfoData.DATA, jNewString(Encoder.decode(string)))
             return this.transformInfoFactoryInterface.getInstance(hashMap, propertiesHashMap, pageContext)
         else:
@@ -155,7 +155,7 @@ method getObjectConfigs*(this: TransformInfoEntity, storeName: string): BasicArr
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var objectConfigString: string = jstr(objectConfigColumnVector.get(i))
+                var objectConfigString: string = jCastString(objectConfigColumnVector.get(i))
                 objectConfigString = jNewString(Encoder.decode(objectConfigString))
                 objectConfigVector.add(this.transformInfoObjectConfigAndManipulatorFactoryInterface.getInstance(this.abeClientInformation, TransformInfoInterface(JObject(this)), DomDocumentHelper.create(objectConfigString)))
         return objectConfigVector
@@ -168,7 +168,7 @@ method getNames*(this: TransformInfoEntity, storeName: string): BasicArrayList {
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var viewNameString: string = jstr(columnVector.get(i))
+                var viewNameString: string = jCastString(columnVector.get(i))
                 viewNameVector.add(viewNameString)
         return viewNameVector
 
@@ -207,13 +207,13 @@ method createTableStatement*(this: TransformInfoEntity): string {.base, discarda
         return stringBuffer.toString()
 
 method createTable*(this: TransformInfoEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method update*(this: TransformInfoEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(TransformInfoData.getInstance().NAME, jstr(updatedValues.get(TransformInfoData.getInstance().NAME)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(TransformInfoData.getInstance().NAME, jCastString(updatedValues.get(TransformInfoData.getInstance().NAME)), updatedValues)))
 
 method dropTable*(this: TransformInfoEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newTransformInfoEntityHook3):
     newTransformInfoEntityHook3 = proc (transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface): AbSqlBean = newTransformInfoEntity(transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)

@@ -58,7 +58,7 @@ proc initScreenListenerHandler*(this: ScreenListenerHandler) =
     this.initFieldsScreenListenerHandler()
 
 proc newScreenListenerHandler*(): ScreenListenerHandler =
-    result = ScreenListenerHandler()
+    result = jnewNamed(ScreenListenerHandler(), "org.allbinary.graphics.ScreenListenerHandler")
     initScreenListenerHandler(result)
 
 proc getInstance*(t: typedesc[ScreenListenerHandler]): ScreenListenerHandler {.discardable.} =

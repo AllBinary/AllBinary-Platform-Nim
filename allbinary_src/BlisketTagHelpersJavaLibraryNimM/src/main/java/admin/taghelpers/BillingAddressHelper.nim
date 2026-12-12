@@ -95,7 +95,7 @@ proc initBillingAddressHelper*(this: BillingAddressHelper, hashMap: HashMap, pag
         this.getAddressForm()
 
 proc newBillingAddressHelper*(hashMap: HashMap, pageContext: PageContext): BillingAddressHelper =
-    result = BillingAddressHelper()
+    result = jnewNamed(BillingAddressHelper(), "admin.taghelpers.BillingAddressHelper")
     initBillingAddressHelper(result, hashMap, pageContext)
 
 method getAddressForm*(this: BillingAddressHelper) {.base.} =

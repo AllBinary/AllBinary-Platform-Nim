@@ -48,7 +48,7 @@ proc initPointsUtil*(this: PointsUtil) =
     discard
 
 proc newPointsUtil*(): PointsUtil =
-    result = PointsUtil()
+    result = jnewNamed(PointsUtil(), "org.allbinary.vector.PointsUtil")
     initPointsUtil(result)
 
 proc getInstance*(t: typedesc[PointsUtil]): PointsUtil {.discardable.} =

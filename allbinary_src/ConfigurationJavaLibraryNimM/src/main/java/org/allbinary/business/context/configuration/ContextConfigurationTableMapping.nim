@@ -54,7 +54,7 @@ proc initContextConfigurationTableMapping*(this: ContextConfigurationTableMappin
         this.contextConfigurationInterface = contextConfigurationInterface
 
 proc newContextConfigurationTableMapping*(contextConfigurationInterface: ContextConfigurationInterface): ContextConfigurationTableMapping =
-    result = ContextConfigurationTableMapping()
+    result = jnewNamed(ContextConfigurationTableMapping(), "org.allbinary.business.context.configuration.ContextConfigurationTableMapping")
     initContextConfigurationTableMapping(result, contextConfigurationInterface)
 
 method toHashMap*(this: ContextConfigurationTableMapping): HashMap {.discardable.} =

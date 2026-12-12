@@ -36,7 +36,7 @@ proc initMotionGestureInput*(this: MotionGestureInput, id: int32, name: string) 
         inputFactory.add(this.getId(), this)
 
 proc newMotionGestureInput*(id: int32, name: string): MotionGestureInput =
-    result = MotionGestureInput()
+    result = jnewNamed(MotionGestureInput(), "org.allbinary.input.motion.gesture.MotionGestureInput")
     initMotionGestureInput(result, id, name)
 
 when declared(newMotionGestureInputHook2):

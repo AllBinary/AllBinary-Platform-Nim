@@ -36,7 +36,7 @@ proc initStaticTileLayerViewPositionFactory*(this: StaticTileLayerViewPositionFa
     discard
 
 proc newStaticTileLayerViewPositionFactory*(): StaticTileLayerViewPositionFactory =
-    result = StaticTileLayerViewPositionFactory()
+    result = jnewNamed(StaticTileLayerViewPositionFactory(), "org.allbinary.game.view.StaticTileLayerViewPositionFactory")
     initStaticTileLayerViewPositionFactory(result)
 
 method getInstance*(this: StaticTileLayerViewPositionFactory): ViewPositionBase {.discardable.} =

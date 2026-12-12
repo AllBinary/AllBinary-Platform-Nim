@@ -75,7 +75,7 @@ proc initOrderedObjectArrayPermutationUtil*(this: OrderedObjectArrayPermutationU
         discard
 
 proc newOrderedObjectArrayPermutationUtil*(): OrderedObjectArrayPermutationUtil =
-    result = OrderedObjectArrayPermutationUtil()
+    result = jnewNamed(OrderedObjectArrayPermutationUtil(), "org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil")
     initOrderedObjectArrayPermutationUtil(result)
 
 method getNext*(this: OrderedObjectArrayPermutationUtil, data: JArray[JObject]) {.base.} =

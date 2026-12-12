@@ -49,7 +49,7 @@ proc initGameTickTimeDelayHelper*(this: GameTickTimeDelayHelper, startTime: int6
         this.lastStartTime = 0'i64
 
 proc newGameTickTimeDelayHelper*(startTime: int64): GameTickTimeDelayHelper =
-    result = GameTickTimeDelayHelper()
+    result = jnewNamed(GameTickTimeDelayHelper(), "org.allbinary.time.GameTickTimeDelayHelper")
     initGameTickTimeDelayHelper(result, startTime)
 
 method setStartTime*(this: GameTickTimeDelayHelper): int64 {.base, discardable.} =

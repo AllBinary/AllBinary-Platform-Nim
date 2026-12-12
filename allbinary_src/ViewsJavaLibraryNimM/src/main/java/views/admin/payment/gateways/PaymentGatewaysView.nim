@@ -76,7 +76,7 @@ proc initPaymentGatewaysView*(this: PaymentGatewaysView, transformInfoInterface:
         this.paymentGatewayVector = gatewayVector
 
 proc newPaymentGatewaysView*(transformInfoInterface: TransformInfoInterface, gatewayVector: BasicArrayList): PaymentGatewaysView =
-    result = PaymentGatewaysView()
+    result = jnewNamed(PaymentGatewaysView(), "views.admin.payment.gateways.PaymentGatewaysView")
     initPaymentGatewaysView(result, transformInfoInterface, gatewayVector)
 
 method toXmlNode*(this: PaymentGatewaysView, document: Document): Node {.base, discardable.} =
@@ -106,7 +106,7 @@ method addDomNodeInterfaces*(this: PaymentGatewaysView) {.base.} =
 method view*(this: PaymentGatewaysView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             var error: string = "Failed to view payment gateways"

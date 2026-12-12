@@ -364,6 +364,6 @@ proc initUserData*(this: UserData) =
         discard
 
 proc newUserData*(): UserData =
-    result = UserData()
+    result = jnewNamed(UserData(), "org.allbinary.business.user.UserData")
     initUserData(result)
 

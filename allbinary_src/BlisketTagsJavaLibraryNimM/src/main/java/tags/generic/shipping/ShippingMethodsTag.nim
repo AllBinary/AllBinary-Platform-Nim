@@ -41,7 +41,7 @@ proc initShippingMethodsTag*(this: ShippingMethodsTag) =
         discard
 
 proc newShippingMethodsTag*(): ShippingMethodsTag =
-    result = ShippingMethodsTag()
+    result = jnewNamed(ShippingMethodsTag(), "tags.generic.shipping.ShippingMethodsTag")
     initShippingMethodsTag(result)
 
 method doStartTag*(this: ShippingMethodsTag): int32 {.discardable.} =
@@ -53,7 +53,7 @@ method doStartTag*(this: ShippingMethodsTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

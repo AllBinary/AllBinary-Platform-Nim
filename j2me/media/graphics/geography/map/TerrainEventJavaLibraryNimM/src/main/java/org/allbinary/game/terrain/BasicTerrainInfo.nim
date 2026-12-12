@@ -58,7 +58,7 @@ proc initBasicTerrainInfo*(this: BasicTerrainInfo, angle: Angle) =
         this.angle = angle
 
 proc newBasicTerrainInfo*(angle: Angle): BasicTerrainInfo =
-    result = BasicTerrainInfo()
+    result = jnewNamed(BasicTerrainInfo(), "org.allbinary.game.terrain.BasicTerrainInfo")
     initBasicTerrainInfo(result, angle)
 
 method getAngle*(this: BasicTerrainInfo): Angle {.base, discardable.} =

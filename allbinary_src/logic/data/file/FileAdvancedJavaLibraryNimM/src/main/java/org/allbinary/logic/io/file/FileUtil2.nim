@@ -75,7 +75,7 @@ proc initFileUtil2*(this: FileUtil2) =
         discard
 
 proc newFileUtil2*(): FileUtil2 =
-    result = FileUtil2()
+    result = jnewNamed(FileUtil2(), "org.allbinary.logic.io.file.FileUtil2")
     initFileUtil2(result)
 
 method loadFileAsList*(this: FileUtil2, file: AbFile, max: int32, byteArray1: JArray[int8]): BasicArrayList {.base, discardable.} =

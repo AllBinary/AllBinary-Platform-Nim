@@ -62,7 +62,7 @@ proc initImageJPanel*(this: ImageJPanel, bufferedImage: BufferedImage) =
         this.setSize(this.bufferedImage.getWidth(nil), this.bufferedImage.getHeight(nil))
 
 proc newImageJPanel*(bufferedImage: BufferedImage): ImageJPanel =
-    result = ImageJPanel()
+    result = jnewNamed(ImageJPanel(), "org.allbinary.image.gui.ImageJPanel")
     initImageJPanel(result, bufferedImage)
 
 method paint*(this: ImageJPanel, graphics: Graphics) =

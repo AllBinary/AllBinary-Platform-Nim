@@ -81,7 +81,7 @@ proc initTransformInfoPropertiesFactory*(this: TransformInfoPropertiesFactory) =
         discard
 
 proc newTransformInfoPropertiesFactory*(): TransformInfoPropertiesFactory =
-    result = TransformInfoPropertiesFactory()
+    result = jnewNamed(TransformInfoPropertiesFactory(), "org.allbinary.logic.visual.transform.info.TransformInfoPropertiesFactory")
     initTransformInfoPropertiesFactory(result)
 
 method getInstance*(this: TransformInfoPropertiesFactory, node: Node): TransformInfoProperties {.base, discardable.} =

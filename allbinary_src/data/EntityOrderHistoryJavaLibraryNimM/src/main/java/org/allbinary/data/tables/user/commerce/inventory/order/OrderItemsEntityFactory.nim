@@ -42,7 +42,7 @@ proc initOrderItemsEntityFactory*(this: OrderItemsEntityFactory) =
         discard
 
 proc newOrderItemsEntityFactory*(): OrderItemsEntityFactory =
-    result = OrderItemsEntityFactory()
+    result = jnewNamed(OrderItemsEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory")
     initOrderItemsEntityFactory(result)
 
 proc getInstance*(t: typedesc[OrderItemsEntityFactory]): OrderItemsEntity {.discardable.} =

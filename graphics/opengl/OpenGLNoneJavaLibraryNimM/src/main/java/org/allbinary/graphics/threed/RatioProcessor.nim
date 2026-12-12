@@ -30,7 +30,7 @@ proc initRatioProcessor*(this: RatioProcessor) =
     discard
 
 proc newRatioProcessor*(): RatioProcessor =
-    result = RatioProcessor()
+    result = jnewNamed(RatioProcessor(), "org.allbinary.graphics.threed.RatioProcessor")
     initRatioProcessor(result)
 
 method setCustom*(this: RatioProcessor, width: int32, height: int32, ratio: float32) {.base.} =

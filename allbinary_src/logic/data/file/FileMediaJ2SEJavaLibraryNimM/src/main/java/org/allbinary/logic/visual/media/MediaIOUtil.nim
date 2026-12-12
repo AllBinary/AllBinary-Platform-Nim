@@ -33,7 +33,7 @@ proc initMediaIOUtil*(this: MediaIOUtil) =
     discard
 
 proc newMediaIOUtil*(): MediaIOUtil =
-    result = MediaIOUtil()
+    result = jnewNamed(MediaIOUtil(), "org.allbinary.logic.visual.media.MediaIOUtil")
     initMediaIOUtil(result)
 
 proc getInstance*(t: typedesc[MediaIOUtil]): MediaIOUtil {.discardable.} =

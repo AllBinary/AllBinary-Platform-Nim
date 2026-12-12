@@ -66,7 +66,7 @@ proc initWeaponLayerArrayLayerCircularStaticPool*(this: WeaponLayerArrayLayerCir
     this.initFieldsWeaponLayerArrayLayerCircularStaticPool()
 
 proc newWeaponLayerArrayLayerCircularStaticPool*(): WeaponLayerArrayLayerCircularStaticPool =
-    result = WeaponLayerArrayLayerCircularStaticPool()
+    result = jnewNamed(WeaponLayerArrayLayerCircularStaticPool(), "org.allbinary.game.layer.weapon.WeaponLayerArrayLayerCircularStaticPool")
     initWeaponLayerArrayLayerCircularStaticPool(result)
 
 proc getInstance*(t: typedesc[WeaponLayerArrayLayerCircularStaticPool]): WeaponLayerArrayLayerCircularStaticPool {.discardable.} =

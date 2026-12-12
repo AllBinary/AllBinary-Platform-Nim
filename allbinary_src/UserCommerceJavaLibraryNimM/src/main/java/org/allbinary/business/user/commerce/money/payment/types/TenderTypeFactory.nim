@@ -57,7 +57,7 @@ proc initTenderTypeFactory*(this: TenderTypeFactory) =
     this.initFieldsTenderTypeFactory()
 
 proc newTenderTypeFactory*(): TenderTypeFactory =
-    result = TenderTypeFactory()
+    result = jnewNamed(TenderTypeFactory(), "org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory")
     initTenderTypeFactory(result)
 
 proc getInstance*(t: typedesc[TenderTypeFactory]): TenderTypeFactory {.discardable.} =

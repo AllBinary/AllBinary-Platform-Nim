@@ -34,7 +34,7 @@ proc initPasswordValidator*(this: PasswordValidator, textFieldItem: ABTextFieldI
         initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
 
 proc newPasswordValidator*(textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool): PasswordValidator =
-    result = PasswordValidator()
+    result = jnewNamed(PasswordValidator(), "org.allbinary.graphics.form.item.validation.PasswordValidator")
     initPasswordValidator(result, textFieldItem, min, max, allowOnEmpty)
 
 when declared(newPasswordValidatorHook4):

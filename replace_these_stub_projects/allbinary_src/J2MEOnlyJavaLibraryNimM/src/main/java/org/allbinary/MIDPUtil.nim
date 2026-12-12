@@ -67,7 +67,7 @@ proc initMIDPUtil*(this: MIDPUtil) =
     discard
 
 proc newMIDPUtil*(): MIDPUtil =
-    result = MIDPUtil()
+    result = jnewNamed(MIDPUtil(), "org.allbinary.MIDPUtil")
     initMIDPUtil(result)
 
 proc getInstance*(t: typedesc[MIDPUtil]): MIDPUtil {.discardable.} =

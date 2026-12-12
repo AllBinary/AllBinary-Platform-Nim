@@ -41,7 +41,7 @@ proc initBasicProfileActionScriptProcessorNode*(this: BasicProfileActionScriptPr
         var actionNode: Node = DomSearchHelper.getNode(GenericProfileActionScriptProcessorData.NAME, node.getChildNodes())
 
 proc newBasicProfileActionScriptProcessorNode*(node: Node): BasicProfileActionScriptProcessorNode =
-    result = BasicProfileActionScriptProcessorNode()
+    result = jnewNamed(BasicProfileActionScriptProcessorNode(), "org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessorNode")
     initBasicProfileActionScriptProcessorNode(result, node)
 
 proc initBasicProfileActionScriptProcessorNode*(this: BasicProfileActionScriptProcessorNode) =
@@ -49,7 +49,7 @@ proc initBasicProfileActionScriptProcessorNode*(this: BasicProfileActionScriptPr
         discard
 
 proc newBasicProfileActionScriptProcessorNode*(): BasicProfileActionScriptProcessorNode =
-    result = BasicProfileActionScriptProcessorNode()
+    result = jnewNamed(BasicProfileActionScriptProcessorNode(), "org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessorNode")
     initBasicProfileActionScriptProcessorNode(result)
 
 method toXmlNode*(this: BasicProfileActionScriptProcessorNode, document: Document): Node {.base, discardable.} =

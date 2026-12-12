@@ -79,7 +79,7 @@ proc initOpenGLESGL11VBOImage*(this: OpenGLESGL11VBOImage, image: JQ_javax_micro
         this.regionTextureVertexFloatBuffer.put(FloatBuffer.wrap(this.regionTextureRectangleFloatArray))
 
 proc newOpenGLESGL11VBOImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11VBOImage =
-    result = OpenGLESGL11VBOImage()
+    result = jnewNamed(OpenGLESGL11VBOImage(), "org.allbinary.image.opengles.OpenGLESGL11VBOImage")
     initOpenGLESGL11VBOImage(result, image, bitmapFactory, textureFactory)
 
 method initVertices*(this: OpenGLESGL11VBOImage) {.base.} =
@@ -95,7 +95,7 @@ method initVertices*(this: OpenGLESGL11VBOImage) {.base.} =
 
 method set*(this: OpenGLESGL11VBOImage, gl: GL) =
         let gl10: GL10 = GL10(JObject(gl))
-        if procCall OpenGLESImage(this).initTexture(gl10):
+        if procCall(OpenGLESImage(this).initTexture(gl10)):
             this.textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true)
             gl10.glDisable(GL10.GL_TEXTURE_2D)
             OpenGLLogUtil.getInstance().logError(gl10, this)

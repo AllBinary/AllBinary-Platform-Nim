@@ -63,7 +63,7 @@ proc initTransformInfoHttpComposite*(this: TransformInfoHttpComposite, transform
         this.transformInfoInterface = TransformInfoHttpInterface(JObject(transformInfoInterface))
 
 proc newTransformInfoHttpComposite*(transformInfoInterface: TransformInfoInterface): TransformInfoHttpComposite =
-    result = TransformInfoHttpComposite()
+    result = jnewNamed(TransformInfoHttpComposite(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite")
     initTransformInfoHttpComposite(result, transformInfoInterface)
 
 method getTransformInfoInterface*(this: TransformInfoHttpComposite): TransformInfoInterface {.base, discardable.} =

@@ -48,7 +48,7 @@ proc initImageCacheFactory*(this: ImageCacheFactory) =
     discard
 
 proc newImageCacheFactory*(): ImageCacheFactory =
-    result = ImageCacheFactory()
+    result = jnewNamed(ImageCacheFactory(), "org.allbinary.image.ImageCacheFactory")
     initImageCacheFactory(result)
 
 proc getInstance*(t: typedesc[ImageCacheFactory]): ImageCache {.discardable.} =

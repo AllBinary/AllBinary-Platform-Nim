@@ -48,10 +48,10 @@ proc initPaymentGatewayIdGenerator*(this: PaymentGatewayIdGenerator) =
         stringBuffer.append(PATH_GLOBALS.getInstance().INIT_PATH)
         stringBuffer.append(this.IDFILE)
         stringBuffer.append(UniqueIdGenerator.EXT)
-        jSuperStatement(procCall UniqueIdGenerator(this).setFile(stringBuffer.toString(), this.IDFILE))
+        jSuperStatement(procCall(UniqueIdGenerator(this).setFile(stringBuffer.toString(), this.IDFILE)))
 
 proc newPaymentGatewayIdGenerator*(): PaymentGatewayIdGenerator =
-    result = PaymentGatewayIdGenerator()
+    result = jnewNamed(PaymentGatewayIdGenerator(), "org.allbinary.data.generator.PaymentGatewayIdGenerator")
     initPaymentGatewayIdGenerator(result)
 
 when declared(newPaymentGatewayIdGeneratorHook0):

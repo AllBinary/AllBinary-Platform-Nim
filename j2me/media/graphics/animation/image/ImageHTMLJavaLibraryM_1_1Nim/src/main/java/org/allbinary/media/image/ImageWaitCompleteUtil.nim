@@ -64,7 +64,7 @@ proc initImageWaitCompleteUtil*(this: ImageWaitCompleteUtil) =
         discard
 
 proc newImageWaitCompleteUtil*(): ImageWaitCompleteUtil =
-    result = ImageWaitCompleteUtil()
+    result = jnewNamed(ImageWaitCompleteUtil(), "org.allbinary.media.image.ImageWaitCompleteUtil")
     initImageWaitCompleteUtil(result)
 
 method waitForImage*(this: ImageWaitCompleteUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, name: string) =
@@ -94,7 +94,7 @@ method waitForAll*(this: ImageWaitCompleteUtil) =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                this.waitForATime(JQ_javax_microedition_lcdui_ImageModule.Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelperOfImageWaitCompleteUtil)
+                this.waitForATime(JQ_javax_microedition_lcdui_ImageModule.Image(JObject(hashtable.get(objectArray[index]))), jCastString(objectArray[index]), this.allTimeDelayHelperOfImageWaitCompleteUtil)
 
 when declared(newImageWaitCompleteUtilHook0):
     newImageWaitCompleteUtilHook0 = proc (): ImageCompleteUtil = newImageWaitCompleteUtil()

@@ -104,7 +104,7 @@ proc initCssElementView*(this: CssElementView) =
         this.value = stringUtil.EMPTY_STRING
 
 proc newCssElementView*(): CssElementView =
-    result = CssElementView()
+    result = jnewNamed(CssElementView(), "org.allbinary.logic.visual.dhtml.style.css.CssElementView")
     initCssElementView(result)
 
 proc initCssElementView*(this: CssElementView, node: Node) =
@@ -140,7 +140,7 @@ proc initCssElementView*(this: CssElementView, node: Node) =
             raise newJException("Exception", "CssElementView")
 
 proc newCssElementView*(node: Node): CssElementView =
-    result = CssElementView()
+    result = jnewNamed(CssElementView(), "org.allbinary.logic.visual.dhtml.style.css.CssElementView")
     initCssElementView(result, node)
 
 method getValue*(this: CssElementView): string {.base, discardable.} =

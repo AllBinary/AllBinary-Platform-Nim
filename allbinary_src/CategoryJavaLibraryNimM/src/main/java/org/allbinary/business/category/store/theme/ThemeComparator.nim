@@ -34,11 +34,11 @@ proc initThemeComparator*(this: ThemeComparator) =
         discard
 
 proc newThemeComparator*(): ThemeComparator =
-    result = ThemeComparator()
+    result = jnewNamed(ThemeComparator(), "org.allbinary.business.category.store.theme.ThemeComparator")
     initThemeComparator(result)
 
 method compare*(this: ThemeComparator, anyType: JObject, object2: JObject): int32 {.discardable.} =
-        var string: string = jstr(anyType)
-        var string2: string = jstr(object2)
+        var string: string = jCastString(anyType)
+        var string2: string = jCastString(object2)
         return jCompareTo(string, string2)
 

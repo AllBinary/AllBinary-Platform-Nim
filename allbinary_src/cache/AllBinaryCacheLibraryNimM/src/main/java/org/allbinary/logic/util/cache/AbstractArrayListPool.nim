@@ -57,7 +57,7 @@ proc initAbstractArrayListPool*(this: AbstractArrayListPool, cacheableInterfaceF
         this.cacheableInterfaceFactoryInterface = cacheableInterfaceFactoryInterface
 
 proc newAbstractArrayListPool*(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface): AbstractArrayListPool =
-    result = AbstractArrayListPool()
+    result = jnewNamed(AbstractArrayListPool(), "org.allbinary.logic.util.cache.AbstractArrayListPool")
     initAbstractArrayListPool(result, cacheableInterfaceFactoryInterface)
 
 method clear*(this: AbstractArrayListPool) =

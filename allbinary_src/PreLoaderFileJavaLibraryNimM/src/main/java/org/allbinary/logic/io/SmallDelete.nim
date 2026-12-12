@@ -60,7 +60,7 @@ proc initSmallDelete*(this: SmallDelete, fileName: string) =
         this.string = AbFileSystem.getInstance().readAsString(fileName)
 
 proc newSmallDelete*(fileName: string): SmallDelete =
-    result = SmallDelete()
+    result = jnewNamed(SmallDelete(), "org.allbinary.logic.io.SmallDelete")
     initSmallDelete(result, fileName)
 
 method deleteAtStart*(this: SmallDelete, start: string, `end`: string): bool {.base, discardable.} =

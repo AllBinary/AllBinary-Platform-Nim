@@ -253,7 +253,7 @@ proc initInputAutomationJFrame*(this: InputAutomationJFrame) =
         this.init()
 
 proc newInputAutomationJFrame*(): InputAutomationJFrame =
-    result = InputAutomationJFrame()
+    result = jnewNamed(InputAutomationJFrame(), "org.allbinary.input.automation.InputAutomationJFrame")
     initInputAutomationJFrame(result)
 
 method helpSetAdded*(this: InputAutomationJFrame, helpSetEvent: HelpSetEvent) =
@@ -413,7 +413,7 @@ method formFocusGained*(this: InputAutomationJFrame, evt: FocusEvent) =
 
 method inputAutomationModuleJListValueChanged*(this: InputAutomationJFrame, evt: ListSelectionEvent) =
         try:
-            var gameAutomationRobotModuleNameString: string = jstr(this.inputAutomationModuleJList.getSelectedValue())
+            var gameAutomationRobotModuleNameString: string = jCastString(this.inputAutomationModuleJList.getSelectedValue())
             if (not jIsNil(gameAutomationRobotModuleNameString)):
                 this.inputAutomationModuleInterface = this.inputAutomationModuleFactory.getInstance(gameAutomationRobotModuleNameString)
                 this.getAutomationModuleConfigurationJPanel().removeAll()

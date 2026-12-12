@@ -62,7 +62,7 @@ proc initMovedMotionGesturesHandler*(this: MovedMotionGesturesHandler) =
         discard
 
 proc newMovedMotionGesturesHandler*(): MovedMotionGesturesHandler =
-    result = MovedMotionGesturesHandler()
+    result = jnewNamed(MovedMotionGesturesHandler(), "org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler")
     initMovedMotionGesturesHandler(result)
 
 method process*(this: MovedMotionGesturesHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

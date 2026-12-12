@@ -90,7 +90,7 @@ proc initGameFeatureFactory*(this: GameFeatureFactory) =
         discard
 
 proc newGameFeatureFactory*(): GameFeatureFactory =
-    result = GameFeatureFactory()
+    result = jnewNamed(GameFeatureFactory(), "org.allbinary.game.configuration.feature.GameFeatureFactory")
     initGameFeatureFactory(result)
 
 when defined(jStaticCheck):

@@ -56,7 +56,7 @@ proc initImageCreationUtil*(this: ImageCreationUtil) =
         discard
 
 proc newImageCreationUtil*(): ImageCreationUtil =
-    result = ImageCreationUtil()
+    result = jnewNamed(ImageCreationUtil(), "org.allbinary.media.image.ImageCreationUtil")
     initImageCreationUtil(result)
 
 method createImageWH*(this: ImageCreationUtil, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

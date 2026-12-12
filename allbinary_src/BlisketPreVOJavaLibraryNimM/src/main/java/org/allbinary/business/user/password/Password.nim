@@ -77,7 +77,7 @@ proc initPassword*(this: Password, password: string) =
         this.password = password
 
 proc newPassword*(password: string): Password =
-    result = Password()
+    result = jnewNamed(Password(), "org.allbinary.business.user.password.Password")
     initPassword(result, password)
 
 method set*(this: Password, value: string) {.base.} =

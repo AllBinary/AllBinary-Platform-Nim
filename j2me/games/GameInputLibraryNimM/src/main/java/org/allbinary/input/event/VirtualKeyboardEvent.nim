@@ -32,7 +32,7 @@ proc initVirtualKeyboardEvent*(this: VirtualKeyboardEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 
 proc newVirtualKeyboardEvent*(anyType: JObject): VirtualKeyboardEvent =
-    result = VirtualKeyboardEvent()
+    result = jnewNamed(VirtualKeyboardEvent(), "org.allbinary.input.event.VirtualKeyboardEvent")
     initVirtualKeyboardEvent(result, anyType)
 
 when declared(newVirtualKeyboardEventHook1):

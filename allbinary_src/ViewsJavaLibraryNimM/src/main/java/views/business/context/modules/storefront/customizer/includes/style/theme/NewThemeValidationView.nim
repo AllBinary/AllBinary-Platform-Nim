@@ -78,7 +78,7 @@ proc initNewThemeValidationView*(this: NewThemeValidationView, transformInfoInte
         this.styleValidationInterface = newCssStyleValidation()
 
 proc newNewThemeValidationView*(transformInfoInterface: TransformInfoInterface): NewThemeValidationView =
-    result = NewThemeValidationView()
+    result = jnewNamed(NewThemeValidationView(), "views.business.context.modules.storefront.customizer.includes.style.theme.NewThemeValidationView")
     initNewThemeValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: NewThemeValidationView): Document {.discardable.} =
@@ -115,7 +115,7 @@ method view*(this: NewThemeValidationView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: NewThemeValidationView): TransformInfoInterface {.discardable.} =
-        return procCall CssCustomizerView(this).getTransformInfoInterface()
+        return procCall(CssCustomizerView(this).getTransformInfoInterface())
 
 when declared(newNewThemeValidationViewHook1):
     newNewThemeValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): CssCustomizerView = newNewThemeValidationView(transformInfoInterface)

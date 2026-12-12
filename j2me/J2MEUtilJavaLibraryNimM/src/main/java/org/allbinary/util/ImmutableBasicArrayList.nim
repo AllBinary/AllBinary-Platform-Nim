@@ -45,7 +45,7 @@ proc initImmutableBasicArrayList*(this: ImmutableBasicArrayList, name: string, s
         this.name = name
 
 proc newImmutableBasicArrayList*(name: string, size: int32): ImmutableBasicArrayList =
-    result = ImmutableBasicArrayList()
+    result = jnewNamed(ImmutableBasicArrayList(), "org.allbinary.util.ImmutableBasicArrayList")
     initImmutableBasicArrayList(result, name, size)
 
 method add*(this: ImmutableBasicArrayList, e: JObject): bool {.discardable.} =

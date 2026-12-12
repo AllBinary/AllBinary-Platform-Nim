@@ -34,7 +34,7 @@ proc initArtificialIntelligenceFactory*(this: ArtificialIntelligenceFactory) =
     discard
 
 proc newArtificialIntelligenceFactory*(): ArtificialIntelligenceFactory =
-    result = ArtificialIntelligenceFactory()
+    result = jnewNamed(ArtificialIntelligenceFactory(), "org.allbinary.ai.ArtificialIntelligenceFactory")
     initArtificialIntelligenceFactory(result)
 
 method getInstance*(this: ArtificialIntelligenceFactory, anyType: JObject): ArtificialIntelligence {.discardable.} =

@@ -49,14 +49,14 @@ proc initLogDbInitInfo*(this: LogDbInitInfo) =
         initDbInitInfo(this, LogDbInitInfo.INITFILE, true)
 
 proc newLogDbInitInfo*(): LogDbInitInfo =
-    result = LogDbInitInfo()
+    result = jnewNamed(LogDbInitInfo(), "org.allbinary.business.init.db.LogDbInitInfo")
     initLogDbInitInfo(result)
 
 proc initLogDbInitInfo*(this: LogDbInitInfo, read: bool) =
         initDbInitInfo(this, LogDbInitInfo.INITFILE, read)
 
 proc newLogDbInitInfo*(read: bool): LogDbInitInfo =
-    result = LogDbInitInfo()
+    result = jnewNamed(LogDbInitInfo(), "org.allbinary.business.init.db.LogDbInitInfo")
     initLogDbInitInfo(result, read)
 
 when declared(newLogDbInitInfoHook0):

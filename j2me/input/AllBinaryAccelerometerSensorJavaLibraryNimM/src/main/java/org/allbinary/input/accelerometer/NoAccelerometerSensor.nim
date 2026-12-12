@@ -38,7 +38,7 @@ proc initNoAccelerometerSensor*(this: NoAccelerometerSensor) =
         discard
 
 proc newNoAccelerometerSensor*(): NoAccelerometerSensor =
-    result = NoAccelerometerSensor()
+    result = jnewNamed(NoAccelerometerSensor(), "org.allbinary.input.accelerometer.NoAccelerometerSensor")
     initNoAccelerometerSensor(result)
 
 method getOrientation*(this: NoAccelerometerSensor): Orientation {.discardable.} =

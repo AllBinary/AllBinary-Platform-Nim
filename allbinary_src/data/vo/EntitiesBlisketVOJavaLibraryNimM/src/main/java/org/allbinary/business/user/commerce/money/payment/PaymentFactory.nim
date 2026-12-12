@@ -44,7 +44,7 @@ proc initPaymentFactory*(this: PaymentFactory) =
         discard
 
 proc newPaymentFactory*(): PaymentFactory =
-    result = PaymentFactory()
+    result = jnewNamed(PaymentFactory(), "org.allbinary.business.user.commerce.money.payment.PaymentFactory")
     initPaymentFactory(result)
 
 proc getInstance*(t: typedesc[PaymentFactory], request: ServletRequest): PaymentInterface {.discardable.} =

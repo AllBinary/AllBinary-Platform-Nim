@@ -53,7 +53,7 @@ proc initCustomItemUtil*(this: CustomItemUtil) =
     this.initFieldsCustomItemUtil()
 
 proc newCustomItemUtil*(): CustomItemUtil =
-    result = CustomItemUtil()
+    result = jnewNamed(CustomItemUtil(), "org.allbinary.graphics.form.item.CustomItemUtil")
     initCustomItemUtil(result)
 
 proc getInstance*(t: typedesc[CustomItemUtil]): CustomItemUtil {.discardable.} =

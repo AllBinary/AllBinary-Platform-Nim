@@ -45,7 +45,7 @@ proc initColorAtActionScriptConditionJPanel_Anon_initComponents_2*(this: ColorAt
         this.jouter = jouter
 
 proc newColorAtActionScriptConditionJPanel_Anon_initComponents_2*(jouter: ColorAtActionScriptConditionJPanel): ColorAtActionScriptConditionJPanel_Anon_initComponents_2 =
-    result = ColorAtActionScriptConditionJPanel_Anon_initComponents_2()
+    result = jnewNamed(ColorAtActionScriptConditionJPanel_Anon_initComponents_2(), "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionJPanel_Anon_initComponents_2")
     initColorAtActionScriptConditionJPanel_Anon_initComponents_2(result, jouter)
 
 method actionPerformed*(this: ColorAtActionScriptConditionJPanel_Anon_initComponents_2, evt: ActionEvent) =

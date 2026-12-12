@@ -44,7 +44,7 @@ proc initSpecialCharacterUtil*(this: SpecialCharacterUtil) =
     discard
 
 proc newSpecialCharacterUtil*(): SpecialCharacterUtil =
-    result = SpecialCharacterUtil()
+    result = jnewNamed(SpecialCharacterUtil(), "org.allbinary.logic.string.SpecialCharacterUtil")
     initSpecialCharacterUtil(result)
 
 proc getHashMap*(t: typedesc[SpecialCharacterUtil]): HashMap {.discardable.} =

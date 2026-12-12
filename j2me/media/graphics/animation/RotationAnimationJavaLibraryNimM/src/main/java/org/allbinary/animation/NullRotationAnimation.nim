@@ -35,7 +35,7 @@ proc initNullRotationAnimation*(this: NullRotationAnimation, angleInfo: AngleInf
         initRotationAnimation(this, angleInfo, circularIndexUtil, animationBehavior)
 
 proc newNullRotationAnimation*(angleInfo: AngleInfo, circularIndexUtil: CircularIndexUtil, animationBehavior: AnimationBehavior): NullRotationAnimation =
-    result = NullRotationAnimation()
+    result = jnewNamed(NullRotationAnimation(), "org.allbinary.animation.NullRotationAnimation")
     initNullRotationAnimation(result, angleInfo, circularIndexUtil, animationBehavior)
 
 method getAnimationSize*(this: NullRotationAnimation): int32 {.discardable.} =

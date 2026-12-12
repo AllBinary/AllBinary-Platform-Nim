@@ -46,7 +46,7 @@ proc initMyFrame_Anon_initComponents_16*(this: MyFrame_Anon_initComponents_16, j
         this.jouter = jouter
 
 proc newMyFrame_Anon_initComponents_16*(jouter: MyFrame): MyFrame_Anon_initComponents_16 =
-    result = MyFrame_Anon_initComponents_16()
+    result = jnewNamed(MyFrame_Anon_initComponents_16(), "org.allbinary.graphics.j2me.MyFrame_Anon_initComponents_16")
     initMyFrame_Anon_initComponents_16(result, jouter)
 
 method mousePressed*(this: MyFrame_Anon_initComponents_16, evt: MouseEvent) =

@@ -33,7 +33,7 @@ proc initActivityFractureUtil*(this: ActivityFractureUtil) =
     discard
 
 proc newActivityFractureUtil*(): ActivityFractureUtil =
-    result = ActivityFractureUtil()
+    result = jnewNamed(ActivityFractureUtil(), "org.allbinary.android.ActivityFractureUtil")
     initActivityFractureUtil(result)
 
 method process*(this: ActivityFractureUtil, activity: Activity) {.base.} =

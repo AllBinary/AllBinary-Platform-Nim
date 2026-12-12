@@ -63,7 +63,7 @@ proc initLazyImageRotationAnimationFactory*(this: LazyImageRotationAnimationFact
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
 
 proc newLazyImageRotationAnimationFactory*(layoutIndex: int32, associatedLazyAnimationId: int32, animationInterfaceFactoryInterface: BaseImageAnimationFactory): LazyImageRotationAnimationFactory =
-    result = LazyImageRotationAnimationFactory()
+    result = jnewNamed(LazyImageRotationAnimationFactory(), "org.allbinary.animation.image.LazyImageRotationAnimationFactory")
     initLazyImageRotationAnimationFactory(result, layoutIndex, associatedLazyAnimationId, animationInterfaceFactoryInterface)
 
 method getInstance*(this: LazyImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =

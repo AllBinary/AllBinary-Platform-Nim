@@ -138,7 +138,7 @@ proc initInitSql*(this: InitSql, databaseConnectionInfoInterface: DbConnectionIn
         this.setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
 
 proc newInitSql*(databaseConnectionInfoInterface: DbConnectionInfo): InitSql =
-    result = InitSql()
+    result = jnewNamed(InitSql(), "org.allbinary.business.init.InitSql")
     initInitSql(result, databaseConnectionInfoInterface)
 
 method setTable*(this: InitSql, tableName: string) {.base.} =
@@ -186,8 +186,8 @@ method getRow*(this: InitSql, keysAndValues: HashMap): HashMap {.base, discardab
                 var i: int32 = 0
                 while i < size:
                     defer: i = i +% 1
-                    var key: string = jstr(keyArray[i])
-                    var value: string = jNewString(jstr(keysAndValues.get(key)))
+                    var key: string = jCastString(keyArray[i])
+                    var value: string = jNewString(jCastString(keysAndValues.get(key)))
                     stringBuffer.append(key)
                     stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(this.getValue(value))
@@ -237,7 +237,7 @@ method updateWhere*(this: InitSql, key: string, value: string, updatedKeyValuePa
                     stringBuffer.append(this.commonSeps.SPACE)
                     stringBuffer.append(columnName)
                     stringBuffer.append(this.EQUAL_QUOTE)
-                    var columnValue: string = jstr(updatedKeyValuePairs.get(columnName))
+                    var columnValue: string = jCastString(updatedKeyValuePairs.get(columnName))
                     if (jIsNil(columnValue)):
                         columnValue = this.stringUtil.EMPTY_STRING
                         discard
@@ -272,10 +272,10 @@ method insert*(this: InitSql, values: BasicArrayList) {.base.} =
                 var i: int32 = 0
                 while i < size -% 1:
                     defer: i = i +% 1
-                    var value: string = this.getValue(jstr(values.get(i)))
+                    var value: string = this.getValue(jCastString(values.get(i)))
                     stringBuffer.append(value)
                     stringBuffer.append(this.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-            let value: string = this.getValue(jstr(values.get(values.size() -% 1)))
+            let value: string = this.getValue(jCastString(values.get(values.size() -% 1)))
             stringBuffer.append(value)
             stringBuffer.append(this.INSERT_END)
             let sqlStatement: string = stringBuffer.toString()

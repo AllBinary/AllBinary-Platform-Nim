@@ -43,7 +43,7 @@ proc initEndLevelIntermissionProcessor*(this: EndLevelIntermissionProcessor, gam
         this.gameCanvas = gameCanvas
 
 proc newEndLevelIntermissionProcessor*(gameCanvas: AllBinaryGameCanvas): EndLevelIntermissionProcessor =
-    result = EndLevelIntermissionProcessor()
+    result = jnewNamed(EndLevelIntermissionProcessor(), "org.allbinary.game.displayable.canvas.EndLevelIntermissionProcessor")
     initEndLevelIntermissionProcessor(result, gameCanvas)
 
 method process*(this: EndLevelIntermissionProcessor) =

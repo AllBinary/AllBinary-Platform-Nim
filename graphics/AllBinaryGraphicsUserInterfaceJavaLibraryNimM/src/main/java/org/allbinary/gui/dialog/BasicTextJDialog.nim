@@ -68,7 +68,7 @@ proc initBasicTextJDialog*(this: BasicTextJDialog, parent: Frame, modal: bool, t
         this.setText(text)
 
 proc newBasicTextJDialog*(parent: Frame, modal: bool, text: string): BasicTextJDialog =
-    result = BasicTextJDialog()
+    result = jnewNamed(BasicTextJDialog(), "org.allbinary.gui.dialog.BasicTextJDialog")
     initBasicTextJDialog(result, parent, modal, text)
 
 method setText*(this: BasicTextJDialog, text: string) =
@@ -84,7 +84,7 @@ proc initBasicTextJDialog*(this: BasicTextJDialog, text: string) =
         this.textJLabel.setText(text)
 
 proc newBasicTextJDialog*(text: string): BasicTextJDialog =
-    result = BasicTextJDialog()
+    result = jnewNamed(BasicTextJDialog(), "org.allbinary.gui.dialog.BasicTextJDialog")
     initBasicTextJDialog(result, text)
 
 method initComponents*(this: BasicTextJDialog) =

@@ -155,7 +155,7 @@ proc initGenericModuleConfigurationJPanel*(this: GenericModuleConfigurationJPane
         this.selectFirstElement()
 
 proc newGenericModuleConfigurationJPanel*(): GenericModuleConfigurationJPanel =
-    result = GenericModuleConfigurationJPanel()
+    result = jnewNamed(GenericModuleConfigurationJPanel(), "org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel")
     initGenericModuleConfigurationJPanel(result)
 
 method initComponents*(this: GenericModuleConfigurationJPanel) =
@@ -313,7 +313,7 @@ method selectFirstElement*(this: GenericModuleConfigurationJPanel) =
         this.genericProfilesJList.setModel(this.getGenericProfiles().getDefaultListModelHelper().getListModel())
         if this.genericProfilesJList.getModel().getSize() > 0:
             this.genericProfilesJList.setSelectedValue(this.genericProfilesJList.getModel().getElementAt(0), true)
-            this.updateProfileUI(jstr(this.genericProfilesJList.getModel().getElementAt(0)))
+            this.updateProfileUI(jCastString(this.genericProfilesJList.getModel().getElementAt(0)))
 
 method updateProfileOptions*(this: GenericModuleConfigurationJPanel) =
         this.logUtil.putF(this.commonStrings.START, this, "updateProfileOptions")
@@ -370,7 +370,7 @@ method setSelectedGenericProfile*(this: GenericModuleConfigurationJPanel, select
 
 method genericProfilesJListValueChanged*(this: GenericModuleConfigurationJPanel, evt: ListSelectionEvent) =
         try:
-            var profileNameString: string = jstr(this.genericProfilesJList.getSelectedValue())
+            var profileNameString: string = jCastString(this.genericProfilesJList.getSelectedValue())
             this.updateProfileUI(profileNameString)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -383,7 +383,7 @@ method deleteProfileJButtonActionPerformed*(this: GenericModuleConfigurationJPan
                 var index: int32 = 0
                 while index < anyType.length:
                     defer: index = index +% 1
-                    var nextSelectedValueString: string = jstr(anyType[index])
+                    var nextSelectedValueString: string = jCastString(anyType[index])
                     this.getGenericProfiles().remove(nextSelectedValueString)
             this.selectFirstElement()
         except CatchableError as jcaught:

@@ -48,7 +48,7 @@ proc initPostLoadPlatformImage*(this: PostLoadPlatformImage) =
     initPlatformImage(this)
 
 proc newPostLoadPlatformImage*(): PostLoadPlatformImage =
-    result = PostLoadPlatformImage()
+    result = jnewNamed(PostLoadPlatformImage(), "javax.microedition.lcdui.PostLoadPlatformImage")
     initPostLoadPlatformImage(result)
 
 proc getInstance*(t: typedesc[PostLoadPlatformImage]): PostLoadPlatformImage {.discardable.} =

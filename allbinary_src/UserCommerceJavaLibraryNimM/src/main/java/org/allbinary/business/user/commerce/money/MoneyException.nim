@@ -32,7 +32,7 @@ proc initMoneyException*(this: MoneyException) =
         discard
 
 proc newMoneyException*(): MoneyException =
-    result = MoneyException()
+    result = jnewNamed(MoneyException(), "org.allbinary.business.user.commerce.money.MoneyException")
     initMoneyException(result)
 
 when declared(newMoneyExceptionHook0):

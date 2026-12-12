@@ -41,10 +41,10 @@ export LifeLayerModule
 
 proc initLifeLayerCircularStaticPool*(this: LifeLayerCircularStaticPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32) =
         initAllBinaryLayerCircularPool(this)
-        jSuperStatement(procCall AllBinaryLayerCircularPool(this).initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total))
+        jSuperStatement(procCall(AllBinaryLayerCircularPool(this).initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)))
 
 proc newLifeLayerCircularStaticPool*(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32): LifeLayerCircularStaticPool =
-    result = LifeLayerCircularStaticPool()
+    result = jnewNamed(LifeLayerCircularStaticPool(), "org.allbinary.game.ag.layer.pickup.life.LifeLayerCircularStaticPool")
     initLifeLayerCircularStaticPool(result, allbinaryLayerFactoryInterface, total)
 
 method visit*(this: LifeLayerCircularStaticPool, sourceLayerInterface: AllBinaryLayer) {.base.} =

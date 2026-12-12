@@ -44,7 +44,7 @@ proc initStoreAppClientInformation*(this: StoreAppClientInformation, name: strin
         this.longArrayIdentifier = longArrayIdentifier
 
 proc newStoreAppClientInformation*(name: string, version: string, specialName: string, shortName: string, longArrayIdentifier: JArray[int64]): StoreAppClientInformation =
-    result = StoreAppClientInformation()
+    result = jnewNamed(StoreAppClientInformation(), "org.allbinary.logic.system.security.licensing.StoreAppClientInformation")
     initStoreAppClientInformation(result, name, version, specialName, shortName, longArrayIdentifier)
 
 method getLongArrayIdentifier*(this: StoreAppClientInformation): JArray[int64] {.discardable.} =

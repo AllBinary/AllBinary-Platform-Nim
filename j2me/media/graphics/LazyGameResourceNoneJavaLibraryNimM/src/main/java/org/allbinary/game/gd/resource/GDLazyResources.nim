@@ -55,7 +55,7 @@ proc initGDLazyResources*(this: GDLazyResources) =
     this.initFieldsGDLazyResources()
 
 proc newGDLazyResources*(): GDLazyResources =
-    result = GDLazyResources()
+    result = jnewNamed(GDLazyResources(), "org.allbinary.game.gd.resource.GDLazyResources")
     initGDLazyResources(result)
 
 proc getInstance*(t: typedesc[GDLazyResources]): GDLazyResources {.discardable.} =

@@ -62,7 +62,7 @@ proc initNoMenuInputProcessor*(this: NoMenuInputProcessor) =
         initBasicMenuInputProcessor(this, BasicArrayListUtil.getInstance().getImmutableInstance(), -1, NullCanvas.NULL_CANVASStatic)
 
 proc newNoMenuInputProcessor*(): NoMenuInputProcessor =
-    result = NoMenuInputProcessor()
+    result = jnewNamed(NoMenuInputProcessor(), "org.allbinary.game.displayable.canvas.NoMenuInputProcessor")
     initNoMenuInputProcessor(result)
 
 method onDownGameKeyEvent*(this: NoMenuInputProcessor, gameKeyEvent: GameKeyEvent) =

@@ -49,7 +49,7 @@ proc initLogBuffer*(this: LogBuffer) =
         this.logEntryVector = newBasicArrayListD()
 
 proc newLogBuffer*(): LogBuffer =
-    result = LogBuffer()
+    result = jnewNamed(LogBuffer(), "org.allbinary.logic.communication.log.LogBuffer")
     initLogBuffer(result)
 
 method add*(this: LogBuffer, log: Log) {.base.} =

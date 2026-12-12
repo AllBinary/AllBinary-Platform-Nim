@@ -106,7 +106,7 @@ proc initImageAnalysisResultsJPanel*(this: ImageAnalysisResultsJPanel, imageAnal
         this.updateImageColorRangeResults(imageAnalysisResults)
 
 proc newImageAnalysisResultsJPanel*(imageAnalysisResultsArray: JArray[ImageAnalysisResults]): ImageAnalysisResultsJPanel =
-    result = ImageAnalysisResultsJPanel()
+    result = jnewNamed(ImageAnalysisResultsJPanel(), "org.allbinary.image.gui.ImageAnalysisResultsJPanel")
     initImageAnalysisResultsJPanel(result, imageAnalysisResultsArray)
 
 method initComponents*(this: ImageAnalysisResultsJPanel) =

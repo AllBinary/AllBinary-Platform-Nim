@@ -90,7 +90,7 @@ proc initInventorySearchProductUtil*(this: InventorySearchProductUtil) =
     this.initFieldsInventorySearchProductUtil()
 
 proc newInventorySearchProductUtil*(): InventorySearchProductUtil =
-    result = InventorySearchProductUtil()
+    result = jnewNamed(InventorySearchProductUtil(), "views.generic.inventory.InventorySearchProductUtil")
     initInventorySearchProductUtil(result)
 
 proc getInstance*(t: typedesc[InventorySearchProductUtil]): InventorySearchProductUtil {.discardable.} =

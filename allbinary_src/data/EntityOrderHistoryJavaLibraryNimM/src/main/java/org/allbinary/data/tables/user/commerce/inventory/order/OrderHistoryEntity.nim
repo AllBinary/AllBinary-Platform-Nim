@@ -147,7 +147,7 @@ proc initOrderHistoryEntity*(this: OrderHistoryEntity) =
         this.setTableName(this.tableNameOfOrderHistoryEntity)
 
 proc newOrderHistoryEntity*(): OrderHistoryEntity =
-    result = OrderHistoryEntity()
+    result = jnewNamed(OrderHistoryEntity(), "org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity")
     initOrderHistoryEntity(result)
 
 method insert*(this: OrderHistoryEntity, userName: string, order: Order) {.base.} =
@@ -248,7 +248,7 @@ method insert*(this: OrderHistoryEntity, userName: string, order: Order) {.base.
 
 method insert*(this: OrderHistoryEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfOrderHistoryEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -267,7 +267,7 @@ method setStatus*(this: OrderHistoryEntity, orderId: string, status: string) {.b
                 discard
             elif jCompareTo(status, OrderHistoryData.SHIPPED) == 0:
                 updateHashMap.put(OrderHistoryData.SHIPPEDDATE, time)
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(OrderData.ID, orderId, updateHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(OrderData.ID, orderId, updateHashMap)))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -280,7 +280,7 @@ method setPaymentMethod*(this: OrderHistoryEntity, orderId: string, paymentMetho
             var updateHashMap: HashMap = StdUtil.getInstance().createHashMap()
             updateHashMap.put(PaymentData.METHOD, paymentMethod)
             updateHashMap.put(OrderHistoryData.TRANSDATE, time)
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(OrderData.ID, orderId, updateHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(OrderData.ID, orderId, updateHashMap)))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -290,7 +290,7 @@ method getStoreOrders*(this: OrderHistoryEntity, storeFrontInterface: StoreFront
         var orderReviewVector: BasicArrayList = newBasicArrayListD()
         var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
         whereHashMap.put(StoreFrontData.getInstance().NAME, storeFrontInterface.getName())
-        var orderHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(whereHashMap)
+        var orderHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(whereHashMap))
         var size: int32 = orderHashMapVector.size()
         block:
             var i: int32 = 0
@@ -305,7 +305,7 @@ method getOrders*(this: OrderHistoryEntity, userName: string): BasicArrayList {.
         var orderReviewVector: BasicArrayList = newBasicArrayListD()
         var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
         whereHashMap.put(UserData.USERNAME, userName)
-        var orderHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(whereHashMap)
+        var orderHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(whereHashMap))
         let size: int32 = orderHashMapVector.size()
         block:
             var index: int32 = 0
@@ -320,7 +320,7 @@ method getOrders*(this: OrderHistoryEntity, status: string, fromDate: string, to
         var orderReviewVector: BasicArrayList = newBasicArrayListD()
         var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
         whereHashMap.put(OrderHistoryData.STATUS, status)
-        var orderHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRowsWhereBetween(whereHashMap, OrderHistoryData.ORDERDATE, fromDate, toDate)
+        var orderHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRowsWhereBetween(whereHashMap, OrderHistoryData.ORDERDATE, fromDate, toDate))
         let size: int32 = orderHashMapVector.size()
         block:
             var index: int32 = 0
@@ -333,7 +333,7 @@ method getOrders*(this: OrderHistoryEntity, status: string, fromDate: string, to
 
 method getOrders*(this: OrderHistoryEntity, fromDate: string, toDate: string): BasicArrayList {.base, discardable.} =
         var orderReviewVector: BasicArrayList = newBasicArrayListD()
-        var orderHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRowsWhereBetween(OrderHistoryData.ORDERDATE, fromDate, toDate)
+        var orderHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRowsWhereBetween(OrderHistoryData.ORDERDATE, fromDate, toDate))
         let size: int32 = orderHashMapVector.size()
         block:
             var index: int32 = 0
@@ -347,7 +347,7 @@ method getOrders*(this: OrderHistoryEntity, fromDate: string, toDate: string): B
 method getOrder*(this: OrderHistoryEntity, id: string): OrderHistory {.base, discardable.} =
         var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
         whereHashMap.put(OrderData.ID, id)
-        var orderReviewHashMap: HashMap = procCall AbSqlBean(this).getRow(whereHashMap)
+        var orderReviewHashMap: HashMap = procCall(AbSqlBean(this).getRow(whereHashMap))
         if (not jIsNil(orderReviewHashMap)):
             var orderHistory: OrderHistory = newOrderHistory(newBasket(), orderReviewHashMap)
             return orderHistory
@@ -440,10 +440,10 @@ method createTableStatement*(this: OrderHistoryEntity): string {.base, discardab
         return stringBuffer.toString()
 
 method createTable*(this: OrderHistoryEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: OrderHistoryEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method update*(this: OrderHistoryEntity, whereHashMap: HashMap, orderHashMap: HashMap) {.base.} =
         try:

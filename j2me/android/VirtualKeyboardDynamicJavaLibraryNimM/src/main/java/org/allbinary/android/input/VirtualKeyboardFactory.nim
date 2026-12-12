@@ -59,7 +59,7 @@ proc initVirtualKeyboardFactory*(this: VirtualKeyboardFactory) =
     discard
 
 proc newVirtualKeyboardFactory*(): VirtualKeyboardFactory =
-    result = VirtualKeyboardFactory()
+    result = jnewNamed(VirtualKeyboardFactory(), "org.allbinary.android.input.VirtualKeyboardFactory")
     initVirtualKeyboardFactory(result)
 
 proc init*(t: typedesc[VirtualKeyboardFactory], activity: Activity) =

@@ -68,7 +68,7 @@ proc initAlwaysRepaintBehavior*(this: AlwaysRepaintBehavior) =
     this.initFieldsAlwaysRepaintBehavior()
 
 proc newAlwaysRepaintBehavior*(): AlwaysRepaintBehavior =
-    result = AlwaysRepaintBehavior()
+    result = jnewNamed(AlwaysRepaintBehavior(), "org.allbinary.game.displayable.AlwaysRepaintBehavior")
     initAlwaysRepaintBehavior(result)
 
 proc getInstance*(t: typedesc[AlwaysRepaintBehavior]): AlwaysRepaintBehavior {.discardable.} =

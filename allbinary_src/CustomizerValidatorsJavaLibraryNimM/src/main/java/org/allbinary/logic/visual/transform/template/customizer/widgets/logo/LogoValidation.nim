@@ -103,7 +103,7 @@ proc initLogoValidation*(this: LogoValidation) =
         this.logoFile = nil
 
 proc newLogoValidation*(): LogoValidation =
-    result = LogoValidation()
+    result = jnewNamed(LogoValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation")
     initLogoValidation(result)
 
 proc initLogoValidation*(this: LogoValidation, node: Node) =
@@ -114,7 +114,7 @@ proc initLogoValidation*(this: LogoValidation, node: Node) =
         this.logoFile = DomSearchHelper.getNode(LogoData.getInstance().IMAGEFILENAME, node.getChildNodes()).getNodeValue()
 
 proc newLogoValidation*(node: Node): LogoValidation =
-    result = LogoValidation()
+    result = jnewNamed(LogoValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation")
     initLogoValidation(result, node)
 
 proc initLogoValidation*(this: LogoValidation, hashMap: HashMap) =
@@ -124,12 +124,12 @@ proc initLogoValidation*(this: LogoValidation, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newLogoValidation*(hashMap: HashMap): LogoValidation =
-    result = LogoValidation()
+    result = jnewNamed(LogoValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation")
     initLogoValidation(result, hashMap)
 
 method getFormData*(this: LogoValidation, hashMap: HashMap) {.base.} =
         this.logoFileItem = FileItem(JObject(hashMap.get(LogoData.getInstance().IMAGE)))
-        this.logoAbPath = newAbPath(jstr(hashMap.get(LogoData.getInstance().IMAGEPATH)), StringUtil.getInstance().EMPTY_STRING)
+        this.logoAbPath = newAbPath(jCastString(hashMap.get(LogoData.getInstance().IMAGEPATH)), StringUtil.getInstance().EMPTY_STRING)
         if (not jIsNil(this.logoFileItem)):
             this.logoFile = HttpRequestUtil.getInstance().generateFileName(this.logoFileItem.getName())
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):

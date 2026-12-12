@@ -43,11 +43,11 @@ proc initWeaponLayerCircularPool*(this: WeaponLayerCircularPool) =
         discard
 
 proc newWeaponLayerCircularPool*(): WeaponLayerCircularPool =
-    result = WeaponLayerCircularPool()
+    result = jnewNamed(WeaponLayerCircularPool(), "org.allbinary.game.layer.weapon.WeaponLayerCircularPool")
     initWeaponLayerCircularPool(result)
 
 method getInstanceWeaponLayer*(this: WeaponLayerCircularPool, sourceLayerInterface: AllBinaryLayer, x: int32, y: int32, z: int32, angle: int32, otherAngle: int32, weaponProperties: WeaponProperties, scoreable: ScoreableInterface): WeaponLayer {.base, discardable.} =
-        var weaponLayer: WeaponLayer = WeaponLayer(JObject(procCall AllBinaryLayerCircularPool(this).getNextInstance()))
+        var weaponLayer: WeaponLayer = WeaponLayer(JObject(procCall(AllBinaryLayerCircularPool(this).getNextInstance())))
         weaponLayer.initXYZ(x, y, z)
         weaponLayer.init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable)
         return weaponLayer

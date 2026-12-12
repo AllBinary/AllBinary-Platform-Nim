@@ -44,7 +44,7 @@ proc initABTextFieldItem*(this: ABTextFieldItem, canvas: Canvas, visitor: Visito
         this.font = font
 
 proc newABTextFieldItem*(canvas: Canvas, visitor: Visitor, label: string, value: string, maxSize: int32, layout: int32, altText: string, font: Font, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABTextFieldItem =
-    result = ABTextFieldItem()
+    result = jnewNamed(ABTextFieldItem(), "org.allbinary.graphics.form.item.ABTextFieldItem")
     initABTextFieldItem(result, canvas, visitor, label, value, maxSize, layout, altText, font, backgroundBasicColor, foregroundBasicColor)
 
 method getLabel*(this: ABTextFieldItem): string {.discardable.} =

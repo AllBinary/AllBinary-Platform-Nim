@@ -44,7 +44,7 @@ proc initBasicAccelerationProperties*(this: BasicAccelerationProperties, forward
         this.setReverse(reverse)
 
 proc newBasicAccelerationProperties*(forward: int32, reverse: int32): BasicAccelerationProperties =
-    result = BasicAccelerationProperties()
+    result = jnewNamed(BasicAccelerationProperties(), "org.allbinary.game.physics.acceleration.BasicAccelerationProperties")
     initBasicAccelerationProperties(result, forward, reverse)
 
 method setReverse*(this: BasicAccelerationProperties, reverse: int32) {.base.} =

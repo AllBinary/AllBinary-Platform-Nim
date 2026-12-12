@@ -63,7 +63,7 @@ proc initUserEmailConfiguration*(this: UserEmailConfiguration) =
         this.setUserEmailEventsConfigurationInterface(newUserEmailEventsConfiguration())
 
 proc newUserEmailConfiguration*(): UserEmailConfiguration =
-    result = UserEmailConfiguration()
+    result = jnewNamed(UserEmailConfiguration(), "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration")
     initUserEmailConfiguration(result)
 
 proc initUserEmailConfiguration*(this: UserEmailConfiguration, hashMap: HashMap) =
@@ -73,7 +73,7 @@ proc initUserEmailConfiguration*(this: UserEmailConfiguration, hashMap: HashMap)
         this.setUserEmailEventsConfigurationInterface(newUserEmailEventsConfiguration(hashMap))
 
 proc newUserEmailConfiguration*(hashMap: HashMap): UserEmailConfiguration =
-    result = UserEmailConfiguration()
+    result = jnewNamed(UserEmailConfiguration(), "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration")
     initUserEmailConfiguration(result, hashMap)
 
 method getUserEmailEventsConfigurationInterface*(this: UserEmailConfiguration): UserEmailEventsConfigurationInterface {.discardable.} =

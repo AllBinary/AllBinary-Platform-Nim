@@ -103,7 +103,7 @@ proc initBaseRaceTrackGeographicMap*(this: BaseRaceTrackGeographicMap, raceTrack
             raise newJException("Exception", error)
 
 proc newBaseRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BaseRaceTrackGeographicMap =
-    result = BaseRaceTrackGeographicMap()
+    result = jnewNamed(BaseRaceTrackGeographicMap(), "org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
     initBaseRaceTrackGeographicMap(result, raceTrackInfo, raceTrackData, tiledLayer, miniGeographicMap, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
 
 method getRaceTrackInfo*(this: BaseRaceTrackGeographicMap): RaceTrackInfo {.discardable.} =
@@ -125,28 +125,28 @@ method setRaceTrackData*(this: BaseRaceTrackGeographicMap, raceTrackData: RaceTr
         this.raceTrackData = raceTrackData
 
 method getId*(this: BaseRaceTrackGeographicMap): int32 {.discardable.} =
-        return procCall BasicGeographicMap(this).getId()
+        return procCall(BasicGeographicMap(this).getId())
 
 method getName*(this: BaseRaceTrackGeographicMap): string {.discardable.} =
-        return procCall BasicGeographicMap(this).getName()
+        return procCall(BasicGeographicMap(this).getName())
 
 method reset*(this: BaseRaceTrackGeographicMap) =
-        jSuperStatement(procCall BasicGeographicMap(this).reset())
+        jSuperStatement(procCall(BasicGeographicMap(this).reset()))
 
 method getAllBinaryTiledLayer*(this: BaseRaceTrackGeographicMap): AllBinaryTiledLayer {.discardable.} =
-        return procCall BasicGeographicMap(this).getAllBinaryTiledLayer()
+        return procCall(BasicGeographicMap(this).getAllBinaryTiledLayer())
 
 method getCellTypeFromMapCellTypeInt*(this: BaseRaceTrackGeographicMap, cellTypeId: int32): int32 {.discardable.} =
-        return procCall BasicGeographicMap(this).getCellTypeFromMapCellTypeInt(cellTypeId)
+        return procCall(BasicGeographicMap(this).getCellTypeFromMapCellTypeInt(cellTypeId))
 
 method getCellTypeAt*(this: BaseRaceTrackGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.} =
-        return procCall BasicGeographicMap(this).getCellTypeAt(cellPosition)
+        return procCall(BasicGeographicMap(this).getCellTypeAt(cellPosition))
 
 method getForegroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.} =
-        return procCall BasicGeographicMap(this).getForegroundBasicColor()
+        return procCall(BasicGeographicMap(this).getForegroundBasicColor())
 
 method getBackgroundBasicColor*(this: BaseRaceTrackGeographicMap): BasicColor {.discardable.} =
-        return procCall BasicGeographicMap(this).getBackgroundBasicColor()
+        return procCall(BasicGeographicMap(this).getBackgroundBasicColor())
 
 when declared(newBaseRaceTrackGeographicMapHook7):
     newBaseRaceTrackGeographicMapHook7 = proc (raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayer: AllBinaryTiledLayer, miniGeographicMap: BasicGeographicMap, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BasicGeographicMap = newBaseRaceTrackGeographicMap(raceTrackInfo, raceTrackData, tiledLayer, miniGeographicMap, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)

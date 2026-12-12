@@ -75,7 +75,7 @@ proc initGuiLog*(this: GuiLog) =
         discard
 
 proc newGuiLog*(): GuiLog =
-    result = GuiLog()
+    result = jnewNamed(GuiLog(), "org.allbinary.logic.communication.log.GuiLog")
     initGuiLog(result)
 
 method showDialog*(this: GuiLog, msg: string) {.base.} =

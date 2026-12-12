@@ -70,7 +70,7 @@ proc initImageArraySpecialAnimation*(this: ImageArraySpecialAnimation, imageArra
         this.reset()
 
 proc newImageArraySpecialAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArraySpecialAnimation =
-    result = ImageArraySpecialAnimation()
+    result = jnewNamed(ImageArraySpecialAnimation(), "org.allbinary.animation.image.ImageArraySpecialAnimation")
     initImageArraySpecialAnimation(result, imageArray, animationBehavior)
 
 method getLoopCount*(this: ImageArraySpecialAnimation): int32 {.base, discardable.} =
@@ -101,7 +101,7 @@ method paintXY*(this: ImageArraySpecialAnimation, graphics: Graphics, x: int32, 
         var y = y
         x = DisplayInfoSingleton.getInstance().getLastHalfWidth() -% (ashr(this.getImage(this.circularIndexUtil.getIndex()).getWidth(), 1))
         y = 5
-        jSuperStatement(procCall ImageArrayAnimation(this).paintXY(graphics, x, y))
+        jSuperStatement(procCall(ImageArrayAnimation(this).paintXY(graphics, x, y)))
 
 when declared(newImageArraySpecialAnimationHook2):
     newImageArraySpecialAnimationHook2 = proc (imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArrayAnimation = newImageArraySpecialAnimation(imageArray, animationBehavior)

@@ -50,7 +50,7 @@ proc initSWTRunnableProcessor*(this: SWTRunnableProcessor) =
     initSWTProcessor(this)
 
 proc newSWTRunnableProcessor*(): SWTRunnableProcessor =
-    result = SWTRunnableProcessor()
+    result = jnewNamed(SWTRunnableProcessor(), "org.allbinary.emulator.swt.SWTRunnableProcessor")
     initSWTRunnableProcessor(result)
 
 proc getInstance*(t: typedesc[SWTRunnableProcessor]): SWTRunnableProcessor {.discardable.} =

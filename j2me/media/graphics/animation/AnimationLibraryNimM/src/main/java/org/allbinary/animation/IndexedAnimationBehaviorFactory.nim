@@ -48,7 +48,7 @@ proc initIndexedAnimationBehaviorFactory*(this: IndexedAnimationBehaviorFactory,
         this.frameDelayTime = frameDelayTime
 
 proc newIndexedAnimationBehaviorFactory*(loopTotal: int32, frameDelayTime: int64): IndexedAnimationBehaviorFactory =
-    result = IndexedAnimationBehaviorFactory()
+    result = jnewNamed(IndexedAnimationBehaviorFactory(), "org.allbinary.animation.IndexedAnimationBehaviorFactory")
     initIndexedAnimationBehaviorFactory(result, loopTotal, frameDelayTime)
 
 method getOrCreateInstance*(this: IndexedAnimationBehaviorFactory): AnimationBehavior {.discardable.} =

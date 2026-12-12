@@ -37,7 +37,7 @@ proc initHealthBarTwodAnimation*(this: HealthBarTwodAnimation, layerInterface: A
         initHealthBarAnimation(this, layerInterface, location)
 
 proc newHealthBarTwodAnimation*(layerInterface: AllBinaryLayer, location: int32): HealthBarTwodAnimation =
-    result = HealthBarTwodAnimation()
+    result = jnewNamed(HealthBarTwodAnimation(), "org.allbinary.game.health.HealthBarTwodAnimation")
     initHealthBarTwodAnimation(result, layerInterface, location)
 
 method paintXY*(this: HealthBarTwodAnimation, graphics: Graphics, x: int32, y: int32) =

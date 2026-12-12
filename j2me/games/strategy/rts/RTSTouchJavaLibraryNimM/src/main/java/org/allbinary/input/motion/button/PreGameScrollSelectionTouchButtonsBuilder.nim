@@ -63,7 +63,7 @@ proc initPreGameScrollSelectionTouchButtonsBuilder*(this: PreGameScrollSelection
     this.initFieldsPreGameScrollSelectionTouchButtonsBuilder()
 
 proc newPreGameScrollSelectionTouchButtonsBuilder*(): PreGameScrollSelectionTouchButtonsBuilder =
-    result = PreGameScrollSelectionTouchButtonsBuilder()
+    result = jnewNamed(PreGameScrollSelectionTouchButtonsBuilder(), "org.allbinary.input.motion.button.PreGameScrollSelectionTouchButtonsBuilder")
     initPreGameScrollSelectionTouchButtonsBuilder(result)
 
 method getList*(this: PreGameScrollSelectionTouchButtonsBuilder): BasicArrayList {.discardable.} =

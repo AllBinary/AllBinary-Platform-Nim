@@ -59,7 +59,7 @@ proc initRendererStrings*(this: RendererStrings) =
     this.initFieldsRendererStrings()
 
 proc newRendererStrings*(): RendererStrings =
-    result = RendererStrings()
+    result = jnewNamed(RendererStrings(), "org.allbinary.graphics.opengles.renderer.RendererStrings")
     initRendererStrings(result)
 
 proc getInstance*(t: typedesc[RendererStrings]): RendererStrings {.discardable.} =

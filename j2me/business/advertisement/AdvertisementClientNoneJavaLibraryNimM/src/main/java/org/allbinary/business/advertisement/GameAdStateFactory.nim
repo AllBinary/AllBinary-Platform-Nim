@@ -52,7 +52,7 @@ proc initGameAdStateFactory*(this: GameAdStateFactory) =
     this.initFieldsGameAdStateFactory()
 
 proc newGameAdStateFactory*(): GameAdStateFactory =
-    result = GameAdStateFactory()
+    result = jnewNamed(GameAdStateFactory(), "org.allbinary.business.advertisement.GameAdStateFactory")
     initGameAdStateFactory(result)
 
 proc getInstance*(t: typedesc[GameAdStateFactory]): GameAdStateFactory {.discardable.} =

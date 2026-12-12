@@ -38,7 +38,7 @@ proc initMethodUtil*(this: MethodUtil) =
         discard
 
 proc newMethodUtil*(): MethodUtil =
-    result = MethodUtil()
+    result = jnewNamed(MethodUtil(), "org.allbinary.logic.java.anyType.MethodUtil")
     initMethodUtil(result)
 
 proc viewAll*(t: typedesc[MethodUtil], myClass: string, lineBreak: string): string {.discardable.} =

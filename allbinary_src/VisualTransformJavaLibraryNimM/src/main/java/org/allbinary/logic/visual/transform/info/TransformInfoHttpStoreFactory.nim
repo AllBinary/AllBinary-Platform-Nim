@@ -59,7 +59,7 @@ proc initTransformInfoHttpStoreFactory*(this: TransformInfoHttpStoreFactory) =
         discard
 
 proc newTransformInfoHttpStoreFactory*(): TransformInfoHttpStoreFactory =
-    result = TransformInfoHttpStoreFactory()
+    result = jnewNamed(TransformInfoHttpStoreFactory(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreFactory")
     initTransformInfoHttpStoreFactory(result)
 
 method getInstance*(this: TransformInfoHttpStoreFactory, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoInterface {.discardable.} =

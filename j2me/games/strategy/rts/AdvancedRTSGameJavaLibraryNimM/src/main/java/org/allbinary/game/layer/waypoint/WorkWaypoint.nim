@@ -71,7 +71,7 @@ proc initWorkWaypoint*(this: WorkWaypoint, ownerLayer: PathFindingLayerInterface
         initWaypoint(this, ownerLayer, WorkSound.getInstance())
 
 proc newWorkWaypoint*(ownerLayer: PathFindingLayerInterface): WorkWaypoint =
-    result = WorkWaypoint()
+    result = jnewNamed(WorkWaypoint(), "org.allbinary.game.layer.waypoint.WorkWaypoint")
     initWorkWaypoint(result, ownerLayer)
 
 method visit*(this: WorkWaypoint, unitLayer: UnitLayer) =

@@ -45,7 +45,7 @@ proc initNewWorkAreaJDialog_Anon_init_1*(this: NewWorkAreaJDialog_Anon_init_1, j
         this.jouter = jouter
 
 proc newNewWorkAreaJDialog_Anon_init_1*(jouter: NewWorkAreaJDialog): NewWorkAreaJDialog_Anon_init_1 =
-    result = NewWorkAreaJDialog_Anon_init_1()
+    result = jnewNamed(NewWorkAreaJDialog_Anon_init_1(), "org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog_Anon_init_1")
     initNewWorkAreaJDialog_Anon_init_1(result, jouter)
 
 method actionPerformed*(this: NewWorkAreaJDialog_Anon_init_1, evt: ActionEvent) =

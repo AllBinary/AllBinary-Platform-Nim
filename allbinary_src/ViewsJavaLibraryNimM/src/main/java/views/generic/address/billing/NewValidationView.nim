@@ -54,7 +54,7 @@ proc initNewValidationView*(this: NewValidationView, transformInfoInterface: Tra
         initBillingAddressView(this, transformInfoInterface)
 
 proc newNewValidationView*(transformInfoInterface: TransformInfoInterface): NewValidationView =
-    result = NewValidationView()
+    result = jnewNamed(NewValidationView(), "views.generic.address.billing.NewValidationView")
     initNewValidationView(result, transformInfoInterface)
 
 method isValid*(this: NewValidationView): bool {.base, discardable.} =
@@ -71,7 +71,7 @@ method toValidationInfoNode*(this: NewValidationView, document: Document): Node 
         return nil
 
 method getTransformInfoInterface*(this: NewValidationView): TransformInfoInterface {.discardable.} =
-        return procCall BillingAddressView(this).getTransformInfoInterface()
+        return procCall(BillingAddressView(this).getTransformInfoInterface())
 
 when declared(newNewValidationViewHook1):
     newNewValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): BillingAddressView = newNewValidationView(transformInfoInterface)

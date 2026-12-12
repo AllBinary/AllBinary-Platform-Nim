@@ -100,7 +100,7 @@ proc initImageCacheBase*(this: ImageCacheBase) =
                 this.availableListOfList[index] = newBasicArrayListD()
 
 proc newImageCacheBase*(): ImageCacheBase =
-    result = ImageCacheBase()
+    result = jnewNamed(ImageCacheBase(), "org.allbinary.image.ImageCacheBase")
     initImageCacheBase(result)
 
 method getImage*(this: ImageCacheBase, resourceId: JObject): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

@@ -77,7 +77,7 @@ proc initBaseMusicService*(this: BaseMusicService) =
     this.initFieldsBaseMusicService()
 
 proc newBaseMusicService*(): BaseMusicService =
-    result = BaseMusicService()
+    result = jnewNamed(BaseMusicService(), "org.allbinary.media.audio.music.BaseMusicService")
     initBaseMusicService(result)
 
 method onBind*(this: BaseMusicService, intent: Intent): IBinder {.discardable.} =

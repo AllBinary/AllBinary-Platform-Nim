@@ -48,7 +48,7 @@ proc initCommandCurrentSelectionFormFactory*(this: CommandCurrentSelectionFormFa
     discard
 
 proc newCommandCurrentSelectionFormFactory*(): CommandCurrentSelectionFormFactory =
-    result = CommandCurrentSelectionFormFactory()
+    result = jnewNamed(CommandCurrentSelectionFormFactory(), "org.allbinary.graphics.form.CommandCurrentSelectionFormFactory")
     initCommandCurrentSelectionFormFactory(result)
 
 proc getInstance*(t: typedesc[CommandCurrentSelectionFormFactory], title: string, items: JArray[ABCustomItem], rectangle: Rectangle, formType: FormType, border: int32, moveForSmallScreen: bool, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollSelectionForm {.discardable.} =

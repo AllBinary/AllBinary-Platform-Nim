@@ -36,7 +36,7 @@ proc initTouchButtonsPaintableFactory*(this: TouchButtonsPaintableFactory) =
     discard
 
 proc newTouchButtonsPaintableFactory*(): TouchButtonsPaintableFactory =
-    result = TouchButtonsPaintableFactory()
+    result = jnewNamed(TouchButtonsPaintableFactory(), "org.allbinary.input.motion.button.TouchButtonsPaintableFactory")
     initTouchButtonsPaintableFactory(result)
 
 proc getInstance*(t: typedesc[TouchButtonsPaintableFactory], basicColor: BasicColor): Paintable {.discardable.} =

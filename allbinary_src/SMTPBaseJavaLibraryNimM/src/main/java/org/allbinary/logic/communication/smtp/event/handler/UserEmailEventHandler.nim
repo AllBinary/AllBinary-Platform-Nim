@@ -58,7 +58,7 @@ proc initUserEmailEventHandler*(this: UserEmailEventHandler) =
         this.emailVector = newBasicArrayListD()
 
 proc newUserEmailEventHandler*(): UserEmailEventHandler =
-    result = UserEmailEventHandler()
+    result = jnewNamed(UserEmailEventHandler(), "org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler")
     initUserEmailEventHandler(result)
 
 method receiveEmailInfo*(this: UserEmailEventHandler, userEmailEventNameData: UserEmailEventNameData, emailInfo: EmailInfo) {.base.} =

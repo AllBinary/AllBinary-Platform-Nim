@@ -50,7 +50,7 @@ proc initInventorySearchLoopInfo*(this: InventorySearchLoopInfo) =
     this.initFieldsInventorySearchLoopInfo()
 
 proc newInventorySearchLoopInfo*(): InventorySearchLoopInfo =
-    result = InventorySearchLoopInfo()
+    result = jnewNamed(InventorySearchLoopInfo(), "views.generic.inventory.InventorySearchLoopInfo")
     initInventorySearchLoopInfo(result)
 
 method toString*(this: InventorySearchLoopInfo): string {.discardable.} =

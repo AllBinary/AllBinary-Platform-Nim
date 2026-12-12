@@ -66,7 +66,7 @@ proc initCategoryPrivateTree*(this: CategoryPrivateTree, categoryFactoryInterfac
         this.categoryFactoryInterface = categoryFactoryInterface
 
 proc newCategoryPrivateTree*(categoryFactoryInterface: CategoryFactoryInterface): CategoryPrivateTree =
-    result = CategoryPrivateTree()
+    result = jnewNamed(CategoryPrivateTree(), "org.allbinary.data.tree.category.CategoryPrivateTree")
     initCategoryPrivateTree(result, categoryFactoryInterface)
 
 method save*(this: CategoryPrivateTree, categoryInterface: CategoryInterface) {.base.} =

@@ -50,7 +50,7 @@ proc initAndroidNumberKeyToJ2MECanvasNumberKey*(this: AndroidNumberKeyToJ2MECanv
         discard
 
 proc newAndroidNumberKeyToJ2MECanvasNumberKey*(): AndroidNumberKeyToJ2MECanvasNumberKey =
-    result = AndroidNumberKeyToJ2MECanvasNumberKey()
+    result = jnewNamed(AndroidNumberKeyToJ2MECanvasNumberKey(), "org.allbinary.game.input.AndroidNumberKeyToJ2MECanvasNumberKey")
     initAndroidNumberKeyToJ2MECanvasNumberKey(result)
 
 proc getKey*(t: typedesc[AndroidNumberKeyToJ2MECanvasNumberKey], key: int32): int32 {.discardable.} =

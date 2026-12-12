@@ -52,7 +52,7 @@ proc initAutoValidationInventoryView*(this: AutoValidationInventoryView, transfo
         initInventoryView(this, transformInfoInterface)
 
 proc newAutoValidationInventoryView*(transformInfoInterface: TransformInfoInterface): AutoValidationInventoryView =
-    result = AutoValidationInventoryView()
+    result = jnewNamed(AutoValidationInventoryView(), "views.generic.inventory.AutoValidationInventoryView")
     initAutoValidationInventoryView(result, transformInfoInterface)
 
 method isValid*(this: AutoValidationInventoryView): bool {.base, discardable.} =
@@ -68,7 +68,7 @@ method validationInfo*(this: AutoValidationInventoryView): string {.base, discar
         return ""
 
 method getTransformInfoInterface*(this: AutoValidationInventoryView): TransformInfoInterface {.discardable.} =
-        return procCall InventoryView(this).getTransformInfoInterface()
+        return procCall(InventoryView(this).getTransformInfoInterface())
 
 when declared(newAutoValidationInventoryViewHook1):
     newAutoValidationInventoryViewHook1 = proc (transformInfoInterface: TransformInfoInterface): InventoryView = newAutoValidationInventoryView(transformInfoInterface)

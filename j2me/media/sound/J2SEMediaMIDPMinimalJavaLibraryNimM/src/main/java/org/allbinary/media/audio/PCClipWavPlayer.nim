@@ -118,7 +118,7 @@ proc initPCClipWavPlayer*(this: PCClipWavPlayer, inputStream: InputStream) =
         this.clip = clip
 
 proc newPCClipWavPlayer*(inputStream: InputStream): PCClipWavPlayer =
-    result = PCClipWavPlayer()
+    result = jnewNamed(PCClipWavPlayer(), "org.allbinary.media.audio.PCClipWavPlayer")
     initPCClipWavPlayer(result, inputStream)
 
 method close*(this: PCClipWavPlayer) =
@@ -139,7 +139,7 @@ method start2*(this: PCClipWavPlayer) {.base.} =
         this.clip.setFramePosition(0)
         this.clip.loop(this.getLoopCount())
         this.clip.start()
-        jSuperStatement(procCall BasicPlayer(this).start())
+        jSuperStatement(procCall(BasicPlayer(this).start()))
 
 method create*(this: PCClipWavPlayer, audioInputStream: AudioInputStream): Clip {.base, discardable.} =
         let clip: Clip = AudioSystem.getClip()
@@ -152,7 +152,7 @@ method stop*(this: PCClipWavPlayer) =
 
 method stop2*(this: PCClipWavPlayer) {.base.} =
         this.clip.stop()
-        jSuperStatement(procCall BasicPlayer(this).stop())
+        jSuperStatement(procCall(BasicPlayer(this).stop()))
 
 method getControl*(this: PCClipWavPlayer, controlType: string): Control {.discardable.} =
         return newNullControl()

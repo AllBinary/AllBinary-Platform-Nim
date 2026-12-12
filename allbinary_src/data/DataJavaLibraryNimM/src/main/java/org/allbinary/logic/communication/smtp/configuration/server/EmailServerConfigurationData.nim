@@ -91,6 +91,6 @@ proc initEmailServerConfigurationData*(this: EmailServerConfigurationData) =
         discard
 
 proc newEmailServerConfigurationData*(): EmailServerConfigurationData =
-    result = EmailServerConfigurationData()
+    result = jnewNamed(EmailServerConfigurationData(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationData")
     initEmailServerConfigurationData(result)
 

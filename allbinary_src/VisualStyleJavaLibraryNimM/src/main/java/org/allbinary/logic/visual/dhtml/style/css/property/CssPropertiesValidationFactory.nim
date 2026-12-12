@@ -49,7 +49,7 @@ proc initCssPropertiesValidationFactory*(this: CssPropertiesValidationFactory) =
         discard
 
 proc newCssPropertiesValidationFactory*(): CssPropertiesValidationFactory =
-    result = CssPropertiesValidationFactory()
+    result = jnewNamed(CssPropertiesValidationFactory(), "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertiesValidationFactory")
     initCssPropertiesValidationFactory(result)
 
 proc getInstance*(t: typedesc[CssPropertiesValidationFactory], nodeList: NodeList): BasicArrayList {.discardable.} =

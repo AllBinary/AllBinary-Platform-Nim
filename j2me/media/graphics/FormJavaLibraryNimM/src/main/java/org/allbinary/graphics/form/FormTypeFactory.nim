@@ -66,7 +66,7 @@ proc initFormTypeFactory*(this: FormTypeFactory) =
     this.initFieldsFormTypeFactory()
 
 proc newFormTypeFactory*(): FormTypeFactory =
-    result = FormTypeFactory()
+    result = jnewNamed(FormTypeFactory(), "org.allbinary.graphics.form.FormTypeFactory")
     initFormTypeFactory(result)
 
 proc getInstance*(t: typedesc[FormTypeFactory]): FormTypeFactory {.discardable.} =

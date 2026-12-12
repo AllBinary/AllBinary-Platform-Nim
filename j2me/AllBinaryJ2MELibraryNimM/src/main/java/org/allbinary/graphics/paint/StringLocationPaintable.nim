@@ -43,7 +43,7 @@ proc initStringLocationPaintable*(this: StringLocationPaintable, value: string) 
         this.value = value
 
 proc newStringLocationPaintable*(value: string): StringLocationPaintable =
-    result = StringLocationPaintable()
+    result = jnewNamed(StringLocationPaintable(), "org.allbinary.graphics.paint.StringLocationPaintable")
     initStringLocationPaintable(result, value)
 
 method paintXY*(this: StringLocationPaintable, graphics: Graphics, x: int32, y: int32) =

@@ -55,7 +55,7 @@ proc initRemoteInfo*(this: RemoteInfo, username: string, actorSessionId: int32, 
         discard
 
 proc newRemoteInfo*(username: string, actorSessionId: int32, playerInputId: int32, id: int32): RemoteInfo =
-    result = RemoteInfo()
+    result = jnewNamed(RemoteInfo(), "org.allbinary.game.multiplayer.layer.RemoteInfo")
     initRemoteInfo(result, username, actorSessionId, playerInputId, id)
 
 when defined(jStaticCheck):

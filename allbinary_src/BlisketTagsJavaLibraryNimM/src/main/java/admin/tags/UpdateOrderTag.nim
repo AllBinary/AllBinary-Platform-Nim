@@ -36,7 +36,7 @@ proc initUpdateOrderTag*(this: UpdateOrderTag) =
         this.setTagRequestHelperFactory(newUpdateOrderHelperFactory())
 
 proc newUpdateOrderTag*(): UpdateOrderTag =
-    result = UpdateOrderTag()
+    result = jnewNamed(UpdateOrderTag(), "admin.tags.UpdateOrderTag")
     initUpdateOrderTag(result)
 
 when declared(newUpdateOrderTagHook0):

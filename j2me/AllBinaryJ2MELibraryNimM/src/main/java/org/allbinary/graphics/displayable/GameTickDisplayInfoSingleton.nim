@@ -66,7 +66,7 @@ proc initGameTickDisplayInfoSingleton*(this: GameTickDisplayInfoSingleton) =
     this.initFieldsGameTickDisplayInfoSingleton()
 
 proc newGameTickDisplayInfoSingleton*(): GameTickDisplayInfoSingleton =
-    result = GameTickDisplayInfoSingleton()
+    result = jnewNamed(GameTickDisplayInfoSingleton(), "org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton")
     initGameTickDisplayInfoSingleton(result)
 
 proc getInstance*(t: typedesc[GameTickDisplayInfoSingleton]): GameTickDisplayInfoSingleton {.discardable.} =

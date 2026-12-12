@@ -53,7 +53,7 @@ proc initExplosionBasicSound*(this: ExplosionBasicSound) =
         initCompositeSound(this, "resource:/wav/explosion.wav")
 
 proc newExplosionBasicSound*(): ExplosionBasicSound =
-    result = ExplosionBasicSound()
+    result = jnewNamed(ExplosionBasicSound(), "org.allbinary.ag.weapon.media.audio.ExplosionBasicSound")
     initExplosionBasicSound(result)
 
 proc getInstance*(t: typedesc[ExplosionBasicSound]): Sound {.discardable.} =

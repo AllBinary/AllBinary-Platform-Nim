@@ -34,7 +34,7 @@ proc initUsernameValidator*(this: UsernameValidator, textFieldItem: ABTextFieldI
         initTextFieldItemValidator(this, textFieldItem, min, max, allowOnEmpty)
 
 proc newUsernameValidator*(textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool): UsernameValidator =
-    result = UsernameValidator()
+    result = jnewNamed(UsernameValidator(), "org.allbinary.graphics.form.item.validation.UsernameValidator")
     initUsernameValidator(result, textFieldItem, min, max, allowOnEmpty)
 
 when declared(newUsernameValidatorHook4):

@@ -65,7 +65,7 @@ proc initPlatformKeyFactory*(this: PlatformKeyFactory) =
     discard
 
 proc newPlatformKeyFactory*(): PlatformKeyFactory =
-    result = PlatformKeyFactory()
+    result = jnewNamed(PlatformKeyFactory(), "org.allbinary.game.input.PlatformKeyFactory")
     initPlatformKeyFactory(result)
 
 proc getInstance*(t: typedesc[PlatformKeyFactory]): PlatformKeyFactory {.discardable.} =

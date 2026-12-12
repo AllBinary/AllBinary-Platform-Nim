@@ -105,7 +105,7 @@ proc initSimpleStateTaxModule*(this: SimpleStateTaxModule) =
         discard
 
 proc newSimpleStateTaxModule*(): SimpleStateTaxModule =
-    result = SimpleStateTaxModule()
+    result = jnewNamed(SimpleStateTaxModule(), "org.allbinary.business.user.commerce.money.tax.modules.SimpleStateTaxModule")
     initSimpleStateTaxModule(result)
 
 method getTaxRate*(this: SimpleStateTaxModule, streetAddress: StreetAddress, storeFrontInterface: StoreFrontInterface): float32 {.discardable.} =

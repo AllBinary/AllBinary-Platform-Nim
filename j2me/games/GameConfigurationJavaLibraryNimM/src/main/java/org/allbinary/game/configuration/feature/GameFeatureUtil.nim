@@ -91,7 +91,7 @@ proc initGameFeatureUtil*(this: GameFeatureUtil) =
     this.initFieldsGameFeatureUtil()
 
 proc newGameFeatureUtil*(): GameFeatureUtil =
-    result = GameFeatureUtil()
+    result = jnewNamed(GameFeatureUtil(), "org.allbinary.game.configuration.feature.GameFeatureUtil")
     initGameFeatureUtil(result)
 
 proc getInstance*(t: typedesc[GameFeatureUtil]): GameFeatureUtil {.discardable.} =
@@ -188,7 +188,7 @@ method isExclusive*(this: GameFeatureUtil, itemLabel: string): bool {.base, disc
         let enumeration: Enumeration = GameFeatureChoiceGroups.getExclusiveInstance().get().keys()
         var name: string = ""
         while this.enumerationUtil.hasMoreElements(enumeration):
-            name = jstr(this.enumerationUtil.nextElement(enumeration))
+            name = jCastString(this.enumerationUtil.nextElement(enumeration))
             if this.tsUtil.compareTo(itemLabel, name) == 0:
                 return true
         return false

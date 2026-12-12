@@ -49,7 +49,7 @@ proc initMusicRunnable*(this: MusicRunnable, baseMusicService: BaseMusicService,
         this.intent = intent
 
 proc newMusicRunnable*(baseMusicService: BaseMusicService, player: MediaPlayer, intent: Intent): MusicRunnable =
-    result = MusicRunnable()
+    result = jnewNamed(MusicRunnable(), "org.allbinary.media.audio.music.MusicRunnable")
     initMusicRunnable(result, baseMusicService, player, intent)
 
 method run*(this: MusicRunnable) =

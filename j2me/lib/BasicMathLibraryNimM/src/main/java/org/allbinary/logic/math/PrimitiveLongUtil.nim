@@ -75,7 +75,7 @@ proc initPrimitiveLongUtil*(this: PrimitiveLongUtil, powerOfTen: int32, unused: 
         this.charArray = newJArray[uint16](this.maxDigits, default(uint16))
 
 proc newPrimitiveLongUtil*(powerOfTen: int32, unused: JObject): PrimitiveLongUtil =
-    result = PrimitiveLongUtil()
+    result = jnewNamed(PrimitiveLongUtil(), "org.allbinary.logic.math.PrimitiveLongUtil")
     initPrimitiveLongUtil(result, powerOfTen, unused)
 
 method getCharArray*(this: PrimitiveLongUtil, value: int32): JArray[uint16] {.base, discardable.} =

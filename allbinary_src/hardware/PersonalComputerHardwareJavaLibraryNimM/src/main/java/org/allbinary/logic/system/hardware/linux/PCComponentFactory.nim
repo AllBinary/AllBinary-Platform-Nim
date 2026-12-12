@@ -88,7 +88,7 @@ proc initPCComponentFactory*(this: PCComponentFactory) =
         discard
 
 proc newPCComponentFactory*(): PCComponentFactory =
-    result = PCComponentFactory()
+    result = jnewNamed(PCComponentFactory(), "org.allbinary.logic.system.hardware.linux.PCComponentFactory")
     initPCComponentFactory(result)
 
 method getInstance*(this: PCComponentFactory, component: string, componentData: string): HardwareComponentInterface {.base, discardable.} =

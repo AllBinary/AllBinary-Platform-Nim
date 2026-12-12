@@ -84,7 +84,7 @@ proc initBuildingPropertiesFactory*(this: BuildingPropertiesFactory) =
     this.initFieldsBuildingPropertiesFactory()
 
 proc newBuildingPropertiesFactory*(): BuildingPropertiesFactory =
-    result = BuildingPropertiesFactory()
+    result = jnewNamed(BuildingPropertiesFactory(), "org.allbinary.game.layer.building.BuildingPropertiesFactory")
     initBuildingPropertiesFactory(result)
 
 proc getInstance*(t: typedesc[BuildingPropertiesFactory]): BuildingPropertiesFactory {.discardable.} =

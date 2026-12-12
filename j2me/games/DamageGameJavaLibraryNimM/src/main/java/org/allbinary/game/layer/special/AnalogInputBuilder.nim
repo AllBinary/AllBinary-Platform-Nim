@@ -77,7 +77,7 @@ proc initAnalogInputBuilder*(this: AnalogInputBuilder) =
     discard
 
 proc newAnalogInputBuilder*(): AnalogInputBuilder =
-    result = AnalogInputBuilder()
+    result = jnewNamed(AnalogInputBuilder(), "org.allbinary.game.layer.special.AnalogInputBuilder")
     initAnalogInputBuilder(result)
 
 proc getInstance*(t: typedesc[AnalogInputBuilder]): AnalogInputBuilder {.discardable.} =

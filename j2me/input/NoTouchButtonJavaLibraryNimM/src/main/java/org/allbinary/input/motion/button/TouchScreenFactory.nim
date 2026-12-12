@@ -65,7 +65,7 @@ proc initTouchScreenFactory*(this: TouchScreenFactory) =
         discard
 
 proc newTouchScreenFactory*(): TouchScreenFactory =
-    result = TouchScreenFactory()
+    result = jnewNamed(TouchScreenFactory(), "org.allbinary.input.motion.button.TouchScreenFactory")
     initTouchScreenFactory(result)
 
 proc getInstance*(t: typedesc[TouchScreenFactory]): TouchScreenFactory {.discardable.} =

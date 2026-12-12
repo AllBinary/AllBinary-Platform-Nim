@@ -82,7 +82,7 @@ proc initOwnershipPaintable*(this: OwnershipPaintable) =
         discard
 
 proc newOwnershipPaintable*(): OwnershipPaintable =
-    result = OwnershipPaintable()
+    result = jnewNamed(OwnershipPaintable(), "org.allbinary.game.paint.OwnershipPaintable")
     initOwnershipPaintable(result)
 
 method updateMeasurement*(this: OwnershipPaintable, graphics: Graphics) =

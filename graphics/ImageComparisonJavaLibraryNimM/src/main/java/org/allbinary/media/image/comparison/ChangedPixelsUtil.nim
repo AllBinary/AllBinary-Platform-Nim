@@ -127,7 +127,7 @@ proc initChangedPixelsUtil*(this: ChangedPixelsUtil) =
         discard
 
 proc newChangedPixelsUtil*(): ChangedPixelsUtil =
-    result = ChangedPixelsUtil()
+    result = jnewNamed(ChangedPixelsUtil(), "org.allbinary.media.image.comparison.ChangedPixelsUtil")
     initChangedPixelsUtil(result)
 
 proc generateBufferedImageChacheables*(t: typedesc[ChangedPixelsUtil], imageComparisonInfo: ImageComparisonResult): JArray[BufferedImageCacheable] {.discardable.} =

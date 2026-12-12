@@ -41,7 +41,7 @@ proc initBlankModuleConfigurationJPanel*(this: BlankModuleConfigurationJPanel) =
         this.initComponents()
 
 proc newBlankModuleConfigurationJPanel*(): BlankModuleConfigurationJPanel =
-    result = BlankModuleConfigurationJPanel()
+    result = jnewNamed(BlankModuleConfigurationJPanel(), "org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel")
     initBlankModuleConfigurationJPanel(result)
 
 method initComponents*(this: BlankModuleConfigurationJPanel) =

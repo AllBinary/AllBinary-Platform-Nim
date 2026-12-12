@@ -41,7 +41,7 @@ proc initMiniBasketTag*(this: MiniBasketTag) =
         discard
 
 proc newMiniBasketTag*(): MiniBasketTag =
-    result = MiniBasketTag()
+    result = jnewNamed(MiniBasketTag(), "tags.generic.basket.MiniBasketTag")
     initMiniBasketTag(result)
 
 method doStartTag*(this: MiniBasketTag): int32 {.discardable.} =
@@ -53,7 +53,7 @@ method doStartTag*(this: MiniBasketTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

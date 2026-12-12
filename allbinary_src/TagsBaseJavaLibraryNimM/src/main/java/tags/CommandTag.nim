@@ -46,7 +46,7 @@ proc initCommandTag*(this: CommandTag) =
         discard
 
 proc newCommandTag*(): CommandTag =
-    result = CommandTag()
+    result = jnewNamed(CommandTag(), "tags.CommandTag")
     initCommandTag(result)
 
 method setCommand*(this: CommandTag, command: string) =

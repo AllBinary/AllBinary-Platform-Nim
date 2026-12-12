@@ -60,7 +60,7 @@ proc initOrderItemsHelper*(this: OrderItemsHelper, hashMap: HashMap, pageContext
         this.portion = newPortion(hashMap)
 
 proc newOrderItemsHelper*(hashMap: HashMap, pageContext: PageContext): OrderItemsHelper =
-    result = OrderItemsHelper()
+    result = jnewNamed(OrderItemsHelper(), "admin.taghelpers.OrderItemsHelper")
     initOrderItemsHelper(result, hashMap, pageContext)
 
 method drop*(this: OrderItemsHelper): string {.discardable.} =

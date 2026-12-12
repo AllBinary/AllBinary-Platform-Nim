@@ -58,7 +58,7 @@ proc initFontFamilyData*(this: FontFamilyData) =
         discard
 
 proc newFontFamilyData*(): FontFamilyData =
-    result = FontFamilyData()
+    result = jnewNamed(FontFamilyData(), "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyData")
     initFontFamilyData(result)
 
 when defined(jStaticCheck):

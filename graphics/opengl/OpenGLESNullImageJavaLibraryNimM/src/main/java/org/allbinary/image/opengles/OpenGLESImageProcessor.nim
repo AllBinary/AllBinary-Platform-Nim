@@ -51,7 +51,7 @@ proc initOpenGLESImageProcessor*(this: OpenGLESImageProcessor) =
     discard
 
 proc newOpenGLESImageProcessor*(): OpenGLESImageProcessor =
-    result = OpenGLESImageProcessor()
+    result = jnewNamed(OpenGLESImageProcessor(), "org.allbinary.image.opengles.OpenGLESImageProcessor")
     initOpenGLESImageProcessor(result)
 
 proc getInstance*(t: typedesc[OpenGLESImageProcessor]): OpenGLESImageProcessor {.discardable.} =

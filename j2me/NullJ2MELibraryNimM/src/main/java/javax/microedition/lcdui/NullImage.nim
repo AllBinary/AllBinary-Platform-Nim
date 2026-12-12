@@ -61,7 +61,7 @@ proc initNullImage*(this: NullImage) =
     discard
 
 proc newNullImage*(): NullImage =
-    result = NullImage()
+    result = jnewNamed(NullImage(), "javax.microedition.lcdui.NullImage")
     initNullImage(result)
 
 when defined(jStaticCheck):

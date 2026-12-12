@@ -55,7 +55,7 @@ proc initPreGameLockablePaintable*(this: PreGameLockablePaintable, paintableForm
         this.halfWidth = GameFeatureImageCacheFactory.getInstance().getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE).getWidth() div 2
 
 proc newPreGameLockablePaintable*(paintableForm: ScrollCurrentSelectionForm, lockedIndex: int32): PreGameLockablePaintable =
-    result = PreGameLockablePaintable()
+    result = jnewNamed(PreGameLockablePaintable(), "org.allbinary.game.displayable.canvas.PreGameLockablePaintable")
     initPreGameLockablePaintable(result, paintableForm, lockedIndex)
 
 method paint*(this: PreGameLockablePaintable, graphics: Graphics, currentIndex: int32, x: int32, y: int32) =

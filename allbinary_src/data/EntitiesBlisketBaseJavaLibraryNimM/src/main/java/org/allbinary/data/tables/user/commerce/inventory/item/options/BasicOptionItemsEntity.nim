@@ -74,12 +74,12 @@ proc initBasicOptionItemsEntity*(this: BasicOptionItemsEntity) =
         this.setTableName(this.tableNameOfBasicOptionItemsEntity)
 
 proc newBasicOptionItemsEntity*(): BasicOptionItemsEntity =
-    result = BasicOptionItemsEntity()
+    result = jnewNamed(BasicOptionItemsEntity(), "org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntity")
     initBasicOptionItemsEntity(result)
 
 method insert*(this: BasicOptionItemsEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfBasicOptionItemsEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -89,7 +89,7 @@ method insert*(this: BasicOptionItemsEntity, values: BasicArrayList) =
 
 method delete*(this: BasicOptionItemsEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.ID, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(this.basicItemData.ID, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfBasicOptionItemsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -105,13 +105,13 @@ method createTableStatement*(this: BasicOptionItemsEntity): string {.base, disca
         return stringBuffer.toString()
 
 method createTable*(this: BasicOptionItemsEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method update*(this: BasicOptionItemsEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.ID, jstr(updatedValues.get(this.basicItemData.ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(this.basicItemData.ID, jCastString(updatedValues.get(this.basicItemData.ID)), updatedValues)))
 
 method dropTable*(this: BasicOptionItemsEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newBasicOptionItemsEntityHook0):
     newBasicOptionItemsEntityHook0 = proc (): AbSqlBean = newBasicOptionItemsEntity()

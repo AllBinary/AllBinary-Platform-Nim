@@ -59,7 +59,7 @@ proc initNewValidationView*(this: NewValidationView, transformInfoInterface: Tra
         this.itemInterface = ItemInterface(JObject(newBasicItem()))
 
 proc newNewValidationView*(transformInfoInterface: TransformInfoInterface): NewValidationView =
-    result = NewValidationView()
+    result = jnewNamed(NewValidationView(), "views.admin.inventory.NewValidationView")
     initNewValidationView(result, transformInfoInterface)
 
 method isValid*(this: NewValidationView): bool {.base, discardable.} =
@@ -79,7 +79,7 @@ method validationInfo*(this: NewValidationView): string {.base, discardable.} =
         return "Error Creating New Item"
 
 method getTransformInfoInterface*(this: NewValidationView): TransformInfoInterface {.discardable.} =
-        return procCall InventoryItemView(this).getTransformInfoInterface()
+        return procCall(InventoryItemView(this).getTransformInfoInterface())
 
 when declared(newNewValidationViewHook1):
     newNewValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): InventoryItemView = newNewValidationView(transformInfoInterface)

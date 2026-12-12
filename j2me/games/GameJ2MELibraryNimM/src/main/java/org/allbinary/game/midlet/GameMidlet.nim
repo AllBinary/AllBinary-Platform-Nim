@@ -321,7 +321,7 @@ proc initGameMidlet*(this: GameMidlet, clientInformationFactory: ClientInformati
         this.init()
 
 proc newGameMidlet*(clientInformationFactory: ClientInformationFactory): GameMidlet =
-    result = GameMidlet()
+    result = jnewNamed(GameMidlet(), "org.allbinary.game.midlet.GameMidlet")
     initGameMidlet(result, clientInformationFactory)
 
 method init*(this: GameMidlet) {.base.} =
@@ -390,7 +390,7 @@ method destroyApp*(this: GameMidlet, unconditional: bool) =
                 discard
             else:
                 this.logUtil.putF("Midlet Managment Error: Midlet Should Only Be Destroyed Once", this, METHOD_NAME)
-            jSuperStatement(procCall ProgressMidlet(this).destroyApp(true))
+            jSuperStatement(procCall(ProgressMidlet(this).destroyApp(true)))
             PreLogUtil.put(this.commonStrings.END, this, METHOD_NAME)
         except CatchableError as jcaught:
             let e = jToException(jcaught)

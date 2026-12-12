@@ -59,7 +59,7 @@ proc initNullRTSGameLayerPositionFinder*(this: NullRTSGameLayerPositionFinder) =
         discard
 
 proc newNullRTSGameLayerPositionFinder*(): NullRTSGameLayerPositionFinder =
-    result = NullRTSGameLayerPositionFinder()
+    result = jnewNamed(NullRTSGameLayerPositionFinder(), "org.allbinary.game.input.form.NullRTSGameLayerPositionFinder")
     initNullRTSGameLayerPositionFinder(result)
 
 method getLayerInterface*(this: NullRTSGameLayerPositionFinder, geographicMapCellPosition: GeographicMapCellPosition): AllBinaryLayer {.discardable.} =

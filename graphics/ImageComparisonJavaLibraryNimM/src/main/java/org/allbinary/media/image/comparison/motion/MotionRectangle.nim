@@ -53,7 +53,7 @@ proc initMotionRectangle*(this: MotionRectangle, rectangle: Rectangle) =
         this.setPixelDeltaVector(newBasicArrayListD())
 
 proc newMotionRectangle*(rectangle: Rectangle): MotionRectangle =
-    result = MotionRectangle()
+    result = jnewNamed(MotionRectangle(), "org.allbinary.media.image.comparison.motion.MotionRectangle")
     initMotionRectangle(result, rectangle)
 
 method getRectangle*(this: MotionRectangle): Rectangle {.discardable.} =

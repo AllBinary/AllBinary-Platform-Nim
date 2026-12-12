@@ -56,7 +56,7 @@ proc initKeyValueFactory*(this: KeyValueFactory) =
     this.initFieldsKeyValueFactory()
 
 proc newKeyValueFactory*(): KeyValueFactory =
-    result = KeyValueFactory()
+    result = jnewNamed(KeyValueFactory(), "org.allbinary.resources.KeyValueFactory")
     initKeyValueFactory(result)
 
 proc getInstance*(t: typedesc[KeyValueFactory]): KeyValueFactory {.discardable.} =
@@ -65,7 +65,7 @@ proc getInstance*(t: typedesc[KeyValueFactory]): KeyValueFactory {.discardable.}
 method get*(this: KeyValueFactory, key: string): string {.base, discardable.} =
         if (not this.MAP.containsKey(JObject(JObject(key)))):
             return key
-        return jstr(this.MAP.get(JObject(JObject(key))))
+        return jCastString(this.MAP.get(JObject(JObject(key))))
 
 when defined(jStaticCheck):
     proc jStaticCheckKeyValueFactory() {.used.} =

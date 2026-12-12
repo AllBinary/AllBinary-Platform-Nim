@@ -79,7 +79,7 @@ proc initKeyValuePersistance*(this: KeyValuePersistance, recordId: string) =
         this.initFieldsKeyValuePersistance()
 
 proc newKeyValuePersistance*(recordId: string): KeyValuePersistance =
-    result = KeyValuePersistance()
+    result = jnewNamed(KeyValuePersistance(), "org.allbinary.game.configuration.persistance.KeyValuePersistance")
     initKeyValuePersistance(result, recordId)
 
 method loadAll*(this: KeyValuePersistance, abeClientInformation: AbeClientInformationInterface) {.base.} =
@@ -141,10 +141,10 @@ method save*(this: KeyValuePersistance, abeClientInformation: AbeClientInformati
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    outputStream.writeUTF(jstr(objectArray[index]))
+                    outputStream.writeUTF(jCastString(objectArray[index]))
                     outputStream.writeUTF(commonSeps.EQUALS)
                     anyType = JObject(JObject(objectArray[index]))
-                    value = jstr(hashtable.get(anyType))
+                    value = jCastString(hashtable.get(anyType))
                     outputStream.writeUTF(value)
             let tsUtil: TsUtil = TsUtil.getInstance()
             let savedGameBytes: JArray[int8] = tsUtil.getByteArray(byteArrayOutputStream.toString())

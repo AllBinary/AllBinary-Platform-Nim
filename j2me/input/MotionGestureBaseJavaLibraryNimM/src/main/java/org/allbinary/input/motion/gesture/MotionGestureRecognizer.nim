@@ -107,7 +107,7 @@ proc initMotionGestureRecognizer*(this: MotionGestureRecognizer, id: int32) =
         this.scrolledMotionGesturesHandler = scrolledMotionGesturesHandler
 
 proc newMotionGestureRecognizer*(id: int32): MotionGestureRecognizer =
-    result = MotionGestureRecognizer()
+    result = jnewNamed(MotionGestureRecognizer(), "org.allbinary.input.motion.gesture.MotionGestureRecognizer")
     initMotionGestureRecognizer(result, id)
 
 method processPressedMotionEvent*(this: MotionGestureRecognizer, current: GPoint, deviceId: int32, button: int32): bool {.base, discardable.} =

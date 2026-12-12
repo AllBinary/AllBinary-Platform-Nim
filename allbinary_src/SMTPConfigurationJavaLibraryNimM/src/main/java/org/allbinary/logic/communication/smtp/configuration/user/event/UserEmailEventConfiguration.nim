@@ -65,18 +65,18 @@ proc initUserEmailEventConfiguration*(this: UserEmailEventConfiguration) =
             this.logUtil.putF("New", this, " Constructor")
 
 proc newUserEmailEventConfiguration*(): UserEmailEventConfiguration =
-    result = UserEmailEventConfiguration()
+    result = jnewNamed(UserEmailEventConfiguration(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfiguration")
     initUserEmailEventConfiguration(result)
 
 proc initUserEmailEventConfiguration*(this: UserEmailEventConfiguration, hashMap: HashMap) =
         this.initFieldsUserEmailEventConfiguration()
-        this.setName(jstr(hashMap.get(UserEmailEventConfigurationData.NAME)))
-        this.setEventListenerClassPath(jstr(hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH)))
+        this.setName(jCastString(hashMap.get(UserEmailEventConfigurationData.NAME)))
+        this.setEventListenerClassPath(jCastString(hashMap.get(UserEmailEventConfigurationData.LISTENER_CLASSPATH)))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
             this.logUtil.putF(jstr("Log: ") & jstr(this.log()), this, " Constructor")
 
 proc newUserEmailEventConfiguration*(hashMap: HashMap): UserEmailEventConfiguration =
-    result = UserEmailEventConfiguration()
+    result = jnewNamed(UserEmailEventConfiguration(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfiguration")
     initUserEmailEventConfiguration(result, hashMap)
 
 method getName*(this: UserEmailEventConfiguration): string {.discardable.} =

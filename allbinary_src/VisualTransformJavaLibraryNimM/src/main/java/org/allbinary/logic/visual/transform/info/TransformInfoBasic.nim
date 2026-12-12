@@ -93,7 +93,7 @@ proc initTransformInfoBasic*(this: TransformInfoBasic, storeFrontInterface: Stor
         this.storeFrontInterface = storeFrontInterface
 
 proc newTransformInfoBasic*(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoBasic =
-    result = TransformInfoBasic()
+    result = jnewNamed(TransformInfoBasic(), "org.allbinary.logic.visual.transform.info.TransformInfoBasic")
     initTransformInfoBasic(result, storeFrontInterface, propertiesHashMap, pageContext)
 
 method getStoreName*(this: TransformInfoBasic): string {.base, discardable.} =
@@ -187,13 +187,13 @@ method toHashMap*(this: TransformInfoBasic): HashMap {.base, discardable.} =
         return nil
 
 method getWeblisketSession*(this: TransformInfoBasic): WeblisketSessionInterface {.discardable.} =
-        return procCall AbContext(this).getWeblisketSession()
+        return procCall(AbContext(this).getWeblisketSession())
 
 method getPageContext*(this: TransformInfoBasic): PageContext {.discardable.} =
-        return procCall AbContext(this).getPageContext()
+        return procCall(AbContext(this).getPageContext())
 
 method getPropertiesHashMap*(this: TransformInfoBasic): HashMap {.discardable.} =
-        return procCall AbContext(this).getPropertiesHashMap()
+        return procCall(AbContext(this).getPropertiesHashMap())
 
 when declared(newTransformInfoBasicHook3):
     newTransformInfoBasicHook3 = proc (storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): AbContext = newTransformInfoBasic(storeFrontInterface, propertiesHashMap, pageContext)

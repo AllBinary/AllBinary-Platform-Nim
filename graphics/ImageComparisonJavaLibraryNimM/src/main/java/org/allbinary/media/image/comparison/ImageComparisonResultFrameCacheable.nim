@@ -54,7 +54,7 @@ proc initImageComparisonResultFrameCacheable*(this: ImageComparisonResultFrameCa
         this.frame = frame
 
 proc newImageComparisonResultFrameCacheable*(imageComparisonResult: ImageComparisonResult, frame: int64): ImageComparisonResultFrameCacheable =
-    result = ImageComparisonResultFrameCacheable()
+    result = jnewNamed(ImageComparisonResultFrameCacheable(), "org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable")
     initImageComparisonResultFrameCacheable(result, imageComparisonResult, frame)
 
 method getKey*(this: ImageComparisonResultFrameCacheable): JObject {.discardable.} =

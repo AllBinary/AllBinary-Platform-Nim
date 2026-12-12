@@ -47,7 +47,7 @@ proc initSimpleShaderInitializer*(this: SimpleShaderInitializer) =
     initShaderInitializer(this)
 
 proc newSimpleShaderInitializer*(): SimpleShaderInitializer =
-    result = SimpleShaderInitializer()
+    result = jnewNamed(SimpleShaderInitializer(), "org.allbinary.graphics.opengles.shader.SimpleShaderInitializer")
     initSimpleShaderInitializer(result)
 
 proc getInstance*(t: typedesc[SimpleShaderInitializer]): SimpleShaderInitializer {.discardable.} =

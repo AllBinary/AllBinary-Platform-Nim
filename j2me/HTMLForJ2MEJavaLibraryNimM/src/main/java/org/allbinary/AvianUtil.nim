@@ -30,7 +30,7 @@ proc initAvianUtil*(this: AvianUtil) =
     discard
 
 proc newAvianUtil*(): AvianUtil =
-    result = AvianUtil()
+    result = jnewNamed(AvianUtil(), "org.allbinary.AvianUtil")
     initAvianUtil(result)
 
 proc isAvian*(t: typedesc[AvianUtil]): bool {.discardable.} =

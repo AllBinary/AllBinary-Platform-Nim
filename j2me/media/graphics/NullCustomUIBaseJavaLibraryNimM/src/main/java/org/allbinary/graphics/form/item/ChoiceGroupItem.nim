@@ -15,6 +15,6 @@ proc initChoiceGroupItem*(this: ChoiceGroupItem) =
     discard
 
 proc newChoiceGroupItem*(): ChoiceGroupItem =
-    result = ChoiceGroupItem()
+    result = jnewNamed(ChoiceGroupItem(), "org.allbinary.graphics.form.item.ChoiceGroupItem")
     initChoiceGroupItem(result)
 

@@ -92,7 +92,7 @@ proc initGameCanvasInputProcessor*(this: GameCanvasInputProcessor, allBinaryGame
         this.inputToGameKeyMapping.init(this.allBinaryGameCanvas)
 
 proc newGameCanvasInputProcessor*(allBinaryGameCanvas: AllBinaryGameCanvas): GameCanvasInputProcessor =
-    result = GameCanvasInputProcessor()
+    result = jnewNamed(GameCanvasInputProcessor(), "org.allbinary.game.displayable.canvas.GameCanvasInputProcessor")
     initGameCanvasInputProcessor(result, allBinaryGameCanvas)
 
 method keyPressedByDevice*(this: GameCanvasInputProcessor, keyCode: int32, deviceId: int32) =

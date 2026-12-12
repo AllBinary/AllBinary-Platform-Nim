@@ -70,16 +70,16 @@ proc initFieldsAdvertisementArea(this: AdvertisementArea) =
 
 proc initAdvertisementArea*(this: AdvertisementArea, hashMap: HashMap) =
         this.initFieldsAdvertisementArea()
-        this.name = jstr(hashMap.get(AdvertisementAreaData.getInstance().NAME))
-        this.storeName = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
-        this.description = jstr(hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION))
-        var constraintsDomString: string = jstr(hashMap.get(AdvertisementAreaData.getInstance().CONSTRAINTS))
+        this.name = jCastString(hashMap.get(AdvertisementAreaData.getInstance().NAME))
+        this.storeName = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
+        this.description = jCastString(hashMap.get(AdvertisementAreaData.getInstance().DESCRIPTION))
+        var constraintsDomString: string = jCastString(hashMap.get(AdvertisementAreaData.getInstance().CONSTRAINTS))
         var document: Document = DomDocumentHelper.create(constraintsDomString)
         this.advertisementAreaConstraintsInterface = newAdvertisementAreaConstraints(document)
-        this.campaign = jstr(hashMap.get(AdvertisementCampaignData.getInstance().NAME))
+        this.campaign = jCastString(hashMap.get(AdvertisementCampaignData.getInstance().NAME))
 
 proc newAdvertisementArea*(hashMap: HashMap): AdvertisementArea =
-    result = AdvertisementArea()
+    result = jnewNamed(AdvertisementArea(), "org.allbinary.business.advertisement.area.AdvertisementArea")
     initAdvertisementArea(result, hashMap)
 
 method getName*(this: AdvertisementArea): string {.discardable.} =

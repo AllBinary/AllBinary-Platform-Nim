@@ -89,7 +89,7 @@ proc initGitProcessHelper*(this: GitProcessHelper) =
         logUtil.putF(THIS_IS_SLOW, this, commonStrings.CONSTRUCTOR)
 
 proc newGitProcessHelper*(): GitProcessHelper =
-    result = GitProcessHelper()
+    result = jnewNamed(GitProcessHelper(), "org.allbinary.java.runtime.process.git.GitProcessHelper")
     initGitProcessHelper(result)
 
 method trackedFiles*(this: GitProcessHelper, rootAsString: string, pathspec: string): List {.base, discardable.} =

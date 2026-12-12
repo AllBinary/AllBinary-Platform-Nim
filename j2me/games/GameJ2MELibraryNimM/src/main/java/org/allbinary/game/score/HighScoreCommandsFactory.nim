@@ -55,7 +55,7 @@ proc initHighScoreCommandsFactory*(this: HighScoreCommandsFactory) =
         initHighScoreCommandsBaseFactory(this, newJArrayFromRefs[Command](HighScoreCommands.getInstance().PERSONAL, HighScoreCommands.getInstance().WORLD))
 
 proc newHighScoreCommandsFactory*(): HighScoreCommandsFactory =
-    result = HighScoreCommandsFactory()
+    result = jnewNamed(HighScoreCommandsFactory(), "org.allbinary.game.score.HighScoreCommandsFactory")
     initHighScoreCommandsFactory(result)
 
 when defined(jStaticCheck):

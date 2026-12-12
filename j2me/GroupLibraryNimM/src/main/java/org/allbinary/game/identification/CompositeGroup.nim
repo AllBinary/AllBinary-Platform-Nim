@@ -61,7 +61,7 @@ proc initCompositeGroup*(this: CompositeGroup, groupInterface: Group) =
         this.groupInterface = groupInterface
 
 proc newCompositeGroup*(groupInterface: Group): CompositeGroup =
-    result = CompositeGroup()
+    result = jnewNamed(CompositeGroup(), "org.allbinary.game.identification.CompositeGroup")
     initCompositeGroup(result, groupInterface)
 
 method clear*(this: CompositeGroup) {.base.} =

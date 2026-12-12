@@ -76,7 +76,7 @@ proc initBasicGroupFactory*(this: BasicGroupFactory) =
     this.initFieldsBasicGroupFactory()
 
 proc newBasicGroupFactory*(): BasicGroupFactory =
-    result = BasicGroupFactory()
+    result = jnewNamed(BasicGroupFactory(), "org.allbinary.game.identification.BasicGroupFactory")
     initBasicGroupFactory(result)
 
 proc getInstance*(t: typedesc[BasicGroupFactory]): BasicGroupFactory {.discardable.} =

@@ -67,7 +67,7 @@ proc initXmlOptionItemsEntityFactory*(this: XmlOptionItemsEntityFactory) =
         discard
 
 proc newXmlOptionItemsEntityFactory*(): XmlOptionItemsEntityFactory =
-    result = XmlOptionItemsEntityFactory()
+    result = jnewNamed(XmlOptionItemsEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntityFactory")
     initXmlOptionItemsEntityFactory(result)
 
 method getXmlOptionItemsEntityInstance*(this: XmlOptionItemsEntityFactory): XmlOptionItemsEntity {.base, discardable.} =

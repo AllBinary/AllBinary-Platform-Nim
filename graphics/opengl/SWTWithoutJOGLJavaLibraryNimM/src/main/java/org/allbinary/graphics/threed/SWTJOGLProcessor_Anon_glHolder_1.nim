@@ -33,7 +33,7 @@ proc initSWTJOGLProcessor_Anon_glHolder_1*(this: SWTJOGLProcessor_Anon_glHolder_
         initGLHolder(this)
 
 proc newSWTJOGLProcessor_Anon_glHolder_1*(): SWTJOGLProcessor_Anon_glHolder_1 =
-    result = SWTJOGLProcessor_Anon_glHolder_1()
+    result = jnewNamed(SWTJOGLProcessor_Anon_glHolder_1(), "org.allbinary.graphics.threed.SWTJOGLProcessor_Anon_glHolder_1")
     initSWTJOGLProcessor_Anon_glHolder_1(result)
 
 method run*(this: SWTJOGLProcessor_Anon_glHolder_1, renderer: JObject) =

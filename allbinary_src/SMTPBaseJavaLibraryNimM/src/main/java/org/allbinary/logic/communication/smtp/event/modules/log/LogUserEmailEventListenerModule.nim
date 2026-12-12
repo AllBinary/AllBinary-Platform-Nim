@@ -48,7 +48,7 @@ proc initLogUserEmailEventListenerModule*(this: LogUserEmailEventListenerModule)
         discard
 
 proc newLogUserEmailEventListenerModule*(): LogUserEmailEventListenerModule =
-    result = LogUserEmailEventListenerModule()
+    result = jnewNamed(LogUserEmailEventListenerModule(), "org.allbinary.logic.communication.smtp.event.modules.log.LogUserEmailEventListenerModule")
     initLogUserEmailEventListenerModule(result)
 
 method onEmailSendRequest*(this: LogUserEmailEventListenerModule, userEmailInfoEvent: EmailEvent) =

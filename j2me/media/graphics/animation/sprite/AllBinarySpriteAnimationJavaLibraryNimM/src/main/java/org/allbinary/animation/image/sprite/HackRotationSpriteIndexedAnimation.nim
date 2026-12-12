@@ -68,7 +68,7 @@ proc initHackRotationSpriteIndexedAnimation*(this: HackRotationSpriteIndexedAnim
         this.image = image
 
 proc newHackRotationSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, animationBehavior: AnimationBehavior): HackRotationSpriteIndexedAnimation =
-    result = HackRotationSpriteIndexedAnimation()
+    result = jnewNamed(HackRotationSpriteIndexedAnimation(), "org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation")
     initHackRotationSpriteIndexedAnimation(result, sprite, image, angleInfo, animationBehavior)
 
 method getAnimationSize*(this: HackRotationSpriteIndexedAnimation): int32 {.discardable.} =

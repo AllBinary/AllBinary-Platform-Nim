@@ -51,7 +51,7 @@ proc initLicenseStrings*(this: LicenseStrings) =
     this.initFieldsLicenseStrings()
 
 proc newLicenseStrings*(): LicenseStrings =
-    result = LicenseStrings()
+    result = jnewNamed(LicenseStrings(), "org.allbinary.logic.system.security.licensing.LicenseStrings")
     initLicenseStrings(result)
 
 proc getInstance*(t: typedesc[LicenseStrings]): LicenseStrings {.discardable.} =

@@ -52,7 +52,7 @@ proc initRaceTrackRoadsGeographicMapCellHistoryFactory*(this: RaceTrackRoadsGeog
         discard
 
 proc newRaceTrackRoadsGeographicMapCellHistoryFactory*(): RaceTrackRoadsGeographicMapCellHistoryFactory =
-    result = RaceTrackRoadsGeographicMapCellHistoryFactory()
+    result = jnewNamed(RaceTrackRoadsGeographicMapCellHistoryFactory(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory")
     initRaceTrackRoadsGeographicMapCellHistoryFactory(result)
 
 proc getInstance*(t: typedesc[RaceTrackRoadsGeographicMapCellHistoryFactory]): GeographicMapCellHistory {.discardable.} =

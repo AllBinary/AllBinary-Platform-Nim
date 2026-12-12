@@ -38,7 +38,7 @@ proc initPolygonRasterizer*(this: PolygonRasterizer) =
     discard
 
 proc newPolygonRasterizer*(): PolygonRasterizer =
-    result = PolygonRasterizer()
+    result = jnewNamed(PolygonRasterizer(), "org.allbinary.animation.PolygonRasterizer")
     initPolygonRasterizer(result)
 
 proc getInstance*(t: typedesc[PolygonRasterizer]): PolygonRasterizer {.discardable.} =

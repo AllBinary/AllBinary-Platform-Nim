@@ -30,6 +30,6 @@ proc initJNDIUtil*(this: JNDIUtil) =
     discard
 
 proc newJNDIUtil*(): JNDIUtil =
-    result = JNDIUtil()
+    result = jnewNamed(JNDIUtil(), "org.allbinary.logic.java.JNDIUtil")
     initJNDIUtil(result)
 

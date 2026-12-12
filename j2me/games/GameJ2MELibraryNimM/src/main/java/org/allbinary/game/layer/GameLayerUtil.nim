@@ -39,7 +39,7 @@ proc initGameLayerUtil*(this: GameLayerUtil) =
         discard
 
 proc newGameLayerUtil*(): GameLayerUtil =
-    result = GameLayerUtil()
+    result = jnewNamed(GameLayerUtil(), "org.allbinary.game.layer.GameLayerUtil")
     initGameLayerUtil(result)
 
 proc isOnScreen*(t: typedesc[GameLayerUtil], layer: AllBinaryLayer): bool {.discardable.} =

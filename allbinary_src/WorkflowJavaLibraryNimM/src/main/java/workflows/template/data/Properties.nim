@@ -57,7 +57,7 @@ proc initProperties*(this: Properties) =
         this.propertiesHashMap = StdUtil.getInstance().createHashMap()
 
 proc newProperties*(): Properties =
-    result = Properties()
+    result = jnewNamed(Properties(), "workflows.template.data.Properties")
     initProperties(result)
 
 method getPropertiesHashMap*(this: Properties): HashMap {.base, discardable.} =

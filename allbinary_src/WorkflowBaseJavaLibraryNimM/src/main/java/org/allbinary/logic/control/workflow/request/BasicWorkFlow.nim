@@ -111,7 +111,7 @@ proc initBasicWorkFlow*(this: BasicWorkFlow) =
         this.workFlowDoc.appendChild(workFlowNode)
 
 proc newBasicWorkFlow*(): BasicWorkFlow =
-    result = BasicWorkFlow()
+    result = jnewNamed(BasicWorkFlow(), "org.allbinary.logic.control.workflow.request.BasicWorkFlow")
     initBasicWorkFlow(result)
 
 proc initBasicWorkFlow*(this: BasicWorkFlow, hashMap: HashMap, pageContext: PageContext) =
@@ -119,21 +119,21 @@ proc initBasicWorkFlow*(this: BasicWorkFlow, hashMap: HashMap, pageContext: Page
         var weblisketSession: WeblisketSession = newWeblisketSession(hashMap, pageContext)
         this.storeName = weblisketSession.getStoreName()
         var requestHashMap: HashMap = newRequestParams(pageContext).toHashMap()
-        this.workFlowName = jstr(requestHashMap.get(WorkFlowData.getInstance().NAME))
-        this.workFlowDoc = DomDocumentHelper.create(jstr(requestHashMap.get(WorkFlowData.getInstance().DATA)))
+        this.workFlowName = jCastString(requestHashMap.get(WorkFlowData.getInstance().NAME))
+        this.workFlowDoc = DomDocumentHelper.create(jCastString(requestHashMap.get(WorkFlowData.getInstance().DATA)))
 
 proc newBasicWorkFlow*(hashMap: HashMap, pageContext: PageContext): BasicWorkFlow =
-    result = BasicWorkFlow()
+    result = jnewNamed(BasicWorkFlow(), "org.allbinary.logic.control.workflow.request.BasicWorkFlow")
     initBasicWorkFlow(result, hashMap, pageContext)
 
 proc initBasicWorkFlow*(this: BasicWorkFlow, hashMap: HashMap) =
         this.initFieldsBasicWorkFlow()
-        this.workFlowName = jstr(hashMap.get(WorkFlowData.getInstance().NAME))
-        this.storeName = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
-        this.workFlowDoc = DomDocumentHelper.create(jstr(hashMap.get(WorkFlowData.getInstance().DATA)))
+        this.workFlowName = jCastString(hashMap.get(WorkFlowData.getInstance().NAME))
+        this.storeName = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
+        this.workFlowDoc = DomDocumentHelper.create(jCastString(hashMap.get(WorkFlowData.getInstance().DATA)))
 
 proc newBasicWorkFlow*(hashMap: HashMap): BasicWorkFlow =
-    result = BasicWorkFlow()
+    result = jnewNamed(BasicWorkFlow(), "org.allbinary.logic.control.workflow.request.BasicWorkFlow")
     initBasicWorkFlow(result, hashMap)
 
 method getName*(this: BasicWorkFlow): string {.base, discardable.} =
@@ -177,8 +177,8 @@ method toXmlNode*(this: BasicWorkFlow, document: Document): Node {.base, discard
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var name: string = jstr(nameArray[index])
-                    var value: string = jstr(hashMap.get(name))
+                    var name: string = jCastString(nameArray[index])
+                    var value: string = jCastString(hashMap.get(name))
                     node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
             return node
         except CatchableError as jcaught:

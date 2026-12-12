@@ -156,13 +156,13 @@ proc initThemeValidation*(this: ThemeValidation, transformInfoInterface: Transfo
         this.init()
 
 proc newThemeValidation*(transformInfoInterface: TransformInfoInterface, cssStyleValidation: CssStyleValidation, categoryThemePath: string): ThemeValidation =
-    result = ThemeValidation()
+    result = jnewNamed(ThemeValidation(), "org.allbinary.logic.visual.theme.ThemeValidation")
     initThemeValidation(result, transformInfoInterface, cssStyleValidation, categoryThemePath)
 
 proc initThemeValidation*(this: ThemeValidation, transformInfoInterface: TransformInfoInterface, hashMap: HashMap) =
         this.initFieldsThemeValidation()
         this.transformInfoInterface = transformInfoInterface
-        var categoryThemeAbPath: AbPath = newAbPath(jstr(hashMap.get(ThemeData.getInstance().PATH)), StringUtil.getInstance().EMPTY_STRING)
+        var categoryThemeAbPath: AbPath = newAbPath(jCastString(hashMap.get(ThemeData.getInstance().PATH)), StringUtil.getInstance().EMPTY_STRING)
         let pathData: AbPathData = AbPathData.getInstance()
         let pathUtil: PathUtil = PathUtil.getInstance()
         this.categoryAbPath = pathUtil.removeNameFromPath(categoryThemeAbPath.toString())
@@ -179,7 +179,7 @@ proc initThemeValidation*(this: ThemeValidation, transformInfoInterface: Transfo
         this.init()
 
 proc newThemeValidation*(transformInfoInterface: TransformInfoInterface, hashMap: HashMap): ThemeValidation =
-    result = ThemeValidation()
+    result = jnewNamed(ThemeValidation(), "org.allbinary.logic.visual.theme.ThemeValidation")
     initThemeValidation(result, transformInfoInterface, hashMap)
 
 proc initThemeValidation*(this: ThemeValidation, storeThemeCategoryInterface: StoreThemeCategoryInterface, node: Node) =
@@ -196,7 +196,7 @@ proc initThemeValidation*(this: ThemeValidation, storeThemeCategoryInterface: St
         this.init(storeThemeCategoryInterface)
 
 proc newThemeValidation*(storeThemeCategoryInterface: StoreThemeCategoryInterface, node: Node): ThemeValidation =
-    result = ThemeValidation()
+    result = jnewNamed(ThemeValidation(), "org.allbinary.logic.visual.theme.ThemeValidation")
     initThemeValidation(result, storeThemeCategoryInterface, node)
 
 method init*(this: ThemeValidation) {.base.} =

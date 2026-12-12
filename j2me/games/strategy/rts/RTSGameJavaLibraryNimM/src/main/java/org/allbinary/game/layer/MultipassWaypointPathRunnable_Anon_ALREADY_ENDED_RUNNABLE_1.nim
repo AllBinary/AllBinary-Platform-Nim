@@ -33,7 +33,7 @@ proc initMultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1*(this: Mult
         initARunnable(this)
 
 proc newMultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1*(): MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 =
-    result = MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1()
+    result = jnewNamed(MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1(), "org.allbinary.game.layer.MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1")
     initMultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1(result)
 
 method run*(this: MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1) =

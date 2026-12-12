@@ -56,7 +56,7 @@ proc initVisitor*(this: Visitor) =
     this.initFieldsVisitor()
 
 proc newVisitor*(): Visitor =
-    result = Visitor()
+    result = jnewNamed(Visitor(), "org.allbinary.logic.util.visitor.Visitor")
     initVisitor(result)
 
 method visit*(this: Visitor, anyType: JObject): JObject {.discardable.} =

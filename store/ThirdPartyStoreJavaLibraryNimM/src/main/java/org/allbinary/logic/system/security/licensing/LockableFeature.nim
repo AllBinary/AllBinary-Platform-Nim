@@ -38,7 +38,7 @@ proc initLockableFeature*(this: LockableFeature, name: string) =
         this.name = name
 
 proc newLockableFeature*(name: string): LockableFeature =
-    result = LockableFeature()
+    result = jnewNamed(LockableFeature(), "org.allbinary.logic.system.security.licensing.LockableFeature")
     initLockableFeature(result, name)
 
 method getName*(this: LockableFeature): string {.base, discardable.} =

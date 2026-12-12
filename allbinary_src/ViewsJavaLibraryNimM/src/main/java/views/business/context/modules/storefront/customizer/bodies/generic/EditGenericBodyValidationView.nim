@@ -71,7 +71,7 @@ proc initEditGenericBodyValidationView*(this: EditGenericBodyValidationView, tra
         this.initFieldsEditGenericBodyValidationView()
 
 proc newEditGenericBodyValidationView*(transformInfoInterface: TransformInfoInterface): EditGenericBodyValidationView =
-    result = EditGenericBodyValidationView()
+    result = jnewNamed(EditGenericBodyValidationView(), "views.business.context.modules.storefront.customizer.bodies.generic.EditGenericBodyValidationView")
     initEditGenericBodyValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditGenericBodyValidationView): bool {.base, discardable.} =
@@ -104,7 +104,7 @@ method toValidationInfoNode*(this: EditGenericBodyValidationView, document: Docu
         return nil
 
 method getTransformInfoInterface*(this: EditGenericBodyValidationView): TransformInfoInterface {.discardable.} =
-        return procCall GenericBodyCustomizerView(this).getTransformInfoInterface()
+        return procCall(GenericBodyCustomizerView(this).getTransformInfoInterface())
 
 when declared(newEditGenericBodyValidationViewHook1):
     newEditGenericBodyValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): GenericBodyCustomizerView = newEditGenericBodyValidationView(transformInfoInterface)

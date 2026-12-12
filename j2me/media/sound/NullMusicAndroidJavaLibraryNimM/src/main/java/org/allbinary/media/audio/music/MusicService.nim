@@ -31,7 +31,7 @@ proc initMusicService*(this: MusicService) =
     initBaseMusicService(this)
 
 proc newMusicService*(): MusicService =
-    result = MusicService()
+    result = jnewNamed(MusicService(), "org.allbinary.media.audio.music.MusicService")
     initMusicService(result)
 
 when declared(newMusicServiceHook0):

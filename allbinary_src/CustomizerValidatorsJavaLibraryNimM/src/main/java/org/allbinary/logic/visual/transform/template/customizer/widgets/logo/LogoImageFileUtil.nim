@@ -55,7 +55,7 @@ proc initLogoImageFileUtil*(this: LogoImageFileUtil, imageAbPath: AbPath, imageF
         this.imageFileAbPath = imageAbPath
 
 proc newLogoImageFileUtil*(imageAbPath: AbPath, imageFile: string): LogoImageFileUtil =
-    result = LogoImageFileUtil()
+    result = jnewNamed(LogoImageFileUtil(), "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoImageFileUtil")
     initLogoImageFileUtil(result, imageAbPath, imageFile)
 
 method saveFiles*(this: LogoImageFileUtil, fileItem: FileItem) {.base.} =

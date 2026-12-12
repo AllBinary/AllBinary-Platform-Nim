@@ -57,7 +57,7 @@ proc initForwardData*(this: ForwardData) =
         discard
 
 proc newForwardData*(): ForwardData =
-    result = ForwardData()
+    result = jnewNamed(ForwardData(), "org.allbinary.business.forward.ForwardData")
     initForwardData(result)
 
 proc getInstance*(t: typedesc[ForwardData]): ForwardData {.discardable.} =

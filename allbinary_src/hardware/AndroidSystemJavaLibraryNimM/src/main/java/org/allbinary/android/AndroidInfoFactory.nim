@@ -56,7 +56,7 @@ proc initAndroidInfoFactory*(this: AndroidInfoFactory) =
     this.initFieldsAndroidInfoFactory()
 
 proc newAndroidInfoFactory*(): AndroidInfoFactory =
-    result = AndroidInfoFactory()
+    result = jnewNamed(AndroidInfoFactory(), "org.allbinary.android.AndroidInfoFactory")
     initAndroidInfoFactory(result)
 
 proc getInstance*(t: typedesc[AndroidInfoFactory]): AndroidInfoFactory {.discardable.} =

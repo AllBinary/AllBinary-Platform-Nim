@@ -103,7 +103,7 @@ proc initMotionGestureEvent*(this: MotionGestureEvent, source: JObject, id: int3
         this.setMotionGesture(motionGesture)
 
 proc newMotionGestureEvent*(source: JObject, id: int32, motionGesture: MotionGestureInput): MotionGestureEvent =
-    result = MotionGestureEvent()
+    result = jnewNamed(MotionGestureEvent(), "org.allbinary.input.motion.gesture.observer.MotionGestureEvent")
     initMotionGestureEvent(result, source, id, motionGesture)
 
 method getMotionGesture*(this: MotionGestureEvent): MotionGestureInput {.base, discardable.} =

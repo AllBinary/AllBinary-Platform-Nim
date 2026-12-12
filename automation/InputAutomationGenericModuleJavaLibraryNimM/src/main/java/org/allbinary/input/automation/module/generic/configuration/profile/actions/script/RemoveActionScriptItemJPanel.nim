@@ -66,7 +66,7 @@ proc initRemoveActionScriptItemJPanel*(this: RemoveActionScriptItemJPanel, gener
         this.profileActionScriptConditionInterface = profileActionScriptConditionInterface
 
 proc newRemoveActionScriptItemJPanel*(genericProfileActionJPanel: GenericProfileActionJPanel, profileActionScriptConditionInterface: ProfileActionScriptConditionInterface): RemoveActionScriptItemJPanel =
-    result = RemoveActionScriptItemJPanel()
+    result = jnewNamed(RemoveActionScriptItemJPanel(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.RemoveActionScriptItemJPanel")
     initRemoveActionScriptItemJPanel(result, genericProfileActionJPanel, profileActionScriptConditionInterface)
 
 method initComponents*(this: RemoveActionScriptItemJPanel) =

@@ -50,7 +50,7 @@ proc initGraphicsException*(this: GraphicsException, msg: string, obj: JObject, 
             discard
 
 proc newGraphicsException*(msg: string, obj: JObject, `method`: string): GraphicsException =
-    result = GraphicsException()
+    result = jnewNamed(GraphicsException(), "org.allbinary.graphics.j2me.GraphicsException")
     initGraphicsException(result, msg, obj, `method`)
 
 proc initGraphicsException*(this: GraphicsException, msg: string, className: string, `method`: string) =
@@ -63,7 +63,7 @@ proc initGraphicsException*(this: GraphicsException, msg: string, className: str
             discard
 
 proc newGraphicsException*(msg: string, className: string, `method`: string): GraphicsException =
-    result = GraphicsException()
+    result = jnewNamed(GraphicsException(), "org.allbinary.graphics.j2me.GraphicsException")
     initGraphicsException(result, msg, className, `method`)
 
 when declared(newGraphicsExceptionHook3):

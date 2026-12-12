@@ -55,7 +55,7 @@ proc initBaseGameInputMotionEventProcessor*(this: BaseGameInputMotionEventProces
         this.addListener()
 
 proc newBaseGameInputMotionEventProcessor*(): BaseGameInputMotionEventProcessor =
-    result = BaseGameInputMotionEventProcessor()
+    result = jnewNamed(BaseGameInputMotionEventProcessor(), "org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor")
     initBaseGameInputMotionEventProcessor(result)
 
 method process*(this: BaseGameInputMotionEventProcessor, motionEvent: MotionEvent) =

@@ -47,7 +47,7 @@ proc initRendererInitializedStupidTimerFactory*(this: RendererInitializedStupidT
     discard
 
 proc newRendererInitializedStupidTimerFactory*(): RendererInitializedStupidTimerFactory =
-    result = RendererInitializedStupidTimerFactory()
+    result = jnewNamed(RendererInitializedStupidTimerFactory(), "org.allbinary.time.RendererInitializedStupidTimerFactory")
     initRendererInitializedStupidTimerFactory(result)
 
 proc getInstance*(t: typedesc[RendererInitializedStupidTimerFactory]): StupidTimer {.discardable.} =

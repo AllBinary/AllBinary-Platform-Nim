@@ -40,7 +40,7 @@ proc initAllBinaryAndroidGameInitializationUtil*(this: AllBinaryAndroidGameIniti
     discard
 
 proc newAllBinaryAndroidGameInitializationUtil*(): AllBinaryAndroidGameInitializationUtil =
-    result = AllBinaryAndroidGameInitializationUtil()
+    result = jnewNamed(AllBinaryAndroidGameInitializationUtil(), "org.allbinary.AllBinaryAndroidGameInitializationUtil")
     initAllBinaryAndroidGameInitializationUtil(result)
 
 proc init*(t: typedesc[AllBinaryAndroidGameInitializationUtil]) =

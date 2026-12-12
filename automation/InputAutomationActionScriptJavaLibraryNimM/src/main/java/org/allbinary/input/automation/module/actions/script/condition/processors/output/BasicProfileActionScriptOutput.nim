@@ -49,14 +49,14 @@ proc initBasicProfileActionScriptOutput*(this: BasicProfileActionScriptOutput, l
         initBasicProfileActionScriptProcessor(this, label, node)
 
 proc newBasicProfileActionScriptOutput*(label: string, node: Node): BasicProfileActionScriptOutput =
-    result = BasicProfileActionScriptOutput()
+    result = jnewNamed(BasicProfileActionScriptOutput(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.BasicProfileActionScriptOutput")
     initBasicProfileActionScriptOutput(result, label, node)
 
 proc initBasicProfileActionScriptOutput*(this: BasicProfileActionScriptOutput, label: string) =
         initBasicProfileActionScriptProcessor(this, label)
 
 proc newBasicProfileActionScriptOutput*(label: string): BasicProfileActionScriptOutput =
-    result = BasicProfileActionScriptOutput()
+    result = jnewNamed(BasicProfileActionScriptOutput(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.BasicProfileActionScriptOutput")
     initBasicProfileActionScriptOutput(result, label)
 
 method toXmlNode*(this: BasicProfileActionScriptOutput, document: Document): Node {.discardable.} =

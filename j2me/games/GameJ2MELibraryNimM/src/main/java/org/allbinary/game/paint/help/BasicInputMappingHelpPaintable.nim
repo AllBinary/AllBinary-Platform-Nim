@@ -67,7 +67,7 @@ proc initBasicInputMappingHelpPaintable*(this: BasicInputMappingHelpPaintable, g
         this.update(this.NONE, this.NONE)
 
 proc newBasicInputMappingHelpPaintable*(gameInputMappingArray: JArray[GameInputMapping], basicColor: BasicColor): BasicInputMappingHelpPaintable =
-    result = BasicInputMappingHelpPaintable()
+    result = jnewNamed(BasicInputMappingHelpPaintable(), "org.allbinary.game.paint.help.BasicInputMappingHelpPaintable")
     initBasicInputMappingHelpPaintable(result, gameInputMappingArray, basicColor)
 
 method update*(this: BasicInputMappingHelpPaintable, selectedGameKey: GameKey, selectedInput: Input) {.base.} =
@@ -88,7 +88,7 @@ method update*(this: BasicInputMappingHelpPaintable, selectedGameKey: GameKey, s
                 list = gameKeyMapping.getInputMapping().getMappedInput(gameKey)
                 stringMaker.delete(0, stringMaker.length())
                 keyInfo[index] = stringMaker.append(gameInputMapping.getName()).append(EQUAL).append(this.get(list)).toString()
-        jSuperStatement(procCall HelpPaintable(this).setInputInfoP(keyInfo))
+        jSuperStatement(procCall(HelpPaintable(this).setInputInfoP(keyInfo)))
 
 method get*(this: BasicInputMappingHelpPaintable, keyList: BasicArrayList): string {.base, discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()

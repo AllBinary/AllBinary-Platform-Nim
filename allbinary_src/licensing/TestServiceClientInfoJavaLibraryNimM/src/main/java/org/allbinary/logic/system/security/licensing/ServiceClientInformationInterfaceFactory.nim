@@ -49,7 +49,7 @@ proc initServiceClientInformationInterfaceFactory*(this: ServiceClientInformatio
     discard
 
 proc newServiceClientInformationInterfaceFactory*(): ServiceClientInformationInterfaceFactory =
-    result = ServiceClientInformationInterfaceFactory()
+    result = jnewNamed(ServiceClientInformationInterfaceFactory(), "org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
     initServiceClientInformationInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[ServiceClientInformationInterfaceFactory]): AbeClientInformationInterface {.discardable.} =

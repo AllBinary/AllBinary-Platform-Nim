@@ -34,7 +34,7 @@ proc initShakeAnimationListenerFactory*(this: ShakeAnimationListenerFactory) =
     discard
 
 proc newShakeAnimationListenerFactory*(): ShakeAnimationListenerFactory =
-    result = ShakeAnimationListenerFactory()
+    result = jnewNamed(ShakeAnimationListenerFactory(), "org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory")
     initShakeAnimationListenerFactory(result)
 
 proc getInstance*(t: typedesc[ShakeAnimationListenerFactory]): ShakeAnimationListener {.discardable.} =

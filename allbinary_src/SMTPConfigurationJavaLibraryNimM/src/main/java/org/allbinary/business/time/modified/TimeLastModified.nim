@@ -36,14 +36,14 @@ proc initTimeLastModified*(this: TimeLastModified, time: string) =
         initTime(this, jParseLong(time))
 
 proc newTimeLastModified*(time: string): TimeLastModified =
-    result = TimeLastModified()
+    result = jnewNamed(TimeLastModified(), "org.allbinary.business.time.modified.TimeLastModified")
     initTimeLastModified(result, time)
 
 proc initTimeLastModified*(this: TimeLastModified, time: int64) =
         initTime(this, time)
 
 proc newTimeLastModified*(time: int64): TimeLastModified =
-    result = TimeLastModified()
+    result = jnewNamed(TimeLastModified(), "org.allbinary.business.time.modified.TimeLastModified")
     initTimeLastModified(result, time)
 
 when declared(newTimeLastModifiedHook1):

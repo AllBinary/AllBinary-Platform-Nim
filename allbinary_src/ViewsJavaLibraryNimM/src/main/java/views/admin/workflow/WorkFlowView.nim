@@ -61,7 +61,7 @@ proc initWorkFlowView*(this: WorkFlowView, transformInfoInterface: TransformInfo
         this.initFieldsWorkFlowView()
 
 proc newWorkFlowView*(transformInfoInterface: TransformInfoInterface): WorkFlowView =
-    result = WorkFlowView()
+    result = jnewNamed(WorkFlowView(), "views.admin.workflow.WorkFlowView")
     initWorkFlowView(result, transformInfoInterface)
 
 method toXmlNode*(this: WorkFlowView, document: Document): Node {.base, discardable.} =
@@ -79,7 +79,7 @@ method addDomNodeInterfaces*(this: WorkFlowView) {.base.} =
 method view*(this: WorkFlowView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

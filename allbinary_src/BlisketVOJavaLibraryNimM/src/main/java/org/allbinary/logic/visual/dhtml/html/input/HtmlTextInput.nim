@@ -38,7 +38,7 @@ proc initHtmlTextInput*(this: HtmlTextInput, before: string, name: string, value
         this.setMaxLength(60)
 
 proc newHtmlTextInput*(before: string, name: string, value: string, after: string): HtmlTextInput =
-    result = HtmlTextInput()
+    result = jnewNamed(HtmlTextInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlTextInput")
     initHtmlTextInput(result, before, name, value, after)
 
 when declared(newHtmlTextInputHook4):

@@ -70,7 +70,7 @@ proc initCreateGameRunnable*(this: CreateGameRunnable, demoGameMidlet: DemoGameM
         this.startGameMidletEvent = newDemoGameMidletEvent(this, DemoGameMidletStateFactory.getInstance().START_GAME)
 
 proc newCreateGameRunnable*(demoGameMidlet: DemoGameMidlet, hashtable: ABHashtable): CreateGameRunnable =
-    result = CreateGameRunnable()
+    result = jnewNamed(CreateGameRunnable(), "org.allbinary.game.midlet.CreateGameRunnable")
     initCreateGameRunnable(result, demoGameMidlet, hashtable)
 
 method run*(this: CreateGameRunnable) =

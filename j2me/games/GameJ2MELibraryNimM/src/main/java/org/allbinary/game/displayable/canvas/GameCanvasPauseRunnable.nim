@@ -54,7 +54,7 @@ proc initGameCanvasPauseRunnable*(this: GameCanvasPauseRunnable, allBinaryGameCa
         this.allBinaryGameCanvas = allBinaryGameCanvas
 
 proc newGameCanvasPauseRunnable*(allBinaryGameCanvas: AllBinaryGameCanvas): GameCanvasPauseRunnable =
-    result = GameCanvasPauseRunnable()
+    result = jnewNamed(GameCanvasPauseRunnable(), "org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable")
     initGameCanvasPauseRunnable(result, allBinaryGameCanvas)
 
 method run*(this: GameCanvasPauseRunnable) =

@@ -95,7 +95,7 @@ proc initCpu*(this: Cpu, filePath: string) =
         this.init(filePath)
 
 proc newCpu*(filePath: string): Cpu =
-    result = Cpu()
+    result = jnewNamed(Cpu(), "org.allbinary.logic.system.hardware.components.linux.Cpu")
     initCpu(result, filePath)
 
 proc initCpu*(this: Cpu) =
@@ -103,7 +103,7 @@ proc initCpu*(this: Cpu) =
         this.init(this.CPUFILE)
 
 proc newCpu*(): Cpu =
-    result = Cpu()
+    result = jnewNamed(Cpu(), "org.allbinary.logic.system.hardware.components.linux.Cpu")
     initCpu(result)
 
 method init*(this: Cpu, filePath: string) {.base.} =
@@ -159,28 +159,28 @@ method init*(this: Cpu, lineNumberReader: LineNumberReader, filePath: string) {.
                 lineNumberReader.close()
 
 method getProcessor*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.PROCESSOR))
+        return jCastString(this.cpuHashMap.get(CpuInfo.PROCESSOR))
 
 method getVendorId*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.VENDORID))
+        return jCastString(this.cpuHashMap.get(CpuInfo.VENDORID))
 
 method getCpuFamily*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.CPUFAMILY))
+        return jCastString(this.cpuHashMap.get(CpuInfo.CPUFAMILY))
 
 method getModel*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.MODEL))
+        return jCastString(this.cpuHashMap.get(CpuInfo.MODEL))
 
 method getModelName*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.MODELNAME))
+        return jCastString(this.cpuHashMap.get(CpuInfo.MODELNAME))
 
 method getStepping*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.STEPPING))
+        return jCastString(this.cpuHashMap.get(CpuInfo.STEPPING))
 
 method getCpuSpeed*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.CPUMHZ))
+        return jCastString(this.cpuHashMap.get(CpuInfo.CPUMHZ))
 
 method getCacheSize*(this: Cpu): string {.discardable.} =
-        return jstr(this.cpuHashMap.get(CpuInfo.CACHESIZE))
+        return jCastString(this.cpuHashMap.get(CpuInfo.CACHESIZE))
 
 method compareTo*(this: Cpu, cpuInterface: CpuInterface): bool {.discardable.} =
         return true

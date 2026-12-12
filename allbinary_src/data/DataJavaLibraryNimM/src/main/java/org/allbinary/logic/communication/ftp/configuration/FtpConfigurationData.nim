@@ -106,6 +106,6 @@ proc initFtpConfigurationData*(this: FtpConfigurationData) =
         discard
 
 proc newFtpConfigurationData*(): FtpConfigurationData =
-    result = FtpConfigurationData()
+    result = jnewNamed(FtpConfigurationData(), "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationData")
     initFtpConfigurationData(result)
 

@@ -85,7 +85,7 @@ proc initCustomTextBox*(this: CustomTextBox, cmdListener: CommandListener, label
         this.setTitle(label)
 
 proc newCustomTextBox*(cmdListener: CommandListener, label: string, text: string, maxSize: int32, constraints: int32, font: Font, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CustomTextBox =
-    result = CustomTextBox()
+    result = jnewNamed(CustomTextBox(), "org.allbinary.graphics.form.item.CustomTextBox")
     initCustomTextBox(result, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
 
 method submit*(this: CustomTextBox) {.base.} =
@@ -128,7 +128,7 @@ method paint*(this: CustomTextBox, graphics: Graphics) =
         if (not J2MEUtil.isJ2ME()):
             graphics.drawString(this.getTitle(), 8, 1, 0)
         this.paintXY(graphics, 8, graphics.getFont().getHeight() +% 2)
-        jSuperStatement(procCall GameCommandCanvas(this).paint(graphics))
+        jSuperStatement(procCall(GameCommandCanvas(this).paint(graphics)))
 
 method paintXY*(this: CustomTextBox, graphics: Graphics, x: int32, y: int32) {.base.} =
         this.textFieldItem.paintXY(graphics, x, y)

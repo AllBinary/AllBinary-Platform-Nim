@@ -63,7 +63,7 @@ proc initAbContext*(this: AbContext, propertiesHashMap: HashMap, pageContext: Pa
         this.pageContext = pageContext
 
 proc newAbContext*(propertiesHashMap: HashMap, pageContext: PageContext): AbContext =
-    result = AbContext()
+    result = jnewNamed(AbContext(), "org.allbinary.business.context.AbContext")
     initAbContext(result, propertiesHashMap, pageContext)
 
 method getWeblisketSession*(this: AbContext): WeblisketSessionInterface {.base, discardable.} =

@@ -46,7 +46,7 @@ proc initNoShakeAnimationListener*(this: NoShakeAnimationListener) =
     initShakeAnimationListener(this)
 
 proc newNoShakeAnimationListener*(): NoShakeAnimationListener =
-    result = NoShakeAnimationListener()
+    result = jnewNamed(NoShakeAnimationListener(), "org.allbinary.animation.transition.shake.NoShakeAnimationListener")
     initNoShakeAnimationListener(result)
 
 when defined(jStaticCheck):

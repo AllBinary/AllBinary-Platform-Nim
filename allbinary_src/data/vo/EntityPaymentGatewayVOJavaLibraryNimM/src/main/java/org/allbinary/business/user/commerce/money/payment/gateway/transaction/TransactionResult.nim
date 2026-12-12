@@ -102,7 +102,7 @@ proc initTransactionResult*(this: TransactionResult, jresult: string) =
             this.logUtil.putF(exceptionMessage, this, this.commonStrings.CONSTRUCTOR)
 
 proc newTransactionResult*(jresult: string): TransactionResult =
-    result = TransactionResult()
+    result = jnewNamed(TransactionResult(), "org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult")
     initTransactionResult(result, jresult)
 
 proc initTransactionResult*(this: TransactionResult, keyValuePairs: HashMap) =
@@ -112,7 +112,7 @@ proc initTransactionResult*(this: TransactionResult, keyValuePairs: HashMap) =
         this.jresult = "Needs to have the hashmap converted to string for other constructor"
 
 proc newTransactionResult*(keyValuePairs: HashMap): TransactionResult =
-    result = TransactionResult()
+    result = jnewNamed(TransactionResult(), "org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult")
     initTransactionResult(result, keyValuePairs)
 
 method toString*(this: TransactionResult): string {.discardable.} =
@@ -156,7 +156,7 @@ method getValues*(this: TransactionResult): BasicArrayList {.discardable.} =
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var key: string = jstr(keyVector.get(i))
+                var key: string = jCastString(keyVector.get(i))
                 if this.keyValuePairs.containsKey(key):
                     valueVector.add(this.keyValuePairs.get(key))
                     discard
@@ -166,65 +166,65 @@ method getValues*(this: TransactionResult): BasicArrayList {.discardable.} =
         return valueVector
 
 method getPnRef*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().PNREF.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().PNREF.toString()))
 
 method getRespMsg*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().RESPMSG.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().RESPMSG.toString()))
 
 method getResult*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().RESULT.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().RESULT.toString()))
 
 method getScore*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().SCORE.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().SCORE.toString()))
 
 method getStatus*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().STATUS.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().STATUS.toString()))
 
 method getFraudCode*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().FRAUDCODE.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().FRAUDCODE.toString()))
 
 method getFraudMsg*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().FRAUDMSG.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().FRAUDMSG.toString()))
 
 method getOrigResult*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().ORIGRESULT.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().ORIGRESULT.toString()))
 
 method getAvsAddr*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().AVSADDR.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().AVSADDR.toString()))
 
 method getAvsZip*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().AVSZIP.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().AVSZIP.toString()))
 
 method getErrCode*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().ERRCODE.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().ERRCODE.toString()))
 
 method getException1*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION1.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION1.toString()))
 
 method getException2*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION2.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION2.toString()))
 
 method getException3*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION3.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION3.toString()))
 
 method getException4*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION4.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION4.toString()))
 
 method getException5*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION5.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION5.toString()))
 
 method getException6*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION6.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION6.toString()))
 
 method getException7*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION7.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().EXCEPTION7.toString()))
 
 method getReason1*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON1.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON1.toString()))
 
 method getReason2*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON2.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON2.toString()))
 
 method getReason3*(this: TransactionResult): string {.discardable.} =
-        return jstr(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON3.toString()))
+        return jCastString(this.keyValuePairs.get(PaymentTransactionKeysFactory.getInstance().REASON3.toString()))
 

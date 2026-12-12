@@ -50,7 +50,7 @@ proc initNullThread*(this: NullThread) =
     discard
 
 proc newNullThread*(): NullThread =
-    result = NullThread()
+    result = jnewNamed(NullThread(), "org.allbinary.thread.NullThread")
     initNullThread(result)
 
 when defined(jStaticCheck):

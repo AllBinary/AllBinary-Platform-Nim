@@ -53,7 +53,7 @@ proc initProgressRunnable*(this: ProgressRunnable, midletActivity: Activity, pro
         this.progressCanvas = progressCanvas
 
 proc newProgressRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): ProgressRunnable =
-    result = ProgressRunnable()
+    result = jnewNamed(ProgressRunnable(), "org.allbinary.graphics.canvas.transition.progress.ProgressRunnable")
     initProgressRunnable(result, midletActivity, progressCanvas)
 
 method run*(this: ProgressRunnable) =

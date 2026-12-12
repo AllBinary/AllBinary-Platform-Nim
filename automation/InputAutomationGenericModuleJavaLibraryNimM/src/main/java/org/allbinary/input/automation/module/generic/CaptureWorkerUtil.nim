@@ -48,7 +48,7 @@ proc initCaptureWorkerUtil*(this: CaptureWorkerUtil) =
         discard
 
 proc newCaptureWorkerUtil*(): CaptureWorkerUtil =
-    result = CaptureWorkerUtil()
+    result = jnewNamed(CaptureWorkerUtil(), "org.allbinary.input.automation.module.generic.CaptureWorkerUtil")
     initCaptureWorkerUtil(result)
 
 proc processProfileActionConditions*(t: typedesc[CaptureWorkerUtil], vector: BasicArrayList, frame: int64) =

@@ -49,14 +49,14 @@ proc initUserDbInitInfo*(this: UserDbInitInfo) =
         initDbInitInfo(this, UserDbInitInfo.INITFILE, true)
 
 proc newUserDbInitInfo*(): UserDbInitInfo =
-    result = UserDbInitInfo()
+    result = jnewNamed(UserDbInitInfo(), "org.allbinary.business.init.db.UserDbInitInfo")
     initUserDbInitInfo(result)
 
 proc initUserDbInitInfo*(this: UserDbInitInfo, read: bool) =
         initDbInitInfo(this, UserDbInitInfo.INITFILE, read)
 
 proc newUserDbInitInfo*(read: bool): UserDbInitInfo =
-    result = UserDbInitInfo()
+    result = jnewNamed(UserDbInitInfo(), "org.allbinary.business.init.db.UserDbInitInfo")
     initUserDbInitInfo(result, read)
 
 when declared(newUserDbInitInfoHook0):

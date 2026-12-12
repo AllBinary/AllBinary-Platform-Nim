@@ -71,7 +71,7 @@ proc initOpenGLESGL11ExtImage*(this: OpenGLESGL11ExtImage, image: JQ_javax_micro
         this.rectangle = newJArrayFrom[int32]([0, this.getHeight(), this.getWidth(), -this.getHeight()])
 
 proc newOpenGLESGL11ExtImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL11ExtImage =
-    result = OpenGLESGL11ExtImage()
+    result = jnewNamed(OpenGLESGL11ExtImage(), "org.allbinary.image.opengles.OpenGLESGL11ExtImage")
     initOpenGLESGL11ExtImage(result, image, bitmapFactory, textureFactory)
 
 method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: DisplayChangeEvent) {.base.} =
@@ -85,7 +85,7 @@ method onDisplayChangeEvent*(this: OpenGLESGL11ExtImage, displayChangeEvent: Dis
 method set*(this: OpenGLESGL11ExtImage, gl: GL) =
         this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance().displayChangeEvent)
         let gl11: GL11 = GL11(JObject(gl))
-        if procCall OpenGLESImage(this).initTexture(gl11):
+        if procCall(OpenGLESImage(this).initTexture(gl11)):
             this.textureFactory.load(gl11, GL10.GL_TEXTURE_2D, 0, this, 0, true)
             gl11.glTexParameteriv(GL10.GL_TEXTURE_2D, GL11Ext.GL_TEXTURE_CROP_RECT_OES, this.rectangle, 0)
             gl11.glDisable(GL10.GL_TEXTURE_2D)

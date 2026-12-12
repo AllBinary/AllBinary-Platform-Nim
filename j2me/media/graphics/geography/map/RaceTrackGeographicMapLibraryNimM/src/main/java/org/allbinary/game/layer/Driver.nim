@@ -70,7 +70,7 @@ proc initDriver*(this: Driver, turnSpeed: int32, trackPathSelectionSkill: int32,
         this.aggression = aggression
 
 proc newDriver*(turnSpeed: int32, trackPathSelectionSkill: int32, aggression: Aggression): Driver =
-    result = Driver()
+    result = jnewNamed(Driver(), "org.allbinary.game.layer.Driver")
     initDriver(result, turnSpeed, trackPathSelectionSkill, aggression)
 
 method getTurnSpeed*(this: Driver): int32 {.base, discardable.} =

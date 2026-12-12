@@ -45,7 +45,7 @@ proc initTimeIntervalActionScriptConditionJPanel_Anon_initComponents_1*(this: Ti
         this.jouter = jouter
 
 proc newTimeIntervalActionScriptConditionJPanel_Anon_initComponents_1*(jouter: TimeIntervalActionScriptConditionJPanel): TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1 =
-    result = TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1()
+    result = jnewNamed(TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1(), "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1")
     initTimeIntervalActionScriptConditionJPanel_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1, evt: ActionEvent) =

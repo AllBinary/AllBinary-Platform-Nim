@@ -43,7 +43,7 @@ proc initSetAndRemoveProcessor*(this: SetAndRemoveProcessor, updateMeasurementPr
         this.updateMeasurementProcessor = updateMeasurementProcessor
 
 proc newSetAndRemoveProcessor*(updateMeasurementProcessor: PlayerGameNotificationHud): SetAndRemoveProcessor =
-    result = SetAndRemoveProcessor()
+    result = jnewNamed(SetAndRemoveProcessor(), "org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor")
     initSetAndRemoveProcessor(result, updateMeasurementProcessor)
 
 method process*(this: SetAndRemoveProcessor) =

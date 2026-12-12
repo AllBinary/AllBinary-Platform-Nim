@@ -62,7 +62,7 @@ proc initAdjustedCircleAnimation*(this: AdjustedCircleAnimation, width: int32, h
         this.initFieldsAdjustedCircleAnimation()
 
 proc newAdjustedCircleAnimation*(width: int32, height: int32, basicColor: BasicColor): AdjustedCircleAnimation =
-    result = AdjustedCircleAnimation()
+    result = jnewNamed(AdjustedCircleAnimation(), "org.allbinary.animation.vector.AdjustedCircleAnimation")
     initAdjustedCircleAnimation(result, width, height, basicColor)
 
 method initXY*(this: AdjustedCircleAnimation, xAdjustment: int32, yAdjustment: int32) {.base.} =

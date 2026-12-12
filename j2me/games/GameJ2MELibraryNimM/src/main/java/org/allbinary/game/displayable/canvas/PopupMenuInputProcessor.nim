@@ -77,7 +77,7 @@ proc initPopupMenuInputProcessor*(this: PopupMenuInputProcessor, gameKeyEventLis
         this.rectangle = rectangle
 
 proc newPopupMenuInputProcessor*(gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: MyCanvas, rectangle: Rectangle): PopupMenuInputProcessor =
-    result = PopupMenuInputProcessor()
+    result = jnewNamed(PopupMenuInputProcessor(), "org.allbinary.game.displayable.canvas.PopupMenuInputProcessor")
     initPopupMenuInputProcessor(result, gameKeyEventList, playerInputId, gameCanvas, rectangle)
 
 method init*(this: PopupMenuInputProcessor, rectangle: Rectangle) {.base.} =

@@ -38,7 +38,7 @@ proc initCustomTransformInfo*(this: CustomTransformInfo, outputTypeName: string,
         discard
 
 proc newCustomTransformInfo*(outputTypeName: string, inputOutputTypeName: string, inputOutputTypeFile: string, name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): CustomTransformInfo =
-    result = CustomTransformInfo()
+    result = jnewNamed(CustomTransformInfo(), "org.allbinary.logic.visual.transform.info.CustomTransformInfo")
     initCustomTransformInfo(result, outputTypeName, inputOutputTypeName, inputOutputTypeFile, name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
 
 when declared(newCustomTransformInfoHook8):

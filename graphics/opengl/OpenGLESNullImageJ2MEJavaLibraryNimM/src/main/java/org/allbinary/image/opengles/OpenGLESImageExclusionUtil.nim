@@ -58,7 +58,7 @@ proc initOpenGLESImageExclusionUtil*(this: OpenGLESImageExclusionUtil) =
     this.initFieldsOpenGLESImageExclusionUtil()
 
 proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil =
-    result = OpenGLESImageExclusionUtil()
+    result = jnewNamed(OpenGLESImageExclusionUtil(), "org.allbinary.image.opengles.OpenGLESImageExclusionUtil")
     initOpenGLESImageExclusionUtil(result)
 
 proc getInstance*(t: typedesc[OpenGLESImageExclusionUtil]): OpenGLESImageExclusionUtil {.discardable.} =

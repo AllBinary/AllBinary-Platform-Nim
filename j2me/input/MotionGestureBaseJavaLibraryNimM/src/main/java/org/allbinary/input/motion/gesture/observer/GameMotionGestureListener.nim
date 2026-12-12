@@ -85,7 +85,7 @@ proc initGameMotionGestureListener*(this: GameMotionGestureListener, signed: Com
         this.signed = signed
 
 proc newGameMotionGestureListener*(signed: CompleteMotionGestureListenerInterface): GameMotionGestureListener =
-    result = GameMotionGestureListener()
+    result = jnewNamed(GameMotionGestureListener(), "org.allbinary.input.motion.gesture.observer.GameMotionGestureListener")
     initGameMotionGestureListener(result, signed)
 
 method onEvent*(this: GameMotionGestureListener, eventObject: AllBinaryEventObject) =

@@ -50,7 +50,7 @@ proc initStoreThemeCategoriesView*(this: StoreThemeCategoriesView, categoryInter
         this.categoryInterface = categoryInterface
 
 proc newStoreThemeCategoriesView*(categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoriesView =
-    result = StoreThemeCategoriesView()
+    result = jnewNamed(StoreThemeCategoriesView(), "org.allbinary.business.category.store.theme.StoreThemeCategoriesView")
     initStoreThemeCategoriesView(result, categoryInterface)
 
 method toXmlNode*(this: StoreThemeCategoriesView, document: Document): Node {.discardable.} =

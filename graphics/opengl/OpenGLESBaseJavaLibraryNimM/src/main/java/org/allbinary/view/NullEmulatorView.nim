@@ -53,7 +53,7 @@ proc initNullEmulatorView*(this: NullEmulatorView) =
     discard
 
 proc newNullEmulatorView*(): NullEmulatorView =
-    result = NullEmulatorView()
+    result = jnewNamed(NullEmulatorView(), "org.allbinary.view.NullEmulatorView")
     initNullEmulatorView(result)
 
 method setMidlet*(this: NullEmulatorView, midlet: MIDlet) =

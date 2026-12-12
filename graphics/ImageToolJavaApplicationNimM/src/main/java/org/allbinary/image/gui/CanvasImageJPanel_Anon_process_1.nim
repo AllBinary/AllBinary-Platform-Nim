@@ -52,7 +52,7 @@ proc initCanvasImageJPanel_Anon_process_1*(this: CanvasImageJPanel_Anon_process_
         this.jouter = jouter
 
 proc newCanvasImageJPanel_Anon_process_1*(jouter: CanvasImageJPanel): CanvasImageJPanel_Anon_process_1 =
-    result = CanvasImageJPanel_Anon_process_1()
+    result = jnewNamed(CanvasImageJPanel_Anon_process_1(), "org.allbinary.image.gui.CanvasImageJPanel_Anon_process_1")
     initCanvasImageJPanel_Anon_process_1(result, jouter)
 
 method run*(this: CanvasImageJPanel_Anon_process_1) =

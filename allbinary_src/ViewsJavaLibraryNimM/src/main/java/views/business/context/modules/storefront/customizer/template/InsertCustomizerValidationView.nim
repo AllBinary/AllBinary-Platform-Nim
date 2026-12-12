@@ -102,10 +102,10 @@ proc initInsertCustomizerValidationView*(this: InsertCustomizerValidationView, t
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             this.logUtilOfInsertCustomizerValidationView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
         var requestHashMap: HashMap = newRequestParams(this.getPageContext()).toHashMap()
-        this.viewName = jstr(requestHashMap.get(TransformInfoData.getInstance().NAME))
+        this.viewName = jCastString(requestHashMap.get(TransformInfoData.getInstance().NAME))
 
 proc newInsertCustomizerValidationView*(transformInfoInterface: TransformInfoInterface): InsertCustomizerValidationView =
-    result = InsertCustomizerValidationView()
+    result = jnewNamed(InsertCustomizerValidationView(), "views.business.context.modules.storefront.customizer.template.InsertCustomizerValidationView")
     initInsertCustomizerValidationView(result, transformInfoInterface)
 
 method isValid*(this: InsertCustomizerValidationView): bool {.base, discardable.} =
@@ -203,7 +203,7 @@ method view*(this: InsertCustomizerValidationView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: InsertCustomizerValidationView): TransformInfoInterface {.discardable.} =
-        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
+        return procCall(HttpStoreComponentView(this).getTransformInfoInterface())
 
 when declared(newInsertCustomizerValidationViewHook1):
     newInsertCustomizerValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newInsertCustomizerValidationView(transformInfoInterface)

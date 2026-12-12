@@ -68,7 +68,7 @@ proc initDestroyEventCircularStaticPool*(this: DestroyEventCircularStaticPool) =
         discard
 
 proc newDestroyEventCircularStaticPool*(): DestroyEventCircularStaticPool =
-    result = DestroyEventCircularStaticPool()
+    result = jnewNamed(DestroyEventCircularStaticPool(), "org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool")
     initDestroyEventCircularStaticPool(result)
 
 method init*(this: DestroyEventCircularStaticPool, combatGameCanvas: AllBinaryGameCanvas) {.base.} =

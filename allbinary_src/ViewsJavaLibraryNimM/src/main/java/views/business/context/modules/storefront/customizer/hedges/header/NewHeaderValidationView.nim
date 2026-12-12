@@ -75,7 +75,7 @@ proc initNewHeaderValidationView*(this: NewHeaderValidationView, transformInfoIn
         this.heading = newHeadingValidation()
 
 proc newNewHeaderValidationView*(transformInfoInterface: TransformInfoInterface): NewHeaderValidationView =
-    result = NewHeaderValidationView()
+    result = jnewNamed(NewHeaderValidationView(), "views.business.context.modules.storefront.customizer.hedges.header.NewHeaderValidationView")
     initNewHeaderValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: NewHeaderValidationView): Document {.discardable.} =
@@ -109,7 +109,7 @@ method toValidationInfoNode*(this: NewHeaderValidationView, document: Document):
         return nil
 
 method getTransformInfoInterface*(this: NewHeaderValidationView): TransformInfoInterface {.discardable.} =
-        return procCall TopBarView(this).getTransformInfoInterface()
+        return procCall(TopBarView(this).getTransformInfoInterface())
 
 when declared(newNewHeaderValidationViewHook1):
     newNewHeaderValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TopBarView = newNewHeaderValidationView(transformInfoInterface)

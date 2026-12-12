@@ -56,7 +56,7 @@ proc initTimeLastModifiedView*(this: TimeLastModifiedView, timeLastModified: Tim
         this.setTimeLastModified(timeLastModified)
 
 proc newTimeLastModifiedView*(timeLastModified: TimeLastModified): TimeLastModifiedView =
-    result = TimeLastModifiedView()
+    result = jnewNamed(TimeLastModifiedView(), "org.allbinary.business.time.modified.TimeLastModifiedView")
     initTimeLastModifiedView(result, timeLastModified)
 
 proc initTimeLastModifiedView*(this: TimeLastModifiedView, node: Node) =
@@ -64,7 +64,7 @@ proc initTimeLastModifiedView*(this: TimeLastModifiedView, node: Node) =
         this.setTimeLastModified(newTimeLastModified(DomNodeHelper.getTextNodeValue(node)))
 
 proc newTimeLastModifiedView*(node: Node): TimeLastModifiedView =
-    result = TimeLastModifiedView()
+    result = jnewNamed(TimeLastModifiedView(), "org.allbinary.business.time.modified.TimeLastModifiedView")
     initTimeLastModifiedView(result, node)
 
 method toXmlNode*(this: TimeLastModifiedView, document: Document): Node {.discardable.} =

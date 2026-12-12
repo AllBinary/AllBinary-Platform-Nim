@@ -37,7 +37,7 @@ proc initInputAutomationGenericModuleBundleActivator*(this: InputAutomationGener
         discard
 
 proc newInputAutomationGenericModuleBundleActivator*(): InputAutomationGenericModuleBundleActivator =
-    result = InputAutomationGenericModuleBundleActivator()
+    result = jnewNamed(InputAutomationGenericModuleBundleActivator(), "bundle.input.automation.module.generic.InputAutomationGenericModuleBundleActivator")
     initInputAutomationGenericModuleBundleActivator(result)
 
 method init*(this: InputAutomationGenericModuleBundleActivator) =

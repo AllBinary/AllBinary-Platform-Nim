@@ -56,7 +56,7 @@ proc initStoreFrontStatisticsData*(this: StoreFrontStatisticsData) =
         discard
 
 proc newStoreFrontStatisticsData*(): StoreFrontStatisticsData =
-    result = StoreFrontStatisticsData()
+    result = jnewNamed(StoreFrontStatisticsData(), "org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsData")
     initStoreFrontStatisticsData(result)
 
 when defined(jStaticCheck):

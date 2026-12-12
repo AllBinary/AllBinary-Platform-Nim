@@ -43,7 +43,7 @@ proc initGameProcessor*(this: GameProcessor, gameCanvas: AllBinaryGameCanvas) =
         this.gameCanvas = gameCanvas
 
 proc newGameProcessor*(gameCanvas: AllBinaryGameCanvas): GameProcessor =
-    result = GameProcessor()
+    result = jnewNamed(GameProcessor(), "org.allbinary.game.displayable.canvas.GameProcessor")
     initGameProcessor(result, gameCanvas)
 
 method process*(this: GameProcessor) =

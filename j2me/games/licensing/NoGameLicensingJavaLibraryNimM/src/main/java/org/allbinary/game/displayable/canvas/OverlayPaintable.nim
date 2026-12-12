@@ -48,7 +48,7 @@ proc initOverlayPaintable*(this: OverlayPaintable) =
         discard
 
 proc newOverlayPaintable*(): OverlayPaintable =
-    result = OverlayPaintable()
+    result = jnewNamed(OverlayPaintable(), "org.allbinary.game.displayable.canvas.OverlayPaintable")
     initOverlayPaintable(result)
 
 method update*(this: OverlayPaintable) =

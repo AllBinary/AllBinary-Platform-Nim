@@ -59,7 +59,7 @@ proc initInputAutomationModuleOSGIServiceVisitor*(this: InputAutomationModuleOSG
         discard
 
 proc newInputAutomationModuleOSGIServiceVisitor*(): InputAutomationModuleOSGIServiceVisitor =
-    result = InputAutomationModuleOSGIServiceVisitor()
+    result = jnewNamed(InputAutomationModuleOSGIServiceVisitor(), "org.allbinary.input.automation.module.osgi.InputAutomationModuleOSGIServiceVisitor")
     initInputAutomationModuleOSGIServiceVisitor(result)
 
 method visit*(this: InputAutomationModuleOSGIServiceVisitor, anyType: JObject): JObject {.discardable.} =

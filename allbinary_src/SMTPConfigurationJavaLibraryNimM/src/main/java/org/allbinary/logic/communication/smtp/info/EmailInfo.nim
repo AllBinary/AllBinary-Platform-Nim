@@ -63,7 +63,7 @@ proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo) =
         this.init(basicEmailInfo, nil, nil)
 
 proc newEmailInfo*(basicEmailInfo: BasicEmailInfo): EmailInfo =
-    result = EmailInfo()
+    result = jnewNamed(EmailInfo(), "org.allbinary.logic.communication.smtp.info.EmailInfo")
     initEmailInfo(result, basicEmailInfo)
 
 proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string) =
@@ -74,7 +74,7 @@ proc initEmailInfo*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachm
         this.init(basicEmailInfo, nil, nil)
 
 proc newEmailInfo*(basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string): EmailInfo =
-    result = EmailInfo()
+    result = jnewNamed(EmailInfo(), "org.allbinary.logic.communication.smtp.info.EmailInfo")
     initEmailInfo(result, basicEmailInfo, htmlAttachment, contentBase)
 
 method init*(this: EmailInfo, basicEmailInfo: BasicEmailInfo, htmlAttachment: string, contentBase: string) {.base.} =

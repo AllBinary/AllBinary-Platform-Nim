@@ -43,7 +43,7 @@ proc initCapitalEvent*(this: CapitalEvent, anyType: JObject) =
         this.initFieldsCapitalEvent()
 
 proc newCapitalEvent*(anyType: JObject): CapitalEvent =
-    result = CapitalEvent()
+    result = jnewNamed(CapitalEvent(), "org.allbinary.game.layer.capital.event.CapitalEvent")
     initCapitalEvent(result, anyType)
 
 method toString*(this: CapitalEvent): string {.discardable.} =

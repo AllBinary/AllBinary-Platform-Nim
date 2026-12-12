@@ -57,7 +57,7 @@ proc initPlayerTypesFactory*(this: PlayerTypesFactory) =
     this.initFieldsPlayerTypesFactory()
 
 proc newPlayerTypesFactory*(): PlayerTypesFactory =
-    result = PlayerTypesFactory()
+    result = jnewNamed(PlayerTypesFactory(), "org.allbinary.game.PlayerTypesFactory")
     initPlayerTypesFactory(result)
 
 proc getInstance*(t: typedesc[PlayerTypesFactory]): PlayerTypesFactory {.discardable.} =

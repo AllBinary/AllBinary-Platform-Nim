@@ -41,7 +41,7 @@ proc initSubscriberUserFactory*(this: SubscriberUserFactory) =
         discard
 
 proc newSubscriberUserFactory*(): SubscriberUserFactory =
-    result = SubscriberUserFactory()
+    result = jnewNamed(SubscriberUserFactory(), "org.allbinary.business.user.modules.customer.subscriber.SubscriberUserFactory")
     initSubscriberUserFactory(result)
 
 method getInstance*(this: SubscriberUserFactory): UserInterface {.discardable.} =

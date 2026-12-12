@@ -69,7 +69,7 @@ proc initUpdateValidationStoreFrontView*(this: UpdateValidationStoreFrontView, t
         this.initFieldsUpdateValidationStoreFrontView()
 
 proc newUpdateValidationStoreFrontView*(transformInfoInterface: TransformInfoInterface): UpdateValidationStoreFrontView =
-    result = UpdateValidationStoreFrontView()
+    result = jnewNamed(UpdateValidationStoreFrontView(), "views.admin.storefront.UpdateValidationStoreFrontView")
     initUpdateValidationStoreFrontView(result, transformInfoInterface)
 
 method isValid*(this: UpdateValidationStoreFrontView): bool {.base, discardable.} =
@@ -107,7 +107,7 @@ method toValidationInfoNode*(this: UpdateValidationStoreFrontView, document: Doc
         return nil
 
 method getTransformInfoInterface*(this: UpdateValidationStoreFrontView): TransformInfoInterface {.discardable.} =
-        return procCall StoreFrontComponent(this).getTransformInfoInterface()
+        return procCall(StoreFrontComponent(this).getTransformInfoInterface())
 
 when declared(newUpdateValidationStoreFrontViewHook1):
     newUpdateValidationStoreFrontViewHook1 = proc (transformInfoInterface: TransformInfoInterface): StoreFrontComponent = newUpdateValidationStoreFrontView(transformInfoInterface)

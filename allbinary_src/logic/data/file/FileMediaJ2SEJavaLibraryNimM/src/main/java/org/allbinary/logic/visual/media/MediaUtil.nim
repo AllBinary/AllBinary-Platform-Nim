@@ -71,7 +71,7 @@ proc initMediaUtil*(this: MediaUtil) =
         discard
 
 proc newMediaUtil*(): MediaUtil =
-    result = MediaUtil()
+    result = jnewNamed(MediaUtil(), "org.allbinary.logic.visual.media.MediaUtil")
     initMediaUtil(result)
 
 method saveImageFile*(this: MediaUtil, originalImageFile: AbFile, newImageFileName: string, category: string, mediaData: MediaData, newWidth: int32, newHeight: int32) {.base.} =

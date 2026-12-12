@@ -84,7 +84,7 @@ proc initBufferedImagePoolSingleton*(this: BufferedImagePoolSingleton) =
         discard
 
 proc newBufferedImagePoolSingleton*(): BufferedImagePoolSingleton =
-    result = BufferedImagePoolSingleton()
+    result = jnewNamed(BufferedImagePoolSingleton(), "org.allbinary.media.image.cache.BufferedImagePoolSingleton")
     initBufferedImagePoolSingleton(result)
 
 proc getInstance*(t: typedesc[BufferedImagePoolSingleton]): PoolInterface {.discardable.} =

@@ -27,7 +27,7 @@ proc initShaderOpenGLProcessor*(this: ShaderOpenGLProcessor) =
         discard
 
 proc newShaderOpenGLProcessor*(): ShaderOpenGLProcessor =
-    result = ShaderOpenGLProcessor()
+    result = jnewNamed(ShaderOpenGLProcessor(), "org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor")
     initShaderOpenGLProcessor(result)
 
 method process0*(this: ShaderOpenGLProcessor, gl: GL10) {.base.} =

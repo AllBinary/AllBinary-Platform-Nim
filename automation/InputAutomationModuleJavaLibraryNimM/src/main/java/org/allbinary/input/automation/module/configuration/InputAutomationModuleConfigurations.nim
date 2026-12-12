@@ -91,7 +91,7 @@ proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigu
                     this.add(newInputAutomationModuleConfiguration(abeClientInformation, node))
 
 proc newInputAutomationModuleConfigurations*(abeClientInformation: AbeClientInformationInterface, file: JFile): InputAutomationModuleConfigurations =
-    result = InputAutomationModuleConfigurations()
+    result = jnewNamed(InputAutomationModuleConfigurations(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations")
     initInputAutomationModuleConfigurations(result, abeClientInformation, file)
 
 proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigurations, abeClientInformation: AbeClientInformationInterface, document: Document) =
@@ -107,7 +107,7 @@ proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigu
                 this.add(newInputAutomationModuleConfiguration(abeClientInformation, node))
 
 proc newInputAutomationModuleConfigurations*(abeClientInformation: AbeClientInformationInterface, document: Document): InputAutomationModuleConfigurations =
-    result = InputAutomationModuleConfigurations()
+    result = jnewNamed(InputAutomationModuleConfigurations(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations")
     initInputAutomationModuleConfigurations(result, abeClientInformation, document)
 
 proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigurations, inputAutomationModuleConfigurationList: List) =
@@ -123,7 +123,7 @@ proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigu
                 this.add(inputAutomationModuleConfiguration)
 
 proc newInputAutomationModuleConfigurations*(inputAutomationModuleConfigurationList: List): InputAutomationModuleConfigurations =
-    result = InputAutomationModuleConfigurations()
+    result = jnewNamed(InputAutomationModuleConfigurations(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations")
     initInputAutomationModuleConfigurations(result, inputAutomationModuleConfigurationList)
 
 proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigurations) =
@@ -131,7 +131,7 @@ proc initInputAutomationModuleConfigurations*(this: InputAutomationModuleConfigu
         this.setHashMap(newHashMap())
 
 proc newInputAutomationModuleConfigurations*(): InputAutomationModuleConfigurations =
-    result = InputAutomationModuleConfigurations()
+    result = jnewNamed(InputAutomationModuleConfigurations(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations")
     initInputAutomationModuleConfigurations(result)
 
 method add*(this: InputAutomationModuleConfigurations, inputAutomationModuleConfiguration: InputAutomationModuleConfiguration) {.base.} =

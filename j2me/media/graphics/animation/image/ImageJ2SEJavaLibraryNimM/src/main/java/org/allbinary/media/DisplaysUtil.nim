@@ -61,7 +61,7 @@ proc initDisplaysUtil*(this: DisplaysUtil) =
     discard
 
 proc newDisplaysUtil*(): DisplaysUtil =
-    result = DisplaysUtil()
+    result = jnewNamed(DisplaysUtil(), "org.allbinary.media.DisplaysUtil")
     initDisplaysUtil(result)
 
 proc getInstance*(t: typedesc[DisplaysUtil]): DisplaysUtil {.discardable.} =

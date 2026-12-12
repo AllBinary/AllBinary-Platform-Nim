@@ -40,18 +40,18 @@ proc initProductStoreAdminUser*(this: ProductStoreAdminUser) =
         initUser(this)
 
 proc newProductStoreAdminUser*(): ProductStoreAdminUser =
-    result = ProductStoreAdminUser()
+    result = jnewNamed(ProductStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.product.ProductStoreAdminUser")
     initProductStoreAdminUser(result)
 
 proc initProductStoreAdminUser*(this: ProductStoreAdminUser, userHashMap: HashMap) =
         initUser(this, userHashMap)
 
 proc newProductStoreAdminUser*(userHashMap: HashMap): ProductStoreAdminUser =
-    result = ProductStoreAdminUser()
+    result = jnewNamed(ProductStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.product.ProductStoreAdminUser")
     initProductStoreAdminUser(result, userHashMap)
 
 method validateSession*(this: ProductStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: ProductStoreAdminUser, weblisketSession: WeblisketSessionInterface) =

@@ -39,7 +39,7 @@ proc initUniformTextureOpenGLProcessor*(this: UniformTextureOpenGLProcessor, sha
         discard
 
 proc newUniformTextureOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformTextureOpenGLProcessor =
-    result = UniformTextureOpenGLProcessor()
+    result = jnewNamed(UniformTextureOpenGLProcessor(), "org.allbinary.graphics.opengles.shader.UniformTextureOpenGLProcessor")
     initUniformTextureOpenGLProcessor(result, shaderComposite, handleIndex)
 
 method process*(this: UniformTextureOpenGLProcessor, gl: GL10, unused: JObject, index: int32) =

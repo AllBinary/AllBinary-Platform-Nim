@@ -40,7 +40,7 @@ proc initCollidableWaypointBehavior*(this: CollidableWaypointBehavior, collidabl
         initCollidableRTSBehavior(this, collidable)
 
 proc newCollidableWaypointBehavior*(collidable: bool): CollidableWaypointBehavior =
-    result = CollidableWaypointBehavior()
+    result = jnewNamed(CollidableWaypointBehavior(), "org.allbinary.game.layer.waypoint.CollidableWaypointBehavior")
     initCollidableWaypointBehavior(result, collidable)
 
 method isCollision*(this: CollidableWaypointBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer): bool {.discardable.} =

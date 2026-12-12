@@ -55,7 +55,7 @@ proc initBouncyCastleProvider*(this: BouncyCastleProvider) =
         initProvider(this, BouncyCastleProvider.PROVIDER_NAME, 1.41, BouncyCastleProvider.info)
 
 proc newBouncyCastleProvider*(): BouncyCastleProvider =
-    result = BouncyCastleProvider()
+    result = jnewNamed(BouncyCastleProvider(), "org.bouncycastle.jce.provider.BouncyCastleProvider")
     initBouncyCastleProvider(result)
 
 method setParameter*(this: BouncyCastleProvider, parameterName: string, parameter: JObject) =

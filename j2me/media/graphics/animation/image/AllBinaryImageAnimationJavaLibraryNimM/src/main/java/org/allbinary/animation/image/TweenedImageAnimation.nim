@@ -79,7 +79,7 @@ proc initTweenedImageAnimation*(this: TweenedImageAnimation, image: JQ_javax_mic
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames)
 
 proc newTweenedImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, totalFrames: int32, animationBehavior: AnimationBehavior): TweenedImageAnimation =
-    result = TweenedImageAnimation()
+    result = jnewNamed(TweenedImageAnimation(), "org.allbinary.animation.image.TweenedImageAnimation")
     initTweenedImageAnimation(result, image, dx, dy, totalFrames, animationBehavior)
 
 method getAnimationSize*(this: TweenedImageAnimation): int32 {.discardable.} =

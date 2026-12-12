@@ -70,7 +70,7 @@ proc initCategoryHelperFactory*(this: CategoryHelperFactory) =
         discard
 
 proc newCategoryHelperFactory*(): CategoryHelperFactory =
-    result = CategoryHelperFactory()
+    result = jnewNamed(CategoryHelperFactory(), "admin.taghelpers.CategoryHelperFactory")
     initCategoryHelperFactory(result)
 
 method getInstance*(this: CategoryHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

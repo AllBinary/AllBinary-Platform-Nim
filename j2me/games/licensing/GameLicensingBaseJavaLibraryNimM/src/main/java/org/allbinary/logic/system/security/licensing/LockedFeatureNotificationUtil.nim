@@ -71,7 +71,7 @@ proc initLockedFeatureNotificationUtil*(this: LockedFeatureNotificationUtil) =
     this.initFieldsLockedFeatureNotificationUtil()
 
 proc newLockedFeatureNotificationUtil*(): LockedFeatureNotificationUtil =
-    result = LockedFeatureNotificationUtil()
+    result = jnewNamed(LockedFeatureNotificationUtil(), "org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil")
     initLockedFeatureNotificationUtil(result)
 
 proc getInstance*(t: typedesc[LockedFeatureNotificationUtil]): LockedFeatureNotificationUtil {.discardable.} =

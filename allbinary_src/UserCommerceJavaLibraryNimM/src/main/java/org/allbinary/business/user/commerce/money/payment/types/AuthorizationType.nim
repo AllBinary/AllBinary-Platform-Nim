@@ -38,7 +38,7 @@ proc initAuthorizationType*(this: AuthorizationType, name: string) =
         this.name = name
 
 proc newAuthorizationType*(name: string): AuthorizationType =
-    result = AuthorizationType()
+    result = jnewNamed(AuthorizationType(), "org.allbinary.business.user.commerce.money.payment.types.AuthorizationType")
     initAuthorizationType(result, name)
 
 method toString*(this: AuthorizationType): string {.discardable.} =

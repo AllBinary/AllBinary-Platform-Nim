@@ -90,7 +90,7 @@ proc initImageCache*(this: ImageCache) =
         discard
 
 proc newImageCache*(): ImageCache =
-    result = ImageCache()
+    result = jnewNamed(ImageCache(), "org.allbinary.image.ImageCache")
     initImageCache(result)
 
 method addListener*(this: ImageCache, renderer: JObject) {.base.} =
@@ -132,7 +132,7 @@ method getWithKey*(this: ImageCache, key: JObject): JQ_javax_microedition_lcdui_
         var image: JQ_javax_microedition_lcdui_ImageModule.Image = this.getImage(key)
         if (jSame(image, NullImage.NULL_IMAGEStatic)):
             let resourceUtil: ResourceUtil = ResourceUtil.getInstance()
-            let resourceInputStream: InputStream = resourceUtil.getResourceAsStream(jstr(key))
+            let resourceInputStream: InputStream = resourceUtil.getResourceAsStream(jCastString(key))
             if (jIsNil(resourceInputStream)):
                 raise newJException("RuntimeException", newStringMaker().append("Image resource is not available for key: ").append(StringUtil.getInstance().toString(key)).toString())
             try:

@@ -68,7 +68,7 @@ proc initCloudStreamUtil*(this: CloudStreamUtil) =
     this.initFieldsCloudStreamUtil()
 
 proc newCloudStreamUtil*(): CloudStreamUtil =
-    result = CloudStreamUtil()
+    result = jnewNamed(CloudStreamUtil(), "org.allbinary.logic.io.CloudStreamUtil")
     initCloudStreamUtil(result)
 
 proc getInstance*(t: typedesc[CloudStreamUtil]): CloudStreamUtil {.discardable.} =

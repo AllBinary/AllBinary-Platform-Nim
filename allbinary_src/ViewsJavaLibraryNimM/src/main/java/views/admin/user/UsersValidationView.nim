@@ -74,12 +74,12 @@ proc initUsersValidationView*(this: UsersValidationView, transformInfoInterface:
         initUsersView(this, transformInfoInterface)
         this.initFieldsUsersValidationView()
         var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
-        var role: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(UserRoleData.NAME.toString()))
+        var role: string = jCastString(httpTransformInfoInterface.getPropertiesHashMap().get(UserRoleData.NAME.toString()))
         var userRole: UserRole = UserRoleB.getRole(role)
         this.userVector = UserEntityFactory.getInstance().getUsersWithRole(userRole)
 
 proc newUsersValidationView*(transformInfoInterface: TransformInfoInterface): UsersValidationView =
-    result = UsersValidationView()
+    result = jnewNamed(UsersValidationView(), "views.admin.user.UsersValidationView")
     initUsersValidationView(result, transformInfoInterface)
 
 method isValid*(this: UsersValidationView): bool {.base, discardable.} =
@@ -110,7 +110,7 @@ method toValidationInfoNode*(this: UsersValidationView, document: Document): Nod
         return nil
 
 method getTransformInfoInterface*(this: UsersValidationView): TransformInfoInterface {.discardable.} =
-        return procCall UsersView(this).getTransformInfoInterface()
+        return procCall(UsersView(this).getTransformInfoInterface())
 
 when declared(newUsersValidationViewHook1):
     newUsersValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UsersView = newUsersValidationView(transformInfoInterface)

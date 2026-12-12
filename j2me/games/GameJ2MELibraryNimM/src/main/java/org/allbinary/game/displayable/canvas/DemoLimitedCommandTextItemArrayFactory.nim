@@ -56,7 +56,7 @@ proc initDemoLimitedCommandTextItemArrayFactory*(this: DemoLimitedCommandTextIte
     this.initFieldsDemoLimitedCommandTextItemArrayFactory()
 
 proc newDemoLimitedCommandTextItemArrayFactory*(): DemoLimitedCommandTextItemArrayFactory =
-    result = DemoLimitedCommandTextItemArrayFactory()
+    result = jnewNamed(DemoLimitedCommandTextItemArrayFactory(), "org.allbinary.game.displayable.canvas.DemoLimitedCommandTextItemArrayFactory")
     initDemoLimitedCommandTextItemArrayFactory(result)
 
 proc getInstance*(t: typedesc[DemoLimitedCommandTextItemArrayFactory]): DemoLimitedCommandTextItemArrayFactory {.discardable.} =

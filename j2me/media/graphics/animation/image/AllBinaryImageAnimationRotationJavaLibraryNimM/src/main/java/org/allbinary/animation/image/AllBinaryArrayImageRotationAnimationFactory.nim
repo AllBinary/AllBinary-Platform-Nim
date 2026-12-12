@@ -82,7 +82,7 @@ proc initAllBinaryArrayImageRotationAnimationFactory*(this: AllBinaryArrayImageR
         this.init()
 
 proc newAllBinaryArrayImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryArrayImageRotationAnimationFactory =
-    result = AllBinaryArrayImageRotationAnimationFactory()
+    result = jnewNamed(AllBinaryArrayImageRotationAnimationFactory(), "org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationFactory")
     initAllBinaryArrayImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory)
 
 method init*(this: AllBinaryArrayImageRotationAnimationFactory) {.base.} =

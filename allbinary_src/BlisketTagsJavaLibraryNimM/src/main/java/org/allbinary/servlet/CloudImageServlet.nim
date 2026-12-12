@@ -66,7 +66,7 @@ proc initCloudImageServlet*(this: CloudImageServlet) =
     this.initFieldsCloudImageServlet()
 
 proc newCloudImageServlet*(): CloudImageServlet =
-    result = CloudImageServlet()
+    result = jnewNamed(CloudImageServlet(), "org.allbinary.servlet.CloudImageServlet")
     initCloudImageServlet(result)
 
 method processRequest*(this: CloudImageServlet, request: HttpServletRequest, response: HttpServletResponse) =

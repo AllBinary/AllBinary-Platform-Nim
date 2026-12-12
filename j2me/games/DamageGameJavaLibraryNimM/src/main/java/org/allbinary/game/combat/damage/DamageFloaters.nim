@@ -48,7 +48,7 @@ proc initDamageFloaters*(this: DamageFloaters) =
     initPaintable(this)
 
 proc newDamageFloaters*(): DamageFloaters =
-    result = DamageFloaters()
+    result = jnewNamed(DamageFloaters(), "org.allbinary.game.combat.damage.DamageFloaters")
     initDamageFloaters(result)
 
 proc getInstance*(t: typedesc[DamageFloaters]): DamageFloaters {.discardable.} =

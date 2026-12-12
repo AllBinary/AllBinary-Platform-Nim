@@ -80,7 +80,7 @@ proc initLife*(this: Life, lives: int16, maxlives: int16) =
         this.startLives = lives
 
 proc newLife*(lives: int16, maxlives: int16): Life =
-    result = Life()
+    result = jnewNamed(Life(), "org.allbinary.game.ag.life.Life")
     initLife(result, lives, maxlives)
 
 method get*(this: Life): int16 {.discardable.} =

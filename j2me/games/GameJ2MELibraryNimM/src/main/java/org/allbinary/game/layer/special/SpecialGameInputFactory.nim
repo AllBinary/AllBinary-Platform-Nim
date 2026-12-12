@@ -46,7 +46,7 @@ proc initSpecialGameInputFactory*(this: SpecialGameInputFactory) =
     discard
 
 proc newSpecialGameInputFactory*(): SpecialGameInputFactory =
-    result = SpecialGameInputFactory()
+    result = jnewNamed(SpecialGameInputFactory(), "org.allbinary.game.layer.special.SpecialGameInputFactory")
     initSpecialGameInputFactory(result)
 
 when defined(jStaticCheck):

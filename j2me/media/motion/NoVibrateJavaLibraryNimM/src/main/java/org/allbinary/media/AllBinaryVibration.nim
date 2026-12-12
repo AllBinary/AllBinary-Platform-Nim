@@ -59,7 +59,7 @@ proc initAllBinaryVibration*(this: AllBinaryVibration) =
         discard
 
 proc newAllBinaryVibration*(): AllBinaryVibration =
-    result = AllBinaryVibration()
+    result = jnewNamed(AllBinaryVibration(), "org.allbinary.media.AllBinaryVibration")
     initAllBinaryVibration(result)
 
 proc getInstance*(t: typedesc[AllBinaryVibration]): AllBinaryVibrationME {.discardable.} =

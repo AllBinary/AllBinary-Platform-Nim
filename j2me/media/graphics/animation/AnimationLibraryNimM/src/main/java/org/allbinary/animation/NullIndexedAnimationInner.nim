@@ -37,7 +37,7 @@ proc initNullIndexedAnimationInner*(this: NullIndexedAnimationInner) =
         initNullIndexedAnimation(this, newIndexedAnimationBehavior(1, 250))
 
 proc newNullIndexedAnimationInner*(): NullIndexedAnimationInner =
-    result = NullIndexedAnimationInner()
+    result = jnewNamed(NullIndexedAnimationInner(), "org.allbinary.animation.NullIndexedAnimationInner")
     initNullIndexedAnimationInner(result)
 
 method paintXY*(this: NullIndexedAnimationInner, graphics: Graphics, x: int32, y: int32) =

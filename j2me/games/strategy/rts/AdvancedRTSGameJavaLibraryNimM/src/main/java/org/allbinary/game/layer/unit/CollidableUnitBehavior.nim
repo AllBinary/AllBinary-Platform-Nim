@@ -83,7 +83,7 @@ proc initCollidableUnitBehavior*(this: CollidableUnitBehavior, collidable: bool)
         this.initFieldsCollidableUnitBehavior()
 
 proc newCollidableUnitBehavior*(collidable: bool): CollidableUnitBehavior =
-    result = CollidableUnitBehavior()
+    result = jnewNamed(CollidableUnitBehavior(), "org.allbinary.game.layer.unit.CollidableUnitBehavior")
     initCollidableUnitBehavior(result, collidable)
 
 method collideNone*(this: CollidableUnitBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =

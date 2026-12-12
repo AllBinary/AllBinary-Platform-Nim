@@ -42,7 +42,7 @@ proc initSelectedRTSLayersPlayerGameInputProcessor*(this: SelectedRTSLayersPlaye
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
 
 proc newSelectedRTSLayersPlayerGameInputProcessor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectedRTSLayersPlayerGameInputProcessor =
-    result = SelectedRTSLayersPlayerGameInputProcessor()
+    result = jnewNamed(SelectedRTSLayersPlayerGameInputProcessor(), "org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor")
     initSelectedRTSLayersPlayerGameInputProcessor(result, selectedRTSLayersPlayerGameInput)
 
 when declared(newSelectedRTSLayersPlayerGameInputProcessorHook1):

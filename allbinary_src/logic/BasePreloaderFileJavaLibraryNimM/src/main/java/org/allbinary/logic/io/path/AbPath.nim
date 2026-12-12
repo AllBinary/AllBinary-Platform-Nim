@@ -112,7 +112,7 @@ proc initAbPath*(this: AbPath, aPath: string, name: string) =
                 this.nameP = name
 
 proc newAbPath*(aPath: string, name: string): AbPath =
-    result = AbPath()
+    result = jnewNamed(AbPath(), "org.allbinary.logic.io.path.AbPath")
     initAbPath(result, aPath, name)
 
 method init*(this: AbPath) {.base.} =

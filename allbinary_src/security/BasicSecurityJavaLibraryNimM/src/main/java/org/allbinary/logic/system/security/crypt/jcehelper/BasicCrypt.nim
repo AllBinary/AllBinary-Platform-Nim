@@ -61,7 +61,7 @@ proc initBasicCrypt*(this: BasicCrypt, keyAsString: string) =
         this.key = key
 
 proc newBasicCrypt*(keyAsString: string): BasicCrypt =
-    result = BasicCrypt()
+    result = jnewNamed(BasicCrypt(), "org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt")
     initBasicCrypt(result, keyAsString)
 
 method encrypt*(this: BasicCrypt, array: JArray[int8]): JArray[int8] {.discardable.} =

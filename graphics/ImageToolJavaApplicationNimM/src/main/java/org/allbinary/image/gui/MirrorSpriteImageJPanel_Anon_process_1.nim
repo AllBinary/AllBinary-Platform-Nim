@@ -58,7 +58,7 @@ proc initMirrorSpriteImageJPanel_Anon_process_1*(this: MirrorSpriteImageJPanel_A
         this.jouter = jouter
 
 proc newMirrorSpriteImageJPanel_Anon_process_1*(jouter: MirrorSpriteImageJPanel): MirrorSpriteImageJPanel_Anon_process_1 =
-    result = MirrorSpriteImageJPanel_Anon_process_1()
+    result = jnewNamed(MirrorSpriteImageJPanel_Anon_process_1(), "org.allbinary.image.gui.MirrorSpriteImageJPanel_Anon_process_1")
     initMirrorSpriteImageJPanel_Anon_process_1(result, jouter)
 
 method run*(this: MirrorSpriteImageJPanel_Anon_process_1) =

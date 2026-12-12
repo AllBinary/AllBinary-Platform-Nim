@@ -54,7 +54,7 @@ proc initFileDomDataModel*(this: FileDomDataModel, file: AbFile) =
         this.file = file
 
 proc newFileDomDataModel*(file: AbFile): FileDomDataModel =
-    result = FileDomDataModel()
+    result = jnewNamed(FileDomDataModel(), "org.allbinary.data.tree.dom.FileDomDataModel")
     initFileDomDataModel(result, file)
 
 method toXmlNode*(this: FileDomDataModel, document: Document): Node {.discardable.} =

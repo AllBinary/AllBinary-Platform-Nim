@@ -60,7 +60,7 @@ proc initCategoryHelper*(this: CategoryHelper, hashMap: HashMap, pageContext: Pa
         this.portion = newPortion(hashMap)
 
 proc newCategoryHelper*(hashMap: HashMap, pageContext: PageContext): CategoryHelper =
-    result = CategoryHelper()
+    result = jnewNamed(CategoryHelper(), "admin.taghelpers.CategoryHelper")
     initCategoryHelper(result, hashMap, pageContext)
 
 method drop*(this: CategoryHelper): string {.discardable.} =

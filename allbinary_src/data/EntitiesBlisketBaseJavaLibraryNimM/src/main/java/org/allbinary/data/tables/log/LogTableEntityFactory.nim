@@ -67,7 +67,7 @@ proc initLogTableEntityFactory*(this: LogTableEntityFactory) =
         discard
 
 proc newLogTableEntityFactory*(): LogTableEntityFactory =
-    result = LogTableEntityFactory()
+    result = jnewNamed(LogTableEntityFactory(), "org.allbinary.data.tables.log.LogTableEntityFactory")
     initLogTableEntityFactory(result)
 
 method getLogTableEntityInstance*(this: LogTableEntityFactory): LogTableEntity {.base, discardable.} =

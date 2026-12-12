@@ -47,7 +47,7 @@ proc initOpenGLVUtil*(this: OpenGLVUtil) =
     initOpenGLVUtilBase(this)
 
 proc newOpenGLVUtil*(): OpenGLVUtil =
-    result = OpenGLVUtil()
+    result = jnewNamed(OpenGLVUtil(), "org.allbinary.graphics.opengles.OpenGLVUtil")
     initOpenGLVUtil(result)
 
 proc getInstance*(t: typedesc[OpenGLVUtil]): OpenGLVUtil {.discardable.} =

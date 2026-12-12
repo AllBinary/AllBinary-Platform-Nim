@@ -94,7 +94,7 @@ proc initStoreFrontOrdersHistoryStatistics*(this: StoreFrontOrdersHistoryStatist
         this.numberOfOrdersLong = numberOfOrders
 
 proc newStoreFrontOrdersHistoryStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontOrdersHistoryStatistics =
-    result = StoreFrontOrdersHistoryStatistics()
+    result = jnewNamed(StoreFrontOrdersHistoryStatistics(), "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatistics")
     initStoreFrontOrdersHistoryStatistics(result, storeFrontInterface)
 
 method getNumberOfOrders*(this: StoreFrontOrdersHistoryStatistics): int64 {.discardable.} =

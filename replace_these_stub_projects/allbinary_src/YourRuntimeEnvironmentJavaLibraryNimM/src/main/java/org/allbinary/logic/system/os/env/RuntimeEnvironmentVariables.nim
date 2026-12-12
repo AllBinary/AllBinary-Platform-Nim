@@ -62,7 +62,7 @@ proc initRuntimeEnvironmentVariables*(this: RuntimeEnvironmentVariables) =
         discard
 
 proc newRuntimeEnvironmentVariables*(): RuntimeEnvironmentVariables =
-    result = RuntimeEnvironmentVariables()
+    result = jnewNamed(RuntimeEnvironmentVariables(), "org.allbinary.logic.system.os.env.RuntimeEnvironmentVariables")
     initRuntimeEnvironmentVariables(result)
 
 method getTest1*(this: RuntimeEnvironmentVariables): string {.base, discardable.} =

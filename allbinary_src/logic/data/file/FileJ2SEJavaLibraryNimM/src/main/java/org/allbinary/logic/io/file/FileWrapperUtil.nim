@@ -37,7 +37,7 @@ proc initFileWrapperUtil*(this: FileWrapperUtil) =
     discard
 
 proc newFileWrapperUtil*(): FileWrapperUtil =
-    result = FileWrapperUtil()
+    result = jnewNamed(FileWrapperUtil(), "org.allbinary.logic.io.file.FileWrapperUtil")
     initFileWrapperUtil(result)
 
 proc wrapFiles*(t: typedesc[FileWrapperUtil], files: JArray[JObject]): JArray[AbFile] {.discardable.} =

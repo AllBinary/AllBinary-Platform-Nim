@@ -40,7 +40,7 @@ proc initInit*(this: Init) =
     this.initFieldsInit()
 
 proc newInit*(): Init =
-    result = Init()
+    result = jnewNamed(Init(), "org.allbinary.init.Init")
     initInit(result)
 
 method init*(this: Init) =

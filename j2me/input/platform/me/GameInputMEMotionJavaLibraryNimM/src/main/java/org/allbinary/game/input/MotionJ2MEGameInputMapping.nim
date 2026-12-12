@@ -36,7 +36,7 @@ proc initMotionJ2MEGameInputMapping*(this: MotionJ2MEGameInputMapping) =
     initJ2MEGameInputMapping(this)
 
 proc newMotionJ2MEGameInputMapping*(): MotionJ2MEGameInputMapping =
-    result = MotionJ2MEGameInputMapping()
+    result = jnewNamed(MotionJ2MEGameInputMapping(), "org.allbinary.game.input.MotionJ2MEGameInputMapping")
     initMotionJ2MEGameInputMapping(result)
 
 method getDefault*(this: MotionJ2MEGameInputMapping): InputToGameKeyMapping {.discardable.} =

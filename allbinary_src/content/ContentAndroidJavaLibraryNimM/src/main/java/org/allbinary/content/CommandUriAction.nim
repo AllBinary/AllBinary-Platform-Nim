@@ -72,7 +72,7 @@ proc initCommandUriAction*(this: CommandUriAction) =
     this.initFieldsCommandUriAction()
 
 proc newCommandUriAction*(): CommandUriAction =
-    result = CommandUriAction()
+    result = jnewNamed(CommandUriAction(), "org.allbinary.content.CommandUriAction")
     initCommandUriAction(result)
 
 proc getInstance*(t: typedesc[CommandUriAction]): CommandUriAction {.discardable.} =
@@ -91,7 +91,7 @@ method process*(this: CommandUriAction, command: Command) {.base.} =
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e)
 
 method getIntent*(this: CommandUriAction, command: Command): Intent {.base, discardable.} =
-        var url: string = jstr(this.hashtable.get(command))
+        var url: string = jCastString(this.hashtable.get(command))
         var uri: Uri = Uri.parse(url)
         var intent: Intent = newIntent(Intent.ACTION_VIEW, uri)
         return intent

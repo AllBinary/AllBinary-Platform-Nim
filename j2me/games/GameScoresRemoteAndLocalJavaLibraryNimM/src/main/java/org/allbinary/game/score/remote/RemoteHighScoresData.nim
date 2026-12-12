@@ -61,7 +61,7 @@ proc initRemoteHighScoresData*(this: RemoteHighScoresData) =
     this.initFieldsRemoteHighScoresData()
 
 proc newRemoteHighScoresData*(): RemoteHighScoresData =
-    result = RemoteHighScoresData()
+    result = jnewNamed(RemoteHighScoresData(), "org.allbinary.game.score.remote.RemoteHighScoresData")
     initRemoteHighScoresData(result)
 
 proc getInstance*(t: typedesc[RemoteHighScoresData]): RemoteHighScoresData {.discardable.} =

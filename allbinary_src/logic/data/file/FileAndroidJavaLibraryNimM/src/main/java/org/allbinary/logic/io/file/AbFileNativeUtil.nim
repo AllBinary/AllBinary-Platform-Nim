@@ -34,7 +34,7 @@ proc initAbFileNativeUtil*(this: AbFileNativeUtil) =
     discard
 
 proc newAbFileNativeUtil*(): AbFileNativeUtil =
-    result = AbFileNativeUtil()
+    result = jnewNamed(AbFileNativeUtil(), "org.allbinary.logic.io.file.AbFileNativeUtil")
     initAbFileNativeUtil(result)
 
 proc get*(t: typedesc[AbFileNativeUtil], file: AbFile): JFile {.discardable.} =

@@ -67,7 +67,7 @@ proc initAcceptableResponseUtil*(this: AcceptableResponseUtil) =
     this.initFieldsAcceptableResponseUtil()
 
 proc newAcceptableResponseUtil*(): AcceptableResponseUtil =
-    result = AcceptableResponseUtil()
+    result = jnewNamed(AcceptableResponseUtil(), "org.allbinary.logic.communication.http.AcceptableResponseUtil")
     initAcceptableResponseUtil(result)
 
 proc getInstance*(t: typedesc[AcceptableResponseUtil]): AcceptableResponseUtil {.discardable.} =
@@ -81,10 +81,10 @@ jStaticBlock("AcceptableResponseUtil"):
 
 
 method get*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.} =
-        return jstr(this.candidateVector.get(index))
+        return jCastString(this.candidateVector.get(index))
 
 method getTagName*(this: AcceptableResponseUtil, index: int32): string {.base, discardable.} =
-        return jstr(this.tagNameVector.get(index))
+        return jCastString(this.tagNameVector.get(index))
 
 method size*(this: AcceptableResponseUtil): int32 {.base, discardable.} =
         return this.candidateVector.size()

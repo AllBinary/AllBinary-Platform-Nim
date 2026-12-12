@@ -66,7 +66,7 @@ proc initStoreFrontOrdersHistoryStatisticsData*(this: StoreFrontOrdersHistorySta
         discard
 
 proc newStoreFrontOrdersHistoryStatisticsData*(): StoreFrontOrdersHistoryStatisticsData =
-    result = StoreFrontOrdersHistoryStatisticsData()
+    result = jnewNamed(StoreFrontOrdersHistoryStatisticsData(), "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsData")
     initStoreFrontOrdersHistoryStatisticsData(result)
 
 when defined(jStaticCheck):

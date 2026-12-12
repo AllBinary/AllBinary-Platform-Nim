@@ -54,7 +54,7 @@ proc initUserTag*(this: UserTag) =
         this.setTagRequestHelperFactory(newUserHelperFactory())
 
 proc newUserTag*(): UserTag =
-    result = UserTag()
+    result = jnewNamed(UserTag(), "admin.tags.UserTag")
     initUserTag(result)
 
 method setRole*(this: UserTag, value: string) =
@@ -68,7 +68,7 @@ method setEnable*(this: UserTag, value: string) =
 method doStartTag*(this: UserTag): int32 {.discardable.} =
         try:
             if this.isEnabled():
-                return procCall TableTag(this).doStartTag()
+                return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let e = jToException(jcaught)

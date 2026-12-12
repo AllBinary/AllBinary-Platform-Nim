@@ -31,7 +31,7 @@ proc initABHashMap*(this: ABHashMap) =
     when declared(initHashMap): initHashMap(this)
 
 proc newABHashMap*(): ABHashMap =
-    result = ABHashMap()
+    result = jnewNamed(ABHashMap(), "org.allbinary.util.ABHashMap")
     initABHashMap(result)
 
 when declared(newABHashMapHook0):

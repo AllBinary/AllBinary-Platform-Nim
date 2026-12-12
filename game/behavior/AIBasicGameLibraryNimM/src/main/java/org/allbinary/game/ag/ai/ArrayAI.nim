@@ -50,7 +50,7 @@ proc initArrayAI*(this: ArrayAI, artificialIntelligenceInterface: JArray[Artific
         this.artificialIntelligenceInterfaceArray = artificialIntelligenceInterface
 
 proc newArrayAI*(artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArrayAI =
-    result = ArrayAI()
+    result = jnewNamed(ArrayAI(), "org.allbinary.game.ag.ai.ArrayAI")
     initArrayAI(result, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 
 method processAI*(this: ArrayAI, allBinaryLayerManager: AllBinaryLayerManager) =

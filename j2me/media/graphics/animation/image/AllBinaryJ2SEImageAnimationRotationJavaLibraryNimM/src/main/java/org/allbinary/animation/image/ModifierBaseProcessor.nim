@@ -53,7 +53,7 @@ proc initModifierBaseProcessor*(this: ModifierBaseProcessor) =
     discard
 
 proc newModifierBaseProcessor*(): ModifierBaseProcessor =
-    result = ModifierBaseProcessor()
+    result = jnewNamed(ModifierBaseProcessor(), "org.allbinary.animation.image.ModifierBaseProcessor")
     initModifierBaseProcessor(result)
 
 proc getInstance*(t: typedesc[ModifierBaseProcessor]): ModifierBaseProcessor {.discardable.} =

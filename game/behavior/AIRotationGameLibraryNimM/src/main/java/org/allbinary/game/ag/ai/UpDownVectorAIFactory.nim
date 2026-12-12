@@ -42,7 +42,7 @@ proc initUpDownVectorAIFactory*(this: UpDownVectorAIFactory) =
     discard
 
 proc newUpDownVectorAIFactory*(): UpDownVectorAIFactory =
-    result = UpDownVectorAIFactory()
+    result = jnewNamed(UpDownVectorAIFactory(), "org.allbinary.game.ag.ai.UpDownVectorAIFactory")
     initUpDownVectorAIFactory(result)
 
 method getInstance*(this: UpDownVectorAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

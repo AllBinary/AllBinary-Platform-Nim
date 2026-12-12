@@ -76,11 +76,11 @@ proc initMultiSelectPaintable*(this: MultiSelectPaintable) =
         discard
 
 proc newMultiSelectPaintable*(): MultiSelectPaintable =
-    result = MultiSelectPaintable()
+    result = jnewNamed(MultiSelectPaintable(), "org.allbinary.game.layer.MultiSelectPaintable")
     initMultiSelectPaintable(result)
 
 method updateMeasurement*(this: MultiSelectPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).updateMeasurement(graphics)))
         let font: Font = graphics.getFont()
         this.totalWidth = font.stringWidth(this.TOTAL)
         this.textLine2Y = (this.y +% font.getHeight())
@@ -102,7 +102,7 @@ method update*(this: MultiSelectPaintable, list: BasicArrayList) {.base.} =
             var index: int32 = this.rootNameList.size() -% 1
             while index >= 0:
                 defer: index = index -% 1
-                var rootName: string = jstr(this.rootNameList.get(index))
+                var rootName: string = jCastString(this.rootNameList.get(index))
                 stringBuffer.append(rootName)
                 if index != 0:
                     stringBuffer.append(COMMA_SEP)

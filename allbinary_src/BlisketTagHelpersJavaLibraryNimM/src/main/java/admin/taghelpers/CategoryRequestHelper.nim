@@ -134,7 +134,7 @@ proc initCategoryRequestHelper*(this: CategoryRequestHelper, hashMap: HashMap, p
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "CategoryRequestHelper()", e)
 
 proc newCategoryRequestHelper*(hashMap: HashMap, pageContext: PageContext): CategoryRequestHelper =
-    result = CategoryRequestHelper()
+    result = jnewNamed(CategoryRequestHelper(), "admin.taghelpers.CategoryRequestHelper")
     initCategoryRequestHelper(result, hashMap, pageContext)
 
 method getXmlData*(this: CategoryRequestHelper) {.base.} =
@@ -145,10 +145,10 @@ method getXmlData*(this: CategoryRequestHelper) {.base.} =
             let keyArray: JArray[JObject] = keys.toArray()
             let size: int32 = keyArray.length
             if size > 0:
-                var xmlRequest: string = jstr(keyArray[0])
+                var xmlRequest: string = jCastString(keyArray[0])
                 var index: int32 = 1
                 while index < size and (not jStartsWith(xmlRequest, CategoryRequestHelper.categoryRequest)):
-                    xmlRequest = jstr(keyArray[index])
+                    xmlRequest = jCastString(keyArray[index])
                     if jStartsWith(xmlRequest, CategoryRequestHelper.categoryRequest):
                         break
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):

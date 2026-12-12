@@ -42,7 +42,7 @@ proc initSpecialGameInputProcessor*(this: SpecialGameInputProcessor, collidableD
         this.collidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer
 
 proc newSpecialGameInputProcessor*(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer): SpecialGameInputProcessor =
-    result = SpecialGameInputProcessor()
+    result = jnewNamed(SpecialGameInputProcessor(), "org.allbinary.game.layer.special.SpecialGameInputProcessor")
     initSpecialGameInputProcessor(result, collidableDestroyableDamageableLayer)
 
 when declared(newSpecialGameInputProcessorHook1):

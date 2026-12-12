@@ -43,7 +43,7 @@ proc initRunnableCanvasRefreshHelper*(this: RunnableCanvasRefreshHelper, runnabl
         this.runnableCanvas = runnableCanvas
 
 proc newRunnableCanvasRefreshHelper*(runnableCanvas: MyCanvas): RunnableCanvasRefreshHelper =
-    result = RunnableCanvasRefreshHelper()
+    result = jnewNamed(RunnableCanvasRefreshHelper(), "org.allbinary.canvas.RunnableCanvasRefreshHelper")
     initRunnableCanvasRefreshHelper(result, runnableCanvas)
 
 method process*(this: RunnableCanvasRefreshHelper) =

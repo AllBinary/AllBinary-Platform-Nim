@@ -72,7 +72,7 @@ proc initAdvancedRTSProperties*(this: AdvancedRTSProperties, shakeListener: Shak
         this.waypointBehaviorBase = waypointBehaviorBase
 
 proc newAdvancedRTSProperties*(shakeListener: ShakeAnimationListener, vibration: AllBinaryVibrationME, duration: int32, waypointBehaviorBase: TickableInterface): AdvancedRTSProperties =
-    result = AdvancedRTSProperties()
+    result = jnewNamed(AdvancedRTSProperties(), "org.allbinary.game.layer.AdvancedRTSProperties")
     initAdvancedRTSProperties(result, shakeListener, vibration, duration, waypointBehaviorBase)
 
 when defined(jStaticCheck):

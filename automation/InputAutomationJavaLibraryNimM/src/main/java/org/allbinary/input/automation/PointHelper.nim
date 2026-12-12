@@ -53,7 +53,7 @@ proc initPointHelper*(this: PointHelper) =
         discard
 
 proc newPointHelper*(): PointHelper =
-    result = PointHelper()
+    result = jnewNamed(PointHelper(), "org.allbinary.input.automation.PointHelper")
     initPointHelper(result)
 
 proc getCenterPoint*(t: typedesc[PointHelper], rectangle: Rectangle): Point {.discardable.} =

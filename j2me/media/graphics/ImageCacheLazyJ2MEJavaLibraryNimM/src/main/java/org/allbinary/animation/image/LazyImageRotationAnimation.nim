@@ -146,7 +146,7 @@ proc initLazyImageRotationAnimation*(this: LazyImageRotationAnimation, layoutInd
         this.animation = newActualRotationAnimation(this, this, animationBehavior)
 
 proc newLazyImageRotationAnimation*(layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior): LazyImageRotationAnimation =
-    result = LazyImageRotationAnimation()
+    result = jnewNamed(LazyImageRotationAnimation(), "org.allbinary.animation.image.LazyImageRotationAnimation")
     initLazyImageRotationAnimation(result, layoutIndex, instanceId, scaleProperties, animationInterfaceFactoryInterface, animationBehavior)
 
 method setRealAnimation*(this: LazyImageRotationAnimation) {.base.} =
@@ -278,7 +278,7 @@ method paintThreedXYZ*(this: LazyImageRotationAnimation, graphics: Graphics, x: 
 method toString*(this: LazyImageRotationAnimation): string {.discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
         let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.animationInterfaceFactoryInterface.getImage()
-        return newStringMaker().append(procCall RotationAnimation(this).toString()).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(int32(image.getWidth())).append(commonSeps.SPACE).appendint(image.getHeight()).toString()
+        return newStringMaker().append(procCall(RotationAnimation(this).toString())).append(commonSeps.SPACE).append(image.getName()).append(commonSeps.SPACE).appendint(int32(image.getWidth())).append(commonSeps.SPACE).appendint(image.getHeight()).toString()
 
 when declared(newLazyImageRotationAnimationHook5):
     newLazyImageRotationAnimationHook5 = proc (layoutIndex: int32, instanceId: int32, scaleProperties: ScaleProperties, animationInterfaceFactoryInterface: BaseImageAnimationFactory, animationBehavior: AnimationBehavior): RotationAnimation = newLazyImageRotationAnimation(layoutIndex, instanceId, scaleProperties, animationInterfaceFactoryInterface, animationBehavior)

@@ -75,7 +75,7 @@ proc initNewMetaValidationView*(this: NewMetaValidationView, transformInfoInterf
         this.initFieldsNewMetaValidationView()
 
 proc newNewMetaValidationView*(transformInfoInterface: TransformInfoInterface): NewMetaValidationView =
-    result = NewMetaValidationView()
+    result = jnewNamed(NewMetaValidationView(), "views.business.context.modules.storefront.customizer.includes.meta.NewMetaValidationView")
     initNewMetaValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: NewMetaValidationView): Document {.discardable.} =
@@ -112,7 +112,7 @@ method view*(this: NewMetaValidationView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: NewMetaValidationView): TransformInfoInterface {.discardable.} =
-        return procCall MetaView(this).getTransformInfoInterface()
+        return procCall(MetaView(this).getTransformInfoInterface())
 
 when declared(newNewMetaValidationViewHook1):
     newNewMetaValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): MetaView = newNewMetaValidationView(transformInfoInterface)

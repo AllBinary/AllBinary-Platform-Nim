@@ -61,7 +61,7 @@ proc initTerrainEventCircularStaticPool*(this: TerrainEventCircularStaticPool) =
     this.initFieldsTerrainEventCircularStaticPool()
 
 proc newTerrainEventCircularStaticPool*(): TerrainEventCircularStaticPool =
-    result = TerrainEventCircularStaticPool()
+    result = jnewNamed(TerrainEventCircularStaticPool(), "org.allbinary.game.terrain.TerrainEventCircularStaticPool")
     initTerrainEventCircularStaticPool(result)
 
 proc getInstance*(t: typedesc[TerrainEventCircularStaticPool]): TerrainEventCircularStaticPool {.discardable.} =

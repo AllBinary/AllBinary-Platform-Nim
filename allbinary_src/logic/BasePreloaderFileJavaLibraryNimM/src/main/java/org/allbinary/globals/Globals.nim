@@ -75,7 +75,7 @@ proc initGlobals*(this: Globals) =
         discard
 
 proc newGlobals*(): Globals =
-    result = Globals()
+    result = jnewNamed(Globals(), "org.allbinary.globals.Globals")
     initGlobals(result)
 
 method init*(this: Globals, classLoader: ClassLoader, pathString: string) {.base.} =

@@ -58,7 +58,7 @@ proc initSingleKeyPressGameKeyFromMotionGestureEventListener*(this: SingleKeyPre
     this.initFieldsSingleKeyPressGameKeyFromMotionGestureEventListener()
 
 proc newSingleKeyPressGameKeyFromMotionGestureEventListener*(): SingleKeyPressGameKeyFromMotionGestureEventListener =
-    result = SingleKeyPressGameKeyFromMotionGestureEventListener()
+    result = jnewNamed(SingleKeyPressGameKeyFromMotionGestureEventListener(), "org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener")
     initSingleKeyPressGameKeyFromMotionGestureEventListener(result)
 
 method onEvent*(this: SingleKeyPressGameKeyFromMotionGestureEventListener, eventObject: AllBinaryEventObject) =

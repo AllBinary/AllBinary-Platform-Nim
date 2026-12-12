@@ -81,7 +81,7 @@ proc initGenericProfileAction*(this: GenericProfileAction, genericProfileActionJ
         this.setGenericProfileActionScript(newGenericProfileActionScript(this.genericProfileActionJPanel, node))
 
 proc newGenericProfileAction*(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): GenericProfileAction =
-    result = GenericProfileAction()
+    result = jnewNamed(GenericProfileAction(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction")
     initGenericProfileAction(result, genericProfileActionJPanel, node)
 
 proc initGenericProfileAction*(this: GenericProfileAction, name: string) =
@@ -90,7 +90,7 @@ proc initGenericProfileAction*(this: GenericProfileAction, name: string) =
         this.setGenericProfileActionScript(newGenericProfileActionScript(this.genericProfileActionJPanel))
 
 proc newGenericProfileAction*(name: string): GenericProfileAction =
-    result = GenericProfileAction()
+    result = jnewNamed(GenericProfileAction(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction")
     initGenericProfileAction(result, name)
 
 method getName*(this: GenericProfileAction): string {.base, discardable.} =

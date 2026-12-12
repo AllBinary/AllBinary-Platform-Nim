@@ -68,7 +68,7 @@ proc initInitDb*(this: InitDb) =
         discard
 
 proc newInitDb*(): InitDb =
-    result = InitDb()
+    result = jnewNamed(InitDb(), "org.allbinary.business.installer.InitDb")
     initInitDb(result)
 
 proc initInitDb*(this: InitDb, dbConnectionInfo: DbConnectionInfo) =
@@ -76,7 +76,7 @@ proc initInitDb*(this: InitDb, dbConnectionInfo: DbConnectionInfo) =
         discard
 
 proc newInitDb*(dbConnectionInfo: DbConnectionInfo): InitDb =
-    result = InitDb()
+    result = jnewNamed(InitDb(), "org.allbinary.business.installer.InitDb")
     initInitDb(result, dbConnectionInfo)
 
 method setHelper*(this: InitDb, anyType: JObject) {.base.} =
@@ -89,7 +89,7 @@ method getHostName*(this: InitDb): string {.base, discardable.} =
         try:
             var dynamicClass: string = jClassName(this.anyType)
             var `method`: Method = dynamicClass.getMethod(this.METHOD_CALL_GET_HOST_NAME, nil)
-            var jresult: string = jstr(`method`.invoke(this.anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(this.anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)

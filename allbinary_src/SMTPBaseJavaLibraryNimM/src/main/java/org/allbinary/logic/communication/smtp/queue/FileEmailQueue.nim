@@ -39,6 +39,6 @@ proc initFileEmailQueue*(this: FileEmailQueue) =
         discard
 
 proc newFileEmailQueue*(): FileEmailQueue =
-    result = FileEmailQueue()
+    result = jnewNamed(FileEmailQueue(), "org.allbinary.logic.communication.smtp.queue.FileEmailQueue")
     initFileEmailQueue(result)
 

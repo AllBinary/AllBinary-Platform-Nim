@@ -49,7 +49,7 @@ proc initNullRTSFormInputFactory*(this: NullRTSFormInputFactory) =
     discard
 
 proc newNullRTSFormInputFactory*(): NullRTSFormInputFactory =
-    result = NullRTSFormInputFactory()
+    result = jnewNamed(NullRTSFormInputFactory(), "org.allbinary.game.input.form.NullRTSFormInputFactory")
     initNullRTSFormInputFactory(result)
 
 proc getInstance*(t: typedesc[NullRTSFormInputFactory]): RTSFormInput {.discardable.} =

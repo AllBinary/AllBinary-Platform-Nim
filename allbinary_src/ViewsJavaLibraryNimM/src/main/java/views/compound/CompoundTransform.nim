@@ -67,7 +67,7 @@ proc initCompoundTransform*(this: CompoundTransform, transformInfoInterface: Tra
         this.setInputStream(templateInputStream)
 
 proc newCompoundTransform*(transformInfoInterface: TransformInfoInterface): CompoundTransform =
-    result = CompoundTransform()
+    result = jnewNamed(CompoundTransform(), "views.compound.CompoundTransform")
     initCompoundTransform(result, transformInfoInterface)
 
 when declared(newCompoundTransformHook1):

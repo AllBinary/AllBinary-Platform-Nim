@@ -62,7 +62,7 @@ proc initDiagonalUpLeftTouchInputToGameKeyEventAction*(this: DiagonalUpLeftTouch
         initGameKeyCompleteMotionGestureInputEvent(this, "Diagonal Up Left Action", TouchMotionGestureFactory.getInstance().DIAGONAL_UP_LEFT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newDiagonalUpLeftTouchInputToGameKeyEventAction*(): DiagonalUpLeftTouchInputToGameKeyEventAction =
-    result = DiagonalUpLeftTouchInputToGameKeyEventAction()
+    result = jnewNamed(DiagonalUpLeftTouchInputToGameKeyEventAction(), "org.allbinary.input.motion.touch.action.DiagonalUpLeftTouchInputToGameKeyEventAction")
     initDiagonalUpLeftTouchInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

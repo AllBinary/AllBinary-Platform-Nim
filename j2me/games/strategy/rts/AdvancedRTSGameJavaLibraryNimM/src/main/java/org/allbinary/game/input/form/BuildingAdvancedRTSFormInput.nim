@@ -88,11 +88,11 @@ proc initBuildingAdvancedRTSFormInput*(this: BuildingAdvancedRTSFormInput, group
         this.atLeastOneHouseGameNotificationEvent = newGameNotificationEvent(this, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
 
 proc newBuildingAdvancedRTSFormInput*(groupInterface: JArray[Group], isUnitProducer: bool): BuildingAdvancedRTSFormInput =
-    result = BuildingAdvancedRTSFormInput()
+    result = jnewNamed(BuildingAdvancedRTSFormInput(), "org.allbinary.game.input.form.BuildingAdvancedRTSFormInput")
     initBuildingAdvancedRTSFormInput(result, groupInterface, isUnitProducer)
 
 method setAllBinaryGameLayerManager*(this: BuildingAdvancedRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall BuildingRTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(BuildingRTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         this.atLeastOneHouseGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
@@ -112,14 +112,14 @@ method isBuildAttemptValid*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerIn
             if (not rtsPlayerLayerInterface.implmentsArtificialIntelligenceCompositeInterface()):
                 GameNotificationEventHandler.getInstance().fireEvent(this.atLeastOneHouseGameNotificationEvent)
             return false
-        return procCall BuildingRTSFormInput(this).isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
+        return procCall(BuildingRTSFormInput(this).isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface))
 
 method add*(this: BuildingAdvancedRTSFormInput, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, layerInterface: RTSLayer) =
         this.BUILD_BUILDING_RTS_LAYER_EVENT.setRtsLayer(layerInterface)
         BuildingEventHandler.getInstance().fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT)
         if (AdvancedRTSPlayerLayerInterface(JObject(rtsPlayerLayerInterface))).isLocalPlayer():
             LocalPlayerBuildingEventHandler.getInstance().fireEvent(this.BUILD_BUILDING_RTS_LAYER_EVENT)
-        jSuperStatement(procCall BuildingRTSFormInput(this).add(rtsPlayerLayerInterface, layerManager, layerInterface))
+        jSuperStatement(procCall(BuildingRTSFormInput(this).add(rtsPlayerLayerInterface, layerManager, layerInterface)))
 
 when declared(newBuildingAdvancedRTSFormInputHook2):
     newBuildingAdvancedRTSFormInputHook2 = proc (groupInterface: JArray[Group], isUnitProducer: bool): BuildingRTSFormInput = newBuildingAdvancedRTSFormInput(groupInterface, isUnitProducer)

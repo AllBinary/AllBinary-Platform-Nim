@@ -92,7 +92,7 @@ proc initAddValidationStoreFrontView*(this: AddValidationStoreFrontView, transfo
             this.newStoreFrontInterface.setName(this.getWeblisketSession().getStoreName())
 
 proc newAddValidationStoreFrontView*(transformInfoInterface: TransformInfoInterface): AddValidationStoreFrontView =
-    result = AddValidationStoreFrontView()
+    result = jnewNamed(AddValidationStoreFrontView(), "views.admin.storefront.AddValidationStoreFrontView")
     initAddValidationStoreFrontView(result, transformInfoInterface)
 
 method isValid*(this: AddValidationStoreFrontView): bool {.base, discardable.} =
@@ -144,7 +144,7 @@ method view*(this: AddValidationStoreFrontView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: AddValidationStoreFrontView): TransformInfoInterface {.discardable.} =
-        return procCall HttpContextView(this).getTransformInfoInterface()
+        return procCall(HttpContextView(this).getTransformInfoInterface())
 
 when declared(newAddValidationStoreFrontViewHook1):
     newAddValidationStoreFrontViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpContextView = newAddValidationStoreFrontView(transformInfoInterface)

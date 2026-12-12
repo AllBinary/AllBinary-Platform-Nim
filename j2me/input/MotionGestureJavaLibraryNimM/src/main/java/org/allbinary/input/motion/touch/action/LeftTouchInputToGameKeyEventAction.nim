@@ -62,7 +62,7 @@ proc initLeftTouchInputToGameKeyEventAction*(this: LeftTouchInputToGameKeyEventA
         initGameKeyCompleteMotionGestureInputEvent(this, "Left Action", TouchMotionGestureFactory.getInstance().LEFT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newLeftTouchInputToGameKeyEventAction*(): LeftTouchInputToGameKeyEventAction =
-    result = LeftTouchInputToGameKeyEventAction()
+    result = jnewNamed(LeftTouchInputToGameKeyEventAction(), "org.allbinary.input.motion.touch.action.LeftTouchInputToGameKeyEventAction")
     initLeftTouchInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

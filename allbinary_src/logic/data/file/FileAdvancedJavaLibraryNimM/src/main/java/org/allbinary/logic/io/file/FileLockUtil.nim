@@ -78,7 +78,7 @@ proc initFileLockUtil*(this: FileLockUtil) =
         discard
 
 proc newFileLockUtil*(): FileLockUtil =
-    result = FileLockUtil()
+    result = jnewNamed(FileLockUtil(), "org.allbinary.logic.io.file.FileLockUtil")
     initFileLockUtil(result)
 
 method getAll*(this: FileLockUtil, vector: BasicArrayList, isReturnOnFailure: bool): BasicArrayList {.base, discardable.} =

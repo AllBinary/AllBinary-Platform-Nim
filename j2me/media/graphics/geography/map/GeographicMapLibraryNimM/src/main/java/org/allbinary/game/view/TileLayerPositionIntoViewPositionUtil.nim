@@ -40,7 +40,7 @@ proc initTileLayerPositionIntoViewPositionUtil*(this: TileLayerPositionIntoViewP
     discard
 
 proc newTileLayerPositionIntoViewPositionUtil*(): TileLayerPositionIntoViewPositionUtil =
-    result = TileLayerPositionIntoViewPositionUtil()
+    result = jnewNamed(TileLayerPositionIntoViewPositionUtil(), "org.allbinary.game.view.TileLayerPositionIntoViewPositionUtil")
     initTileLayerPositionIntoViewPositionUtil(result)
 
 proc init*(t: typedesc[TileLayerPositionIntoViewPositionUtil], gameCanvasInterface: AllBinaryGameCanvas, viewPosition: TileLayerPositionIntoViewPosition) =

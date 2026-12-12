@@ -73,7 +73,7 @@ proc initAbFileOutputStream*(this: AbFileOutputStream, fileOutputStream: FileOut
         this.fileOutputStream = fileOutputStream
 
 proc newAbFileOutputStream*(fileOutputStream: FileOutputStream): AbFileOutputStream =
-    result = AbFileOutputStream()
+    result = jnewNamed(AbFileOutputStream(), "org.allbinary.logic.io.AbFileOutputStream")
     initAbFileOutputStream(result, fileOutputStream)
 
 method close*(this: AbFileOutputStream) =

@@ -45,7 +45,7 @@ proc initDemoGameMidletEvent*(this: DemoGameMidletEvent, anyType: JObject, demoG
         this.demoGameMidletState = demoGameMidletState
 
 proc newDemoGameMidletEvent*(anyType: JObject, demoGameMidletState: DemoGameMidletState): DemoGameMidletEvent =
-    result = DemoGameMidletEvent()
+    result = jnewNamed(DemoGameMidletEvent(), "org.allbinary.game.midlet.DemoGameMidletEvent")
     initDemoGameMidletEvent(result, anyType, demoGameMidletState)
 
 method init*(this: DemoGameMidletEvent, anyType: JObject) {.base.} =

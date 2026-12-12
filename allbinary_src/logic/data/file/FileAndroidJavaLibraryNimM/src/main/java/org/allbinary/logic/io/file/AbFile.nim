@@ -126,7 +126,7 @@ proc initAbFile*(this: AbFile, file: JFile) =
         this.file = file
 
 proc newAbFile*(file: JFile): AbFile =
-    result = AbFile()
+    result = jnewNamed(AbFile(), "org.allbinary.logic.io.file.AbFile")
     initAbFile(result, file)
 
 method getFile*(this: AbFile): JFile {.base, discardable.} =

@@ -90,7 +90,7 @@ proc initDesktopDefaultGameInputMapping*(this: DesktopDefaultGameInputMapping) =
         inputToGameKeyMapping.add(gameKeyFactory.LEVEL_UP, pcKeyFactory.PERIOD)
 
 proc newDesktopDefaultGameInputMapping*(): DesktopDefaultGameInputMapping =
-    result = DesktopDefaultGameInputMapping()
+    result = jnewNamed(DesktopDefaultGameInputMapping(), "org.allbinary.game.input.DesktopDefaultGameInputMapping")
     initDesktopDefaultGameInputMapping(result)
 
 when declared(newDesktopDefaultGameInputMappingHook0):

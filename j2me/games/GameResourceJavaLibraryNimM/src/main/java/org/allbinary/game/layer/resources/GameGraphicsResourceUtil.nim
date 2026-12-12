@@ -95,7 +95,7 @@ proc initGameGraphicsResourceUtil*(this: GameGraphicsResourceUtil) =
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
 proc newGameGraphicsResourceUtil*(): GameGraphicsResourceUtil =
-    result = GameGraphicsResourceUtil()
+    result = jnewNamed(GameGraphicsResourceUtil(), "org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
     initGameGraphicsResourceUtil(result)
 
 method getString*(this: GameGraphicsResourceUtil): string {.base, discardable.} =

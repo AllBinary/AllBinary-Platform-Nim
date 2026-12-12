@@ -647,6 +647,6 @@ proc initOrderHistoryData*(this: OrderHistoryData) =
     discard
 
 proc newOrderHistoryData*(): OrderHistoryData =
-    result = OrderHistoryData()
+    result = jnewNamed(OrderHistoryData(), "org.allbinary.business.user.commerce.inventory.order.OrderHistoryData")
     initOrderHistoryData(result)
 

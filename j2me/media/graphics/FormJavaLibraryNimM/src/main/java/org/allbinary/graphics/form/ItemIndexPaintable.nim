@@ -50,7 +50,7 @@ proc initItemIndexPaintable*(this: ItemIndexPaintable) =
     discard
 
 proc newItemIndexPaintable*(): ItemIndexPaintable =
-    result = ItemIndexPaintable()
+    result = jnewNamed(ItemIndexPaintable(), "org.allbinary.graphics.form.ItemIndexPaintable")
     initItemIndexPaintable(result)
 
 proc getInstance*(t: typedesc[ItemIndexPaintable]): ItemIndexPaintable {.discardable.} =

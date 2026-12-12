@@ -50,7 +50,7 @@ proc initCategoryPropertiesView*(this: CategoryPropertiesView, categoryPropertie
         this.categoryPropertiesInterface = categoryPropertiesInterface
 
 proc newCategoryPropertiesView*(categoryPropertiesInterface: CategoryPropertiesInterface): CategoryPropertiesView =
-    result = CategoryPropertiesView()
+    result = jnewNamed(CategoryPropertiesView(), "org.allbinary.business.category.properties.CategoryPropertiesView")
     initCategoryPropertiesView(result, categoryPropertiesInterface)
 
 method toXmlNode*(this: CategoryPropertiesView, document: Document): Node {.discardable.} =

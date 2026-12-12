@@ -47,7 +47,7 @@ proc initNoMotionRectangleConstraints*(this: NoMotionRectangleConstraints) =
         this.setMaxMotionRectangles(Integer.MAX_VALUE)
 
 proc newNoMotionRectangleConstraints*(): NoMotionRectangleConstraints =
-    result = NoMotionRectangleConstraints()
+    result = jnewNamed(NoMotionRectangleConstraints(), "org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints")
     initNoMotionRectangleConstraints(result)
 
 method isValid*(this: NoMotionRectangleConstraints, frame: int64, bufferedImage: BufferedImage, rectangle: Rectangle): bool {.discardable.} =

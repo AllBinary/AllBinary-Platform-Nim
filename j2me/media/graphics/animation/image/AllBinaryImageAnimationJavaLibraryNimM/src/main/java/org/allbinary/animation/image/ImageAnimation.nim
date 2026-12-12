@@ -66,7 +66,7 @@ proc initImageAnimation*(this: ImageAnimation, image: JQ_javax_microedition_lcdu
         this.image = image
 
 proc newImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): ImageAnimation =
-    result = ImageAnimation()
+    result = jnewNamed(ImageAnimation(), "org.allbinary.animation.image.ImageAnimation")
     initImageAnimation(result, image, animationBehavior)
 
 method getAnimationSize*(this: ImageAnimation): int32 {.discardable.} =

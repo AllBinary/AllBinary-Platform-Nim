@@ -48,7 +48,7 @@ proc initAllBinaryLayerFactory*(this: AllBinaryLayerFactory, rectangle: Rectangl
         this.rectangle = rectangle
 
 proc newAllBinaryLayerFactory*(rectangle: Rectangle): AllBinaryLayerFactory =
-    result = AllBinaryLayerFactory()
+    result = jnewNamed(AllBinaryLayerFactory(), "org.allbinary.layer.AllBinaryLayerFactory")
     initAllBinaryLayerFactory(result, rectangle)
 
 method getInstance*(this: AllBinaryLayerFactory): AllBinaryLayer {.discardable.} =

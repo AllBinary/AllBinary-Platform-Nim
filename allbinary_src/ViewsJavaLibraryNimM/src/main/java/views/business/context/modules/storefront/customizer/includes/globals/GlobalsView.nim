@@ -62,7 +62,7 @@ proc initGlobalsView*(this: GlobalsView, transformInfoInterface: TransformInfoIn
         this.globalsValidation = newGlobalsValidation(this.getWeblisketSession().getStoreName())
 
 proc newGlobalsView*(transformInfoInterface: TransformInfoInterface): GlobalsView =
-    result = GlobalsView()
+    result = jnewNamed(GlobalsView(), "views.business.context.modules.storefront.customizer.includes.globals.GlobalsView")
     initGlobalsView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: GlobalsView) {.base.} =
@@ -80,7 +80,7 @@ method toXmlNode*(this: GlobalsView, document: Document): Node {.base, discardab
 method view*(this: GlobalsView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

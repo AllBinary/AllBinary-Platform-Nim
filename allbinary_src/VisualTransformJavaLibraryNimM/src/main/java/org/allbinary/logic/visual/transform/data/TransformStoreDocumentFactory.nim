@@ -41,7 +41,7 @@ proc initTransformStoreDocumentFactory*(this: TransformStoreDocumentFactory) =
         discard
 
 proc newTransformStoreDocumentFactory*(): TransformStoreDocumentFactory =
-    result = TransformStoreDocumentFactory()
+    result = jnewNamed(TransformStoreDocumentFactory(), "org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory")
     initTransformStoreDocumentFactory(result)
 
 proc getInstance*(t: typedesc[TransformStoreDocumentFactory], pageContext: PageContext, weblisketSession: WeblisketSession): TransformDocumentInterface {.discardable.} =

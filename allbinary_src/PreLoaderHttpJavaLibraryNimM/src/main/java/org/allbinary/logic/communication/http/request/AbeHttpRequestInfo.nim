@@ -76,15 +76,15 @@ proc initFieldsAbeHttpRequestInfo(this: AbeHttpRequestInfo) =
 proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, hashMap: HashMap) =
         this.initFieldsAbeHttpRequestInfo()
         var stringUtil: StringUtil = StringUtil.getInstance()
-        this.httpUserAgent = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.HTTP_USER_AGENT)))
-        this.remoteAddress = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_ADDRESS)))
-        this.remoteHost = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_HOST)))
-        this.remoteHostByAddr = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS)))
-        this.remotePort = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REMOTE_PORT)))
-        this.requestedFilePath = stringUtil.getNonNull(jstr(hashMap.get(this.abeHttpRequestInfoData.REQUEST_FILE_PATH)))
+        this.httpUserAgent = stringUtil.getNonNull(jCastString(hashMap.get(this.abeHttpRequestInfoData.HTTP_USER_AGENT)))
+        this.remoteAddress = stringUtil.getNonNull(jCastString(hashMap.get(this.abeHttpRequestInfoData.REMOTE_ADDRESS)))
+        this.remoteHost = stringUtil.getNonNull(jCastString(hashMap.get(this.abeHttpRequestInfoData.REMOTE_HOST)))
+        this.remoteHostByAddr = stringUtil.getNonNull(jCastString(hashMap.get(this.abeHttpRequestInfoData.REMOTE_HOST_BY_ADDRESS)))
+        this.remotePort = stringUtil.getNonNull(jCastString(hashMap.get(this.abeHttpRequestInfoData.REMOTE_PORT)))
+        this.requestedFilePath = stringUtil.getNonNull(jCastString(hashMap.get(this.abeHttpRequestInfoData.REQUEST_FILE_PATH)))
 
 proc newAbeHttpRequestInfo*(hashMap: HashMap): AbeHttpRequestInfo =
-    result = AbeHttpRequestInfo()
+    result = jnewNamed(AbeHttpRequestInfo(), "org.allbinary.logic.communication.http.request.AbeHttpRequestInfo")
     initAbeHttpRequestInfo(result, hashMap)
 
 proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, httpServletRequest: HttpServletRequest) =
@@ -93,7 +93,7 @@ proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, httpServletRequest: HttpS
         this.httpUserAgent = stringUtil.EMPTY_STRING
         var enumuration: Enumeration = httpServletRequest.getHeaderNames()
         while enumuration.hasMoreElements():
-            var key: string = jstr(enumuration.nextElement())
+            var key: string = jCastString(enumuration.nextElement())
             var value: string = httpServletRequest.getHeader(key)
             if jIndexOf(key, "user") >= 0:
                 this.httpUserAgent = jstr(jstr(jstr("key: ") & jstr(key)) & jstr(" value: ")) & jstr(value)
@@ -104,7 +104,7 @@ proc initAbeHttpRequestInfo*(this: AbeHttpRequestInfo, httpServletRequest: HttpS
         this.remotePort = jstr(httpServletRequest.getRemotePort())
 
 proc newAbeHttpRequestInfo*(httpServletRequest: HttpServletRequest): AbeHttpRequestInfo =
-    result = AbeHttpRequestInfo()
+    result = jnewNamed(AbeHttpRequestInfo(), "org.allbinary.logic.communication.http.request.AbeHttpRequestInfo")
     initAbeHttpRequestInfo(result, httpServletRequest)
 
 method toHashMap*(this: AbeHttpRequestInfo): HashMap {.base, discardable.} =

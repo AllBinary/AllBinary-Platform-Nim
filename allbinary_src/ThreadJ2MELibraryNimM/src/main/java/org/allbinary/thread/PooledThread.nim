@@ -64,7 +64,7 @@ proc initPooledThread*(this: PooledThread, threadPool: ThreadPool) =
         this.threadPool = threadPool
 
 proc newPooledThread*(threadPool: ThreadPool): PooledThread =
-    result = PooledThread()
+    result = jnewNamed(PooledThread(), "org.allbinary.thread.PooledThread")
     initPooledThread(result, threadPool)
 
 method run*(this: PooledThread) =

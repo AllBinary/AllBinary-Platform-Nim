@@ -72,7 +72,7 @@ proc initShippingTag*(this: ShippingTag) =
         discard
 
 proc newShippingTag*(): ShippingTag =
-    result = ShippingTag()
+    result = jnewNamed(ShippingTag(), "admin.tags.ShippingTag")
     initShippingTag(result)
 
 method setCommand*(this: ShippingTag, command: string) =
@@ -86,7 +86,7 @@ method setShippingType*(this: ShippingTag): string {.discardable.} =
             var anyType: JObject = newShippingHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("setShippingType", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

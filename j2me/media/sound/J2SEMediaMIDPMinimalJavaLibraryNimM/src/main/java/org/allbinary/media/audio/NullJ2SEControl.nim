@@ -34,7 +34,7 @@ proc initNullJ2SEControl*(this: NullJ2SEControl, `type`: Type) =
         initSampledControl(this, `type`)
 
 proc newNullJ2SEControl*(`type`: Type): NullJ2SEControl =
-    result = NullJ2SEControl()
+    result = jnewNamed(NullJ2SEControl(), "org.allbinary.media.audio.NullJ2SEControl")
     initNullJ2SEControl(result, `type`)
 
 when declared(newNullJ2SEControlHook1):

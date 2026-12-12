@@ -148,14 +148,14 @@ proc initMyGraphicItemEventService*(this: MyGraphicItemEventService) =
         discard
 
 proc newMyGraphicItemEventService*(): MyGraphicItemEventService =
-    result = MyGraphicItemEventService()
+    result = jnewNamed(MyGraphicItemEventService(), "org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventService")
     initMyGraphicItemEventService(result)
 
 proc addListener*(t: typedesc[MyGraphicItemEventService], listener: MyGraphicItemEventListener) =
-        MyGraphicItemEventService.listenerList.add(jstr(jstr(jClassName(listener))), EventListener(JObject(listener)))
+        MyGraphicItemEventService.listenerList.add(jCastString(jCastString(jClassName(listener))), EventListener(JObject(listener)))
 
 proc removeListener*(t: typedesc[MyGraphicItemEventService], listener: MyGraphicItemEventListener) =
-        MyGraphicItemEventService.listenerList.remove(jstr(jstr(jClassName(listener))), EventListener(JObject(listener)))
+        MyGraphicItemEventService.listenerList.remove(jCastString(jCastString(jClassName(listener))), EventListener(JObject(listener)))
 
 proc fire*(t: typedesc[MyGraphicItemEventService], evt: MyGraphicItemEvent) =
         var listeners: JArray[JObject] = MyGraphicItemEventService.listenerList.getListenerList()

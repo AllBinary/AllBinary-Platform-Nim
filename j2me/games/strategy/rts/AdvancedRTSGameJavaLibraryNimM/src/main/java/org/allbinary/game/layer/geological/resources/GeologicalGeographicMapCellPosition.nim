@@ -43,7 +43,7 @@ proc initGeologicalGeographicMapCellPosition*(this: GeologicalGeographicMapCellP
         this.geologicalResource = geologicalResource
 
 proc newGeologicalGeographicMapCellPosition*(column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32, geologicalResource: GeologicalResource): GeologicalGeographicMapCellPosition =
-    result = GeologicalGeographicMapCellPosition()
+    result = jnewNamed(GeologicalGeographicMapCellPosition(), "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition")
     initGeologicalGeographicMapCellPosition(result, column, row, columns, rows, width, height, geologicalResource)
 
 method getGeologicalResource*(this: GeologicalGeographicMapCellPosition): GeologicalResource {.base, discardable.} =

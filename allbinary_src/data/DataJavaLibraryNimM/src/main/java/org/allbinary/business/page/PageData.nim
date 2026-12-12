@@ -56,7 +56,7 @@ proc initPageData*(this: PageData) =
         discard
 
 proc newPageData*(): PageData =
-    result = PageData()
+    result = jnewNamed(PageData(), "org.allbinary.business.page.PageData")
     initPageData(result)
 
 when defined(jStaticCheck):

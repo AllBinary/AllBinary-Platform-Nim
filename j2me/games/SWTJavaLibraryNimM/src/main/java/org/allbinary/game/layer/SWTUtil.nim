@@ -65,6 +65,6 @@ proc initSWTUtil*(this: SWTUtil) =
     discard
 
 proc newSWTUtil*(): SWTUtil =
-    result = SWTUtil()
+    result = jnewNamed(SWTUtil(), "org.allbinary.game.layer.SWTUtil")
     initSWTUtil(result)
 

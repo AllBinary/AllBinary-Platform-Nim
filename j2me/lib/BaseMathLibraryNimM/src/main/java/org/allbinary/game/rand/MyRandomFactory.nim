@@ -80,7 +80,7 @@ proc initMyRandomFactory*(this: MyRandomFactory) =
         this.rand = newRandom(jCurrentTimeMillis())
 
 proc newMyRandomFactory*(): MyRandomFactory =
-    result = MyRandomFactory()
+    result = jnewNamed(MyRandomFactory(), "org.allbinary.game.rand.MyRandomFactory")
     initMyRandomFactory(result)
 
 method setSeed*(this: MyRandomFactory, seed: int64) {.base.} =

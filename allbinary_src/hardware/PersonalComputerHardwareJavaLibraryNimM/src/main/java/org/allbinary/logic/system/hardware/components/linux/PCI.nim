@@ -44,7 +44,7 @@ proc initPCI*(this: PCI, data: string) =
         this.data = data
 
 proc newPCI*(data: string): PCI =
-    result = PCI()
+    result = jnewNamed(PCI(), "org.allbinary.logic.system.hardware.components.linux.PCI")
     initPCI(result, data)
 
 method compareTo*(this: PCI, componentInterface: HardwareComponentInterface): bool {.discardable.} =

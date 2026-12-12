@@ -42,7 +42,7 @@ proc initFixedPoint*(this: FixedPoint) =
     this.initFieldsFixedPoint()
 
 proc newFixedPoint*(): FixedPoint =
-    result = FixedPoint()
+    result = jnewNamed(FixedPoint(), "org.allbinary.animation.FixedPoint")
     initFixedPoint(result)
 
 proc getInstance*(t: typedesc[FixedPoint]): FixedPoint {.discardable.} =

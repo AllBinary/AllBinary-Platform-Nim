@@ -36,7 +36,7 @@ proc initCanvasUtil*(this: CanvasUtil) =
         discard
 
 proc newCanvasUtil*(): CanvasUtil =
-    result = CanvasUtil()
+    result = jnewNamed(CanvasUtil(), "org.allbinary.game.displayable.canvas.CanvasUtil")
     initCanvasUtil(result)
 
 proc getKeyName*(t: typedesc[CanvasUtil], key: int32): string {.discardable.} =

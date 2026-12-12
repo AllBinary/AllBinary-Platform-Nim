@@ -46,7 +46,7 @@ proc initNoDragVelocityBehavior*(this: NoDragVelocityBehavior) =
     initVelocityBehaviorBase(this)
 
 proc newNoDragVelocityBehavior*(): NoDragVelocityBehavior =
-    result = NoDragVelocityBehavior()
+    result = jnewNamed(NoDragVelocityBehavior(), "org.allbinary.game.physics.velocity.NoDragVelocityBehavior")
     initNoDragVelocityBehavior(result)
 
 when defined(jStaticCheck):

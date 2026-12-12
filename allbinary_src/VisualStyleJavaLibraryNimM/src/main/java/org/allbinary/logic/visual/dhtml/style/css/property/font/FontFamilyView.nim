@@ -40,14 +40,14 @@ proc initFontFamilyView*(this: FontFamilyView) =
         initCssPropertyView(this, newCssProperty(FontFamilyData.getInstance().VALUE))
 
 proc newFontFamilyView*(): FontFamilyView =
-    result = FontFamilyView()
+    result = jnewNamed(FontFamilyView(), "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyView")
     initFontFamilyView(result)
 
 proc initFontFamilyView*(this: FontFamilyView, node: Node) =
         initCssPropertyView(this, newCssProperty(node))
 
 proc newFontFamilyView*(node: Node): FontFamilyView =
-    result = FontFamilyView()
+    result = jnewNamed(FontFamilyView(), "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyView")
     initFontFamilyView(result, node)
 
 when declared(newFontFamilyViewHook0):

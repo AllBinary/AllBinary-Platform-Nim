@@ -58,7 +58,7 @@ proc initPathFindingNodeCostInfo*(this: PathFindingNodeCostInfo, costFromStart: 
         this.setCalculatedTotalCost()
 
 proc newPathFindingNodeCostInfo*(costFromStart: int64, costToGoal: int64): PathFindingNodeCostInfo =
-    result = PathFindingNodeCostInfo()
+    result = jnewNamed(PathFindingNodeCostInfo(), "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo")
     initPathFindingNodeCostInfo(result, costFromStart, costToGoal)
 
 method setCostToEnd*(this: PathFindingNodeCostInfo, costToEnd: int64) =

@@ -67,7 +67,7 @@ proc initRotationAnimationFactory*(this: RotationAnimationFactory, totalAngle: i
         this.angleIncrement = angleIncrement
 
 proc newRotationAnimationFactory*(totalAngle: int16, angleIncrement: int16): RotationAnimationFactory =
-    result = RotationAnimationFactory()
+    result = jnewNamed(RotationAnimationFactory(), "org.allbinary.animation.RotationAnimationFactory")
     initRotationAnimationFactory(result, totalAngle, angleIncrement)
 
 method getInstance*(this: RotationAnimationFactory, instanceId: int32): Animation {.discardable.} =

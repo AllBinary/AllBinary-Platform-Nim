@@ -48,7 +48,7 @@ proc initTitleProgressBarSetProgressRunnable*(this: TitleProgressBarSetProgressR
         this.initFieldsTitleProgressBarSetProgressRunnable()
 
 proc newTitleProgressBarSetProgressRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): TitleProgressBarSetProgressRunnable =
-    result = TitleProgressBarSetProgressRunnable()
+    result = jnewNamed(TitleProgressBarSetProgressRunnable(), "org.allbinary.graphics.canvas.transition.progress.TitleProgressBarSetProgressRunnable")
     initTitleProgressBarSetProgressRunnable(result, midletActivity, progressCanvas)
 
 method run*(this: TitleProgressBarSetProgressRunnable) =

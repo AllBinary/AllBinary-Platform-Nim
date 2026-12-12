@@ -413,7 +413,7 @@ proc initStartCanvas*(this: StartCanvas, abeClientInformation: AbeClientInformat
         DisplayChangeEventHandler.getInstance().addListenerInterface(this)
 
 proc newStartCanvas*(abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, highScoresFactoryInterface: HighScoresFactoryInterface, paintable: Paintable, overlayPaintable: InitUpdatePaintable, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, isContinue: bool): StartCanvas =
-    result = StartCanvas()
+    result = jnewNamed(StartCanvas(), "org.allbinary.game.displayable.canvas.StartCanvas")
     initStartCanvas(result, abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)
 
 method onEvent*(this: StartCanvas, eventObject: AllBinaryEventObject) =
@@ -691,7 +691,7 @@ method run*(this: StartCanvas) =
         this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN)
 
 method setRunning*(this: StartCanvas, running: bool) =
-        jSuperStatement(procCall RunnableCanvas(this).setRunning(running))
+        jSuperStatement(procCall(RunnableCanvas(this).setRunning(running)))
         try:
             if (this.features.isDefault(this.openGLFeatureFactory.OPENGL) or J2MEUtil.isHTML()) and (not running):
                 let currentDisplayableFactory: CurrentDisplayableFactory = CurrentDisplayableFactory.getInstance()
@@ -797,13 +797,13 @@ method getGameInitializationInterfaceFactoryInterface*(this: StartCanvas): Basic
         return this.gameInitializationInterfaceFactoryInterface
 
 method getTitle*(this: StartCanvas): string {.discardable.} =
-        return procCall RunnableCanvas(this).getTitle()
+        return procCall(RunnableCanvas(this).getTitle())
 
 method isPaused*(this: StartCanvas): bool {.discardable.} =
-        return procCall RunnableCanvas(this).isPaused()
+        return procCall(RunnableCanvas(this).isPaused())
 
 method getType*(this: StartCanvas): int32 {.discardable.} =
-        return procCall RunnableCanvas(this).getType()
+        return procCall(RunnableCanvas(this).getType())
 
 when declared(newStartCanvasHook7):
     newStartCanvasHook7 = proc (abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, highScoresFactoryInterface: HighScoresFactoryInterface, paintable: Paintable, overlayPaintable: InitUpdatePaintable, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, isContinue: bool): RunnableCanvas = newStartCanvas(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)

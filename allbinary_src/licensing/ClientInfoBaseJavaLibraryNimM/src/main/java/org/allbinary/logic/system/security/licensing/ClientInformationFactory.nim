@@ -38,7 +38,7 @@ proc initClientInformationFactory*(this: ClientInformationFactory) =
     discard
 
 proc newClientInformationFactory*(): ClientInformationFactory =
-    result = ClientInformationFactory()
+    result = jnewNamed(ClientInformationFactory(), "org.allbinary.logic.system.security.licensing.ClientInformationFactory")
     initClientInformationFactory(result)
 
 method getInstance*(this: ClientInformationFactory): ClientInformation {.base, discardable.} =

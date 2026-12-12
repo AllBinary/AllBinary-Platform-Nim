@@ -58,7 +58,7 @@ proc initGameKeyCompleteMotionGestureInputEvent*(this: GameKeyCompleteMotionGest
         this.initFieldsGameKeyCompleteMotionGestureInputEvent()
 
 proc newGameKeyCompleteMotionGestureInputEvent*(name: string, motionGestureInput: MotionGestureInput, inputToGameKeyMapping: InputToGameKeyMapping): GameKeyCompleteMotionGestureInputEvent =
-    result = GameKeyCompleteMotionGestureInputEvent()
+    result = jnewNamed(GameKeyCompleteMotionGestureInputEvent(), "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent")
     initGameKeyCompleteMotionGestureInputEvent(result, name, motionGestureInput, inputToGameKeyMapping)
 
 method getSourceId*(this: GameKeyCompleteMotionGestureInputEvent): int32 {.discardable.} =

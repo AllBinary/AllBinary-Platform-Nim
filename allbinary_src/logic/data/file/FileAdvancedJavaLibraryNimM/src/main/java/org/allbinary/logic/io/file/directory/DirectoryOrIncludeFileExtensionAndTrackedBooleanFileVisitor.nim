@@ -65,7 +65,7 @@ proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: Dire
         this.includesString = nil
 
 proc newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor =
-    result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor()
+    result = jnewNamed(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(), "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor")
     initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(result, filterStringBasicArrayList)
 
 proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList, includesString: string) =
@@ -74,20 +74,20 @@ proc initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(this: Dire
         this.includesString = includesString
 
 proc newDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList, includesString: string): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor =
-    result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor()
+    result = jnewNamed(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(), "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor")
     initDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor(result, filterStringBasicArrayList, includesString)
 
 method visit*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, file: AbFile): bool {.discardable.} =
         if file.isDirectory():
             return true
         if (jIsNil(this.includesString)) or file.getAbsolutePath().indexOf(this.includesString) >= 0:
-            return procCall IncludeFileExtensionsBooleanFileVisitor(this).visit(file)
+            return procCall(IncludeFileExtensionsBooleanFileVisitor(this).visit(file))
         else:
             return false
 
 method visit*(this: DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, file: AbFile, fileNameString: string): bool {.discardable.} =
         let filePath: string = file.getPath()
-        if procCall IncludeFileExtensionsBooleanFileVisitor(this).visit(file, fileNameString):
+        if procCall(IncludeFileExtensionsBooleanFileVisitor(this).visit(file, fileNameString)):
             if (not (jContains(filePath, this.trackedStrings.APPLICATION) or jContains(filePath, this.trackedStrings.APP) or jContains(filePath, this.trackedStrings.HTML_TEMP))):
                 if (not (jContains(filePath, this.trackedStrings.TARGET_PATH_WINDOWS) or jContains(filePath, this.trackedStrings.TARGET_PATH_UNIX))):
                     if this.gitProcessHelper.isTracked(file):

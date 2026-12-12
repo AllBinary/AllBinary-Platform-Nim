@@ -50,7 +50,7 @@ proc initPaymentProcessHelper*(this: PaymentProcessHelper, propertiesHashMap: Ha
         this.paymentProcessorComponent = newPaymentProcessorComponent(transformInfoInterface)
 
 proc newPaymentProcessHelper*(propertiesHashMap: HashMap, pageContext: PageContext): PaymentProcessHelper =
-    result = PaymentProcessHelper()
+    result = jnewNamed(PaymentProcessHelper(), "admin.taghelpers.PaymentProcessHelper")
     initPaymentProcessHelper(result, propertiesHashMap, pageContext)
 
 method process*(this: PaymentProcessHelper): string {.base, discardable.} =

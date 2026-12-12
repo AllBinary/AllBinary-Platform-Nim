@@ -54,7 +54,7 @@ proc initBasicWeightShippingModule*(this: BasicWeightShippingModule) =
         discard
 
 proc newBasicWeightShippingModule*(): BasicWeightShippingModule =
-    result = BasicWeightShippingModule()
+    result = jnewNamed(BasicWeightShippingModule(), "org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModule")
     initBasicWeightShippingModule(result)
 
 method getCost*(this: BasicWeightShippingModule, order: OrderInterface): Money {.discardable.} =

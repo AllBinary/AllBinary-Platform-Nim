@@ -20,7 +20,7 @@ proc initAppNameLicensingAdConfiguration*(this: AppNameLicensingAdConfiguration)
         initAdConfiguration(this, newJArrayFromRefs[JObject](StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING))
 
 proc newAppNameLicensingAdConfiguration*(): AppNameLicensingAdConfiguration =
-    result = AppNameLicensingAdConfiguration()
+    result = jnewNamed(AppNameLicensingAdConfiguration(), "org.allbinary.business.advertisement.AppNameLicensingAdConfiguration")
     initAppNameLicensingAdConfiguration(result)
 
 when declared(newAppNameLicensingAdConfigurationHook0):

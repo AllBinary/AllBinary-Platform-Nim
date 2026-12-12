@@ -68,7 +68,7 @@ proc initCompleteMotionGestureInputEvent*(this: CompleteMotionGestureInputEvent,
             this.logUtil.put(commonStrings.EXCEPTION, this, "InputToGameKeyEventAction", e)
 
 proc newCompleteMotionGestureInputEvent*(name: string, motionGestureInput: MotionGestureInput): CompleteMotionGestureInputEvent =
-    result = CompleteMotionGestureInputEvent()
+    result = jnewNamed(CompleteMotionGestureInputEvent(), "org.allbinary.game.input.CompleteMotionGestureInputEvent")
     initCompleteMotionGestureInputEvent(result, name, motionGestureInput)
 
 method setName*(this: CompleteMotionGestureInputEvent, name: string) {.base.} =

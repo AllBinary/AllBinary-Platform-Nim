@@ -41,7 +41,7 @@ proc initKeyFactoryInitializer*(this: KeyFactoryInitializer) =
     this.initFieldsKeyFactoryInitializer()
 
 proc newKeyFactoryInitializer*(): KeyFactoryInitializer =
-    result = KeyFactoryInitializer()
+    result = jnewNamed(KeyFactoryInitializer(), "org.allbinary.game.input.KeyFactoryInitializer")
     initKeyFactoryInitializer(result)
 
 method init*(this: KeyFactoryInitializer) =

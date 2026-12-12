@@ -101,7 +101,7 @@ proc initStoreFileGenerator*(this: StoreFileGenerator, transformInfoInterface: T
         stringBuffer.append(weblisketSession.getStoreName())
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
         var abPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
-        var fileName: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().FILE))
+        var fileName: string = jCastString(httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().FILE))
         var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
         if stringValidationUtil.isEmpty(fileName):
             var transformInfoHttpStoreInterface: TransformInfoHttpStoreInterface = TransformInfoHttpStoreInterface(JObject(transformInfoInterface))
@@ -114,7 +114,7 @@ proc initStoreFileGenerator*(this: StoreFileGenerator, transformInfoInterface: T
             fileName = replace.all(fileName)
         if stringValidationUtil.isEmpty(fileName):
             raise newJException("Exception", "TransformInfoObjectConfigGenerator FileName Not Specified")
-        var tempOutput: string = jstr(httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().NAME))
+        var tempOutput: string = jCastString(httpTransformInfoInterface.getPropertiesHashMap().get(InputOutputTypeData.getInstance().NAME))
         if stringValidationUtil.isEmpty(tempOutput):
             tempOutput = InputOutputTypeData.getInstance().DEFAULT
         this.output = tempOutput
@@ -131,7 +131,7 @@ proc initStoreFileGenerator*(this: StoreFileGenerator, transformInfoInterface: T
             this.logUtil.putF(jstr("File: ") & jstr(this.fileAbPath.toString()), this, this.commonStringsOfStoreFileGenerator.CONSTRUCTOR)
 
 proc newStoreFileGenerator*(transformInfoInterface: TransformInfoInterface): StoreFileGenerator =
-    result = StoreFileGenerator()
+    result = jnewNamed(StoreFileGenerator(), "org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator")
     initStoreFileGenerator(result, transformInfoInterface)
 
 method process*(this: StoreFileGenerator, input: string): string {.discardable.} =

@@ -46,7 +46,7 @@ proc initProductListingFactory*(this: ProductListingFactory) =
         discard
 
 proc newProductListingFactory*(): ProductListingFactory =
-    result = ProductListingFactory()
+    result = jnewNamed(ProductListingFactory(), "views.admin.inventory.listings.ProductListingFactory")
     initProductListingFactory(result)
 
 proc getInstance*(t: typedesc[ProductListingFactory], searchRequest: SearchRequest): ProductListingInterface {.discardable.} =

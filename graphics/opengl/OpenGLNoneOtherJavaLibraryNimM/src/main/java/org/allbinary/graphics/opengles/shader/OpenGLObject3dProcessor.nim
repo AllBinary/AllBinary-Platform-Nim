@@ -27,7 +27,7 @@ proc initOpenGLObject3dProcessor*(this: OpenGLObject3dProcessor) =
     this.initFieldsOpenGLObject3dProcessor()
 
 proc newOpenGLObject3dProcessor*(): OpenGLObject3dProcessor =
-    result = OpenGLObject3dProcessor()
+    result = jnewNamed(OpenGLObject3dProcessor(), "org.allbinary.graphics.opengles.shader.OpenGLObject3dProcessor")
     initOpenGLObject3dProcessor(result)
 
 method process*(this: OpenGLObject3dProcessor, gl: GL10, object3d: JObject) {.base.} =

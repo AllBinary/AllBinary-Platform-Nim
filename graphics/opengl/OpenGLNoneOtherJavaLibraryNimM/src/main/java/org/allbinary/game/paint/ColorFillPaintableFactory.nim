@@ -58,7 +58,7 @@ proc initColorFillPaintableFactory*(this: ColorFillPaintableFactory) =
     discard
 
 proc newColorFillPaintableFactory*(): ColorFillPaintableFactory =
-    result = ColorFillPaintableFactory()
+    result = jnewNamed(ColorFillPaintableFactory(), "org.allbinary.game.paint.ColorFillPaintableFactory")
     initColorFillPaintableFactory(result)
 
 proc getInstance*(t: typedesc[ColorFillPaintableFactory]): ColorFillPaintableFactory {.discardable.} =

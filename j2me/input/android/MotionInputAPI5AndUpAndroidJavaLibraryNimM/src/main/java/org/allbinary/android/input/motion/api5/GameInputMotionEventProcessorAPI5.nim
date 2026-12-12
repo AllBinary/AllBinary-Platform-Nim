@@ -97,7 +97,7 @@ proc initGameInputMotionEventProcessorAPI5*(this: GameInputMotionEventProcessorA
                 this.motionRecognizerArray[index] = newAllMotionRecognizer()
 
 proc newGameInputMotionEventProcessorAPI5*(): GameInputMotionEventProcessorAPI5 =
-    result = GameInputMotionEventProcessorAPI5()
+    result = jnewNamed(GameInputMotionEventProcessorAPI5(), "org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5")
     initGameInputMotionEventProcessorAPI5(result)
 
 method isValid*(this: GameInputMotionEventProcessorAPI5, pointerId: int32): bool {.base, discardable.} =

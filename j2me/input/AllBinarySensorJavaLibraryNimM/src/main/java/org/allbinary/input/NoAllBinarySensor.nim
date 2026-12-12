@@ -53,7 +53,7 @@ proc initNoAllBinarySensor*(this: NoAllBinarySensor) =
         discard
 
 proc newNoAllBinarySensor*(): NoAllBinarySensor =
-    result = NoAllBinarySensor()
+    result = jnewNamed(NoAllBinarySensor(), "org.allbinary.input.NoAllBinarySensor")
     initNoAllBinarySensor(result)
 
 when defined(jStaticCheck):

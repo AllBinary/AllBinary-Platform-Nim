@@ -31,6 +31,6 @@ proc initHtmlImageInput*(this: HtmlImageInput) =
         discard
 
 proc newHtmlImageInput*(): HtmlImageInput =
-    result = HtmlImageInput()
+    result = jnewNamed(HtmlImageInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlImageInput")
     initHtmlImageInput(result)
 

@@ -62,7 +62,7 @@ proc initAbPathData*(this: AbPathData) =
         discard
 
 proc newAbPathData*(): AbPathData =
-    result = AbPathData()
+    result = jnewNamed(AbPathData(), "org.allbinary.logic.io.path.AbPathData")
     initAbPathData(result)
 
 when defined(jStaticCheck):

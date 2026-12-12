@@ -53,7 +53,7 @@ proc initGeographicMapCellPosition*(this: GeographicMapCellPosition, column: int
         this.midPoint = pointFactory.createXY(x +% (ashr(width, 1)), y +% (ashr(height, 1)))
 
 proc newGeographicMapCellPosition*(column: int32, row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition =
-    result = GeographicMapCellPosition()
+    result = jnewNamed(GeographicMapCellPosition(), "org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
     initGeographicMapCellPosition(result, column, row, columns, rows, width, height)
 
 method getPoint*(this: GeographicMapCellPosition): GPoint {.base, discardable.} =

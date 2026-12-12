@@ -46,7 +46,7 @@ proc initToolJPanel_Anon_initComponents_2*(this: ToolJPanel_Anon_initComponents_
         this.jouter = jouter
 
 proc newToolJPanel_Anon_initComponents_2*(jouter: ToolJPanel): ToolJPanel_Anon_initComponents_2 =
-    result = ToolJPanel_Anon_initComponents_2()
+    result = jnewNamed(ToolJPanel_Anon_initComponents_2(), "org.allbinary.graphics.j2me.workarea.tools.ToolJPanel_Anon_initComponents_2")
     initToolJPanel_Anon_initComponents_2(result, jouter)
 
 method mouseClicked*(this: ToolJPanel_Anon_initComponents_2, evt: MouseEvent) =

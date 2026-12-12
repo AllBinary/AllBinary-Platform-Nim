@@ -40,7 +40,7 @@ proc initBasicErrorNodeUtil*(this: BasicErrorNodeUtil) =
         discard
 
 proc newBasicErrorNodeUtil*(): BasicErrorNodeUtil =
-    result = BasicErrorNodeUtil()
+    result = jnewNamed(BasicErrorNodeUtil(), "org.allbinary.data.tree.dom.BasicErrorNodeUtil")
     initBasicErrorNodeUtil(result)
 
 proc get*(t: typedesc[BasicErrorNodeUtil], document: Document, errorText: string): Node {.discardable.} =

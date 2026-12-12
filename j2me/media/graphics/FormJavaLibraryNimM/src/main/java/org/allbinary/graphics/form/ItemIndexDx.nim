@@ -48,7 +48,7 @@ proc initItemIndexDx*(this: ItemIndexDx) =
     discard
 
 proc newItemIndexDx*(): ItemIndexDx =
-    result = ItemIndexDx()
+    result = jnewNamed(ItemIndexDx(), "org.allbinary.graphics.form.ItemIndexDx")
     initItemIndexDx(result)
 
 proc getInstance*(t: typedesc[ItemIndexDx]): ItemIndexDx {.discardable.} =

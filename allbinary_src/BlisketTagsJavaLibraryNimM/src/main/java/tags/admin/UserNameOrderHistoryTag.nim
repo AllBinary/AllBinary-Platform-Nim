@@ -45,7 +45,7 @@ proc initUserNameOrderHistoryTag*(this: UserNameOrderHistoryTag) =
         this.initFieldsUserNameOrderHistoryTag()
 
 proc newUserNameOrderHistoryTag*(): UserNameOrderHistoryTag =
-    result = UserNameOrderHistoryTag()
+    result = jnewNamed(UserNameOrderHistoryTag(), "tags.admin.UserNameOrderHistoryTag")
     initUserNameOrderHistoryTag(result)
 
 method setStatus*(this: UserNameOrderHistoryTag, value: string) =
@@ -60,7 +60,7 @@ method doStartTag*(this: UserNameOrderHistoryTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

@@ -97,7 +97,7 @@ proc initDownKeyEventHandlerBase*(this: DownKeyEventHandlerBase) =
         discard
 
 proc newDownKeyEventHandlerBase*(): DownKeyEventHandlerBase =
-    result = DownKeyEventHandlerBase()
+    result = jnewNamed(DownKeyEventHandlerBase(), "org.allbinary.game.input.event.DownKeyEventHandlerBase")
     initDownKeyEventHandlerBase(result)
 
 method addListener*(this: DownKeyEventHandlerBase, playerGameInput: PlayerGameInput) {.base.} =
@@ -106,15 +106,15 @@ method addListener*(this: DownKeyEventHandlerBase, playerGameInput: PlayerGameIn
 
 method removeAllListeners*(this: DownKeyEventHandlerBase) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListenerSingleThreaded*(this: DownKeyEventHandlerBase, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListenerSingleThreaded(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListenerSingleThreaded(eventListenerInterface)))
 
 method removeListener*(this: DownKeyEventHandlerBase, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEventI*(this: DownKeyEventHandlerBase, eventObject: int32) {.base.} =
         block:
@@ -169,7 +169,7 @@ method processEvent*(this: DownKeyEventHandlerBase, eventObject: GameKeyEvent, e
 
 method toString*(this: DownKeyEventHandlerBase): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall BasicEventHandler(this).toString())
+        stringBuffer.append(procCall(BasicEventHandler(this).toString()))
         stringBuffer.append(DownKeyEventHandlerBase.TOTAL_LISTENERSPrivate)
         stringBuffer.appendint(this.list.size())
         var eventListenerInterface: EventListenerInterface = nil

@@ -43,7 +43,7 @@ proc initPreciseConstantVelocityMovement*(this: PreciseConstantVelocityMovement,
         this.initFieldsPreciseConstantVelocityMovement()
 
 proc newPreciseConstantVelocityMovement*(basicDecimal: BasicDecimal, velocityProperties: BasicVelocityProperties): PreciseConstantVelocityMovement =
-    result = PreciseConstantVelocityMovement()
+    result = jnewNamed(PreciseConstantVelocityMovement(), "org.allbinary.physics.movement.PreciseConstantVelocityMovement")
     initPreciseConstantVelocityMovement(result, basicDecimal, velocityProperties)
 
 method init*(this: PreciseConstantVelocityMovement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32) =

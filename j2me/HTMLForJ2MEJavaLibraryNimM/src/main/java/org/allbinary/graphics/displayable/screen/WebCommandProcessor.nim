@@ -74,7 +74,7 @@ proc initWebCommandProcessor*(this: WebCommandProcessor) =
     this.initFieldsWebCommandProcessor()
 
 proc newWebCommandProcessor*(): WebCommandProcessor =
-    result = WebCommandProcessor()
+    result = jnewNamed(WebCommandProcessor(), "org.allbinary.graphics.displayable.screen.WebCommandProcessor")
     initWebCommandProcessor(result)
 
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.} =
@@ -82,7 +82,7 @@ proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.disca
 
 method process*(this: WebCommandProcessor, midletCommandListener: CommandListener, command: Command, canvas: Canvas) {.base.} =
         try:
-            PlayN.openURL(jstr(this.list.removeAt(0)))
+            PlayN.openURL(jCastString(this.list.removeAt(0)))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             let commonStrings: CommonStrings = CommonStrings.getInstance()

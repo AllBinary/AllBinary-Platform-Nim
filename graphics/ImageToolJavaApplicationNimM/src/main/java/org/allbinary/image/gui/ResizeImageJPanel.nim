@@ -143,7 +143,7 @@ proc initResizeImageJPanel*(this: ResizeImageJPanel, imageProcessorInput: ImageP
             echo jstr("Alpha channel found !")
 
 proc newResizeImageJPanel*(imageProcessorInput: ImageProcessorInput): ResizeImageJPanel =
-    result = ResizeImageJPanel()
+    result = jnewNamed(ResizeImageJPanel(), "org.allbinary.image.gui.ResizeImageJPanel")
     initResizeImageJPanel(result, imageProcessorInput)
 
 method process*(this: ResizeImageJPanel) =

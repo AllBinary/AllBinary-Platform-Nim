@@ -36,7 +36,7 @@ proc initNoGeographicMapCellPositionFactoryInitVisitor*(this: NoGeographicMapCel
     discard
 
 proc newNoGeographicMapCellPositionFactoryInitVisitor*(): NoGeographicMapCellPositionFactoryInitVisitor =
-    result = NoGeographicMapCellPositionFactoryInitVisitor()
+    result = jnewNamed(NoGeographicMapCellPositionFactoryInitVisitor(), "org.allbinary.media.graphics.geography.map.NoGeographicMapCellPositionFactoryInitVisitor")
     initNoGeographicMapCellPositionFactoryInitVisitor(result)
 
 method visit*(this: NoGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) =

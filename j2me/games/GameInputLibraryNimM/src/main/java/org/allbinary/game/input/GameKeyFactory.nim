@@ -110,7 +110,7 @@ proc initGameKeyFactory*(this: GameKeyFactory) =
     this.initFieldsGameKeyFactory()
 
 proc newGameKeyFactory*(): GameKeyFactory =
-    result = GameKeyFactory()
+    result = jnewNamed(GameKeyFactory(), "org.allbinary.game.input.GameKeyFactory")
     initGameKeyFactory(result)
 
 proc getInstance*(t: typedesc[GameKeyFactory]): GameKeyFactory {.discardable.} =

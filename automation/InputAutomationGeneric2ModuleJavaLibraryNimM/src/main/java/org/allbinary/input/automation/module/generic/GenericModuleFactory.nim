@@ -69,7 +69,7 @@ proc initGenericModuleFactory*(this: GenericModuleFactory) =
         initAbstractInputAutomationFactory(this, GenericModuleFactory.NAME, newGenericModuleConfigurationJPanel())
 
 proc newGenericModuleFactory*(): GenericModuleFactory =
-    result = GenericModuleFactory()
+    result = jnewNamed(GenericModuleFactory(), "org.allbinary.input.automation.module.generic.GenericModuleFactory")
     initGenericModuleFactory(result)
 
 method getInstance*(this: GenericModuleFactory): RunnableInterface {.discardable.} =

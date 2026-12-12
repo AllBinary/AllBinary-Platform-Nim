@@ -45,7 +45,7 @@ proc initFontDebugBase*(this: FontDebugBase) =
     this.initFieldsFontDebugBase()
 
 proc newFontDebugBase*(): FontDebugBase =
-    result = FontDebugBase()
+    result = jnewNamed(FontDebugBase(), "org.allbinary.graphics.font.FontDebugBase")
     initFontDebugBase(result)
 
 proc getInstance*(t: typedesc[FontDebugBase]): FontDebugBase {.discardable.} =

@@ -84,15 +84,15 @@ proc initUserName*(this: UserName) =
         discard
 
 proc newUserName*(): UserName =
-    result = UserName()
+    result = jnewNamed(UserName(), "org.allbinary.business.user.username.UserName")
     initUserName(result)
 
 proc initUserName*(this: UserName, hashMap: HashMap) =
         this.initFieldsUserName()
-        this.userName = jstr(hashMap.get(UserData.USERNAME))
+        this.userName = jCastString(hashMap.get(UserData.USERNAME))
 
 proc newUserName*(hashMap: HashMap): UserName =
-    result = UserName()
+    result = jnewNamed(UserName(), "org.allbinary.business.user.username.UserName")
     initUserName(result, hashMap)
 
 method isValid*(this: UserName): bool {.base, discardable.} =

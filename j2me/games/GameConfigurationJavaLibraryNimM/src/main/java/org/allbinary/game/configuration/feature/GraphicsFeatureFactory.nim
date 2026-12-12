@@ -76,7 +76,7 @@ proc initGraphicsFeatureFactory*(this: GraphicsFeatureFactory) =
         discard
 
 proc newGraphicsFeatureFactory*(): GraphicsFeatureFactory =
-    result = GraphicsFeatureFactory()
+    result = jnewNamed(GraphicsFeatureFactory(), "org.allbinary.game.configuration.feature.GraphicsFeatureFactory")
     initGraphicsFeatureFactory(result)
 
 when defined(jStaticCheck):

@@ -61,7 +61,7 @@ proc initFilePathData*(this: FilePathData) =
             this.PATH_START = jstr(JFile.separator) & jstr(JFile.separator)
 
 proc newFilePathData*(): FilePathData =
-    result = FilePathData()
+    result = jnewNamed(FilePathData(), "org.allbinary.logic.io.file.FilePathData")
     initFilePathData(result)
 
 when defined(jStaticCheck):

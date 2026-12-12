@@ -43,7 +43,7 @@ proc initScreenInfo*(this: ScreenInfo) =
     this.initFieldsScreenInfo()
 
 proc newScreenInfo*(): ScreenInfo =
-    result = ScreenInfo()
+    result = jnewNamed(ScreenInfo(), "org.allbinary.graphics.form.ScreenInfo")
     initScreenInfo(result)
 
 proc getInstance*(t: typedesc[ScreenInfo]): ScreenInfo {.discardable.} =

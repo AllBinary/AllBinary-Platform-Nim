@@ -49,6 +49,6 @@ proc initGenericProfileActionScriptConditionData*(this: GenericProfileActionScri
         discard
 
 proc newGenericProfileActionScriptConditionData*(): GenericProfileActionScriptConditionData =
-    result = GenericProfileActionScriptConditionData()
+    result = jnewNamed(GenericProfileActionScriptConditionData(), "org.allbinary.input.automation.actions.script.condition.GenericProfileActionScriptConditionData")
     initGenericProfileActionScriptConditionData(result)
 

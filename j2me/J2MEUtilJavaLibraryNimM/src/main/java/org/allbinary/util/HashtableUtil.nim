@@ -64,7 +64,7 @@ proc initHashtableUtil*(this: HashtableUtil) =
     this.initFieldsHashtableUtil()
 
 proc newHashtableUtil*(): HashtableUtil =
-    result = HashtableUtil()
+    result = jnewNamed(HashtableUtil(), "org.allbinary.util.HashtableUtil")
     initHashtableUtil(result)
 
 proc getInstance*(t: typedesc[HashtableUtil]): HashtableUtil {.discardable.} =

@@ -80,7 +80,7 @@ proc initAbeClientLicense*(this: AbeClientLicense, hashtable: ABHashtable) =
         if (not jIsNil(keyValue)):
             if (keyValue of JBoxedString):
                 this.hashtable.put(abeClientInformationData.KEY, keyValue)
-        this.id = jstr(hashtable.get(abeClientInformationData.LICENSEID))
+        this.id = jCastString(hashtable.get(abeClientInformationData.LICENSEID))
         var vector: BasicArrayList = BasicArrayList(JObject(hashtable.get(abeClientInformationData.LICENSESERVERS)))
         this.servers = newBasicArrayListD()
         var size: int32 = vector.size()
@@ -90,12 +90,12 @@ proc initAbeClientLicense*(this: AbeClientLicense, hashtable: ABHashtable) =
                 defer: index = index +% 1
                 this.servers.add(vector.get(index))
         let stringUtil: StringUtil = StringUtil.getInstance()
-        this.setSpecial(stringUtil.getNonNull(jstr(hashtable.get(abeClientInformationData.SPECIAL))))
-        var licenseTypeString: string = stringUtil.getNonNull(jstr(hashtable.get(abeClientInformationData.LICENSE_TYPE)))
+        this.setSpecial(stringUtil.getNonNull(jCastString(hashtable.get(abeClientInformationData.SPECIAL))))
+        var licenseTypeString: string = stringUtil.getNonNull(jCastString(hashtable.get(abeClientInformationData.LICENSE_TYPE)))
         this.licenseType = LicenseTypeFactory.getInstance().getInstance(licenseTypeString)
 
 proc newAbeClientLicense*(hashtable: ABHashtable): AbeClientLicense =
-    result = AbeClientLicense()
+    result = jnewNamed(AbeClientLicense(), "org.allbinary.logic.system.security.licensing.AbeClientLicense")
     initAbeClientLicense(result, hashtable)
 
 proc hasRequiredKeys*(t: typedesc[AbeClientLicense], resultHashtable: ABHashtable): bool {.discardable.} =
@@ -109,7 +109,7 @@ method hasKey*(this: AbeClientLicense): bool {.discardable.} =
         return this.isValid()
 
 method getKey*(this: AbeClientLicense, keyName: string): string {.discardable.} =
-        return jstr(this.hashtable.get(keyName))
+        return jCastString(this.hashtable.get(keyName))
 
 method getLicenseId*(this: AbeClientLicense): string {.discardable.} =
         return this.id
@@ -141,7 +141,7 @@ method toString*(this: AbeClientLicense): string {.discardable.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var nextServerString: string = jstr(serverVector.get(index))
+                var nextServerString: string = jCastString(serverVector.get(index))
                 stringBuffer.append("Server: ")
                 stringBuffer.append(nextServerString)
                 stringBuffer.append(BREAK)

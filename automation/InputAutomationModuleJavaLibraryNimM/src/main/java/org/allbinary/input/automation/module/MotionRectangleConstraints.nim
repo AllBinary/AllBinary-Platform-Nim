@@ -65,7 +65,7 @@ proc initMotionRectangleConstraints*(this: MotionRectangleConstraints) =
         discard
 
 proc newMotionRectangleConstraints*(): MotionRectangleConstraints =
-    result = MotionRectangleConstraints()
+    result = jnewNamed(MotionRectangleConstraints(), "org.allbinary.input.automation.module.MotionRectangleConstraints")
     initMotionRectangleConstraints(result)
 
 method getMinDimension*(this: MotionRectangleConstraints): Dimension {.discardable.} =

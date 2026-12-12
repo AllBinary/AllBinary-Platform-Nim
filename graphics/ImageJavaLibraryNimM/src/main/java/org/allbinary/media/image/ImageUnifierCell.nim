@@ -46,7 +46,7 @@ proc initImageUnifierCell*(this: ImageUnifierCell, width: int32, height: int32) 
         this.setHeight(height)
 
 proc newImageUnifierCell*(width: int32, height: int32): ImageUnifierCell =
-    result = ImageUnifierCell()
+    result = jnewNamed(ImageUnifierCell(), "org.allbinary.media.image.ImageUnifierCell")
     initImageUnifierCell(result, width, height)
 
 method getWidth*(this: ImageUnifierCell): int32 {.base, discardable.} =

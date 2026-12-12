@@ -34,7 +34,7 @@ proc initABTextItem*(this: ABTextItem, label: string, layout: int32, altText: st
         initCustomCustomItem(this, label, backgroundBasicColor, foregroundBasicColor)
 
 proc newABTextItem*(label: string, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABTextItem =
-    result = ABTextItem()
+    result = jnewNamed(ABTextItem(), "org.allbinary.graphics.form.item.ABTextItem")
     initABTextItem(result, label, layout, altText, backgroundBasicColor, foregroundBasicColor)
 
 method keyPressed*(this: ABTextItem, keyCode: int32) {.base.} =
@@ -47,16 +47,16 @@ method getLabelStringComponent*(this: ABTextItem): ABStringComponent {.base, dis
         return ABStringComponent.NULL_STRING_COMPONENT
 
 method getMinimumWidth*(this: ABTextItem): int32 {.discardable.} =
-        return procCall CustomCustomItem(this).getMinimumWidth()
+        return procCall(CustomCustomItem(this).getMinimumWidth())
 
 method getMinimumHeight*(this: ABTextItem): int32 {.discardable.} =
-        return procCall CustomCustomItem(this).getMinimumHeight()
+        return procCall(CustomCustomItem(this).getMinimumHeight())
 
 method getLabel*(this: ABTextItem): string {.discardable.} =
-        return procCall CustomCustomItem(this).getLabel()
+        return procCall(CustomCustomItem(this).getLabel())
 
 method paintXY*(this: ABTextItem, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall CustomCustomItem(this).paintXY(graphics, x, y))
+        jSuperStatement(procCall(CustomCustomItem(this).paintXY(graphics, x, y)))
 
 when declared(newABTextItemHook5):
     newABTextItemHook5 = proc (label: string, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CustomCustomItem = newABTextItem(label, layout, altText, backgroundBasicColor, foregroundBasicColor)

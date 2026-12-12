@@ -73,7 +73,7 @@ proc initInputAutomationServiceConsumer*(this: InputAutomationServiceConsumer, r
         this.setOsgiServiceVisitorInterface(osgiServiceVisitorInterface)
 
 proc newInputAutomationServiceConsumer*(registryName: string, bundleContext: BundleContext, osgiServiceVisitorInterface: OSGIServiceVisitorInterface): InputAutomationServiceConsumer =
-    result = InputAutomationServiceConsumer()
+    result = jnewNamed(InputAutomationServiceConsumer(), "org.allbinary.osgi.service.InputAutomationServiceConsumer")
     initInputAutomationServiceConsumer(result, registryName, bundleContext, osgiServiceVisitorInterface)
 
 method process*(this: InputAutomationServiceConsumer) {.base.} =

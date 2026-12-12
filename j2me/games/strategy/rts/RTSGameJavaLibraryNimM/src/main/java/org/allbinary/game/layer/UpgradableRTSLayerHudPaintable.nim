@@ -108,17 +108,17 @@ proc initUpgradableRTSLayerHudPaintable*(this: UpgradableRTSLayerHudPaintable) =
         discard
 
 proc newUpgradableRTSLayerHudPaintable*(): UpgradableRTSLayerHudPaintable =
-    result = UpgradableRTSLayerHudPaintable()
+    result = jnewNamed(UpgradableRTSLayerHudPaintable(), "org.allbinary.game.layer.UpgradableRTSLayerHudPaintable")
     initUpgradableRTSLayerHudPaintable(result)
 
 method updateMeasurement*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).updateMeasurement(graphics)))
         let font: Font = graphics.getFont()
         this.charHeight = font.getHeight()
         this.charWidth = MyFontProcessor.defaultCharWidth(font)
 
 method update*(this: UpgradableRTSLayerHudPaintable) =
-        jSuperStatement(procCall SelectionHudPaintable(this).update())
+        jSuperStatement(procCall(SelectionHudPaintable(this).update()))
         let commonButtons: CommonButtons = CommonButtons.getInstance()
         this.costY = (this.y +% commonButtons.STANDARD_BUTTON_SIZE)
         this.costY1 = (this.y +% commonButtons.STANDARD_BUTTON_SIZE -% this.charHeight)
@@ -151,7 +151,7 @@ method updateInfo*(this: UpgradableRTSLayerHudPaintable) =
         this.currentTotalDigits = this.getPrimitiveLongUtil().getCurrentTotalDigits()
 
 method paint*(this: UpgradableRTSLayerHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).paint(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).paint(graphics)))
         this.rtsLayerCompositePaintableLateInit.paint(graphics)
         graphics.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX +% this.percentCompleteX, this.costY, 0)
         graphics.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0)

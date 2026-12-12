@@ -67,7 +67,7 @@ proc initDefaultGameInitializationListener*(this: DefaultGameInitializationListe
         gameInitializedEventHandler.addListenerInterface(GameInitializedListenerInterface(JObject(this)))
 
 proc newDefaultGameInitializationListener*(): DefaultGameInitializationListener =
-    result = DefaultGameInitializationListener()
+    result = jnewNamed(DefaultGameInitializationListener(), "org.allbinary.game.init.DefaultGameInitializationListener")
     initDefaultGameInitializationListener(result)
 
 method onEvent*(this: DefaultGameInitializationListener, eventObject: AllBinaryEventObject) =

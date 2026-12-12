@@ -34,7 +34,7 @@ proc initOpenGLVUtilBase*(this: OpenGLVUtilBase) =
     discard
 
 proc newOpenGLVUtilBase*(): OpenGLVUtilBase =
-    result = OpenGLVUtilBase()
+    result = jnewNamed(OpenGLVUtilBase(), "org.allbinary.graphics.opengles.OpenGLVUtilBase")
     initOpenGLVUtilBase(result)
 
 method glTexEnvix*(this: OpenGLVUtilBase, gl: GL10, target: int32, pname: int32, param: int32) {.base.} =

@@ -99,11 +99,11 @@ proc initPaymentEntity*(this: PaymentEntity) =
         this.setTableName(this.tableNameOfPaymentEntity)
 
 proc newPaymentEntity*(): PaymentEntity =
-    result = PaymentEntity()
+    result = jnewNamed(PaymentEntity(), "org.allbinary.data.tables.user.commerce.money.payment.PaymentEntity")
     initPaymentEntity(result)
 
 method getLastId*(this: PaymentEntity, userName: string): string {.base, discardable.} =
-        return procCall AbSqlBean(this).getLargestIntegerInColumnWhere(PaymentData.ID, UserData.USERNAME, userName)
+        return procCall(AbSqlBean(this).getLargestIntegerInColumnWhere(PaymentData.ID, UserData.USERNAME, userName))
 
 method setDefault*(this: PaymentEntity, userName: string, index: int32) {.base.} =
         try:
@@ -114,10 +114,10 @@ method setDefault*(this: PaymentEntity, userName: string, index: int32) {.base.}
             if (not jIsNil(paymentInterface)):
                 updateKeyAndValue.put(EntryData.getInstance().DEFAULT, StringUtil.getInstance().EMPTY_STRING)
                 whereKeyAndValue.put(PaymentData.ID, paymentInterface.getId())
-                jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue))
+                jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue)))
             updateKeyAndValue.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT)
             whereKeyAndValue.put(PaymentData.ID, index.toString())
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPaymentEntity.putF(this.commonStrings.SUCCESS, this, "setDefault")
         except CatchableError as jcaught:
@@ -130,7 +130,7 @@ method get*(this: PaymentEntity, userName: string): BasicArrayList {.base, disca
             var paymentVector: BasicArrayList = newBasicArrayListD()
             var keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             keyAndValue.put(UserData.USERNAME, userName)
-            var paymentList: BasicArrayList = procCall AbSqlBean(this).getRows(keyAndValue)
+            var paymentList: BasicArrayList = procCall(AbSqlBean(this).getRows(keyAndValue))
             let size: int32 = paymentList.size()
             block:
                 var index: int32 = 0
@@ -153,7 +153,7 @@ method getDefault*(this: PaymentEntity, userName: string): PaymentInterface {.ba
             var updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             updateKeyAndValue.put(EntryData.getInstance().DEFAULT, EntryData.getInstance().DEFAULT)
             updateKeyAndValue.put(UserData.USERNAME, userName)
-            paymentHashMap = procCall AbSqlBean(this).getRow(updateKeyAndValue)
+            paymentHashMap = procCall(AbSqlBean(this).getRow(updateKeyAndValue))
             if (not jIsNil(paymentHashMap)):
                 var payment: Payment = newPayment(paymentHashMap)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -171,8 +171,8 @@ method remove*(this: PaymentEntity, userName: string, index: int32) {.base.} =
         try:
             var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
             whereHashMap.put(UserData.USERNAME, userName)
-            whereHashMap.put(PaymentData.ID, jstr(index.toString()))
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            whereHashMap.put(PaymentData.ID, jCastString(index.toString()))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(whereHashMap)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPaymentEntity.putF(this.commonStrings.SUCCESS, this, "remove")
         except CatchableError as jcaught:
@@ -195,7 +195,7 @@ method add*(this: PaymentEntity, userName: string, paymentInterface: PaymentInte
             var calendar: Calendar = Calendar.getInstance()
             var time: string = jNewString(calendar.getTimeInMillis().toString())
             vector.add(time)
-            jSuperStatement(procCall AbSqlBean(this).insert(vector))
+            jSuperStatement(procCall(AbSqlBean(this).insert(vector)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPaymentEntity.putF(this.commonStrings.SUCCESS, this, "add")
         except CatchableError as jcaught:
@@ -210,16 +210,16 @@ method createTableStatement*(this: PaymentEntity): string {.base, discardable.} 
         return stringBuffer.toString()
 
 method createTable*(this: PaymentEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method drop*(this: PaymentEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method insert*(this: PaymentEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 method dropTable*(this: PaymentEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newPaymentEntityHook0):
     newPaymentEntityHook0 = proc (): AbSqlBean = newPaymentEntity()

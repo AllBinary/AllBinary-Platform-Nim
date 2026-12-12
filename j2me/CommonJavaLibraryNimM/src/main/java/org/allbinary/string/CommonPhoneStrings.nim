@@ -83,7 +83,7 @@ proc initCommonPhoneStrings*(this: CommonPhoneStrings) =
     this.initFieldsCommonPhoneStrings()
 
 proc newCommonPhoneStrings*(): CommonPhoneStrings =
-    result = CommonPhoneStrings()
+    result = jnewNamed(CommonPhoneStrings(), "org.allbinary.string.CommonPhoneStrings")
     initCommonPhoneStrings(result)
 
 proc getInstance*(t: typedesc[CommonPhoneStrings]): CommonPhoneStrings {.discardable.} =

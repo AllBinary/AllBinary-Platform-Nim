@@ -64,7 +64,7 @@ proc initIndexedBasicArrayListCache*(this: IndexedBasicArrayListCache) =
         discard
 
 proc newIndexedBasicArrayListCache*(): IndexedBasicArrayListCache =
-    result = IndexedBasicArrayListCache()
+    result = jnewNamed(IndexedBasicArrayListCache(), "org.allbinary.logic.util.cache.IndexedBasicArrayListCache")
     initIndexedBasicArrayListCache(result)
 
 method init*(this: IndexedBasicArrayListCache, size: int32) {.base.} =

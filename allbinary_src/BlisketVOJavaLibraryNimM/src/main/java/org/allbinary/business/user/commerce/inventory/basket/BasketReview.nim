@@ -71,7 +71,7 @@ proc initBasketReview*(this: BasketReview) =
         discard
 
 proc newBasketReview*(): BasketReview =
-    result = BasketReview()
+    result = jnewNamed(BasketReview(), "org.allbinary.business.user.commerce.inventory.basket.BasketReview")
     initBasketReview(result)
 
 method isValid*(this: BasketReview): bool {.base, discardable.} =

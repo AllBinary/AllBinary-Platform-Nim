@@ -128,7 +128,7 @@ proc initDocumentToNode*(this: DocumentToNode) =
         discard
 
 proc newDocumentToNode*(): DocumentToNode =
-    result = DocumentToNode()
+    result = jnewNamed(DocumentToNode(), "org.allbinary.data.tree.dom.document.DocumentToNode")
     initDocumentToNode(result)
 
 proc convertDocumentToNodeString*(t: typedesc[DocumentToNode], documentString: string): string {.discardable.} =

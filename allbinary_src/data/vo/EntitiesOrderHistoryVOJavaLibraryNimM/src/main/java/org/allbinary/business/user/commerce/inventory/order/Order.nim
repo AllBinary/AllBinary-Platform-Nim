@@ -124,7 +124,7 @@ proc initOrder*(this: Order, basket: BasketInterface) =
         this.shippingType = StringUtil.getInstance().EMPTY_STRING
 
 proc newOrder*(basket: BasketInterface): Order =
-    result = Order()
+    result = jnewNamed(Order(), "org.allbinary.business.user.commerce.inventory.order.Order")
     initOrder(result, basket)
 
 proc initOrder*(this: Order, storeName: string, basket: BasketInterface, id: string, shippingType: string, special: string, paymentMethod: string) =
@@ -137,7 +137,7 @@ proc initOrder*(this: Order, storeName: string, basket: BasketInterface, id: str
         this.paymentMethod = paymentMethod
 
 proc newOrder*(storeName: string, basket: BasketInterface, id: string, shippingType: string, special: string, paymentMethod: string): Order =
-    result = Order()
+    result = jnewNamed(Order(), "org.allbinary.business.user.commerce.inventory.order.Order")
     initOrder(result, storeName, basket, id, shippingType, special, paymentMethod)
 
 method isIdValid*(this: Order): bool {.base, discardable.} =
@@ -243,8 +243,8 @@ method toXmlNode*(this: Order, document: Document): Node {.base, discardable.} =
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var name: string = jstr(keyArray[i])
-                var value: string = jstr(hashMap.get(name))
+                var name: string = jCastString(keyArray[i])
+                var value: string = jCastString(hashMap.get(name))
                 value = StringUtil.getInstance().getNonNull(value)
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         return node

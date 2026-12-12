@@ -53,7 +53,7 @@ proc initHighScoreRunnable*(this: HighScoreRunnable, highScoresCanvas: HighScore
         this.highScoresCanvas = highScoresCanvas
 
 proc newHighScoreRunnable*(highScoresCanvas: HighScoresCanvas): HighScoreRunnable =
-    result = HighScoreRunnable()
+    result = jnewNamed(HighScoreRunnable(), "org.allbinary.game.score.displayable.HighScoreRunnable")
     initHighScoreRunnable(result, highScoresCanvas)
 
 method run*(this: HighScoreRunnable) =

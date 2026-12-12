@@ -45,7 +45,7 @@ proc initStopAtEdgeAI*(this: StopAtEdgeAI, ownerLayerInterface: AllBinaryLayer, 
         initBasicAI(this, ownerLayerInterface, gameInput)
 
 proc newStopAtEdgeAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): StopAtEdgeAI =
-    result = StopAtEdgeAI()
+    result = jnewNamed(StopAtEdgeAI(), "org.allbinary.game.ag.ai.StopAtEdgeAI")
     initStopAtEdgeAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: StopAtEdgeAI, allBinaryLayerManager: AllBinaryLayerManager) =

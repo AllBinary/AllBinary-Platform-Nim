@@ -56,7 +56,7 @@ proc initThemesData*(this: ThemesData) =
         discard
 
 proc newThemesData*(): ThemesData =
-    result = ThemesData()
+    result = jnewNamed(ThemesData(), "org.allbinary.logic.visual.theme.ThemesData")
     initThemesData(result)
 
 when defined(jStaticCheck):

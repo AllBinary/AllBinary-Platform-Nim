@@ -55,7 +55,7 @@ proc initThemeCustomizerView*(this: ThemeCustomizerView, transformInfoInterface:
         this.initFieldsThemeCustomizerView()
 
 proc newThemeCustomizerView*(transformInfoInterface: TransformInfoInterface): ThemeCustomizerView =
-    result = ThemeCustomizerView()
+    result = jnewNamed(ThemeCustomizerView(), "views.business.context.modules.storefront.customizer.includes.style.theme.ThemeCustomizerView")
     initThemeCustomizerView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: ThemeCustomizerView) {.base.} =
@@ -64,7 +64,7 @@ method addDomNodeInterfaces*(this: ThemeCustomizerView) {.base.} =
 method view*(this: ThemeCustomizerView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

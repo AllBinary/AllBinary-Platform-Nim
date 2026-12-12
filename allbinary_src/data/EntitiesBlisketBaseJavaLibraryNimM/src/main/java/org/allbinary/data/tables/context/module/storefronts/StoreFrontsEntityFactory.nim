@@ -67,7 +67,7 @@ proc initStoreFrontsEntityFactory*(this: StoreFrontsEntityFactory) =
         discard
 
 proc newStoreFrontsEntityFactory*(): StoreFrontsEntityFactory =
-    result = StoreFrontsEntityFactory()
+    result = jnewNamed(StoreFrontsEntityFactory(), "org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory")
     initStoreFrontsEntityFactory(result)
 
 method getStoreFrontsEntityInstance*(this: StoreFrontsEntityFactory): StoreFrontsEntity {.base, discardable.} =

@@ -88,7 +88,7 @@ proc initConsolidatedMotionRectanglesResultsCacheSingleton*(this: ConsolidatedMo
         discard
 
 proc newConsolidatedMotionRectanglesResultsCacheSingleton*(): ConsolidatedMotionRectanglesResultsCacheSingleton =
-    result = ConsolidatedMotionRectanglesResultsCacheSingleton()
+    result = jnewNamed(ConsolidatedMotionRectanglesResultsCacheSingleton(), "org.allbinary.media.image.comparison.motion.ConsolidatedMotionRectanglesResultsCacheSingleton")
     initConsolidatedMotionRectanglesResultsCacheSingleton(result)
 
 proc getInstance*(t: typedesc[ConsolidatedMotionRectanglesResultsCacheSingleton]): CacheInterface {.discardable.} =

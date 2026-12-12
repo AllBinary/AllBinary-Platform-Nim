@@ -85,7 +85,7 @@ proc initAllBinaryTiledLayer*(this: AllBinaryTiledLayer, dataId: int32, width: i
         this.dataId = dataId
         this.setLayerWidth(width)
         this.setLayerHeight(height)
-        jSuperStatement(procCall Layer(this).setPosition(0, 0, 0))
+        jSuperStatement(procCall(Layer(this).setPosition(0, 0, 0)))
         this.cellWidth = cellWidth
         this.cellHeight = cellHeight
         this.halfWidth = (ashr(this.getWidth(), 1))
@@ -94,7 +94,7 @@ proc initAllBinaryTiledLayer*(this: AllBinaryTiledLayer, dataId: int32, width: i
         this.halfCellHeight = (ashr(cellHeight, 1))
 
 proc newAllBinaryTiledLayer*(dataId: int32, width: int32, height: int32, cellWidth: int32, cellHeight: int32): AllBinaryTiledLayer =
-    result = AllBinaryTiledLayer()
+    result = jnewNamed(AllBinaryTiledLayer(), "org.allbinary.game.layer.AllBinaryTiledLayer")
     initAllBinaryTiledLayer(result, dataId, width, height, cellWidth, cellHeight)
 
 method setCells*(this: AllBinaryTiledLayer, mapTwoDArray: JArray[JArray[int32]]) {.base.} =

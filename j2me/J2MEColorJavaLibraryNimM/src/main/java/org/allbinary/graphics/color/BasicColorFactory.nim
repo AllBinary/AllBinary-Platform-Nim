@@ -117,7 +117,7 @@ proc initBasicColorFactory*(this: BasicColorFactory) =
     this.initFieldsBasicColorFactory()
 
 proc newBasicColorFactory*(): BasicColorFactory =
-    result = BasicColorFactory()
+    result = jnewNamed(BasicColorFactory(), "org.allbinary.graphics.color.BasicColorFactory")
     initBasicColorFactory(result)
 
 proc getInstance*(t: typedesc[BasicColorFactory]): BasicColorFactory {.discardable.} =

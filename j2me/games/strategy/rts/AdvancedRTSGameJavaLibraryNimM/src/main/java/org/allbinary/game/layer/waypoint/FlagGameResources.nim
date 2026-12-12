@@ -113,11 +113,11 @@ proc initFlagGameResources*(this: FlagGameResources) =
         discard
 
 proc newFlagGameResources*(): FlagGameResources =
-    result = FlagGameResources()
+    result = jnewNamed(FlagGameResources(), "org.allbinary.game.layer.waypoint.FlagGameResources")
     initFlagGameResources(result)
 
 method append*(this: FlagGameResources, ROOT: string, sizeString: string) =
-        jSuperStatement(procCall BasicGameResources(this).append(ROOT, sizeString))
+        jSuperStatement(procCall(BasicGameResources(this).append(ROOT, sizeString)))
         var string: string = GameGraphicsResourceUtil.getInstance().getName()
         BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)

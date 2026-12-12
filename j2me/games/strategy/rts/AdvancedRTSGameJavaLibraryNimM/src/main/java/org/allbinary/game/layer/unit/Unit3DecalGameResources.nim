@@ -71,20 +71,20 @@ proc initUnit3DecalGameResources*(this: Unit3DecalGameResources) =
         let SIZE_FIVE: string = SMALL
         let SIZE_SIX: string = SMALL
         let SIZE: JArray[string] = newJArrayFrom[string]([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX])
-        jSuperStatement(procCall BasicGameResources(this).init(ROOT, SIZE))
+        jSuperStatement(procCall(BasicGameResources(this).init(ROOT, SIZE)))
 
 proc newUnit3DecalGameResources*(): Unit3DecalGameResources =
-    result = Unit3DecalGameResources()
+    result = jnewNamed(Unit3DecalGameResources(), "org.allbinary.game.layer.unit.Unit3DecalGameResources")
     initUnit3DecalGameResources(result)
 
 method append*(this: Unit3DecalGameResources, ROOT: string, sizeString: string) =
-        jSuperStatement(procCall BasicGameResources(this).append(ROOT, sizeString))
+        jSuperStatement(procCall(BasicGameResources(this).append(ROOT, sizeString)))
 
 method getString*(this: Unit3DecalGameResources): string {.discardable.} =
         if AndroidUtil.isAndroid():
             return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
         else:
-            return procCall BasicGameResources(this).getString()
+            return procCall(BasicGameResources(this).getString())
 
 when defined(jStaticCheck):
     proc jStaticCheckUnit3DecalGameResources() {.used.} =

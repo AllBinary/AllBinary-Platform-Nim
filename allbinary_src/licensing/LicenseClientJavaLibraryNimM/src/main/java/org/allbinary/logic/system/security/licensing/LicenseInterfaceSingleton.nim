@@ -53,7 +53,7 @@ proc initLicenseInterfaceSingleton*(this: LicenseInterfaceSingleton) =
     discard
 
 proc newLicenseInterfaceSingleton*(): LicenseInterfaceSingleton =
-    result = LicenseInterfaceSingleton()
+    result = jnewNamed(LicenseInterfaceSingleton(), "org.allbinary.logic.system.security.licensing.LicenseInterfaceSingleton")
     initLicenseInterfaceSingleton(result)
 
 proc getInstance*(t: typedesc[LicenseInterfaceSingleton]): AbeLicenseInterface {.discardable.} =

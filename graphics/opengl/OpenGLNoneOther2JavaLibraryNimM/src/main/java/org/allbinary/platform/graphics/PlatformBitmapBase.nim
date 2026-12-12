@@ -63,7 +63,7 @@ proc initPlatformBitmapBase*(this: PlatformBitmapBase) =
     this.initFieldsPlatformBitmapBase()
 
 proc newPlatformBitmapBase*(): PlatformBitmapBase =
-    result = PlatformBitmapBase()
+    result = jnewNamed(PlatformBitmapBase(), "org.allbinary.platform.graphics.PlatformBitmapBase")
     initPlatformBitmapBase(result)
 
 method getWidth*(this: PlatformBitmapBase): int32 {.base, discardable.} =

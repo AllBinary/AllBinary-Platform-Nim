@@ -70,7 +70,7 @@ proc initCustomUriResolver*(this: CustomUriResolver, path: string, basicURIResol
         this.basicURIResolver = basicURIResolver
 
 proc newCustomUriResolver*(path: string, basicURIResolver: BasicUriResolver): CustomUriResolver =
-    result = CustomUriResolver()
+    result = jnewNamed(CustomUriResolver(), "org.allbinary.data.tree.dom.CustomUriResolver")
     initCustomUriResolver(result, path, basicURIResolver)
 
 method resolve*(this: CustomUriResolver, href: string, base: string): Source {.discardable.} =

@@ -108,7 +108,7 @@ proc initFREEBLISKET_PATH_GLOBALS*(this: FREEBLISKET_PATH_GLOBALS) =
         stringBuffer.delete(0, stringBuffer.length())
 
 proc newFREEBLISKET_PATH_GLOBALS*(): FREEBLISKET_PATH_GLOBALS =
-    result = FREEBLISKET_PATH_GLOBALS()
+    result = jnewNamed(FREEBLISKET_PATH_GLOBALS(), "org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
     initFREEBLISKET_PATH_GLOBALS(result)
 
 when defined(jStaticCheck):

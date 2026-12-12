@@ -76,7 +76,7 @@ proc initViewHelper*(this: ViewHelper, hashMap: HashMap, pageContext: PageContex
         this.componentInterface = TransformFactory.getInstance().getInstance(this.abeClientInformation, hashMap, pageContext)
 
 proc newViewHelper*(hashMap: HashMap, pageContext: PageContext): ViewHelper =
-    result = ViewHelper()
+    result = jnewNamed(ViewHelper(), "taghelpers.ViewHelper")
     initViewHelper(result, hashMap, pageContext)
 
 method getTypeId*(this: ViewHelper): int32 {.discardable.} =

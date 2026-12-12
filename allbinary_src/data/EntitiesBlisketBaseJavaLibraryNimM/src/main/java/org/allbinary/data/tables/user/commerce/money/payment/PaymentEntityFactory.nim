@@ -67,7 +67,7 @@ proc initPaymentEntityFactory*(this: PaymentEntityFactory) =
         discard
 
 proc newPaymentEntityFactory*(): PaymentEntityFactory =
-    result = PaymentEntityFactory()
+    result = jnewNamed(PaymentEntityFactory(), "org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityFactory")
     initPaymentEntityFactory(result)
 
 method getPaymentEntityInstance*(this: PaymentEntityFactory): PaymentEntity {.base, discardable.} =

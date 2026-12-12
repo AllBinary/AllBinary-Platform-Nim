@@ -42,7 +42,7 @@ proc initDirectoryFileVisitor*(this: DirectoryFileVisitor) =
         discard
 
 proc newDirectoryFileVisitor*(): DirectoryFileVisitor =
-    result = DirectoryFileVisitor()
+    result = jnewNamed(DirectoryFileVisitor(), "org.allbinary.logic.io.file.directory.DirectoryFileVisitor")
     initDirectoryFileVisitor(result)
 
 method accept*(this: DirectoryFileVisitor, arg0: JFile): bool {.base, discardable.} =

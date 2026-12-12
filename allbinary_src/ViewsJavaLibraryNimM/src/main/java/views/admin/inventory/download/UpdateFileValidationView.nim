@@ -111,12 +111,12 @@ proc initUpdateFileValidationView*(this: UpdateFileValidationView, transformInfo
         this.initFieldsUpdateFileValidationView()
 
 proc newUpdateFileValidationView*(transformInfoInterface: TransformInfoInterface): UpdateFileValidationView =
-    result = UpdateFileValidationView()
+    result = jnewNamed(UpdateFileValidationView(), "views.admin.inventory.download.UpdateFileValidationView")
     initUpdateFileValidationView(result, transformInfoInterface)
 
 method isValid*(this: UpdateFileValidationView): bool {.base, discardable.} =
         try:
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if StringValidationUtil.getInstance().isEmpty(command) or jCompareTo(command, this.commonStringsOfUpdateFileValidationView.UPDATE) != 0:
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     this.logUtilOfUpdateFileValidationView.putF(jstr("Invalid AdminCommand=") & jstr(command), this, this.commonStringsOfUpdateFileValidationView.IS_VALID)
@@ -221,7 +221,7 @@ method toValidationInfoNode*(this: UpdateFileValidationView, document: Document)
 method validationInfo*(this: UpdateFileValidationView): string {.base, discardable.} =
         try:
             var stringBuffer: StringMaker = newStringMaker()
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if StringValidationUtil.getInstance().isEmpty(command) or jCompareTo(command, this.commonStringsOfUpdateFileValidationView.UPDATE) != 0:
                 return StringUtil.getInstance().EMPTY_STRING
             if (jIsNil(this.itemInterface)):
@@ -342,7 +342,7 @@ method validationInfo*(this: UpdateFileValidationView, stringBuffer: StringMaker
                 stringBuffer.append("<br/>")
 
 method getTransformInfoInterface*(this: UpdateFileValidationView): TransformInfoInterface {.discardable.} =
-        return procCall DownloadableInventoryItemView(this).getTransformInfoInterface()
+        return procCall(DownloadableInventoryItemView(this).getTransformInfoInterface())
 
 when declared(newUpdateFileValidationViewHook1):
     newUpdateFileValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView = newUpdateFileValidationView(transformInfoInterface)

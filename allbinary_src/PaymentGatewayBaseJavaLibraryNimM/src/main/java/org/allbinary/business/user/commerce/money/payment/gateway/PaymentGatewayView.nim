@@ -70,7 +70,7 @@ proc initPaymentGatewayView*(this: PaymentGatewayView, paymentGatewayInterface: 
         this.paymentGatewayInterface = paymentGatewayInterface
 
 proc newPaymentGatewayView*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayView =
-    result = PaymentGatewayView()
+    result = jnewNamed(PaymentGatewayView(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayView")
     initPaymentGatewayView(result, paymentGatewayInterface)
 
 method getPaymentGatewayInterface*(this: PaymentGatewayView): PaymentGatewayInterface {.base, discardable.} =

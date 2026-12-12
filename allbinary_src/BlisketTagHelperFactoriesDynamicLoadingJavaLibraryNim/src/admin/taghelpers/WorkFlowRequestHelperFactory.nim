@@ -70,7 +70,7 @@ proc initWorkFlowRequestHelperFactory*(this: WorkFlowRequestHelperFactory) =
         discard
 
 proc newWorkFlowRequestHelperFactory*(): WorkFlowRequestHelperFactory =
-    result = WorkFlowRequestHelperFactory()
+    result = jnewNamed(WorkFlowRequestHelperFactory(), "admin.taghelpers.WorkFlowRequestHelperFactory")
     initWorkFlowRequestHelperFactory(result)
 
 method getInstance*(this: WorkFlowRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -102,7 +102,7 @@ proc initBasicTopViewGeographicMapCellTypeFactory*(this: BasicTopViewGeographicM
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                key = jstr(keyArray[index])
+                key = jCastString(keyArray[index])
                 idsWithTypeList = BasicArrayList(JObject(tileTypeToTileIdsMap.get(key)))
                 if (key == basicTopViewGeographicMapStrings.WALL):
                     basicPlatormGeographicMapCellType = newBasicTopViewGeographicMapCellType(basicTopViewGeographicMapStrings.WALL, idsWithTypeList, 1000)
@@ -152,7 +152,7 @@ proc initBasicTopViewGeographicMapCellTypeFactory*(this: BasicTopViewGeographicM
             discard
 
 proc newBasicTopViewGeographicMapCellTypeFactory*(tileTypeToTileIdsMap: ABHashtable, maxTileId: int32): BasicTopViewGeographicMapCellTypeFactory =
-    result = BasicTopViewGeographicMapCellTypeFactory()
+    result = jnewNamed(BasicTopViewGeographicMapCellTypeFactory(), "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory")
     initBasicTopViewGeographicMapCellTypeFactory(result, tileTypeToTileIdsMap, maxTileId)
 
 method getStartType*(this: BasicTopViewGeographicMapCellTypeFactory): int32 {.discardable.} =

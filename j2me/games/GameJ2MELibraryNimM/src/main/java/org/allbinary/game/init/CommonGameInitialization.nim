@@ -61,11 +61,11 @@ proc initCommonGameInitialization*(this: CommonGameInitialization, resourceIniti
         this.initFieldsCommonGameInitialization()
 
 proc newCommonGameInitialization*(resourceInitializationArray: JArray[ResourceInitialization], portion: int32): CommonGameInitialization =
-    result = CommonGameInitialization()
+    result = jnewNamed(CommonGameInitialization(), "org.allbinary.game.init.CommonGameInitialization")
     initCommonGameInitialization(result, resourceInitializationArray, portion)
 
 method init*(this: CommonGameInitialization, abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, level: int32) =
-        jSuperStatement(procCall BaseGameInitialization(this).init(abeClientInformation, commandListener, level))
+        jSuperStatement(procCall(BaseGameInitialization(this).init(abeClientInformation, commandListener, level)))
         let resourceLoadingLevelFactory: ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
         if (not this.isGameInitialized()) and level == resourceLoadingLevelFactory.LOAD_ALL.getLevel():
             this.setGameInitialized(true)
@@ -78,7 +78,7 @@ method init*(this: CommonGameInitialization, abeClientInformation: AbeClientInfo
             progressCanvas.addNormalPortion(50, "Angles")
             this.initGame()
             this.resourceInitializationArray[this.GAME_RESOURCES].init()
-        jSuperStatement(procCall BaseGameInitialization(this).resourceInitialization(level))
+        jSuperStatement(procCall(BaseGameInitialization(this).resourceInitialization(level)))
 
 method initGame*(this: CommonGameInitialization) {.base.} =
         raise newJException("Exception", this.commonStrings.NOT_IMPLEMENTED)

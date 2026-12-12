@@ -57,7 +57,7 @@ proc initAccelerometerSensorFactory*(this: AccelerometerSensorFactory) =
     discard
 
 proc newAccelerometerSensorFactory*(): AccelerometerSensorFactory =
-    result = AccelerometerSensorFactory()
+    result = jnewNamed(AccelerometerSensorFactory(), "org.allbinary.input.accelerometer.AccelerometerSensorFactory")
     initAccelerometerSensorFactory(result)
 
 proc init*(t: typedesc[AccelerometerSensorFactory]) =

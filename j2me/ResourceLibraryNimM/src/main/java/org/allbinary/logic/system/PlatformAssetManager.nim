@@ -51,7 +51,7 @@ proc initPlatformAssetManager*(this: PlatformAssetManager) =
     discard
 
 proc newPlatformAssetManager*(): PlatformAssetManager =
-    result = PlatformAssetManager()
+    result = jnewNamed(PlatformAssetManager(), "org.allbinary.logic.system.PlatformAssetManager")
     initPlatformAssetManager(result)
 
 proc getInstance*(t: typedesc[PlatformAssetManager]): PlatformAssetManager {.discardable.} =

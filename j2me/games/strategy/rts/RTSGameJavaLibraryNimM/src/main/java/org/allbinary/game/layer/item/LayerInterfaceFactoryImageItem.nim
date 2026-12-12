@@ -55,14 +55,14 @@ proc initLayerInterfaceFactoryImageItem*(this: LayerInterfaceFactoryImageItem, l
         this.layerInterfaceFactoryInterface = layerInterfaceFactoryInterface
 
 proc newLayerInterfaceFactoryImageItem*(label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, animationArray: JArray[Animation], layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): LayerInterfaceFactoryImageItem =
-    result = LayerInterfaceFactoryImageItem()
+    result = jnewNamed(LayerInterfaceFactoryImageItem(), "org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem")
     initLayerInterfaceFactoryImageItem(result, label, img, layout, altText, basicColor, animationArray, layerInterfaceFactoryInterface)
 
 method getLayerInterfaceFactoryInterface*(this: LayerInterfaceFactoryImageItem): LayerInterfaceFactoryInterface {.base, discardable.} =
         return this.layerInterfaceFactoryInterface
 
 method paintXY*(this: LayerInterfaceFactoryImageItem, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall ABCustomImageItem(this).paintXY(graphics, x, y))
+        jSuperStatement(procCall(ABCustomImageItem(this).paintXY(graphics, x, y)))
         block:
             var index: int32 = this.animationArray.length
             while jPreDecrement(index) >= 0:

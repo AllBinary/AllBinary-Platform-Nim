@@ -55,7 +55,7 @@ proc initSaveHighScoreRunnable*(this: SaveHighScoreRunnable, isLast: bool, textB
         this.textBox = textBox
 
 proc newSaveHighScoreRunnable*(isLast: bool, textBox: HighScoreTextBox): SaveHighScoreRunnable =
-    result = SaveHighScoreRunnable()
+    result = jnewNamed(SaveHighScoreRunnable(), "org.allbinary.game.displayable.canvas.SaveHighScoreRunnable")
     initSaveHighScoreRunnable(result, isLast, textBox)
 
 method run*(this: SaveHighScoreRunnable) =

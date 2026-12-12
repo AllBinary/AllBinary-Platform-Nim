@@ -55,7 +55,7 @@ proc initAbstractInputRobot*(this: AbstractInputRobot, helpSet: HelpSet) =
         this.setHelpSet(helpSet)
 
 proc newAbstractInputRobot*(helpSet: HelpSet): AbstractInputRobot =
-    result = AbstractInputRobot()
+    result = jnewNamed(AbstractInputRobot(), "org.allbinary.input.automation.AbstractInputRobot")
     initAbstractInputRobot(result, helpSet)
 
 method getHelpSet*(this: AbstractInputRobot): HelpSet {.base, discardable.} =

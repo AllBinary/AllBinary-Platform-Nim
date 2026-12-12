@@ -63,7 +63,7 @@ proc initGeographicMapCellTypeFactory*(this: GeographicMapCellTypeFactory) =
     this.initFieldsGeographicMapCellTypeFactory()
 
 proc newGeographicMapCellTypeFactory*(): GeographicMapCellTypeFactory =
-    result = GeographicMapCellTypeFactory()
+    result = jnewNamed(GeographicMapCellTypeFactory(), "org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
     initGeographicMapCellTypeFactory(result)
 
 proc getInstance*(t: typedesc[GeographicMapCellTypeFactory]): GeographicMapCellTypeFactory {.discardable.} =

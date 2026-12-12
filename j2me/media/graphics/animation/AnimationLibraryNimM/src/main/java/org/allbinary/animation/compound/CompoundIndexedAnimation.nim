@@ -76,7 +76,7 @@ proc initCompoundIndexedAnimation*(this: CompoundIndexedAnimation, animationInte
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.animationInterfaceArray.length)
 
 proc newCompoundIndexedAnimation*(animationInterfaceArray: JArray[Animation], animationBehavior: AnimationBehavior): CompoundIndexedAnimation =
-    result = CompoundIndexedAnimation()
+    result = jnewNamed(CompoundIndexedAnimation(), "org.allbinary.animation.compound.CompoundIndexedAnimation")
     initCompoundIndexedAnimation(result, animationInterfaceArray, animationBehavior)
 
 method setFrame*(this: CompoundIndexedAnimation, index: int32) =

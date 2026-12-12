@@ -251,7 +251,7 @@ proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string, 
         this.logUtil.putF(jstr("Label: ") & jstr(label), this, this.commonStrings.CONSTRUCTOR)
 
 proc newProfileActionScriptItem*(label: string, node: Node): ProfileActionScriptItem =
-    result = ProfileActionScriptItem()
+    result = jnewNamed(ProfileActionScriptItem(), "org.allbinary.input.automation.actions.script.ProfileActionScriptItem")
     initProfileActionScriptItem(result, label, node)
 
 proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string) =
@@ -261,7 +261,7 @@ proc initProfileActionScriptItem*(this: ProfileActionScriptItem, label: string) 
         this.logUtil.putF(jstr("Label: ") & jstr(label), this, this.commonStrings.CONSTRUCTOR)
 
 proc newProfileActionScriptItem*(label: string): ProfileActionScriptItem =
-    result = ProfileActionScriptItem()
+    result = jnewNamed(ProfileActionScriptItem(), "org.allbinary.input.automation.actions.script.ProfileActionScriptItem")
     initProfileActionScriptItem(result, label)
 
 method init*(this: ProfileActionScriptItem) =

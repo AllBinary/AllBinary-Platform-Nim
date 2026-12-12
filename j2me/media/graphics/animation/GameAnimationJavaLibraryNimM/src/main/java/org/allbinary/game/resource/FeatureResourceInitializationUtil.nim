@@ -62,7 +62,7 @@ proc initFeatureResourceInitializationUtil*(this: FeatureResourceInitializationU
     this.initFieldsFeatureResourceInitializationUtil()
 
 proc newFeatureResourceInitializationUtil*(): FeatureResourceInitializationUtil =
-    result = FeatureResourceInitializationUtil()
+    result = jnewNamed(FeatureResourceInitializationUtil(), "org.allbinary.game.resource.FeatureResourceInitializationUtil")
     initFeatureResourceInitializationUtil(result)
 
 proc getInstance*(t: typedesc[FeatureResourceInitializationUtil]): FeatureResourceInitializationUtil {.discardable.} =

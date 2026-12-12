@@ -46,7 +46,7 @@ proc initThreedResources*(this: ThreedResources) =
     discard
 
 proc newThreedResources*(): ThreedResources =
-    result = ThreedResources()
+    result = jnewNamed(ThreedResources(), "org.allbinary.ThreedResources")
     initThreedResources(result)
 
 proc getThreedResources*(t: typedesc[ThreedResources]): ThreedResources {.discardable.} =

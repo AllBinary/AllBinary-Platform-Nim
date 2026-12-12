@@ -63,7 +63,7 @@ proc initHudGraphicsPosition*(this: HudGraphicsPosition, point: GPoint, anchor: 
         this.setPoint(point)
 
 proc newHudGraphicsPosition*(point: GPoint, anchor: int32): HudGraphicsPosition =
-    result = HudGraphicsPosition()
+    result = jnewNamed(HudGraphicsPosition(), "org.allbinary.game.graphics.hud.HudGraphicsPosition")
     initHudGraphicsPosition(result, point, anchor)
 
 method getAnchor*(this: HudGraphicsPosition): int32 {.base, discardable.} =

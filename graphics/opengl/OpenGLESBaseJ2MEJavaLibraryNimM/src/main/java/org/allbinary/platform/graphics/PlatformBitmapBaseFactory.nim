@@ -49,7 +49,7 @@ proc initPlatformBitmapBaseFactory*(this: PlatformBitmapBaseFactory) =
     discard
 
 proc newPlatformBitmapBaseFactory*(): PlatformBitmapBaseFactory =
-    result = PlatformBitmapBaseFactory()
+    result = jnewNamed(PlatformBitmapBaseFactory(), "org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
     initPlatformBitmapBaseFactory(result)
 
 method createBitmap*(this: PlatformBitmapBaseFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image): PlatformBitmapBase {.base, discardable.} =

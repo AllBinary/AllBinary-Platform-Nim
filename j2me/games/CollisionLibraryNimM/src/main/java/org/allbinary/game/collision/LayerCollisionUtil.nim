@@ -77,7 +77,7 @@ proc initLayerCollisionUtil*(this: LayerCollisionUtil) =
             this.collisionProcessor = newCollision2DProcessor()
 
 proc newLayerCollisionUtil*(): LayerCollisionUtil =
-    result = LayerCollisionUtil()
+    result = jnewNamed(LayerCollisionUtil(), "org.allbinary.game.collision.LayerCollisionUtil")
     initLayerCollisionUtil(result)
 
 method isCollision*(this: LayerCollisionUtil, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.base, discardable.} =

@@ -41,7 +41,7 @@ proc initPaymentStoreAdminUserFactory*(this: PaymentStoreAdminUserFactory) =
         discard
 
 proc newPaymentStoreAdminUserFactory*(): PaymentStoreAdminUserFactory =
-    result = PaymentStoreAdminUserFactory()
+    result = jnewNamed(PaymentStoreAdminUserFactory(), "org.allbinary.business.user.modules.admin.store.payment.PaymentStoreAdminUserFactory")
     initPaymentStoreAdminUserFactory(result)
 
 method getInstance*(this: PaymentStoreAdminUserFactory): UserInterface {.discardable.} =

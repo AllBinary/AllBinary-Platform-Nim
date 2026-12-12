@@ -73,7 +73,7 @@ proc initStoreFrontTag*(this: StoreFrontTag) =
         discard
 
 proc newStoreFrontTag*(): StoreFrontTag =
-    result = StoreFrontTag()
+    result = jnewNamed(StoreFrontTag(), "admin.tags.StoreFrontTag")
     initStoreFrontTag(result)
 
 method setCommand*(this: StoreFrontTag, command: string) =
@@ -86,7 +86,7 @@ method getCurrentLocation*(this: StoreFrontTag): string {.discardable.} =
         try:
             var anyType: JObject = newStoreFrontHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
             var `method`: Method = jClassName(anyType).getMethod("getCurrentLocation", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -104,7 +104,7 @@ method getCurrentHomeLocation*(this: StoreFrontTag): string {.discardable.} =
         try:
             var anyType: JObject = newStoreFrontHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
             var `method`: Method = jClassName(anyType).getMethod("getCurrentHomeLocation", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

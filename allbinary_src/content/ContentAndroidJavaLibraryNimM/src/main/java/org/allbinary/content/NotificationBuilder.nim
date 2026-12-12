@@ -57,7 +57,7 @@ proc initNotificationBuilder*(this: NotificationBuilder) =
     discard
 
 proc newNotificationBuilder*(): NotificationBuilder =
-    result = NotificationBuilder()
+    result = jnewNamed(NotificationBuilder(), "org.allbinary.content.NotificationBuilder")
     initNotificationBuilder(result)
 
 method build*(this: NotificationBuilder, context: Context, command: Command, message: string, integer: int32, pendingIntent: PendingIntent): Parcelable {.base, discardable.} =

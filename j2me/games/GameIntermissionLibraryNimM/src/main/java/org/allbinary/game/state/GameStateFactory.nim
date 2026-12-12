@@ -74,7 +74,7 @@ proc initGameStateFactory*(this: GameStateFactory) =
         discard
 
 proc newGameStateFactory*(): GameStateFactory =
-    result = GameStateFactory()
+    result = jnewNamed(GameStateFactory(), "org.allbinary.game.state.GameStateFactory")
     initGameStateFactory(result)
 
 method createGameState*(this: GameStateFactory, name: string): GameState {.base, discardable.} =

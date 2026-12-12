@@ -78,7 +78,7 @@ proc initVectorBaseRotationAnimation*(this: VectorBaseRotationAnimation, angleIn
         this.setBasicColorP(basicColor)
 
 proc newVectorBaseRotationAnimation*(angleInfo: AngleInfo, currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): VectorBaseRotationAnimation =
-    result = VectorBaseRotationAnimation()
+    result = jnewNamed(VectorBaseRotationAnimation(), "org.allbinary.animation.VectorBaseRotationAnimation")
     initVectorBaseRotationAnimation(result, angleInfo, currentPoints, basicColor, animationBehavior)
 
 method getAnimationSize*(this: VectorBaseRotationAnimation): int32 {.discardable.} =
@@ -137,10 +137,10 @@ method setPoints*(this: VectorBaseRotationAnimation, currentPoints: JArray[JArra
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.currentPoints.length)
 
 method getBasicColorP*(this: VectorBaseRotationAnimation): BasicColor {.discardable.} =
-        return procCall RotationAnimation(this).getBasicColorP()
+        return procCall(RotationAnimation(this).getBasicColorP())
 
 method setBasicColorP*(this: VectorBaseRotationAnimation, basicColor: BasicColor) =
-        jSuperStatement(procCall RotationAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(RotationAnimation(this).setBasicColorP(basicColor)))
 
 when declared(newVectorBaseRotationAnimationHook4):
     newVectorBaseRotationAnimationHook4 = proc (angleInfo: AngleInfo, currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): RotationAnimation = newVectorBaseRotationAnimation(angleInfo, currentPoints, basicColor, animationBehavior)

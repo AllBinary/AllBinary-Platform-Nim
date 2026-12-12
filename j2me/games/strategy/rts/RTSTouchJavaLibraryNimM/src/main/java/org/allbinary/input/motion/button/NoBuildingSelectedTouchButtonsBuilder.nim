@@ -51,7 +51,7 @@ proc initNoBuildingSelectedTouchButtonsBuilder*(this: NoBuildingSelectedTouchBut
     this.initFieldsNoBuildingSelectedTouchButtonsBuilder()
 
 proc newNoBuildingSelectedTouchButtonsBuilder*(): NoBuildingSelectedTouchButtonsBuilder =
-    result = NoBuildingSelectedTouchButtonsBuilder()
+    result = jnewNamed(NoBuildingSelectedTouchButtonsBuilder(), "org.allbinary.input.motion.button.NoBuildingSelectedTouchButtonsBuilder")
     initNoBuildingSelectedTouchButtonsBuilder(result)
 
 method getList*(this: NoBuildingSelectedTouchButtonsBuilder): BasicArrayList {.discardable.} =

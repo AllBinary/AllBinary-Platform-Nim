@@ -54,7 +54,7 @@ proc initBufferedImageFrameCacheable*(this: BufferedImageFrameCacheable, buffere
         this.setBufferedImage(bufferedImage)
 
 proc newBufferedImageFrameCacheable*(bufferedImage: BufferedImage, frame: int64): BufferedImageFrameCacheable =
-    result = BufferedImageFrameCacheable()
+    result = jnewNamed(BufferedImageFrameCacheable(), "org.allbinary.media.image.cache.BufferedImageFrameCacheable")
     initBufferedImageFrameCacheable(result, bufferedImage, frame)
 
 method getKey*(this: BufferedImageFrameCacheable): JObject {.discardable.} =

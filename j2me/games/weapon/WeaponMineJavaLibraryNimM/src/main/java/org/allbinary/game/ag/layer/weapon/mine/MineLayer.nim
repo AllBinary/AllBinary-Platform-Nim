@@ -80,7 +80,7 @@ proc initMineLayer*(this: MineLayer, viewPosition: ViewPositionBase) =
         this.initFieldsMineLayer()
 
 proc newMineLayer*(viewPosition: ViewPositionBase): MineLayer =
-    result = MineLayer()
+    result = jnewNamed(MineLayer(), "org.allbinary.game.ag.layer.weapon.mine.MineLayer")
     initMineLayer(result, viewPosition)
 
 method initXYZ*(this: MineLayer, x: int32, y: int32, z: int32) =
@@ -92,11 +92,11 @@ method damage*(this: MineLayer, damage: int32, damageType: int32) =
         this.totalDamage = this.getInitDamage() +% 1
 
 method getDamage*(this: MineLayer, damageType: int32): int32 {.discardable.} =
-        jSuperStatement(procCall SimpleWeaponLayer(this).getDamage(damageType))
+        jSuperStatement(procCall(SimpleWeaponLayer(this).getDamage(damageType)))
         return this.getInitDamage()
 
 method setDestroyed*(this: MineLayer, destroyed: bool) =
-        jSuperStatement(procCall SimpleWeaponLayer(this).setDestroyed(destroyed))
+        jSuperStatement(procCall(SimpleWeaponLayer(this).setDestroyed(destroyed)))
         if this.isDestroyed():
             this.viewPositionEventHandler.removeListener(this)
 

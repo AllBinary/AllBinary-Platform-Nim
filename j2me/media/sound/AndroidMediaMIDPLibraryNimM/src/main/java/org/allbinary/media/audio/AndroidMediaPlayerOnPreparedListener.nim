@@ -42,7 +42,7 @@ proc initAndroidMediaPlayerOnPreparedListener*(this: AndroidMediaPlayerOnPrepare
         this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
 
 proc newAndroidMediaPlayerOnPreparedListener*(jouter: AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener): AndroidMediaPlayerOnPreparedListener =
-    result = AndroidMediaPlayerOnPreparedListener()
+    result = jnewNamed(AndroidMediaPlayerOnPreparedListener(), "org.allbinary.media.audio.AndroidMediaPlayerOnPreparedListener")
     initAndroidMediaPlayerOnPreparedListener(result, jouter, androidMediaPlayerWrapperListener)
 
 method onPrepared*(this: AndroidMediaPlayerOnPreparedListener, mp: MediaPlayer) =

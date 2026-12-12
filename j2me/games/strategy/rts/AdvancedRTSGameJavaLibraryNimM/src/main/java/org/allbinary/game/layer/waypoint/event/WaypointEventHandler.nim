@@ -42,7 +42,7 @@ proc initWaypointEventHandler*(this: WaypointEventHandler) =
         discard
 
 proc newWaypointEventHandler*(): WaypointEventHandler =
-    result = WaypointEventHandler()
+    result = jnewNamed(WaypointEventHandler(), "org.allbinary.game.layer.waypoint.event.WaypointEventHandler")
     initWaypointEventHandler(result)
 
 method process*(this: WaypointEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

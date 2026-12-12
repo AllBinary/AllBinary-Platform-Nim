@@ -52,7 +52,7 @@ proc initGameTickTimeDelayHelperFactory*(this: GameTickTimeDelayHelperFactory) =
         discard
 
 proc newGameTickTimeDelayHelperFactory*(): GameTickTimeDelayHelperFactory =
-    result = GameTickTimeDelayHelperFactory()
+    result = jnewNamed(GameTickTimeDelayHelperFactory(), "org.allbinary.time.GameTickTimeDelayHelperFactory")
     initGameTickTimeDelayHelperFactory(result)
 
 when defined(jStaticCheck):

@@ -49,7 +49,7 @@ proc initMotionGestureToMotionGestureActionAssociation*(this: MotionGestureToMot
         this.motionGestureAction = commandAction
 
 proc newMotionGestureToMotionGestureActionAssociation*(list: BasicArrayList, commandAction: CompleteMotionGestureInputEvent): MotionGestureToMotionGestureActionAssociation =
-    result = MotionGestureToMotionGestureActionAssociation()
+    result = jnewNamed(MotionGestureToMotionGestureActionAssociation(), "org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation")
     initMotionGestureToMotionGestureActionAssociation(result, list, commandAction)
 
 method getMotionGesture*(this: MotionGestureToMotionGestureActionAssociation): BasicArrayList {.base, discardable.} =

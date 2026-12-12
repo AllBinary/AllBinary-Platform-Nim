@@ -87,7 +87,7 @@ proc initAllBinarySensor*(this: AllBinarySensor) =
         discard
 
 proc newAllBinarySensor*(): AllBinarySensor =
-    result = AllBinarySensor()
+    result = jnewNamed(AllBinarySensor(), "org.allbinary.input.AllBinarySensor")
     initAllBinarySensor(result)
 
 method init*(this: AllBinarySensor) {.base.} =

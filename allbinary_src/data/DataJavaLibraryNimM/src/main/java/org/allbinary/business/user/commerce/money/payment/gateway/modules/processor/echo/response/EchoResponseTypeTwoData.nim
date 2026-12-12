@@ -49,6 +49,6 @@ proc initEchoResponseTypeTwoData*(this: EchoResponseTypeTwoData) =
         discard
 
 proc newEchoResponseTypeTwoData*(): EchoResponseTypeTwoData =
-    result = EchoResponseTypeTwoData()
+    result = jnewNamed(EchoResponseTypeTwoData(), "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response.EchoResponseTypeTwoData")
     initEchoResponseTypeTwoData(result)
 

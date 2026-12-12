@@ -64,7 +64,7 @@ proc initColorCompositeSpriteIndexedAnimationFactory*(this: ColorCompositeSprite
         this.basicColorArray = basicColorArray
 
 proc newColorCompositeSpriteIndexedAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): ColorCompositeSpriteIndexedAnimationFactory =
-    result = ColorCompositeSpriteIndexedAnimationFactory()
+    result = jnewNamed(ColorCompositeSpriteIndexedAnimationFactory(), "org.allbinary.animation.image.sprite.ColorCompositeSpriteIndexedAnimationFactory")
     initColorCompositeSpriteIndexedAnimationFactory(result, image, basicColorArray, width, height, animationBehaviorFactory)
 
 method getInstance*(this: ColorCompositeSpriteIndexedAnimationFactory, instanceId: int32): Animation {.discardable.} =

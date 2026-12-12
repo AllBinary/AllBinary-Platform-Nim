@@ -53,7 +53,7 @@ proc initABCustomForm*(this: ABCustomForm, title: string, items: JArray[ABCustom
         discard
 
 proc newABCustomForm*(title: string, items: JArray[ABCustomItem], backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomForm =
-    result = ABCustomForm()
+    result = jnewNamed(ABCustomForm(), "org.allbinary.graphics.form.ABCustomForm")
     initABCustomForm(result, title, items, backgroundBasicColor, foregroundBasicColor)
 
 method getAllitems*(this: ABCustomForm): JArray[ABCustomItem] {.base, discardable.} =

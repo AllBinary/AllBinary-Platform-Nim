@@ -32,7 +32,7 @@ proc initMotionRecognizer*(this: MotionRecognizer) =
     discard
 
 proc newMotionRecognizer*(): MotionRecognizer =
-    result = MotionRecognizer()
+    result = jnewNamed(MotionRecognizer(), "org.allbinary.input.motion.MotionRecognizer")
     initMotionRecognizer(result)
 
 method processStartMotionEvent*(this: MotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) {.base.} =

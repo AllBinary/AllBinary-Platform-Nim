@@ -90,7 +90,7 @@ proc initXmlOptionItemsRequestHelper*(this: XmlOptionItemsRequestHelper, hashMap
         this.getFormData()
 
 proc newXmlOptionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): XmlOptionItemsRequestHelper =
-    result = XmlOptionItemsRequestHelper()
+    result = jnewNamed(XmlOptionItemsRequestHelper(), "admin.taghelpers.XmlOptionItemsRequestHelper")
     initXmlOptionItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: XmlOptionItemsRequestHelper) {.base.} =

@@ -53,7 +53,7 @@ proc initRTSTouchButtonsBuilder*(this: RTSTouchButtonsBuilder) =
     this.initFieldsRTSTouchButtonsBuilder()
 
 proc newRTSTouchButtonsBuilder*(): RTSTouchButtonsBuilder =
-    result = RTSTouchButtonsBuilder()
+    result = jnewNamed(RTSTouchButtonsBuilder(), "org.allbinary.input.motion.button.RTSTouchButtonsBuilder")
     initRTSTouchButtonsBuilder(result)
 
 method getList*(this: RTSTouchButtonsBuilder): BasicArrayList {.discardable.} =

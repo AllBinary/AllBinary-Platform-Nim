@@ -42,7 +42,7 @@ proc initHtmlMetaAttributeData*(this: HtmlMetaAttributeData, id: int32, value: s
         this.id = id
 
 proc newHtmlMetaAttributeData*(id: int32, value: string): HtmlMetaAttributeData =
-    result = HtmlMetaAttributeData()
+    result = jnewNamed(HtmlMetaAttributeData(), "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeData")
     initHtmlMetaAttributeData(result, id, value)
 
 method equals*(this: HtmlMetaAttributeData, htmlMetaAttributeData: HtmlMetaAttributeData): bool {.discardable.} =

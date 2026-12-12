@@ -101,6 +101,26 @@ cat "$order_edges" >> "$edges"
 ordered="$object_dir/modules-ordered.txt"
 tsort "$edges" > "$ordered" 2>/dev/null
 echo "Nim modules: $(wc -l < "$ordered")"
+# Nim check c8: every module of the project is in the program (tsort lists each one), and a project folder without any
+# .nim file is reported as having no sources (it was "Nim checked" without a compile)
+own_modules="$object_dir/own-modules.txt"
+: > "$own_modules"
+while IFS= read -r -d '' file; do
+    module="${file#"$source_dir"/}"
+    echo "${module%.nim}" >> "$own_modules"
+done < <(find "$source_dir" -type f -name '*.nim' -print0)
+module_files="$(wc -l < "$own_modules")"
+if [ "$module_files" = "0" ]; then
+    echo "No Nim sources (no .nim files): $artifact"
+    exit 0
+fi
+missing_modules="$(grep -c -v -x -F -f "$ordered" "$own_modules")"
+if [ "$missing_modules" != "0" ]; then
+    echo "Nim module order misses $missing_modules of $module_files modules"
+    echo "Nim build failed: $artifact" >&2
+    [ "$fail_on_error" = "true" ] && exit 1
+    exit 0
+fi
 
 # A Windows program can not open a path over 260 characters, which a deep project folder plus a deep package reaches,
 # so the build runs on short temporary copies of the runtime, the dependencies, and this project
@@ -124,7 +144,8 @@ fi
 # errors were in dependency modules passed ("Nim dependency errors only"). Now the modules are compiled to C, linked into
 # a program (nim c, a MinGW gcc) whose main runs the static initializer of every class of the project, and run: every
 # error fails the project wherever it is (a dependency error is fixed in the dependency, its pom or the converter), and so
-# do a link error, a crash, a non-zero exit, a timeout, and a missing or wrong "Nim static initializers run" line. An
+# do a link error, a crash, a non-zero exit, a timeout, and a missing or wrong "Nim static initializers run" line (c8: the
+# "Nim run key" line of this build and that count line must be the last two lines of the run). An
 # exception a static initializer leaves is reported and counted and the run goes on (Java: ExceptionInInitializerError for
 # the class's first user only).
 # Nim s17: -d:jStaticCheck turns on each module's jStaticCheck<Class> proc (converter): it calls every static method and
@@ -171,6 +192,8 @@ while IFS= read -r module; do
         unassigned=$((unassigned + 1))
     fi
 done < "$ordered"
+# Nim check c8: a random key per build; the program prints it right before its count line
+run_key="k$(date +%s%N)x$RANDOM$RANDOM$RANDOM$$"
 status=0
 run_status=0
 error_count=0
@@ -206,6 +229,7 @@ for group in $groups; do
         echo '    jGuardedClinit(name, clinit)'
         echo '    inc jclinitsRun'
         cat "$clinit_calls"
+        echo "stdout.writeLine(\"Nim run key: $run_key\")"
         echo 'stdout.writeLine("Nim static initializers run: " & $jclinitsRun & " (" & $jClinitLeftCount & " left an exception)")'
         echo 'stdout.flushFile()'
         # Coordinator 12-09: only a Java throwable is report-and-continue; a Nim error/defect or a crash in a static
@@ -234,17 +258,37 @@ for group in $groups; do
         echo "Nim compiled: $artifact"
         run="$(cd "$short_root" && timeout "$run_timeout" "$program" 2>&1 | tr -d '\r')"
         group_run_status=$?
-        echo "$run" | grep -E '^Nim static initializer .* (left exception |FAILED )' | head -50
+        echo "$run" | grep -E '^Nim static initializer .* (left exception |FAILED )'
         echo "$run" | grep -v -E '^Nim static initializer .* (left exception |FAILED )' | tail -20
-        count_line="$(echo "$run" | grep -E "^Nim static initializers run: $clinits \([0-9]+ left an exception\)$" | tail -1)"
-        if [ "$group_run_status" = "0" ] && [ -z "$count_line" ]; then
-            echo "Nim static initializer count line missing or not $clinits"
-            group_run_status=1
+        # Nim check c8 (XD Pascal / Cyber precedent): the LAST two non-empty lines of the run (CR dropped above) must be
+        # exactly the key line of this build (a random key a program can not print) and the count line with this
+        # program's N; its exception count must equal the number of "left exception" reports. No retry.
+        last_two="$(printf '%s\n' "$run" | grep -v -E '^[[:space:]]*$' | tail -2)"
+        expected_key="Nim run key: $run_key"
+        count_line=""
+        if [ "${last_two%%$'\n'*}" = "$expected_key" ]; then
+            count_line="${last_two#*$'\n'}"
+            case "$count_line" in
+                "Nim static initializers run: $clinits ("*" left an exception)") ;;
+                *) count_line="" ;;
+            esac
+        fi
+        if [ -n "$count_line" ]; then
+            left="${count_line#*(}"
+            left="${left%% *}"
+            reports="$(printf '%s\n' "$run" | grep -c -E '^Nim static initializer .* left exception ')"
+            case "$left" in
+                ''|*[!0-9]*) count_line="" ;;
+                *) [ "$left" = "$reports" ] || { echo "Nim static initializer count line says $left left an exception, $reports reported"; count_line=""; } ;;
+            esac
+        fi
+        if [ -z "$count_line" ]; then
+            echo "Nim static initializer key and count lines are not the last two lines, or not $clinits"
+            [ "$group_run_status" = "0" ] && group_run_status=1
         fi
         if [ -n "$count_line" ]; then
             run_total=$((run_total + clinits))
-            left="${count_line#*(}"
-            left_total=$((left_total + ${left%% *}))
+            left_total=$((left_total + left))
         fi
         [ "$group_run_status" != "0" ] && echo "Nim run failed: exit $group_run_status" && run_status=$group_run_status
     else

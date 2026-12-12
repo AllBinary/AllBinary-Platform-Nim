@@ -55,7 +55,7 @@ proc initOpenGLESGraphicsCompositeFactory*(this: OpenGLESGraphicsCompositeFactor
     this.initFieldsOpenGLESGraphicsCompositeFactory()
 
 proc newOpenGLESGraphicsCompositeFactory*(): OpenGLESGraphicsCompositeFactory =
-    result = OpenGLESGraphicsCompositeFactory()
+    result = jnewNamed(OpenGLESGraphicsCompositeFactory(), "org.allbinary.device.OpenGLESGraphicsCompositeFactory")
     initOpenGLESGraphicsCompositeFactory(result)
 
 proc getInstance*(t: typedesc[OpenGLESGraphicsCompositeFactory]): OpenGLESGraphicsCompositeFactory {.discardable.} =

@@ -68,7 +68,7 @@ proc initTimeDelayHelper*(this: TimeDelayHelper, delay: int32) =
         this.setStartTimeTNT()
 
 proc newTimeDelayHelper*(delay: int32): TimeDelayHelper =
-    result = TimeDelayHelper()
+    result = jnewNamed(TimeDelayHelper(), "org.allbinary.time.TimeDelayHelper")
     initTimeDelayHelper(result, delay)
 
 method isTimeTNT*(this: TimeDelayHelper): bool {.base, discardable.} =

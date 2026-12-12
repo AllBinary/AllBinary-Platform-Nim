@@ -98,7 +98,7 @@ proc initAdvertisement*(this: Advertisement) =
         this.displayInBrowserContraintsInterface = nil
 
 proc newAdvertisement*(): Advertisement =
-    result = Advertisement()
+    result = jnewNamed(Advertisement(), "org.allbinary.business.advertisement.Advertisement")
     initAdvertisement(result)
 
 method getArtist*(this: Advertisement): string {.discardable.} =

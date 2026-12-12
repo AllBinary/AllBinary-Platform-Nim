@@ -58,7 +58,7 @@ proc initRectangleAnimation*(this: RectangleAnimation, width: int32, height: int
         this.setBasicColorP(basicColor)
 
 proc newRectangleAnimation*(width: int32, height: int32, basicColor: BasicColor): RectangleAnimation =
-    result = RectangleAnimation()
+    result = jnewNamed(RectangleAnimation(), "org.allbinary.animation.vector.RectangleAnimation")
     initRectangleAnimation(result, width, height, basicColor)
 
 method nextFrame*(this: RectangleAnimation) =
@@ -75,10 +75,10 @@ method setHeight*(this: RectangleAnimation, height: int32) {.base.} =
         this.height = height
 
 method getBasicColorP*(this: RectangleAnimation): BasicColor {.discardable.} =
-        return procCall Animation(this).getBasicColorP()
+        return procCall(Animation(this).getBasicColorP())
 
 method setBasicColorP*(this: RectangleAnimation, basicColor: BasicColor) =
-        jSuperStatement(procCall Animation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(Animation(this).setBasicColorP(basicColor)))
 
 when declared(newRectangleAnimationHook3):
     newRectangleAnimationHook3 = proc (width: int32, height: int32, basicColor: BasicColor): Animation = newRectangleAnimation(width, height, basicColor)

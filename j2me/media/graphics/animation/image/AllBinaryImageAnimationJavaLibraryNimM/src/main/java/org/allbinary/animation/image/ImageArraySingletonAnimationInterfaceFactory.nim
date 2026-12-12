@@ -38,7 +38,7 @@ proc initImageArraySingletonAnimationInterfaceFactory*(this: ImageArraySingleton
         initSingletonAnimationInterfaceFactory(this, newImageArrayAnimation(imageArray, AnimationBehavior.getInstance()))
 
 proc newImageArraySingletonAnimationInterfaceFactory*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]): ImageArraySingletonAnimationInterfaceFactory =
-    result = ImageArraySingletonAnimationInterfaceFactory()
+    result = jnewNamed(ImageArraySingletonAnimationInterfaceFactory(), "org.allbinary.animation.image.ImageArraySingletonAnimationInterfaceFactory")
     initImageArraySingletonAnimationInterfaceFactory(result, imageArray)
 
 when declared(newImageArraySingletonAnimationInterfaceFactoryHook1):

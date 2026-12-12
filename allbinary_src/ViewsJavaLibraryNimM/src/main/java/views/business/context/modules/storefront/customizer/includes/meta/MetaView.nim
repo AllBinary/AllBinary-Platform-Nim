@@ -62,7 +62,7 @@ proc initMetaView*(this: MetaView, transformInfoInterface: TransformInfoInterfac
         this.metasValidation = newMetasValidation(this.getWeblisketSession().getStoreName())
 
 proc newMetaView*(transformInfoInterface: TransformInfoInterface): MetaView =
-    result = MetaView()
+    result = jnewNamed(MetaView(), "views.business.context.modules.storefront.customizer.includes.meta.MetaView")
     initMetaView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: MetaView) {.base.} =
@@ -80,7 +80,7 @@ method toXmlNode*(this: MetaView, document: Document): Node {.base, discardable.
 method view*(this: MetaView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

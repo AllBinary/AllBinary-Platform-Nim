@@ -63,7 +63,7 @@ proc initItemView*(this: ItemView, itemInterface: OrderItemInterface, vector: Ba
         this.vector = vector
 
 proc newItemView*(itemInterface: OrderItemInterface, vector: BasicArrayList): ItemView =
-    result = ItemView()
+    result = jnewNamed(ItemView(), "org.allbinary.business.user.commerce.inventory.item.ItemView")
     initItemView(result, itemInterface, vector)
 
 method toXmlNode*(this: ItemView, document: Document): Node {.base, discardable.} =
@@ -79,8 +79,8 @@ method toXmlNode*(this: ItemView, document: Document): Node {.base, discardable.
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var name: string = jstr(nameArray[index])
-                var value: string = jstr(hashMap.get(name))
+                var name: string = jCastString(nameArray[index])
+                var value: string = jCastString(hashMap.get(name))
                 value = stringUtil.getNonNull(value)
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         var shippingAddressNode: Node = document.createElement(StreetAddressData.NAME)

@@ -106,6 +106,6 @@ proc initColorLevel*(this: ColorLevel) =
         discard
 
 proc newColorLevel*(): ColorLevel =
-    result = ColorLevel()
+    result = jnewNamed(ColorLevel(), "org.allbinary.graphics.color.ColorLevel")
     initColorLevel(result)
 

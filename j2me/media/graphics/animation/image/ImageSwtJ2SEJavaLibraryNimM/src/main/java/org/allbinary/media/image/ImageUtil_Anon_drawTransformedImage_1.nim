@@ -63,7 +63,7 @@ proc initImageUtil_Anon_drawTransformedImage_1*(this: ImageUtil_Anon_drawTransfo
         this.height = height
 
 proc newImageUtil_Anon_drawTransformedImage_1*(dx: int32, dy: int32, image: JQ_org_eclipse_swt_graphics_ImageModule.Image, width: int32, height: int32): ImageUtil_Anon_drawTransformedImage_1 =
-    result = ImageUtil_Anon_drawTransformedImage_1()
+    result = jnewNamed(ImageUtil_Anon_drawTransformedImage_1(), "org.allbinary.media.image.ImageUtil_Anon_drawTransformedImage_1")
     initImageUtil_Anon_drawTransformedImage_1(result, dx, dy, image, width, height)
 
 method paintControl*(this: ImageUtil_Anon_drawTransformedImage_1, event: JQ_org_eclipse_swt_events_PaintEventModule.PaintEvent) =

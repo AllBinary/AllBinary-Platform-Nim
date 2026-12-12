@@ -47,7 +47,7 @@ proc initNoMotionEventProcessor*(this: NoMotionEventProcessor) =
     initMotionEventProcessor(this)
 
 proc newNoMotionEventProcessor*(): NoMotionEventProcessor =
-    result = NoMotionEventProcessor()
+    result = jnewNamed(NoMotionEventProcessor(), "org.allbinary.android.input.motion.NoMotionEventProcessor")
     initNoMotionEventProcessor(result)
 
 proc getInstance*(t: typedesc[NoMotionEventProcessor]): MotionEventProcessor {.discardable.} =

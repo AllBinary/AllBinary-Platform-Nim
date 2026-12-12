@@ -53,7 +53,7 @@ proc initSWTProcessorUtil*(this: SWTProcessorUtil) =
     this.initFieldsSWTProcessorUtil()
 
 proc newSWTProcessorUtil*(): SWTProcessorUtil =
-    result = SWTProcessorUtil()
+    result = jnewNamed(SWTProcessorUtil(), "org.allbinary.emulator.swt.SWTProcessorUtil")
     initSWTProcessorUtil(result)
 
 proc getInstance*(t: typedesc[SWTProcessorUtil]): SWTProcessorUtil {.discardable.} =

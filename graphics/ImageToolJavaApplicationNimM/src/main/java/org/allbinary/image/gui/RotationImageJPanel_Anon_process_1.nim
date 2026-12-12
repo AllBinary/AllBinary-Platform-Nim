@@ -48,13 +48,13 @@ proc initRotationImageJPanel_Anon_process_1*(this: RotationImageJPanel_Anon_proc
         this.jouter = jouter
 
 proc newRotationImageJPanel_Anon_process_1*(jouter: RotationImageJPanel): RotationImageJPanel_Anon_process_1 =
-    result = RotationImageJPanel_Anon_process_1()
+    result = jnewNamed(RotationImageJPanel_Anon_process_1(), "org.allbinary.image.gui.RotationImageJPanel_Anon_process_1")
     initRotationImageJPanel_Anon_process_1(result, jouter)
 
 method run*(this: RotationImageJPanel_Anon_process_1) =
         let logUtil: LogUtil = LogUtil.getInstance()
         try:
-            let angleAsString: string = jstr(this.jouter.totalAngleJComboBox.getSelectedItem())
+            let angleAsString: string = jCastString(this.jouter.totalAngleJComboBox.getSelectedItem())
             ImageArrayRotationUtil.getInstance().process(this.jouter.getImageProcessorInput(), angleAsString, this.jouter)
         except CatchableError as jcaught:
             let e = jToException(jcaught)

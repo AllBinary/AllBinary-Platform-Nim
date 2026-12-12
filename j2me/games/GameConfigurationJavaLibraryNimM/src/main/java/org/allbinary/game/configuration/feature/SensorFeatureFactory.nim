@@ -72,7 +72,7 @@ proc initSensorFeatureFactory*(this: SensorFeatureFactory) =
         discard
 
 proc newSensorFeatureFactory*(): SensorFeatureFactory =
-    result = SensorFeatureFactory()
+    result = jnewNamed(SensorFeatureFactory(), "org.allbinary.game.configuration.feature.SensorFeatureFactory")
     initSensorFeatureFactory(result)
 
 when defined(jStaticCheck):

@@ -59,7 +59,7 @@ proc initUserEmailEventListenerModule*(this: UserEmailEventListenerModule, userI
         this.userInterface = userInterface
 
 proc newUserEmailEventListenerModule*(userInterface: UserInterface): UserEmailEventListenerModule =
-    result = UserEmailEventListenerModule()
+    result = jnewNamed(UserEmailEventListenerModule(), "org.allbinary.logic.communication.smtp.event.modules.event.user.UserEmailEventListenerModule")
     initUserEmailEventListenerModule(result, userInterface)
 
 method onEmailSendFailure*(this: UserEmailEventListenerModule, emailEvent: EmailEvent) =

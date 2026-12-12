@@ -91,7 +91,7 @@ proc initTrueTypeFontUtilBase*(this: TrueTypeFontUtilBase, scale: int32) =
         this.actualCellsPerRow = this.textureSize div this.cellSize
 
 proc newTrueTypeFontUtilBase*(scale: int32): TrueTypeFontUtilBase =
-    result = TrueTypeFontUtilBase()
+    result = jnewNamed(TrueTypeFontUtilBase(), "org.allbinary.emulator.device.TrueTypeFontUtilBase")
     initTrueTypeFontUtilBase(result, scale)
 
 method getAsTextureSize*(this: TrueTypeFontUtilBase, textureSize: int32): int32 {.base, discardable.} =

@@ -42,7 +42,7 @@ proc initHorizontalRotationManeuverAIFactory*(this: HorizontalRotationManeuverAI
     discard
 
 proc newHorizontalRotationManeuverAIFactory*(): HorizontalRotationManeuverAIFactory =
-    result = HorizontalRotationManeuverAIFactory()
+    result = jnewNamed(HorizontalRotationManeuverAIFactory(), "org.allbinary.game.ag.ai.HorizontalRotationManeuverAIFactory")
     initHorizontalRotationManeuverAIFactory(result)
 
 method getInstance*(this: HorizontalRotationManeuverAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

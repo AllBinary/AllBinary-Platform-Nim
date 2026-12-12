@@ -44,7 +44,7 @@ proc initCanvasImageJPanel_Anon_initComponents_1*(this: CanvasImageJPanel_Anon_i
         this.jouter = jouter
 
 proc newCanvasImageJPanel_Anon_initComponents_1*(jouter: CanvasImageJPanel): CanvasImageJPanel_Anon_initComponents_1 =
-    result = CanvasImageJPanel_Anon_initComponents_1()
+    result = jnewNamed(CanvasImageJPanel_Anon_initComponents_1(), "org.allbinary.image.gui.CanvasImageJPanel_Anon_initComponents_1")
     initCanvasImageJPanel_Anon_initComponents_1(result, jouter)
 
 method paint*(this: CanvasImageJPanel_Anon_initComponents_1, graphics: Graphics) =

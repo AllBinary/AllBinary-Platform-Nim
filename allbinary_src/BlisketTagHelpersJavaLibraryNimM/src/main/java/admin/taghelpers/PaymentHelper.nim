@@ -86,7 +86,7 @@ proc initPaymentHelper*(this: PaymentHelper, hashMap: HashMap, pageContext: Page
         this.getFormData()
 
 proc newPaymentHelper*(hashMap: HashMap, pageContext: PageContext): PaymentHelper =
-    result = PaymentHelper()
+    result = jnewNamed(PaymentHelper(), "admin.taghelpers.PaymentHelper")
     initPaymentHelper(result, hashMap, pageContext)
 
 method getFormData*(this: PaymentHelper) {.base.} =

@@ -66,7 +66,7 @@ proc initCommandTextItemArrayFactory*(this: CommandTextItemArrayFactory, visitor
         this.visitorInterface = visitorInterface
 
 proc newCommandTextItemArrayFactory*(visitorInterface: Visitor): CommandTextItemArrayFactory =
-    result = CommandTextItemArrayFactory()
+    result = jnewNamed(CommandTextItemArrayFactory(), "org.allbinary.graphics.form.item.CommandTextItemArrayFactory")
     initCommandTextItemArrayFactory(result, visitorInterface)
 
 method getInstance*(this: CommandTextItemArrayFactory, vector: JObject, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): JArray[ABCustomItem] {.base, discardable.} =

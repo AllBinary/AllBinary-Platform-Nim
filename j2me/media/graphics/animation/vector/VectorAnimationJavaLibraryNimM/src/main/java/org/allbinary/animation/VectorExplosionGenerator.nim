@@ -85,7 +85,7 @@ proc initVectorExplosionGenerator*(this: VectorExplosionGenerator) =
         discard
 
 proc newVectorExplosionGenerator*(): VectorExplosionGenerator =
-    result = VectorExplosionGenerator()
+    result = jnewNamed(VectorExplosionGenerator(), "org.allbinary.animation.VectorExplosionGenerator")
     initVectorExplosionGenerator(result)
 
 method createList*(this: VectorExplosionGenerator, list: BasicArrayList, howMuch: int32, `type`: VectorExplosionType): BasicArrayList {.base, discardable.} =

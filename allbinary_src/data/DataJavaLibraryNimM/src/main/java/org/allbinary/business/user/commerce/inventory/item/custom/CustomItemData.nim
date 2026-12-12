@@ -44,6 +44,6 @@ proc initCustomItemData*(this: CustomItemData) =
     discard
 
 proc newCustomItemData*(): CustomItemData =
-    result = CustomItemData()
+    result = jnewNamed(CustomItemData(), "org.allbinary.business.user.commerce.inventory.item.custom.CustomItemData")
     initCustomItemData(result)
 

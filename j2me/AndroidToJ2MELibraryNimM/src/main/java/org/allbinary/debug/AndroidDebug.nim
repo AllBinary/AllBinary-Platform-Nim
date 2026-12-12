@@ -54,7 +54,7 @@ proc initAndroidDebug*(this: AndroidDebug) =
     this.initFieldsAndroidDebug()
 
 proc newAndroidDebug*(): AndroidDebug =
-    result = AndroidDebug()
+    result = jnewNamed(AndroidDebug(), "org.allbinary.debug.AndroidDebug")
     initAndroidDebug(result)
 
 method start*(this: AndroidDebug) =

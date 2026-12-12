@@ -40,18 +40,18 @@ proc initWorkflowEditorWebStoreAdminUser*(this: WorkflowEditorWebStoreAdminUser)
         initUser(this)
 
 proc newWorkflowEditorWebStoreAdminUser*(): WorkflowEditorWebStoreAdminUser =
-    result = WorkflowEditorWebStoreAdminUser()
+    result = jnewNamed(WorkflowEditorWebStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.web.workflow.editor.WorkflowEditorWebStoreAdminUser")
     initWorkflowEditorWebStoreAdminUser(result)
 
 proc initWorkflowEditorWebStoreAdminUser*(this: WorkflowEditorWebStoreAdminUser, userHashMap: HashMap) =
         initUser(this, userHashMap)
 
 proc newWorkflowEditorWebStoreAdminUser*(userHashMap: HashMap): WorkflowEditorWebStoreAdminUser =
-    result = WorkflowEditorWebStoreAdminUser()
+    result = jnewNamed(WorkflowEditorWebStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.web.workflow.editor.WorkflowEditorWebStoreAdminUser")
     initWorkflowEditorWebStoreAdminUser(result, userHashMap)
 
 method validateSession*(this: WorkflowEditorWebStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: WorkflowEditorWebStoreAdminUser, weblisketSession: WeblisketSessionInterface) =

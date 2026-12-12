@@ -45,7 +45,7 @@ proc initRotationSpriteImageJPanel_Anon_initComponents_3*(this: RotationSpriteIm
         this.jouter = jouter
 
 proc newRotationSpriteImageJPanel_Anon_initComponents_3*(jouter: RotationSpriteImageJPanel): RotationSpriteImageJPanel_Anon_initComponents_3 =
-    result = RotationSpriteImageJPanel_Anon_initComponents_3()
+    result = jnewNamed(RotationSpriteImageJPanel_Anon_initComponents_3(), "org.allbinary.image.gui.RotationSpriteImageJPanel_Anon_initComponents_3")
     initRotationSpriteImageJPanel_Anon_initComponents_3(result, jouter)
 
 method actionPerformed*(this: RotationSpriteImageJPanel_Anon_initComponents_3, evt: ActionEvent) =

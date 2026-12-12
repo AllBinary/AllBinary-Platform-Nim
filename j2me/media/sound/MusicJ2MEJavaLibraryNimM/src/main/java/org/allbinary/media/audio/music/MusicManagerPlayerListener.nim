@@ -37,7 +37,7 @@ proc initMusicManagerPlayerListener*(this: MusicManagerPlayerListener, jouter: M
         this.musicManager = musicManager
 
 proc newMusicManagerPlayerListener*(jouter: MusicManager, musicManager: MusicManager): MusicManagerPlayerListener =
-    result = MusicManagerPlayerListener()
+    result = jnewNamed(MusicManagerPlayerListener(), "org.allbinary.media.audio.music.MusicManagerPlayerListener")
     initMusicManagerPlayerListener(result, jouter, musicManager)
 
 method playerUpdate*(this: MusicManagerPlayerListener, player: Player, event: string, eventData: JObject) =

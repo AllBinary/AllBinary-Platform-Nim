@@ -66,7 +66,7 @@ proc initCanvasExpandUtil*(this: CanvasExpandUtil) =
     this.initFieldsCanvasExpandUtil()
 
 proc newCanvasExpandUtil*(): CanvasExpandUtil =
-    result = CanvasExpandUtil()
+    result = jnewNamed(CanvasExpandUtil(), "org.allbinary.media.image.CanvasExpandUtil")
     initCanvasExpandUtil(result)
 
 proc getInstance*(t: typedesc[CanvasExpandUtil]): CanvasExpandUtil {.discardable.} =

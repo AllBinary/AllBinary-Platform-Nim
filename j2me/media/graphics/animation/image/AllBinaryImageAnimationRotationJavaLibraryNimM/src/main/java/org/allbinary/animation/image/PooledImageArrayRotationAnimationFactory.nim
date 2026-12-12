@@ -79,7 +79,7 @@ proc initPooledImageArrayRotationAnimationFactory*(this: PooledImageArrayRotatio
         this.allBinaryImageRotationAnimationInfo = newImageArrayRotationAnimationInfo(imageArray, angleIncrement, totalAngle, dx, dy)
 
 proc newPooledImageArrayRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int32, animationBehaviorFactory: AnimationBehaviorFactory): PooledImageArrayRotationAnimationFactory =
-    result = PooledImageArrayRotationAnimationFactory()
+    result = jnewNamed(PooledImageArrayRotationAnimationFactory(), "org.allbinary.animation.image.PooledImageArrayRotationAnimationFactory")
     initPooledImageArrayRotationAnimationFactory(result, image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)
 
 method getInstance*(this: PooledImageArrayRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =

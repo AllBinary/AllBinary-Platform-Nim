@@ -52,7 +52,7 @@ proc initSelectBuildingSound*(this: SelectBuildingSound) =
         initCompositeSound(this, "resource:/wav/select_building.wav")
 
 proc newSelectBuildingSound*(): SelectBuildingSound =
-    result = SelectBuildingSound()
+    result = jnewNamed(SelectBuildingSound(), "org.allbinary.media.audio.SelectBuildingSound")
     initSelectBuildingSound(result)
 
 proc getInstance*(t: typedesc[SelectBuildingSound]): Sound {.discardable.} =

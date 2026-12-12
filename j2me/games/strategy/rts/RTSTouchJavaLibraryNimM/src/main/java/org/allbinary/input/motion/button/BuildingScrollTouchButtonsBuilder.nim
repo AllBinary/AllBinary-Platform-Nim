@@ -61,7 +61,7 @@ proc initBuildingScrollTouchButtonsBuilder*(this: BuildingScrollTouchButtonsBuil
     this.initFieldsBuildingScrollTouchButtonsBuilder()
 
 proc newBuildingScrollTouchButtonsBuilder*(): BuildingScrollTouchButtonsBuilder =
-    result = BuildingScrollTouchButtonsBuilder()
+    result = jnewNamed(BuildingScrollTouchButtonsBuilder(), "org.allbinary.input.motion.button.BuildingScrollTouchButtonsBuilder")
     initBuildingScrollTouchButtonsBuilder(result)
 
 method getList*(this: BuildingScrollTouchButtonsBuilder): BasicArrayList {.discardable.} =

@@ -52,7 +52,7 @@ proc initAbFileOutputStream*(this: AbFileOutputStream, name: string, append: boo
         initFileOutputStream(this, name, append)
 
 proc newAbFileOutputStream*(name: string, append: bool): AbFileOutputStream =
-    result = AbFileOutputStream()
+    result = jnewNamed(AbFileOutputStream(), "org.allbinary.logic.io.AbFileOutputStream")
     initAbFileOutputStream(result, name, append)
 
 when defined(jStaticCheck):

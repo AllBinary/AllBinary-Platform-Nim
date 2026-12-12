@@ -89,7 +89,7 @@ proc initBasicTopViewGeographicMapCellType*(this: BasicTopViewGeographicMapCellT
         this.types = typeArray
 
 proc newBasicTopViewGeographicMapCellType*(name: string, types: BasicArrayList, cost: int32): BasicTopViewGeographicMapCellType =
-    result = BasicTopViewGeographicMapCellType()
+    result = jnewNamed(BasicTopViewGeographicMapCellType(), "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellType")
     initBasicTopViewGeographicMapCellType(result, name, types, cost)
 
 method isType*(this: BasicTopViewGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.} =

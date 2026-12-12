@@ -67,6 +67,6 @@ proc initTimeIntervalActionScriptConditionData*(this: TimeIntervalActionScriptCo
         discard
 
 proc newTimeIntervalActionScriptConditionData*(): TimeIntervalActionScriptConditionData =
-    result = TimeIntervalActionScriptConditionData()
+    result = jnewNamed(TimeIntervalActionScriptConditionData(), "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionData")
     initTimeIntervalActionScriptConditionData(result)
 

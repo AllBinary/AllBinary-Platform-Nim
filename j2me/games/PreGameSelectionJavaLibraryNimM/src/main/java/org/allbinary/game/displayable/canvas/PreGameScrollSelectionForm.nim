@@ -43,11 +43,11 @@ proc initPreGameScrollSelectionForm*(this: PreGameScrollSelectionForm, title: st
         initScrollCurrentSelectionForm(this, title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor)
 
 proc newPreGameScrollSelectionForm*(title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): PreGameScrollSelectionForm =
-    result = PreGameScrollSelectionForm()
+    result = jnewNamed(PreGameScrollSelectionForm(), "org.allbinary.game.displayable.canvas.PreGameScrollSelectionForm")
     initPreGameScrollSelectionForm(result, title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)
 
 method init*(this: PreGameScrollSelectionForm, rectangle: Rectangle) {.base.} =
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM))
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).init(rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)))
 
 when declared(newPreGameScrollSelectionFormHook5):
     newPreGameScrollSelectionFormHook5 = proc (title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollCurrentSelectionForm = newPreGameScrollSelectionForm(title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)

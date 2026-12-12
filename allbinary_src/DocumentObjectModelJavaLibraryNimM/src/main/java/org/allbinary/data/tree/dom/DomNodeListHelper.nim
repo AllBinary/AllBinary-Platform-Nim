@@ -38,7 +38,7 @@ proc initDomNodeListHelper*(this: DomNodeListHelper) =
     discard
 
 proc newDomNodeListHelper*(): DomNodeListHelper =
-    result = DomNodeListHelper()
+    result = jnewNamed(DomNodeListHelper(), "org.allbinary.data.tree.dom.DomNodeListHelper")
     initDomNodeListHelper(result)
 
 proc getVector*(t: typedesc[DomNodeListHelper], nodeList: NodeList): BasicArrayList {.discardable.} =

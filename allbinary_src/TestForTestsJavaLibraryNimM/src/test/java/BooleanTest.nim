@@ -14,6 +14,6 @@ proc initBooleanTest*(this: BooleanTest) =
     discard
 
 proc newBooleanTest*(): BooleanTest =
-    result = BooleanTest()
+    result = jnewNamed(BooleanTest(), "BooleanTest")
     initBooleanTest(result)
 

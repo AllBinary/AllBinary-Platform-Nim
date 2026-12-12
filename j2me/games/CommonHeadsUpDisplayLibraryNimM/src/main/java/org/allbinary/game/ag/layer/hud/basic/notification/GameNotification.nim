@@ -75,7 +75,7 @@ proc initGameNotification*(this: GameNotification) =
     this.initFieldsGameNotification()
 
 proc newGameNotification*(): GameNotification =
-    result = GameNotification()
+    result = jnewNamed(GameNotification(), "org.allbinary.game.ag.layer.hud.basic.notification.GameNotification")
     initGameNotification(result)
 
 method add*(this: GameNotification, string: string, seconds: int32, basicColor: BasicColor) {.base.} =

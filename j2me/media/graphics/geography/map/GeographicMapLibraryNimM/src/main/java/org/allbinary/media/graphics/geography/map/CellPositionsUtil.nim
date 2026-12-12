@@ -68,7 +68,7 @@ proc initCellPositionsUtil*(this: CellPositionsUtil) =
     this.initFieldsCellPositionsUtil()
 
 proc newCellPositionsUtil*(): CellPositionsUtil =
-    result = CellPositionsUtil()
+    result = jnewNamed(CellPositionsUtil(), "org.allbinary.media.graphics.geography.map.CellPositionsUtil")
     initCellPositionsUtil(result)
 
 proc getInstance*(t: typedesc[CellPositionsUtil]): CellPositionsUtil {.discardable.} =

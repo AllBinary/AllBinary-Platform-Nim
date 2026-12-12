@@ -38,7 +38,7 @@ proc initInputAutomationConfigurationUtil*(this: InputAutomationConfigurationUti
         discard
 
 proc newInputAutomationConfigurationUtil*(): InputAutomationConfigurationUtil =
-    result = InputAutomationConfigurationUtil()
+    result = jnewNamed(InputAutomationConfigurationUtil(), "org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil")
     initInputAutomationConfigurationUtil(result)
 
 proc getChangeEvent*(t: typedesc[InputAutomationConfigurationUtil], inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): InputAutomationConfigurationModuleChangeEvent {.discardable.} =

@@ -40,7 +40,7 @@ proc initOpenGLResources*(this: OpenGLResources) =
     discard
 
 proc newOpenGLResources*(): OpenGLResources =
-    result = OpenGLResources()
+    result = jnewNamed(OpenGLResources(), "org.platform.OpenGLResources")
     initOpenGLResources(result)
 
 proc getInstance*(t: typedesc[OpenGLResources]): OpenGLResources {.discardable.} =

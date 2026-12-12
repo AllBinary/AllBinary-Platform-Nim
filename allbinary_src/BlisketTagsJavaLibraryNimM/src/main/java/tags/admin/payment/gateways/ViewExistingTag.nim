@@ -39,7 +39,7 @@ proc initViewExistingTag*(this: ViewExistingTag) =
         discard
 
 proc newViewExistingTag*(): ViewExistingTag =
-    result = ViewExistingTag()
+    result = jnewNamed(ViewExistingTag(), "tags.admin.payment.gateways.ViewExistingTag")
     initViewExistingTag(result)
 
 method doStartTag*(this: ViewExistingTag): int32 {.discardable.} =
@@ -51,7 +51,7 @@ method doStartTag*(this: ViewExistingTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

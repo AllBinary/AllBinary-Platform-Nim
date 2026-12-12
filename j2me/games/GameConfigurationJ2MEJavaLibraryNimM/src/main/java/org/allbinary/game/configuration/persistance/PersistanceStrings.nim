@@ -71,7 +71,7 @@ proc initPersistanceStrings*(this: PersistanceStrings) =
     this.initFieldsPersistanceStrings()
 
 proc newPersistanceStrings*(): PersistanceStrings =
-    result = PersistanceStrings()
+    result = jnewNamed(PersistanceStrings(), "org.allbinary.game.configuration.persistance.PersistanceStrings")
     initPersistanceStrings(result)
 
 proc getInstance*(t: typedesc[PersistanceStrings]): PersistanceStrings {.discardable.} =

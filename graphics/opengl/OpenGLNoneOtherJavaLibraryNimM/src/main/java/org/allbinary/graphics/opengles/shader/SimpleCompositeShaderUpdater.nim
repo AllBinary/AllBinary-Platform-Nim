@@ -32,7 +32,7 @@ proc initSimpleCompositeShaderUpdater*(this: SimpleCompositeShaderUpdater, unifo
         initCompositeShaderUpdater(this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
 
 proc newSimpleCompositeShaderUpdater*(uniformBlockArray: JArray[string], uniformArray: JArray[string], attributeArray: JArray[string], attributeHandleArray: JArray[int32]): SimpleCompositeShaderUpdater =
-    result = SimpleCompositeShaderUpdater()
+    result = jnewNamed(SimpleCompositeShaderUpdater(), "org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater")
     initSimpleCompositeShaderUpdater(result, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
 
 when declared(newSimpleCompositeShaderUpdaterHook4):

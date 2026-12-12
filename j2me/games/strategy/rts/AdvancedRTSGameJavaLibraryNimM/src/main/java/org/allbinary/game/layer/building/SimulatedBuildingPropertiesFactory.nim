@@ -68,7 +68,7 @@ proc initSimulatedBuildingPropertiesFactory*(this: SimulatedBuildingPropertiesFa
     initBuildingPropertiesFactory(this)
 
 proc newSimulatedBuildingPropertiesFactory*(): SimulatedBuildingPropertiesFactory =
-    result = SimulatedBuildingPropertiesFactory()
+    result = jnewNamed(SimulatedBuildingPropertiesFactory(), "org.allbinary.game.layer.building.SimulatedBuildingPropertiesFactory")
     initSimulatedBuildingPropertiesFactory(result)
 
 proc getInstance*(t: typedesc[SimulatedBuildingPropertiesFactory]): SimulatedBuildingPropertiesFactory {.discardable.} =

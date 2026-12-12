@@ -31,7 +31,7 @@ proc initSwtOpenGLESImageBridge*(this: SwtOpenGLESImageBridge) =
         discard
 
 proc newSwtOpenGLESImageBridge*(): SwtOpenGLESImageBridge =
-    result = SwtOpenGLESImageBridge()
+    result = jnewNamed(SwtOpenGLESImageBridge(), "org.allbinary.media.image.SwtOpenGLESImageBridge")
     initSwtOpenGLESImageBridge(result)
 
 proc addImage*(t: typedesc[SwtOpenGLESImageBridge], util: OpenGLUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =

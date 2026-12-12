@@ -66,7 +66,7 @@ proc initFinalPositionRaceTrackFactory*(this: FinalPositionRaceTrackFactory) =
         discard
 
 proc newFinalPositionRaceTrackFactory*(): FinalPositionRaceTrackFactory =
-    result = FinalPositionRaceTrackFactory()
+    result = jnewNamed(FinalPositionRaceTrackFactory(), "org.allbinary.media.graphics.geography.map.racetrack.FinalPositionRaceTrackFactory")
     initFinalPositionRaceTrackFactory(result)
 
 proc getInstance*(t: typedesc[FinalPositionRaceTrackFactory]): int32 {.discardable.} =

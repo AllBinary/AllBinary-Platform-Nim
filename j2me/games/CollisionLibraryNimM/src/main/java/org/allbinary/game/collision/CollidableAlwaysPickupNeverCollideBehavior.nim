@@ -39,7 +39,7 @@ proc initCollidableAlwaysPickupNeverCollideBehavior*(this: CollidableAlwaysPicku
         initCollidableNeverCollideBehavior(this, true)
 
 proc newCollidableAlwaysPickupNeverCollideBehavior*(): CollidableAlwaysPickupNeverCollideBehavior =
-    result = CollidableAlwaysPickupNeverCollideBehavior()
+    result = jnewNamed(CollidableAlwaysPickupNeverCollideBehavior(), "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior")
     initCollidableAlwaysPickupNeverCollideBehavior(result)
 
 method getCollisionTypeWith*(this: CollidableAlwaysPickupNeverCollideBehavior, layerInterface: AllBinaryLayer): CollisionType {.discardable.} =

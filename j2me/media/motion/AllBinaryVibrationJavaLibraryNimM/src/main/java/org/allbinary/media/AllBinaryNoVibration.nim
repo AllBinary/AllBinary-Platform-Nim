@@ -50,7 +50,7 @@ proc initAllBinaryNoVibration*(this: AllBinaryNoVibration) =
     initAllBinaryVibrationME(this)
 
 proc newAllBinaryNoVibration*(): AllBinaryNoVibration =
-    result = AllBinaryNoVibration()
+    result = jnewNamed(AllBinaryNoVibration(), "org.allbinary.media.AllBinaryNoVibration")
     initAllBinaryNoVibration(result)
 
 method vibrate*(this: AllBinaryNoVibration, duration: int32, `type`: int32, volume: int32) =

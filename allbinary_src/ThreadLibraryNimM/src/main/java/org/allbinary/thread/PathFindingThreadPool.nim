@@ -60,14 +60,14 @@ proc initPathFindingThreadPool*(this: PathFindingThreadPool, poolName: string, n
         initThreadPool(this, poolName, numThreads, ThreadPool.NORMAL_PRIORITY)
 
 proc newPathFindingThreadPool*(poolName: string, numThreads: int32, priority: int32): PathFindingThreadPool =
-    result = PathFindingThreadPool()
+    result = jnewNamed(PathFindingThreadPool(), "org.allbinary.thread.PathFindingThreadPool")
     initPathFindingThreadPool(result, poolName, numThreads, priority)
 
 method runTaskWithPriority*(this: PathFindingThreadPool, task: PriorityRunnable) =
-        jSuperStatement(procCall ThreadPool(this).runTaskWithPriority(task))
+        jSuperStatement(procCall(ThreadPool(this).runTaskWithPriority(task)))
 
 method runTask*(this: PathFindingThreadPool, task: Runnable) =
-        jSuperStatement(procCall ThreadPool(this).runTask(task))
+        jSuperStatement(procCall(ThreadPool(this).runTask(task)))
 
 method startTask*(this: PathFindingThreadPool, task: Runnable) =
         discard

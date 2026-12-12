@@ -49,7 +49,7 @@ proc initValidation*(this: Validation) =
     this.initFieldsValidation()
 
 proc newValidation*(): Validation =
-    result = Validation()
+    result = jnewNamed(Validation(), "org.allbinary.logic.control.validate.Validation")
     initValidation(result)
 
 method isValid*(this: Validation): bool {.discardable.} =

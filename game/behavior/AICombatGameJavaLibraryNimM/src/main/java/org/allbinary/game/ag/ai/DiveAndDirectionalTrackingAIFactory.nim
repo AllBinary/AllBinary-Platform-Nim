@@ -54,7 +54,7 @@ proc initDiveAndDirectionalTrackingAIFactory*(this: DiveAndDirectionalTrackingAI
     discard
 
 proc newDiveAndDirectionalTrackingAIFactory*(): DiveAndDirectionalTrackingAIFactory =
-    result = DiveAndDirectionalTrackingAIFactory()
+    result = jnewNamed(DiveAndDirectionalTrackingAIFactory(), "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAIFactory")
     initDiveAndDirectionalTrackingAIFactory(result)
 
 method getInstance*(this: DiveAndDirectionalTrackingAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

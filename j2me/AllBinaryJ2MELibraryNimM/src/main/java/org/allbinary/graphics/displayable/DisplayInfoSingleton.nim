@@ -215,7 +215,7 @@ proc initDisplayInfoSingleton*(this: DisplayInfoSingleton) =
             this.scaleLargestTo = 1080'f32
 
 proc newDisplayInfoSingleton*(): DisplayInfoSingleton =
-    result = DisplayInfoSingleton()
+    result = jnewNamed(DisplayInfoSingleton(), "org.allbinary.graphics.displayable.DisplayInfoSingleton")
     initDisplayInfoSingleton(result)
 
 method getLastHalf*(this: DisplayInfoSingleton): JArray[int32] {.base, discardable.} =

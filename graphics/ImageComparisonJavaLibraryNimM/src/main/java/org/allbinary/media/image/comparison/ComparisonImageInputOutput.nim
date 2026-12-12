@@ -86,7 +86,7 @@ proc initComparisonImageInputOutput*(this: ComparisonImageInputOutput) =
         discard
 
 proc newComparisonImageInputOutput*(): ComparisonImageInputOutput =
-    result = ComparisonImageInputOutput()
+    result = jnewNamed(ComparisonImageInputOutput(), "org.allbinary.media.image.comparison.ComparisonImageInputOutput")
     initComparisonImageInputOutput(result)
 
 method save*(this: ComparisonImageInputOutput, frame: int64) =

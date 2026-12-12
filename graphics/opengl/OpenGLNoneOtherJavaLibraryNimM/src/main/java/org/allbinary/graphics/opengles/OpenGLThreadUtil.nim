@@ -34,7 +34,7 @@ proc initOpenGLThreadUtil*(this: OpenGLThreadUtil) =
     discard
 
 proc newOpenGLThreadUtil*(): OpenGLThreadUtil =
-    result = OpenGLThreadUtil()
+    result = jnewNamed(OpenGLThreadUtil(), "org.allbinary.graphics.opengles.OpenGLThreadUtil")
     initOpenGLThreadUtil(result)
 
 proc getInstance*(t: typedesc[OpenGLThreadUtil]): OpenGLThreadUtil {.discardable.} =

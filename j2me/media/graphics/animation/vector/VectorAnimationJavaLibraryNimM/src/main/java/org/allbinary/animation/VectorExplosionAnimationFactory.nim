@@ -61,7 +61,7 @@ proc initVectorExplosionAnimationFactory*(this: VectorExplosionAnimationFactory,
         this.setBasicColorP(basicColor)
 
 proc newVectorExplosionAnimationFactory*(basicColor: BasicColor, animationBehaviorFactory: AnimationBehaviorFactory): VectorExplosionAnimationFactory =
-    result = VectorExplosionAnimationFactory()
+    result = jnewNamed(VectorExplosionAnimationFactory(), "org.allbinary.animation.VectorExplosionAnimationFactory")
     initVectorExplosionAnimationFactory(result, basicColor, animationBehaviorFactory)
 
 method getInstanceAnimation*(this: VectorExplosionAnimationFactory, animationInterface: Animation): Animation {.discardable.} =

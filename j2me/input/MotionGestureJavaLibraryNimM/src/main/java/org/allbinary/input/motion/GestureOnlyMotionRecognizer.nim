@@ -85,7 +85,7 @@ proc initGestureOnlyMotionRecognizer*(this: GestureOnlyMotionRecognizer) =
         this.motionGestureRecognizer = newMotionGestureRecognizer(this.id)
 
 proc newGestureOnlyMotionRecognizer*(): GestureOnlyMotionRecognizer =
-    result = GestureOnlyMotionRecognizer()
+    result = jnewNamed(GestureOnlyMotionRecognizer(), "org.allbinary.input.motion.GestureOnlyMotionRecognizer")
     initGestureOnlyMotionRecognizer(result)
 
 method processStartMotionEvent*(this: GestureOnlyMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) =

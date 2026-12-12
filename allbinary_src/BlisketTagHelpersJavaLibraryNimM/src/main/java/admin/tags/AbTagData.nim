@@ -46,6 +46,6 @@ proc initAbTagData*(this: AbTagData) =
         discard
 
 proc newAbTagData*(): AbTagData =
-    result = AbTagData()
+    result = jnewNamed(AbTagData(), "admin.tags.AbTagData")
     initAbTagData(result)
 

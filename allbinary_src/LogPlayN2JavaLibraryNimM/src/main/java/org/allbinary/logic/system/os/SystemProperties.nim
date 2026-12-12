@@ -64,7 +64,7 @@ proc initSystemProperties*(this: SystemProperties) =
         discard
 
 proc newSystemProperties*(): SystemProperties =
-    result = SystemProperties()
+    result = jnewNamed(SystemProperties(), "org.allbinary.logic.system.os.SystemProperties")
     initSystemProperties(result)
 
 method getName*(this: SystemProperties): string {.base, discardable.} =

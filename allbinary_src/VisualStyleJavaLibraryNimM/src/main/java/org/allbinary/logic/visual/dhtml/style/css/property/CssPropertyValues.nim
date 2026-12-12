@@ -81,7 +81,7 @@ proc initCssPropertyValues*(this: CssPropertyValues) =
         this.propertyValueVector = newBasicArrayListD()
 
 proc newCssPropertyValues*(): CssPropertyValues =
-    result = CssPropertyValues()
+    result = jnewNamed(CssPropertyValues(), "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues")
     initCssPropertyValues(result)
 
 proc initCssPropertyValues*(this: CssPropertyValues, node: Node) =
@@ -110,11 +110,11 @@ proc initCssPropertyValues*(this: CssPropertyValues, node: Node) =
             while index < size2:
                 defer: index = index +% 1
                 var indexInt: int32 = index
-                var propertyValue: string = jstr(indexPropertyValueHashMap.get(indexInt.toString()))
+                var propertyValue: string = jCastString(indexPropertyValueHashMap.get(indexInt.toString()))
                 this.propertyValueVector.add(propertyValue)
 
 proc newCssPropertyValues*(node: Node): CssPropertyValues =
-    result = CssPropertyValues()
+    result = jnewNamed(CssPropertyValues(), "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues")
     initCssPropertyValues(result, node)
 
 method toHashMap*(this: CssPropertyValues): HashMap {.base, discardable.} =
@@ -127,7 +127,7 @@ method toHashMap*(this: CssPropertyValues): HashMap {.base, discardable.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var value: string = jstr(this.propertyValueVector.get(index))
+                var value: string = jCastString(this.propertyValueVector.get(index))
                 stringBuffer.delete(0, stringBuffer.length())
                 stringBuffer.append(cssPropertyValueData.NAME)
                 stringBuffer.append(commonSeps.BRACKET_OPEN)

@@ -56,7 +56,7 @@ proc initTechEventHandler*(this: TechEventHandler) =
         discard
 
 proc newTechEventHandler*(): TechEventHandler =
-    result = TechEventHandler()
+    result = jnewNamed(TechEventHandler(), "org.allbinary.game.rts.technology.event.TechEventHandler")
     initTechEventHandler(result)
 
 proc getInstance*(t: typedesc[TechEventHandler]): TechEventHandler {.discardable.} =

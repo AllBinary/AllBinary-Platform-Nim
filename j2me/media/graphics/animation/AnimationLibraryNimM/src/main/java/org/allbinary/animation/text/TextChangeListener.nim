@@ -46,7 +46,7 @@ proc initTextChangeListener*(this: TextChangeListener) =
     discard
 
 proc newTextChangeListener*(): TextChangeListener =
-    result = TextChangeListener()
+    result = jnewNamed(TextChangeListener(), "org.allbinary.animation.text.TextChangeListener")
     initTextChangeListener(result)
 
 proc getInstance*(t: typedesc[TextChangeListener]): TextChangeListener {.discardable.} =

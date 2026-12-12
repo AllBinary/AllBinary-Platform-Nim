@@ -37,7 +37,7 @@ proc initNoThirdPartyStore*(this: NoThirdPartyStore) =
         initThirdPartyStore(this, StringUtil.getInstance().EMPTY_STRING)
 
 proc newNoThirdPartyStore*(): NoThirdPartyStore =
-    result = NoThirdPartyStore()
+    result = jnewNamed(NoThirdPartyStore(), "org.allbinary.thirdparty.store.NoThirdPartyStore")
     initNoThirdPartyStore(result)
 
 method authorize*(this: NoThirdPartyStore, clientInformationInterface: AbeClientInformationInterface) =

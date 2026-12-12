@@ -46,7 +46,7 @@ proc initTable*(this: Table) =
     this.initFieldsTable()
 
 proc newTable*(): Table =
-    result = Table()
+    result = jnewNamed(Table(), "admin.taghelpers.Table")
     initTable(result)
 
 method drop*(this: Table): string {.discardable.} =

@@ -64,7 +64,7 @@ proc initBooleanFactory*(this: BooleanFactory) =
     this.initFieldsBooleanFactory()
 
 proc newBooleanFactory*(): BooleanFactory =
-    result = BooleanFactory()
+    result = jnewNamed(BooleanFactory(), "org.allbinary.logic.java.bool.BooleanFactory")
     initBooleanFactory(result)
 
 proc getInstance*(t: typedesc[BooleanFactory]): BooleanFactory {.discardable.} =

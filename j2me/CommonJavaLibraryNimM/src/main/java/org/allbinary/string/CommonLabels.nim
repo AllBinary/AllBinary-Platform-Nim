@@ -79,7 +79,7 @@ proc initCommonLabels*(this: CommonLabels) =
     this.initFieldsCommonLabels()
 
 proc newCommonLabels*(): CommonLabels =
-    result = CommonLabels()
+    result = jnewNamed(CommonLabels(), "org.allbinary.string.CommonLabels")
     initCommonLabels(result)
 
 proc getInstance*(t: typedesc[CommonLabels]): CommonLabels {.discardable.} =

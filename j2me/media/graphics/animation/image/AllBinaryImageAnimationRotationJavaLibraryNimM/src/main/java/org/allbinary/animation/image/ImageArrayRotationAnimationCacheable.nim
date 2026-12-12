@@ -45,7 +45,7 @@ proc initImageArrayRotationAnimationCacheable*(this: ImageArrayRotationAnimation
         initAdjustedImageArrayRotationAnimation(this, (ImageArrayRotationAnimationInfo(JObject(anyType))).getImageArray(), (ImageArrayRotationAnimationInfo(JObject(anyType))).getAngleInfoP(), (ImageArrayRotationAnimationInfo(JObject(anyType))).getTotalAngle(), (ImageArrayRotationAnimationInfo(JObject(anyType))).getDx(), (ImageArrayRotationAnimationInfo(JObject(anyType))).getDy(), animationBehavior)
 
 proc newImageArrayRotationAnimationCacheable*(anyType: JObject, animationBehavior: AnimationBehavior): ImageArrayRotationAnimationCacheable =
-    result = ImageArrayRotationAnimationCacheable()
+    result = jnewNamed(ImageArrayRotationAnimationCacheable(), "org.allbinary.animation.image.ImageArrayRotationAnimationCacheable")
     initImageArrayRotationAnimationCacheable(result, anyType, animationBehavior)
 
 method getKey*(this: ImageArrayRotationAnimationCacheable): JObject {.discardable.} =

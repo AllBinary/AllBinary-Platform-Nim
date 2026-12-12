@@ -16,6 +16,6 @@ proc initEGLConfig*(this: EGLConfig) =
         raise newJException("RuntimeException", "")
 
 proc newEGLConfig*(): EGLConfig =
-    result = EGLConfig()
+    result = jnewNamed(EGLConfig(), "javax.microedition.khronos.egl.EGLConfig")
     initEGLConfig(result)
 

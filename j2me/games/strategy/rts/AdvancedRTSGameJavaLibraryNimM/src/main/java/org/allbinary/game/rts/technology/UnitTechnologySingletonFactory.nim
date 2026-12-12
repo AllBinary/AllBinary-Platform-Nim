@@ -75,7 +75,7 @@ proc initUnitTechnologySingletonFactory*(this: UnitTechnologySingletonFactory) =
         discard
 
 proc newUnitTechnologySingletonFactory*(): UnitTechnologySingletonFactory =
-    result = UnitTechnologySingletonFactory()
+    result = jnewNamed(UnitTechnologySingletonFactory(), "org.allbinary.game.rts.technology.UnitTechnologySingletonFactory")
     initUnitTechnologySingletonFactory(result)
 
 method init*(this: UnitTechnologySingletonFactory) {.base.} =

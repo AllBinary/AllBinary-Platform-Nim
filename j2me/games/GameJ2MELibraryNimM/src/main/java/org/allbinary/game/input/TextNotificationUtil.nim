@@ -79,7 +79,7 @@ proc initTextNotificationUtil*(this: TextNotificationUtil) =
     this.initFieldsTextNotificationUtil()
 
 proc newTextNotificationUtil*(): TextNotificationUtil =
-    result = TextNotificationUtil()
+    result = jnewNamed(TextNotificationUtil(), "org.allbinary.game.input.TextNotificationUtil")
     initTextNotificationUtil(result)
 
 proc getInstance*(t: typedesc[TextNotificationUtil]): TextNotificationUtil {.discardable.} =

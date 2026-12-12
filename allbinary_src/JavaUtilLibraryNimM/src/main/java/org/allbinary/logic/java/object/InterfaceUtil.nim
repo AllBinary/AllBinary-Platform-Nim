@@ -39,7 +39,7 @@ proc initInterfaceUtil*(this: InterfaceUtil) =
         discard
 
 proc newInterfaceUtil*(): InterfaceUtil =
-    result = InterfaceUtil()
+    result = jnewNamed(InterfaceUtil(), "org.allbinary.logic.java.anyType.InterfaceUtil")
     initInterfaceUtil(result)
 
 proc viewAll*(t: typedesc[InterfaceUtil], myClass: string, lineBreak: string): string {.discardable.} =

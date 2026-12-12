@@ -45,7 +45,7 @@ proc initImageActionScriptOutputJPanel_Anon_initComponents_4*(this: ImageActionS
         this.jouter = jouter
 
 proc newImageActionScriptOutputJPanel_Anon_initComponents_4*(jouter: ImageActionScriptOutputJPanel): ImageActionScriptOutputJPanel_Anon_initComponents_4 =
-    result = ImageActionScriptOutputJPanel_Anon_initComponents_4()
+    result = jnewNamed(ImageActionScriptOutputJPanel_Anon_initComponents_4(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel_Anon_initComponents_4")
     initImageActionScriptOutputJPanel_Anon_initComponents_4(result, jouter)
 
 method actionPerformed*(this: ImageActionScriptOutputJPanel_Anon_initComponents_4, evt: ActionEvent) =

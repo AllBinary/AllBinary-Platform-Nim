@@ -53,7 +53,7 @@ proc initStartIntermissionProcessor*(this: StartIntermissionProcessor, gameCanva
         this.gameCanvas = gameCanvas
 
 proc newStartIntermissionProcessor*(gameCanvas: AllBinaryGameCanvas): StartIntermissionProcessor =
-    result = StartIntermissionProcessor()
+    result = jnewNamed(StartIntermissionProcessor(), "org.allbinary.game.displayable.canvas.StartIntermissionProcessor")
     initStartIntermissionProcessor(result, gameCanvas)
 
 method process*(this: StartIntermissionProcessor) =

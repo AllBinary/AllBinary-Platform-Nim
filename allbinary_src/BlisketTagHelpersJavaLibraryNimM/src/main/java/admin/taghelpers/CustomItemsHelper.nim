@@ -60,7 +60,7 @@ proc initCustomItemsHelper*(this: CustomItemsHelper, hashMap: HashMap, pageConte
         this.portion = newPortion(hashMap)
 
 proc newCustomItemsHelper*(hashMap: HashMap, pageContext: PageContext): CustomItemsHelper =
-    result = CustomItemsHelper()
+    result = jnewNamed(CustomItemsHelper(), "admin.taghelpers.CustomItemsHelper")
     initCustomItemsHelper(result, hashMap, pageContext)
 
 method create*(this: CustomItemsHelper): string {.discardable.} =

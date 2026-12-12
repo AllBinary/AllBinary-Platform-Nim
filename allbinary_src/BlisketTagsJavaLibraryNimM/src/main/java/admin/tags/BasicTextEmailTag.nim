@@ -64,7 +64,7 @@ proc initBasicTextEmailTag*(this: BasicTextEmailTag) =
         discard
 
 proc newBasicTextEmailTag*(): BasicTextEmailTag =
-    result = BasicTextEmailTag()
+    result = jnewNamed(BasicTextEmailTag(), "admin.tags.BasicTextEmailTag")
     initBasicTextEmailTag(result)
 
 method setSubject*(this: BasicTextEmailTag, value: string) =

@@ -57,7 +57,7 @@ proc initAnalogLocationInput*(this: AnalogLocationInput, playerId: int32) =
         this.customGPoint = newCustomGPoint(0, 0, 0)
 
 proc newAnalogLocationInput*(playerId: int32): AnalogLocationInput =
-    result = AnalogLocationInput()
+    result = jnewNamed(AnalogLocationInput(), "org.allbinary.game.input.analog.AnalogLocationInput")
     initAnalogLocationInput(result, playerId)
 
 method getPlayerId*(this: AnalogLocationInput): int32 {.base, discardable.} =

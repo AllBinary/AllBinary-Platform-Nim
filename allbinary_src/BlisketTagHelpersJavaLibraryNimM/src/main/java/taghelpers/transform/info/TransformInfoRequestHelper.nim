@@ -61,7 +61,7 @@ proc initTransformInfoRequestHelper*(this: TransformInfoRequestHelper, propertie
         this.transformInfoInterface = newTransformInfoHttpStoreNoManipulation(propertiesHashMap, pageContext)
 
 proc newTransformInfoRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoRequestHelper =
-    result = TransformInfoRequestHelper()
+    result = jnewNamed(TransformInfoRequestHelper(), "taghelpers.transform.info.TransformInfoRequestHelper")
     initTransformInfoRequestHelper(result, propertiesHashMap, pageContext)
 
 method update*(this: TransformInfoRequestHelper): string {.discardable.} =
@@ -97,7 +97,7 @@ method insert*(this: TransformInfoRequestHelper): string {.discardable.} =
 method delete*(this: TransformInfoRequestHelper): string {.discardable.} =
         try:
             var success: string = "Delete Successfully"
-            TransformInfoEntityBuilder.getInstance().delete(jstr(this.transformInfoInterface.getKey()))
+            TransformInfoEntityBuilder.getInstance().delete(jCastString(this.transformInfoInterface.getKey()))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):
                 this.logUtil.putF(success, this, "delete()")
             return success

@@ -57,7 +57,7 @@ proc initHelperTag*(this: HelperTag, tagHelperFactoryInterface: TagHelperFactory
         this.tagHelperFactoryInterface = tagHelperFactoryInterface
 
 proc newHelperTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): HelperTag =
-    result = HelperTag()
+    result = jnewNamed(HelperTag(), "tags.HelperTag")
     initHelperTag(result, tagHelperFactoryInterface)
 
 method setHelper*(this: HelperTag) =
@@ -73,7 +73,7 @@ method doEndTag*(this: HelperTag): int32 {.discardable.} =
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
             this.logUtilOfHelperTag.putF("Tag Ended", this, "doEndTag")
         this.anyType = nil
-        return procCall PropertiesTag(this).doEndTag()
+        return procCall(PropertiesTag(this).doEndTag())
 
 when declared(newHelperTagHook1):
     newHelperTagHook1 = proc (tagHelperFactoryInterface: TagHelperFactoryInterface): PropertiesTag = newHelperTag(tagHelperFactoryInterface)

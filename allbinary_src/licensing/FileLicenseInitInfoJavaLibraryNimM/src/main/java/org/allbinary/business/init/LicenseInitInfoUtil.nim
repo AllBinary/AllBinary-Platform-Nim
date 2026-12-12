@@ -96,7 +96,7 @@ proc initLicenseInitInfoUtil*(this: LicenseInitInfoUtil) =
     this.initFieldsLicenseInitInfoUtil()
 
 proc newLicenseInitInfoUtil*(): LicenseInitInfoUtil =
-    result = LicenseInitInfoUtil()
+    result = jnewNamed(LicenseInitInfoUtil(), "org.allbinary.business.init.LicenseInitInfoUtil")
     initLicenseInitInfoUtil(result)
 
 proc getInstance*(t: typedesc[LicenseInitInfoUtil]): LicenseInitInfoUtil {.discardable.} =

@@ -90,7 +90,7 @@ proc initImageSwtRotationUtil*(this: ImageSwtRotationUtil) =
         discard
 
 proc newImageSwtRotationUtil*(): ImageSwtRotationUtil =
-    result = ImageSwtRotationUtil()
+    result = jnewNamed(ImageSwtRotationUtil(), "org.allbinary.media.image.ImageSwtRotationUtil")
     initImageSwtRotationUtil(result)
 
 method getRotatedImage*(this: ImageSwtRotationUtil, bufferedImage: JQ_org_eclipse_swt_graphics_ImageModule.Image, totalAngle: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =

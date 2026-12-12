@@ -44,6 +44,6 @@ proc initTitleResource*(this: TitleResource) =
     discard
 
 proc newTitleResource*(): TitleResource =
-    result = TitleResource()
+    result = jnewNamed(TitleResource(), "org.allbinary.game.displayable.canvas.TitleResource")
     initTitleResource(result)
 

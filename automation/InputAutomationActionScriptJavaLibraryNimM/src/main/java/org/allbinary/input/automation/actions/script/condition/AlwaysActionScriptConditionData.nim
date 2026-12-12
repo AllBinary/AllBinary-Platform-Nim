@@ -67,6 +67,6 @@ proc initAlwaysActionScriptConditionData*(this: AlwaysActionScriptConditionData)
         discard
 
 proc newAlwaysActionScriptConditionData*(): AlwaysActionScriptConditionData =
-    result = AlwaysActionScriptConditionData()
+    result = jnewNamed(AlwaysActionScriptConditionData(), "org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionData")
     initAlwaysActionScriptConditionData(result)
 

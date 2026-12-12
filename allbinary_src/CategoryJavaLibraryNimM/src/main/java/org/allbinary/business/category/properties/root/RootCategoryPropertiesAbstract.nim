@@ -80,7 +80,7 @@ proc initRootCategoryPropertiesAbstract*(this: RootCategoryPropertiesAbstract) =
         discard
 
 proc newRootCategoryPropertiesAbstract*(): RootCategoryPropertiesAbstract =
-    result = RootCategoryPropertiesAbstract()
+    result = jnewNamed(RootCategoryPropertiesAbstract(), "org.allbinary.business.category.properties.root.RootCategoryPropertiesAbstract")
     initRootCategoryPropertiesAbstract(result)
 
 method getKey*(this: RootCategoryPropertiesAbstract): JObject {.base, discardable.} =

@@ -61,7 +61,7 @@ proc initAbSqlTable*(this: AbSqlTable, databaseConnectionInfoInterface: DbConnec
         this.initFieldsAbSqlTable()
 
 proc newAbSqlTable*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTable =
-    result = AbSqlTable()
+    result = jnewNamed(AbSqlTable(), "org.allbinary.logic.communication.sql.AbSqlTable")
     initAbSqlTable(result, databaseConnectionInfoInterface)
 
 method setTableName*(this: AbSqlTable, tableName: string) {.base.} =

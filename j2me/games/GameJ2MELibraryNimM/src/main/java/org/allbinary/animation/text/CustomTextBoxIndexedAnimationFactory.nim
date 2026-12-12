@@ -69,7 +69,7 @@ proc initCustomTextBoxIndexedAnimationFactory*(this: CustomTextBoxIndexedAnimati
         this.maxLength = maxLength
 
 proc newCustomTextBoxIndexedAnimationFactory*(fontSize: int32, maxLength: int32): CustomTextBoxIndexedAnimationFactory =
-    result = CustomTextBoxIndexedAnimationFactory()
+    result = jnewNamed(CustomTextBoxIndexedAnimationFactory(), "org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory")
     initCustomTextBoxIndexedAnimationFactory(result, fontSize, maxLength)
 
 method getInstance*(this: CustomTextBoxIndexedAnimationFactory, instanceId: int32): Animation {.discardable.} =

@@ -47,7 +47,7 @@ proc initNullLocationPaintable*(this: NullLocationPaintable) =
     initLocationPaintable(this)
 
 proc newNullLocationPaintable*(): NullLocationPaintable =
-    result = NullLocationPaintable()
+    result = jnewNamed(NullLocationPaintable(), "org.allbinary.graphics.paint.NullLocationPaintable")
     initNullLocationPaintable(result)
 
 proc getInstance*(t: typedesc[NullLocationPaintable]): NullLocationPaintable {.discardable.} =

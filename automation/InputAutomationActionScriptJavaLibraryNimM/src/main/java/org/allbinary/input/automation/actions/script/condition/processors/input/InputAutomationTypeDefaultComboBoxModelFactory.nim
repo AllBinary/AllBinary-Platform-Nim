@@ -38,7 +38,7 @@ proc initInputAutomationTypeDefaultComboBoxModelFactory*(this: InputAutomationTy
         discard
 
 proc newInputAutomationTypeDefaultComboBoxModelFactory*(): InputAutomationTypeDefaultComboBoxModelFactory =
-    result = InputAutomationTypeDefaultComboBoxModelFactory()
+    result = jnewNamed(InputAutomationTypeDefaultComboBoxModelFactory(), "org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeDefaultComboBoxModelFactory")
     initInputAutomationTypeDefaultComboBoxModelFactory(result)
 
 proc getInstance*(t: typedesc[InputAutomationTypeDefaultComboBoxModelFactory]): DefaultComboBoxModel {.discardable.} =
@@ -50,7 +50,7 @@ proc getInstance*(t: typedesc[InputAutomationTypeDefaultComboBoxModelFactory]): 
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                defaultComboBoxModel.addElement(jstr(nameArray[index]))
+                defaultComboBoxModel.addElement(jCastString(nameArray[index]))
         return defaultComboBoxModel
 
 when defined(jStaticCheck):

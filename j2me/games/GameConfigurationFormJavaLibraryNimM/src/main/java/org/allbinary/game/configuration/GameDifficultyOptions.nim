@@ -81,14 +81,14 @@ proc initGameDifficultyOptions*(this: GameDifficultyOptions, commandListener: Co
         this.setSelectedId(gameDifficultyFactory.getLevel())
 
 proc newGameDifficultyOptions*(commandListener: CommandListener, title: string, list: BasicArrayList, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): GameDifficultyOptions =
-    result = GameDifficultyOptions()
+    result = jnewNamed(GameDifficultyOptions(), "org.allbinary.game.configuration.GameDifficultyOptions")
     initGameDifficultyOptions(result, commandListener, title, list, backgrounBasicColor, foregroundBasicColor)
 
 method open*(this: GameDifficultyOptions) =
-        jSuperStatement(procCall CommandForm(this).open())
+        jSuperStatement(procCall(CommandForm(this).open()))
 
 method close*(this: GameDifficultyOptions) =
-        jSuperStatement(procCall CommandForm(this).close())
+        jSuperStatement(procCall(CommandForm(this).close()))
         this.save()
 
 method save*(this: GameDifficultyOptions) {.base.} =
@@ -104,7 +104,7 @@ method initCommands*(this: GameDifficultyOptions, cmdListener: CommandListener) 
 method update*(this: GameDifficultyOptions) =
         this.deleteAll()
         this.add(this.list, "Difficulty", Choice.EXCLUSIVE)
-        jSuperStatement(procCall CommandForm(this).update())
+        jSuperStatement(procCall(CommandForm(this).update()))
 
 method add*(this: GameDifficultyOptions, list: BasicArrayList, name: string, option: int32) {.base.} =
         let choiceGroup: ChoiceGroup = this.getChoiceGroup(list, name, option)

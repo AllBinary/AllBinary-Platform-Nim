@@ -53,7 +53,7 @@ proc initStoreValidationTransformTag*(this: StoreValidationTransformTag) =
         this.initFieldsStoreValidationTransformTag()
 
 proc newStoreValidationTransformTag*(): StoreValidationTransformTag =
-    result = StoreValidationTransformTag()
+    result = jnewNamed(StoreValidationTransformTag(), "tags.StoreValidationTransformTag")
     initStoreValidationTransformTag(result)
 
 method setStoreName*(this: StoreValidationTransformTag, value: string) =
@@ -64,7 +64,7 @@ method doStartTag*(this: StoreValidationTransformTag): int32 {.discardable.} =
         try:
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                 this.logUtilOfStoreValidationTransformTag.putF("Tag Start", this, this.tagStrings.DO_START_TAG)
-            return procCall ValidationTransformTag(this).doStartTag()
+            return procCall(ValidationTransformTag(this).doStartTag())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e)

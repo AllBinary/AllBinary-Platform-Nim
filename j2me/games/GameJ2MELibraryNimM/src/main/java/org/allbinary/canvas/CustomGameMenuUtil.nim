@@ -38,7 +38,7 @@ proc initCustomGameMenuUtil*(this: CustomGameMenuUtil) =
     discard
 
 proc newCustomGameMenuUtil*(): CustomGameMenuUtil =
-    result = CustomGameMenuUtil()
+    result = jnewNamed(CustomGameMenuUtil(), "org.allbinary.canvas.CustomGameMenuUtil")
     initCustomGameMenuUtil(result)
 
 proc add*(t: typedesc[CustomGameMenuUtil], canvas: MyCanvas) =

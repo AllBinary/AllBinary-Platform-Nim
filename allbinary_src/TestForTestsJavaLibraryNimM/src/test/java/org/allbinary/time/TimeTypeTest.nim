@@ -34,7 +34,7 @@ proc initTimeTypeTest*(this: TimeTypeTest) =
     discard
 
 proc newTimeTypeTest*(): TimeTypeTest =
-    result = TimeTypeTest()
+    result = jnewNamed(TimeTypeTest(), "org.allbinary.time.TimeTypeTest")
     initTimeTypeTest(result)
 
 proc millisForHourLocal*(t: typedesc[TimeTypeTest], hour: int32): int64 {.discardable.} =

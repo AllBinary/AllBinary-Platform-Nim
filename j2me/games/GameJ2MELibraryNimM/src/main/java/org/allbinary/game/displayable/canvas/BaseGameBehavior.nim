@@ -72,7 +72,7 @@ proc initBaseGameBehavior*(this: BaseGameBehavior) =
     initDemoGameBehavior(this)
 
 proc newBaseGameBehavior*(): BaseGameBehavior =
-    result = BaseGameBehavior()
+    result = jnewNamed(BaseGameBehavior(), "org.allbinary.game.displayable.canvas.BaseGameBehavior")
     initBaseGameBehavior(result)
 
 proc getInstance*(t: typedesc[BaseGameBehavior]): DemoGameBehavior {.discardable.} =

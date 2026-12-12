@@ -66,7 +66,7 @@ proc initCharacterSetData*(this: CharacterSetData) =
         discard
 
 proc newCharacterSetData*(): CharacterSetData =
-    result = CharacterSetData()
+    result = jnewNamed(CharacterSetData(), "org.allbinary.logic.java.characters.CharacterSetData")
     initCharacterSetData(result)
 
 when defined(jStaticCheck):

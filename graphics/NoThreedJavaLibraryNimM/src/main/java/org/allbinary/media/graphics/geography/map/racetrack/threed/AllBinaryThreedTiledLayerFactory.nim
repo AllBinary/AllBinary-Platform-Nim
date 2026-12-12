@@ -52,7 +52,7 @@ proc initAllBinaryThreedTiledLayerFactory*(this: AllBinaryThreedTiledLayerFactor
     discard
 
 proc newAllBinaryThreedTiledLayerFactory*(): AllBinaryThreedTiledLayerFactory =
-    result = AllBinaryThreedTiledLayerFactory()
+    result = jnewNamed(AllBinaryThreedTiledLayerFactory(), "org.allbinary.media.graphics.geography.map.racetrack.threed.AllBinaryThreedTiledLayerFactory")
     initAllBinaryThreedTiledLayerFactory(result)
 
 proc getInstance*(t: typedesc[AllBinaryThreedTiledLayerFactory]): AllBinaryThreedTiledLayerFactory {.discardable.} =

@@ -56,7 +56,7 @@ proc initInputTypeData*(this: InputTypeData) =
         discard
 
 proc newInputTypeData*(): InputTypeData =
-    result = InputTypeData()
+    result = jnewNamed(InputTypeData(), "org.allbinary.logic.io.InputTypeData")
     initInputTypeData(result)
 
 when defined(jStaticCheck):

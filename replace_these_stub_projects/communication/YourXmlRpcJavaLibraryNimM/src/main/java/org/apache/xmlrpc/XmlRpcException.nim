@@ -16,7 +16,7 @@ proc initXmlRpcException*(this: XmlRpcException, code: int32, message: string) =
         initJException(this, message)
 
 proc newXmlRpcException*(code: int32, message: string): XmlRpcException =
-    result = XmlRpcException()
+    result = jnewNamed(XmlRpcException(), "org.apache.xmlrpc.XmlRpcException")
     initXmlRpcException(result, code, message)
 
 when declared(newXmlRpcExceptionHook2):

@@ -54,7 +54,7 @@ proc initFireworksSound*(this: FireworksSound) =
         initCompositeSound(this, "resource:/wav/fireworks.wav")
 
 proc newFireworksSound*(): FireworksSound =
-    result = FireworksSound()
+    result = jnewNamed(FireworksSound(), "org.allbinary.media.audio.FireworksSound")
     initFireworksSound(result)
 
 proc getInstance*(t: typedesc[FireworksSound]): Sound {.discardable.} =

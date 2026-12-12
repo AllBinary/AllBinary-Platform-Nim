@@ -53,7 +53,7 @@ proc initDateRangeOrderHistoryTag*(this: DateRangeOrderHistoryTag) =
         this.initFieldsDateRangeOrderHistoryTag()
 
 proc newDateRangeOrderHistoryTag*(): DateRangeOrderHistoryTag =
-    result = DateRangeOrderHistoryTag()
+    result = jnewNamed(DateRangeOrderHistoryTag(), "tags.admin.DateRangeOrderHistoryTag")
     initDateRangeOrderHistoryTag(result)
 
 method setStatus*(this: DateRangeOrderHistoryTag, value: string) =
@@ -70,7 +70,7 @@ method doStartTag*(this: DateRangeOrderHistoryTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

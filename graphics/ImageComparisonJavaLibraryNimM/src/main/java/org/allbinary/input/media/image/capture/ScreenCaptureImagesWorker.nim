@@ -90,7 +90,7 @@ proc initScreenCaptureImagesWorker*(this: ScreenCaptureImagesWorker) =
         ScreenCaptureImagesWorker.index = ProcessingFrameIndexFactory.next()
 
 proc newScreenCaptureImagesWorker*(): ScreenCaptureImagesWorker =
-    result = ScreenCaptureImagesWorker()
+    result = jnewNamed(ScreenCaptureImagesWorker(), "org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker")
     initScreenCaptureImagesWorker(result)
 
 method isRunning*(this: ScreenCaptureImagesWorker): bool {.base, discardable.} =

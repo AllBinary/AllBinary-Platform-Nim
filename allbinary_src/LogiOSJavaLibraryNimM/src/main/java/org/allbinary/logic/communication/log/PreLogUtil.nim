@@ -58,7 +58,7 @@ proc initPreLogUtil*(this: PreLogUtil) =
         discard
 
 proc newPreLogUtil*(): PreLogUtil =
-    result = PreLogUtil()
+    result = jnewNamed(PreLogUtil(), "org.allbinary.logic.communication.log.PreLogUtil")
     initPreLogUtil(result)
 
 proc put*(t: typedesc[PreLogUtil], specialMessage: string, anyType: JObject, functionName: string) =

@@ -40,7 +40,7 @@ proc initMotionGestureReceiveInterfaceFactory*(this: MotionGestureReceiveInterfa
     discard
 
 proc newMotionGestureReceiveInterfaceFactory*(): MotionGestureReceiveInterfaceFactory =
-    result = MotionGestureReceiveInterfaceFactory()
+    result = jnewNamed(MotionGestureReceiveInterfaceFactory(), "org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory")
     initMotionGestureReceiveInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[MotionGestureReceiveInterfaceFactory]): CompleteMotionGestureListenerInterface {.discardable.} =

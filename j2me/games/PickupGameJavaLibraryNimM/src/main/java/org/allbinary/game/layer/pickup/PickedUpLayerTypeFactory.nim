@@ -73,7 +73,7 @@ proc initPickedUpLayerTypeFactory*(this: PickedUpLayerTypeFactory) =
     this.initFieldsPickedUpLayerTypeFactory()
 
 proc newPickedUpLayerTypeFactory*(): PickedUpLayerTypeFactory =
-    result = PickedUpLayerTypeFactory()
+    result = jnewNamed(PickedUpLayerTypeFactory(), "org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory")
     initPickedUpLayerTypeFactory(result)
 
 proc getInstance*(t: typedesc[PickedUpLayerTypeFactory]): PickedUpLayerTypeFactory {.discardable.} =

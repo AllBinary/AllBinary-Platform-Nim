@@ -97,7 +97,7 @@ proc initAbFileItem*(this: AbFileItem, name: string, fieldName: string, byteArra
         this.byteArray = byteArray
 
 proc newAbFileItem*(name: string, fieldName: string, byteArray: JArray[int8]): AbFileItem =
-    result = AbFileItem()
+    result = jnewNamed(AbFileItem(), "org.allbinary.logic.communication.http.file.upload.AbFileItem")
     initAbFileItem(result, name, fieldName, byteArray)
 
 method getInputStream*(this: AbFileItem): InputStream {.discardable.} =

@@ -113,7 +113,7 @@ proc initOpenGLUtil*(this: OpenGLUtil) =
     this.initFieldsOpenGLUtil()
 
 proc newOpenGLUtil*(): OpenGLUtil =
-    result = OpenGLUtil()
+    result = jnewNamed(OpenGLUtil(), "org.allbinary.graphics.opengles.OpenGLUtil")
     initOpenGLUtil(result)
 
 proc getInstance*(t: typedesc[OpenGLUtil]): OpenGLUtil {.discardable.} =

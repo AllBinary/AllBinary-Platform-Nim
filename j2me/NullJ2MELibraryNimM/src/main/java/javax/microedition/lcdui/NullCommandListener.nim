@@ -37,7 +37,7 @@ proc initNullCommandListener*(this: NullCommandListener) =
     discard
 
 proc newNullCommandListener*(): NullCommandListener =
-    result = NullCommandListener()
+    result = jnewNamed(NullCommandListener(), "javax.microedition.lcdui.NullCommandListener")
     initNullCommandListener(result)
 
 method commandAction*(this: NullCommandListener, c: Command, d: Displayable) =

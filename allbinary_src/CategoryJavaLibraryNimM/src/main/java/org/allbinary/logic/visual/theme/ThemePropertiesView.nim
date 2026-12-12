@@ -50,7 +50,7 @@ proc initThemePropertiesView*(this: ThemePropertiesView, themeInterface: ThemeIn
         this.themeInterface = themeInterface
 
 proc newThemePropertiesView*(themeInterface: ThemeInterface): ThemePropertiesView =
-    result = ThemePropertiesView()
+    result = jnewNamed(ThemePropertiesView(), "org.allbinary.logic.visual.theme.ThemePropertiesView")
     initThemePropertiesView(result, themeInterface)
 
 method toXmlNode*(this: ThemePropertiesView, document: Document): Node {.discardable.} =

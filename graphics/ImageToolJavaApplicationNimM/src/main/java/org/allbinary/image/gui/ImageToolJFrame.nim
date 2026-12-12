@@ -255,7 +255,7 @@ proc initImageToolJFrame*(this: ImageToolJFrame) =
         this.fileJDialog.addFinishedListener(this)
 
 proc newImageToolJFrame*(): ImageToolJFrame =
-    result = ImageToolJFrame()
+    result = jnewNamed(ImageToolJFrame(), "org.allbinary.image.gui.ImageToolJFrame")
     initImageToolJFrame(result)
 
 method initComponents*(this: ImageToolJFrame) =

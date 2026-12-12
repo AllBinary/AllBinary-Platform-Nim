@@ -68,7 +68,7 @@ proc initOrderItemsRequestHelper*(this: OrderItemsRequestHelper, hashMap: HashMa
         this.getFormData()
 
 proc newOrderItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): OrderItemsRequestHelper =
-    result = OrderItemsRequestHelper()
+    result = jnewNamed(OrderItemsRequestHelper(), "admin.taghelpers.OrderItemsRequestHelper")
     initOrderItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: OrderItemsRequestHelper) {.base.} =

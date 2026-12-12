@@ -85,7 +85,7 @@ proc initPointsDomUtil*(this: PointsDomUtil) =
     this.initFieldsPointsDomUtil()
 
 proc newPointsDomUtil*(): PointsDomUtil =
-    result = PointsDomUtil()
+    result = jnewNamed(PointsDomUtil(), "org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil")
     initPointsDomUtil(result)
 
 proc getInstance*(t: typedesc[PointsDomUtil]): PointsDomUtil {.discardable.} =

@@ -56,7 +56,7 @@ proc initAxisMathVectorUtil*(this: AxisMathVectorUtil) =
     this.initFieldsAxisMathVectorUtil()
 
 proc newAxisMathVectorUtil*(): AxisMathVectorUtil =
-    result = AxisMathVectorUtil()
+    result = jnewNamed(AxisMathVectorUtil(), "org.allbinary.logic.math.vector.AxisMathVectorUtil")
     initAxisMathVectorUtil(result)
 
 proc getInstance*(t: typedesc[AxisMathVectorUtil]): AxisMathVectorUtil {.discardable.} =

@@ -54,7 +54,7 @@ proc initImageColorRangeResults*(this: ImageColorRangeResults) =
         this.setColorRangeInterface(ColorRangeInterface(JObject(newColorRange())))
 
 proc newImageColorRangeResults*(): ImageColorRangeResults =
-    result = ImageColorRangeResults()
+    result = jnewNamed(ImageColorRangeResults(), "org.allbinary.media.image.analysis.ImageColorRangeResults")
     initImageColorRangeResults(result)
 
 method getColorRangeInterface*(this: ImageColorRangeResults): ColorRangeInterface {.base, discardable.} =

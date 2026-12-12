@@ -32,7 +32,7 @@ proc initABCustomImageItem*(this: ABCustomImageItem, label: string, image: JQ_ja
         this.initFieldsABCustomImageItem()
 
 proc newABCustomImageItem*(label: string, image: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, yOffset: int32): ABCustomImageItem =
-    result = ABCustomImageItem()
+    result = jnewNamed(ABCustomImageItem(), "org.allbinary.graphics.form.item.ABCustomImageItem")
     initABCustomImageItem(result, label, image, layout, altText, basicColor, yOffset)
 
 method getImage*(this: ABCustomImageItem): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

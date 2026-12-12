@@ -126,7 +126,7 @@ proc initBasicTouchInputFactory*(this: BasicTouchInputFactory) =
         this.NONE = newTouchButtonInput(MAX -% 40, "No Button")
 
 proc newBasicTouchInputFactory*(): BasicTouchInputFactory =
-    result = BasicTouchInputFactory()
+    result = jnewNamed(BasicTouchInputFactory(), "org.allbinary.input.motion.button.BasicTouchInputFactory")
     initBasicTouchInputFactory(result)
 
 method init*(this: BasicTouchInputFactory, inputToGameKeyMapping: InputToGameKeyMapping) {.base.} =

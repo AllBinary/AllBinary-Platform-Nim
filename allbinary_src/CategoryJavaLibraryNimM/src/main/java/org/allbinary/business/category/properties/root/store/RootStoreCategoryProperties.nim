@@ -134,7 +134,7 @@ proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transfo
         this.log()
 
 proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface): RootStoreCategoryProperties =
-    result = RootStoreCategoryProperties()
+    result = jnewNamed(RootStoreCategoryProperties(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties")
     initRootStoreCategoryProperties(result, transformInfoInterface)
 
 proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath) =
@@ -149,7 +149,7 @@ proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transfo
         this.log()
 
 proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryAbPath: AbPath): RootStoreCategoryProperties =
-    result = RootStoreCategoryProperties()
+    result = jnewNamed(RootStoreCategoryProperties(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties")
     initRootStoreCategoryProperties(result, transformInfoInterface, categoryAbPath)
 
 proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, node: Node) =
@@ -165,13 +165,13 @@ proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transfo
         this.log()
 
 proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreCategoryProperties =
-    result = RootStoreCategoryProperties()
+    result = jnewNamed(RootStoreCategoryProperties(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties")
     initRootStoreCategoryProperties(result, transformInfoInterface, node)
 
 proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) =
         this.initFieldsRootStoreCategoryProperties()
         this.transformInfoInterface = transformInfoInterface
-        let categoryPath: string = jNewString(jstr(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME)))
+        let categoryPath: string = jNewString(jCastString(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME)))
         this.abPath = newAbPath(categoryPath, StringUtil.getInstance().EMPTY_STRING)
         this.category = this.pathData.getNameFromPath(categoryPath)
         if StringValidationUtil.getInstance().isEmpty(this.category):
@@ -181,7 +181,7 @@ proc initRootStoreCategoryProperties*(this: RootStoreCategoryProperties, transfo
         this.log()
 
 proc newRootStoreCategoryProperties*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreCategoryProperties =
-    result = RootStoreCategoryProperties()
+    result = jnewNamed(RootStoreCategoryProperties(), "org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties")
     initRootStoreCategoryProperties(result, transformInfoInterface, categoryPropertiesHashMap)
 
 method initPath*(this: RootStoreCategoryProperties) {.base.} =

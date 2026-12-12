@@ -76,7 +76,7 @@ proc initNumberInSameGroupSequence*(this: NumberInSameGroupSequence) =
         this.NUMBER_ON_SAME_TEAM_SEQUENCE = newJArrayFromRefs[int32](this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE)
 
 proc newNumberInSameGroupSequence*(): NumberInSameGroupSequence =
-    result = NumberInSameGroupSequence()
+    result = jnewNamed(NumberInSameGroupSequence(), "org.allbinary.game.ag.ai.NumberInSameGroupSequence")
     initNumberInSameGroupSequence(result)
 
 when defined(jStaticCheck):

@@ -61,7 +61,7 @@ proc initFileItemUtil*(this: FileItemUtil) =
     this.initFieldsFileItemUtil()
 
 proc newFileItemUtil*(): FileItemUtil =
-    result = FileItemUtil()
+    result = jnewNamed(FileItemUtil(), "org.apache.commons.fileupload.FileItemUtil")
     initFileItemUtil(result)
 
 proc getInstance*(t: typedesc[FileItemUtil]): FileItemUtil {.discardable.} =

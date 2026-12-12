@@ -55,7 +55,7 @@ proc initHealthTechnology*(this: HealthTechnology, maxLevel: int32) =
         this.maxLevel = maxLevel
 
 proc newHealthTechnology*(maxLevel: int32): HealthTechnology =
-    result = HealthTechnology()
+    result = jnewNamed(HealthTechnology(), "org.allbinary.game.rts.technology.HealthTechnology")
     initHealthTechnology(result, maxLevel)
 
 method isCompleted*(this: HealthTechnology): bool {.discardable.} =

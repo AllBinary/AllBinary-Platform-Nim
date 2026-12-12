@@ -80,7 +80,7 @@ proc initAndroidTitleProgressBar*(this: AndroidTitleProgressBar, title: string, 
         this.initFieldsAndroidTitleProgressBar()
 
 proc newAndroidTitleProgressBar*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): AndroidTitleProgressBar =
-    result = AndroidTitleProgressBar()
+    result = jnewNamed(AndroidTitleProgressBar(), "org.allbinary.graphics.canvas.transition.progress.AndroidTitleProgressBar")
     initAndroidTitleProgressBar(result, title, backgroundBasicColor, foregroundBasicColor)
 
 method init*(this: AndroidTitleProgressBar, activity: ProgressActivityInterface) =
@@ -95,7 +95,7 @@ method isInitialized*(this: AndroidTitleProgressBar): bool {.base, discardable.}
 method start*(this: AndroidTitleProgressBar) =
         try:
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.START_METHOD_NAME)
-            jSuperStatement(procCall ProgressCanvas(this).start())
+            jSuperStatement(procCall(ProgressCanvas(this).start()))
             this.progressActivity.runOnUiThread(this.showTitleProgressBarRunnable)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -105,14 +105,14 @@ method `end`*(this: AndroidTitleProgressBar) =
         try:
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.END_METHOD_NAME)
             this.progressActivity.runOnUiThread(this.dismissTitleProgressBarRunnable)
-            jSuperStatement(procCall ProgressCanvas(this).`end`())
+            jSuperStatement(procCall(ProgressCanvas(this).`end`()))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.END_METHOD_NAME, e)
 
 method addPortion*(this: AndroidTitleProgressBar, value: int32, text: string, index: int32) =
         try:
-            jSuperStatement(procCall ProgressCanvas(this).addPortion(value, text, index))
+            jSuperStatement(procCall(ProgressCanvas(this).addPortion(value, text, index)))
             this.portion = value
             this.progressActivity.runOnUiThread(this.progressDialogPortionSetProgressRunnable)
         except CatchableError as jcaught:
@@ -121,7 +121,7 @@ method addPortion*(this: AndroidTitleProgressBar, value: int32, text: string, in
 
 method addNormalPortion*(this: AndroidTitleProgressBar, value: int32, text: string) =
         try:
-            jSuperStatement(procCall ProgressCanvas(this).addNormalPortion(value, text))
+            jSuperStatement(procCall(ProgressCanvas(this).addNormalPortion(value, text)))
             this.portion = value
             this.progressActivity.runOnUiThread(this.progressDialogPortionSetProgressRunnable)
         except CatchableError as jcaught:
@@ -130,7 +130,7 @@ method addNormalPortion*(this: AndroidTitleProgressBar, value: int32, text: stri
 
 method setValue*(this: AndroidTitleProgressBar, value: int32) =
         try:
-            jSuperStatement(procCall ProgressCanvas(this).setValue(value))
+            jSuperStatement(procCall(ProgressCanvas(this).setValue(value)))
             this.progressActivity.runOnUiThread(this.progressDialogSetProgressRunnable)
         except CatchableError as jcaught:
             let e = jToException(jcaught)

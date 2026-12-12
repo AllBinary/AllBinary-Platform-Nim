@@ -43,11 +43,11 @@ proc initAbFileUpload*(this: AbFileUpload, fileItemFactory: FileItemFactory) =
         initFileUpload(this, fileItemFactory)
 
 proc newAbFileUpload*(fileItemFactory: FileItemFactory): AbFileUpload =
-    result = AbFileUpload()
+    result = jnewNamed(AbFileUpload(), "org.allbinary.logic.communication.http.file.upload.AbFileUpload")
     initAbFileUpload(result, fileItemFactory)
 
 method getItemIterator*(this: AbFileUpload, request: HttpServletRequest): FileItemIterator {.discardable.} =
-        return procCall FileUpload(this).getItemIterator(newServletRequestContext(request))
+        return procCall(FileUpload(this).getItemIterator(newServletRequestContext(request)))
 
 when declared(newAbFileUploadHook1):
     newAbFileUploadHook1 = proc (fileItemFactory: FileItemFactory): FileUpload = newAbFileUpload(fileItemFactory)

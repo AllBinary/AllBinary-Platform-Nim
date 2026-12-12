@@ -74,7 +74,7 @@ proc initTableSearchRequest*(this: TableSearchRequest, keywords: string, searchP
         this.contentType = contentType
 
 proc newTableSearchRequest*(keywords: string, searchParams: SearchParams, xslFile: string, contentType: string): TableSearchRequest =
-    result = TableSearchRequest()
+    result = jnewNamed(TableSearchRequest(), "org.allbinary.logic.control.search.TableSearchRequest")
     initTableSearchRequest(result, keywords, searchParams, xslFile, contentType)
 
 method setKeywords*(this: TableSearchRequest, value: string) {.base.} =

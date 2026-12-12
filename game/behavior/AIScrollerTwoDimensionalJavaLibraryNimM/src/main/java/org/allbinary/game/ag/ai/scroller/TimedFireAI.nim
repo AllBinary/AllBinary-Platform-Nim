@@ -76,13 +76,13 @@ proc initTimedFireAI*(this: TimedFireAI, delay: int32, ownerLayerInterface: AllB
         this.delay = delay
 
 proc newTimedFireAI*(delay: int32, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): TimedFireAI =
-    result = TimedFireAI()
+    result = jnewNamed(TimedFireAI(), "org.allbinary.game.ag.ai.scroller.TimedFireAI")
     initTimedFireAI(result, delay, ownerLayerInterface, gameInput)
 
 method processAI*(this: TimedFireAI, allBinaryLayerManager: AllBinaryLayerManager) =
         var timeFiredInterface: TimeFiredInterface = TimeFiredInterface(JObject(this.getOwnerLayerInterface()))
         if this.maxFireDelayTimeHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime) and timeFiredInterface.getLastFireTime() +% this.maxFireDelayTimeHelper.delay < this.maxFireDelayTimeHelper.getStartTime():
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM1))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_NUM1)))
             this.maxFireDelayTimeHelper.delay = this.delay
 
 when defined(jStaticCheck):

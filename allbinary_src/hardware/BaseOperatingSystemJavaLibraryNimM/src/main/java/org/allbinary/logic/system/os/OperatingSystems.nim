@@ -77,7 +77,7 @@ proc initOperatingSystems*(this: OperatingSystems) =
         discard
 
 proc newOperatingSystems*(): OperatingSystems =
-    result = OperatingSystems()
+    result = jnewNamed(OperatingSystems(), "org.allbinary.logic.system.os.OperatingSystems")
     initOperatingSystems(result)
 
 method isUnknownSpecificOSAllowed*(this: OperatingSystems): bool {.base, discardable.} =

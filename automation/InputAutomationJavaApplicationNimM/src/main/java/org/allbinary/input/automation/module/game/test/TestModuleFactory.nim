@@ -68,7 +68,7 @@ proc initTestModuleFactory*(this: TestModuleFactory) =
         this.initFieldsTestModuleFactory()
 
 proc newTestModuleFactory*(): TestModuleFactory =
-    result = TestModuleFactory()
+    result = jnewNamed(TestModuleFactory(), "org.allbinary.input.automation.module.game.test.TestModuleFactory")
     initTestModuleFactory(result)
 
 method getName*(this: TestModuleFactory): string {.discardable.} =

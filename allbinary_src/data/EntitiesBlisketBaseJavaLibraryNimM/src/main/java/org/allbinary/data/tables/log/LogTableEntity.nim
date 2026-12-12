@@ -59,7 +59,7 @@ proc initLogTableEntity*(this: LogTableEntity) =
         this.setTableName(this.tableNameOfLogTableEntity)
 
 proc newLogTableEntity*(): LogTableEntity =
-    result = LogTableEntity()
+    result = jnewNamed(LogTableEntity(), "org.allbinary.data.tables.log.LogTableEntity")
     initLogTableEntity(result)
 
 method createTableStatement*(this: LogTableEntity): string {.base, discardable.} =
@@ -69,16 +69,16 @@ method createTableStatement*(this: LogTableEntity): string {.base, discardable.}
         return stringBuffer.toString()
 
 method createTable*(this: LogTableEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method deleteWhere*(this: LogTableEntity, key: string, value: string) =
-        jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+        jSuperStatement(procCall(AbSqlBean(this).deleteWhere(key, value)))
 
 method insert*(this: LogTableEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 method dropTable*(this: LogTableEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newLogTableEntityHook0):
     newLogTableEntityHook0 = proc (): AbSqlBean = newLogTableEntity()

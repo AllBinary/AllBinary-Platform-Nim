@@ -86,7 +86,7 @@ proc initJavaHelpUtil*(this: JavaHelpUtil) =
         discard
 
 proc newJavaHelpUtil*(): JavaHelpUtil =
-    result = JavaHelpUtil()
+    result = jnewNamed(JavaHelpUtil(), "org.allbinary.logic.java.help.JavaHelpUtil")
     initJavaHelpUtil(result)
 
 method getHelpSet*(this: JavaHelpUtil, filePath: string): HelpSet {.base, discardable.} =

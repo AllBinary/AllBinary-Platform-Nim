@@ -77,7 +77,7 @@ proc initBasicArrayListUtil*(this: BasicArrayListUtil) =
     this.initFieldsBasicArrayListUtil()
 
 proc newBasicArrayListUtil*(): BasicArrayListUtil =
-    result = BasicArrayListUtil()
+    result = jnewNamed(BasicArrayListUtil(), "org.allbinary.util.BasicArrayListUtil")
     initBasicArrayListUtil(result)
 
 proc getInstance*(t: typedesc[BasicArrayListUtil]): BasicArrayListUtil {.discardable.} =

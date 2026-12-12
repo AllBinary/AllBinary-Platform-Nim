@@ -111,7 +111,7 @@ proc initImageUtil*(this: ImageUtil) =
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newImageUtil*(): ImageUtil =
-    result = ImageUtil()
+    result = jnewNamed(ImageUtil(), "org.allbinary.media.image.ImageUtil")
     initImageUtil(result)
 
 method create*(this: ImageUtil, width: int32, height: int32): JQ_org_eclipse_swt_graphics_ImageModule.Image {.base, discardable.} =

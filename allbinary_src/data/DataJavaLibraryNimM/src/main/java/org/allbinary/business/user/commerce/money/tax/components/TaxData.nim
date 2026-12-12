@@ -61,6 +61,6 @@ proc initTaxData*(this: TaxData) =
         discard
 
 proc newTaxData*(): TaxData =
-    result = TaxData()
+    result = jnewNamed(TaxData(), "org.allbinary.business.user.commerce.money.tax.components.TaxData")
     initTaxData(result)
 

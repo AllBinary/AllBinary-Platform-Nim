@@ -87,7 +87,7 @@ proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, node: Nod
         this.userEmailConfigurationInterface.setUserEmailEventsConfigurationInterface(userEmailEventsConfigurationView.getUserEmailEventsConfigurationInterface())
 
 proc newUserEmailConfigurationView*(node: Node): UserEmailConfigurationView =
-    result = UserEmailConfigurationView()
+    result = jnewNamed(UserEmailConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationView")
     initUserEmailConfigurationView(result, node)
 
 proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, userEmailConfigurationInterface: UserEmailConfigurationInterface) =
@@ -95,7 +95,7 @@ proc initUserEmailConfigurationView*(this: UserEmailConfigurationView, userEmail
         this.userEmailConfigurationInterface = userEmailConfigurationInterface
 
 proc newUserEmailConfigurationView*(userEmailConfigurationInterface: UserEmailConfigurationInterface): UserEmailConfigurationView =
-    result = UserEmailConfigurationView()
+    result = jnewNamed(UserEmailConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationView")
     initUserEmailConfigurationView(result, userEmailConfigurationInterface)
 
 method getEmailConfigurationInterface*(this: UserEmailConfigurationView): UserEmailConfigurationInterface {.base, discardable.} =

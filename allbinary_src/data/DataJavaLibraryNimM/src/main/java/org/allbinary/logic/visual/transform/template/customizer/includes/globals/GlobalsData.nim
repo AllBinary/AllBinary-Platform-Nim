@@ -46,6 +46,6 @@ proc initGlobalsData*(this: GlobalsData) =
         discard
 
 proc newGlobalsData*(): GlobalsData =
-    result = GlobalsData()
+    result = jnewNamed(GlobalsData(), "org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsData")
     initGlobalsData(result)
 

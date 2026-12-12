@@ -45,6 +45,6 @@ proc initItemInfo*(this: ItemInfo) =
         discard
 
 proc newItemInfo*(): ItemInfo =
-    result = ItemInfo()
+    result = jnewNamed(ItemInfo(), "org.allbinary.business.user.commerce.inventory.item.ItemInfo")
     initItemInfo(result)
 

@@ -65,7 +65,7 @@ proc initGraphicsStrings*(this: GraphicsStrings) =
     this.initFieldsGraphicsStrings()
 
 proc newGraphicsStrings*(): GraphicsStrings =
-    result = GraphicsStrings()
+    result = jnewNamed(GraphicsStrings(), "org.allbinary.graphics.GraphicsStrings")
     initGraphicsStrings(result)
 
 proc getInstance*(t: typedesc[GraphicsStrings]): GraphicsStrings {.discardable.} =

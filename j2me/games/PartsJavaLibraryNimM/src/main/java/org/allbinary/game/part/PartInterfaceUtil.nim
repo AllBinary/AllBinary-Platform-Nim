@@ -47,7 +47,7 @@ proc initPartInterfaceUtil*(this: PartInterfaceUtil) =
     discard
 
 proc newPartInterfaceUtil*(): PartInterfaceUtil =
-    result = PartInterfaceUtil()
+    result = jnewNamed(PartInterfaceUtil(), "org.allbinary.game.part.PartInterfaceUtil")
     initPartInterfaceUtil(result)
 
 proc getZeroArray*(t: typedesc[PartInterfaceUtil]): JArray[PartInterface] {.discardable.} =

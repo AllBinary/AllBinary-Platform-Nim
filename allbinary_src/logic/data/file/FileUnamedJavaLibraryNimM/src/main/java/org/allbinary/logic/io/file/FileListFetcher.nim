@@ -76,7 +76,7 @@ proc initFileListFetcher*(this: FileListFetcher) =
     this.initFieldsFileListFetcher()
 
 proc newFileListFetcher*(): FileListFetcher =
-    result = FileListFetcher()
+    result = jnewNamed(FileListFetcher(), "org.allbinary.logic.io.file.FileListFetcher")
     initFileListFetcher(result)
 
 proc getInstance*(t: typedesc[FileListFetcher]): FileListFetcher {.discardable.} =

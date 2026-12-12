@@ -376,6 +376,6 @@ proc initSearchData*(this: SearchData) =
         discard
 
 proc newSearchData*(): SearchData =
-    result = SearchData()
+    result = jnewNamed(SearchData(), "org.allbinary.logic.control.search.SearchData")
     initSearchData(result)
 

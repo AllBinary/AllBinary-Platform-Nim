@@ -35,7 +35,7 @@ proc initTiledLayerFactory*(this: TiledLayerFactory) =
     discard
 
 proc newTiledLayerFactory*(): TiledLayerFactory =
-    result = TiledLayerFactory()
+    result = jnewNamed(TiledLayerFactory(), "org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory")
     initTiledLayerFactory(result)
 
 method getInstance*(this: TiledLayerFactory, raceTrackData: RaceTrackData): TiledLayer {.base, discardable.} =

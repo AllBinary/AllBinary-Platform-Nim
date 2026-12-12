@@ -44,7 +44,7 @@ proc initVideo*(this: Video, data: string) =
         this.data = data
 
 proc newVideo*(data: string): Video =
-    result = Video()
+    result = jnewNamed(Video(), "org.allbinary.logic.system.hardware.components.linux.Video")
     initVideo(result, data)
 
 method compareTo*(this: Video, componentInterface: HardwareComponentInterface): bool {.discardable.} =

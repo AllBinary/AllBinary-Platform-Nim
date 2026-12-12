@@ -46,7 +46,7 @@ proc initJvmStatisticsView*(this: JvmStatisticsView) =
         initJvmStatisticsMapping(this)
 
 proc newJvmStatisticsView*(): JvmStatisticsView =
-    result = JvmStatisticsView()
+    result = jnewNamed(JvmStatisticsView(), "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsView")
     initJvmStatisticsView(result)
 
 method toXmlNode*(this: JvmStatisticsView, document: Document): Node {.base, discardable.} =

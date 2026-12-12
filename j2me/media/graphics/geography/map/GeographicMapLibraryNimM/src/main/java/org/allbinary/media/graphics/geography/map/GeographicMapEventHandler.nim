@@ -76,7 +76,7 @@ proc initGeographicMapEventHandler*(this: GeographicMapEventHandler) =
         discard
 
 proc newGeographicMapEventHandler*(): GeographicMapEventHandler =
-    result = GeographicMapEventHandler()
+    result = jnewNamed(GeographicMapEventHandler(), "org.allbinary.media.graphics.geography.map.GeographicMapEventHandler")
     initGeographicMapEventHandler(result)
 
 method addListener*(this: GeographicMapEventHandler, gameLayer: AllBinaryGameLayer) {.base.} =
@@ -85,11 +85,11 @@ method addListener*(this: GeographicMapEventHandler, gameLayer: AllBinaryGameLay
 
 method removeAllListeners*(this: GeographicMapEventHandler) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListener*(this: GeographicMapEventHandler, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEvent*(this: GeographicMapEventHandler) {.base.} =
         block:

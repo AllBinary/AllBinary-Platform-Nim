@@ -55,7 +55,7 @@ proc initLockablePaintable*(this: LockablePaintable, lockedIndex: int32) =
         this.lockedIndex = lockedIndex
 
 proc newLockablePaintable*(lockedIndex: int32): LockablePaintable =
-    result = LockablePaintable()
+    result = jnewNamed(LockablePaintable(), "org.allbinary.graphics.form.LockablePaintable")
     initLockablePaintable(result, lockedIndex)
 
 method paint*(this: LockablePaintable, graphics: Graphics, currentIndex: int32, x: int32, y: int32) =

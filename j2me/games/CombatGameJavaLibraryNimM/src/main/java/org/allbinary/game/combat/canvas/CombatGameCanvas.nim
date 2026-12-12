@@ -84,7 +84,7 @@ proc initCombatGameCanvas*(this: CombatGameCanvas, cmdListener: CommandListener,
         initAllBinaryGameCanvas(this, cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
 
 proc newCombatGameCanvas*(cmdListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool): CombatGameCanvas =
-    result = CombatGameCanvas()
+    result = jnewNamed(CombatGameCanvas(), "org.allbinary.game.combat.canvas.CombatGameCanvas")
     initCombatGameCanvas(result, cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
 
 method CombatGameCanvas_init*(this: CombatGameCanvas) {.base.} =
@@ -93,7 +93,7 @@ method CombatGameCanvas_init*(this: CombatGameCanvas) {.base.} =
 
 method initApp*(this: CombatGameCanvas, abeClientInformation: AbeClientInformationInterface) =
         this.CombatGameCanvas_init()
-        jSuperStatement(procCall AllBinaryGameCanvas(this).initApp(abeClientInformation))
+        jSuperStatement(procCall(AllBinaryGameCanvas(this).initApp(abeClientInformation)))
 
 method initConfigurablePortion*(this: CombatGameCanvas, portion: int32) {.base.} =
         DestroyedLayerProcessor.init()
@@ -110,14 +110,14 @@ method initConfigurablePortion*(this: CombatGameCanvas, portion: int32) {.base.}
             CombatGameCanvas.basicLayerProcessor[0] = DestroyedLayerProcessor.getInstance()
 
 method processPlayingGame*(this: CombatGameCanvas) =
-        jSuperStatement(procCall AllBinaryGameCanvas(this).processPlayingGame())
+        jSuperStatement(procCall(AllBinaryGameCanvas(this).processPlayingGame()))
         block:
             var index: int32 = CombatGameCanvas.basicLayerProcessor.length
             while jPreDecrement(index) >= 0:
                 CombatGameCanvas.basicLayerProcessor[index].process(this.gameLayerManager)
 
 method cleanupGame*(this: CombatGameCanvas) =
-        jSuperStatement(procCall AllBinaryGameCanvas(this).cleanupGame())
+        jSuperStatement(procCall(AllBinaryGameCanvas(this).cleanupGame()))
         block:
             var index: int32 = CombatGameCanvas.basicLayerProcessor.length
             while jPreDecrement(index) >= 0:

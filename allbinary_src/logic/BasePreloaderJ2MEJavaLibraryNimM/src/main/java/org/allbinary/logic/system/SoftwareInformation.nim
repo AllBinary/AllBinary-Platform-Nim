@@ -53,7 +53,7 @@ proc initSoftwareInformation*(this: SoftwareInformation, name: string, version: 
         this.shortName = newStringMaker().append(shortName).append(KotlinUtil.getShortName()).toString()
 
 proc newSoftwareInformation*(name: string, version: string, shortName: string): SoftwareInformation =
-    result = SoftwareInformation()
+    result = jnewNamed(SoftwareInformation(), "org.allbinary.logic.system.SoftwareInformation")
     initSoftwareInformation(result, name, version, shortName)
 
 method getName*(this: SoftwareInformation): string {.base, discardable.} =

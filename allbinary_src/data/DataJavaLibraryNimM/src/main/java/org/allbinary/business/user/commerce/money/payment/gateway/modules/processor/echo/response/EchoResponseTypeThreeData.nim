@@ -49,6 +49,6 @@ proc initEchoResponseTypeThreeData*(this: EchoResponseTypeThreeData) =
         discard
 
 proc newEchoResponseTypeThreeData*(): EchoResponseTypeThreeData =
-    result = EchoResponseTypeThreeData()
+    result = jnewNamed(EchoResponseTypeThreeData(), "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response.EchoResponseTypeThreeData")
     initEchoResponseTypeThreeData(result)
 

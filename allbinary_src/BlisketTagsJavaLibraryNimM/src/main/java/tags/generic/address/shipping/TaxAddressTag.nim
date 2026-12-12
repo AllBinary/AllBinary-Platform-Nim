@@ -41,7 +41,7 @@ proc initTaxAddressTag*(this: TaxAddressTag) =
         discard
 
 proc newTaxAddressTag*(): TaxAddressTag =
-    result = TaxAddressTag()
+    result = jnewNamed(TaxAddressTag(), "tags.generic.address.shipping.TaxAddressTag")
     initTaxAddressTag(result)
 
 method doStartTag*(this: TaxAddressTag): int32 {.discardable.} =
@@ -65,7 +65,7 @@ method doStartTag*(this: TaxAddressTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

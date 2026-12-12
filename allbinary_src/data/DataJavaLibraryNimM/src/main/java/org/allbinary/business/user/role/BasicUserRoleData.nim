@@ -46,6 +46,6 @@ proc initBasicUserRoleData*(this: BasicUserRoleData) =
         discard
 
 proc newBasicUserRoleData*(): BasicUserRoleData =
-    result = BasicUserRoleData()
+    result = jnewNamed(BasicUserRoleData(), "org.allbinary.business.user.role.BasicUserRoleData")
     initBasicUserRoleData(result)
 

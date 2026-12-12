@@ -51,7 +51,7 @@ proc initTouchButtonDowngradeResource*(this: TouchButtonDowngradeResource) =
         initTouchButtonResource(this, "/touch_button_downgrade_64_by_64.png", "/touch_button_downgrade_hint_64_by_64.png")
 
 proc newTouchButtonDowngradeResource*(): TouchButtonDowngradeResource =
-    result = TouchButtonDowngradeResource()
+    result = jnewNamed(TouchButtonDowngradeResource(), "org.allbinary.game.input.resource.TouchButtonDowngradeResource")
     initTouchButtonDowngradeResource(result)
 
 when defined(jStaticCheck):

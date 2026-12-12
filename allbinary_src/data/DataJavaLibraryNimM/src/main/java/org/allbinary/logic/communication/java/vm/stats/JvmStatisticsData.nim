@@ -210,7 +210,7 @@ proc initJvmStatisticsData*(this: JvmStatisticsData) =
         discard
 
 proc newJvmStatisticsData*(): JvmStatisticsData =
-    result = JvmStatisticsData()
+    result = jnewNamed(JvmStatisticsData(), "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsData")
     initJvmStatisticsData(result)
 
 when defined(jStaticCheck):

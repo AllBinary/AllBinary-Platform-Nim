@@ -57,7 +57,7 @@ proc initPickedUpLayerInterfaceFactory*(this: PickedUpLayerInterfaceFactory, pic
         this.iconLayer = iconLayer
 
 proc newPickedUpLayerInterfaceFactory*(pickeUpLayerType: PickedUpLayerType, iconLayer: IconLayer, animationInterface: Animation): PickedUpLayerInterfaceFactory =
-    result = PickedUpLayerInterfaceFactory()
+    result = jnewNamed(PickedUpLayerInterfaceFactory(), "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory")
     initPickedUpLayerInterfaceFactory(result, pickeUpLayerType, iconLayer, animationInterface)
 
 method getIconLayer*(this: PickedUpLayerInterfaceFactory): AllBinaryLayer {.discardable.} =

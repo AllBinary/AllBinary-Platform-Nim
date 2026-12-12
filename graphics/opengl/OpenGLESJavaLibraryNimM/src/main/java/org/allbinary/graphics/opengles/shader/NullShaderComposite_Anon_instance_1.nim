@@ -46,7 +46,7 @@ proc initNullShaderComposite_Anon_instance_1*(this: NullShaderComposite_Anon_ins
         initNullShaderComposite(this, jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7)
 
 proc newNullShaderComposite_Anon_instance_1*(jarg0: string, jarg1: JArray[Shader], jarg2: CompositeShaderUpdater, jarg3: ShaderInitializer, jarg4: ModelViewProjection, jarg5: OpenGLProcessor, jarg6: OpenGLProcessor, jarg7: OpenGLProcessor): NullShaderComposite_Anon_instance_1 =
-    result = NullShaderComposite_Anon_instance_1()
+    result = jnewNamed(NullShaderComposite_Anon_instance_1(), "org.allbinary.graphics.opengles.shader.NullShaderComposite_Anon_instance_1")
     initNullShaderComposite_Anon_instance_1(result, jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7)
 
 method init*(this: NullShaderComposite_Anon_instance_1, gl: GL10) =

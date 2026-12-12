@@ -58,7 +58,7 @@ proc initRectangleFilledAdjustedAnimation*(this: RectangleFilledAdjustedAnimatio
         this.setBasicColorP(basicColor)
 
 proc newRectangleFilledAdjustedAnimation*(width: int32, height: int32, offsetX: int32, offsetY: int32, basicColor: BasicColor): RectangleFilledAdjustedAnimation =
-    result = RectangleFilledAdjustedAnimation()
+    result = jnewNamed(RectangleFilledAdjustedAnimation(), "org.allbinary.animation.vector.RectangleFilledAdjustedAnimation")
     initRectangleFilledAdjustedAnimation(result, width, height, offsetX, offsetY, basicColor)
 
 method nextFrame*(this: RectangleFilledAdjustedAnimation) =
@@ -66,7 +66,7 @@ method nextFrame*(this: RectangleFilledAdjustedAnimation) =
 
 method paintXY*(this: RectangleFilledAdjustedAnimation, graphics: Graphics, x: int32, y: int32) =
         this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor())
-        jSuperStatement(procCall RectangleFilledAnimation(this).paintXY(graphics, x +% this.offsetX, y +% this.offsetY))
+        jSuperStatement(procCall(RectangleFilledAnimation(this).paintXY(graphics, x +% this.offsetX, y +% this.offsetY)))
 
 method setOffsetX*(this: RectangleFilledAdjustedAnimation, offsetX: int32) {.base.} =
         this.offsetX = offsetX
@@ -75,10 +75,10 @@ method setOffsetY*(this: RectangleFilledAdjustedAnimation, offsetY: int32) {.bas
         this.offsetY = offsetY
 
 method getBasicColorP*(this: RectangleFilledAdjustedAnimation): BasicColor {.discardable.} =
-        return procCall RectangleFilledAnimation(this).getBasicColorP()
+        return procCall(RectangleFilledAnimation(this).getBasicColorP())
 
 method setBasicColorP*(this: RectangleFilledAdjustedAnimation, basicColor: BasicColor) =
-        jSuperStatement(procCall RectangleFilledAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(RectangleFilledAnimation(this).setBasicColorP(basicColor)))
 
 when declared(newRectangleFilledAdjustedAnimationHook5):
     newRectangleFilledAdjustedAnimationHook5 = proc (width: int32, height: int32, offsetX: int32, offsetY: int32, basicColor: BasicColor): RectangleFilledAnimation = newRectangleFilledAdjustedAnimation(width, height, offsetX, offsetY, basicColor)

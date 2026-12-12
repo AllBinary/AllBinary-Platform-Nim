@@ -57,7 +57,7 @@ proc initTableDataFactory*(this: TableDataFactory) =
     this.initFieldsTableDataFactory()
 
 proc newTableDataFactory*(): TableDataFactory =
-    result = TableDataFactory()
+    result = jnewNamed(TableDataFactory(), "org.allbinary.data.tables.TableDataFactory")
     initTableDataFactory(result)
 
 proc getInstance*(t: typedesc[TableDataFactory]): TableDataFactory {.discardable.} =

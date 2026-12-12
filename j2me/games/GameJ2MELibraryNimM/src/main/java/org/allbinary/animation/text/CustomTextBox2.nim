@@ -39,7 +39,7 @@ proc initCustomTextBox2*(this: CustomTextBox2, cmdListener: CommandListener, lab
         this.getTextFieldItem().setFocus(true)
 
 proc newCustomTextBox2*(cmdListener: CommandListener, label: string, text: string, maxSize: int32, constraints: int32, font: Font, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CustomTextBox2 =
-    result = CustomTextBox2()
+    result = jnewNamed(CustomTextBox2(), "org.allbinary.animation.text.CustomTextBox2")
     initCustomTextBox2(result, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor)
 
 when declared(newCustomTextBox2Hook8):

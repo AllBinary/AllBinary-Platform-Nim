@@ -45,7 +45,7 @@ proc initScreenRepaintProcessor*(this: ScreenRepaintProcessor, displayable: Disp
         this.displayable = displayable
 
 proc newScreenRepaintProcessor*(displayable: Displayable): ScreenRepaintProcessor =
-    result = ScreenRepaintProcessor()
+    result = jnewNamed(ScreenRepaintProcessor(), "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessor")
     initScreenRepaintProcessor(result, displayable)
 
 method process*(this: ScreenRepaintProcessor) =

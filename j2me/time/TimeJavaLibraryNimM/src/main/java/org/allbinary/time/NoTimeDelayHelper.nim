@@ -51,7 +51,7 @@ proc initNoTimeDelayHelper*(this: NoTimeDelayHelper) =
         initTimeDelayHelper(this, 0)
 
 proc newNoTimeDelayHelper*(): NoTimeDelayHelper =
-    result = NoTimeDelayHelper()
+    result = jnewNamed(NoTimeDelayHelper(), "org.allbinary.time.NoTimeDelayHelper")
     initNoTimeDelayHelper(result)
 
 method isTimeTNT*(this: NoTimeDelayHelper): bool {.discardable.} =

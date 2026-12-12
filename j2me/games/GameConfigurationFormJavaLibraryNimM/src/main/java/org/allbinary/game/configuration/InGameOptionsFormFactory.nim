@@ -74,7 +74,7 @@ proc initInGameOptionsFormFactory*(this: InGameOptionsFormFactory) =
     this.initFieldsInGameOptionsFormFactory()
 
 proc newInGameOptionsFormFactory*(): InGameOptionsFormFactory =
-    result = InGameOptionsFormFactory()
+    result = jnewNamed(InGameOptionsFormFactory(), "org.allbinary.game.configuration.InGameOptionsFormFactory")
     initInGameOptionsFormFactory(result)
 
 proc getInstance*(t: typedesc[InGameOptionsFormFactory]): InGameOptionsFormFactory {.discardable.} =

@@ -46,7 +46,7 @@ proc initPaintableComposite*(this: PaintableComposite, paintableArray: JArray[Pa
         this.paintableArray = paintableArray
 
 proc newPaintableComposite*(paintableArray: JArray[PaintableInterface]): PaintableComposite =
-    result = PaintableComposite()
+    result = jnewNamed(PaintableComposite(), "org.allbinary.graphics.paint.PaintableComposite")
     initPaintableComposite(result, paintableArray)
 
 method paint*(this: PaintableComposite, graphics: Graphics) =

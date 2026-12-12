@@ -71,7 +71,7 @@ proc initInputAutomationGenericModuleServiceFactory*(this: InputAutomationGeneri
             this.logUtilOfInputAutomationGenericModuleServiceFactory.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newInputAutomationGenericModuleServiceFactory*(): InputAutomationGenericModuleServiceFactory =
-    result = InputAutomationGenericModuleServiceFactory()
+    result = jnewNamed(InputAutomationGenericModuleServiceFactory(), "org.allbinary.input.automation.module.generic.InputAutomationGenericModuleServiceFactory")
     initInputAutomationGenericModuleServiceFactory(result)
 
 proc getInstance*(t: typedesc[InputAutomationGenericModuleServiceFactory]): InputAutomationGenericModuleServiceFactory {.discardable.} =

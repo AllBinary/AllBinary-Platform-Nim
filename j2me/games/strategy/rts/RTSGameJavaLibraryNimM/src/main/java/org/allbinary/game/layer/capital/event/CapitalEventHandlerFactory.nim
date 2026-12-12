@@ -53,7 +53,7 @@ proc initCapitalEventHandlerFactory*(this: CapitalEventHandlerFactory) =
     discard
 
 proc newCapitalEventHandlerFactory*(): CapitalEventHandlerFactory =
-    result = CapitalEventHandlerFactory()
+    result = jnewNamed(CapitalEventHandlerFactory(), "org.allbinary.game.layer.capital.event.CapitalEventHandlerFactory")
     initCapitalEventHandlerFactory(result)
 
 # Java initializer: call it from the static field getters or the init proc

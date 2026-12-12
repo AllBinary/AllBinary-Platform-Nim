@@ -64,7 +64,7 @@ proc initCustomLoaderTag*(this: CustomLoaderTag) =
         discard
 
 proc newCustomLoaderTag*(): CustomLoaderTag =
-    result = CustomLoaderTag()
+    result = jnewNamed(CustomLoaderTag(), "admin.tags.CustomLoaderTag")
     initCustomLoaderTag(result)
 
 method setCommand*(this: CustomLoaderTag, command: string) =

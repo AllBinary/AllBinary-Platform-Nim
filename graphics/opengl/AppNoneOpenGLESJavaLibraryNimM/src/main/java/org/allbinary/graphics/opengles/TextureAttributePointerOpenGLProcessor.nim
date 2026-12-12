@@ -56,7 +56,7 @@ proc initTextureAttributePointerOpenGLProcessor*(this: TextureAttributePointerOp
         discard
 
 proc newTextureAttributePointerOpenGLProcessor*(): TextureAttributePointerOpenGLProcessor =
-    result = TextureAttributePointerOpenGLProcessor()
+    result = jnewNamed(TextureAttributePointerOpenGLProcessor(), "org.allbinary.graphics.opengles.TextureAttributePointerOpenGLProcessor")
     initTextureAttributePointerOpenGLProcessor(result)
 
 method process*(this: TextureAttributePointerOpenGLProcessor, gl: GL10, anyType: JObject) =

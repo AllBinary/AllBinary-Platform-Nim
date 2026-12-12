@@ -94,7 +94,7 @@ proc initTitleView*(this: TitleView) =
         this.title = TitleView.NAME
 
 proc newTitleView*(): TitleView =
-    result = TitleView()
+    result = jnewNamed(TitleView(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView")
     initTitleView(result)
 
 proc initTitleView*(this: TitleView, node: Node) =
@@ -108,7 +108,7 @@ proc initTitleView*(this: TitleView, node: Node) =
             this.logUtil.putF(jstr("Title: ") & jstr(this.getTitle()), this, "Consructor()")
 
 proc newTitleView*(node: Node): TitleView =
-    result = TitleView()
+    result = jnewNamed(TitleView(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView")
     initTitleView(result, node)
 
 proc initTitleView*(this: TitleView, hashMap: HashMap) =
@@ -118,14 +118,14 @@ proc initTitleView*(this: TitleView, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newTitleView*(hashMap: HashMap): TitleView =
-    result = TitleView()
+    result = jnewNamed(TitleView(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView")
     initTitleView(result, hashMap)
 
 method getTitle*(this: TitleView): string {.base, discardable.} =
         return this.title
 
 method getFormData*(this: TitleView, hashMap: HashMap) {.base.} =
-        this.title = jstr(hashMap.get(TitleData.getInstance().TEXT))
+        this.title = jCastString(hashMap.get(TitleData.getInstance().TEXT))
         if StringValidationUtil.getInstance().isEmpty(this.title):
             this.title = TitleView.NAME
 

@@ -67,7 +67,7 @@ proc initDownloadItemsEntityFactory*(this: DownloadItemsEntityFactory) =
         discard
 
 proc newDownloadItemsEntityFactory*(): DownloadItemsEntityFactory =
-    result = DownloadItemsEntityFactory()
+    result = jnewNamed(DownloadItemsEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory")
     initDownloadItemsEntityFactory(result)
 
 method getDownloadItemsEntityInstance*(this: DownloadItemsEntityFactory): DownloadItemsEntity {.base, discardable.} =

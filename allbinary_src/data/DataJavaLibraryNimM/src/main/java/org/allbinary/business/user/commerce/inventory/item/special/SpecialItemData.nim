@@ -59,6 +59,6 @@ proc initSpecialItemData*(this: SpecialItemData) =
     discard
 
 proc newSpecialItemData*(): SpecialItemData =
-    result = SpecialItemData()
+    result = jnewNamed(SpecialItemData(), "org.allbinary.business.user.commerce.inventory.item.special.SpecialItemData")
     initSpecialItemData(result)
 

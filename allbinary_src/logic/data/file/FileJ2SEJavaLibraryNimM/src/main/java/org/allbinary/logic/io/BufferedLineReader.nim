@@ -50,7 +50,7 @@ proc initBufferedLineReader*(this: BufferedLineReader, file: AbFile) =
         this.tmpIn = newBufferedReader(newFileReader(AbFileNativeUtil.get(file)))
 
 proc newBufferedLineReader*(file: AbFile): BufferedLineReader =
-    result = BufferedLineReader()
+    result = jnewNamed(BufferedLineReader(), "org.allbinary.logic.io.BufferedLineReader")
     initBufferedLineReader(result, file)
 
 method readUpToLines*(this: BufferedLineReader, readAheadIndex: int64) {.base.} =

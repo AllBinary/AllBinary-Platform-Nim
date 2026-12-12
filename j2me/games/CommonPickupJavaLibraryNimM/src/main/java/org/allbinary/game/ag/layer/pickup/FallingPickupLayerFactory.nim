@@ -38,7 +38,7 @@ proc initFallingPickupLayerFactory*(this: FallingPickupLayerFactory) =
     discard
 
 proc newFallingPickupLayerFactory*(): FallingPickupLayerFactory =
-    result = FallingPickupLayerFactory()
+    result = jnewNamed(FallingPickupLayerFactory(), "org.allbinary.game.ag.layer.pickup.FallingPickupLayerFactory")
     initFallingPickupLayerFactory(result)
 
 method getInstance*(this: FallingPickupLayerFactory): AllBinaryLayer {.discardable.} =

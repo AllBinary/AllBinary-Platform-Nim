@@ -47,7 +47,7 @@ proc initProcessor*(this: Processor) =
     discard
 
 proc newProcessor*(): Processor =
-    result = Processor()
+    result = jnewNamed(Processor(), "org.allbinary.canvas.Processor")
     initProcessor(result)
 
 proc getInstance*(t: typedesc[Processor]): Processor {.discardable.} =

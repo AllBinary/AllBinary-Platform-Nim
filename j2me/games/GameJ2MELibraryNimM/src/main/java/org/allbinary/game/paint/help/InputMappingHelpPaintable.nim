@@ -157,7 +157,7 @@ proc initInputMappingHelpPaintable*(this: InputMappingHelpPaintable, gameInputMa
             this.selectedBasicColor = this.basicColorFactory.WHITE
 
 proc newInputMappingHelpPaintable*(gameInputMappingArray: JArray[GameInputMapping], backgroundBasicColor: BasicColor, basicColor: BasicColor): InputMappingHelpPaintable =
-    result = InputMappingHelpPaintable()
+    result = jnewNamed(InputMappingHelpPaintable(), "org.allbinary.game.paint.help.InputMappingHelpPaintable")
     initInputMappingHelpPaintable(result, gameInputMappingArray, backgroundBasicColor, basicColor)
 
 method updateMeasurement*(this: InputMappingHelpPaintable, graphics: Graphics) =
@@ -214,7 +214,7 @@ method updateMeasurement*(this: InputMappingHelpPaintable, graphics: Graphics) =
                         if updateMyFontProperties.sepArray[index][index2] != this.EMPTY_STRING:
                             updateMyFontProperties.sepWidthArray[index][index2] = font.stringWidth(updateMyFontProperties.sepArray[index][index2])
         this.updateMyFontProperties = updateMyFontProperties
-        jSuperStatement(procCall HelpPaintable(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(HelpPaintable(this).updateMeasurement(graphics)))
 
 method update*(this: InputMappingHelpPaintable, selectedGameKey: GameKey, selectedInput: Input) {.base.} =
         let stringMaker: StringMaker = newStringMaker()
@@ -258,7 +258,7 @@ method update*(this: InputMappingHelpPaintable, selectedGameKey: GameKey, select
         this.keyMappingArray = keyMappingArray
         this.actionBasicColor = actionBasicColor
         this.inputBasicColorArray = inputBasicColorArray
-        jSuperStatement(procCall HelpPaintable(this).setInputInfoP(keyInfo))
+        jSuperStatement(procCall(HelpPaintable(this).setInputInfoP(keyInfo)))
         this.myFontProcessor = this.updateMyFontProcessor
 
 method get*(this: InputMappingHelpPaintable, keyList: BasicArrayList): string {.base, discardable.} =

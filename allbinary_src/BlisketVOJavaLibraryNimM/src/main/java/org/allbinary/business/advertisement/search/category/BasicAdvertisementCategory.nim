@@ -40,7 +40,7 @@ proc initBasicAdvertisementCategory*(this: BasicAdvertisementCategory, categoryI
         this.categoryId = categoryId
 
 proc newBasicAdvertisementCategory*(categoryId: string): BasicAdvertisementCategory =
-    result = BasicAdvertisementCategory()
+    result = jnewNamed(BasicAdvertisementCategory(), "org.allbinary.business.advertisement.search.category.BasicAdvertisementCategory")
     initBasicAdvertisementCategory(result, categoryId)
 
 method toString*(this: BasicAdvertisementCategory): string {.discardable.} =

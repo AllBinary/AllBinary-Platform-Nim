@@ -123,7 +123,7 @@ proc initAllBinaryGameLayerManager*(this: AllBinaryGameLayerManager, backgroundB
         this.gameInfo = gameInfo
 
 proc newAllBinaryGameLayerManager*(backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor, gameInfo: GameInfo): AllBinaryGameLayerManager =
-    result = AllBinaryGameLayerManager()
+    result = jnewNamed(AllBinaryGameLayerManager(), "org.allbinary.game.layer.AllBinaryGameLayerManager")
     initAllBinaryGameLayerManager(result, backgroundBasicColor, foregroundBasicColor, gameInfo)
 
 method getLayerManager*(this: AllBinaryGameLayerManager): AllBinaryLayerManager {.base, discardable.} =

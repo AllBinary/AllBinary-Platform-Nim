@@ -826,6 +826,6 @@ proc initAuthorizeNetData*(this: AuthorizeNetData) =
         discard
 
 proc newAuthorizeNetData*(): AuthorizeNetData =
-    result = AuthorizeNetData()
+    result = jnewNamed(AuthorizeNetData(), "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.AuthorizeNetData")
     initAuthorizeNetData(result)
 

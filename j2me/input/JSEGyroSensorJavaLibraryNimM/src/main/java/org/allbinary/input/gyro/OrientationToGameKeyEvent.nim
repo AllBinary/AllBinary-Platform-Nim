@@ -57,7 +57,7 @@ proc initOrientationToGameKeyEvent*(this: OrientationToGameKeyEvent) =
             raise newJException("Exception", "Not Such Feature")
 
 proc newOrientationToGameKeyEvent*(): OrientationToGameKeyEvent =
-    result = OrientationToGameKeyEvent()
+    result = jnewNamed(OrientationToGameKeyEvent(), "org.allbinary.input.gyro.OrientationToGameKeyEvent")
     initOrientationToGameKeyEvent(result)
 
 method setAllBinaryGyroSensor*(this: OrientationToGameKeyEvent, allBinaryGyroSensor: AllBinaryOrientationSensor) {.base.} =

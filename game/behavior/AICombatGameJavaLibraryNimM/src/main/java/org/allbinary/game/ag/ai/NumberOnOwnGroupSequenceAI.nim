@@ -53,7 +53,7 @@ proc initNumberOnOwnGroupSequenceAI*(this: NumberOnOwnGroupSequenceAI, numberOnS
         this.numberOnSameTeam = numberOnSameTeam
 
 proc newNumberOnOwnGroupSequenceAI*(numberOnSameTeam: JArray[int32], artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): NumberOnOwnGroupSequenceAI =
-    result = NumberOnOwnGroupSequenceAI()
+    result = jnewNamed(NumberOnOwnGroupSequenceAI(), "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI")
     initNumberOnOwnGroupSequenceAI(result, numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 
 method processAI*(this: NumberOnOwnGroupSequenceAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -63,7 +63,7 @@ method processAI*(this: NumberOnOwnGroupSequenceAI, allBinaryLayerManager: AllBi
             let size: int32 = GroupLayerManagerListener.getInstance().getGroupSizeFromInterface(layerInterface)
             if this.numberOnSameTeam[index].intValue() > size:
                 this.next()
-        jSuperStatement(procCall SequenceAI(this).processAI(allBinaryLayerManager))
+        jSuperStatement(procCall(SequenceAI(this).processAI(allBinaryLayerManager)))
 
 when declared(newNumberOnOwnGroupSequenceAIHook4):
     newNumberOnOwnGroupSequenceAIHook4 = proc (numberOnSameTeam: JArray[int32], artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): SequenceAI = newNumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput)

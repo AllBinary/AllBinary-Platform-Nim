@@ -56,7 +56,7 @@ proc initColorTemperatureUtil*(this: ColorTemperatureUtil) =
     this.initFieldsColorTemperatureUtil()
 
 proc newColorTemperatureUtil*(): ColorTemperatureUtil =
-    result = ColorTemperatureUtil()
+    result = jnewNamed(ColorTemperatureUtil(), "org.allbinary.graphics.color.ColorTemperatureUtil")
     initColorTemperatureUtil(result)
 
 proc getInstance*(t: typedesc[ColorTemperatureUtil]): ColorTemperatureUtil {.discardable.} =

@@ -68,7 +68,7 @@ proc initPropertiesJPanel*(this: PropertiesJPanel) =
         this.initComponents()
 
 proc newPropertiesJPanel*(): PropertiesJPanel =
-    result = PropertiesJPanel()
+    result = jnewNamed(PropertiesJPanel(), "org.allbinary.graphics.j2me.workarea.properties.PropertiesJPanel")
     initPropertiesJPanel(result)
 
 method set*(this: PropertiesJPanel, panel: JPanel) =

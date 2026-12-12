@@ -59,7 +59,7 @@ proc initInGameMenuBehavior*(this: InGameMenuBehavior) =
     initBaseMenuBehavior(this)
 
 proc newInGameMenuBehavior*(): InGameMenuBehavior =
-    result = InGameMenuBehavior()
+    result = jnewNamed(InGameMenuBehavior(), "org.allbinary.game.displayable.canvas.InGameMenuBehavior")
     initInGameMenuBehavior(result)
 
 proc getInstance*(t: typedesc[InGameMenuBehavior]): InGameMenuBehavior {.discardable.} =

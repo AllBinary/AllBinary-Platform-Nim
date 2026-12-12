@@ -61,7 +61,7 @@ proc initTileLayerItem*(this: TileLayerItem, label: string, tiledLayer: AllBinar
         this.tiledLayer = tiledLayer
 
 proc newTileLayerItem*(label: string, tiledLayer: AllBinaryTiledLayer, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): TileLayerItem =
-    result = TileLayerItem()
+    result = jnewNamed(TileLayerItem(), "org.allbinary.game.layer.TileLayerItem")
     initTileLayerItem(result, label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)
 
 method setOwner*(this: TileLayerItem, owner: Screen) =
@@ -93,7 +93,7 @@ method paintUnselected*(this: TileLayerItem, graphics: Graphics, x: int32, y: in
         discard
 
 method getLabel*(this: TileLayerItem): string {.discardable.} =
-        return procCall ABCustomItem(this).getLabel()
+        return procCall(ABCustomItem(this).getLabel())
 
 when declared(newTileLayerItemHook6):
     newTileLayerItemHook6 = proc (label: string, tiledLayer: AllBinaryTiledLayer, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomItem = newTileLayerItem(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)

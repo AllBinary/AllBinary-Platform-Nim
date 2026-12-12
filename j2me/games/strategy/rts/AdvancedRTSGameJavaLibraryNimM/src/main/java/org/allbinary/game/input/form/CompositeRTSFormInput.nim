@@ -86,11 +86,11 @@ proc initCompositeRTSFormInput*(this: CompositeRTSFormInput, groupInterface: JAr
         this.rtsFormInputArray[1] = newUnitRTSFormInput(this.groupInterfaceArray)
 
 proc newCompositeRTSFormInput*(groupInterface: JArray[Group], isPrimaryWaypointCreator: bool, itemIndex: JArray[int32]): CompositeRTSFormInput =
-    result = CompositeRTSFormInput()
+    result = jnewNamed(CompositeRTSFormInput(), "org.allbinary.game.input.form.CompositeRTSFormInput")
     initCompositeRTSFormInput(result, groupInterface, isPrimaryWaypointCreator, itemIndex)
 
 method setAllBinaryGameLayerManager*(this: CompositeRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         let size: int32 = this.rtsFormInputArray.length

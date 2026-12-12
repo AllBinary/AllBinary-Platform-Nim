@@ -40,7 +40,7 @@ proc initCapital*(this: Capital) =
         discard
 
 proc newCapital*(): Capital =
-    result = Capital()
+    result = jnewNamed(Capital(), "org.allbinary.game.layer.capital.Capital")
     initCapital(result)
 
 method getTotalMoney*(this: Capital): int32 {.base, discardable.} =

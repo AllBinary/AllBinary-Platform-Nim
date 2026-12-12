@@ -83,7 +83,7 @@ proc initDrawVerticalStringUtil*(this: DrawVerticalStringUtil) =
     this.initFieldsDrawVerticalStringUtil()
 
 proc newDrawVerticalStringUtil*(): DrawVerticalStringUtil =
-    result = DrawVerticalStringUtil()
+    result = jnewNamed(DrawVerticalStringUtil(), "org.allbinary.graphics.draw.DrawVerticalStringUtil")
     initDrawVerticalStringUtil(result)
 
 proc getInstance*(t: typedesc[DrawVerticalStringUtil]): DrawVerticalStringUtil {.discardable.} =

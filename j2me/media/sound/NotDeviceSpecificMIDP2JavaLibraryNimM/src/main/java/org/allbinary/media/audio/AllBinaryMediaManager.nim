@@ -87,7 +87,7 @@ proc initAllBinaryMediaManager*(this: AllBinaryMediaManager) =
         discard
 
 proc newAllBinaryMediaManager*(): AllBinaryMediaManager =
-    result = AllBinaryMediaManager()
+    result = jnewNamed(AllBinaryMediaManager(), "org.allbinary.media.audio.AllBinaryMediaManager")
     initAllBinaryMediaManager(result)
 
 proc isMuted*(t: typedesc[AllBinaryMediaManager]): bool {.discardable.} =

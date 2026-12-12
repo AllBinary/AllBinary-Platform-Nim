@@ -32,7 +32,7 @@ proc initScreenCapture*(this: ScreenCapture) =
     discard
 
 proc newScreenCapture*(): ScreenCapture =
-    result = ScreenCapture()
+    result = jnewNamed(ScreenCapture(), "org.allbinary.graphics.ScreenCapture")
     initScreenCapture(result)
 
 method saveFrame*(this: ScreenCapture) {.base.} =

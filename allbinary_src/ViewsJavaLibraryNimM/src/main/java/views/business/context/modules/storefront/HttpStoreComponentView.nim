@@ -61,7 +61,7 @@ proc initHttpStoreComponentView*(this: HttpStoreComponentView, transformInfoInte
         this.setTransformDocumentInterface(TransformStoreDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
 
 proc newHttpStoreComponentView*(transformInfoInterface: TransformInfoInterface): HttpStoreComponentView =
-    result = HttpStoreComponentView()
+    result = jnewNamed(HttpStoreComponentView(), "views.business.context.modules.storefront.HttpStoreComponentView")
     initHttpStoreComponentView(result, transformInfoInterface)
 
 method view*(this: HttpStoreComponentView): string {.discardable.} =

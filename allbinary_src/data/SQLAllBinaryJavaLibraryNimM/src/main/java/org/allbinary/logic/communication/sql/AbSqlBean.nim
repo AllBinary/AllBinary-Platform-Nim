@@ -64,7 +64,7 @@ proc initAbSqlBean*(this: AbSqlBean, databaseConnectionInfoInterface: DbConnecti
         this.initFieldsAbSqlBean()
 
 proc newAbSqlBean*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBean =
-    result = AbSqlBean()
+    result = jnewNamed(AbSqlBean(), "org.allbinary.logic.communication.sql.AbSqlBean")
     initAbSqlBean(result, databaseConnectionInfoInterface)
 
 method getField*(this: AbSqlBean, key: string, value: string, requestedField: string): string {.base, discardable.} =
@@ -117,8 +117,8 @@ method getField*(this: AbSqlBean, keysAndValues: HashMap, requestedField: string
                 var i: int32 = 0
                 while i < size:
                     defer: i = i +% 1
-                    key = jstr(keyArray[i])
-                    value = jNewString(jstr(keysAndValues.get(key)))
+                    key = jCastString(keyArray[i])
+                    value = jNewString(jCastString(keysAndValues.get(key)))
                     stringBuffer.append(key)
                     stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(value)
@@ -179,7 +179,7 @@ method isSubsetOfEntry*(this: AbSqlBean, key: string, value: string, columnsAndV
                         defer: i = i +% 1
                         columnName = keyArray2[i].toString()
                         field = rset.getObject(columnName).toString()
-                        if jCompareTo(field, jstr(columnsAndValues.get(columnName))) != 0:
+                        if jCompareTo(field, jCastString(columnsAndValues.get(columnName))) != 0:
                             return GLOBALS2.NOTASUBSET
             if rset.getRow() != 1:
                 return GLOBALS2.NOTASUBSET

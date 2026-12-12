@@ -48,7 +48,7 @@ proc initScaleBaseProcessor*(this: ScaleBaseProcessor) =
     discard
 
 proc newScaleBaseProcessor*(): ScaleBaseProcessor =
-    result = ScaleBaseProcessor()
+    result = jnewNamed(ScaleBaseProcessor(), "org.allbinary.animation.image.ScaleBaseProcessor")
     initScaleBaseProcessor(result)
 
 proc getInstance*(t: typedesc[ScaleBaseProcessor]): ScaleBaseProcessor {.discardable.} =

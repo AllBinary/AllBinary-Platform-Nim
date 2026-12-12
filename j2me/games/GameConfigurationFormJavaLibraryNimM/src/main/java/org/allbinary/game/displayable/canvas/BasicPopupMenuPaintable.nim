@@ -127,7 +127,7 @@ proc initBasicPopupMenuPaintable*(this: BasicPopupMenuPaintable, rectangle: Rect
         this.init(rectangle)
 
 proc newBasicPopupMenuPaintable*(rectangle: Rectangle, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): BasicPopupMenuPaintable =
-    result = BasicPopupMenuPaintable()
+    result = jnewNamed(BasicPopupMenuPaintable(), "org.allbinary.game.displayable.canvas.BasicPopupMenuPaintable")
     initBasicPopupMenuPaintable(result, rectangle, backgroundBasicColor, foregroundBasicColor)
 
 method updateMeasurement*(this: BasicPopupMenuPaintable, graphics: Graphics) =

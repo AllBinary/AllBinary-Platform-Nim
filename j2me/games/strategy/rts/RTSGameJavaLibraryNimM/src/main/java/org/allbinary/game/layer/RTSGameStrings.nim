@@ -81,7 +81,7 @@ proc initRTSGameStrings*(this: RTSGameStrings) =
     this.initFieldsRTSGameStrings()
 
 proc newRTSGameStrings*(): RTSGameStrings =
-    result = RTSGameStrings()
+    result = jnewNamed(RTSGameStrings(), "org.allbinary.game.layer.RTSGameStrings")
     initRTSGameStrings(result)
 
 proc getInstance*(t: typedesc[RTSGameStrings]): RTSGameStrings {.discardable.} =

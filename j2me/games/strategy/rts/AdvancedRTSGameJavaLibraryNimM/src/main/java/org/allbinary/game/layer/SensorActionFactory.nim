@@ -60,7 +60,7 @@ proc initSensorActionFactory*(this: SensorActionFactory) =
         discard
 
 proc newSensorActionFactory*(): SensorActionFactory =
-    result = SensorActionFactory()
+    result = jnewNamed(SensorActionFactory(), "org.allbinary.game.layer.SensorActionFactory")
     initSensorActionFactory(result)
 
 when defined(jStaticCheck):

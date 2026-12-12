@@ -46,6 +46,6 @@ proc initGroupData*(this: GroupData) =
         discard
 
 proc newGroupData*(): GroupData =
-    result = GroupData()
+    result = jnewNamed(GroupData(), "org.allbinary.business.user.group.GroupData")
     initGroupData(result)
 

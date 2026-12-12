@@ -95,7 +95,7 @@ proc initDownGameKeyEventHandlerBase*(this: DownGameKeyEventHandlerBase) =
         discard
 
 proc newDownGameKeyEventHandlerBase*(): DownGameKeyEventHandlerBase =
-    result = DownGameKeyEventHandlerBase()
+    result = jnewNamed(DownGameKeyEventHandlerBase(), "org.allbinary.game.input.event.DownGameKeyEventHandlerBase")
     initDownGameKeyEventHandlerBase(result)
 
 method addListener*(this: DownGameKeyEventHandlerBase, playerGameInput: PlayerGameInput) {.base.} =
@@ -104,15 +104,15 @@ method addListener*(this: DownGameKeyEventHandlerBase, playerGameInput: PlayerGa
 
 method removeAllListeners*(this: DownGameKeyEventHandlerBase) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListenerSingleThreaded*(this: DownGameKeyEventHandlerBase, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListenerSingleThreaded(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListenerSingleThreaded(eventListenerInterface)))
 
 method removeListener*(this: DownGameKeyEventHandlerBase, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEvent*(this: DownGameKeyEventHandlerBase, eventObject: AllBinaryEventObject) =
         block:
@@ -124,7 +124,7 @@ method fireEvent*(this: DownGameKeyEventHandlerBase, eventObject: AllBinaryEvent
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
-        jSuperStatement(procCall BasicEventHandler(this).fireEvent(eventObject))
+        jSuperStatement(procCall(BasicEventHandler(this).fireEvent(eventObject)))
 
 method process*(this: DownGameKeyEventHandlerBase, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let downGameKeyEventListenerInterface: DownGameKeyEventListenerInterface = DownGameKeyEventListenerInterface(JObject(eventListenerInterface))
@@ -132,7 +132,7 @@ method process*(this: DownGameKeyEventHandlerBase, eventObject: AllBinaryEventOb
 
 method toString*(this: DownGameKeyEventHandlerBase): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall BasicEventHandler(this).toString())
+        stringBuffer.append(procCall(BasicEventHandler(this).toString()))
         stringBuffer.append(DownGameKeyEventHandlerBase.TOTAL_LISTENERSPrivate)
         stringBuffer.appendint(this.list.size())
         var eventListenerInterface: EventListenerInterface = nil

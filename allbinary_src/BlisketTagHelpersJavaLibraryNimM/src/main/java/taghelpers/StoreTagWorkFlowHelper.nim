@@ -65,7 +65,7 @@ proc initStoreTagWorkFlowHelper*(this: StoreTagWorkFlowHelper, hashMap: HashMap,
         this.storeWorkFlowInterface = StoreTagWorkFlowFactory.getInstance().getInstance(this.abeClientInformation, hashMap, pageContext)
 
 proc newStoreTagWorkFlowHelper*(hashMap: HashMap, pageContext: PageContext): StoreTagWorkFlowHelper =
-    result = StoreTagWorkFlowHelper()
+    result = jnewNamed(StoreTagWorkFlowHelper(), "taghelpers.StoreTagWorkFlowHelper")
     initStoreTagWorkFlowHelper(result, hashMap, pageContext)
 
 method process*(this: StoreTagWorkFlowHelper): int32 {.base, discardable.} =

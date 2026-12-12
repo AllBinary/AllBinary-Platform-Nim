@@ -46,7 +46,7 @@ proc initCommandTextItem*(this: CommandTextItem, command: Command, layout: int32
         this.command = command
 
 proc newCommandTextItem*(command: Command, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CommandTextItem =
-    result = CommandTextItem()
+    result = jnewNamed(CommandTextItem(), "org.allbinary.graphics.form.item.CommandTextItem")
     initCommandTextItem(result, command, layout, altText, backgroundBasicColor, foregroundBasicColor)
 
 method isFocusable*(this: CommandTextItem): bool {.discardable.} =

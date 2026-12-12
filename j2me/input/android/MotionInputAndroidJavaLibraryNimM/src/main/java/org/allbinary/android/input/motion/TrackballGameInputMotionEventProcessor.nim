@@ -83,7 +83,7 @@ proc initTrackballGameInputMotionEventProcessor*(this: TrackballGameInputMotionE
         discard
 
 proc newTrackballGameInputMotionEventProcessor*(): TrackballGameInputMotionEventProcessor =
-    result = TrackballGameInputMotionEventProcessor()
+    result = jnewNamed(TrackballGameInputMotionEventProcessor(), "org.allbinary.android.input.motion.TrackballGameInputMotionEventProcessor")
     initTrackballGameInputMotionEventProcessor(result)
 
 method process*(this: TrackballGameInputMotionEventProcessor, motionEvent: MotionEvent) =

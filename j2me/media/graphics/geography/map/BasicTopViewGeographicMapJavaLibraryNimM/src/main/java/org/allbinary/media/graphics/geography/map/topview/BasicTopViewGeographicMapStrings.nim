@@ -65,7 +65,7 @@ proc initBasicTopViewGeographicMapStrings*(this: BasicTopViewGeographicMapString
     this.initFieldsBasicTopViewGeographicMapStrings()
 
 proc newBasicTopViewGeographicMapStrings*(): BasicTopViewGeographicMapStrings =
-    result = BasicTopViewGeographicMapStrings()
+    result = jnewNamed(BasicTopViewGeographicMapStrings(), "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapStrings")
     initBasicTopViewGeographicMapStrings(result)
 
 proc getInstance*(t: typedesc[BasicTopViewGeographicMapStrings]): BasicTopViewGeographicMapStrings {.discardable.} =

@@ -40,7 +40,7 @@ proc initTransformInfoObjectConfigGenerator*(this: TransformInfoObjectConfigGene
     this.initFieldsTransformInfoObjectConfigGenerator()
 
 proc newTransformInfoObjectConfigGenerator*(): TransformInfoObjectConfigGenerator =
-    result = TransformInfoObjectConfigGenerator()
+    result = jnewNamed(TransformInfoObjectConfigGenerator(), "org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator")
     initTransformInfoObjectConfigGenerator(result)
 
 method process*(this: TransformInfoObjectConfigGenerator, input: string): string {.discardable.} =

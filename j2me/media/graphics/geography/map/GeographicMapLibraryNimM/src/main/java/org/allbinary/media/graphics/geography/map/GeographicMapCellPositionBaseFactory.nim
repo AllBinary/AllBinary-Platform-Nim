@@ -34,7 +34,7 @@ proc initGeographicMapCellPositionBaseFactory*(this: GeographicMapCellPositionBa
     discard
 
 proc newGeographicMapCellPositionBaseFactory*(): GeographicMapCellPositionBaseFactory =
-    result = GeographicMapCellPositionBaseFactory()
+    result = jnewNamed(GeographicMapCellPositionBaseFactory(), "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory")
     initGeographicMapCellPositionBaseFactory(result)
 
 method getInstance*(this: GeographicMapCellPositionBaseFactory, geographicMapInterface: BasicGeographicMap): BasicGeographicMapCellPositionFactory {.base, discardable.} =

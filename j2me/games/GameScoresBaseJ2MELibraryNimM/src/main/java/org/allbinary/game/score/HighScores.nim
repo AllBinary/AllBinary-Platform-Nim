@@ -71,7 +71,7 @@ proc initHighScores*(this: HighScores, name: string, heading: string, columnTwoH
         this.columnTwoHeading = columnTwoHeading
 
 proc newHighScores*(name: string, heading: string, columnTwoHeading: string): HighScores =
-    result = HighScores()
+    result = jnewNamed(HighScores(), "org.allbinary.game.score.HighScores")
     initHighScores(result, name, heading, columnTwoHeading)
 
 method setList*(this: HighScores, orderedHighScoresList: BasicArrayList) {.base.} =

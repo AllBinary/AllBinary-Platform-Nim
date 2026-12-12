@@ -51,11 +51,11 @@ proc initTextItemNumberVisitor*(this: TextItemNumberVisitor) =
         discard
 
 proc newTextItemNumberVisitor*(): TextItemNumberVisitor =
-    result = TextItemNumberVisitor()
+    result = jnewNamed(TextItemNumberVisitor(), "org.allbinary.graphics.form.item.validation.TextItemNumberVisitor")
     initTextItemNumberVisitor(result)
 
 method visit*(this: TextItemNumberVisitor, anyType: JObject): JObject {.discardable.} =
-        var value: string = jstr(anyType)
+        var value: string = jCastString(anyType)
         if jLength(value) < 2:
             let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
             if stringValidationUtil.isNumber(value):

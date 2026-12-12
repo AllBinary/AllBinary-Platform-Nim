@@ -47,7 +47,7 @@ proc initMultipleScrollSelectionFormHorizontalPaintable*(this: MultipleScrollSel
         this.multipleScrollSelectionForm = multipleScrollSelectionForm
 
 proc newMultipleScrollSelectionFormHorizontalPaintable*(multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm): MultipleScrollSelectionFormHorizontalPaintable =
-    result = MultipleScrollSelectionFormHorizontalPaintable()
+    result = jnewNamed(MultipleScrollSelectionFormHorizontalPaintable(), "org.allbinary.graphics.form.MultipleScrollSelectionFormHorizontalPaintable")
     initMultipleScrollSelectionFormHorizontalPaintable(result, multipleScrollSelectionForm)
 
 method paint*(this: MultipleScrollSelectionFormHorizontalPaintable, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.} =

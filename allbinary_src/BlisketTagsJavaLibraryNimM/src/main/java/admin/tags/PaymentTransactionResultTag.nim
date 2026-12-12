@@ -36,7 +36,7 @@ proc initPaymentTransactionResultTag*(this: PaymentTransactionResultTag) =
         this.setTagRequestHelperFactory(newPaymentTransactionResultHelperFactory())
 
 proc newPaymentTransactionResultTag*(): PaymentTransactionResultTag =
-    result = PaymentTransactionResultTag()
+    result = jnewNamed(PaymentTransactionResultTag(), "admin.tags.PaymentTransactionResultTag")
     initPaymentTransactionResultTag(result)
 
 when declared(newPaymentTransactionResultTagHook0):

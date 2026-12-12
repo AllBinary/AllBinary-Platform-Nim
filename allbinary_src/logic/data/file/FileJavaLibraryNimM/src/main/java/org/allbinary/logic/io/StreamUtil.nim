@@ -71,7 +71,7 @@ proc initStreamUtil*(this: StreamUtil) =
         discard
 
 proc newStreamUtil*(): StreamUtil =
-    result = StreamUtil()
+    result = jnewNamed(StreamUtil(), "org.allbinary.logic.io.StreamUtil")
     initStreamUtil(result)
 
 method get*(this: StreamUtil, inputStream: InputStream, outputStream: OutputStream, buffer: JArray[int8]): OutputStream {.base, discardable.} =

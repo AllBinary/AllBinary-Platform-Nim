@@ -112,7 +112,7 @@ proc initAllBinaryGameLayer*(this: AllBinaryGameLayer, name: string, layerInfo: 
         this.initFieldsAllBinaryGameLayer()
 
 proc newAllBinaryGameLayer*(name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase): AllBinaryGameLayer =
-    result = AllBinaryGameLayer()
+    result = jnewNamed(AllBinaryGameLayer(), "org.allbinary.game.layer.AllBinaryGameLayer")
     initAllBinaryGameLayer(result, name, layerInfo, viewPosition)
 
 method set*(this: AllBinaryGameLayer, gl: GL) =
@@ -154,11 +154,11 @@ method paintDebug*(this: AllBinaryGameLayer, graphics: Graphics) {.base.} =
         graphics.drawRect(viewX, viewY, this.getWidth(), this.getHeight())
 
 method setWidth*(this: AllBinaryGameLayer, width: int32) {.base.} =
-        jSuperStatement(procCall AllBinaryLayer(this).setLayerWidth(width))
+        jSuperStatement(procCall(AllBinaryLayer(this).setLayerWidth(width)))
         this.setHalfWidth(ashr(width, 1))
 
 method setHeight*(this: AllBinaryGameLayer, height: int32) {.base.} =
-        jSuperStatement(procCall AllBinaryLayer(this).setLayerHeight(height))
+        jSuperStatement(procCall(AllBinaryLayer(this).setLayerHeight(height)))
         this.setHalfHeight(ashr(height, 1))
 
 when defined(jStaticCheck):

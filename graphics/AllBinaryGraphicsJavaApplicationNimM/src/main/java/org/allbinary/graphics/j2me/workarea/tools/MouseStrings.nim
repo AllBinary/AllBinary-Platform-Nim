@@ -71,7 +71,7 @@ proc initMouseStrings*(this: MouseStrings) =
     this.initFieldsMouseStrings()
 
 proc newMouseStrings*(): MouseStrings =
-    result = MouseStrings()
+    result = jnewNamed(MouseStrings(), "org.allbinary.graphics.j2me.workarea.tools.MouseStrings")
     initMouseStrings(result)
 
 proc getInstance*(t: typedesc[MouseStrings]): MouseStrings {.discardable.} =

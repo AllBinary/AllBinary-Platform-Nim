@@ -75,7 +75,7 @@ proc initPaymentTransactionInterfaceFactory*(this: PaymentTransactionInterfaceFa
         discard
 
 proc newPaymentTransactionInterfaceFactory*(): PaymentTransactionInterfaceFactory =
-    result = PaymentTransactionInterfaceFactory()
+    result = jnewNamed(PaymentTransactionInterfaceFactory(), "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory")
     initPaymentTransactionInterfaceFactory(result)
 
 method getInstance*(this: PaymentTransactionInterfaceFactory, orderReview: OrderHistory): PaymentTransactionInterface {.base, discardable.} =

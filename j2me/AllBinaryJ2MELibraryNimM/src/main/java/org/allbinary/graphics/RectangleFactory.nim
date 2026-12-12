@@ -63,7 +63,7 @@ proc initRectangleFactory*(this: RectangleFactory) =
     discard
 
 proc newRectangleFactory*(): RectangleFactory =
-    result = RectangleFactory()
+    result = jnewNamed(RectangleFactory(), "org.allbinary.graphics.RectangleFactory")
     initRectangleFactory(result)
 
 when defined(jStaticCheck):

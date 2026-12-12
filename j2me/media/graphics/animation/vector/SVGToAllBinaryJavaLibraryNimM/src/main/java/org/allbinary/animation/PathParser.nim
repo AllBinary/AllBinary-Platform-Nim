@@ -28,7 +28,7 @@ proc initPathParser*(this: PathParser) =
     discard
 
 proc newPathParser*(): PathParser =
-    result = PathParser()
+    result = jnewNamed(PathParser(), "org.allbinary.animation.PathParser")
     initPathParser(result)
 
 proc tokenize*(t: typedesc[PathParser], d: string): JArray[string] {.discardable.} =

@@ -93,7 +93,7 @@ proc initBaseResourceAnimationInterfaceFactoryInterfaceFactory*(this: BaseResour
         this.name = name
 
 proc newBaseResourceAnimationInterfaceFactoryInterfaceFactory*(name: string, hashtable: ABHashtable, rectangleHashtable: ABHashtable, rectangleArrayHashtable: ABHashtable): BaseResourceAnimationInterfaceFactoryInterfaceFactory =
-    result = BaseResourceAnimationInterfaceFactoryInterfaceFactory()
+    result = jnewNamed(BaseResourceAnimationInterfaceFactoryInterfaceFactory(), "org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory")
     initBaseResourceAnimationInterfaceFactoryInterfaceFactory(result, name, hashtable, rectangleHashtable, rectangleArrayHashtable)
 
 method getName*(this: BaseResourceAnimationInterfaceFactoryInterfaceFactory): string {.base, discardable.} =

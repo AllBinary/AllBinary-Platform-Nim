@@ -83,7 +83,7 @@ proc initOrientationMotionGestureFactory*(this: OrientationMotionGestureFactory)
         this.ROLL_RIGHT = newMotionGestureInput(MAX -% 25, "Roll Right")
 
 proc newOrientationMotionGestureFactory*(): OrientationMotionGestureFactory =
-    result = OrientationMotionGestureFactory()
+    result = jnewNamed(OrientationMotionGestureFactory(), "org.allbinary.input.gyro.OrientationMotionGestureFactory")
     initOrientationMotionGestureFactory(result)
 
 when defined(jStaticCheck):

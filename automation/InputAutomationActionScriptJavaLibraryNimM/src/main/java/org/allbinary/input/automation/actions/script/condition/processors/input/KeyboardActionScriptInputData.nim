@@ -121,6 +121,6 @@ proc initKeyboardActionScriptInputData*(this: KeyboardActionScriptInputData) =
         discard
 
 proc newKeyboardActionScriptInputData*(): KeyboardActionScriptInputData =
-    result = KeyboardActionScriptInputData()
+    result = jnewNamed(KeyboardActionScriptInputData(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputData")
     initKeyboardActionScriptInputData(result)
 

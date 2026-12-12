@@ -33,7 +33,7 @@ proc initGameInfoCopyFactory*(this: GameInfoCopyFactory) =
     discard
 
 proc newGameInfoCopyFactory*(): GameInfoCopyFactory =
-    result = GameInfoCopyFactory()
+    result = jnewNamed(GameInfoCopyFactory(), "org.allbinary.game.GameInfoCopyFactory")
     initGameInfoCopyFactory(result)
 
 proc getInstanceMaxLevel*(t: typedesc[GameInfoCopyFactory], gameInfo: GameInfo, maxLevel: int32): GameInfo {.discardable.} =

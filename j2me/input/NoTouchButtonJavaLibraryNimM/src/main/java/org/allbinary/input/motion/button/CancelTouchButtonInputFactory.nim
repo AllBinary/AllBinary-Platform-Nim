@@ -79,7 +79,7 @@ proc initCancelTouchButtonInputFactory*(this: CancelTouchButtonInputFactory) =
         this.cancelInputArray[basicTouchInputFactory.RIGHT.getId()] = basicTouchInputFactory.LEFT
 
 proc newCancelTouchButtonInputFactory*(): CancelTouchButtonInputFactory =
-    result = CancelTouchButtonInputFactory()
+    result = jnewNamed(CancelTouchButtonInputFactory(), "org.allbinary.input.motion.button.CancelTouchButtonInputFactory")
     initCancelTouchButtonInputFactory(result)
 
 method getCancel*(this: CancelTouchButtonInputFactory, touchButtonInput: TouchButtonInput): TouchButtonInput {.base, discardable.} =

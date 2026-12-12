@@ -49,7 +49,7 @@ proc initNullCloseable*(this: NullCloseable) =
     discard
 
 proc newNullCloseable*(): NullCloseable =
-    result = NullCloseable()
+    result = jnewNamed(NullCloseable(), "org.allbinary.logic.io.NullCloseable")
     initNullCloseable(result)
 
 method close*(this: NullCloseable) =

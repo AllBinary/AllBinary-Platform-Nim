@@ -63,7 +63,7 @@ proc initSWTProcessor*(this: SWTProcessor) =
         discard
 
 proc newSWTProcessor*(): SWTProcessor =
-    result = SWTProcessor()
+    result = jnewNamed(SWTProcessor(), "org.allbinary.emulator.swt.SWTProcessor")
     initSWTProcessor(result)
 
 method process*(this: SWTProcessor, display: Display) {.base.} =

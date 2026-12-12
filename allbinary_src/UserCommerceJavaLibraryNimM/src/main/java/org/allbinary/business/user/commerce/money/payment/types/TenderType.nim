@@ -39,7 +39,7 @@ proc initTenderType*(this: TenderType, name: string) =
         this.name = name
 
 proc newTenderType*(name: string): TenderType =
-    result = TenderType()
+    result = jnewNamed(TenderType(), "org.allbinary.business.user.commerce.money.payment.types.TenderType")
     initTenderType(result, name)
 
 method isEqual*(this: TenderType, tenderType: TenderType): bool {.base, discardable.} =

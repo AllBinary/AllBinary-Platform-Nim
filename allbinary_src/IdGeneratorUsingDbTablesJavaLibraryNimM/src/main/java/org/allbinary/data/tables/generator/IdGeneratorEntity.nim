@@ -72,24 +72,24 @@ proc initIdGeneratorEntity*(this: IdGeneratorEntity) =
         initAbSqlBean(this, newUserDbInitInfo())
         this.initFieldsIdGeneratorEntity()
         this.tableData = newStringMaker().append(this.sqlStrings.CREATE_TABLE).append(this.tableNameOfIdGeneratorEntity).append(this.sqlStrings.START).append(this.NAME).append(this.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL).append(this.VALUE).append(this.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL).append(this.sqlStrings.PRIMARY_KEY).append(this.NAME).append(this.sqlStrings.END).toString()
-        jSuperStatement(procCall AbSqlBean(this).setTableName(this.tableNameOfIdGeneratorEntity))
+        jSuperStatement(procCall(AbSqlBean(this).setTableName(this.tableNameOfIdGeneratorEntity)))
 
 proc newIdGeneratorEntity*(): IdGeneratorEntity =
-    result = IdGeneratorEntity()
+    result = jnewNamed(IdGeneratorEntity(), "org.allbinary.data.tables.generator.IdGeneratorEntity")
     initIdGeneratorEntity(result)
 
 method get*(this: IdGeneratorEntity, name: string): int64 {.base, discardable.} =
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(this.NAME, name)
-        var hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
-        if jCompareTo((jstr(hashMap.get(this.NAME))), name) != 0:
+        var hashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
+        if jCompareTo((jCastString(hashMap.get(this.NAME))), name) != 0:
             raise newJException("Exception", "results do not match")
-        var value: string = jstr(hashMap.get(this.VALUE))
+        var value: string = jCastString(hashMap.get(this.VALUE))
         return jParseLong(value)
 
 method insert*(this: IdGeneratorEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             this.logUtilOfIdGeneratorEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -97,7 +97,7 @@ method insert*(this: IdGeneratorEntity, values: BasicArrayList) =
 
 method delete*(this: IdGeneratorEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.NAME, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(this.NAME, value)))
             this.logUtilOfIdGeneratorEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -110,17 +110,17 @@ method update*(this: IdGeneratorEntity, name: string, value: int64) {.base.} =
         this.update(map)
 
 method update*(this: IdGeneratorEntity, hashMap: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.NAME, jstr(hashMap.get(this.NAME)), hashMap))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(this.NAME, jCastString(hashMap.get(this.NAME)), hashMap)))
 
 method createTable*(this: IdGeneratorEntity): string {.base, discardable.} =
-        var returnStr: string = procCall AbSqlBean(this).createTable(this.tableData)
+        var returnStr: string = procCall(AbSqlBean(this).createTable(this.tableData))
         return returnStr
 
 method dropTable*(this: IdGeneratorEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method deleteWhere*(this: IdGeneratorEntity, key: string, value: string) =
-        jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+        jSuperStatement(procCall(AbSqlBean(this).deleteWhere(key, value)))
 
 when declared(newIdGeneratorEntityHook0):
     newIdGeneratorEntityHook0 = proc (): AbSqlBean = newIdGeneratorEntity()

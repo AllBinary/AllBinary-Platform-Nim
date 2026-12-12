@@ -88,7 +88,7 @@ proc initPacePatrolAI*(this: PacePatrolAI, hashtable: ABHashtable, ownerLayerInt
         this.trackingList = newBasicArrayListD()
 
 proc newPacePatrolAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): PacePatrolAI =
-    result = PacePatrolAI()
+    result = jnewNamed(PacePatrolAI(), "org.allbinary.game.ag.ai.scroller.PacePatrolAI")
     initPacePatrolAI(result, hashtable, ownerLayerInterface, gameInput)
 
 method processAI*(this: PacePatrolAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -97,22 +97,22 @@ method processAI*(this: PacePatrolAI, allBinaryLayerManager: AllBinaryLayerManag
         let directionFactory: DirectionFactory = DirectionFactory.getInstance()
         if (jSame(direction, directionFactory.LEFT)):
             if this.lastKeyDirection != this.keyDirection or (not this.isFollowLimitedByTerrain):
-                jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.LEFT))
+                jSuperStatement(procCall(BasePatrolAI(this).processKeyAI(Canvas.LEFT)))
             this.keyDirection = Canvas.LEFT
             this.lastKeyDirection = this.keyDirection
             this.xTotalDistance = 0
-            jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.KEY_NUM1))
+            jSuperStatement(procCall(BasePatrolAI(this).processKeyAI(Canvas.KEY_NUM1)))
             discard
         elif (jSame(direction, directionFactory.RIGHT)):
             if this.lastKeyDirection != this.keyDirection or (not this.isFollowLimitedByTerrain):
-                jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.RIGHT))
+                jSuperStatement(procCall(BasePatrolAI(this).processKeyAI(Canvas.RIGHT)))
             this.keyDirection = Canvas.RIGHT
             this.lastKeyDirection = this.keyDirection
             this.xTotalDistance = 0
-            jSuperStatement(procCall BasePatrolAI(this).processKeyAI(Canvas.KEY_NUM1))
+            jSuperStatement(procCall(BasePatrolAI(this).processKeyAI(Canvas.KEY_NUM1)))
             discard
         else:
-            jSuperStatement(procCall BasePatrolAI(this).processKeyAI(this.keyDirection))
+            jSuperStatement(procCall(BasePatrolAI(this).processKeyAI(this.keyDirection)))
 
 method setFiringDirectionForTargetIfInRange*(this: PacePatrolAI): Direction {.base, discardable.} =
         let directionFactory: DirectionFactory = DirectionFactory.getInstance()

@@ -53,7 +53,7 @@ proc initGameDifficultyFactory*(this: GameDifficultyFactory) =
     this.initFieldsGameDifficultyFactory()
 
 proc newGameDifficultyFactory*(): GameDifficultyFactory =
-    result = GameDifficultyFactory()
+    result = jnewNamed(GameDifficultyFactory(), "org.allbinary.game.configuration.persistance.GameDifficultyFactory")
     initGameDifficultyFactory(result)
 
 proc getInstance*(t: typedesc[GameDifficultyFactory]): GameDifficultyFactory {.discardable.} =

@@ -168,7 +168,7 @@ proc initColorAtActionScriptCondition*(this: ColorAtActionScriptCondition, node:
         this.init()
 
 proc newColorAtActionScriptCondition*(node: Node): ColorAtActionScriptCondition =
-    result = ColorAtActionScriptCondition()
+    result = jnewNamed(ColorAtActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition")
     initColorAtActionScriptCondition(result, node)
 
 proc initColorAtActionScriptCondition*(this: ColorAtActionScriptCondition) =
@@ -178,7 +178,7 @@ proc initColorAtActionScriptCondition*(this: ColorAtActionScriptCondition) =
         this.init()
 
 proc newColorAtActionScriptCondition*(): ColorAtActionScriptCondition =
-    result = ColorAtActionScriptCondition()
+    result = jnewNamed(ColorAtActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition")
     initColorAtActionScriptCondition(result)
 
 method init*(this: ColorAtActionScriptCondition) =
@@ -207,7 +207,7 @@ method toHashMap*(this: ColorAtActionScriptCondition): HashMap {.discardable.} =
         return hashMap
 
 method toXmlNode*(this: ColorAtActionScriptCondition, document: Document): Node {.discardable.} =
-        var node: Node = procCall BasicProfileActionScriptCondition(this).toXmlNode(document)
+        var node: Node = procCall(BasicProfileActionScriptCondition(this).toXmlNode(document))
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, ColorAtActionScriptConditionData.NAME, this.toHashMap()))
         return node
 
@@ -219,7 +219,7 @@ method shouldProcess*(this: ColorAtActionScriptCondition, frame: int64): bool {.
         var colorCacheable: ColorCacheable = ColorCacheable(JObject(automaticCacheInterface.get(colorInteger)))
         var color: Color = colorCacheable.getColor()
         if this.colorRangeInterface.isInRange(color):
-            return procCall BasicProfileActionScriptCondition(this).shouldProcess(frame)
+            return procCall(BasicProfileActionScriptCondition(this).shouldProcess(frame))
         return false
 
 method log*(this: ColorAtActionScriptCondition) =

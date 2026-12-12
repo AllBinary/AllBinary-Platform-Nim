@@ -36,7 +36,7 @@ proc initNullServiceReference*(this: NullServiceReference) =
     discard
 
 proc newNullServiceReference*(): NullServiceReference =
-    result = NullServiceReference()
+    result = jnewNamed(NullServiceReference(), "org.osgi.framework.NullServiceReference")
     initNullServiceReference(result)
 
 method getProperty*(this: NullServiceReference, key: string): JObject {.base, discardable.} =

@@ -89,7 +89,7 @@ proc initSetLicenseInitInfo*(this: SetLicenseInitInfo, options: JArray[string]) 
                 this.vector.add(options[index])
 
 proc newSetLicenseInitInfo*(options: JArray[string]): SetLicenseInitInfo =
-    result = SetLicenseInitInfo()
+    result = jnewNamed(SetLicenseInitInfo(), "org.allbinary.logic.system.security.licensing.SetLicenseInitInfo")
     initSetLicenseInitInfo(result, options)
 
 method getLicenseInitInfo*(this: SetLicenseInitInfo): LicenseInitInfo {.base, discardable.} =

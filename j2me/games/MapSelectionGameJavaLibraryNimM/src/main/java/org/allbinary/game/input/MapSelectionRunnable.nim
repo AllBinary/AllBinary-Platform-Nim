@@ -57,7 +57,7 @@ proc initMapSelectionRunnable*(this: MapSelectionRunnable, jouter: MapSelectionG
         this.inputProcessor = inputProcessor
 
 proc newMapSelectionRunnable*(jouter: MapSelectionGameInputProcessor, inputProcessor: MapSelectionGameInputProcessor): MapSelectionRunnable =
-    result = MapSelectionRunnable()
+    result = jnewNamed(MapSelectionRunnable(), "org.allbinary.game.input.MapSelectionRunnable")
     initMapSelectionRunnable(result, jouter, inputProcessor)
 
 method run*(this: MapSelectionRunnable) =

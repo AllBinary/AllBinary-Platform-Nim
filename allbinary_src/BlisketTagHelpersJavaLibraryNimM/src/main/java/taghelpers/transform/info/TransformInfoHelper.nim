@@ -60,7 +60,7 @@ proc initTransformInfoHelper*(this: TransformInfoHelper, hashMap: HashMap, pageC
         this.portion = newPortion(hashMap)
 
 proc newTransformInfoHelper*(hashMap: HashMap, pageContext: PageContext): TransformInfoHelper =
-    result = TransformInfoHelper()
+    result = jnewNamed(TransformInfoHelper(), "taghelpers.transform.info.TransformInfoHelper")
     initTransformInfoHelper(result, hashMap, pageContext)
 
 method drop*(this: TransformInfoHelper): string {.discardable.} =

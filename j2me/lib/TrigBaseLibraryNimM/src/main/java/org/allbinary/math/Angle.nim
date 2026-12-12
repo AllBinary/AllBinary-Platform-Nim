@@ -38,7 +38,7 @@ proc initAngle*(this: Angle, angle: int16) =
         this.value = angle
 
 proc newAngle*(angle: int16): Angle =
-    result = Angle()
+    result = jnewNamed(Angle(), "org.allbinary.math.Angle")
     initAngle(result, angle)
 
 method getValue*(this: Angle): int16 {.base, discardable.} =

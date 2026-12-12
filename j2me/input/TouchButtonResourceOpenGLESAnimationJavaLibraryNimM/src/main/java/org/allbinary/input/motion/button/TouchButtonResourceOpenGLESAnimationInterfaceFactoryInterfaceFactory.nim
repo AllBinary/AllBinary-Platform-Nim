@@ -40,11 +40,11 @@ proc initTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory*(t
         initTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this, "OpenGL TouchButton Animations")
 
 proc newTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory*(): TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory =
-    result = TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory()
+    result = jnewNamed(TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory(), "org.allbinary.input.motion.button.TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory")
     initTouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory(result)
 
 method init*(this: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, level: int32) =
-        jSuperStatement(procCall TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this).initImageCache(OpenGLImageCacheFactory.getInstance(), level))
+        jSuperStatement(procCall(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(this).initImageCache(OpenGLImageCacheFactory.getInstance(), level)))
 
 method isFeature*(this: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory): bool {.discardable.} =
         if Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().OPENGL):

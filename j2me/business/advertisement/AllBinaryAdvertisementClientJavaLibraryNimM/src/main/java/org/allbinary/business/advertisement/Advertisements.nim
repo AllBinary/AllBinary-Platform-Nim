@@ -58,7 +58,7 @@ proc initAdvertisements*(this: Advertisements) =
     this.initFieldsAdvertisements()
 
 proc newAdvertisements*(): Advertisements =
-    result = Advertisements()
+    result = jnewNamed(Advertisements(), "org.allbinary.business.advertisement.Advertisements")
     initAdvertisements(result)
 
 method addPage*(this: Advertisements, advertisementProcessorInterface: AdvertisementProcessorInterface) {.base.} =

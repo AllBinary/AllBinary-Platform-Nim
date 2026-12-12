@@ -57,7 +57,7 @@ proc initTransformInfoHttpSearch*(this: TransformInfoHttpSearch, searchRequest: 
         this.setTemplateFile(dataFileName)
 
 proc newTransformInfoHttpSearch*(searchRequest: SearchRequest): TransformInfoHttpSearch =
-    result = TransformInfoHttpSearch()
+    result = jnewNamed(TransformInfoHttpSearch(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch")
     initTransformInfoHttpSearch(result, searchRequest)
 
 method getPath*(this: TransformInfoHttpSearch): string {.base, discardable.} =

@@ -32,7 +32,7 @@ proc initTouchButtonVisitor*(this: TouchButtonVisitor) =
     discard
 
 proc newTouchButtonVisitor*(): TouchButtonVisitor =
-    result = TouchButtonVisitor()
+    result = jnewNamed(TouchButtonVisitor(), "org.allbinary.input.motion.button.TouchButtonVisitor")
     initTouchButtonVisitor(result)
 
 method process*(this: TouchButtonVisitor, touchButtonInput: TouchButtonInput, string: string) {.base.} =

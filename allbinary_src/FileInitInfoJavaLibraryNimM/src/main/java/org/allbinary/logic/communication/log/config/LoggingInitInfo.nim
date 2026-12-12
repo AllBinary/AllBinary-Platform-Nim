@@ -141,7 +141,7 @@ proc initLoggingInitInfo*(this: LoggingInitInfo) =
         discard
 
 proc newLoggingInitInfo*(): LoggingInitInfo =
-    result = LoggingInitInfo()
+    result = jnewNamed(LoggingInitInfo(), "org.allbinary.logic.communication.log.config.LoggingInitInfo")
     initLoggingInitInfo(result)
 
 proc getDoc*(t: typedesc[LoggingInitInfo]): Document {.discardable.} =

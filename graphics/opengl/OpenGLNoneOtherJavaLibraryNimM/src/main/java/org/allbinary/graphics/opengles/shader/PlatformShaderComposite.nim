@@ -44,7 +44,7 @@ proc initPlatformShaderComposite*(this: PlatformShaderComposite, requiresOpenGLV
         initShaderComposite(this, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory.getInstance())
 
 proc newPlatformShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor): PlatformShaderComposite =
-    result = PlatformShaderComposite()
+    result = jnewNamed(PlatformShaderComposite(), "org.allbinary.graphics.opengles.shader.PlatformShaderComposite")
     initPlatformShaderComposite(result, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor)
 
 when declared(newPlatformShaderCompositeHook7):

@@ -49,7 +49,7 @@ proc initSecuredNativeLibraryHelperWrapper*(this: SecuredNativeLibraryHelperWrap
         this.securedNativeLibraryInterface = securedNativeLibraryInterface
 
 proc newSecuredNativeLibraryHelperWrapper*(securedNativeLibraryInterface: SecuredNativeLibraryInterface): SecuredNativeLibraryHelperWrapper =
-    result = SecuredNativeLibraryHelperWrapper()
+    result = jnewNamed(SecuredNativeLibraryHelperWrapper(), "org.allbinary.logic.system.loader.SecuredNativeLibraryHelperWrapper")
     initSecuredNativeLibraryHelperWrapper(result, securedNativeLibraryInterface)
 
 method unlock*(this: SecuredNativeLibraryHelperWrapper, abeClientInformation: AbeClientInformationInterface): bool {.base, discardable.} =

@@ -84,7 +84,7 @@ proc initNullRaceTrackGeographicMap*(this: NullRaceTrackGeographicMap) =
     discard
 
 proc newNullRaceTrackGeographicMap*(): NullRaceTrackGeographicMap =
-    result = NullRaceTrackGeographicMap()
+    result = jnewNamed(NullRaceTrackGeographicMap(), "org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap")
     initNullRaceTrackGeographicMap(result)
 
 method getId*(this: NullRaceTrackGeographicMap): int32 {.discardable.} =

@@ -66,7 +66,7 @@ proc initEmailsNotUsed*(this: EmailsNotUsed) =
         this.emailInfoVector = newBasicArrayListD()
 
 proc newEmailsNotUsed*(): EmailsNotUsed =
-    result = EmailsNotUsed()
+    result = jnewNamed(EmailsNotUsed(), "org.allbinary.logic.communication.smtp.EmailsNotUsed")
     initEmailsNotUsed(result)
 
 method toXmlNode*(this: EmailsNotUsed, document: Document): Node {.discardable.} =

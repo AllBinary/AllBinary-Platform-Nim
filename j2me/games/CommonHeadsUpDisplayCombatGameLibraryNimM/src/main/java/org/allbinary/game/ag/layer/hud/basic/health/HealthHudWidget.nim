@@ -93,7 +93,7 @@ proc initHealthHudWidget*(this: HealthHudWidget, animationInterface: Animation, 
         this.update()
 
 proc newHealthHudWidget*(animationInterface: Animation, healthInterface: Health, location: int32, direction: int32): HealthHudWidget =
-    result = HealthHudWidget()
+    result = jnewNamed(HealthHudWidget(), "org.allbinary.game.ag.layer.hud.basic.health.HealthHudWidget")
     initHealthHudWidget(result, animationInterface, healthInterface, location, direction)
 
 method update*(this: HealthHudWidget) {.base.} =
@@ -105,7 +105,7 @@ method update*(this: HealthHudWidget) {.base.} =
                     this.xArray[index] = this.getX() +% (index *% 16)
 
 method setX*(this: HealthHudWidget, x: int32) =
-        jSuperStatement(procCall BasicHud(this).setX(x))
+        jSuperStatement(procCall(BasicHud(this).setX(x)))
         this.update()
 
 method onHealthChange*(this: HealthHudWidget) =

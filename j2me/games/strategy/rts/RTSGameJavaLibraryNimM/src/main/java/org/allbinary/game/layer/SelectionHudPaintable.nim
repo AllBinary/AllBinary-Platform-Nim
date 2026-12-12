@@ -114,7 +114,7 @@ proc initSelectionHudPaintable*(this: SelectionHudPaintable) =
         this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
 
 proc newSelectionHudPaintable*(): SelectionHudPaintable =
-    result = SelectionHudPaintable()
+    result = jnewNamed(SelectionHudPaintable(), "org.allbinary.game.layer.SelectionHudPaintable")
     initSelectionHudPaintable(result)
 
 method updateMeasurement*(this: SelectionHudPaintable, graphics: Graphics) =

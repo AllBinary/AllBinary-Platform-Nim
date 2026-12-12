@@ -60,7 +60,7 @@ proc initHtmlMetaAttributeValuesData*(this: HtmlMetaAttributeValuesData) =
         discard
 
 proc newHtmlMetaAttributeValuesData*(): HtmlMetaAttributeValuesData =
-    result = HtmlMetaAttributeValuesData()
+    result = jnewNamed(HtmlMetaAttributeValuesData(), "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeValuesData")
     initHtmlMetaAttributeValuesData(result)
 
 when defined(jStaticCheck):

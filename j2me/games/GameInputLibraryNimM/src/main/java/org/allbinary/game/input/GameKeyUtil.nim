@@ -48,7 +48,7 @@ proc initGameKeyUtil*(this: GameKeyUtil) =
     discard
 
 proc newGameKeyUtil*(): GameKeyUtil =
-    result = GameKeyUtil()
+    result = jnewNamed(GameKeyUtil(), "org.allbinary.game.input.GameKeyUtil")
     initGameKeyUtil(result)
 
 method isDirectionKey*(this: GameKeyUtil, key: int32): bool {.base, discardable.} =

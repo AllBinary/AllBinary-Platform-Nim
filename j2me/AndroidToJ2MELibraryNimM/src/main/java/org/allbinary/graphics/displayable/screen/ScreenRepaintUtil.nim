@@ -34,7 +34,7 @@ proc initScreenRepaintUtil*(this: ScreenRepaintUtil) =
     discard
 
 proc newScreenRepaintUtil*(): ScreenRepaintUtil =
-    result = ScreenRepaintUtil()
+    result = jnewNamed(ScreenRepaintUtil(), "org.allbinary.graphics.displayable.screen.ScreenRepaintUtil")
     initScreenRepaintUtil(result)
 
 proc repaint*(t: typedesc[ScreenRepaintUtil], displayable: Displayable) =

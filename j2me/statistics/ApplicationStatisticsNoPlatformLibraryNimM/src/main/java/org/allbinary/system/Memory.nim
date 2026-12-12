@@ -31,7 +31,7 @@ proc initMemory*(this: Memory) =
     discard
 
 proc newMemory*(): Memory =
-    result = Memory()
+    result = jnewNamed(Memory(), "org.allbinary.system.Memory")
     initMemory(result)
 
 proc getInfo*(t: typedesc[Memory]): string {.discardable.} =

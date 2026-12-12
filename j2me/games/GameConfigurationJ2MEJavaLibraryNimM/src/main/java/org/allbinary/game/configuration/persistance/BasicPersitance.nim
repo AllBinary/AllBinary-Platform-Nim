@@ -80,7 +80,7 @@ proc initBasicPersitance*(this: BasicPersitance, recordId: string) =
         this.recordId = recordId
 
 proc newBasicPersitance*(recordId: string): BasicPersitance =
-    result = BasicPersitance()
+    result = jnewNamed(BasicPersitance(), "org.allbinary.game.configuration.persistance.BasicPersitance")
     initBasicPersitance(result, recordId)
 
 method deleteRecoreStore*(this: BasicPersitance, abeClientInformation: AbeClientInformationInterface) {.base.} =

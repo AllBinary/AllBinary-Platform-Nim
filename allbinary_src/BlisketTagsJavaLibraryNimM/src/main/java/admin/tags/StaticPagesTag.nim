@@ -67,7 +67,7 @@ proc initStaticPagesTag*(this: StaticPagesTag) =
         this.setTagRequestHelperFactory(newStaticPagesRequestHelperFactory())
 
 proc newStaticPagesTag*(): StaticPagesTag =
-    result = StaticPagesTag()
+    result = jnewNamed(StaticPagesTag(), "admin.tags.StaticPagesTag")
     initStaticPagesTag(result)
 
 method setXsl*(this: StaticPagesTag, value: string) =
@@ -78,7 +78,7 @@ method generateStaticPages*(this: StaticPagesTag): string {.discardable.} =
             var anyType: JObject = newStaticPagesRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod("generateStaticPages", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -97,7 +97,7 @@ method makePublic*(this: StaticPagesTag): string {.discardable.} =
             var anyType: JObject = newStaticPagesRequestHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod("makePublic", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -125,7 +125,7 @@ method doStartTag*(this: StaticPagesTag): int32 {.discardable.} =
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAGEXTRAOUTPUT):
                             this.pageContext.getOut().print(output)
                     else:
-                        return procCall TableTag(this).doStartTag()
+                        return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

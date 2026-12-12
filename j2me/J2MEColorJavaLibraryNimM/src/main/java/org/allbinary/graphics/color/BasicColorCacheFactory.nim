@@ -68,7 +68,7 @@ proc initBasicColorCacheFactory*(this: BasicColorCacheFactory) =
         discard
 
 proc newBasicColorCacheFactory*(): BasicColorCacheFactory =
-    result = BasicColorCacheFactory()
+    result = jnewNamed(BasicColorCacheFactory(), "org.allbinary.graphics.color.BasicColorCacheFactory")
     initBasicColorCacheFactory(result)
 
 method add*(this: BasicColorCacheFactory, basicDefaultColor: BasicColor) {.base.} =

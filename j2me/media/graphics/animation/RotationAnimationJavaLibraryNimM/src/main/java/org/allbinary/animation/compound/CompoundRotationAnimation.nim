@@ -90,7 +90,7 @@ proc initCompoundRotationAnimation*(this: CompoundRotationAnimation, animationIn
         this.circularIndexUtil = CircularIndexUtil.createInstance(this.animationInterfaceArray.length)
 
 proc newCompoundRotationAnimation*(animationInterfaceArray: JArray[RotationAnimation], animationBehavior: AnimationBehavior): CompoundRotationAnimation =
-    result = CompoundRotationAnimation()
+    result = jnewNamed(CompoundRotationAnimation(), "org.allbinary.animation.compound.CompoundRotationAnimation")
     initCompoundRotationAnimation(result, animationInterfaceArray, animationBehavior)
 
 method setFrame*(this: CompoundRotationAnimation, index: int32) =

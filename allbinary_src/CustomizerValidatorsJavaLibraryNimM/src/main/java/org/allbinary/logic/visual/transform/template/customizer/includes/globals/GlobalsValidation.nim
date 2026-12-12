@@ -76,7 +76,7 @@ proc initGlobalsValidation*(this: GlobalsValidation, storeName: string) =
         this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
 
 proc newGlobalsValidation*(storeName: string): GlobalsValidation =
-    result = GlobalsValidation()
+    result = jnewNamed(GlobalsValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsValidation")
     initGlobalsValidation(result, storeName)
 
 proc initGlobalsValidation*(this: GlobalsValidation, document: Document) =
@@ -85,7 +85,7 @@ proc initGlobalsValidation*(this: GlobalsValidation, document: Document) =
         raise newJException("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED)
 
 proc newGlobalsValidation*(document: Document): GlobalsValidation =
-    result = GlobalsValidation()
+    result = jnewNamed(GlobalsValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.globals.GlobalsValidation")
     initGlobalsValidation(result, document)
 
 method isValid*(this: GlobalsValidation): bool {.discardable.} =

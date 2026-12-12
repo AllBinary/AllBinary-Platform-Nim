@@ -84,7 +84,7 @@ proc initBasicAIProcessor*(this: BasicAIProcessor, name: string, geographicMapCe
         this.basicAI = newBasicDirectionAIHelper(this.getName(), angleInfo)
 
 proc newBasicAIProcessor*(name: string, geographicMapCellHistory: GeographicMapCellHistory, geographicMapCellPathHistoryInfo: GeographicMapCellPathHistoryInfo, chosenPathList: BasicArrayList, angleInfo: AngleInfo, seed: int32): BasicAIProcessor =
-    result = BasicAIProcessor()
+    result = jnewNamed(BasicAIProcessor(), "org.allbinary.game.ai.path.BasicAIProcessor")
     initBasicAIProcessor(result, name, geographicMapCellHistory, geographicMapCellPathHistoryInfo, chosenPathList, angleInfo, seed)
 
 method setNewPath*(this: BasicAIProcessor, geographicMapCellHistory: GeographicMapCellHistory, chosenPathList: BasicArrayList) {.base.} =

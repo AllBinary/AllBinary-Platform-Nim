@@ -78,7 +78,7 @@ proc initWaypointLayer*(this: WaypointLayer, remoteInfo: RemoteInfo, parentLayer
         this.setAnimationInterface(this.indexedButShouldBeRotationAnimationInterface)
 
 proc newWaypointLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, groupInterface: JArray[Group], rootName: string, name: string, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): WaypointLayer =
-    result = WaypointLayer()
+    result = jnewNamed(WaypointLayer(), "org.allbinary.game.layer.waypoint.WaypointLayer")
     initWaypointLayer(result, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
 
 method construct*(this: WaypointLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
@@ -87,7 +87,7 @@ method construct*(this: WaypointLayer, rtsPlayerLayerInterface: RTSPlayerLayerIn
 
 method paint*(this: WaypointLayer, graphics: Graphics) =
         if this.isVisible():
-            jSuperStatement(procCall AdvancedRTSGameLayer(this).paint(graphics))
+            jSuperStatement(procCall(AdvancedRTSGameLayer(this).paint(graphics)))
 
 method processTick*(this: WaypointLayer, allBinaryLayerManager: AllBinaryLayerManager) =
         try:
@@ -103,7 +103,7 @@ method getDamage*(this: WaypointLayer, damageType: int32): int32 {.discardable.}
         return 0
 
 method setDestroyed*(this: WaypointLayer, destroyed: bool) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).setDestroyed(destroyed))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).setDestroyed(destroyed)))
         if this.isDestroyed():
             WaypointCellPositionHistory.getInstance().removeLayer(this)
 

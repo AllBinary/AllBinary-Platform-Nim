@@ -64,7 +64,7 @@ proc initMultipartRequestParamForwardTag*(this: MultipartRequestParamForwardTag)
     this.initFieldsMultipartRequestParamForwardTag()
 
 proc newMultipartRequestParamForwardTag*(): MultipartRequestParamForwardTag =
-    result = MultipartRequestParamForwardTag()
+    result = jnewNamed(MultipartRequestParamForwardTag(), "admin.tags.MultipartRequestParamForwardTag")
     initMultipartRequestParamForwardTag(result)
 
 method setPage*(this: MultipartRequestParamForwardTag, page: string) =

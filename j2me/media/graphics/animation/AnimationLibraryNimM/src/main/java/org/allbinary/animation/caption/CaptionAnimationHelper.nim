@@ -70,7 +70,7 @@ proc initCaptionAnimationHelper*(this: CaptionAnimationHelper, captionAnimation:
         this.captionAnimation = newCaptionAnimation(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy)
 
 proc newCaptionAnimationHelper*(captionAnimation: Animation, captionDx: int32, captionDy: int32, dx: int32, dy: int32): CaptionAnimationHelper =
-    result = CaptionAnimationHelper()
+    result = jnewNamed(CaptionAnimationHelper(), "org.allbinary.animation.caption.CaptionAnimationHelper")
     initCaptionAnimationHelper(result, captionAnimation, captionDx, captionDy, dx, dy)
 
 method isShowing*(this: CaptionAnimationHelper): bool {.discardable.} =

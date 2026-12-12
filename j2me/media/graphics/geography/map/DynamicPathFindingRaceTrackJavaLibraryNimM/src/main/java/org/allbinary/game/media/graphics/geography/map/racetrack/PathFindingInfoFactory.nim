@@ -123,7 +123,7 @@ proc initPathFindingInfoFactory*(this: PathFindingInfoFactory, pathFinderGraphVi
         this.pathFinderGraphVisitorFactoryInterface = pathFinderGraphVisitorFactoryInterface
 
 proc newPathFindingInfoFactory*(pathFinderGraphVisitorFactoryInterface: PathFinderGraphVisitorFactoryBase, max: int32): PathFindingInfoFactory =
-    result = PathFindingInfoFactory()
+    result = jnewNamed(PathFindingInfoFactory(), "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory")
     initPathFindingInfoFactory(result, pathFinderGraphVisitorFactoryInterface, max)
 
 method getInstancePathFindingInfo*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, mapArray: JArray[JArray[int32]]): PathFindingInfo {.discardable.} =
@@ -135,7 +135,7 @@ method getInstancePathFindingInfo*(this: PathFindingInfoFactory, geographicMapIn
         return pathFindingInfo
 
 method init*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]]) =
-        jSuperStatement(procCall BasePathFindingInfoFactory(this).init(geographicMapInterface, pathFindingInfo, mapArray))
+        jSuperStatement(procCall(BasePathFindingInfoFactory(this).init(geographicMapInterface, pathFindingInfo, mapArray)))
         this.buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray)
 
 method buildPathFindingNodesForCellPosition*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]], cellPosition: GeographicMapCellPosition) {.base.} =

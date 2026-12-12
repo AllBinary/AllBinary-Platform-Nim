@@ -56,7 +56,7 @@ proc initLockableFeatureFactory*(this: LockableFeatureFactory) =
     this.initFieldsLockableFeatureFactory()
 
 proc newLockableFeatureFactory*(): LockableFeatureFactory =
-    result = LockableFeatureFactory()
+    result = jnewNamed(LockableFeatureFactory(), "org.allbinary.logic.system.security.licensing.LockableFeatureFactory")
     initLockableFeatureFactory(result)
 
 proc getInstance*(t: typedesc[LockableFeatureFactory]): LockableFeatureFactory {.discardable.} =

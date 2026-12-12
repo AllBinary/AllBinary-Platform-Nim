@@ -48,7 +48,7 @@ proc initNotificationBuilderAPI23*(this: NotificationBuilderAPI23) =
     initNotificationBuilder(this)
 
 proc newNotificationBuilderAPI23*(): NotificationBuilderAPI23 =
-    result = NotificationBuilderAPI23()
+    result = jnewNamed(NotificationBuilderAPI23(), "org.allbinary.content.NotificationBuilderAPI23")
     initNotificationBuilderAPI23(result)
 
 method build*(this: NotificationBuilderAPI23, context: Context, command: Command, message: string, integer: int32, pendingIntent: PendingIntent): Parcelable {.discardable.} =

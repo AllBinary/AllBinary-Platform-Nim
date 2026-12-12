@@ -41,7 +41,7 @@ proc initContextTransformer*(this: ContextTransformer, abeClientInformation: Abe
         this.setURIResolver(URIResolver(JObject(newContextUriResolver(BasicUriResolver(JObject(this.getURIResolver()))))))
 
 proc newContextTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): ContextTransformer =
-    result = ContextTransformer()
+    result = jnewNamed(ContextTransformer(), "org.allbinary.logic.visual.transform.ContextTransformer")
     initContextTransformer(result, abeClientInformation, transformInfoInterface)
 
 when declared(newContextTransformerHook2):

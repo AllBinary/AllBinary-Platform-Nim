@@ -56,7 +56,7 @@ proc initSWTRunnableProcessor*(this: SWTRunnableProcessor) =
         discard
 
 proc newSWTRunnableProcessor*(): SWTRunnableProcessor =
-    result = SWTRunnableProcessor()
+    result = jnewNamed(SWTRunnableProcessor(), "org.allbinary.emulator.swt.SWTRunnableProcessor")
     initSWTRunnableProcessor(result)
 
 method process*(this: SWTRunnableProcessor, display: Display) =

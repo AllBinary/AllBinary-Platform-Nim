@@ -78,7 +78,7 @@ proc initAuthenticationHelperUtil*(this: AuthenticationHelperUtil) =
     this.initFieldsAuthenticationHelperUtil()
 
 proc newAuthenticationHelperUtil*(): AuthenticationHelperUtil =
-    result = AuthenticationHelperUtil()
+    result = jnewNamed(AuthenticationHelperUtil(), "admin.taghelpers.AuthenticationHelperUtil")
     initAuthenticationHelperUtil(result)
 
 proc getInstance*(t: typedesc[AuthenticationHelperUtil]): AuthenticationHelperUtil {.discardable.} =

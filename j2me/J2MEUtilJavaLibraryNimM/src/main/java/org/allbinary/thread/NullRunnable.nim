@@ -53,7 +53,7 @@ proc initNullRunnable*(this: NullRunnable) =
         discard
 
 proc newNullRunnable*(): NullRunnable =
-    result = NullRunnable()
+    result = jnewNamed(NullRunnable(), "org.allbinary.thread.NullRunnable")
     initNullRunnable(result)
 
 when defined(jStaticCheck):

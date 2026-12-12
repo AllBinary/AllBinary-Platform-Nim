@@ -94,7 +94,7 @@ proc initCollidableWeaponBehavior*(this: CollidableWeaponBehavior, collidable: b
         this.collisionHelper = CollidableHelperFactory.getInstance()
 
 proc newCollidableWeaponBehavior*(collidable: bool): CollidableWeaponBehavior =
-    result = CollidableWeaponBehavior()
+    result = jnewNamed(CollidableWeaponBehavior(), "org.allbinary.game.layer.weapon.CollidableWeaponBehavior")
     initCollidableWeaponBehavior(result, collidable)
 
 method init*(this: CollidableWeaponBehavior, sourceLayerInterface: AllBinaryLayer) {.base.} =
@@ -104,11 +104,11 @@ method init*(this: CollidableWeaponBehavior, sourceLayerInterface: AllBinaryLaye
 method isCollision*(this: CollidableWeaponBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer): bool {.discardable.} =
         if this.collisionHelper.isCollidable(collisionLayer):
             if ownerLayer.getGroupInterface()[0] != collisionLayer.getGroupInterface()[0]:
-                return procCall CollidableDestroyableDamageableBehavior(this).isCollision(ownerLayer, collisionLayer)
+                return procCall(CollidableDestroyableDamageableBehavior(this).isCollision(ownerLayer, collisionLayer))
         return false
 
 method collide*(this: CollidableWeaponBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer) =
-        jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collisionLayer))
+        jSuperStatement(procCall(CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collisionLayer)))
         this.collided = true
 
 method isCollisionInterface*(this: CollidableWeaponBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface): bool {.discardable.} =

@@ -86,7 +86,7 @@ proc initBasicVelocityProperties*(this: BasicVelocityProperties) =
         this.velocityZBasicDecimal = newBasicDecimal(0)
 
 proc newBasicVelocityProperties*(): BasicVelocityProperties =
-    result = BasicVelocityProperties()
+    result = jnewNamed(BasicVelocityProperties(), "org.allbinary.game.physics.velocity.BasicVelocityProperties")
     initBasicVelocityProperties(result)
 
 method zero*(this: BasicVelocityProperties) =

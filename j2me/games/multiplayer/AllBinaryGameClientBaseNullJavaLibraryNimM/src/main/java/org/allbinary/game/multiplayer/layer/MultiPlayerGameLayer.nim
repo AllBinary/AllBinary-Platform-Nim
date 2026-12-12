@@ -49,7 +49,7 @@ proc initMultiPlayerGameLayer*(this: MultiPlayerGameLayer, remoteInfo: RemoteInf
         initCollidableDestroyableDamageableLayer(this, groupInterface, name, layerInfo, viewPosition)
 
 proc newMultiPlayerGameLayer*(remoteInfo: RemoteInfo, groupInterface: JArray[Group], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase): MultiPlayerGameLayer =
-    result = MultiPlayerGameLayer()
+    result = jnewNamed(MultiPlayerGameLayer(), "org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer")
     initMultiPlayerGameLayer(result, remoteInfo, groupInterface, name, layerInfo, viewPosition)
 
 method getMultiplayerBehavior*(this: MultiPlayerGameLayer): MultiplayerBehavior {.discardable.} =

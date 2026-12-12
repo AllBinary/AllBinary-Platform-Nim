@@ -120,7 +120,7 @@ proc initStreetAddress*(this: StreetAddress) =
         discard
 
 proc newStreetAddress*(): StreetAddress =
-    result = StreetAddress()
+    result = jnewNamed(StreetAddress(), "org.allbinary.business.user.address.StreetAddress")
     initStreetAddress(result)
 
 proc initStreetAddress*(this: StreetAddress, node: Node) =
@@ -140,7 +140,7 @@ proc initStreetAddress*(this: StreetAddress, node: Node) =
         this.log()
 
 proc newStreetAddress*(node: Node): StreetAddress =
-    result = StreetAddress()
+    result = jnewNamed(StreetAddress(), "org.allbinary.business.user.address.StreetAddress")
     initStreetAddress(result, node)
 
 proc initStreetAddress*(this: StreetAddress, streetAddress: StreetAddress) =
@@ -156,7 +156,7 @@ proc initStreetAddress*(this: StreetAddress, streetAddress: StreetAddress) =
         this.log()
 
 proc newStreetAddress*(streetAddress: StreetAddress): StreetAddress =
-    result = StreetAddress()
+    result = jnewNamed(StreetAddress(), "org.allbinary.business.user.address.StreetAddress")
     initStreetAddress(result, streetAddress)
 
 proc initStreetAddress*(this: StreetAddress, request: HttpServletRequest) =
@@ -171,7 +171,7 @@ proc initStreetAddress*(this: StreetAddress, request: HttpServletRequest) =
         this.log()
 
 proc newStreetAddress*(request: HttpServletRequest): StreetAddress =
-    result = StreetAddress()
+    result = jnewNamed(StreetAddress(), "org.allbinary.business.user.address.StreetAddress")
     initStreetAddress(result, request)
 
 proc initStreetAddress*(this: StreetAddress, name: string, street: string, city: string, state: string, code: string, country: string) =
@@ -185,19 +185,19 @@ proc initStreetAddress*(this: StreetAddress, name: string, street: string, city:
         this.log()
 
 proc newStreetAddress*(name: string, street: string, city: string, state: string, code: string, country: string): StreetAddress =
-    result = StreetAddress()
+    result = jnewNamed(StreetAddress(), "org.allbinary.business.user.address.StreetAddress")
     initStreetAddress(result, name, street, city, state, code, country)
 
 proc initStreetAddress*(this: StreetAddress, address: HashMap) =
         this.initFieldsStreetAddress()
-        this.id = jstr(address.get(StreetAddressData.ID))
-        this.name = jstr(address.get(StreetAddressData.NAME))
-        this.street = jstr(address.get(StreetAddressData.STREET))
-        this.city = jstr(address.get(StreetAddressData.CITY))
-        this.state = jstr(address.get(StreetAddressData.STATE))
-        this.code = jstr(address.get(StreetAddressData.CODE))
-        this.country = jstr(address.get(StreetAddressData.COUNTRY))
-        var def: string = jstr(address.get(StreetAddressData.DEFAULT))
+        this.id = jCastString(address.get(StreetAddressData.ID))
+        this.name = jCastString(address.get(StreetAddressData.NAME))
+        this.street = jCastString(address.get(StreetAddressData.STREET))
+        this.city = jCastString(address.get(StreetAddressData.CITY))
+        this.state = jCastString(address.get(StreetAddressData.STATE))
+        this.code = jCastString(address.get(StreetAddressData.CODE))
+        this.country = jCastString(address.get(StreetAddressData.COUNTRY))
+        var def: string = jCastString(address.get(StreetAddressData.DEFAULT))
         if (not jIsNil(def)) and jCompareTo(def, StreetAddressData.DEFAULT) == 0:
             this.isDefault = true
             discard
@@ -206,7 +206,7 @@ proc initStreetAddress*(this: StreetAddress, address: HashMap) =
         this.log()
 
 proc newStreetAddress*(address: HashMap): StreetAddress =
-    result = StreetAddress()
+    result = jnewNamed(StreetAddress(), "org.allbinary.business.user.address.StreetAddress")
     initStreetAddress(result, address)
 
 method log*(this: StreetAddress) {.base.} =
@@ -331,8 +331,8 @@ method toXmlNode*(this: StreetAddress, document: Document): Node {.base, discard
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var name: string = jstr(keyArray[i])
-                var value: string = stringUtil.getNonNull(jstr(hashMap.get(name)))
+                var name: string = jCastString(keyArray[i])
+                var value: string = stringUtil.getNonNull(jCastString(hashMap.get(name)))
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         return node
 

@@ -97,7 +97,7 @@ proc initAllBinarySpriteRotationAnimationFactory*(this: AllBinarySpriteRotationA
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
 
 proc newAllBinarySpriteRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): AllBinarySpriteRotationAnimationFactory =
-    result = AllBinarySpriteRotationAnimationFactory()
+    result = jnewNamed(AllBinarySpriteRotationAnimationFactory(), "org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimationFactory")
     initAllBinarySpriteRotationAnimationFactory(result, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 
 method init*(this: AllBinarySpriteRotationAnimationFactory, dx: int32, dy: int32) {.base.} =

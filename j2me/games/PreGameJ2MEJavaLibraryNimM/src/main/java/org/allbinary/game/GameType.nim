@@ -38,7 +38,7 @@ proc initGameType*(this: GameType, name: string) =
         this.name = name
 
 proc newGameType*(name: string): GameType =
-    result = GameType()
+    result = jnewNamed(GameType(), "org.allbinary.game.GameType")
     initGameType(result, name)
 
 method toString*(this: GameType): string {.discardable.} =

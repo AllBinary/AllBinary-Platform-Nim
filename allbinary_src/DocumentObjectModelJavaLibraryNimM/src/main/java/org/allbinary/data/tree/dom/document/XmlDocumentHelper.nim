@@ -87,7 +87,7 @@ proc initXmlDocumentHelper*(this: XmlDocumentHelper) =
         this.init(4, true)
 
 proc newXmlDocumentHelper*(): XmlDocumentHelper =
-    result = XmlDocumentHelper()
+    result = jnewNamed(XmlDocumentHelper(), "org.allbinary.data.tree.dom.document.XmlDocumentHelper")
     initXmlDocumentHelper(result)
 
 method init*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool) {.base.} =

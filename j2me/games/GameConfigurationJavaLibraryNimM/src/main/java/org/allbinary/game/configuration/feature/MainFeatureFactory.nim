@@ -61,7 +61,7 @@ proc initMainFeatureFactory*(this: MainFeatureFactory) =
     this.initFieldsMainFeatureFactory()
 
 proc newMainFeatureFactory*(): MainFeatureFactory =
-    result = MainFeatureFactory()
+    result = jnewNamed(MainFeatureFactory(), "org.allbinary.game.configuration.feature.MainFeatureFactory")
     initMainFeatureFactory(result)
 
 proc getInstance*(t: typedesc[MainFeatureFactory]): MainFeatureFactory {.discardable.} =

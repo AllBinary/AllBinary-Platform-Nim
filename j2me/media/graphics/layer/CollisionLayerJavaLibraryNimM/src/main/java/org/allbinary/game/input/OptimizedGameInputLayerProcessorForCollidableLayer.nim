@@ -42,7 +42,7 @@ proc initOptimizedGameInputLayerProcessorForCollidableLayer*(this: OptimizedGame
         initLayerProcessor(this, newOptimizedGameInputLayerManager())
 
 proc newOptimizedGameInputLayerProcessorForCollidableLayer*(): OptimizedGameInputLayerProcessorForCollidableLayer =
-    result = OptimizedGameInputLayerProcessorForCollidableLayer()
+    result = jnewNamed(OptimizedGameInputLayerProcessorForCollidableLayer(), "org.allbinary.game.input.OptimizedGameInputLayerProcessorForCollidableLayer")
     initOptimizedGameInputLayerProcessorForCollidableLayer(result)
 
 method processAt*(this: OptimizedGameInputLayerProcessorForCollidableLayer, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

@@ -36,7 +36,7 @@ proc initHealLayerFactory*(this: HealLayerFactory) =
     discard
 
 proc newHealLayerFactory*(): HealLayerFactory =
-    result = HealLayerFactory()
+    result = jnewNamed(HealLayerFactory(), "org.allbinary.game.ag.layer.pickup.health.HealLayerFactory")
     initHealLayerFactory(result)
 
 method getInstance*(this: HealLayerFactory): AllBinaryLayer {.discardable.} =

@@ -52,6 +52,6 @@ proc initdrawable*(this: drawable) =
     discard
 
 proc newdrawable*(): drawable =
-    result = drawable()
+    result = jnewNamed(drawable(), "org.allbinary.game.testgamedemo.drawable")
     initdrawable(result)
 

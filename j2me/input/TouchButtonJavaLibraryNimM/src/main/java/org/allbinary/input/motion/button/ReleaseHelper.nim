@@ -44,7 +44,7 @@ proc initReleaseHelper*(this: ReleaseHelper, touchButtonRecognizer: TouchButtonR
         this.touchButtonRecognizer = touchButtonRecognizer
 
 proc newReleaseHelper*(touchButtonRecognizer: TouchButtonRecognizer): ReleaseHelper =
-    result = ReleaseHelper()
+    result = jnewNamed(ReleaseHelper(), "org.allbinary.input.motion.button.ReleaseHelper")
     initReleaseHelper(result, touchButtonRecognizer)
 
 method release*(this: ReleaseHelper, touchButtonInput: TouchButtonInput, deviceId: int32) {.base.} =

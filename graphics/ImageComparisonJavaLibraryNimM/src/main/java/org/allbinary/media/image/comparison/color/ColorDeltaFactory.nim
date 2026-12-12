@@ -90,7 +90,7 @@ proc initColorDeltaFactory*(this: ColorDeltaFactory) =
         discard
 
 proc newColorDeltaFactory*(): ColorDeltaFactory =
-    result = ColorDeltaFactory()
+    result = jnewNamed(ColorDeltaFactory(), "org.allbinary.media.image.comparison.color.ColorDeltaFactory")
     initColorDeltaFactory(result)
 
 proc getInstance*(t: typedesc[ColorDeltaFactory], rgb1: int32, rgb2: int32): ColorDelta {.discardable.} =

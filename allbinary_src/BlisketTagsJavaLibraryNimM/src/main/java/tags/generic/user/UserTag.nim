@@ -48,7 +48,7 @@ proc initUserTag*(this: UserTag) =
         discard
 
 proc newUserTag*(): UserTag =
-    result = UserTag()
+    result = jnewNamed(UserTag(), "tags.generic.user.UserTag")
     initUserTag(result)
 
 method setRole*(this: UserTag, value: string) =
@@ -95,7 +95,7 @@ method doStartTag*(this: UserTag): int32 {.discardable.} =
                     raise newJException("Exception", "View not implemented")
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

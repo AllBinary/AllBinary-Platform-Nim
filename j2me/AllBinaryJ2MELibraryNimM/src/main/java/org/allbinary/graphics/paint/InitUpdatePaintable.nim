@@ -42,7 +42,7 @@ proc initInitUpdatePaintable*(this: InitUpdatePaintable) =
         discard
 
 proc newInitUpdatePaintable*(): InitUpdatePaintable =
-    result = InitUpdatePaintable()
+    result = jnewNamed(InitUpdatePaintable(), "org.allbinary.graphics.paint.InitUpdatePaintable")
     initInitUpdatePaintable(result)
 
 method init*(this: InitUpdatePaintable) =

@@ -49,17 +49,17 @@ proc initTileLayerPositionIntoViewPosition*(this: TileLayerPositionIntoViewPosit
         this.initFieldsTileLayerPositionIntoViewPosition()
 
 proc newTileLayerPositionIntoViewPosition*(): TileLayerPositionIntoViewPosition =
-    result = TileLayerPositionIntoViewPosition()
+    result = jnewNamed(TileLayerPositionIntoViewPosition(), "org.allbinary.game.view.TileLayerPositionIntoViewPosition")
     initTileLayerPositionIntoViewPosition(result)
 
 method getX*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getX() -% this.tiledLayer.getXP()
+        return procCall(ViewPosition(this).getX()) -% this.tiledLayer.getXP()
 
 method getY*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getY() -% this.tiledLayer.getYP()
+        return procCall(ViewPosition(this).getY()) -% this.tiledLayer.getYP()
 
 method getZ*(this: TileLayerPositionIntoViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getZ() -% this.tiledLayer.getZP()
+        return procCall(ViewPosition(this).getZ()) -% this.tiledLayer.getZP()
 
 method setTiledLayer*(this: TileLayerPositionIntoViewPosition, tiledLayer: AllBinaryTiledLayer) {.base.} =
         this.tiledLayer = tiledLayer

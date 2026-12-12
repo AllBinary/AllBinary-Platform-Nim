@@ -48,7 +48,7 @@ proc initCategoriesView*(this: CategoriesView, categoryInterface: CategoryInterf
         this.categoryInterface = categoryInterface
 
 proc newCategoriesView*(categoryInterface: CategoryInterface): CategoriesView =
-    result = CategoriesView()
+    result = jnewNamed(CategoriesView(), "org.allbinary.business.category.CategoriesView")
     initCategoriesView(result, categoryInterface)
 
 method toXmlNode*(this: CategoriesView, document: Document): Node {.discardable.} =

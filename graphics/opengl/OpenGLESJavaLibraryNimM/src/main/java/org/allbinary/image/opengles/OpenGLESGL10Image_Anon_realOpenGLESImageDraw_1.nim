@@ -85,7 +85,7 @@ proc initOpenGLESGL10Image_Anon_realOpenGLESImageDraw_1*(this: OpenGLESGL10Image
         this.openGLESImageProperties = jouter.openGLESImageProperties
 
 proc newOpenGLESGL10Image_Anon_realOpenGLESImageDraw_1*(jouter: OpenGLESGL10Image): OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 =
-    result = OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1()
+    result = jnewNamed(OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1(), "org.allbinary.image.opengles.OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1")
     initOpenGLESGL10Image_Anon_realOpenGLESImageDraw_1(result, jouter)
 
 method drawRegion*(this: OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1, gl: GL10, viewHeight: int32, x_src: float32, y_src: float32, width: float32, height: float32, x: int32, y: int32, z: int32) =

@@ -53,7 +53,7 @@ proc initPaintableToImageUtil*(this: PaintableToImageUtil) =
     discard
 
 proc newPaintableToImageUtil*(): PaintableToImageUtil =
-    result = PaintableToImageUtil()
+    result = jnewNamed(PaintableToImageUtil(), "org.allbinary.image.PaintableToImageUtil")
     initPaintableToImageUtil(result)
 
 proc getImage*(t: typedesc[PaintableToImageUtil], paintableInterface: PaintableInterface, width: int32, height: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =

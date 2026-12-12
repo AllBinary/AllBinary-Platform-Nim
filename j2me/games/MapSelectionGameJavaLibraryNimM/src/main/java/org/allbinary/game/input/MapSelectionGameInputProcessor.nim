@@ -112,7 +112,7 @@ proc initMapSelectionGameInputProcessor*(this: MapSelectionGameInputProcessor, g
         this.lockedIndex = lockedIndex
 
 proc newMapSelectionGameInputProcessor*(gameCanvas: AllBinaryGameCanvas, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable: PreGameSelectorPaintable, lockedIndex: int32): MapSelectionGameInputProcessor =
-    result = MapSelectionGameInputProcessor()
+    result = jnewNamed(MapSelectionGameInputProcessor(), "org.allbinary.game.input.MapSelectionGameInputProcessor")
     initMapSelectionGameInputProcessor(result, gameCanvas, raceTrackGeographicMapInterfaceFactoryInterface, mapSelectorPaintable, lockedIndex)
 
 method process*(this: MapSelectionGameInputProcessor) =

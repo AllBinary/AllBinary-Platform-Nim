@@ -76,7 +76,7 @@ proc initGameAdStateBase*(this: GameAdStateBase, adConfiguration: AdConfiguratio
         this.adConfigurationP = adConfiguration
 
 proc newGameAdStateBase*(adConfiguration: AdConfiguration): GameAdStateBase =
-    result = GameAdStateBase()
+    result = jnewNamed(GameAdStateBase(), "org.allbinary.business.advertisement.GameAdStateBase")
     initGameAdStateBase(result, adConfiguration)
 
 method initViewArray*(this: GameAdStateBase, viewArray: JArray[JObject]) {.base.} =

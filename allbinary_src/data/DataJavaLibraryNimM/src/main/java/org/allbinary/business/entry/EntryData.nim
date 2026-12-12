@@ -72,7 +72,7 @@ proc initEntryData*(this: EntryData) =
         discard
 
 proc newEntryData*(): EntryData =
-    result = EntryData()
+    result = jnewNamed(EntryData(), "org.allbinary.business.entry.EntryData")
     initEntryData(result)
 
 when defined(jStaticCheck):

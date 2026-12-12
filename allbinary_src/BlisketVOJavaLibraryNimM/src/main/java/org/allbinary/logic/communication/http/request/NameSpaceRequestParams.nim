@@ -95,7 +95,7 @@ proc initNameSpaceRequestParams*(this: NameSpaceRequestParams) =
             this.logUtilOfNameSpaceRequestParams.putF("Constructing empty", this, this.commonStrings.CONSTRUCTOR)
 
 proc newNameSpaceRequestParams*(): NameSpaceRequestParams =
-    result = NameSpaceRequestParams()
+    result = jnewNamed(NameSpaceRequestParams(), "org.allbinary.logic.communication.http.request.NameSpaceRequestParams")
     initNameSpaceRequestParams(result)
 
 proc initNameSpaceRequestParams*(this: NameSpaceRequestParams, httpServletRequest: HttpServletRequest) =
@@ -105,7 +105,7 @@ proc initNameSpaceRequestParams*(this: NameSpaceRequestParams, httpServletReques
             this.logUtilOfNameSpaceRequestParams.putF("Constructing from HttpServletRequest", this, this.commonStrings.CONSTRUCTOR)
 
 proc newNameSpaceRequestParams*(httpServletRequest: HttpServletRequest): NameSpaceRequestParams =
-    result = NameSpaceRequestParams()
+    result = jnewNamed(NameSpaceRequestParams(), "org.allbinary.logic.communication.http.request.NameSpaceRequestParams")
     initNameSpaceRequestParams(result, httpServletRequest)
 
 proc initNameSpaceRequestParams*(this: NameSpaceRequestParams, pageContext: PageContext) =
@@ -115,7 +115,7 @@ proc initNameSpaceRequestParams*(this: NameSpaceRequestParams, pageContext: Page
             this.logUtilOfNameSpaceRequestParams.putF("Constructing from PageContext", this, this.commonStrings.CONSTRUCTOR)
 
 proc newNameSpaceRequestParams*(pageContext: PageContext): NameSpaceRequestParams =
-    result = NameSpaceRequestParams()
+    result = jnewNamed(NameSpaceRequestParams(), "org.allbinary.logic.communication.http.request.NameSpaceRequestParams")
     initNameSpaceRequestParams(result, pageContext)
 
 method createPackageNode*(this: NameSpaceRequestParams, document: Document, packageName: string, packagePropertiesHashMap: HashMap): Node {.base, discardable.} =
@@ -127,8 +127,8 @@ method createPackageNode*(this: NameSpaceRequestParams, document: Document, pack
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var propertyName: string = jstr(propertyKeySetArray[index])
-                var propertyValue: string = jstr(packagePropertiesHashMap.get(propertyName))
+                var propertyName: string = jCastString(propertyKeySetArray[index])
+                var propertyValue: string = jCastString(packagePropertiesHashMap.get(propertyName))
                 var propertyNode: Node = ModDomHelper.createTextNode(document, propertyName, propertyValue)
                 node.appendChild(propertyNode)
         return node
@@ -138,7 +138,7 @@ method createPackageMultiNode*(this: NameSpaceRequestParams, document: Document,
         var indexValue: string = jSubstring(packageName, beginIndex +% 1, jLength(packageName) -% 1)
         var multiElementPackage: string = jSubstring(packageName, 0, beginIndex)
         var selectedValue: string = nameSpaceRequestParam.getValue()
-        var propertyValue: string = jstr(packagePropertiesHashMap.get(DomData.VALUE))
+        var propertyValue: string = jCastString(packagePropertiesHashMap.get(DomData.VALUE))
         if jCompareTo(propertyValue, NameSpaceRequestParamData.VALUE) != 0:
             selectedValue = propertyValue
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
@@ -173,8 +173,8 @@ method addNewProperties*(this: NameSpaceRequestParams, document: Document, node:
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var nextPropertyName: string = jstr(propertyNameSetArray[index])
-                var propertyValue: string = StringUtil.getInstance().getNonNull(jstr(nextPackagePropertiesHashMap.get(nextPropertyName)))
+                var nextPropertyName: string = jCastString(propertyNameSetArray[index])
+                var propertyValue: string = StringUtil.getInstance().getNonNull(jCastString(nextPackagePropertiesHashMap.get(nextPropertyName)))
                 var valueNode: Node = DomSearchHelper.getNodeNoThrow(nextPropertyName, node.getChildNodes())
                 if (not jIsNil(valueNode)):
                     var existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue(valueNode)
@@ -194,7 +194,7 @@ method addNewProperties*(this: NameSpaceRequestParams, document: Document, node:
 method isElementValueTextNodeEqual*(this: NameSpaceRequestParams, nextPackagePropertiesHashMap: HashMap, node: Node): bool {.base, discardable.} =
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
             this.logUtilOfNameSpaceRequestParams.putF(jstr(jstr(jstr("\nComparing the value property in: ") & jstr(nextPackagePropertiesHashMap.toString())) & jstr("\nto node child leaves of node: ")) & jstr(node.getNodeName()), this, "isElementValueTextNodeEqual")
-        var propertyValue: string = jstr(nextPackagePropertiesHashMap.get(DomData.VALUE))
+        var propertyValue: string = jCastString(nextPackagePropertiesHashMap.get(DomData.VALUE))
         var valueNode: Node = DomSearchHelper.getNodeNoThrow(DomData.VALUE, node.getChildNodes())
         if (not jIsNil(valueNode)):
             var existingElementNodeTextNodeValue: string = DomNodeHelper.getTextNodeValue(valueNode)
@@ -227,7 +227,7 @@ method addChildren*(this: NameSpaceRequestParams, document: Document, rootNode: 
             var index: int32 = 1
             while index < size:
                 defer: index = index +% 1
-                var nextPackageName: string = jstr(packageVector.get(index))
+                var nextPackageName: string = jCastString(packageVector.get(index))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     this.logUtilOfNameSpaceRequestParams.putF(newStringMaker().append("\nTrying to Add Child to Node: ").append(node.getNodeName()).append("\nwith new PackageName: ").append(nextPackageName).toString(), this, "addChildren")
                 var nextPackagePropertiesHashMap: HashMap = nameSpaceRequestParam.getPackageProperties(index)
@@ -269,7 +269,7 @@ method addNameSpace*(this: NameSpaceRequestParams, key: string, value: string, d
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var packageName: string = jstr(packageVector.get(index))
+                var packageName: string = jCastString(packageVector.get(index))
                 var packagePropertiesHashMap: HashMap = nameSpaceRequestParam.getPackageProperties(packageVector.indexOf(packageName))
                 var rootNode: Node = this.getRootNode(packageName, packagePropertiesHashMap, document)
                 if index < size -% 1:
@@ -288,13 +288,13 @@ method toHashMap*(this: NameSpaceRequestParams): HashMap {.discardable.} =
             var i: int32 = 0
             while i < keySize:
                 defer: i = i +% 1
-                var key: string = jstr(keyArray[i])
+                var key: string = jCastString(keyArray[i])
                 var anyType: JObject = this.getMap().get(key)
-                var className: string = jstr(jClassName(anyType))
+                var className: string = jCastString(jClassName(anyType))
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     this.logUtilOfNameSpaceRequestParams.putF(jstr("Request Param Class: ") & jstr(className), this, "toHashMap")
                 if (this.getMap().get(key) of JBoxedString):
-                    var value: string = jstr(this.getMap().get(key))
+                    var value: string = jCastString(this.getMap().get(key))
                     if jIndexOf(key, NameSpaceRequestParamData.NAME) < 0:
                         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                             this.logUtilOfNameSpaceRequestParams.putF(jstr(jstr(jstr("Not NameSpace key: ") & jstr(key)) & jstr(" Value: ")) & jstr(value), this, "toHashMap()")

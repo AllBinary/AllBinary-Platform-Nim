@@ -39,7 +39,7 @@ proc initAllBinaryEventCircularPool*(this: AllBinaryEventCircularPool, max: int3
         this.circularIndexUtil = CircularIndexUtil.createInstance(max)
 
 proc newAllBinaryEventCircularPool*(max: int32): AllBinaryEventCircularPool =
-    result = AllBinaryEventCircularPool()
+    result = jnewNamed(AllBinaryEventCircularPool(), "org.allbinary.logic.util.event.AllBinaryEventCircularPool")
     initAllBinaryEventCircularPool(result, max)
 
 method initAllBinaryEventCircularPool*(this: AllBinaryEventCircularPool, allBinaryEventObjectFactoryInterface: AllBinaryEventObjectFactoryInterface) {.base.} =

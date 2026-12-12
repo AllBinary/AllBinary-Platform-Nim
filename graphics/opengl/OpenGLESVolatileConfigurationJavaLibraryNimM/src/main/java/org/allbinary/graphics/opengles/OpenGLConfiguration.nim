@@ -111,7 +111,7 @@ proc initOpenGLConfiguration*(this: OpenGLConfiguration) =
         discard
 
 proc newOpenGLConfiguration*(): OpenGLConfiguration =
-    result = OpenGLConfiguration()
+    result = jnewNamed(OpenGLConfiguration(), "org.allbinary.graphics.opengles.OpenGLConfiguration")
     initOpenGLConfiguration(result)
 
 method write*(this: OpenGLConfiguration) {.base.} =

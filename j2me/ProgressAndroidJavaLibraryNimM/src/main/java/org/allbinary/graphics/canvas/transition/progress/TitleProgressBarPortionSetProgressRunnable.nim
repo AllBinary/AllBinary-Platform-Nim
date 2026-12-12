@@ -50,7 +50,7 @@ proc initTitleProgressBarPortionSetProgressRunnable*(this: TitleProgressBarPorti
         this.initFieldsTitleProgressBarPortionSetProgressRunnable()
 
 proc newTitleProgressBarPortionSetProgressRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): TitleProgressBarPortionSetProgressRunnable =
-    result = TitleProgressBarPortionSetProgressRunnable()
+    result = jnewNamed(TitleProgressBarPortionSetProgressRunnable(), "org.allbinary.graphics.canvas.transition.progress.TitleProgressBarPortionSetProgressRunnable")
     initTitleProgressBarPortionSetProgressRunnable(result, midletActivity, progressCanvas)
 
 method run*(this: TitleProgressBarPortionSetProgressRunnable) =

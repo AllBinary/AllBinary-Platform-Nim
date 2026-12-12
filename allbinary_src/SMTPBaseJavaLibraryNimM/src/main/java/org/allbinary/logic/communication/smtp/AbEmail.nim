@@ -62,7 +62,7 @@ proc initAbEmail*(this: AbEmail, server: string, `from`: string, to: string, sub
             this.email = newEmail(`from`, to, subject, server, textBody, htmlAttachment, contentBase)
 
 proc newAbEmail*(server: string, `from`: string, to: string, subject: string, textBody: string, htmlAttachment: string, contentBase: string): AbEmail =
-    result = AbEmail()
+    result = jnewNamed(AbEmail(), "org.allbinary.logic.communication.smtp.AbEmail")
     initAbEmail(result, server, `from`, to, subject, textBody, htmlAttachment, contentBase)
 
 method getMimeMessage*(this: AbEmail): MimeMessage {.discardable.} =

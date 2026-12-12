@@ -56,7 +56,7 @@ proc initImageActionScriptOutputProcessor*(this: ImageActionScriptOutputProcesso
         discard
 
 proc newImageActionScriptOutputProcessor*(): ImageActionScriptOutputProcessor =
-    result = ImageActionScriptOutputProcessor()
+    result = jnewNamed(ImageActionScriptOutputProcessor(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputProcessor")
     initImageActionScriptOutputProcessor(result)
 
 proc process*(t: typedesc[ImageActionScriptOutputProcessor], imageActionScriptOutputInterface: ImageActionScriptOutputInterface, frame: int64) =

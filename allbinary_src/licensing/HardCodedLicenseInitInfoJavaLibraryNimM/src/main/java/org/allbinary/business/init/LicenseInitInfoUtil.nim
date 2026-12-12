@@ -71,7 +71,7 @@ proc initLicenseInitInfoUtil*(this: LicenseInitInfoUtil) =
         discard
 
 proc newLicenseInitInfoUtil*(): LicenseInitInfoUtil =
-    result = LicenseInitInfoUtil()
+    result = jnewNamed(LicenseInitInfoUtil(), "org.allbinary.business.init.LicenseInitInfoUtil")
     initLicenseInitInfoUtil(result)
 
 method write*(this: LicenseInitInfoUtil, initData: LicenseInitInfo) {.base.} =

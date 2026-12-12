@@ -151,7 +151,7 @@ proc initHighScoresCanvas*(this: HighScoresCanvas, commandListener: CommandListe
         SecondaryThreadPool.getInstance().runTask(newHighScoreRunnable(this))
 
 proc newHighScoresCanvas*(commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager, gameInfo: GameInfo, paintable: HighScoresPaintable, highScoresFactoryInterface: HighScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface: HighScoresCanvasInputProcessorFactoryInterface): HighScoresCanvas =
-    result = HighScoresCanvas()
+    result = jnewNamed(HighScoresCanvas(), "org.allbinary.game.score.displayable.HighScoresCanvas")
     initHighScoresCanvas(result, commandListener, allBinaryGameLayerManager, gameInfo, paintable, highScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface)
 
 method initCommands*(this: HighScoresCanvas, cmdListener: CommandListener) =
@@ -160,11 +160,11 @@ method initCommands*(this: HighScoresCanvas, cmdListener: CommandListener) =
         this.setCommandListener(cmdListener)
 
 method open*(this: HighScoresCanvas) =
-        jSuperStatement(procCall GameCommandCanvas(this).open())
+        jSuperStatement(procCall(GameCommandCanvas(this).open()))
         this.highScoresCanvasInputProcessor.open()
 
 method close*(this: HighScoresCanvas) =
-        jSuperStatement(procCall GameCommandCanvas(this).close())
+        jSuperStatement(procCall(GameCommandCanvas(this).close()))
         this.highScoresCanvasInputProcessor.close()
 
 method paint*(this: HighScoresCanvas, graphics: Graphics) =
@@ -172,7 +172,7 @@ method paint*(this: HighScoresCanvas, graphics: Graphics) =
         this.paintable.paint(graphics)
         if (not jSame(this.waitPaintable, this.paintable)):
             this.highScoresCanvasInputProcessor.paint(graphics)
-        jSuperStatement(procCall GameCommandCanvas(this).paint(graphics))
+        jSuperStatement(procCall(GameCommandCanvas(this).paint(graphics)))
         this.hasPainted = true
 
 method executeUpdate*(this: HighScoresCanvas) {.base.} =
@@ -219,7 +219,7 @@ method updateCommand*(this: HighScoresCanvas, command: Command) {.base.} =
                 this.addCommand(this.highScoreCommandsFactory.HIGH_SCORE_COMMANDS[nextIndex])
         this.currentCommand = command
         this.close()
-        jSuperStatement(procCall GameCommandCanvas(this).initMenu())
+        jSuperStatement(procCall(GameCommandCanvas(this).initMenu()))
         this.open()
         this.repaintBehavior.onChangeRepaint(this)
 

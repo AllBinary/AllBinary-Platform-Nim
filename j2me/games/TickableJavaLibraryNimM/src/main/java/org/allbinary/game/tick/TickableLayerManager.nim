@@ -34,7 +34,7 @@ proc initTickableLayerManager*(this: TickableLayerManager) =
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newTickableLayerManager*(): TickableLayerManager =
-    result = TickableLayerManager()
+    result = jnewNamed(TickableLayerManager(), "org.allbinary.game.tick.TickableLayerManager")
     initTickableLayerManager(result)
 
 when declared(newTickableLayerManagerHook0):

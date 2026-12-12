@@ -84,7 +84,7 @@ proc initImageScaleUtil*(this: ImageScaleUtil) =
         discard
 
 proc newImageScaleUtil*(): ImageScaleUtil =
-    result = ImageScaleUtil()
+    result = jnewNamed(ImageScaleUtil(), "org.allbinary.media.image.ImageScaleUtil")
     initImageScaleUtil(result)
 
 method createImage2*(this: ImageScaleUtil, imageCache: ImageCache, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, scaleNominatorX: float32, scaleDenominatorX: float32, scaleNominatorY: float32, scaleDenominatorY: float32, cached: bool): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

@@ -110,7 +110,7 @@ proc initFieldsQuoteHelper(this: QuoteHelper) =
 proc initQuoteHelper*(this: QuoteHelper, hashMap: HashMap, pageContext: PageContext) =
         initBasicTable(this)
         this.initFieldsQuoteHelper()
-        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
             discard
@@ -120,7 +120,7 @@ proc initQuoteHelper*(this: QuoteHelper, hashMap: HashMap, pageContext: PageCont
         this.portion = newPortion(hashMap)
 
 proc newQuoteHelper*(hashMap: HashMap, pageContext: PageContext): QuoteHelper =
-    result = QuoteHelper()
+    result = jnewNamed(QuoteHelper(), "admin.taghelpers.QuoteHelper")
     initQuoteHelper(result, hashMap, pageContext)
 
 method emailUser*(this: QuoteHelper, quoteRequest: QuoteRequest) {.base.} =

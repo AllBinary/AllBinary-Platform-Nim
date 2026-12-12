@@ -102,7 +102,7 @@ proc initThreadPool*(this: ThreadPool, poolName: string, numThreads: int32, prio
         discard
 
 proc newThreadPool*(poolName: string, numThreads: int32, priority: int32): ThreadPool =
-    result = ThreadPool()
+    result = jnewNamed(ThreadPool(), "org.allbinary.thread.ThreadPool")
     initThreadPool(result, poolName, numThreads, priority)
 
 method runAPriorityTask*(this: ThreadPool) {.base.} =

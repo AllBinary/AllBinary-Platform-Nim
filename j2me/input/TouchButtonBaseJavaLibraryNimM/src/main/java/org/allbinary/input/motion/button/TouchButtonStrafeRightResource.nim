@@ -51,7 +51,7 @@ proc initTouchButtonStrafeRightResource*(this: TouchButtonStrafeRightResource) =
         initTouchButtonResource(this, "/touch_button_strafe_right_arrow_64_by_64.png", "/touch_button_strafe_right_arrow_hint_64_by_64.png")
 
 proc newTouchButtonStrafeRightResource*(): TouchButtonStrafeRightResource =
-    result = TouchButtonStrafeRightResource()
+    result = jnewNamed(TouchButtonStrafeRightResource(), "org.allbinary.input.motion.button.TouchButtonStrafeRightResource")
     initTouchButtonStrafeRightResource(result)
 
 when defined(jStaticCheck):

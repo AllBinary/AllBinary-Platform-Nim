@@ -42,7 +42,7 @@ proc initGameFeatureEvent*(this: GameFeatureEvent, anyType: JObject, whatChanged
         this.whatChanged = whatChanged
 
 proc newGameFeatureEvent*(anyType: JObject, whatChanged: string): GameFeatureEvent =
-    result = GameFeatureEvent()
+    result = jnewNamed(GameFeatureEvent(), "org.allbinary.game.configuration.event.GameFeatureEvent")
     initGameFeatureEvent(result, anyType, whatChanged)
 
 method getWhatChanged*(this: GameFeatureEvent): string {.base, discardable.} =

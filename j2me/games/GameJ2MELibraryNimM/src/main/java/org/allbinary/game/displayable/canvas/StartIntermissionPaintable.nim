@@ -114,7 +114,7 @@ proc initStartIntermissionPaintable*(this: StartIntermissionPaintable, gameCanva
         this.font = font
 
 proc newStartIntermissionPaintable*(gameCanvas: AllBinaryGameCanvas, stringArray: JArray[string], basicColor: BasicColor, font: Font): StartIntermissionPaintable =
-    result = StartIntermissionPaintable()
+    result = jnewNamed(StartIntermissionPaintable(), "org.allbinary.game.displayable.canvas.StartIntermissionPaintable")
     initStartIntermissionPaintable(result, gameCanvas, stringArray, basicColor, font)
 
 method updateMeasurement*(this: StartIntermissionPaintable, graphics: Graphics) =

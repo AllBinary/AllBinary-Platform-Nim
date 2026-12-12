@@ -36,7 +36,7 @@ proc initBasicArrayListCacheableInterfaceFactory*(this: BasicArrayListCacheableI
     discard
 
 proc newBasicArrayListCacheableInterfaceFactory*(): BasicArrayListCacheableInterfaceFactory =
-    result = BasicArrayListCacheableInterfaceFactory()
+    result = jnewNamed(BasicArrayListCacheableInterfaceFactory(), "org.allbinary.logic.util.cache.BasicArrayListCacheableInterfaceFactory")
     initBasicArrayListCacheableInterfaceFactory(result)
 
 method getInstance*(this: BasicArrayListCacheableInterfaceFactory, key: JObject): CacheableInterface {.discardable.} =

@@ -267,7 +267,7 @@ proc initLinesGraphicItem*(this: LinesGraphicItem) =
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newLinesGraphicItem*(): LinesGraphicItem =
-    result = LinesGraphicItem()
+    result = jnewNamed(LinesGraphicItem(), "org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem")
     initLinesGraphicItem(result)
 
 proc initLinesGraphicItem*(this: LinesGraphicItem, linesNode: Node) =
@@ -292,7 +292,7 @@ proc initLinesGraphicItem*(this: LinesGraphicItem, linesNode: Node) =
             raise newJException("Exception", "Lines node does not contain a line")
 
 proc newLinesGraphicItem*(linesNode: Node): LinesGraphicItem =
-    result = LinesGraphicItem()
+    result = jnewNamed(LinesGraphicItem(), "org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem")
     initLinesGraphicItem(result, linesNode)
 
 method init*(this: LinesGraphicItem) {.base.} =

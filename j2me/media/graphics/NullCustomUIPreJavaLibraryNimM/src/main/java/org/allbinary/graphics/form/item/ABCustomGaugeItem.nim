@@ -39,7 +39,7 @@ proc initABCustomGaugeItem*(this: ABCustomGaugeItem, label: string, maxValue: in
         initABCustomItem(this, label, backgroundBasicColor, foregroundBasicColor)
 
 proc newABCustomGaugeItem*(label: string, maxValue: int32, initialValue: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomGaugeItem =
-    result = ABCustomGaugeItem()
+    result = jnewNamed(ABCustomGaugeItem(), "org.allbinary.graphics.form.item.ABCustomGaugeItem")
     initABCustomGaugeItem(result, label, maxValue, initialValue, backgroundBasicColor, foregroundBasicColor)
 
 when defined(jStaticCheck):

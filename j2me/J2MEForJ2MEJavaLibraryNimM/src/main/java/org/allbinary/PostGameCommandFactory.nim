@@ -50,7 +50,7 @@ proc initPostGameCommandFactory*(this: PostGameCommandFactory) =
     discard
 
 proc newPostGameCommandFactory*(): PostGameCommandFactory =
-    result = PostGameCommandFactory()
+    result = jnewNamed(PostGameCommandFactory(), "org.allbinary.PostGameCommandFactory")
     initPostGameCommandFactory(result)
 
 proc getInstance*(t: typedesc[PostGameCommandFactory]): PostGameCommandFactory {.discardable.} =

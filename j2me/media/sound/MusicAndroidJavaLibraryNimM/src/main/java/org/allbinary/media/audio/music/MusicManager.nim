@@ -104,7 +104,7 @@ proc initMusicManager*(this: MusicManager, musicServiceClass: string, songList: 
         this.songList = songList
 
 proc newMusicManager*(musicServiceClass: string, songList: BasicArrayList): MusicManager =
-    result = MusicManager()
+    result = jnewNamed(MusicManager(), "org.allbinary.media.audio.music.MusicManager")
     initMusicManager(result, musicServiceClass, songList)
 
 method nextSong*(this: MusicManager, nextSongSound: Sound, leftVolume: int32, rightVolume: int32) {.base.} =

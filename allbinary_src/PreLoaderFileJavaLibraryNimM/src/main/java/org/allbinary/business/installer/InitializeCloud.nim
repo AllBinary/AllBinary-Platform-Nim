@@ -90,7 +90,7 @@ proc initInitializeCloud*(this: InitializeCloud) =
         discard
 
 proc newInitializeCloud*(): InitializeCloud =
-    result = InitializeCloud()
+    result = jnewNamed(InitializeCloud(), "org.allbinary.business.installer.InitializeCloud")
     initInitializeCloud(result)
 
 method initialize*(this: InitializeCloud, cloud: string, overwriteNewer: bool, overwriteAll: bool, current: int32, total: int32): bool {.base, discardable.} =

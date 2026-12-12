@@ -99,7 +99,7 @@ proc initTouchButton*(this: TouchButton, touchButtonInput: TouchButtonInput, ani
         this.logUtil.putF(newStringMaker().append("Created: ").append(this.toString()).toString(), this, this.commonStrings.CONSTRUCTOR)
 
 proc newTouchButton*(touchButtonInput: TouchButtonInput, animationInterface: AnimationInterface, rawRectangle: Rectangle, cellPosition: CellPosition, xBorder: int32, yBorder: int32): TouchButton =
-    result = TouchButton()
+    result = jnewNamed(TouchButton(), "org.allbinary.input.motion.button.TouchButton")
     initTouchButton(result, touchButtonInput, animationInterface, rawRectangle, cellPosition, xBorder, yBorder)
 
 method paint*(this: TouchButton, graphics: Graphics) =

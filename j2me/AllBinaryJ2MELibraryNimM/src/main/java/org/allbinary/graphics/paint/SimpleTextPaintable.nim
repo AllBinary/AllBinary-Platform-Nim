@@ -78,7 +78,7 @@ proc initSimpleTextPaintable*(this: SimpleTextPaintable, text: string, basicColo
         this.basicColor = basicColor
 
 proc newSimpleTextPaintable*(text: string, basicColor: BasicColor): SimpleTextPaintable =
-    result = SimpleTextPaintable()
+    result = jnewNamed(SimpleTextPaintable(), "org.allbinary.graphics.paint.SimpleTextPaintable")
     initSimpleTextPaintable(result, text, basicColor)
 
 method updateMeasurement*(this: SimpleTextPaintable, graphics: Graphics) =

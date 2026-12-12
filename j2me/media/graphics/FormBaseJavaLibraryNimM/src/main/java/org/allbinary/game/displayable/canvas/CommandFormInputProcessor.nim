@@ -111,7 +111,7 @@ proc initCommandFormInputProcessor*(this: CommandFormInputProcessor, gameKeyEven
         this.form = form
 
 proc newCommandFormInputProcessor*(gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: MyCanvas, form: ScrollSelectionForm): CommandFormInputProcessor =
-    result = CommandFormInputProcessor()
+    result = jnewNamed(CommandFormInputProcessor(), "org.allbinary.game.displayable.canvas.CommandFormInputProcessor")
     initCommandFormInputProcessor(result, gameKeyEventList, playerInputId, gameCanvas, form)
 
 method processInput*(this: CommandFormInputProcessor, key: int32): int32 {.base, discardable.} =
@@ -203,7 +203,7 @@ method processMotionInput*(this: CommandFormInputProcessor, motionGestureEvent: 
             this.hasPressed = true
 
 method toString*(this: CommandFormInputProcessor): string {.discardable.} =
-        return newStringMaker().append(procCall BasicMenuInputProcessor(this).toString()).append(this.NAME_LABEL).append(this.form.toString()).toString()
+        return newStringMaker().append(procCall(BasicMenuInputProcessor(this).toString())).append(this.NAME_LABEL).append(this.form.toString()).toString()
 
 when declared(newCommandFormInputProcessorHook4):
     newCommandFormInputProcessorHook4 = proc (gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: MyCanvas, form: ScrollSelectionForm): BasicMenuInputProcessor = newCommandFormInputProcessor(gameKeyEventList, playerInputId, gameCanvas, form)

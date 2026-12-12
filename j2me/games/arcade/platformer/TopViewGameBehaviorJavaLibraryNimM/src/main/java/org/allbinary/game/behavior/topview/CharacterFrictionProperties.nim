@@ -51,7 +51,7 @@ proc initCharacterFrictionProperties*(this: CharacterFrictionProperties, airFric
         this.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() -% waterFriction
 
 proc newCharacterFrictionProperties*(airFriction: int32, waterFriction: int32, collisionFriction: int32): CharacterFrictionProperties =
-    result = CharacterFrictionProperties()
+    result = jnewNamed(CharacterFrictionProperties(), "org.allbinary.game.behavior.topview.CharacterFrictionProperties")
     initCharacterFrictionProperties(result, airFriction, waterFriction, collisionFriction)
 
 method getWATER_FRICTION_NOMINATOR*(this: CharacterFrictionProperties): int32 {.base, discardable.} =

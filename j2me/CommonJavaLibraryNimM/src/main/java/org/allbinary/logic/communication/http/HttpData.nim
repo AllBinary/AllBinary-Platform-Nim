@@ -67,7 +67,7 @@ proc initHttpData*(this: HttpData) =
         this.URL_PARAM_SEP = commonSeps.QUESTION
 
 proc newHttpData*(): HttpData =
-    result = HttpData()
+    result = jnewNamed(HttpData(), "org.allbinary.logic.communication.http.HttpData")
     initHttpData(result)
 
 when defined(jStaticCheck):

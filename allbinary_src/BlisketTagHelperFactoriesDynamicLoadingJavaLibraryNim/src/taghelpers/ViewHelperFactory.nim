@@ -70,7 +70,7 @@ proc initViewHelperFactory*(this: ViewHelperFactory) =
         discard
 
 proc newViewHelperFactory*(): ViewHelperFactory =
-    result = ViewHelperFactory()
+    result = jnewNamed(ViewHelperFactory(), "taghelpers.ViewHelperFactory")
     initViewHelperFactory(result)
 
 method getInstance*(this: ViewHelperFactory, propertiesHashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

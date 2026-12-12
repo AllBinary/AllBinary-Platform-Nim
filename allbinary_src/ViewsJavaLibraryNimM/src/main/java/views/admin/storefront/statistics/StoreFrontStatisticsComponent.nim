@@ -65,7 +65,7 @@ proc initStoreFrontStatisticsComponent*(this: StoreFrontStatisticsComponent, tra
         this.domNodeInterface = newRealTimeStoreFrontStatisticsView(newRealTimeStoreFrontStatistics(this.newStoreFrontInterface), this.getWeblisketSession().getRole())
 
 proc newStoreFrontStatisticsComponent*(transformInfoInterface: TransformInfoInterface): StoreFrontStatisticsComponent =
-    result = StoreFrontStatisticsComponent()
+    result = jnewNamed(StoreFrontStatisticsComponent(), "views.admin.storefront.statistics.StoreFrontStatisticsComponent")
     initStoreFrontStatisticsComponent(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: StoreFrontStatisticsComponent) {.base.} =
@@ -74,7 +74,7 @@ method addDomNodeInterfaces*(this: StoreFrontStatisticsComponent) {.base.} =
 method view*(this: StoreFrontStatisticsComponent): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

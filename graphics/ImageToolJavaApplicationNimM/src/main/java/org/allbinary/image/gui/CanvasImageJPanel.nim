@@ -140,7 +140,7 @@ proc initCanvasImageJPanel*(this: CanvasImageJPanel, imageProcessorInput: ImageP
         this.imageProcessorInput = imageProcessorInput
 
 proc newCanvasImageJPanel*(imageProcessorInput: ImageProcessorInput): CanvasImageJPanel =
-    result = CanvasImageJPanel()
+    result = jnewNamed(CanvasImageJPanel(), "org.allbinary.image.gui.CanvasImageJPanel")
     initCanvasImageJPanel(result, imageProcessorInput)
 
 method process*(this: CanvasImageJPanel) =

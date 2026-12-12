@@ -123,7 +123,7 @@ proc initRaceTrackAdjacentDropCellPositionGenerator*(this: RaceTrackAdjacentDrop
         discard
 
 proc newRaceTrackAdjacentDropCellPositionGenerator*(): RaceTrackAdjacentDropCellPositionGenerator =
-    result = RaceTrackAdjacentDropCellPositionGenerator()
+    result = jnewNamed(RaceTrackAdjacentDropCellPositionGenerator(), "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropCellPositionGenerator")
     initRaceTrackAdjacentDropCellPositionGenerator(result)
 
 method getFirstNonRoadAdjacentCellPosition*(this: RaceTrackAdjacentDropCellPositionGenerator, column: int32, row: int32): GeographicMapCellPosition {.base, discardable.} =
@@ -149,7 +149,7 @@ method getFirstNonRoadAdjacentCellPosition*(this: RaceTrackAdjacentDropCellPosit
 
 method update*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) =
         this.hashtable.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManager)
-        jSuperStatement(procCall RaceTrackDropCellPositionGenerator(this).update(allBinaryGameLayerManager, geographicMapInterface))
+        jSuperStatement(procCall(RaceTrackDropCellPositionGenerator(this).update(allBinaryGameLayerManager, geographicMapInterface)))
 
 method drop*(this: RaceTrackAdjacentDropCellPositionGenerator, allBinaryLayerManager: AllBinaryLayerManager, index: int32) =
         let geographicMapCellPosition: GeographicMapCellPosition = GeographicMapCellPosition(JObject(this.list.get(index)))

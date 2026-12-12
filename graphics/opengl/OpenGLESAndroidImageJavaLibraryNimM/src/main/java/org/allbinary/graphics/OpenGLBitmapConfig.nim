@@ -39,6 +39,6 @@ proc initOpenGLBitmapConfig*(this: OpenGLBitmapConfig, bitmapConfig: Config) =
         this.bitmapConfig = bitmapConfig
 
 proc newOpenGLBitmapConfig*(bitmapConfig: Config): OpenGLBitmapConfig =
-    result = OpenGLBitmapConfig()
+    result = jnewNamed(OpenGLBitmapConfig(), "org.allbinary.graphics.OpenGLBitmapConfig")
     initOpenGLBitmapConfig(result, bitmapConfig)
 

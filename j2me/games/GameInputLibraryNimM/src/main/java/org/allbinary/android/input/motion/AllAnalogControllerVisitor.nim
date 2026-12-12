@@ -42,7 +42,7 @@ proc initAllAnalogControllerVisitor*(this: AllAnalogControllerVisitor) =
     initAnalogControllerVisitor(this)
 
 proc newAllAnalogControllerVisitor*(): AllAnalogControllerVisitor =
-    result = AllAnalogControllerVisitor()
+    result = jnewNamed(AllAnalogControllerVisitor(), "org.allbinary.android.input.motion.AllAnalogControllerVisitor")
     initAllAnalogControllerVisitor(result)
 
 method process*(this: AllAnalogControllerVisitor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor) =

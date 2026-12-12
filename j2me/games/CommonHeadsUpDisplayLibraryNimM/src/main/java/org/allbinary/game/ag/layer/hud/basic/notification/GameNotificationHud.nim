@@ -88,7 +88,7 @@ proc initGameNotificationHud*(this: GameNotificationHud, location: int32, direct
         this.initFieldsGameNotificationHud()
 
 proc newGameNotificationHud*(location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): GameNotificationHud =
-    result = GameNotificationHud()
+    result = jnewNamed(GameNotificationHud(), "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud")
     initGameNotificationHud(result, location, direction, bufferZone, basicColor)
 
 method onEvent*(this: GameNotificationHud, eventObject: AllBinaryEventObject) =

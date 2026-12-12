@@ -53,7 +53,7 @@ proc initHtmlMetasData*(this: HtmlMetasData) =
         discard
 
 proc newHtmlMetasData*(): HtmlMetasData =
-    result = HtmlMetasData()
+    result = jnewNamed(HtmlMetasData(), "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData")
     initHtmlMetasData(result)
 
 proc getInstance*(t: typedesc[HtmlMetasData]): HtmlMetasData {.discardable.} =

@@ -31,7 +31,7 @@ proc initResourceInitialization*(this: ResourceInitialization) =
     initInit(this)
 
 proc newResourceInitialization*(): ResourceInitialization =
-    result = ResourceInitialization()
+    result = jnewNamed(ResourceInitialization(), "org.allbinary.game.resource.ResourceInitialization")
     initResourceInitialization(result)
 
 when declared(newResourceInitializationHook0):

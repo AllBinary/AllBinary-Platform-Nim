@@ -43,7 +43,7 @@ proc initHorizontalFormProcessor*(this: HorizontalFormProcessor, scrollCurrentSe
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm
 
 proc newHorizontalFormProcessor*(scrollCurrentSelectionForm: ScrollCurrentSelectionForm): HorizontalFormProcessor =
-    result = HorizontalFormProcessor()
+    result = jnewNamed(HorizontalFormProcessor(), "org.allbinary.graphics.form.HorizontalFormProcessor")
     initHorizontalFormProcessor(result, scrollCurrentSelectionForm)
 
 method process*(this: HorizontalFormProcessor) =

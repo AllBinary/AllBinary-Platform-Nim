@@ -45,7 +45,7 @@ proc initMouseActionScriptInputJPanel_Anon_initComponents_2*(this: MouseActionSc
         this.jouter = jouter
 
 proc newMouseActionScriptInputJPanel_Anon_initComponents_2*(jouter: MouseActionScriptInputJPanel): MouseActionScriptInputJPanel_Anon_initComponents_2 =
-    result = MouseActionScriptInputJPanel_Anon_initComponents_2()
+    result = jnewNamed(MouseActionScriptInputJPanel_Anon_initComponents_2(), "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel_Anon_initComponents_2")
     initMouseActionScriptInputJPanel_Anon_initComponents_2(result, jouter)
 
 method actionPerformed*(this: MouseActionScriptInputJPanel_Anon_initComponents_2, evt: ActionEvent) =

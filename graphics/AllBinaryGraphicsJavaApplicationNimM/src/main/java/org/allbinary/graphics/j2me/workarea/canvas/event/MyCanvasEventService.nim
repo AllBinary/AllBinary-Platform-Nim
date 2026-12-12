@@ -184,14 +184,14 @@ proc initMyCanvasEventService*(this: MyCanvasEventService) =
         discard
 
 proc newMyCanvasEventService*(): MyCanvasEventService =
-    result = MyCanvasEventService()
+    result = jnewNamed(MyCanvasEventService(), "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventService")
     initMyCanvasEventService(result)
 
 proc addListener*(t: typedesc[MyCanvasEventService], listener: MyCanvasEventListener) =
-        MyCanvasEventService.listenerList.add(jstr(jstr(jClassName(listener))), EventListener(JObject(listener)))
+        MyCanvasEventService.listenerList.add(jCastString(jCastString(jClassName(listener))), EventListener(JObject(listener)))
 
 proc removeListener*(t: typedesc[MyCanvasEventService], listener: MyCanvasEventListener) =
-        MyCanvasEventService.listenerList.remove(jstr(jstr(jClassName(listener))), EventListener(JObject(listener)))
+        MyCanvasEventService.listenerList.remove(jCastString(jCastString(jClassName(listener))), EventListener(JObject(listener)))
 
 proc fire*(t: typedesc[MyCanvasEventService], evt: MyCanvasEvent) =
         var listeners: JArray[JObject] = MyCanvasEventService.listenerList.getListenerList()

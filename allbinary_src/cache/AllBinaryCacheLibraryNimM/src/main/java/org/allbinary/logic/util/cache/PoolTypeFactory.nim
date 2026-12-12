@@ -41,7 +41,7 @@ proc initPoolTypeFactory*(this: PoolTypeFactory) =
     this.initFieldsPoolTypeFactory()
 
 proc newPoolTypeFactory*(): PoolTypeFactory =
-    result = PoolTypeFactory()
+    result = jnewNamed(PoolTypeFactory(), "org.allbinary.logic.util.cache.PoolTypeFactory")
     initPoolTypeFactory(result)
 
 proc getInstance*(t: typedesc[PoolTypeFactory]): PoolTypeFactory {.discardable.} =

@@ -64,7 +64,7 @@ proc initDemoGameMidletStateFactory*(this: DemoGameMidletStateFactory) =
         discard
 
 proc newDemoGameMidletStateFactory*(): DemoGameMidletStateFactory =
-    result = DemoGameMidletStateFactory()
+    result = jnewNamed(DemoGameMidletStateFactory(), "org.allbinary.game.midlet.DemoGameMidletStateFactory")
     initDemoGameMidletStateFactory(result)
 
 proc getInstance*(t: typedesc[DemoGameMidletStateFactory]): DemoGameMidletStateFactory {.discardable.} =

@@ -40,7 +40,7 @@ proc initSelectableTextItem*(this: SelectableTextItem, label: string, layout: in
         initABTextItem(this, label, layout, altText, backgroundBasicColor, foregroundBasicColor)
 
 proc newSelectableTextItem*(label: string, layout: int32, altText: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): SelectableTextItem =
-    result = SelectableTextItem()
+    result = jnewNamed(SelectableTextItem(), "org.allbinary.graphics.form.item.SelectableTextItem")
     initSelectableTextItem(result, label, layout, altText, backgroundBasicColor, foregroundBasicColor)
 
 method isFocusable*(this: SelectableTextItem): bool {.discardable.} =

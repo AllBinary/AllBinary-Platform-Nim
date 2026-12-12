@@ -49,50 +49,50 @@ proc initABHashMap*(this: ABHashMap) =
     when declared(initHashMap): initHashMap(this)
 
 proc newABHashMap*(): ABHashMap =
-    result = ABHashMap()
+    result = jnewNamed(ABHashMap(), "org.allbinary.util.ABHashMap")
     initABHashMap(result)
 
 method size*(this: ABHashMap): int32 {.discardable.} =
-        return procCall HashMap(this).size()
+        return procCall(HashMap(this).size())
 
 method isEmpty*(this: ABHashMap): bool {.discardable.} =
-        return procCall HashMap(this).isEmpty()
+        return procCall(HashMap(this).isEmpty())
 
 method get*(this: ABHashMap, key: JObject): JObject {.discardable.} =
-        return procCall HashMap(this).get(key)
+        return procCall(HashMap(this).get(key))
 
 method containsKey*(this: ABHashMap, key: JObject): bool {.discardable.} =
-        return procCall HashMap(this).containsKey(key)
+        return procCall(HashMap(this).containsKey(key))
 
 method put*(this: ABHashMap, key: JObject, value: JObject): JObject {.discardable.} =
-        return procCall HashMap(this).put(key, value)
+        return procCall(HashMap(this).put(key, value))
 
 method putAll*(this: ABHashMap, map: Map) =
-        jSuperStatement(procCall HashMap(this).putAll(map))
+        jSuperStatement(procCall(HashMap(this).putAll(map)))
 
 method remove*(this: ABHashMap, key: JObject): JObject {.discardable.} =
-        return procCall HashMap(this).remove(key)
+        return procCall(HashMap(this).remove(key))
 
 method clear*(this: ABHashMap) =
-        jSuperStatement(procCall HashMap(this).clear())
+        jSuperStatement(procCall(HashMap(this).clear()))
 
 method containsValue*(this: ABHashMap, value: JObject): bool {.discardable.} =
-        return procCall HashMap(this).containsValue(value)
+        return procCall(HashMap(this).containsValue(value))
 
 method keySet*(this: ABHashMap): Set {.discardable.} =
-        return procCall HashMap(this).keySet()
+        return procCall(HashMap(this).keySet())
 
 method entrySet*(this: ABHashMap): Set {.discardable.} =
-        return procCall HashMap(this).entrySet()
+        return procCall(HashMap(this).entrySet())
 
 method getOrDefault*(this: ABHashMap, key: JObject, defaultValue: JObject): JObject {.discardable.} =
-        return procCall HashMap(this).getOrDefault(key, defaultValue)
+        return procCall(HashMap(this).getOrDefault(key, defaultValue))
 
 method putIfAbsent*(this: ABHashMap, key: JObject, value: JObject): JObject {.discardable.} =
-        return procCall HashMap(this).putIfAbsent(key, value)
+        return procCall(HashMap(this).putIfAbsent(key, value))
 
 method clone*(this: ABHashMap): JObject {.discardable.} =
-        return procCall HashMap(this).clone()
+        return procCall(HashMap(this).clone())
 
 when declared(newABHashMapHook0):
     newABHashMapHook0 = proc (): HashMap = newABHashMap()

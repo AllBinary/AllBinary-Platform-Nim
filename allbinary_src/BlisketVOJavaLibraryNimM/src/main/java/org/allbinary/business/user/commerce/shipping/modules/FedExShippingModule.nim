@@ -48,7 +48,7 @@ proc initFedExShippingModule*(this: FedExShippingModule) =
         discard
 
 proc newFedExShippingModule*(): FedExShippingModule =
-    result = FedExShippingModule()
+    result = jnewNamed(FedExShippingModule(), "org.allbinary.business.user.commerce.shipping.modules.FedExShippingModule")
     initFedExShippingModule(result)
 
 method getCost*(this: FedExShippingModule, order: OrderInterface): Money {.discardable.} =

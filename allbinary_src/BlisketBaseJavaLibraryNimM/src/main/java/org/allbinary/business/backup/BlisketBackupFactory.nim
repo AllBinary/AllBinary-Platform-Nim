@@ -95,7 +95,7 @@ proc initBlisketBackupFactory*(this: BlisketBackupFactory) =
     this.initFieldsBlisketBackupFactory()
 
 proc newBlisketBackupFactory*(): BlisketBackupFactory =
-    result = BlisketBackupFactory()
+    result = jnewNamed(BlisketBackupFactory(), "org.allbinary.business.backup.BlisketBackupFactory")
     initBlisketBackupFactory(result)
 
 proc getInstance*(t: typedesc[BlisketBackupFactory]): BlisketBackupFactory {.discardable.} =
@@ -138,7 +138,7 @@ method backupViews*(this: BlisketBackupFactory) {.base.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    nextStore = jstr(storeFrontNamesBasicArrayList.get(index))
+                    nextStore = jCastString(storeFrontNamesBasicArrayList.get(index))
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append(URLGLOBALS.getWebappPath())
                     stringBuffer.append(PATH_GLOBALS.getInstance().VIEWS_PATH)
@@ -175,7 +175,7 @@ method backupResources*(this: BlisketBackupFactory) {.base.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    nextStore = jstr(storeFrontNamesBasicArrayList.get(index))
+                    nextStore = jCastString(storeFrontNamesBasicArrayList.get(index))
                     storeFrontInterface = storeFrontsEntity.getStoreFrontInterface(nextStore)
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append(URLGLOBALS.getWebappPath())
@@ -211,7 +211,7 @@ method backupJsps*(this: BlisketBackupFactory) {.base.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    nextStore = jstr(storeFrontNamesBasicArrayList.get(index))
+                    nextStore = jCastString(storeFrontNamesBasicArrayList.get(index))
                     PreLogUtil.put(jstr("Backup Store Jsps: ") & jstr(nextStore), this, "backupJsps()")
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append(URLGLOBALS.getWebappPath())

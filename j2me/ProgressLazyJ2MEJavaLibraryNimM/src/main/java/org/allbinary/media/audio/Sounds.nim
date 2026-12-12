@@ -70,7 +70,7 @@ proc initSounds*(this: Sounds, soundsFactoryInterface: SoundsFactoryInterface) =
         this.soundsFactoryInterface = soundsFactoryInterface
 
 proc newSounds*(soundsFactoryInterface: SoundsFactoryInterface): Sounds =
-    result = Sounds()
+    result = jnewNamed(Sounds(), "org.allbinary.media.audio.Sounds")
     initSounds(result, soundsFactoryInterface)
 
 method init*(this: Sounds) {.base.} =

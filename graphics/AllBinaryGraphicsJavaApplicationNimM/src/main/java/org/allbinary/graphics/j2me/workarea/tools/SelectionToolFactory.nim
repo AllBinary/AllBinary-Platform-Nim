@@ -38,7 +38,7 @@ proc initSelectionToolFactory*(this: SelectionToolFactory) =
     discard
 
 proc newSelectionToolFactory*(): SelectionToolFactory =
-    result = SelectionToolFactory()
+    result = jnewNamed(SelectionToolFactory(), "org.allbinary.graphics.j2me.workarea.tools.SelectionToolFactory")
     initSelectionToolFactory(result)
 
 method getInstance*(this: SelectionToolFactory, canvasJPanel: CanvasJPanel): GraphicItemInterface {.discardable.} =

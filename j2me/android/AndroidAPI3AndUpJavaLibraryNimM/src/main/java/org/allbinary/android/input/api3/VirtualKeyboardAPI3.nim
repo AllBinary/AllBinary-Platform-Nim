@@ -119,7 +119,7 @@ proc initVirtualKeyboardAPI3*(this: VirtualKeyboardAPI3, activity: Activity) =
         virtualKeyboardEventHandler.addListenerInterface(this)
 
 proc newVirtualKeyboardAPI3*(activity: Activity): VirtualKeyboardAPI3 =
-    result = VirtualKeyboardAPI3()
+    result = jnewNamed(VirtualKeyboardAPI3(), "org.allbinary.android.input.api3.VirtualKeyboardAPI3")
     initVirtualKeyboardAPI3(result, activity)
 
 method onEvent*(this: VirtualKeyboardAPI3, eventObject: AllBinaryEventObject) =

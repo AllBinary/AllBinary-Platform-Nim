@@ -54,7 +54,7 @@ proc initEmailQueueFactory*(this: EmailQueueFactory) =
         discard
 
 proc newEmailQueueFactory*(): EmailQueueFactory =
-    result = EmailQueueFactory()
+    result = jnewNamed(EmailQueueFactory(), "org.allbinary.logic.communication.smtp.queue.EmailQueueFactory")
     initEmailQueueFactory(result)
 
 proc getInstance*(t: typedesc[EmailQueueFactory]): EmailQueueInterface {.discardable.} =

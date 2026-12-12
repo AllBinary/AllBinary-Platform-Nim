@@ -32,7 +32,7 @@ proc initBasicTouchButtonCellPositionFactory*(this: BasicTouchButtonCellPosition
         discard
 
 proc newBasicTouchButtonCellPositionFactory*(): BasicTouchButtonCellPositionFactory =
-    result = BasicTouchButtonCellPositionFactory()
+    result = jnewNamed(BasicTouchButtonCellPositionFactory(), "org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory")
     initBasicTouchButtonCellPositionFactory(result)
 
 proc init*(t: typedesc[BasicTouchButtonCellPositionFactory]) =

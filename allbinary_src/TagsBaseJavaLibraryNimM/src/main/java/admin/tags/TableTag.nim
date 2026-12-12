@@ -97,7 +97,7 @@ proc initTableTag*(this: TableTag) =
             this.logUtilOfTableTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newTableTag*(): TableTag =
-    result = TableTag()
+    result = jnewNamed(TableTag(), "admin.tags.TableTag")
     initTableTag(result)
 
 method setIsSelected*(this: TableTag, enabled: string) =
@@ -138,7 +138,7 @@ method drop*(this: TableTag): string {.discardable.} =
             let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("drop", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -152,7 +152,7 @@ method create*(this: TableTag): string {.discardable.} =
             let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("create", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -166,7 +166,7 @@ method restore*(this: TableTag): string {.discardable.} =
             let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("restore", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -180,7 +180,7 @@ method backup*(this: TableTag): string {.discardable.} =
             let anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("backup", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -193,7 +193,7 @@ method insert*(this: TableTag): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.requestObject)
             var `method`: Method = helperClass.getMethod("insert", nil)
-            var jresult: string = jstr(`method`.invoke(this.requestObject, nil))
+            var jresult: string = jCastString(`method`.invoke(this.requestObject, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -206,7 +206,7 @@ method delete*(this: TableTag): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.requestObject)
             var `method`: Method = helperClass.getMethod(this.commonStrings.delete, nil)
-            var jresult: string = jstr(`method`.invoke(this.requestObject, nil))
+            var jresult: string = jCastString(`method`.invoke(this.requestObject, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -219,7 +219,7 @@ method update*(this: TableTag): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.requestObject)
             var `method`: Method = helperClass.getMethod("update", nil)
-            var jresult: string = jstr(`method`.invoke(this.requestObject, nil))
+            var jresult: string = jCastString(`method`.invoke(this.requestObject, nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)

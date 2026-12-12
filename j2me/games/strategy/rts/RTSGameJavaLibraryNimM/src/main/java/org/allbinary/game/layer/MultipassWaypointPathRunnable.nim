@@ -99,7 +99,7 @@ proc initMultipassWaypointPathRunnable*(this: MultipassWaypointPathRunnable) =
         discard
 
 proc newMultipassWaypointPathRunnable*(): MultipassWaypointPathRunnable =
-    result = MultipassWaypointPathRunnable()
+    result = jnewNamed(MultipassWaypointPathRunnable(), "org.allbinary.game.layer.MultipassWaypointPathRunnable")
     initMultipassWaypointPathRunnable(result)
 
 method setRunning*(this: MultipassWaypointPathRunnable, isRunning: bool) =

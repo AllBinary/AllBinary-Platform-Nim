@@ -46,7 +46,7 @@ proc initNullAudioFormat*(this: NullAudioFormat) =
     discard
 
 proc newNullAudioFormat*(): NullAudioFormat =
-    result = NullAudioFormat()
+    result = jnewNamed(NullAudioFormat(), "org.allbinary.media.audio.NullAudioFormat")
     initNullAudioFormat(result)
 
 when defined(jStaticCheck):

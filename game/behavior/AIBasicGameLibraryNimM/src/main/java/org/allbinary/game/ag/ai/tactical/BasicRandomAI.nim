@@ -68,7 +68,7 @@ proc initBasicRandomAI*(this: BasicRandomAI, ownerLayerInterface: AllBinaryLayer
         this.visitor = visitor
 
 proc newBasicRandomAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput, inputProbability: InputProbability, visitor: Visitor): BasicRandomAI =
-    result = BasicRandomAI()
+    result = jnewNamed(BasicRandomAI(), "org.allbinary.game.ag.ai.tactical.BasicRandomAI")
     initBasicRandomAI(result, ownerLayerInterface, gameInput, inputProbability, visitor)
 
 method processAI*(this: BasicRandomAI, allBinaryLayerManager: AllBinaryLayerManager) =

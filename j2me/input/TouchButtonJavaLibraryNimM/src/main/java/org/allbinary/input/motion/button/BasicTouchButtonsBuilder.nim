@@ -65,7 +65,7 @@ proc initBasicTouchButtonsBuilder*(this: BasicTouchButtonsBuilder) =
     this.initFieldsBasicTouchButtonsBuilder()
 
 proc newBasicTouchButtonsBuilder*(): BasicTouchButtonsBuilder =
-    result = BasicTouchButtonsBuilder()
+    result = jnewNamed(BasicTouchButtonsBuilder(), "org.allbinary.input.motion.button.BasicTouchButtonsBuilder")
     initBasicTouchButtonsBuilder(result)
 
 method getList*(this: BasicTouchButtonsBuilder): BasicArrayList {.discardable.} =

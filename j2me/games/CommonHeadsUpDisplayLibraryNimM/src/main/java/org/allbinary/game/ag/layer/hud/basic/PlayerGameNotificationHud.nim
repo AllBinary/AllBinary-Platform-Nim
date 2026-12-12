@@ -130,12 +130,12 @@ proc initPlayerGameNotificationHud*(this: PlayerGameNotificationHud, location: i
         gameNotificationEventHandler.addListenerInterface(this)
 
 proc newPlayerGameNotificationHud*(location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): PlayerGameNotificationHud =
-    result = PlayerGameNotificationHud()
+    result = jnewNamed(PlayerGameNotificationHud(), "org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud")
     initPlayerGameNotificationHud(result, location, direction, bufferZone, basicColor)
 
 method updateMeasurement*(this: PlayerGameNotificationHud, graphics: Graphics) =
         try:
-            jSuperStatement(procCall GameNotificationHud(this).updateMeasurement(graphics))
+            jSuperStatement(procCall(GameNotificationHud(this).updateMeasurement(graphics)))
             let font: Font = graphics.getFont()
             this.width = font.stringWidth(this.string)
             this.processor.process()
@@ -181,7 +181,7 @@ method processTick*(this: PlayerGameNotificationHud) =
                 this.string = this.EMPTY_STRING
 
 method setAndRemove*(this: PlayerGameNotificationHud) {.base.} =
-        this.string = jstr(this.gameNotification.stringList.removeAt(0))
+        this.string = jCastString(this.gameNotification.stringList.removeAt(0))
         this.processor = this.setAndRemoveProcessor
 
 method setAndRemoveProcess*(this: PlayerGameNotificationHud) {.base.} =
@@ -197,7 +197,7 @@ method setAndRemoveProcess*(this: PlayerGameNotificationHud) {.base.} =
 
 method setNextUnremoveable*(this: PlayerGameNotificationHud) {.base.} =
         let index: int32 = this.circularIndexUtil.getIndex()
-        this.string = jstr(this.permanentGameNotification.stringList.objectArray[index])
+        this.string = jCastString(this.permanentGameNotification.stringList.objectArray[index])
         this.processor = this.nextUnremoveableProcessor
 
 method setNextUnremoveableProcess*(this: PlayerGameNotificationHud) {.base.} =
@@ -216,7 +216,7 @@ method clear*(this: PlayerGameNotificationHud) =
 
 method paint*(this: PlayerGameNotificationHud, graphics: Graphics) =
         this.myFontProcessor.process(graphics)
-        jSuperStatement(procCall GameNotificationHud(this).paintString(graphics, this.string))
+        jSuperStatement(procCall(GameNotificationHud(this).paintString(graphics, this.string)))
 
 when declared(newPlayerGameNotificationHudHook4):
     newPlayerGameNotificationHudHook4 = proc (location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): GameNotificationHud = newPlayerGameNotificationHud(location, direction, bufferZone, basicColor)

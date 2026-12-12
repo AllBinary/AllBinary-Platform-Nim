@@ -69,7 +69,7 @@ proc initBasicLayerProcessor*(this: BasicLayerProcessor) =
         discard
 
 proc newBasicLayerProcessor*(): BasicLayerProcessor =
-    result = BasicLayerProcessor()
+    result = jnewNamed(BasicLayerProcessor(), "org.allbinary.layer.BasicLayerProcessor")
     initBasicLayerProcessor(result)
 
 method add*(this: BasicLayerProcessor, layerInterface: AllBinaryLayer) {.base.} =

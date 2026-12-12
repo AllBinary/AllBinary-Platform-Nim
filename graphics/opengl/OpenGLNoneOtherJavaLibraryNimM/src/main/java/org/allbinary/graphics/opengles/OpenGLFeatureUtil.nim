@@ -51,7 +51,7 @@ proc initOpenGLFeatureUtil*(this: OpenGLFeatureUtil) =
         discard
 
 proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil =
-    result = OpenGLFeatureUtil()
+    result = jnewNamed(OpenGLFeatureUtil(), "org.allbinary.graphics.opengles.OpenGLFeatureUtil")
     initOpenGLFeatureUtil(result)
 
 method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.} =

@@ -87,7 +87,7 @@ proc initRotationAnimation*(this: RotationAnimation, angleInfo: AngleInfo, circu
         this.circularIndexUtil = circularIndexUtil
 
 proc newRotationAnimation*(angleInfo: AngleInfo, circularIndexUtil: CircularIndexUtil, animationBehavior: AnimationBehavior): RotationAnimation =
-    result = RotationAnimation()
+    result = jnewNamed(RotationAnimation(), "org.allbinary.animation.RotationAnimation")
     initRotationAnimation(result, angleInfo, circularIndexUtil, animationBehavior)
 
 method nextRotationX*(this: RotationAnimation) {.base.} =
@@ -136,7 +136,7 @@ method getAngleInfoP*(this: RotationAnimation): AngleInfo {.discardable.} =
         return this.angleInfo
 
 method toString*(this: RotationAnimation): string {.discardable.} =
-        return newStringMaker().append(procCall IndexedAnimation(this).toString()).append("circularIndexUtil: ").append(this.circularIndexUtil.toString()).append("angleInfo: ").append(this.angleInfo.toString()).toString()
+        return newStringMaker().append(procCall(IndexedAnimation(this).toString())).append("circularIndexUtil: ").append(this.circularIndexUtil.toString()).append("angleInfo: ").append(this.angleInfo.toString()).toString()
 
 when declared(newRotationAnimationHook3):
     newRotationAnimationHook3 = proc (angleInfo: AngleInfo, circularIndexUtil: CircularIndexUtil, animationBehavior: AnimationBehavior): IndexedAnimation = newRotationAnimation(angleInfo, circularIndexUtil, animationBehavior)

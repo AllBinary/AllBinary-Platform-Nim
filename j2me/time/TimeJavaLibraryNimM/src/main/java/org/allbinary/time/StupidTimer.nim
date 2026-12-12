@@ -50,7 +50,7 @@ proc initStupidTimer*(this: StupidTimer) =
     this.initFieldsStupidTimer()
 
 proc newStupidTimer*(): StupidTimer =
-    result = StupidTimer()
+    result = jnewNamed(StupidTimer(), "org.allbinary.time.StupidTimer")
     initStupidTimer(result)
 
 method visitBool*(this: StupidTimer, visitorInterface: Visitor): bool {.base, discardable.} =

@@ -31,7 +31,7 @@ proc initE*(this: E) =
     discard
 
 proc newE*(): E =
-    result = E()
+    result = jnewNamed(E(), "org.allbinary.graph.E")
     initE(result)
 
 method newInstance*(this: E): E {.base, discardable.} =

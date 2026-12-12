@@ -63,7 +63,7 @@ proc initImageTypes*(this: ImageTypes) =
         discard
 
 proc newImageTypes*(): ImageTypes =
-    result = ImageTypes()
+    result = jnewNamed(ImageTypes(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes")
     initImageTypes(result)
 
 proc initImageTypes*(this: ImageTypes, node: Node) =
@@ -82,7 +82,7 @@ proc initImageTypes*(this: ImageTypes, node: Node) =
                     raise newJException("Exception", "ImageTypes Unknown Node")
 
 proc newImageTypes*(node: Node): ImageTypes =
-    result = ImageTypes()
+    result = jnewNamed(ImageTypes(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageTypes")
     initImageTypes(result, node)
 
 proc valueOf*(t: typedesc[ImageTypes], anyType: JArray[JObject]): ImageTypes {.discardable.} =
@@ -91,7 +91,7 @@ proc valueOf*(t: typedesc[ImageTypes], anyType: JArray[JObject]): ImageTypes {.d
             var index: int32 = 0
             while index < anyType.length:
                 defer: index = index +% 1
-                var imageType: InputImageType = InputImageType.getInstance(jstr(anyType[index]))
+                var imageType: InputImageType = InputImageType.getInstance(jCastString(anyType[index]))
                 imageTypes.getVector().add(imageType)
         return imageTypes
 

@@ -67,6 +67,6 @@ proc initGenericProfileActionData*(this: GenericProfileActionData) =
         discard
 
 proc newGenericProfileActionData*(): GenericProfileActionData =
-    result = GenericProfileActionData()
+    result = jnewNamed(GenericProfileActionData(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData")
     initGenericProfileActionData(result)
 

@@ -33,7 +33,7 @@ proc initNoCrypt*(this: NoCrypt) =
     discard
 
 proc newNoCrypt*(): NoCrypt =
-    result = NoCrypt()
+    result = jnewNamed(NoCrypt(), "org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt")
     initNoCrypt(result)
 
 method encrypt*(this: NoCrypt, array: JArray[int8]): JArray[int8] {.discardable.} =

@@ -36,7 +36,7 @@ proc initShakeAnimationListener*(this: ShakeAnimationListener) =
     discard
 
 proc newShakeAnimationListener*(): ShakeAnimationListener =
-    result = ShakeAnimationListener()
+    result = jnewNamed(ShakeAnimationListener(), "org.allbinary.animation.transition.shake.ShakeAnimationListener")
     initShakeAnimationListener(result)
 
 method onSmallShakeEvent*(this: ShakeAnimationListener) {.base.} =

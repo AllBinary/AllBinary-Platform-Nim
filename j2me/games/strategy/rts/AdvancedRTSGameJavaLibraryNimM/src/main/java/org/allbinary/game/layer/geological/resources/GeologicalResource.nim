@@ -47,7 +47,7 @@ proc initGeologicalResource*(this: GeologicalResource, initTotal: int32) =
         this.init()
 
 proc newGeologicalResource*(initTotal: int32): GeologicalResource =
-    result = GeologicalResource()
+    result = jnewNamed(GeologicalResource(), "org.allbinary.game.layer.geological.resources.GeologicalResource")
     initGeologicalResource(result, initTotal)
 
 method init*(this: GeologicalResource) {.base.} =

@@ -65,7 +65,7 @@ proc initLayerPlacementTypeFactory*(this: LayerPlacementTypeFactory) =
     this.initFieldsLayerPlacementTypeFactory()
 
 proc newLayerPlacementTypeFactory*(): LayerPlacementTypeFactory =
-    result = LayerPlacementTypeFactory()
+    result = jnewNamed(LayerPlacementTypeFactory(), "org.allbinary.game.layer.LayerPlacementTypeFactory")
     initLayerPlacementTypeFactory(result)
 
 proc getInstance*(t: typedesc[LayerPlacementTypeFactory]): LayerPlacementTypeFactory {.discardable.} =

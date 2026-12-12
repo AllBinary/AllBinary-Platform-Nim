@@ -65,17 +65,17 @@ proc initUserConfiguration*(this: UserConfiguration) =
         this.timeLastModified = newTimeLastModified(0)
 
 proc newUserConfiguration*(): UserConfiguration =
-    result = UserConfiguration()
+    result = jnewNamed(UserConfiguration(), "org.allbinary.business.user.modules.configuration.UserConfiguration")
     initUserConfiguration(result)
 
 proc initUserConfiguration*(this: UserConfiguration, hashMap: HashMap) =
         this.initFieldsUserConfiguration()
         this.userEmailConfigurationInterface = UserEmailConfigurationInterface(JObject(newUserEmailConfiguration(hashMap)))
-        this.timeCreated = newTimeCreated(jstr(hashMap.get(EntryData.getInstance().TIMECREATED)))
-        this.timeLastModified = newTimeLastModified(jstr(hashMap.get(EntryData.getInstance().LASTMODIFIED)))
+        this.timeCreated = newTimeCreated(jCastString(hashMap.get(EntryData.getInstance().TIMECREATED)))
+        this.timeLastModified = newTimeLastModified(jCastString(hashMap.get(EntryData.getInstance().LASTMODIFIED)))
 
 proc newUserConfiguration*(hashMap: HashMap): UserConfiguration =
-    result = UserConfiguration()
+    result = jnewNamed(UserConfiguration(), "org.allbinary.business.user.modules.configuration.UserConfiguration")
     initUserConfiguration(result, hashMap)
 
 method getUserEmailConfigurationInterface*(this: UserConfiguration): UserEmailConfigurationInterface {.discardable.} =

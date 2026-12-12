@@ -50,7 +50,7 @@ proc initNullParcelable*(this: NullParcelable) =
     discard
 
 proc newNullParcelable*(): NullParcelable =
-    result = NullParcelable()
+    result = jnewNamed(NullParcelable(), "org.allbinary.android.NullParcelable")
     initNullParcelable(result)
 
 method describeContents*(this: NullParcelable): int32 {.discardable.} =

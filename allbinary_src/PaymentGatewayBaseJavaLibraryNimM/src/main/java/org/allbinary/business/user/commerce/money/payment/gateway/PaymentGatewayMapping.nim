@@ -48,7 +48,7 @@ proc initPaymentGatewayMapping*(this: PaymentGatewayMapping, paymentGatewayInter
         this.paymentGatewayInterface = paymentGatewayInterface
 
 proc newPaymentGatewayMapping*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayMapping =
-    result = PaymentGatewayMapping()
+    result = jnewNamed(PaymentGatewayMapping(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayMapping")
     initPaymentGatewayMapping(result, paymentGatewayInterface)
 
 method toHashMap*(this: PaymentGatewayMapping): HashMap {.discardable.} =

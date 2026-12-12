@@ -69,7 +69,7 @@ proc initInputAutomationServiceFactory*(this: InputAutomationServiceFactory) =
         discard
 
 proc newInputAutomationServiceFactory*(): InputAutomationServiceFactory =
-    result = InputAutomationServiceFactory()
+    result = jnewNamed(InputAutomationServiceFactory(), "org.allbinary.input.automation.osgi.InputAutomationServiceFactory")
     initInputAutomationServiceFactory(result)
 
 proc getInstance*(t: typedesc[InputAutomationServiceFactory]): InputAutomationServiceFactory {.discardable.} =

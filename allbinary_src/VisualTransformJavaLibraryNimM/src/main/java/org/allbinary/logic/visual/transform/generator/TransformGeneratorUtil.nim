@@ -80,7 +80,7 @@ proc initTransformGeneratorUtil*(this: TransformGeneratorUtil) =
         discard
 
 proc newTransformGeneratorUtil*(): TransformGeneratorUtil =
-    result = TransformGeneratorUtil()
+    result = jnewNamed(TransformGeneratorUtil(), "org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil")
     initTransformGeneratorUtil(result)
 
 method generate*(this: TransformGeneratorUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, ownerTransformInfoInterface: TransformInfoInterface) {.base.} =

@@ -45,7 +45,7 @@ proc initResizeImageJPanel_Anon_initComponents_2*(this: ResizeImageJPanel_Anon_i
         this.jouter = jouter
 
 proc newResizeImageJPanel_Anon_initComponents_2*(jouter: ResizeImageJPanel): ResizeImageJPanel_Anon_initComponents_2 =
-    result = ResizeImageJPanel_Anon_initComponents_2()
+    result = jnewNamed(ResizeImageJPanel_Anon_initComponents_2(), "org.allbinary.image.gui.ResizeImageJPanel_Anon_initComponents_2")
     initResizeImageJPanel_Anon_initComponents_2(result, jouter)
 
 method actionPerformed*(this: ResizeImageJPanel_Anon_initComponents_2, evt: ActionEvent) =

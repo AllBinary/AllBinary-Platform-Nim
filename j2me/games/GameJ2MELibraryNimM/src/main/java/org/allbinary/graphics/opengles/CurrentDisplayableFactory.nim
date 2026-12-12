@@ -144,7 +144,7 @@ proc initCurrentDisplayableFactory*(this: CurrentDisplayableFactory) =
         this.DEFAULT_CHILD_NAME_LIST.add(HighScoresCanvas.NAME)
 
 proc newCurrentDisplayableFactory*(): CurrentDisplayableFactory =
-    result = CurrentDisplayableFactory()
+    result = jnewNamed(CurrentDisplayableFactory(), "org.allbinary.graphics.opengles.CurrentDisplayableFactory")
     initCurrentDisplayableFactory(result)
 
 method setMyCanvas*(this: CurrentDisplayableFactory, displayable: MyCanvas) {.base.} =

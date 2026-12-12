@@ -42,7 +42,7 @@ proc initEnableFacesShaderOpenGLProcessor*(this: EnableFacesShaderOpenGLProcesso
         discard
 
 proc newEnableFacesShaderOpenGLProcessor*(): EnableFacesShaderOpenGLProcessor =
-    result = EnableFacesShaderOpenGLProcessor()
+    result = jnewNamed(EnableFacesShaderOpenGLProcessor(), "org.allbinary.graphics.opengles.EnableFacesShaderOpenGLProcessor")
     initEnableFacesShaderOpenGLProcessor(result)
 
 method process*(this: EnableFacesShaderOpenGLProcessor, gl: GL10, anyType: JObject) =

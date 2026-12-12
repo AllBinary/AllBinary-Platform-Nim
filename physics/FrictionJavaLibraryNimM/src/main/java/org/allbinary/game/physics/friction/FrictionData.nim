@@ -47,7 +47,7 @@ proc initFrictionData*(this: FrictionData) =
         discard
 
 proc newFrictionData*(): FrictionData =
-    result = FrictionData()
+    result = jnewNamed(FrictionData(), "org.allbinary.game.physics.friction.FrictionData")
     initFrictionData(result)
 
 proc getFrictionDenominator*(t: typedesc[FrictionData]): int32 {.discardable.} =

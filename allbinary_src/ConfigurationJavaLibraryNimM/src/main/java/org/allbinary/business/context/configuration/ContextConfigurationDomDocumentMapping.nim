@@ -53,7 +53,7 @@ proc initContextConfigurationDomDocumentMapping*(this: ContextConfigurationDomDo
         this.contextConfigurationInterface = contextConfigurationInterface
 
 proc newContextConfigurationDomDocumentMapping*(contextConfigurationInterface: ContextConfigurationInterface): ContextConfigurationDomDocumentMapping =
-    result = ContextConfigurationDomDocumentMapping()
+    result = jnewNamed(ContextConfigurationDomDocumentMapping(), "org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping")
     initContextConfigurationDomDocumentMapping(result, contextConfigurationInterface)
 
 method toXmlDoc*(this: ContextConfigurationDomDocumentMapping): Document {.discardable.} =

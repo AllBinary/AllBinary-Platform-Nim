@@ -74,7 +74,7 @@ proc initRemoteHighScoresProcessor*(this: RemoteHighScoresProcessor) =
         discard
 
 proc newRemoteHighScoresProcessor*(): RemoteHighScoresProcessor =
-    result = RemoteHighScoresProcessor()
+    result = jnewNamed(RemoteHighScoresProcessor(), "org.allbinary.game.score.remote.RemoteHighScoresProcessor")
     initRemoteHighScoresProcessor(result)
 
 method process*(this: RemoteHighScoresProcessor, remoteHighScores: RemoteHighScores, abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo) =

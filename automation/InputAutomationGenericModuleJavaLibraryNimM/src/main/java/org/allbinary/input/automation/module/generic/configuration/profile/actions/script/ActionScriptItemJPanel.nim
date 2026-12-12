@@ -63,7 +63,7 @@ proc initActionScriptItemJPanel*(this: ActionScriptItemJPanel) =
         this.initComponents()
 
 proc newActionScriptItemJPanel*(): ActionScriptItemJPanel =
-    result = ActionScriptItemJPanel()
+    result = jnewNamed(ActionScriptItemJPanel(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.ActionScriptItemJPanel")
     initActionScriptItemJPanel(result)
 
 method getNewActionScriptInputJPanel*(this: ActionScriptItemJPanel): JPanel {.discardable.} =

@@ -93,7 +93,7 @@ proc initCurrentlyPressedTouchButtonSingletonDebug*(this: CurrentlyPressedTouchB
     this.initFieldsCurrentlyPressedTouchButtonSingletonDebug()
 
 proc newCurrentlyPressedTouchButtonSingletonDebug*(): CurrentlyPressedTouchButtonSingletonDebug =
-    result = CurrentlyPressedTouchButtonSingletonDebug()
+    result = jnewNamed(CurrentlyPressedTouchButtonSingletonDebug(), "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingletonDebug")
     initCurrentlyPressedTouchButtonSingletonDebug(result)
 
 proc getInstance*(t: typedesc[CurrentlyPressedTouchButtonSingletonDebug]): CurrentlyPressedTouchButtonSingleton {.discardable.} =
@@ -134,19 +134,19 @@ method pressedAndNotFired*(this: CurrentlyPressedTouchButtonSingletonDebug, touc
         this.appendTouchButtonInput(this.PRESSED_AND_NOT_FIRED, touchButtonInput)
 
 method removeAt*(this: CurrentlyPressedTouchButtonSingletonDebug, index: int32): TouchButtonInput {.discardable.} =
-        var touchButtonInput: TouchButtonInput = procCall CurrentlyPressedTouchButtonSingleton(this).removeAt(index)
+        var touchButtonInput: TouchButtonInput = procCall(CurrentlyPressedTouchButtonSingleton(this).removeAt(index))
         this.listString = this.list.toString()
         this.string = newStringMaker().append(this.listString).append(this.appendText).toString()
         return touchButtonInput
 
 method remove*(this: CurrentlyPressedTouchButtonSingletonDebug, touchButtonInput: TouchButtonInput): bool {.discardable.} =
-        var isRemoved: bool = procCall CurrentlyPressedTouchButtonSingleton(this).remove(touchButtonInput)
+        var isRemoved: bool = procCall(CurrentlyPressedTouchButtonSingleton(this).remove(touchButtonInput))
         this.listString = this.list.toString()
         this.string = newStringMaker().append(this.listString).append(this.appendText).toString()
         return isRemoved
 
 method add*(this: CurrentlyPressedTouchButtonSingletonDebug, touchButtonInput: TouchButtonInput) =
-        jSuperStatement(procCall CurrentlyPressedTouchButtonSingleton(this).add(touchButtonInput))
+        jSuperStatement(procCall(CurrentlyPressedTouchButtonSingleton(this).add(touchButtonInput)))
         this.listString = this.list.toString()
         this.string = newStringMaker().append(this.listString).append(this.appendText).toString()
 

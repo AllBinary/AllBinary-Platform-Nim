@@ -65,7 +65,7 @@ proc initScoreable*(this: Scoreable, points: int32) =
         this.points = points
 
 proc newScoreable*(points: int32): Scoreable =
-    result = Scoreable()
+    result = jnewNamed(Scoreable(), "org.allbinary.game.score.Scoreable")
     initScoreable(result, points)
 
 method addPoints*(this: Scoreable, points: int32) =

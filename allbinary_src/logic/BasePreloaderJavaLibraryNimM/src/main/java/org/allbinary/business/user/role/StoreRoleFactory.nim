@@ -74,7 +74,7 @@ proc initStoreRoleFactory*(this: StoreRoleFactory) =
         this.wholesaleRoles.add(basicUserRoleFactory.WHOLESALECUSTOMER)
 
 proc newStoreRoleFactory*(): StoreRoleFactory =
-    result = StoreRoleFactory()
+    result = jnewNamed(StoreRoleFactory(), "org.allbinary.business.user.role.StoreRoleFactory")
     initStoreRoleFactory(result)
 
 method getRoles*(this: StoreRoleFactory): BasicArrayList {.base, discardable.} =

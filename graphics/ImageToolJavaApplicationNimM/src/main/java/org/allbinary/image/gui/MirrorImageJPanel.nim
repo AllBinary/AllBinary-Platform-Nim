@@ -114,7 +114,7 @@ proc initMirrorImageJPanel*(this: MirrorImageJPanel, imageProcessorInput: ImageP
         this.imageProcessorInput = imageProcessorInput
 
 proc newMirrorImageJPanel*(imageProcessorInput: ImageProcessorInput): MirrorImageJPanel =
-    result = MirrorImageJPanel()
+    result = jnewNamed(MirrorImageJPanel(), "org.allbinary.image.gui.MirrorImageJPanel")
     initMirrorImageJPanel(result, imageProcessorInput)
 
 method process*(this: MirrorImageJPanel) =

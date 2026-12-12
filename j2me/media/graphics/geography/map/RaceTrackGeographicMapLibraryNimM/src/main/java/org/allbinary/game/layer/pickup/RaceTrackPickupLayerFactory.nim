@@ -36,7 +36,7 @@ proc initRaceTrackPickupLayerFactory*(this: RaceTrackPickupLayerFactory) =
     discard
 
 proc newRaceTrackPickupLayerFactory*(): RaceTrackPickupLayerFactory =
-    result = RaceTrackPickupLayerFactory()
+    result = jnewNamed(RaceTrackPickupLayerFactory(), "org.allbinary.game.layer.pickup.RaceTrackPickupLayerFactory")
     initRaceTrackPickupLayerFactory(result)
 
 method getInstance*(this: RaceTrackPickupLayerFactory): AllBinaryLayer {.discardable.} =

@@ -46,7 +46,7 @@ proc initKeyPressesAIFactory*(this: KeyPressesAIFactory) =
     discard
 
 proc newKeyPressesAIFactory*(): KeyPressesAIFactory =
-    result = KeyPressesAIFactory()
+    result = jnewNamed(KeyPressesAIFactory(), "org.allbinary.game.ag.ai.KeyPressesAIFactory")
     initKeyPressesAIFactory(result)
 
 method getInstance*(this: KeyPressesAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

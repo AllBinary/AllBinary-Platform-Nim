@@ -40,7 +40,7 @@ proc initGLHolder*(this: GLHolder) =
         discard
 
 proc newGLHolder*(): GLHolder =
-    result = GLHolder()
+    result = jnewNamed(GLHolder(), "org.allbinary.graphics.threed.GLHolder")
     initGLHolder(result)
 
 method runOnSurfaceCreated*(this: GLHolder, renderer: JObject) {.base.} =

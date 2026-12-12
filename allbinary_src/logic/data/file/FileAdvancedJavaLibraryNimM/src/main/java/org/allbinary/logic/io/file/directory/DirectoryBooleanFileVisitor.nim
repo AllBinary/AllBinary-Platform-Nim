@@ -39,7 +39,7 @@ proc initDirectoryBooleanFileVisitor*(this: DirectoryBooleanFileVisitor) =
         discard
 
 proc newDirectoryBooleanFileVisitor*(): DirectoryBooleanFileVisitor =
-    result = DirectoryBooleanFileVisitor()
+    result = jnewNamed(DirectoryBooleanFileVisitor(), "org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor")
     initDirectoryBooleanFileVisitor(result)
 
 method visit*(this: DirectoryBooleanFileVisitor, anyType: JObject): JObject {.discardable.} =

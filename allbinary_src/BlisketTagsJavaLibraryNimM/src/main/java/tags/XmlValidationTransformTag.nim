@@ -56,7 +56,7 @@ proc initXmlValidationTransformTag*(this: XmlValidationTransformTag) =
         discard
 
 proc newXmlValidationTransformTag*(): XmlValidationTransformTag =
-    result = XmlValidationTransformTag()
+    result = jnewNamed(XmlValidationTransformTag(), "tags.XmlValidationTransformTag")
     initXmlValidationTransformTag(result)
 
 method isValid*(this: XmlValidationTransformTag): bool {.discardable.} =
@@ -75,10 +75,10 @@ method doStartTag*(this: XmlValidationTransformTag): int32 {.discardable.} =
         try:
             this.setHelper()
             if this.isValid():
-                jSuperStatement(procCall TransformTag(this).doStartTag())
+                jSuperStatement(procCall(TransformTag(this).doStartTag()))
                 return this.EVAL_BODY_INCLUDE
             else:
-                jSuperStatement(procCall TransformTag(this).doStartTag())
+                jSuperStatement(procCall(TransformTag(this).doStartTag()))
                 return this.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

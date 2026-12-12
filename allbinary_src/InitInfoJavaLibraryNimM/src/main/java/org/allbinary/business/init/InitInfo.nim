@@ -104,7 +104,7 @@ proc initInitInfo*(this: InitInfo) =
         discard
 
 proc newInitInfo*(): InitInfo =
-    result = InitInfo()
+    result = jnewNamed(InitInfo(), "org.allbinary.business.init.InitInfo")
     initInitInfo(result)
 
 method set*(this: InitInfo) {.base.} =
@@ -129,9 +129,9 @@ method set*(this: InitInfo) {.base.} =
 
 method set*(this: InitInfo, hashMap: HashMap) {.base.} =
         try:
-            this.testing = jstr(hashMap.get(this.TESTING))
-            this.mainPath = newAbPath(jstr(hashMap.get(this.MAINPATH)), StringUtil.getInstance().EMPTY_STRING)
-            this.testHtmlPath = newAbPath(jstr(hashMap.get(this.TESTHTMLPATH)), StringUtil.getInstance().EMPTY_STRING)
+            this.testing = jCastString(hashMap.get(this.TESTING))
+            this.mainPath = newAbPath(jCastString(hashMap.get(this.MAINPATH)), StringUtil.getInstance().EMPTY_STRING)
+            this.testHtmlPath = newAbPath(jCastString(hashMap.get(this.TESTHTMLPATH)), StringUtil.getInstance().EMPTY_STRING)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRELOADERERROR):

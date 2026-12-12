@@ -183,7 +183,7 @@ proc initKeyboardActionScriptInputJPanel*(this: KeyboardActionScriptInputJPanel,
         this.set()
 
 proc newKeyboardActionScriptInputJPanel*(keyActionScriptInputInterface: KeyboardActionScriptInputInterface): KeyboardActionScriptInputJPanel =
-    result = KeyboardActionScriptInputJPanel()
+    result = jnewNamed(KeyboardActionScriptInputJPanel(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputJPanel")
     initKeyboardActionScriptInputJPanel(result, keyActionScriptInputInterface)
 
 method set*(this: KeyboardActionScriptInputJPanel) =
@@ -196,13 +196,13 @@ method set*(this: KeyboardActionScriptInputJPanel) =
 
 method updateInputType*(this: KeyboardActionScriptInputJPanel) =
         var comboBoxModel: ComboBoxModel = this.inputAutomationTypeJComboBox.getModel()
-        var selectedItem: string = jstr(comboBoxModel.getSelectedItem())
+        var selectedItem: string = jCastString(comboBoxModel.getSelectedItem())
         if (not StringValidationUtil.getInstance().isEmpty(selectedItem)):
             this.keyActionScriptInputInterface.setInputRobotInterface(InputRobotFactory.getInstance().get(selectedItem))
 
 method getSelectedKey*(this: KeyboardActionScriptInputJPanel): int32 {.discardable.} =
         var comboBoxModel: ComboBoxModel = this.keyNameJComboBox.getModel()
-        var selectedItem: string = jstr(comboBoxModel.getSelectedItem())
+        var selectedItem: string = jCastString(comboBoxModel.getSelectedItem())
         if (not StringValidationUtil.getInstance().isEmpty(selectedItem)):
             return jUnboxInteger(KeySingletonFactory.getHashtable().get(selectedItem))
         return nil

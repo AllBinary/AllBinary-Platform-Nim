@@ -50,7 +50,7 @@ proc initLocationPaintable*(this: LocationPaintable) =
     discard
 
 proc newLocationPaintable*(): LocationPaintable =
-    result = LocationPaintable()
+    result = jnewNamed(LocationPaintable(), "org.allbinary.graphics.paint.LocationPaintable")
     initLocationPaintable(result)
 
 proc getInstance*(t: typedesc[LocationPaintable]): LocationPaintable {.discardable.} =

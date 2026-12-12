@@ -37,7 +37,7 @@ proc initRectangleLayerBounds*(this: RectangleLayerBounds, rectangle: Rectangle)
         initLayerBounds(this, rectangle)
 
 proc newRectangleLayerBounds*(rectangle: Rectangle): RectangleLayerBounds =
-    result = RectangleLayerBounds()
+    result = jnewNamed(RectangleLayerBounds(), "org.allbinary.bounds.RectangleLayerBounds")
     initRectangleLayerBounds(result, rectangle)
 
 method visit*(this: RectangleLayerBounds, boundsVisitorInterface: BoundsVisitorInterface) =

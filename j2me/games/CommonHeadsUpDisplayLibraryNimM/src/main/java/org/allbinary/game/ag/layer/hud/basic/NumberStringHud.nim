@@ -86,13 +86,13 @@ proc initNumberStringHud*(this: NumberStringHud, prependString: string, max: int
             raise newJException("RuntimeException", BasicHudFactory.getInstance().DIRECTION_EXCEPTION)
 
 proc newNumberStringHud*(prependString: string, max: int32, location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): NumberStringHud =
-    result = NumberStringHud()
+    result = jnewNamed(NumberStringHud(), "org.allbinary.game.ag.layer.hud.basic.NumberStringHud")
     initNumberStringHud(result, prependString, max, location, direction, bufferZone, basicColor)
 
 method updateMeasurement*(this: NumberStringHud, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.offset = font.stringWidth(this.prependString) +% MyFontProcessor.defaultCharWidth(font)
-        jSuperStatement(procCall BasicHud(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(BasicHud(this).updateMeasurement(graphics)))
 
 method get*(this: NumberStringHud): int32 {.base, discardable.} =
         return this.value
@@ -111,7 +111,7 @@ method reduce*(this: NumberStringHud, value: int32) {.base.} =
         this.set(this.value -% value)
 
 method paint*(this: NumberStringHud, graphics: Graphics) =
-        jSuperStatement(procCall BasicHud(this).paintDX(graphics, this.PREPEND_STRING, 0, this.PREPEND_STRING.length, this.valueString, 0, this.valueTotalDigits, this.offset))
+        jSuperStatement(procCall(BasicHud(this).paintDX(graphics, this.PREPEND_STRING, 0, this.PREPEND_STRING.length, this.valueString, 0, this.valueTotalDigits, this.offset)))
 
 method paintXY*(this: NumberStringHud, graphics: Graphics, x: int32, y: int32) {.base.} =
         this.myFontProcessor.process(graphics)

@@ -104,7 +104,7 @@ proc initImageActionScriptOutputJPanel*(this: ImageActionScriptOutputJPanel, cap
         this.set()
 
 proc newImageActionScriptOutputJPanel*(capturedImageActionScriptOutputInterface: ImageActionScriptOutputInterface): ImageActionScriptOutputJPanel =
-    result = ImageActionScriptOutputJPanel()
+    result = jnewNamed(ImageActionScriptOutputJPanel(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel")
     initImageActionScriptOutputJPanel(result, capturedImageActionScriptOutputInterface)
 
 method set*(this: ImageActionScriptOutputJPanel) =

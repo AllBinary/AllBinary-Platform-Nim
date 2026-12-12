@@ -41,7 +41,7 @@ proc initPaymentTag*(this: PaymentTag) =
         discard
 
 proc newPaymentTag*(): PaymentTag =
-    result = PaymentTag()
+    result = jnewNamed(PaymentTag(), "tags.generic.payment.PaymentTag")
     initPaymentTag(result)
 
 method doStartTag*(this: PaymentTag): int32 {.discardable.} =
@@ -59,7 +59,7 @@ method doStartTag*(this: PaymentTag): int32 {.discardable.} =
                     return this.EVAL_BODY_INCLUDE
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

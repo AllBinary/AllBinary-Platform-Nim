@@ -96,7 +96,7 @@ proc initSpecialItemsRequestHelper*(this: SpecialItemsRequestHelper, hashMap: Ha
         this.getFormData()
 
 proc newSpecialItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): SpecialItemsRequestHelper =
-    result = SpecialItemsRequestHelper()
+    result = jnewNamed(SpecialItemsRequestHelper(), "admin.taghelpers.SpecialItemsRequestHelper")
     initSpecialItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: SpecialItemsRequestHelper) {.base.} =

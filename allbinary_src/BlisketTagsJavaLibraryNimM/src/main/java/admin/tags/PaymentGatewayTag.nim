@@ -59,7 +59,7 @@ proc initPaymentGatewayTag*(this: PaymentGatewayTag) =
         this.setTagRequestHelperFactory(newPaymentGatewayHelperFactory())
 
 proc newPaymentGatewayTag*(): PaymentGatewayTag =
-    result = PaymentGatewayTag()
+    result = jnewNamed(PaymentGatewayTag(), "admin.tags.PaymentGatewayTag")
     initPaymentGatewayTag(result)
 
 method process*(this: PaymentGatewayTag): string {.discardable.} =
@@ -67,7 +67,7 @@ method process*(this: PaymentGatewayTag): string {.discardable.} =
             var anyType: JObject = newPaymentGatewayHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod(this.commonStrings.PROCESS, nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -93,7 +93,7 @@ method doStartTag*(this: PaymentGatewayTag): int32 {.discardable.} =
                     else:
                         return this.EVAL_BODY_INCLUDE
                 else:
-                    return procCall TableTag(this).doStartTag()
+                    return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let e = jToException(jcaught)

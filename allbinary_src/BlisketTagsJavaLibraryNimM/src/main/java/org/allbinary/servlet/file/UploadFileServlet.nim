@@ -91,7 +91,7 @@ proc initUploadFileServlet*(this: UploadFileServlet) =
     this.initFieldsUploadFileServlet()
 
 proc newUploadFileServlet*(): UploadFileServlet =
-    result = UploadFileServlet()
+    result = jnewNamed(UploadFileServlet(), "org.allbinary.servlet.file.UploadFileServlet")
     initUploadFileServlet(result)
 
 method processRequest*(this: UploadFileServlet, request: HttpServletRequest, response: HttpServletResponse) =
@@ -100,7 +100,7 @@ method processRequest*(this: UploadFileServlet, request: HttpServletRequest, res
         try:
             BlisketServletUtil.getInstance().init(request)
             this.requestHashMap = newMultipartRequestParams(request).toHashMap()
-            var filePath: string = jstr(this.requestHashMap.get(FileUploadData.getInstance().UPLOAD_TO_FILE_PATH))
+            var filePath: string = jCastString(this.requestHashMap.get(FileUploadData.getInstance().UPLOAD_TO_FILE_PATH))
             if (jIsNil(filePath)):
                 isError = true
                 response.sendError(HttpServletResponse.SC_NOT_FOUND)

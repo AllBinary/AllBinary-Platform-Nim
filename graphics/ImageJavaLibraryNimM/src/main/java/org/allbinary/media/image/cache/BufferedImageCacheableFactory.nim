@@ -40,7 +40,7 @@ proc initBufferedImageCacheableFactory*(this: BufferedImageCacheableFactory) =
         discard
 
 proc newBufferedImageCacheableFactory*(): BufferedImageCacheableFactory =
-    result = BufferedImageCacheableFactory()
+    result = jnewNamed(BufferedImageCacheableFactory(), "org.allbinary.media.image.cache.BufferedImageCacheableFactory")
     initBufferedImageCacheableFactory(result)
 
 method getInstance*(this: BufferedImageCacheableFactory, key: JObject): CacheableInterface {.discardable.} =

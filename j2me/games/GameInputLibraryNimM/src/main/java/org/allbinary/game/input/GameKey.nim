@@ -52,11 +52,11 @@ proc initGameKey*(this: GameKey, key: int32, name: string) =
         initInput(this, key, name)
 
 proc newGameKey*(key: int32, name: string): GameKey =
-    result = GameKey()
+    result = jnewNamed(GameKey(), "org.allbinary.game.input.GameKey")
     initGameKey(result, key, name)
 
 method toString*(this: GameKey): string {.discardable.} =
-        return newStringMaker().append("GameKey ").append(procCall Input(this).toString()).toString()
+        return newStringMaker().append("GameKey ").append(procCall(Input(this).toString())).toString()
 
 when defined(jStaticCheck):
     proc jStaticCheckGameKey() {.used.} =

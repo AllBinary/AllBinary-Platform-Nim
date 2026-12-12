@@ -64,7 +64,7 @@ proc initImageArrayAnimationFactory*(this: ImageArrayAnimationFactory, imageArra
         this.dy = dy
 
 proc newImageArrayAnimationFactory*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageArrayAnimationFactory =
-    result = ImageArrayAnimationFactory()
+    result = jnewNamed(ImageArrayAnimationFactory(), "org.allbinary.animation.image.ImageArrayAnimationFactory")
     initImageArrayAnimationFactory(result, imageArray, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: ImageArrayAnimationFactory, instanceId: int32): Animation {.discardable.} =

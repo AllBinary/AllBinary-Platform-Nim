@@ -31,6 +31,6 @@ proc initNullControl*(this: NullControl) =
     discard
 
 proc newNullControl*(): NullControl =
-    result = NullControl()
+    result = jnewNamed(NullControl(), "org.allbinary.media.audio.NullControl")
     initNullControl(result)
 

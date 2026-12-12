@@ -78,7 +78,7 @@ proc initSystemHardwareFactory*(this: SystemHardwareFactory) =
         discard
 
 proc newSystemHardwareFactory*(): SystemHardwareFactory =
-    result = SystemHardwareFactory()
+    result = jnewNamed(SystemHardwareFactory(), "org.allbinary.logic.system.hardware.SystemHardwareFactory")
     initSystemHardwareFactory(result)
 
 method getInstance*(this: SystemHardwareFactory, operatingSystemInterface: GenericOperatingSystem): HardwareInterface {.base, discardable.} =

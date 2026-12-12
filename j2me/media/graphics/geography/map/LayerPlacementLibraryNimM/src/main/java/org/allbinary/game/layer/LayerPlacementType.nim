@@ -39,7 +39,7 @@ proc initLayerPlacementType*(this: LayerPlacementType, `type`: int32) =
         this.`type` = `type`
 
 proc newLayerPlacementType*(`type`: int32): LayerPlacementType =
-    result = LayerPlacementType()
+    result = jnewNamed(LayerPlacementType(), "org.allbinary.game.layer.LayerPlacementType")
     initLayerPlacementType(result, `type`)
 
 method getType*(this: LayerPlacementType): int32 {.base, discardable.} =

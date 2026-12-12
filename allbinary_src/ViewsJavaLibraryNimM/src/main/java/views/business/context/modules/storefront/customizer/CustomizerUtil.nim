@@ -93,7 +93,7 @@ proc initCustomizerUtil*(this: CustomizerUtil) =
         discard
 
 proc newCustomizerUtil*(): CustomizerUtil =
-    result = CustomizerUtil()
+    result = jnewNamed(CustomizerUtil(), "views.business.context.modules.storefront.customizer.CustomizerUtil")
     initCustomizerUtil(result)
 
 method getTransformInfoInterfaceToCustomize*(this: CustomizerUtil, customizerTransformInfoInterface: TransformInfoInterface, transformInfoInterface: TransformInfoInterface): TransformInfoInterface {.base, discardable.} =

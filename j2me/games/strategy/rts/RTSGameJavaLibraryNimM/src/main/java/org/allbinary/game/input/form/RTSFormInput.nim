@@ -120,7 +120,7 @@ proc initRTSFormInput*(this: RTSFormInput, groupInterfaceArray: JArray[Group]) =
             this.hashtable.put(this.groupCommonFactory.ID, groupInterfaceArray)
 
 proc newRTSFormInput*(groupInterfaceArray: JArray[Group]): RTSFormInput =
-    result = RTSFormInput()
+    result = jnewNamed(RTSFormInput(), "org.allbinary.game.input.form.RTSFormInput")
     initRTSFormInput(result, groupInterfaceArray)
 
 method setAllBinaryGameLayerManager*(this: RTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) {.base.} =

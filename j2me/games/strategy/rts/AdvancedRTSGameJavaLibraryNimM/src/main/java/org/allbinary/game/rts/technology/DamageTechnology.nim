@@ -55,7 +55,7 @@ proc initDamageTechnology*(this: DamageTechnology, maxLevel: int32) =
         this.maxLevel = maxLevel
 
 proc newDamageTechnology*(maxLevel: int32): DamageTechnology =
-    result = DamageTechnology()
+    result = jnewNamed(DamageTechnology(), "org.allbinary.game.rts.technology.DamageTechnology")
     initDamageTechnology(result, maxLevel)
 
 method isCompleted*(this: DamageTechnology): bool {.discardable.} =

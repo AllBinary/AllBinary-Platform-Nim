@@ -68,7 +68,7 @@ proc initMyCommandsFactory*(this: MyCommandsFactory) =
         discard
 
 proc newMyCommandsFactory*(): MyCommandsFactory =
-    result = MyCommandsFactory()
+    result = jnewNamed(MyCommandsFactory(), "org.allbinary.graphics.displayable.command.MyCommandsFactory")
     initMyCommandsFactory(result)
 
 when defined(jStaticCheck):

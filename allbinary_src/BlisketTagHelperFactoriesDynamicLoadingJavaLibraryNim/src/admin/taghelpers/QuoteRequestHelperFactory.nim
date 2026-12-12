@@ -70,7 +70,7 @@ proc initQuoteRequestHelperFactory*(this: QuoteRequestHelperFactory) =
         discard
 
 proc newQuoteRequestHelperFactory*(): QuoteRequestHelperFactory =
-    result = QuoteRequestHelperFactory()
+    result = jnewNamed(QuoteRequestHelperFactory(), "admin.taghelpers.QuoteRequestHelperFactory")
     initQuoteRequestHelperFactory(result)
 
 method getInstance*(this: QuoteRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

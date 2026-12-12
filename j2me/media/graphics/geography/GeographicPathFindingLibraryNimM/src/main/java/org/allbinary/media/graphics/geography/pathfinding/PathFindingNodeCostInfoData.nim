@@ -60,7 +60,7 @@ proc initPathFindingNodeCostInfoData*(this: PathFindingNodeCostInfoData) =
         discard
 
 proc newPathFindingNodeCostInfoData*(): PathFindingNodeCostInfoData =
-    result = PathFindingNodeCostInfoData()
+    result = jnewNamed(PathFindingNodeCostInfoData(), "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData")
     initPathFindingNodeCostInfoData(result)
 
 when defined(jStaticCheck):

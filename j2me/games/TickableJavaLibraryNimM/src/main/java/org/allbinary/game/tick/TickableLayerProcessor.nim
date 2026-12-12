@@ -42,7 +42,7 @@ proc initTickableLayerProcessor*(this: TickableLayerProcessor) =
         initLayerProcessor(this, newTickableLayerManager())
 
 proc newTickableLayerProcessor*(): TickableLayerProcessor =
-    result = TickableLayerProcessor()
+    result = jnewNamed(TickableLayerProcessor(), "org.allbinary.game.tick.TickableLayerProcessor")
     initTickableLayerProcessor(result)
 
 method processAt*(this: TickableLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

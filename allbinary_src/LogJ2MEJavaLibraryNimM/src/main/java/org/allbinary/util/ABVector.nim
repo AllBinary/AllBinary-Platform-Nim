@@ -31,7 +31,7 @@ proc initABVector*(this: ABVector) =
     when declared(initVector): initVector(this)
 
 proc newABVector*(): ABVector =
-    result = ABVector()
+    result = jnewNamed(ABVector(), "org.allbinary.util.ABVector")
     initABVector(result)
 
 when declared(newABVectorHook0):

@@ -84,7 +84,7 @@ proc initAbFileUploadFactory*(this: AbFileUploadFactory) =
         discard
 
 proc newAbFileUploadFactory*(): AbFileUploadFactory =
-    result = AbFileUploadFactory()
+    result = jnewNamed(AbFileUploadFactory(), "org.allbinary.logic.communication.http.file.upload.AbFileUploadFactory")
     initAbFileUploadFactory(result)
 
 method getFileItemStreamList*(this: AbFileUploadFactory, httpServletRequest: HttpServletRequest): List {.base, discardable.} =

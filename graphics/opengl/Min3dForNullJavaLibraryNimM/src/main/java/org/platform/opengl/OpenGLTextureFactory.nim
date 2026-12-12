@@ -52,7 +52,7 @@ proc initOpenGLTextureFactory*(this: OpenGLTextureFactory) =
         discard
 
 proc newOpenGLTextureFactory*(): OpenGLTextureFactory =
-    result = OpenGLTextureFactory()
+    result = jnewNamed(OpenGLTextureFactory(), "org.platform.opengl.OpenGLTextureFactory")
     initOpenGLTextureFactory(result)
 
 method load*(this: OpenGLTextureFactory, gl: GL10, target: int32, level: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, border: int32, flip: bool) =

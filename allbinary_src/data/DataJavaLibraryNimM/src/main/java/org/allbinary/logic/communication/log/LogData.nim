@@ -47,6 +47,6 @@ proc initLogData*(this: LogData) =
     this.initFieldsLogData()
 
 proc newLogData*(): LogData =
-    result = LogData()
+    result = jnewNamed(LogData(), "org.allbinary.logic.communication.log.LogData")
     initLogData(result)
 

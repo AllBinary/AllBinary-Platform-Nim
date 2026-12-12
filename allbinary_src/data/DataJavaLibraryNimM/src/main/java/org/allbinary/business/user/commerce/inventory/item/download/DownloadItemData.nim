@@ -314,6 +314,6 @@ proc initDownloadItemData*(this: DownloadItemData) =
     discard
 
 proc newDownloadItemData*(): DownloadItemData =
-    result = DownloadItemData()
+    result = jnewNamed(DownloadItemData(), "org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData")
     initDownloadItemData(result)
 

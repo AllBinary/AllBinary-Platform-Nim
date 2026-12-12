@@ -38,7 +38,7 @@ proc initPickedUpLayerType*(this: PickedUpLayerType, name: string) =
         this.name = name
 
 proc newPickedUpLayerType*(name: string): PickedUpLayerType =
-    result = PickedUpLayerType()
+    result = jnewNamed(PickedUpLayerType(), "org.allbinary.game.layer.pickup.PickedUpLayerType")
     initPickedUpLayerType(result, name)
 
 method toString*(this: PickedUpLayerType): string {.discardable.} =

@@ -33,7 +33,7 @@ proc initCharacterSet*(this: CharacterSet) =
         discard
 
 proc newCharacterSet*(): CharacterSet =
-    result = CharacterSet()
+    result = jnewNamed(CharacterSet(), "org.allbinary.logic.java.character.CharacterSet")
     initCharacterSet(result)
 
 method toString*(this: CharacterSet): string {.discardable.} =

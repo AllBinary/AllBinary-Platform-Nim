@@ -52,7 +52,7 @@ proc initNullInputMappingEventListener*(this: NullInputMappingEventListener) =
     discard
 
 proc newNullInputMappingEventListener*(): NullInputMappingEventListener =
-    result = NullInputMappingEventListener()
+    result = jnewNamed(NullInputMappingEventListener(), "org.allbinary.game.input.mapping.event.NullInputMappingEventListener")
     initNullInputMappingEventListener(result)
 
 method onInputMappingEvent*(this: NullInputMappingEventListener, inputMappingEvent: InputMappingEvent) =

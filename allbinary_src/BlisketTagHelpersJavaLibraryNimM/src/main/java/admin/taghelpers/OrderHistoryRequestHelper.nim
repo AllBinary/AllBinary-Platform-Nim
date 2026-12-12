@@ -82,7 +82,7 @@ proc initOrderHistoryRequestHelper*(this: OrderHistoryRequestHelper, hashMap: Ha
         this.getFormData()
 
 proc newOrderHistoryRequestHelper*(hashMap: HashMap, pageContext: PageContext): OrderHistoryRequestHelper =
-    result = OrderHistoryRequestHelper()
+    result = jnewNamed(OrderHistoryRequestHelper(), "admin.taghelpers.OrderHistoryRequestHelper")
     initOrderHistoryRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: OrderHistoryRequestHelper) {.base.} =

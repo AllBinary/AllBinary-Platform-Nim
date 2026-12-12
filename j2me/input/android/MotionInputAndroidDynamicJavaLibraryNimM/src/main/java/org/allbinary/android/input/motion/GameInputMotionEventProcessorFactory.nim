@@ -38,7 +38,7 @@ proc initGameInputMotionEventProcessorFactory*(this: GameInputMotionEventProcess
     discard
 
 proc newGameInputMotionEventProcessorFactory*(): GameInputMotionEventProcessorFactory =
-    result = GameInputMotionEventProcessorFactory()
+    result = jnewNamed(GameInputMotionEventProcessorFactory(), "org.allbinary.android.input.motion.GameInputMotionEventProcessorFactory")
     initGameInputMotionEventProcessorFactory(result)
 
 proc getInstance*(t: typedesc[GameInputMotionEventProcessorFactory]): BaseGameInputMotionEventProcessor {.discardable.} =

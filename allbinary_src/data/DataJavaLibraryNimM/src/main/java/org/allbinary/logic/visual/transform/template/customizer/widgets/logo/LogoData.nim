@@ -62,7 +62,7 @@ proc initLogoData*(this: LogoData) =
         discard
 
 proc newLogoData*(): LogoData =
-    result = LogoData()
+    result = jnewNamed(LogoData(), "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData")
     initLogoData(result)
 
 when defined(jStaticCheck):

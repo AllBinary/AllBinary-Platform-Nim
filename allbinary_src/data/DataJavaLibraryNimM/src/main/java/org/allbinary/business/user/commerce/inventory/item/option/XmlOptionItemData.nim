@@ -59,6 +59,6 @@ proc initXmlOptionItemData*(this: XmlOptionItemData) =
     discard
 
 proc newXmlOptionItemData*(): XmlOptionItemData =
-    result = XmlOptionItemData()
+    result = jnewNamed(XmlOptionItemData(), "org.allbinary.business.user.commerce.inventory.item.option.XmlOptionItemData")
     initXmlOptionItemData(result)
 

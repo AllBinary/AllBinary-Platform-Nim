@@ -60,7 +60,7 @@ proc initAdminEmailInfo*(this: AdminEmailInfo, subject: string, textBody: string
         this.init()
 
 proc newAdminEmailInfo*(subject: string, textBody: string): AdminEmailInfo =
-    result = AdminEmailInfo()
+    result = jnewNamed(AdminEmailInfo(), "org.allbinary.logic.communication.smtp.info.AdminEmailInfo")
     initAdminEmailInfo(result, subject, textBody)
 
 method init*(this: AdminEmailInfo) =

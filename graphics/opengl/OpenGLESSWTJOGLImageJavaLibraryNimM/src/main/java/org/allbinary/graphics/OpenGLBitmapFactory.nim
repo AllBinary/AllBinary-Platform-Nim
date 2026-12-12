@@ -55,7 +55,7 @@ proc initOpenGLBitmapFactory*(this: OpenGLBitmapFactory) =
     this.initFieldsOpenGLBitmapFactory()
 
 proc newOpenGLBitmapFactory*(): OpenGLBitmapFactory =
-    result = OpenGLBitmapFactory()
+    result = jnewNamed(OpenGLBitmapFactory(), "org.allbinary.graphics.OpenGLBitmapFactory")
     initOpenGLBitmapFactory(result)
 
 proc getInstance*(t: typedesc[OpenGLBitmapFactory]): OpenGLBitmapFactory {.discardable.} =

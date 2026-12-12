@@ -186,7 +186,7 @@ proc initHumanRTSPlayerGameInput*(this: HumanRTSPlayerGameInput, gameCanvas: All
         BasicMotionGesturesHandler.getInstance().addListenerInterface(this)
 
 proc newHumanRTSPlayerGameInput*(gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: int32, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory: TouchButtonsBuilderFactory): HumanRTSPlayerGameInput =
-    result = HumanRTSPlayerGameInput()
+    result = jnewNamed(HumanRTSPlayerGameInput(), "org.allbinary.game.input.HumanRTSPlayerGameInput")
     initHumanRTSPlayerGameInput(result, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory)
 
 method setAllBinaryGameLayerManager*(this: HumanRTSPlayerGameInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
@@ -305,7 +305,7 @@ method processMotionInput*(this: HumanRTSPlayerGameInput, layerManager: AllBinar
 method setSelectedRtsFormInput*(this: HumanRTSPlayerGameInput, selectedRtsFormInput: RTSFormInput) =
         let logUtil: LogUtil = LogUtil.getInstance()
         this.logUtil.putF(newStringMaker().append(CommonLabels.getInstance().START).append(StringUtil.getInstance().toString(selectedRtsFormInput)).toString(), this, "setSelectedRtsFormInput")
-        jSuperStatement(procCall RTSPlayerGameInput(this).setSelectedRtsFormInput(selectedRtsFormInput))
+        jSuperStatement(procCall(RTSPlayerGameInput(this).setSelectedRtsFormInput(selectedRtsFormInput)))
         this.setSelectedRtsLayer(CollidableDestroyableDamageableLayer.getNullInstance())
 
 method updateFormForLayer*(this: HumanRTSPlayerGameInput, rtsLayer: RTSLayer) {.base.} =
@@ -380,7 +380,7 @@ method updatePaintable*(this: HumanRTSPlayerGameInput) =
             this.getRTSLayerInfoPaintable().updateRTSLayerInfoInit(NullInitUpdatePaintable.getInstance())
 
 method paint*(this: HumanRTSPlayerGameInput, graphics: Graphics) =
-        jSuperStatement(procCall RTSPlayerGameInput(this).paint(graphics))
+        jSuperStatement(procCall(RTSPlayerGameInput(this).paint(graphics)))
         if (not jSame(this.startPoint, PointFactory.getInstance().ZERO_ZERO)) and (not jSame(this.endPoint, PointFactory.getInstance().ZERO_ZERO)):
             graphics.setColor(BasicColorFactory.getInstance().RED.intValue())
             var rectX1: int32 = this.startPoint.getX()

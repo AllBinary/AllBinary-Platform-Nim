@@ -63,7 +63,7 @@ proc initNullCanvas*(this: NullCanvas) =
         discard
 
 proc newNullCanvas*(): NullCanvas =
-    result = NullCanvas()
+    result = jnewNamed(NullCanvas(), "javax.microedition.lcdui.NullCanvas")
     initNullCanvas(result)
 
 method setFullScreenMode*(this: NullCanvas, mode: bool) =

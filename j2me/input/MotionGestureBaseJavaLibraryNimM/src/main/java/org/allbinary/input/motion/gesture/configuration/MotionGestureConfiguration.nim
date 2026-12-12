@@ -82,7 +82,7 @@ proc initMotionGestureConfiguration*(this: MotionGestureConfiguration) =
         discard
 
 proc newMotionGestureConfiguration*(): MotionGestureConfiguration =
-    result = MotionGestureConfiguration()
+    result = jnewNamed(MotionGestureConfiguration(), "org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration")
     initMotionGestureConfiguration(result)
 
 method addMotionGestureAction*(this: MotionGestureConfiguration, list: BasicArrayList, commandAction: CompleteMotionGestureInputEvent) {.base.} =

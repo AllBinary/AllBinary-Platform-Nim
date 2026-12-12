@@ -70,7 +70,7 @@ proc initAllBinaryVisualDebugVibration*(this: AllBinaryVisualDebugVibration) =
     this.initFieldsAllBinaryVisualDebugVibration()
 
 proc newAllBinaryVisualDebugVibration*(): AllBinaryVisualDebugVibration =
-    result = AllBinaryVisualDebugVibration()
+    result = jnewNamed(AllBinaryVisualDebugVibration(), "org.allbinary.media.AllBinaryVisualDebugVibration")
     initAllBinaryVisualDebugVibration(result)
 
 method updateMeasurement*(this: AllBinaryVisualDebugVibration, graphics: Graphics) =

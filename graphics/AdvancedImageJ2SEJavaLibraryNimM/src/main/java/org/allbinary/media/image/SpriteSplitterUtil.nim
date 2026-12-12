@@ -92,7 +92,7 @@ proc initSpriteSplitterUtil*(this: SpriteSplitterUtil) =
     this.initFieldsSpriteSplitterUtil()
 
 proc newSpriteSplitterUtil*(): SpriteSplitterUtil =
-    result = SpriteSplitterUtil()
+    result = jnewNamed(SpriteSplitterUtil(), "org.allbinary.media.image.SpriteSplitterUtil")
     initSpriteSplitterUtil(result)
 
 proc getInstance*(t: typedesc[SpriteSplitterUtil]): SpriteSplitterUtil {.discardable.} =

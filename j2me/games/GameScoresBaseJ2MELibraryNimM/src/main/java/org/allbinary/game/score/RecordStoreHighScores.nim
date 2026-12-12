@@ -136,7 +136,7 @@ proc initRecordStoreHighScores*(this: RecordStoreHighScores, abeClientInformatio
         this.load()
 
 proc newRecordStoreHighScores*(abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, name: string, heading: string, columnTwoHeading: string, recordComparatorInterface: RecordComparator): RecordStoreHighScores =
-    result = RecordStoreHighScores()
+    result = jnewNamed(RecordStoreHighScores(), "org.allbinary.game.score.RecordStoreHighScores")
     initRecordStoreHighScores(result, abeClientInformation, gameInfo, name, heading, columnTwoHeading, recordComparatorInterface)
 
 proc getInstance*(t: typedesc[RecordStoreHighScores], abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, highScoreName: string, heading: string, columnTwoHeading: string, recordComparatorInterface: RecordComparator): HighScores {.discardable.} =
@@ -328,7 +328,7 @@ method isBestScore*(this: RecordStoreHighScores, newHighScore: HighScore): bool 
 
 method toString*(this: RecordStoreHighScores): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall HighScores(this).toString())
+        stringBuffer.append(procCall(HighScores(this).toString()))
         let list: BasicArrayList = this.getList()
         let size: int32 = list.size()
         block:

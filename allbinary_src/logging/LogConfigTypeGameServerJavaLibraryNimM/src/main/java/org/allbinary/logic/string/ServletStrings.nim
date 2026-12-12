@@ -55,7 +55,7 @@ proc initServletStrings*(this: ServletStrings) =
     this.initFieldsServletStrings()
 
 proc newServletStrings*(): ServletStrings =
-    result = ServletStrings()
+    result = jnewNamed(ServletStrings(), "org.allbinary.logic.string.ServletStrings")
     initServletStrings(result)
 
 proc getInstance*(t: typedesc[ServletStrings]): ServletStrings {.discardable.} =

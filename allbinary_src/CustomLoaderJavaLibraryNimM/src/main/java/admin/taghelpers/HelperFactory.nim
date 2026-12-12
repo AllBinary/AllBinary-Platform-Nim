@@ -57,7 +57,7 @@ proc initHelperFactory*(this: HelperFactory) =
         discard
 
 proc newHelperFactory*(): HelperFactory =
-    result = HelperFactory()
+    result = jnewNamed(HelperFactory(), "admin.taghelpers.HelperFactory")
     initHelperFactory(result)
 
 proc getInstance*(t: typedesc[HelperFactory], abeClientInformation: AbeClientInformationInterface, factoryName: string, className: string, hashMap: HashMap, httpServletRequest: HttpServletRequest): JObject {.discardable.} =

@@ -80,7 +80,7 @@ proc initReplace*(this: Replace, key: string, value: string) =
         this.hashMap.put(newJArrayFrom[string]([key]), newJArrayFrom[string]([value]))
 
 proc newReplace*(key: string, value: string): Replace =
-    result = Replace()
+    result = jnewNamed(Replace(), "org.allbinary.logic.string.regex.replace.Replace")
     initReplace(result, key, value)
 
 proc initReplace*(this: Replace, keys: JArray[string], values: JArray[string]) =
@@ -89,7 +89,7 @@ proc initReplace*(this: Replace, keys: JArray[string], values: JArray[string]) =
         this.hashMap.put(keys, values)
 
 proc newReplace*(keys: JArray[string], values: JArray[string]): Replace =
-    result = Replace()
+    result = jnewNamed(Replace(), "org.allbinary.logic.string.regex.replace.Replace")
     initReplace(result, keys, values)
 
 proc initReplace*(this: Replace, hashMap: HashMap) =
@@ -97,7 +97,7 @@ proc initReplace*(this: Replace, hashMap: HashMap) =
         this.hashMap = hashMap
 
 proc newReplace*(hashMap: HashMap): Replace =
-    result = Replace()
+    result = jnewNamed(Replace(), "org.allbinary.logic.string.regex.replace.Replace")
     initReplace(result, hashMap)
 
 method all*(this: Replace, replace: string): string {.base, discardable.} =
@@ -170,8 +170,8 @@ method line*(this: Replace, replace: string): string {.base, discardable.} =
             var index2: int32 = 0
             while index2 < size:
                 defer: index2 = index2 +% 1
-                key = jstr(keyArray[index2])
-                value = jstr(this.hashMap.get(key))
+                key = jCastString(keyArray[index2])
+                value = jCastString(this.hashMap.get(key))
                 var index: int32 = 0
                 while index < jLength(replace):
                     newStringBuffer.delete(0, newStringBuffer.length())

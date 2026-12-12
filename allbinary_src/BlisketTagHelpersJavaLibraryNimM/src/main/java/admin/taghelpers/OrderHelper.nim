@@ -92,20 +92,20 @@ proc initOrderHelper*(this: OrderHelper, propertiesHashMap: HashMap, pageContext
         this.propertiesHashMap = propertiesHashMap
         this.pageContext = pageContext
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
-        var storeName: string = jstr(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
         if (not StringValidationUtil.getInstance().isEmpty(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
         this.weblisketSession = newWeblisketSession(this.propertiesHashMap, this.pageContext)
 
 proc newOrderHelper*(propertiesHashMap: HashMap, pageContext: PageContext): OrderHelper =
-    result = OrderHelper()
+    result = jnewNamed(OrderHelper(), "admin.taghelpers.OrderHelper")
     initOrderHelper(result, propertiesHashMap, pageContext)
 
 method setPaymentGateway*(this: OrderHelper): bool {.base, discardable.} =
         try:
             var paymentGatewayBoolean: bool = false
             var orderInterface: OrderInterface = this.weblisketSession.getOrder()
-            var requestPaymentGateway: string = jstr(this.request.getParameter(PaymentGatewayData.NAME.toString()))
+            var requestPaymentGateway: string = jCastString(this.request.getParameter(PaymentGatewayData.NAME.toString()))
             if (not StringValidationUtil.getInstance().isEmpty(requestPaymentGateway)):
                 this.weblisketSession.setPaymentMethod(requestPaymentGateway)
                 orderInterface.setPaymentMethod(requestPaymentGateway)

@@ -45,7 +45,7 @@ proc initColorChangeEvent*(this: ColorChangeEvent, anyType: JObject) =
         this.initFieldsColorChangeEvent()
 
 proc newColorChangeEvent*(anyType: JObject): ColorChangeEvent =
-    result = ColorChangeEvent()
+    result = jnewNamed(ColorChangeEvent(), "org.allbinary.graphics.color.ColorChangeEvent")
     initColorChangeEvent(result, anyType)
 
 method setBasicColorP*(this: ColorChangeEvent, basicColor: BasicColor) {.base.} =

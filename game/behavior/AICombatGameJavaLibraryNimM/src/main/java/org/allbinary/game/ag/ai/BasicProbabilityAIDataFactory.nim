@@ -42,7 +42,7 @@ proc initBasicProbabilityAIDataFactory*(this: BasicProbabilityAIDataFactory) =
     discard
 
 proc newBasicProbabilityAIDataFactory*(): BasicProbabilityAIDataFactory =
-    result = BasicProbabilityAIDataFactory()
+    result = jnewNamed(BasicProbabilityAIDataFactory(), "org.allbinary.game.ag.ai.BasicProbabilityAIDataFactory")
     initBasicProbabilityAIDataFactory(result)
 
 method getInstance*(this: BasicProbabilityAIDataFactory): ABHashtable {.base, discardable.} =

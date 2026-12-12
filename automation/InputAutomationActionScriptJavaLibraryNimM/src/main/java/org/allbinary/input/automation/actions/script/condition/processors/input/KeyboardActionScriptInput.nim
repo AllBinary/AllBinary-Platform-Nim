@@ -175,7 +175,7 @@ proc initKeyboardActionScriptInput*(this: KeyboardActionScriptInput, node: Node)
         this.keyboardActionScriptInputJPanel = newKeyboardActionScriptInputJPanel(this)
 
 proc newKeyboardActionScriptInput*(node: Node): KeyboardActionScriptInput =
-    result = KeyboardActionScriptInput()
+    result = jnewNamed(KeyboardActionScriptInput(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput")
     initKeyboardActionScriptInput(result, node)
 
 proc initKeyboardActionScriptInput*(this: KeyboardActionScriptInput) =
@@ -188,7 +188,7 @@ proc initKeyboardActionScriptInput*(this: KeyboardActionScriptInput) =
         this.keyboardActionScriptInputJPanel = newKeyboardActionScriptInputJPanel(this)
 
 proc newKeyboardActionScriptInput*(): KeyboardActionScriptInput =
-    result = KeyboardActionScriptInput()
+    result = jnewNamed(KeyboardActionScriptInput(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput")
     initKeyboardActionScriptInput(result)
 
 method getDelayBetweenKeys*(this: KeyboardActionScriptInput): int32 {.discardable.} =
@@ -282,7 +282,7 @@ method toHashMap*(this: KeyboardActionScriptInput): HashMap {.discardable.} =
         return hashMap
 
 method toXmlNode*(this: KeyboardActionScriptInput, document: Document): Node {.discardable.} =
-        var node: Node = procCall BasicProfileActionScriptInput(this).toXmlNode(document)
+        var node: Node = procCall(BasicProfileActionScriptInput(this).toXmlNode(document))
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.NAME, this.toHashMap()))
         return node
 
@@ -294,7 +294,7 @@ method log*(this: KeyboardActionScriptInput) =
 
 method toString*(this: KeyboardActionScriptInput): string {.discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall BasicProfileActionScriptInput(this).toString())
+        stringBuffer.append(procCall(BasicProfileActionScriptInput(this).toString()))
         stringBuffer.append(" Text: ")
         stringBuffer.append(this.getText())
         stringBuffer.append(" isPress: ")

@@ -80,7 +80,7 @@ proc initOneRowSpriteIndexedAnimationFactory*(this: OneRowSpriteIndexedAnimation
         this.initFieldsOneRowSpriteIndexedAnimationFactory()
 
 proc newOneRowSpriteIndexedAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): OneRowSpriteIndexedAnimationFactory =
-    result = OneRowSpriteIndexedAnimationFactory()
+    result = jnewNamed(OneRowSpriteIndexedAnimationFactory(), "org.allbinary.animation.image.sprite.OneRowSpriteIndexedAnimationFactory")
     initOneRowSpriteIndexedAnimationFactory(result, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 
 method init*(this: OneRowSpriteIndexedAnimationFactory, dx: int32, dy: int32) {.base.} =

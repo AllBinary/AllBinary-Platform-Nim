@@ -40,18 +40,18 @@ proc initWizardWebStoreAdminUser*(this: WizardWebStoreAdminUser) =
         initUser(this)
 
 proc newWizardWebStoreAdminUser*(): WizardWebStoreAdminUser =
-    result = WizardWebStoreAdminUser()
+    result = jnewNamed(WizardWebStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.web.wizard.WizardWebStoreAdminUser")
     initWizardWebStoreAdminUser(result)
 
 proc initWizardWebStoreAdminUser*(this: WizardWebStoreAdminUser, userHashMap: HashMap) =
         initUser(this, userHashMap)
 
 proc newWizardWebStoreAdminUser*(userHashMap: HashMap): WizardWebStoreAdminUser =
-    result = WizardWebStoreAdminUser()
+    result = jnewNamed(WizardWebStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.web.wizard.WizardWebStoreAdminUser")
     initWizardWebStoreAdminUser(result, userHashMap)
 
 method validateSession*(this: WizardWebStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: WizardWebStoreAdminUser, weblisketSession: WeblisketSessionInterface) =

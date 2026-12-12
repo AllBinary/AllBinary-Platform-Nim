@@ -73,14 +73,14 @@ proc initCustomTextAnimation*(this: CustomTextAnimation, text: string, fontSize:
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, fontSize)
 
 proc newCustomTextAnimation*(text: string, fontSize: int32, animationBehavior: AnimationBehavior): CustomTextAnimation =
-    result = CustomTextAnimation()
+    result = jnewNamed(CustomTextAnimation(), "org.allbinary.animation.text.CustomTextAnimation")
     initCustomTextAnimation(result, text, fontSize, animationBehavior)
 
 method paintXY*(this: CustomTextAnimation, graphics: Graphics, x: int32, y: int32) =
         this.myFontProcessor.process(graphics)
         let existingFont: Font = graphics.getFont()
         this.fontDebugFactory.setFont(this.font, graphics)
-        jSuperStatement(procCall TextAnimation(this).paintXYNoUpdate(graphics, x, y))
+        jSuperStatement(procCall(TextAnimation(this).paintXYNoUpdate(graphics, x, y)))
         this.fontDebugFactory.setFont(existingFont, graphics)
 
 method setScale*(this: CustomTextAnimation, scaleX: float32, scaleY: float32) =
@@ -90,13 +90,13 @@ method setScale*(this: CustomTextAnimation, scaleX: float32, scaleY: float32) =
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, jToInt32(float64((float32(float32(this.fontSize)) * scaleX))))
 
 method setTextWithOnMeasure*(this: CustomTextAnimation, text: string, textChangeListener: TextChangeListener) =
-        jSuperStatement(procCall TextAnimation(this).setTextWithOnMeasure(text, textChangeListener))
+        jSuperStatement(procCall(TextAnimation(this).setTextWithOnMeasure(text, textChangeListener)))
 
 method setText*(this: CustomTextAnimation, text: string) =
         if this.lastText != text:
             this.hasChanged = true
             this.lastText = text
-            jSuperStatement(procCall TextAnimation(this).setText(text))
+            jSuperStatement(procCall(TextAnimation(this).setText(text)))
 
 method getText*(this: CustomTextAnimation): string {.discardable.} =
         return this.lastText

@@ -77,7 +77,7 @@ proc initBasicArrayList*(this: BasicArrayList, objectArray: JArray[JObject]) =
         this.objectArray = objectArray
 
 proc newBasicArrayList*(objectArray: JArray[JObject]): BasicArrayList =
-    result = BasicArrayList()
+    result = jnewNamed(BasicArrayList(), "org.allbinary.util.BasicArrayList")
     initBasicArrayList(result, objectArray)
 
 method addAt*(this: BasicArrayList, index: int32, element: JObject) {.base.} =

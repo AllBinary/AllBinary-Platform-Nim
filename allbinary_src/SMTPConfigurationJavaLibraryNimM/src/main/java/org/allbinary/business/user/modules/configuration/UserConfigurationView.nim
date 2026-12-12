@@ -80,7 +80,7 @@ proc initUserConfigurationView*(this: UserConfigurationView, node: Node) =
         this.userConfigurationInterface.setTimeLastModified(timeLastModifiedView.getTimeLastModified())
 
 proc newUserConfigurationView*(node: Node): UserConfigurationView =
-    result = UserConfigurationView()
+    result = jnewNamed(UserConfigurationView(), "org.allbinary.business.user.modules.configuration.UserConfigurationView")
     initUserConfigurationView(result, node)
 
 proc initUserConfigurationView*(this: UserConfigurationView, userConfigurationInterface: UserConfigurationInterface) =
@@ -88,7 +88,7 @@ proc initUserConfigurationView*(this: UserConfigurationView, userConfigurationIn
         this.userConfigurationInterface = userConfigurationInterface
 
 proc newUserConfigurationView*(userConfigurationInterface: UserConfigurationInterface): UserConfigurationView =
-    result = UserConfigurationView()
+    result = jnewNamed(UserConfigurationView(), "org.allbinary.business.user.modules.configuration.UserConfigurationView")
     initUserConfigurationView(result, userConfigurationInterface)
 
 method getUserConfigurationInterface*(this: UserConfigurationView): UserConfigurationInterface {.base, discardable.} =

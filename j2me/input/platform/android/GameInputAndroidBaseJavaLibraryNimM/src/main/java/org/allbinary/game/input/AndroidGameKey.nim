@@ -26,11 +26,11 @@ proc initAndroidGameKey*(this: AndroidGameKey, keyCode: int32, name: string) =
         inputFactory.inputIntegerArray[this.getId()] = this
 
 proc newAndroidGameKey*(keyCode: int32, name: string): AndroidGameKey =
-    result = AndroidGameKey()
+    result = jnewNamed(AndroidGameKey(), "org.allbinary.game.input.AndroidGameKey")
     initAndroidGameKey(result, keyCode, name)
 
 method toString*(this: AndroidGameKey): string {.discardable.} =
-        return jstr("AndroidGameKey: ") & jstr(procCall Input(this).toString())
+        return jstr("AndroidGameKey: ") & jstr(procCall(Input(this).toString()))
 
 proc getString*(t: typedesc[AndroidGameKey], keyCode: int32): string {.discardable.} =
         var input: Input = InputFactory.getInstance().getInstanceById(keyCode)

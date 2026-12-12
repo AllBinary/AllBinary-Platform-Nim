@@ -43,7 +43,7 @@ proc initLeftToRightImageAnimationFactory*(this: LeftToRightImageAnimationFactor
         initBaseImageAnimationFactory(this, image, sequenceArray, image.getWidth(), image.getHeight(), dx, dy, animationBehaviorFactory)
 
 proc newLeftToRightImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): LeftToRightImageAnimationFactory =
-    result = LeftToRightImageAnimationFactory()
+    result = jnewNamed(LeftToRightImageAnimationFactory(), "org.allbinary.animation.image.LeftToRightImageAnimationFactory")
     initLeftToRightImageAnimationFactory(result, image, sequenceArray, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: LeftToRightImageAnimationFactory, instanceId: int32): Animation {.discardable.} =

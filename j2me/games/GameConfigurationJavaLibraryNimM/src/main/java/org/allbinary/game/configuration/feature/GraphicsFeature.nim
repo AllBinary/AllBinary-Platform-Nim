@@ -32,7 +32,7 @@ proc initGraphicsFeature*(this: GraphicsFeature, name: string) =
         initFeature(this, name)
 
 proc newGraphicsFeature*(name: string): GraphicsFeature =
-    result = GraphicsFeature()
+    result = jnewNamed(GraphicsFeature(), "org.allbinary.game.configuration.feature.GraphicsFeature")
     initGraphicsFeature(result, name)
 
 when declared(newGraphicsFeatureHook1):

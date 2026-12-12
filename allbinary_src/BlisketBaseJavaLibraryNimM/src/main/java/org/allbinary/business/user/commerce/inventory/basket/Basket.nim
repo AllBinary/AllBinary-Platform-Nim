@@ -70,12 +70,12 @@ proc initBasket*(this: Basket) =
         discard
 
 proc newBasket*(): Basket =
-    result = Basket()
+    result = jnewNamed(Basket(), "org.allbinary.business.user.commerce.inventory.basket.Basket")
     initBasket(result)
 
 method addItem*(this: Basket, id: string, num: string) =
         if this.items.containsKey(id):
-            var oldNumStr: string = jNewString(jstr(this.items.get(id)))
+            var oldNumStr: string = jNewString(jCastString(this.items.get(id)))
             var oldNumInt: int32 = jUnboxInteger(jValueOfInt(oldNumStr))
             var numInt: int32 = jUnboxInteger(jValueOfInt(num))
             var newNumInt: int32 = oldNumInt.intValue() + numInt.intValue()
@@ -107,7 +107,7 @@ method getTotalWeight*(this: Basket): string {.discardable.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    product = jNewString(jstr(itemArray[index]))
+                    product = jNewString(jCastString(itemArray[index]))
                     weightFloat = newInventoryEntity().getWeight(product)
                     weightFloat = this.getNumberOf(product).floatValue() * weightFloat.floatValue()
                     totalWeight.add(weightFloat.toString())
@@ -124,7 +124,7 @@ method getItems*(this: Basket): HashMap {.discardable.} =
         return this.items
 
 method getNumberOf*(this: Basket, product: string): int32 {.discardable.} =
-        var numStr: string = jstr(this.items.get(product))
+        var numStr: string = jCastString(this.items.get(product))
         return jValueOfInt(numStr)
 
 method getSubTotal*(this: Basket): Money {.discardable.} =
@@ -140,7 +140,7 @@ method getSubTotal*(this: Basket): Money {.discardable.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var product: string = jNewString(jstr(itemArray[index]))
+                    var product: string = jNewString(jCastString(itemArray[index]))
                     var itemInterface: ItemInterface = inventoryEntity.getItem(product)
                     var productTotal: Money = itemInterface.getPrice()
                     productTotal.multiply(this.getNumberOf(product).intValue())

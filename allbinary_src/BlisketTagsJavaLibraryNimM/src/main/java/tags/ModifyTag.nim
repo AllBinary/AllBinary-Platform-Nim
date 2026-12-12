@@ -63,14 +63,14 @@ proc initModifyTag*(this: ModifyTag, tagHelperFactoryInterface: TagHelperFactory
             this.logUtilOfModifyTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newModifyTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): ModifyTag =
-    result = ModifyTag()
+    result = jnewNamed(ModifyTag(), "tags.ModifyTag")
     initModifyTag(result, tagHelperFactoryInterface)
 
 method insert*(this: ModifyTag): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.getHelper())
             var `method`: Method = helperClass.getMethod("insert", nil)
-            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            var jresult: string = jCastString(`method`.invoke(this.getHelper(), nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -83,7 +83,7 @@ method delete*(this: ModifyTag): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.getHelper())
             var `method`: Method = helperClass.getMethod(this.commonStrings.delete, nil)
-            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            var jresult: string = jCastString(`method`.invoke(this.getHelper(), nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -96,7 +96,7 @@ method update*(this: ModifyTag): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.getHelper())
             var `method`: Method = helperClass.getMethod("update", nil)
-            var jresult: string = jstr(`method`.invoke(this.getHelper(), nil))
+            var jresult: string = jCastString(`method`.invoke(this.getHelper(), nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)

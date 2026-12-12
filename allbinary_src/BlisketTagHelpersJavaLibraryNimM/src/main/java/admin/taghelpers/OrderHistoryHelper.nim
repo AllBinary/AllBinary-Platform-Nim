@@ -60,7 +60,7 @@ proc initOrderHistoryHelper*(this: OrderHistoryHelper, hashMap: HashMap, pageCon
         this.portion = newPortion(hashMap)
 
 proc newOrderHistoryHelper*(hashMap: HashMap, pageContext: PageContext): OrderHistoryHelper =
-    result = OrderHistoryHelper()
+    result = jnewNamed(OrderHistoryHelper(), "admin.taghelpers.OrderHistoryHelper")
     initOrderHistoryHelper(result, hashMap, pageContext)
 
 method drop*(this: OrderHistoryHelper): string {.discardable.} =

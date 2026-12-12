@@ -58,7 +58,7 @@ proc initShowVirtualKeyboardRunnable*(this: ShowVirtualKeyboardRunnable, activit
         this.activity = activity
 
 proc newShowVirtualKeyboardRunnable*(activity: Activity): ShowVirtualKeyboardRunnable =
-    result = ShowVirtualKeyboardRunnable()
+    result = jnewNamed(ShowVirtualKeyboardRunnable(), "org.allbinary.android.input.api3.ShowVirtualKeyboardRunnable")
     initShowVirtualKeyboardRunnable(result, activity)
 
 method run*(this: ShowVirtualKeyboardRunnable) =

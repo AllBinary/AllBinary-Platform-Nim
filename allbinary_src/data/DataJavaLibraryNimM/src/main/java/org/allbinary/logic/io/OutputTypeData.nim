@@ -53,7 +53,7 @@ proc initOutputTypeData*(this: OutputTypeData) =
         discard
 
 proc newOutputTypeData*(): OutputTypeData =
-    result = OutputTypeData()
+    result = jnewNamed(OutputTypeData(), "org.allbinary.logic.io.OutputTypeData")
     initOutputTypeData(result)
 
 proc getInstance*(t: typedesc[OutputTypeData]): OutputTypeData {.discardable.} =

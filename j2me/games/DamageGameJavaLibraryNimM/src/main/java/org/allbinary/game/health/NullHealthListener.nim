@@ -47,7 +47,7 @@ proc initNullHealthListener*(this: NullHealthListener) =
     discard
 
 proc newNullHealthListener*(): NullHealthListener =
-    result = NullHealthListener()
+    result = jnewNamed(NullHealthListener(), "org.allbinary.game.health.NullHealthListener")
     initNullHealthListener(result)
 
 method onHealthChange*(this: NullHealthListener) =

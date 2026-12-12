@@ -67,7 +67,7 @@ proc initCategoryView*(this: CategoryView, categoryInterface: CategoryInterface)
         this.categoryInterface = categoryInterface
 
 proc newCategoryView*(categoryInterface: CategoryInterface): CategoryView =
-    result = CategoryView()
+    result = jnewNamed(CategoryView(), "org.allbinary.business.category.CategoryView")
     initCategoryView(result, categoryInterface)
 
 method getCategoryInterface*(this: CategoryView): CategoryInterface {.base, discardable.} =

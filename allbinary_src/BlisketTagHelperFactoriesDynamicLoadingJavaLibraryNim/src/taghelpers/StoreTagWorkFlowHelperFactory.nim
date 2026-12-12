@@ -70,7 +70,7 @@ proc initStoreTagWorkFlowHelperFactory*(this: StoreTagWorkFlowHelperFactory) =
         discard
 
 proc newStoreTagWorkFlowHelperFactory*(): StoreTagWorkFlowHelperFactory =
-    result = StoreTagWorkFlowHelperFactory()
+    result = jnewNamed(StoreTagWorkFlowHelperFactory(), "taghelpers.StoreTagWorkFlowHelperFactory")
     initStoreTagWorkFlowHelperFactory(result)
 
 method getInstance*(this: StoreTagWorkFlowHelperFactory, propertiesHashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -61,7 +61,7 @@ proc initTopBarView*(this: TopBarView, transformInfoInterface: TransformInfoInte
         this.initFieldsTopBarView()
 
 proc newTopBarView*(transformInfoInterface: TransformInfoInterface): TopBarView =
-    result = TopBarView()
+    result = jnewNamed(TopBarView(), "views.business.context.modules.storefront.customizer.hedges.header.TopBarView")
     initTopBarView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: TopBarView) {.base.} =
@@ -79,7 +79,7 @@ method toXmlNode*(this: TopBarView, document: Document): Node {.base, discardabl
 method view*(this: TopBarView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

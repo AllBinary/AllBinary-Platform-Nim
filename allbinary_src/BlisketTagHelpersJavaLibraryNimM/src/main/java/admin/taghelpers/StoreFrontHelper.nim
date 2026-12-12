@@ -59,7 +59,7 @@ proc initFieldsStoreFrontHelper(this: StoreFrontHelper) =
 proc initStoreFrontHelper*(this: StoreFrontHelper, hashMap: HashMap, pageContext: PageContext) =
         initTagHelper(this)
         this.initFieldsStoreFrontHelper()
-        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
             this.currentLocation = newReplace(CommonSeps.getInstance().SPACE, "%20").all(jstr(this.storeFrontInterface.getCurrentHostName()) & jstr(this.storeFrontInterface.getCurrentHostNamePath()))
@@ -72,7 +72,7 @@ proc initStoreFrontHelper*(this: StoreFrontHelper, hashMap: HashMap, pageContext
             this.currentHomeLocation = stringUtil.EMPTY_STRING
 
 proc newStoreFrontHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontHelper =
-    result = StoreFrontHelper()
+    result = jnewNamed(StoreFrontHelper(), "admin.taghelpers.StoreFrontHelper")
     initStoreFrontHelper(result, hashMap, pageContext)
 
 method getCurrentLocation*(this: StoreFrontHelper): string {.base, discardable.} =

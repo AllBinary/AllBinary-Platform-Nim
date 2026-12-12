@@ -43,7 +43,7 @@ proc initVerticalFormProcessor*(this: VerticalFormProcessor, scrollCurrentSelect
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm
 
 proc newVerticalFormProcessor*(scrollCurrentSelectionForm: ScrollCurrentSelectionForm): VerticalFormProcessor =
-    result = VerticalFormProcessor()
+    result = jnewNamed(VerticalFormProcessor(), "org.allbinary.graphics.form.VerticalFormProcessor")
     initVerticalFormProcessor(result, scrollCurrentSelectionForm)
 
 method process*(this: VerticalFormProcessor) =

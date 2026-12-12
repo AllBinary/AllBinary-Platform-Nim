@@ -48,7 +48,7 @@ proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: stri
         this.treeNode = treeNode
 
 proc newMyGraphicItemEventSource*(command: string, treeNode: MutableTreeNode): MyGraphicItemEventSource =
-    result = MyGraphicItemEventSource()
+    result = jnewNamed(MyGraphicItemEventSource(), "org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource")
     initMyGraphicItemEventSource(result, command, treeNode)
 
 proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: string, angle: float64, treeNode: MutableTreeNode) =
@@ -58,7 +58,7 @@ proc initMyGraphicItemEventSource*(this: MyGraphicItemEventSource, command: stri
         this.setAngle(angle)
 
 proc newMyGraphicItemEventSource*(command: string, angle: float64, treeNode: MutableTreeNode): MyGraphicItemEventSource =
-    result = MyGraphicItemEventSource()
+    result = jnewNamed(MyGraphicItemEventSource(), "org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEventSource")
     initMyGraphicItemEventSource(result, command, angle, treeNode)
 
 method getCommand*(this: MyGraphicItemEventSource): string {.base, discardable.} =

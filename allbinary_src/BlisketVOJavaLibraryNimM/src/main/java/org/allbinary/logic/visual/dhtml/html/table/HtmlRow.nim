@@ -65,7 +65,7 @@ proc initHtmlRow*(this: HtmlRow, before: string, after: string) =
         this.htmlCellsVector = newBasicArrayListD()
 
 proc newHtmlRow*(before: string, after: string): HtmlRow =
-    result = HtmlRow()
+    result = jnewNamed(HtmlRow(), "org.allbinary.logic.visual.dhtml.html.table.HtmlRow")
     initHtmlRow(result, before, after)
 
 method addCell*(this: HtmlRow, htmlCell: HtmlCell) {.base.} =
@@ -88,8 +88,8 @@ method toString*(this: HtmlRow): string {.discardable.} =
             var i: int32 = 0
             while i < attributeSize:
                 defer: i = i +% 1
-                var key: string = jstr(attributeKeys[i])
-                var value: string = jstr(this.otherAttributes.get(key))
+                var key: string = jCastString(attributeKeys[i])
+                var value: string = jCastString(this.otherAttributes.get(key))
                 if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
                     jresult = jresult & jstr(key)
                     jresult = jresult & jstr("=\"")

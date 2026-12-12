@@ -65,7 +65,7 @@ proc initAbKeys*(this: AbKeys) =
         discard
 
 proc newAbKeys*(): AbKeys =
-    result = AbKeys()
+    result = jnewNamed(AbKeys(), "org.allbinary.logic.system.security.AbKeys")
     initAbKeys(result)
 
 method getKey*(this: AbKeys, abeClientInformation: AbeClientInformationInterface, keyName: string): string {.base, discardable.} =

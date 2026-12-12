@@ -49,14 +49,14 @@ proc initInventoryDbInitInfo*(this: InventoryDbInitInfo) =
         initDbInitInfo(this, InventoryDbInitInfo.INITFILE, true)
 
 proc newInventoryDbInitInfo*(): InventoryDbInitInfo =
-    result = InventoryDbInitInfo()
+    result = jnewNamed(InventoryDbInitInfo(), "org.allbinary.business.init.db.InventoryDbInitInfo")
     initInventoryDbInitInfo(result)
 
 proc initInventoryDbInitInfo*(this: InventoryDbInitInfo, read: bool) =
         initDbInitInfo(this, InventoryDbInitInfo.INITFILE, read)
 
 proc newInventoryDbInitInfo*(read: bool): InventoryDbInitInfo =
-    result = InventoryDbInitInfo()
+    result = jnewNamed(InventoryDbInitInfo(), "org.allbinary.business.init.db.InventoryDbInitInfo")
     initInventoryDbInitInfo(result, read)
 
 when declared(newInventoryDbInitInfoHook0):

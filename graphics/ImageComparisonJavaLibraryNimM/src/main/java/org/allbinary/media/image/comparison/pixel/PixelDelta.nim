@@ -62,7 +62,7 @@ proc initPixelDelta*(this: PixelDelta, point: GPoint, colorDelta: ColorDelta) =
         this.key = PixelDelta.getKey(this.getPoint(), this.getColorDelta())
 
 proc newPixelDelta*(point: GPoint, colorDelta: ColorDelta): PixelDelta =
-    result = PixelDelta()
+    result = jnewNamed(PixelDelta(), "org.allbinary.media.image.comparison.pixel.PixelDelta")
     initPixelDelta(result, point, colorDelta)
 
 method getKey*(this: PixelDelta): JObject {.discardable.} =

@@ -48,10 +48,10 @@ proc initOrderIdGenerator*(this: OrderIdGenerator) =
         stringBuffer.append(PATH_GLOBALS.getInstance().INIT_PATH)
         stringBuffer.append(this.IDFILE)
         stringBuffer.append(UniqueIdGenerator.EXT)
-        jSuperStatement(procCall UniqueIdGenerator(this).setFile(stringBuffer.toString(), this.IDFILE))
+        jSuperStatement(procCall(UniqueIdGenerator(this).setFile(stringBuffer.toString(), this.IDFILE)))
 
 proc newOrderIdGenerator*(): OrderIdGenerator =
-    result = OrderIdGenerator()
+    result = jnewNamed(OrderIdGenerator(), "org.allbinary.data.generator.OrderIdGenerator")
     initOrderIdGenerator(result)
 
 when declared(newOrderIdGeneratorHook0):

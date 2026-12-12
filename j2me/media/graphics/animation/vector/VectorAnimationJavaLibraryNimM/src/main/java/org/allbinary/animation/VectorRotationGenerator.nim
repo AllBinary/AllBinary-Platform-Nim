@@ -85,7 +85,7 @@ proc initVectorRotationGenerator*(this: VectorRotationGenerator) =
         discard
 
 proc newVectorRotationGenerator*(): VectorRotationGenerator =
-    result = VectorRotationGenerator()
+    result = jnewNamed(VectorRotationGenerator(), "org.allbinary.animation.VectorRotationGenerator")
     initVectorRotationGenerator(result)
 
 method getInstance*(this: VectorRotationGenerator, vectorRotationInfo: VectorInfo): JArray[JArray[JArray[int32]]] {.base, discardable.} =

@@ -55,11 +55,11 @@ proc initUpgradableWideRTSLayerPaintable*(this: UpgradableWideRTSLayerPaintable,
         this.initFieldsUpgradableWideRTSLayerPaintable()
 
 proc newUpgradableWideRTSLayerPaintable*(upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable): UpgradableWideRTSLayerPaintable =
-    result = UpgradableWideRTSLayerPaintable()
+    result = jnewNamed(UpgradableWideRTSLayerPaintable(), "org.allbinary.game.layer.UpgradableWideRTSLayerPaintable")
     initUpgradableWideRTSLayerPaintable(result, upgradableRTSLayerHudPaintable)
 
 method update*(this: UpgradableWideRTSLayerPaintable, rtsLayer: RTSLayer) =
-        jSuperStatement(procCall RTSLayerCompositePaintable(this).update(rtsLayer))
+        jSuperStatement(procCall(RTSLayerCompositePaintable(this).update(rtsLayer)))
         this.setCost(newStringMaker().append(this.getUpgradeCost()).append(CommonSeps.getInstance().SPACE).append(this.getDownGradeCost()).toString())
 
 method paint*(this: UpgradableWideRTSLayerPaintable, graphics: Graphics) =

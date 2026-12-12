@@ -36,7 +36,7 @@ proc initMusicManagerFactory*(this: MusicManagerFactory) =
     discard
 
 proc newMusicManagerFactory*(): MusicManagerFactory =
-    result = MusicManagerFactory()
+    result = jnewNamed(MusicManagerFactory(), "org.allbinary.media.audio.music.MusicManagerFactory")
     initMusicManagerFactory(result)
 
 proc createMusicManager*(t: typedesc[MusicManagerFactory], soundList: BasicArrayList): MusicManager {.discardable.} =

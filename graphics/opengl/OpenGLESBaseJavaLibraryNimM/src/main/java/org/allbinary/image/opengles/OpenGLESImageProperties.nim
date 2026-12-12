@@ -53,6 +53,6 @@ proc initOpenGLESImageProperties*(this: OpenGLESImageProperties) =
     this.initFieldsOpenGLESImageProperties()
 
 proc newOpenGLESImageProperties*(): OpenGLESImageProperties =
-    result = OpenGLESImageProperties()
+    result = jnewNamed(OpenGLESImageProperties(), "org.allbinary.image.opengles.OpenGLESImageProperties")
     initOpenGLESImageProperties(result)
 

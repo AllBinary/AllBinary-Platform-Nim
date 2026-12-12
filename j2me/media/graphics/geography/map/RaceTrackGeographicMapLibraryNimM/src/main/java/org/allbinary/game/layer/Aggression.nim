@@ -53,7 +53,7 @@ proc initAggression*(this: Aggression, ram: int32, projectile: int32, drops: int
         this.setDrops(drops)
 
 proc newAggression*(ram: int32, projectile: int32, drops: int32): Aggression =
-    result = Aggression()
+    result = jnewNamed(Aggression(), "org.allbinary.game.layer.Aggression")
     initAggression(result, ram, projectile, drops)
 
 method getRam*(this: Aggression): int32 {.base, discardable.} =

@@ -36,7 +36,7 @@ proc initMotionLaptopGameInputMapping*(this: MotionLaptopGameInputMapping) =
     initPCGameInputMapping(this)
 
 proc newMotionLaptopGameInputMapping*(): MotionLaptopGameInputMapping =
-    result = MotionLaptopGameInputMapping()
+    result = jnewNamed(MotionLaptopGameInputMapping(), "org.allbinary.game.input.MotionLaptopGameInputMapping")
     initMotionLaptopGameInputMapping(result)
 
 method getDefault*(this: MotionLaptopGameInputMapping): InputToGameKeyMapping {.discardable.} =

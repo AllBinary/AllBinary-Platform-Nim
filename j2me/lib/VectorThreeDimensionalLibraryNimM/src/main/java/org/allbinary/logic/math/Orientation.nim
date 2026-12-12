@@ -91,7 +91,7 @@ proc initOrientation*(this: Orientation, yaw: int32, pitch: int32, roll: int32) 
         this.roll.setint(roll)
 
 proc newOrientation*(yaw: int32, pitch: int32, roll: int32): Orientation =
-    result = Orientation()
+    result = jnewNamed(Orientation(), "org.allbinary.logic.math.Orientation")
     initOrientation(result, yaw, pitch, roll)
 
 method toString*(this: Orientation): string {.discardable.} =

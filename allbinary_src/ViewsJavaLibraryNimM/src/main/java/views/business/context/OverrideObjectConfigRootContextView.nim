@@ -74,7 +74,7 @@ proc initOverrideObjectConfigRootContextView*(this: OverrideObjectConfigRootCont
             this.logUtilOfOverrideObjectConfigRootContextView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "OverrideObjectRootContextView()")
 
 proc newOverrideObjectConfigRootContextView*(transformInfoInterface: TransformInfoInterface): OverrideObjectConfigRootContextView =
-    result = OverrideObjectConfigRootContextView()
+    result = jnewNamed(OverrideObjectConfigRootContextView(), "views.business.context.OverrideObjectConfigRootContextView")
     initOverrideObjectConfigRootContextView(result, transformInfoInterface)
 
 method view*(this: OverrideObjectConfigRootContextView): string {.discardable.} =

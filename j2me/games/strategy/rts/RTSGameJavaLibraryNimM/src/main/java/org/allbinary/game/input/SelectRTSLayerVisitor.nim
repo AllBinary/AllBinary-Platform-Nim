@@ -34,7 +34,7 @@ proc initSelectRTSLayerVisitor*(this: SelectRTSLayerVisitor) =
         discard
 
 proc newSelectRTSLayerVisitor*(): SelectRTSLayerVisitor =
-    result = SelectRTSLayerVisitor()
+    result = jnewNamed(SelectRTSLayerVisitor(), "org.allbinary.game.input.SelectRTSLayerVisitor")
     initSelectRTSLayerVisitor(result)
 
 when declared(newSelectRTSLayerVisitorHook0):

@@ -95,7 +95,7 @@ proc initUnitItemArrayFactory*(this: UnitItemArrayFactory, resources: JArray[Bas
         this.resources = resources
 
 proc newUnitItemArrayFactory*(resources: JArray[BasicGameResources]): UnitItemArrayFactory =
-    result = UnitItemArrayFactory()
+    result = jnewNamed(UnitItemArrayFactory(), "org.allbinary.game.layer.unit.UnitItemArrayFactory")
     initUnitItemArrayFactory(result, resources)
 
 method createFlagItem*(this: UnitItemArrayFactory, flagResources: FlagGameResources, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface): ABCustomItem {.base, discardable.} =

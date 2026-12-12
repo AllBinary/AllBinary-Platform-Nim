@@ -45,7 +45,7 @@ proc initCreateIconImagesJPanel_Anon_initComponents_1*(this: CreateIconImagesJPa
         this.jouter = jouter
 
 proc newCreateIconImagesJPanel_Anon_initComponents_1*(jouter: CreateIconImagesJPanel): CreateIconImagesJPanel_Anon_initComponents_1 =
-    result = CreateIconImagesJPanel_Anon_initComponents_1()
+    result = jnewNamed(CreateIconImagesJPanel_Anon_initComponents_1(), "org.allbinary.image.gui.CreateIconImagesJPanel_Anon_initComponents_1")
     initCreateIconImagesJPanel_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: CreateIconImagesJPanel_Anon_initComponents_1, evt: ActionEvent) =

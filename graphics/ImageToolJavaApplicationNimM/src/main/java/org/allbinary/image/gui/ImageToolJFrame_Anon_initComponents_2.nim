@@ -45,7 +45,7 @@ proc initImageToolJFrame_Anon_initComponents_2*(this: ImageToolJFrame_Anon_initC
         this.jouter = jouter
 
 proc newImageToolJFrame_Anon_initComponents_2*(jouter: ImageToolJFrame): ImageToolJFrame_Anon_initComponents_2 =
-    result = ImageToolJFrame_Anon_initComponents_2()
+    result = jnewNamed(ImageToolJFrame_Anon_initComponents_2(), "org.allbinary.image.gui.ImageToolJFrame_Anon_initComponents_2")
     initImageToolJFrame_Anon_initComponents_2(result, jouter)
 
 method actionPerformed*(this: ImageToolJFrame_Anon_initComponents_2, evt: ActionEvent) =

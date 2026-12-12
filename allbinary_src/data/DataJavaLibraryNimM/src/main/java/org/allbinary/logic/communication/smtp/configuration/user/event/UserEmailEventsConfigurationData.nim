@@ -46,6 +46,6 @@ proc initUserEmailEventsConfigurationData*(this: UserEmailEventsConfigurationDat
         discard
 
 proc newUserEmailEventsConfigurationData*(): UserEmailEventsConfigurationData =
-    result = UserEmailEventsConfigurationData()
+    result = jnewNamed(UserEmailEventsConfigurationData(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationData")
     initUserEmailEventsConfigurationData(result)
 

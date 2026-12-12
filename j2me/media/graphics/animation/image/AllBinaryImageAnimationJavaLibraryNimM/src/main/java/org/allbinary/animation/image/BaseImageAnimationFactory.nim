@@ -87,7 +87,7 @@ proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: JQ_j
         this.animationFactoryInitializationVisitor.dy = dy
 
 proc newBaseImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory =
-    result = BaseImageAnimationFactory()
+    result = jnewNamed(BaseImageAnimationFactory(), "org.allbinary.animation.image.BaseImageAnimationFactory")
     initBaseImageAnimationFactory(result, image, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: BaseImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
@@ -118,7 +118,7 @@ method toString*(this: BaseImageAnimationFactory): string {.discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
         let commonLabels: CommonLabels = CommonLabels.getInstance()
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall (this).toString())
+        stringBuffer.append(procCall((this).toString()))
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
         stringBuffer.appendint(this.image.getHeight())
         stringBuffer.append(commonSeps.SPACE)

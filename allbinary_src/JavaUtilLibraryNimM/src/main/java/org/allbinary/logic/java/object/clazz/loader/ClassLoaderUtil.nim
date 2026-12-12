@@ -34,7 +34,7 @@ proc initClassLoaderUtil*(this: ClassLoaderUtil) =
         discard
 
 proc newClassLoaderUtil*(): ClassLoaderUtil =
-    result = ClassLoaderUtil()
+    result = jnewNamed(ClassLoaderUtil(), "org.allbinary.logic.java.anyType.clazz.loader.ClassLoaderUtil")
     initClassLoaderUtil(result)
 
 proc getName*(t: typedesc[ClassLoaderUtil], anyType: JObject): string {.discardable.} =

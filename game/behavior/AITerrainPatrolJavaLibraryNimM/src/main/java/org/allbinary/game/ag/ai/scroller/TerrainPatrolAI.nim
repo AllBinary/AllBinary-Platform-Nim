@@ -69,11 +69,11 @@ proc initTerrainPatrolAI*(this: TerrainPatrolAI, hashtable: ABHashtable, ownerLa
         this.terrainEventListener.onTerrainEvent(TerrainEventCircularStaticPool.getInstance().getNext(this.CLIFF))
 
 proc newTerrainPatrolAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): TerrainPatrolAI =
-    result = TerrainPatrolAI()
+    result = jnewNamed(TerrainPatrolAI(), "org.allbinary.game.ag.ai.scroller.TerrainPatrolAI")
     initTerrainPatrolAI(result, hashtable, ownerLayerInterface, gameInput)
 
 method update*(this: TerrainPatrolAI) =
-        jSuperStatement(procCall PacePatrolAI(this).update())
+        jSuperStatement(procCall(PacePatrolAI(this).update()))
         this.changeDirectionIfCliffReached()
 
 method changeDirectionIfCliffReached*(this: TerrainPatrolAI) {.base.} =

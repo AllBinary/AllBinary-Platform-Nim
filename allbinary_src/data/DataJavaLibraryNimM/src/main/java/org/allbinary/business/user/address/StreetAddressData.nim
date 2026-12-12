@@ -241,6 +241,6 @@ proc initStreetAddressData*(this: StreetAddressData) =
         discard
 
 proc newStreetAddressData*(): StreetAddressData =
-    result = StreetAddressData()
+    result = jnewNamed(StreetAddressData(), "org.allbinary.business.user.address.StreetAddressData")
     initStreetAddressData(result)
 

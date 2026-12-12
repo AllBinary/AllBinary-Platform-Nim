@@ -56,7 +56,7 @@ proc initPropertiesTag*(this: PropertiesTag) =
         this.propertiesHashMap = StdUtil.getInstance().createHashMap()
 
 proc newPropertiesTag*(): PropertiesTag =
-    result = PropertiesTag()
+    result = jnewNamed(PropertiesTag(), "tags.PropertiesTag")
     initPropertiesTag(result)
 
 method getPropertiesHashMap*(this: PropertiesTag): HashMap {.discardable.} =

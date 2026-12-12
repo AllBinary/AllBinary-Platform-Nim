@@ -32,7 +32,7 @@ proc initTileMapPlacementVisitor*(this: TileMapPlacementVisitor) =
     discard
 
 proc newTileMapPlacementVisitor*(): TileMapPlacementVisitor =
-    result = TileMapPlacementVisitor()
+    result = jnewNamed(TileMapPlacementVisitor(), "org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
     initTileMapPlacementVisitor(result)
 
 method visit*(this: TileMapPlacementVisitor, lastMap: TiledMap, mapData: JArray[JArray[int32]]) {.base.} =

@@ -38,9 +38,9 @@ proc initIIOImageCacheableFactory*(this: IIOImageCacheableFactory) =
         discard
 
 proc newIIOImageCacheableFactory*(): IIOImageCacheableFactory =
-    result = IIOImageCacheableFactory()
+    result = jnewNamed(IIOImageCacheableFactory(), "org.allbinary.media.image.io.IIOImageCacheableFactory")
     initIIOImageCacheableFactory(result)
 
 method getInstance*(this: IIOImageCacheableFactory, key: JObject): CacheableInterface {.discardable.} =
-        return newIIOImageCacheable(jstr(key))
+        return newIIOImageCacheable(jCastString(key))
 

@@ -46,7 +46,7 @@ proc initAnimationCompositePaintable*(this: AnimationCompositePaintable, animati
         this.animationInterface = animationInterface
 
 proc newAnimationCompositePaintable*(animationInterface: Animation): AnimationCompositePaintable =
-    result = AnimationCompositePaintable()
+    result = jnewNamed(AnimationCompositePaintable(), "org.allbinary.graphics.paint.AnimationCompositePaintable")
     initAnimationCompositePaintable(result, animationInterface)
 
 method paint*(this: AnimationCompositePaintable, graphics: Graphics) =

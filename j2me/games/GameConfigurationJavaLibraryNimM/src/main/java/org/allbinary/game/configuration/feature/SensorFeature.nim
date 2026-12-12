@@ -32,7 +32,7 @@ proc initSensorFeature*(this: SensorFeature, name: string) =
         initFeature(this, name)
 
 proc newSensorFeature*(name: string): SensorFeature =
-    result = SensorFeature()
+    result = jnewNamed(SensorFeature(), "org.allbinary.game.configuration.feature.SensorFeature")
     initSensorFeature(result, name)
 
 when declared(newSensorFeatureHook1):

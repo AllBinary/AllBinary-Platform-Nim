@@ -68,7 +68,7 @@ proc initAdjustedImageArrayRotationAnimation*(this: AdjustedImageArrayRotationAn
         this.init(dx, dy)
 
 proc newAdjustedImageArrayRotationAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, totalAngle: int32, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustedImageArrayRotationAnimation =
-    result = AdjustedImageArrayRotationAnimation()
+    result = jnewNamed(AdjustedImageArrayRotationAnimation(), "org.allbinary.animation.image.AdjustedImageArrayRotationAnimation")
     initAdjustedImageArrayRotationAnimation(result, imageArray, angleInfo, totalAngle, dx, dy, animationBehavior)
 
 method init*(this: AdjustedImageArrayRotationAnimation, dx: int32, dy: int32) {.base.} =
@@ -76,7 +76,7 @@ method init*(this: AdjustedImageArrayRotationAnimation, dx: int32, dy: int32) {.
         this.setDy(dy)
 
 method paintXY*(this: AdjustedImageArrayRotationAnimation, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall ImageArrayRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+        jSuperStatement(procCall(ImageArrayRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy)))
 
 method setDx*(this: AdjustedImageArrayRotationAnimation, dx: int32) =
         this.dx = dx

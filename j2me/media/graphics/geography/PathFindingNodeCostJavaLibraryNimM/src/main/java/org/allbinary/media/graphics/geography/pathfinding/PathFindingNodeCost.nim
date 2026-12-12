@@ -75,7 +75,7 @@ proc initPathFindingNodeCost*(this: PathFindingNodeCost, parent: JObject, geogra
             raise newJException("Exception", "No PathFindingNodeCostInfo")
 
 proc newPathFindingNodeCost*(parent: JObject, geographicMapCellPosition: GeographicMapCellPosition, pathFindingNodeCostInfo: PathFindingNodeCostInfo): PathFindingNodeCost =
-    result = PathFindingNodeCost()
+    result = jnewNamed(PathFindingNodeCost(), "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost")
     initPathFindingNodeCost(result, parent, geographicMapCellPosition, pathFindingNodeCostInfo)
 
 method getPathFindingNodeCostInfo*(this: PathFindingNodeCost): PathFindingNodeCostInfo {.base, discardable.} =

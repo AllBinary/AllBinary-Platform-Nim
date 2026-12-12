@@ -17,7 +17,7 @@ proc initResource*(this: Resource) =
     discard
 
 proc newResource*(): Resource =
-    result = Resource()
+    result = jnewNamed(Resource(), "org.eclipse.swt.graphics.Resource")
     initResource(result)
 
 method dispose*(this: Resource) {.base.} =

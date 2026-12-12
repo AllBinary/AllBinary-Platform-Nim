@@ -66,7 +66,7 @@ proc initDownloadableItemValidation*(this: DownloadableItemValidation, downloada
         this.downloadableItem = downloadableItem
 
 proc newDownloadableItemValidation*(downloadableItem: DownloadableItem): DownloadableItemValidation =
-    result = DownloadableItemValidation()
+    result = jnewNamed(DownloadableItemValidation(), "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation")
     initDownloadableItemValidation(result, downloadableItem)
 
 method isValid*(this: DownloadableItemValidation): bool {.discardable.} =

@@ -63,7 +63,7 @@ proc initOpenGLImageSpecificFactory*(this: OpenGLImageSpecificFactory) =
     this.initFieldsOpenGLImageSpecificFactory()
 
 proc newOpenGLImageSpecificFactory*(): OpenGLImageSpecificFactory =
-    result = OpenGLImageSpecificFactory()
+    result = jnewNamed(OpenGLImageSpecificFactory(), "org.allbinary.image.opengles.OpenGLImageSpecificFactory")
     initOpenGLImageSpecificFactory(result)
 
 proc getInstance*(t: typedesc[OpenGLImageSpecificFactory]): OpenGLImageSpecificFactory {.discardable.} =

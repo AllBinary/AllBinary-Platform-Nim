@@ -50,14 +50,14 @@ proc initStoreWorkFlowWrapper*(this: StoreWorkFlowWrapper, anyType: JObject) =
         this.initFieldsStoreWorkFlowWrapper()
 
 proc newStoreWorkFlowWrapper*(anyType: JObject): StoreWorkFlowWrapper =
-    result = StoreWorkFlowWrapper()
+    result = jnewNamed(StoreWorkFlowWrapper(), "org.allbinary.logic.control.workflow.StoreWorkFlowWrapper")
     initStoreWorkFlowWrapper(result, anyType)
 
 method getStoreName*(this: StoreWorkFlowWrapper): string {.discardable.} =
         try:
             var helperClass: string = jClassName(this.getWorkFlowObject())
             var `method`: Method = helperClass.getMethod("getStoreName", nil)
-            var jresult: string = jstr(`method`.invoke(this.getWorkFlowObject(), nil))
+            var jresult: string = jCastString(`method`.invoke(this.getWorkFlowObject(), nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)

@@ -113,11 +113,11 @@ proc initGameOptionsForm*(this: GameOptionsForm, commandListener: CommandListene
         this.addTextFieldsIfSimulated()
 
 proc newGameOptionsForm*(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): GameOptionsForm =
-    result = GameOptionsForm()
+    result = jnewNamed(GameOptionsForm(), "org.allbinary.game.configuration.GameOptionsForm")
     initGameOptionsForm(result, commandListener, title, backgrounBasicColor, foregroundBasicColor)
 
 method closeClientInformation*(this: GameOptionsForm, abeClientInformation: AbeClientInformationInterface) {.base.} =
-        jSuperStatement(procCall CommandForm(this).close())
+        jSuperStatement(procCall(CommandForm(this).close()))
         this.save(abeClientInformation)
 
 method addTextFieldsIfSimulated*(this: GameOptionsForm) {.base.} =

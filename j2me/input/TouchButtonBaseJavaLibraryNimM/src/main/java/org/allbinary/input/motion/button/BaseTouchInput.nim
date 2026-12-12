@@ -47,7 +47,7 @@ proc initBaseTouchInput*(this: BaseTouchInput) =
         discard
 
 proc newBaseTouchInput*(): BaseTouchInput =
-    result = BaseTouchInput()
+    result = jnewNamed(BaseTouchInput(), "org.allbinary.input.motion.button.BaseTouchInput")
     initBaseTouchInput(result)
 
 method getList*(this: BaseTouchInput): BasicArrayList {.base, discardable.} =

@@ -47,7 +47,7 @@ proc initModifierOpenGLESImageProcessor*(this: ModifierOpenGLESImageProcessor) =
     initOpenGLESImageProcessor(this)
 
 proc newModifierOpenGLESImageProcessor*(): ModifierOpenGLESImageProcessor =
-    result = ModifierOpenGLESImageProcessor()
+    result = jnewNamed(ModifierOpenGLESImageProcessor(), "org.allbinary.image.opengles.ModifierOpenGLESImageProcessor")
     initModifierOpenGLESImageProcessor(result)
 
 proc getInstance*(t: typedesc[ModifierOpenGLESImageProcessor]): ModifierOpenGLESImageProcessor {.discardable.} =

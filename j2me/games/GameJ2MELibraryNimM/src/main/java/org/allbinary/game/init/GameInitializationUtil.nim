@@ -73,7 +73,7 @@ proc initGameInitializationUtil*(this: GameInitializationUtil) =
     this.initFieldsGameInitializationUtil()
 
 proc newGameInitializationUtil*(): GameInitializationUtil =
-    result = GameInitializationUtil()
+    result = jnewNamed(GameInitializationUtil(), "org.allbinary.game.init.GameInitializationUtil")
     initGameInitializationUtil(result)
 
 method initDemo*(this: GameInitializationUtil, abeClientInformation: AbeClientInformationInterface, canvas: MyCanvas, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory) {.base.} =

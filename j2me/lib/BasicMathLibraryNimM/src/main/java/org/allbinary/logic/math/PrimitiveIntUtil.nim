@@ -35,7 +35,7 @@ proc initPrimitiveIntUtil*(this: PrimitiveIntUtil) =
         discard
 
 proc newPrimitiveIntUtil*(): PrimitiveIntUtil =
-    result = PrimitiveIntUtil()
+    result = jnewNamed(PrimitiveIntUtil(), "org.allbinary.logic.math.PrimitiveIntUtil")
     initPrimitiveIntUtil(result)
 
 proc getArrayInstance*(t: typedesc[PrimitiveIntUtil]): JArray[int32] {.discardable.} =

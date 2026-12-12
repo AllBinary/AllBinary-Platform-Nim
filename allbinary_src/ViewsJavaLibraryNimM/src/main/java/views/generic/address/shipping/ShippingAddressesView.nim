@@ -78,7 +78,7 @@ proc initShippingAddressesView*(this: ShippingAddressesView, transformInfoInterf
         this.request = HttpServletRequest(JObject(httpTransformInfoInterface.getPageContext().getRequest()))
 
 proc newShippingAddressesView*(transformInfoInterface: TransformInfoInterface): ShippingAddressesView =
-    result = ShippingAddressesView()
+    result = jnewNamed(ShippingAddressesView(), "views.generic.address.shipping.ShippingAddressesView")
     initShippingAddressesView(result, transformInfoInterface)
 
 method getRequest*(this: ShippingAddressesView): HttpServletRequest {.base, discardable.} =
@@ -108,7 +108,7 @@ method addDomNodeInterfaces*(this: ShippingAddressesView) {.base.} =
 method view*(this: ShippingAddressesView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

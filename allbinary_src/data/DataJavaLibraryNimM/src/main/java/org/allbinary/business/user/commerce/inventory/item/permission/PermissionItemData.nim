@@ -119,6 +119,6 @@ proc initPermissionItemData*(this: PermissionItemData) =
     discard
 
 proc newPermissionItemData*(): PermissionItemData =
-    result = PermissionItemData()
+    result = jnewNamed(PermissionItemData(), "org.allbinary.business.user.commerce.inventory.item.permission.PermissionItemData")
     initPermissionItemData(result)
 

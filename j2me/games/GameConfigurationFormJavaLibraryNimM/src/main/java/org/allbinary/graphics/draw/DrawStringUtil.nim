@@ -65,7 +65,7 @@ proc initDrawStringUtil*(this: DrawStringUtil) =
     this.initFieldsDrawStringUtil()
 
 proc newDrawStringUtil*(): DrawStringUtil =
-    result = DrawStringUtil()
+    result = jnewNamed(DrawStringUtil(), "org.allbinary.graphics.draw.DrawStringUtil")
     initDrawStringUtil(result)
 
 proc getInstance*(t: typedesc[DrawStringUtil]): DrawStringUtil {.discardable.} =

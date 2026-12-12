@@ -45,7 +45,7 @@ proc initGameCanvasNonBotPaintable*(this: GameCanvasNonBotPaintable, gameCanvas:
         this.gameCanvas = gameCanvas
 
 proc newGameCanvasNonBotPaintable*(gameCanvas: AllBinaryGameCanvas): GameCanvasNonBotPaintable =
-    result = GameCanvasNonBotPaintable()
+    result = jnewNamed(GameCanvasNonBotPaintable(), "org.allbinary.game.displayable.canvas.GameCanvasNonBotPaintable")
     initGameCanvasNonBotPaintable(result, gameCanvas)
 
 method paint*(this: GameCanvasNonBotPaintable, graphics: Graphics) =

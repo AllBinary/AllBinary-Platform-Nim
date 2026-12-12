@@ -47,7 +47,7 @@ proc initBasicGenerator*(this: BasicGenerator) =
         discard
 
 proc newBasicGenerator*(): BasicGenerator =
-    result = BasicGenerator()
+    result = jnewNamed(BasicGenerator(), "org.allbinary.logic.visual.transform.info.objectConfig.generator.BasicGenerator")
     initBasicGenerator(result)
 
 method process*(this: BasicGenerator, input: string): string {.discardable.} =

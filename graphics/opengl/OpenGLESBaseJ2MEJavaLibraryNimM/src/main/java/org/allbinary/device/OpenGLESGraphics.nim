@@ -50,7 +50,7 @@ proc initOpenGLESGraphics*(this: OpenGLESGraphics) =
         discard
 
 proc newOpenGLESGraphics*(): OpenGLESGraphics =
-    result = OpenGLESGraphics()
+    result = jnewNamed(OpenGLESGraphics(), "org.allbinary.device.OpenGLESGraphics")
     initOpenGLESGraphics(result)
 
 method updateGL*(this: OpenGLESGraphics, gl: GL) {.base.} =

@@ -52,7 +52,7 @@ proc initTouchScreenTypeFactory*(this: TouchScreenTypeFactory) =
         touchScreenFactory.setTouch(false)
 
 proc newTouchScreenTypeFactory*(): TouchScreenTypeFactory =
-    result = TouchScreenTypeFactory()
+    result = jnewNamed(TouchScreenTypeFactory(), "org.allbinary.input.motion.button.TouchScreenTypeFactory")
     initTouchScreenTypeFactory(result)
 
 when defined(jStaticCheck):

@@ -74,7 +74,7 @@ proc initRTSLayer2SelectedLogHelper*(this: RTSLayer2SelectedLogHelper) =
     this.initFieldsRTSLayer2SelectedLogHelper()
 
 proc newRTSLayer2SelectedLogHelper*(): RTSLayer2SelectedLogHelper =
-    result = RTSLayer2SelectedLogHelper()
+    result = jnewNamed(RTSLayer2SelectedLogHelper(), "org.allbinary.game.layer.RTSLayer2SelectedLogHelper")
     initRTSLayer2SelectedLogHelper(result)
 
 proc getInstance*(t: typedesc[RTSLayer2SelectedLogHelper]): RTSLayer2SelectedLogHelper {.discardable.} =

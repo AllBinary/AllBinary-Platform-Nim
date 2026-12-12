@@ -29,6 +29,6 @@ proc initGameLayerBehavior*(this: GameLayerBehavior) =
     discard
 
 proc newGameLayerBehavior*(): GameLayerBehavior =
-    result = GameLayerBehavior()
+    result = jnewNamed(GameLayerBehavior(), "org.allbinary.game.layer.behavior.GameLayerBehavior")
     initGameLayerBehavior(result)
 

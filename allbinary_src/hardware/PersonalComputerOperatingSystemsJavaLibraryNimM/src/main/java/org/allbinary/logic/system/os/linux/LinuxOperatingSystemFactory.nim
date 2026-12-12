@@ -75,7 +75,7 @@ proc initLinuxOperatingSystemFactory*(this: LinuxOperatingSystemFactory) =
         discard
 
 proc newLinuxOperatingSystemFactory*(): LinuxOperatingSystemFactory =
-    result = LinuxOperatingSystemFactory()
+    result = jnewNamed(LinuxOperatingSystemFactory(), "org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory")
     initLinuxOperatingSystemFactory(result)
 
 method getOperatingSystemInstance*(this: LinuxOperatingSystemFactory): GenericOperatingSystem {.base, discardable.} =

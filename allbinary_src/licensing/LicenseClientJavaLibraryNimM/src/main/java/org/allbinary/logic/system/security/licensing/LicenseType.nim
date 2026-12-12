@@ -39,7 +39,7 @@ proc initLicenseType*(this: LicenseType, name: string) =
         this.setName(name)
 
 proc newLicenseType*(name: string): LicenseType =
-    result = LicenseType()
+    result = jnewNamed(LicenseType(), "org.allbinary.logic.system.security.licensing.LicenseType")
     initLicenseType(result, name)
 
 method setName*(this: LicenseType, name: string) {.base.} =

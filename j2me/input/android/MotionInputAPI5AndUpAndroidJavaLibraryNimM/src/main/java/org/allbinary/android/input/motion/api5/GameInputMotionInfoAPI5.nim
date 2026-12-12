@@ -53,7 +53,7 @@ proc initGameInputMotionInfoAPI5*(this: GameInputMotionInfoAPI5) =
         initGameInputMotionInfo(this, Integer.MAX_VALUE, 10)
 
 proc newGameInputMotionInfoAPI5*(): GameInputMotionInfoAPI5 =
-    result = GameInputMotionInfoAPI5()
+    result = jnewNamed(GameInputMotionInfoAPI5(), "org.allbinary.android.input.motion.api5.GameInputMotionInfoAPI5")
     initGameInputMotionInfoAPI5(result)
 
 when defined(jStaticCheck):

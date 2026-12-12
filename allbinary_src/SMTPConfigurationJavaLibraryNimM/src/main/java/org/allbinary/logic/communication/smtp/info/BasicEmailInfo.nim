@@ -67,7 +67,7 @@ proc initBasicEmailInfo*(this: BasicEmailInfo, subject: string, textBody: string
         this.textBody = textBody
 
 proc newBasicEmailInfo*(subject: string, textBody: string): BasicEmailInfo =
-    result = BasicEmailInfo()
+    result = jnewNamed(BasicEmailInfo(), "org.allbinary.logic.communication.smtp.info.BasicEmailInfo")
     initBasicEmailInfo(result, subject, textBody)
 
 method getSubject*(this: BasicEmailInfo): string {.base, discardable.} =

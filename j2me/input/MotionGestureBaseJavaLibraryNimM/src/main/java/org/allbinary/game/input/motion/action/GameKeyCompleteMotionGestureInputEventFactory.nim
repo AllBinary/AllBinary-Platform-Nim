@@ -67,7 +67,7 @@ proc initGameKeyCompleteMotionGestureInputEventFactory*(this: GameKeyCompleteMot
     this.initFieldsGameKeyCompleteMotionGestureInputEventFactory()
 
 proc newGameKeyCompleteMotionGestureInputEventFactory*(): GameKeyCompleteMotionGestureInputEventFactory =
-    result = GameKeyCompleteMotionGestureInputEventFactory()
+    result = jnewNamed(GameKeyCompleteMotionGestureInputEventFactory(), "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory")
     initGameKeyCompleteMotionGestureInputEventFactory(result)
 
 proc getInstance*(t: typedesc[GameKeyCompleteMotionGestureInputEventFactory]): GameKeyCompleteMotionGestureInputEventFactory {.discardable.} =

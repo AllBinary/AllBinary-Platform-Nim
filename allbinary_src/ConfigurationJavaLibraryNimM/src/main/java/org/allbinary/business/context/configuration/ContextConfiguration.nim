@@ -58,7 +58,7 @@ proc initContextConfiguration*(this: ContextConfiguration) =
         this.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(JObject(newEmailServerConfiguration())))
 
 proc newContextConfiguration*(): ContextConfiguration =
-    result = ContextConfiguration()
+    result = jnewNamed(ContextConfiguration(), "org.allbinary.business.context.configuration.ContextConfiguration")
     initContextConfiguration(result)
 
 proc initContextConfiguration*(this: ContextConfiguration, hashMap: HashMap) =
@@ -67,7 +67,7 @@ proc initContextConfiguration*(this: ContextConfiguration, hashMap: HashMap) =
         this.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(JObject(newEmailServerConfiguration(hashMap))))
 
 proc newContextConfiguration*(hashMap: HashMap): ContextConfiguration =
-    result = ContextConfiguration()
+    result = jnewNamed(ContextConfiguration(), "org.allbinary.business.context.configuration.ContextConfiguration")
     initContextConfiguration(result, hashMap)
 
 method getEmailServerConfigurationInterface*(this: ContextConfiguration): EmailServerConfigurationInterface {.discardable.} =

@@ -67,7 +67,7 @@ proc initAcceptableResponseGenerator*(this: AcceptableResponseGenerator) =
         discard
 
 proc newAcceptableResponseGenerator*(): AcceptableResponseGenerator =
-    result = AcceptableResponseGenerator()
+    result = jnewNamed(AcceptableResponseGenerator(), "org.allbinary.logic.communication.http.AcceptableResponseGenerator")
     initAcceptableResponseGenerator(result)
 
 method get*(this: AcceptableResponseGenerator, httpServletRequest: HttpServletRequest): string {.base, discardable.} =

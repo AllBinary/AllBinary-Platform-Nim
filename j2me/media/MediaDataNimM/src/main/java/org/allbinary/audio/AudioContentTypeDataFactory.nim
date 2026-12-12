@@ -68,7 +68,7 @@ proc initAudioContentTypeDataFactory*(this: AudioContentTypeDataFactory) =
         discard
 
 proc newAudioContentTypeDataFactory*(): AudioContentTypeDataFactory =
-    result = AudioContentTypeDataFactory()
+    result = jnewNamed(AudioContentTypeDataFactory(), "org.allbinary.audio.AudioContentTypeDataFactory")
     initAudioContentTypeDataFactory(result)
 
 when defined(jStaticCheck):

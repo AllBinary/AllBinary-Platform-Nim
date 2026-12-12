@@ -62,7 +62,7 @@ proc initShaderUpdater*(this: ShaderUpdater) =
     this.initFieldsShaderUpdater()
 
 proc newShaderUpdater*(): ShaderUpdater =
-    result = ShaderUpdater()
+    result = jnewNamed(ShaderUpdater(), "org.allbinary.graphics.opengles.shader.ShaderUpdater")
     initShaderUpdater(result)
 
 proc getInstance*(t: typedesc[ShaderUpdater]): ShaderUpdater {.discardable.} =

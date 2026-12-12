@@ -35,7 +35,7 @@ proc initUrlGlobalsInterface*(this: UrlGlobalsInterface) =
     discard
 
 proc newUrlGlobalsInterface*(): UrlGlobalsInterface =
-    result = UrlGlobalsInterface()
+    result = jnewNamed(UrlGlobalsInterface(), "org.allbinary.globals.UrlGlobalsInterface")
     initUrlGlobalsInterface(result)
 
 method getMainPath*(this: UrlGlobalsInterface): string {.base, discardable.} =

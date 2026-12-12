@@ -54,7 +54,7 @@ proc initFakeLayerManager*(this: FakeLayerManager, gameInfo: GameInfo) =
         this.initFieldsFakeLayerManager()
 
 proc newFakeLayerManager*(gameInfo: GameInfo): FakeLayerManager =
-    result = FakeLayerManager()
+    result = jnewNamed(FakeLayerManager(), "org.allbinary.game.layer.FakeLayerManager")
     initFakeLayerManager(result, gameInfo)
 
 method getGeographicMapInterface*(this: FakeLayerManager): JArray[BasicGeographicMap] {.discardable.} =

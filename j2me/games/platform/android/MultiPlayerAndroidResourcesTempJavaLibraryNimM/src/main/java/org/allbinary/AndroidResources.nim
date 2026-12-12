@@ -47,7 +47,7 @@ proc initAndroidResources*(this: AndroidResources) =
     this.initFieldsAndroidResources()
 
 proc newAndroidResources*(): AndroidResources =
-    result = AndroidResources()
+    result = jnewNamed(AndroidResources(), "org.allbinary.AndroidResources")
     initAndroidResources(result)
 
 proc getInstance*(t: typedesc[AndroidResources]): AndroidResources {.discardable.} =

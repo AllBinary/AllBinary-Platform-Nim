@@ -16,6 +16,6 @@ proc initDeprecated*(this: Deprecated) =
     discard
 
 proc newDeprecated*(): Deprecated =
-    result = Deprecated()
+    result = jnewNamed(Deprecated(), "java.lang.Deprecated")
     initDeprecated(result)
 

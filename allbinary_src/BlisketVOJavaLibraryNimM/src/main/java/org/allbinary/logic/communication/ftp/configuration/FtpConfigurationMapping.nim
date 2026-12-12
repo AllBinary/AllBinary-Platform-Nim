@@ -54,7 +54,7 @@ proc initFtpConfigurationMapping*(this: FtpConfigurationMapping, ftpConfiguratio
         this.ftpConfigurationInterface = ftpConfigurationInterface
 
 proc newFtpConfigurationMapping*(ftpConfigurationInterface: FtpConfigurationInterface): FtpConfigurationMapping =
-    result = FtpConfigurationMapping()
+    result = jnewNamed(FtpConfigurationMapping(), "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationMapping")
     initFtpConfigurationMapping(result, ftpConfigurationInterface)
 
 method toHashMap*(this: FtpConfigurationMapping): HashMap {.discardable.} =

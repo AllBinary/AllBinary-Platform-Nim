@@ -47,7 +47,7 @@ proc initSecondaryPlayerQueueFactory*(this: SecondaryPlayerQueueFactory) =
     discard
 
 proc newSecondaryPlayerQueueFactory*(): SecondaryPlayerQueueFactory =
-    result = SecondaryPlayerQueueFactory()
+    result = jnewNamed(SecondaryPlayerQueueFactory(), "org.allbinary.media.audio.SecondaryPlayerQueueFactory")
     initSecondaryPlayerQueueFactory(result)
 
 proc getInstance*(t: typedesc[SecondaryPlayerQueueFactory]): PlayerQueue {.discardable.} =

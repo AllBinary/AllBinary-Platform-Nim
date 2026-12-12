@@ -109,11 +109,11 @@ proc initStaticPagesRequestHelper*(this: StaticPagesRequestHelper, propertiesHas
         initAbContext(this, propertiesHashMap, pageContext)
         this.initFieldsStaticPagesRequestHelper()
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
-        this.xslFile = jstr(propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME))
+        this.xslFile = jCastString(propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME))
         this.getFormData()
 
 proc newStaticPagesRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): StaticPagesRequestHelper =
-    result = StaticPagesRequestHelper()
+    result = jnewNamed(StaticPagesRequestHelper(), "admin.taghelpers.StaticPagesRequestHelper")
     initStaticPagesRequestHelper(result, propertiesHashMap, pageContext)
 
 method getFormData*(this: StaticPagesRequestHelper) {.base.} =

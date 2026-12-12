@@ -84,7 +84,7 @@ proc initLicenseClientAndServerTest*(this: LicenseClientAndServerTest, options: 
                 this.vector.add(lineNumberReader.readLine())
 
 proc newLicenseClientAndServerTest*(options: JArray[string]): LicenseClientAndServerTest =
-    result = LicenseClientAndServerTest()
+    result = jnewNamed(LicenseClientAndServerTest(), "org.allbinary.logic.system.security.licensing.LicenseClientAndServerTest")
     initLicenseClientAndServerTest(result, options)
 
 method test*(this: LicenseClientAndServerTest) {.base.} =
@@ -101,7 +101,7 @@ method test*(this: LicenseClientAndServerTest) {.base.} =
                 while index < size:
                     defer: index = index +% 1
                     stringBuffer.append(TESTING)
-                    var serverName: string = jstr(this.vector.get(index))
+                    var serverName: string = jCastString(this.vector.get(index))
                     try:
                         var licenseInitInfo: LicenseInitInfo = newLicenseInitInfo()
                         licenseInitInfo.addServer(serverName)

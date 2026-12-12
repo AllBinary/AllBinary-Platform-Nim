@@ -52,7 +52,7 @@ proc initCompoundComponentView*(this: CompoundComponentView, transformInfoInterf
         this.initFieldsCompoundComponentView()
 
 proc newCompoundComponentView*(transformInfoInterface: TransformInfoInterface): CompoundComponentView =
-    result = CompoundComponentView()
+    result = jnewNamed(CompoundComponentView(), "views.compound.CompoundComponentView")
     initCompoundComponentView(result, transformInfoInterface)
 
 method view*(this: CompoundComponentView): string {.discardable.} =

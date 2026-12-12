@@ -53,7 +53,7 @@ proc initValidatedViewHelperFactory*(this: ValidatedViewHelperFactory) =
         discard
 
 proc newValidatedViewHelperFactory*(): ValidatedViewHelperFactory =
-    result = ValidatedViewHelperFactory()
+    result = jnewNamed(ValidatedViewHelperFactory(), "taghelpers.ValidatedViewHelperFactory")
     initValidatedViewHelperFactory(result)
 
 method getInstance*(this: ValidatedViewHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

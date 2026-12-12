@@ -48,7 +48,7 @@ proc initNullABRunnable*(this: NullABRunnable) =
     initABRunnable(this)
 
 proc newNullABRunnable*(): NullABRunnable =
-    result = NullABRunnable()
+    result = jnewNamed(NullABRunnable(), "org.allbinary.thread.NullABRunnable")
     initNullABRunnable(result)
 
 proc getInstance*(t: typedesc[NullABRunnable]): NullABRunnable {.discardable.} =

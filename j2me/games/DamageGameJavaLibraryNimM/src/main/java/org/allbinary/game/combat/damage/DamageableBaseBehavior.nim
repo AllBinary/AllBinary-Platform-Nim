@@ -50,7 +50,7 @@ proc initDamageableBaseBehavior*(this: DamageableBaseBehavior) =
     discard
 
 proc newDamageableBaseBehavior*(): DamageableBaseBehavior =
-    result = DamageableBaseBehavior()
+    result = jnewNamed(DamageableBaseBehavior(), "org.allbinary.game.combat.damage.DamageableBaseBehavior")
     initDamageableBaseBehavior(result)
 
 proc getInstance*(t: typedesc[DamageableBaseBehavior]): DamageableBaseBehavior {.discardable.} =

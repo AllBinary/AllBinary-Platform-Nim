@@ -50,7 +50,7 @@ proc initChangedGameFeatureListener*(this: ChangedGameFeatureListener) =
     initBaseChangedGameFeatureListener(this)
 
 proc newChangedGameFeatureListener*(): ChangedGameFeatureListener =
-    result = ChangedGameFeatureListener()
+    result = jnewNamed(ChangedGameFeatureListener(), "org.allbinary.game.configuration.event.ChangedGameFeatureListener")
     initChangedGameFeatureListener(result)
 
 proc getInstance*(t: typedesc[ChangedGameFeatureListener]): ChangedGameFeatureListener {.discardable.} =

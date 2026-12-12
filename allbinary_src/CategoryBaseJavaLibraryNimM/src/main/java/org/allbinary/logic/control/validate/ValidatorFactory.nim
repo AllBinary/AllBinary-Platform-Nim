@@ -31,6 +31,6 @@ proc initValidatorFactory*(this: ValidatorFactory) =
         discard
 
 proc newValidatorFactory*(): ValidatorFactory =
-    result = ValidatorFactory()
+    result = jnewNamed(ValidatorFactory(), "org.allbinary.logic.control.validate.ValidatorFactory")
     initValidatorFactory(result)
 

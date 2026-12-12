@@ -344,6 +344,6 @@ proc initBasicOptionItemData*(this: BasicOptionItemData) =
     discard
 
 proc newBasicOptionItemData*(): BasicOptionItemData =
-    result = BasicOptionItemData()
+    result = jnewNamed(BasicOptionItemData(), "org.allbinary.business.user.commerce.inventory.item.option.BasicOptionItemData")
     initBasicOptionItemData(result)
 

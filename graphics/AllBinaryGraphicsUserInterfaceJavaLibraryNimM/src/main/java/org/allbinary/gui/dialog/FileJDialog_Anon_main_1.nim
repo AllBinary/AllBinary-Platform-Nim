@@ -36,7 +36,7 @@ proc initFileJDialog_Anon_main_1*(this: FileJDialog_Anon_main_1) =
         initARunnable(this)
 
 proc newFileJDialog_Anon_main_1*(): FileJDialog_Anon_main_1 =
-    result = FileJDialog_Anon_main_1()
+    result = jnewNamed(FileJDialog_Anon_main_1(), "org.allbinary.gui.dialog.FileJDialog_Anon_main_1")
     initFileJDialog_Anon_main_1(result)
 
 method run*(this: FileJDialog_Anon_main_1) =

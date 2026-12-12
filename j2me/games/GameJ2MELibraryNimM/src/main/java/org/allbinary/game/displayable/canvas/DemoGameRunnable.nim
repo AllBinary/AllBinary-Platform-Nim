@@ -56,7 +56,7 @@ proc initDemoGameRunnable*(this: DemoGameRunnable, demoCanvas: DemoCanvas) =
         this.demoCanvas = demoCanvas
 
 proc newDemoGameRunnable*(demoCanvas: DemoCanvas): DemoGameRunnable =
-    result = DemoGameRunnable()
+    result = jnewNamed(DemoGameRunnable(), "org.allbinary.game.displayable.canvas.DemoGameRunnable")
     initDemoGameRunnable(result, demoCanvas)
 
 method run*(this: DemoGameRunnable) =

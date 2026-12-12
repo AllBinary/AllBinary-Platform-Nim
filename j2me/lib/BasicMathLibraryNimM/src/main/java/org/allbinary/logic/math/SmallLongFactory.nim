@@ -107,7 +107,7 @@ proc initSmallLongFactory*(this: SmallLongFactory) =
         discard
 
 proc newSmallLongFactory*(): SmallLongFactory =
-    result = SmallLongFactory()
+    result = jnewNamed(SmallLongFactory(), "org.allbinary.logic.math.SmallLongFactory")
     initSmallLongFactory(result)
 
 method getInstanceNoThrow*(this: SmallLongFactory, index: int64): int64 {.base, discardable.} =

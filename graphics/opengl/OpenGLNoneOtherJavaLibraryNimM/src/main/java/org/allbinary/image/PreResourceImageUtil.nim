@@ -54,7 +54,7 @@ proc initPreResourceImageUtil*(this: PreResourceImageUtil) =
     discard
 
 proc newPreResourceImageUtil*(): PreResourceImageUtil =
-    result = PreResourceImageUtil()
+    result = jnewNamed(PreResourceImageUtil(), "org.allbinary.image.PreResourceImageUtil")
     initPreResourceImageUtil(result)
 
 proc getInstance*(t: typedesc[PreResourceImageUtil]): PreResourceImageUtil {.discardable.} =

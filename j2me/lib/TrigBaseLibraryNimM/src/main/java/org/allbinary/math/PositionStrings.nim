@@ -65,7 +65,7 @@ proc initPositionStrings*(this: PositionStrings) =
     this.initFieldsPositionStrings()
 
 proc newPositionStrings*(): PositionStrings =
-    result = PositionStrings()
+    result = jnewNamed(PositionStrings(), "org.allbinary.math.PositionStrings")
     initPositionStrings(result)
 
 proc getInstance*(t: typedesc[PositionStrings]): PositionStrings {.discardable.} =

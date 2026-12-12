@@ -48,7 +48,7 @@ proc initCachePolicy*(this: CachePolicy, name: string, maxTime: int64, maxSize: 
         this.setMaxSize(maxSize)
 
 proc newCachePolicy*(name: string, maxTime: int64, maxSize: int64): CachePolicy =
-    result = CachePolicy()
+    result = jnewNamed(CachePolicy(), "org.allbinary.logic.util.cache.CachePolicy")
     initCachePolicy(result, name, maxTime, maxSize)
 
 method getMaxTime*(this: CachePolicy): int64 {.base, discardable.} =

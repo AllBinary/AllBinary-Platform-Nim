@@ -62,7 +62,7 @@ proc initDisplayChangeEventHandler*(this: DisplayChangeEventHandler) =
         discard
 
 proc newDisplayChangeEventHandler*(): DisplayChangeEventHandler =
-    result = DisplayChangeEventHandler()
+    result = jnewNamed(DisplayChangeEventHandler(), "org.allbinary.graphics.displayable.event.DisplayChangeEventHandler")
     initDisplayChangeEventHandler(result)
 
 method process*(this: DisplayChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

@@ -238,7 +238,7 @@ proc initGameCommandCanvas*(this: GameCommandCanvas, cmdListener: CommandListene
                 raise newJException("RuntimeException", "")
 
 proc newGameCommandCanvas*(cmdListener: CommandListener, name: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): GameCommandCanvas =
-    result = GameCommandCanvas()
+    result = jnewNamed(GameCommandCanvas(), "org.allbinary.game.displayable.canvas.GameCommandCanvas")
     initGameCommandCanvas(result, cmdListener, name, backgroundBasicColor, foregroundBasicColor)
 
 method updateMeasurement*(this: GameCommandCanvas, graphics: Graphics) =

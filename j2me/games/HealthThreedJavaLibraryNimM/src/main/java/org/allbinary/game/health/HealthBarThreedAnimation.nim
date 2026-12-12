@@ -77,7 +77,7 @@ proc initHealthBarThreedAnimation*(this: HealthBarThreedAnimation, layerInterfac
         this.rectangle.setTexturesEnabled(false)
 
 proc newHealthBarThreedAnimation*(layerInterface: AllBinaryLayer, location: int32): HealthBarThreedAnimation =
-    result = HealthBarThreedAnimation()
+    result = jnewNamed(HealthBarThreedAnimation(), "org.allbinary.game.health.HealthBarThreedAnimation")
     initHealthBarThreedAnimation(result, layerInterface, location)
 
 method updateColor*(this: HealthBarThreedAnimation) {.base.} =
@@ -112,7 +112,7 @@ method updateSize*(this: HealthBarThreedAnimation) {.base.} =
                         number3dBufferList.set(jPostIncrement(index), float32(col) * w - width5, float32(row) * h - height5, 0.0'f32)
 
 method onHealthChange*(this: HealthBarThreedAnimation, newX2: int32) =
-        jSuperStatement(procCall HealthBarAnimation(this).onHealthChange(newX2))
+        jSuperStatement(procCall(HealthBarAnimation(this).onHealthChange(newX2)))
         this.updateColor()
         this.updateSize()
 

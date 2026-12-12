@@ -302,7 +302,7 @@ proc initCanvasDom*(this: CanvasDom, canvasNode: Node) =
             raise newJException("Exception", jstr("Frame Element Not Found but Found: ") & jstr(name))
 
 proc newCanvasDom*(canvasNode: Node): CanvasDom =
-    result = CanvasDom()
+    result = jnewNamed(CanvasDom(), "org.allbinary.graphics.j2me.workarea.canvas.CanvasDom")
     initCanvasDom(result, canvasNode)
 
 proc initCanvasDom*(this: CanvasDom, canvasJPanel: CanvasJPanel) =
@@ -314,7 +314,7 @@ proc initCanvasDom*(this: CanvasDom, canvasJPanel: CanvasJPanel) =
         this.angle = canvasJPanel.getAngle()
 
 proc newCanvasDom*(canvasJPanel: CanvasJPanel): CanvasDom =
-    result = CanvasDom()
+    result = jnewNamed(CanvasDom(), "org.allbinary.graphics.j2me.workarea.canvas.CanvasDom")
     initCanvasDom(result, canvasJPanel)
 
 method getAngle*(this: CanvasDom): float64 {.base, discardable.} =

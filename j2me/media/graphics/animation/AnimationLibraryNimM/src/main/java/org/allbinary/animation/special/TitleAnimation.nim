@@ -110,7 +110,7 @@ proc initTitleAnimation*(this: TitleAnimation, animationInterfaceArray: JArray[I
         this.reset()
 
 proc newTitleAnimation*(animationInterfaceArray: JArray[IndexedAnimation], basicColorArray: JArray[BasicColor], dxArray: JArray[int32], dyArray: JArray[int32], y: int32, width: int32, animationBehavior: AnimationBehavior): TitleAnimation =
-    result = TitleAnimation()
+    result = jnewNamed(TitleAnimation(), "org.allbinary.animation.special.TitleAnimation")
     initTitleAnimation(result, animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, animationBehavior)
 
 method nextFrame*(this: TitleAnimation) =

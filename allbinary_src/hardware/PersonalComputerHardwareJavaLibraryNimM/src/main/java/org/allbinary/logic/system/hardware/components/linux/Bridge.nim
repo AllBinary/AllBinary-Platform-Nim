@@ -44,7 +44,7 @@ proc initBridge*(this: Bridge, data: string) =
         this.data = data
 
 proc newBridge*(data: string): Bridge =
-    result = Bridge()
+    result = jnewNamed(Bridge(), "org.allbinary.logic.system.hardware.components.linux.Bridge")
     initBridge(result, data)
 
 method compareTo*(this: Bridge, componentInterface: HardwareComponentInterface): bool {.discardable.} =

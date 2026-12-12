@@ -89,7 +89,7 @@ proc initAbDatabaseManagement*(this: AbDatabaseManagement, databaseConnectionInf
         this.initFieldsAbDatabaseManagement()
 
 proc newAbDatabaseManagement*(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): AbDatabaseManagement =
-    result = AbDatabaseManagement()
+    result = jnewNamed(AbDatabaseManagement(), "org.allbinary.logic.communication.sql.AbDatabaseManagement")
     initAbDatabaseManagement(result, databaseConnectionInfoInterface)
 
 proc initAbDatabaseManagement*(this: AbDatabaseManagement, connectionInfo: DbConnectionInfo) =
@@ -97,7 +97,7 @@ proc initAbDatabaseManagement*(this: AbDatabaseManagement, connectionInfo: DbCon
         this.initFieldsAbDatabaseManagement()
 
 proc newAbDatabaseManagement*(connectionInfo: DbConnectionInfo): AbDatabaseManagement =
-    result = AbDatabaseManagement()
+    result = jnewNamed(AbDatabaseManagement(), "org.allbinary.logic.communication.sql.AbDatabaseManagement")
     initAbDatabaseManagement(result, connectionInfo)
 
 method getHostName*(this: AbDatabaseManagement): string {.base, discardable.} =
@@ -123,7 +123,7 @@ method addDbUser*(this: AbDatabaseManagement, hostName: string, db: string, user
         var sqlStatement: string = stringBuffer.toString()
         this.sqlCommandLog.append(sqlStatement)
         this.sqlCommandLog.append(this.commonSeps.NEW_LINE)
-        jSuperStatement(procCall AbSqlBean(this).executeSQLStatement(sqlStatement))
+        jSuperStatement(procCall(AbSqlBean(this).executeSQLStatement(sqlStatement)))
         return true
 
 method addDbUser*(this: AbDatabaseManagement, db: string, userName: string, password: string): bool {.base, discardable.} =
@@ -143,7 +143,7 @@ method addDb*(this: AbDatabaseManagement, db: string): bool {.base, discardable.
             var sqlStatement: string = jstr(this.sqlStrings.CREATE_DATABASE) & jstr(db)
             this.sqlCommandLog.append(sqlStatement)
             this.sqlCommandLog.append(this.commonSeps.NEW_LINE)
-            jSuperStatement(procCall AbSqlBean(this).executeSQLStatement(sqlStatement))
+            jSuperStatement(procCall(AbSqlBean(this).executeSQLStatement(sqlStatement)))
             return true
         except CatchableError as jcaught:
             let e = jToException(jcaught)

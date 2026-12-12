@@ -52,7 +52,7 @@ proc initDismissTitleProgressBarRunnable*(this: DismissTitleProgressBarRunnable,
         this.initFieldsDismissTitleProgressBarRunnable()
 
 proc newDismissTitleProgressBarRunnable*(midletActivity: Activity, progressCanvas: ProgressCanvas): DismissTitleProgressBarRunnable =
-    result = DismissTitleProgressBarRunnable()
+    result = jnewNamed(DismissTitleProgressBarRunnable(), "org.allbinary.graphics.canvas.transition.progress.DismissTitleProgressBarRunnable")
     initDismissTitleProgressBarRunnable(result, midletActivity, progressCanvas)
 
 method run*(this: DismissTitleProgressBarRunnable) =

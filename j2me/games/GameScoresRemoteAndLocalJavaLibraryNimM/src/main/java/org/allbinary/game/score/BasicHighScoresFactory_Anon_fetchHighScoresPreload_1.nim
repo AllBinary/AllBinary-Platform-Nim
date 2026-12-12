@@ -75,7 +75,7 @@ proc initBasicHighScoresFactory_Anon_fetchHighScoresPreload_1*(this: BasicHighSc
         this.jouter = jouter
 
 proc newBasicHighScoresFactory_Anon_fetchHighScoresPreload_1*(gameInfo: GameInfo, preload: bool, highScoresResultsListener: HighScoresResultsListener, jouter: BasicHighScoresFactory): BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 =
-    result = BasicHighScoresFactory_Anon_fetchHighScoresPreload_1()
+    result = jnewNamed(BasicHighScoresFactory_Anon_fetchHighScoresPreload_1(), "org.allbinary.game.score.BasicHighScoresFactory_Anon_fetchHighScoresPreload_1")
     initBasicHighScoresFactory_Anon_fetchHighScoresPreload_1(result, gameInfo, preload, highScoresResultsListener, jouter)
 
 method run*(this: BasicHighScoresFactory_Anon_fetchHighScoresPreload_1) =

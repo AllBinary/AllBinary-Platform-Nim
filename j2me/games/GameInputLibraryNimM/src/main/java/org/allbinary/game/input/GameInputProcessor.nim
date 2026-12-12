@@ -61,7 +61,7 @@ proc initGameInputProcessor*(this: GameInputProcessor) =
         discard
 
 proc newGameInputProcessor*(): GameInputProcessor =
-    result = GameInputProcessor()
+    result = jnewNamed(GameInputProcessor(), "org.allbinary.game.input.GameInputProcessor")
     initGameInputProcessor(result)
 
 method processEvent*(this: GameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) {.base.} =

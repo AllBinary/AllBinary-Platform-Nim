@@ -70,7 +70,7 @@ proc initMoney*(this: Money, money: Money) =
         this.units = money.getUnits()
 
 proc newMoney*(money: Money): Money =
-    result = Money()
+    result = jnewNamed(Money(), "org.allbinary.business.user.commerce.money.Money")
     initMoney(result, money)
 
 proc initMoney*(this: Money) =
@@ -78,7 +78,7 @@ proc initMoney*(this: Money) =
         this.units = 0
 
 proc newMoney*(): Money =
-    result = Money()
+    result = jnewNamed(Money(), "org.allbinary.business.user.commerce.money.Money")
     initMoney(result)
 
 proc initMoney*(this: Money, usDollarStr: string) =
@@ -87,7 +87,7 @@ proc initMoney*(this: Money, usDollarStr: string) =
             this.units = this.convertUsdToUnits(usDollarStr)
 
 proc newMoney*(usDollarStr: string): Money =
-    result = Money()
+    result = jnewNamed(Money(), "org.allbinary.business.user.commerce.money.Money")
     initMoney(result, usDollarStr)
 
 proc initMoney*(this: Money, units: int64) =
@@ -95,7 +95,7 @@ proc initMoney*(this: Money, units: int64) =
         this.units = units
 
 proc newMoney*(units: int64): Money =
-    result = Money()
+    result = jnewNamed(Money(), "org.allbinary.business.user.commerce.money.Money")
     initMoney(result, units)
 
 method isValid*(this: Money): bool {.base, discardable.} =

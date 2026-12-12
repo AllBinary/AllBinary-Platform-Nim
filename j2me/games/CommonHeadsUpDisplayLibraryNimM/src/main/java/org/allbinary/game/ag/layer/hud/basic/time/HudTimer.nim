@@ -69,7 +69,7 @@ proc initHudTimer*(this: HudTimer, maxTime: int32) =
         this.maxTime = int64(maxTime)
 
 proc newHudTimer*(maxTime: int32): HudTimer =
-    result = HudTimer()
+    result = jnewNamed(HudTimer(), "org.allbinary.game.ag.layer.hud.basic.time.HudTimer")
     initHudTimer(result, maxTime)
 
 method start*(this: HudTimer) {.base.} =

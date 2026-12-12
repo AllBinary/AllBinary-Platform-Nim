@@ -61,7 +61,7 @@ proc initTransformTag*(this: TransformTag) =
             this.logUtilOfTransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newTransformTag*(): TransformTag =
-    result = TransformTag()
+    result = jnewNamed(TransformTag(), "tags.TransformTag")
     initTransformTag(result)
 
 proc initTransformTag*(this: TransformTag, tagHelperFactoryInterface: TagHelperFactoryInterface) =
@@ -71,12 +71,12 @@ proc initTransformTag*(this: TransformTag, tagHelperFactoryInterface: TagHelperF
             this.logUtilOfTransformTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newTransformTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): TransformTag =
-    result = TransformTag()
+    result = jnewNamed(TransformTag(), "tags.TransformTag")
     initTransformTag(result, tagHelperFactoryInterface)
 
 method view*(this: TransformTag): string {.discardable.} =
         try:
-            var jresult: string = jstr(jClassName(this.getHelper()).getMethod("view", nil).invoke(this.getHelper(), nil))
+            var jresult: string = jCastString(jClassName(this.getHelper()).getMethod("view", nil).invoke(this.getHelper(), nil))
             return jresult
         except CatchableError as jcaught:
             let e = jToException(jcaught)

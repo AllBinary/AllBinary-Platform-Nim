@@ -56,7 +56,7 @@ proc initAllBinaryAdjustedJ2SEImageRotationAnimation*(this: AllBinaryAdjustedJ2S
         this.init(dx, dy)
 
 proc newAllBinaryAdjustedJ2SEImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedJ2SEImageRotationAnimation =
-    result = AllBinaryAdjustedJ2SEImageRotationAnimation()
+    result = jnewNamed(AllBinaryAdjustedJ2SEImageRotationAnimation(), "org.allbinary.animation.image.AllBinaryAdjustedJ2SEImageRotationAnimation")
     initAllBinaryAdjustedJ2SEImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)
 
 method init*(this: AllBinaryAdjustedJ2SEImageRotationAnimation, dx: int32, dy: int32) {.base.} =
@@ -76,7 +76,7 @@ method getDy*(this: AllBinaryAdjustedJ2SEImageRotationAnimation): int32 {.discar
         return this.dy
 
 method paintXY*(this: AllBinaryAdjustedJ2SEImageRotationAnimation, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall AllBinaryJ2SEImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+        jSuperStatement(procCall(AllBinaryJ2SEImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy)))
 
 when declared(newAllBinaryAdjustedJ2SEImageRotationAnimationHook7):
     newAllBinaryAdjustedJ2SEImageRotationAnimationHook7 = proc (originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryJ2SEImageRotationAnimation = newAllBinaryAdjustedJ2SEImageRotationAnimation(originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)

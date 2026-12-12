@@ -66,7 +66,7 @@ proc initThemesValidation*(this: ThemesValidation) =
         this.themeVector = newBasicArrayListD()
 
 proc newThemesValidation*(): ThemesValidation =
-    result = ThemesValidation()
+    result = jnewNamed(ThemesValidation(), "org.allbinary.logic.visual.theme.ThemesValidation")
     initThemesValidation(result)
 
 proc initThemesValidation*(this: ThemesValidation, node: Node) =
@@ -75,7 +75,7 @@ proc initThemesValidation*(this: ThemesValidation, node: Node) =
         discard
 
 proc newThemesValidation*(node: Node): ThemesValidation =
-    result = ThemesValidation()
+    result = jnewNamed(ThemesValidation(), "org.allbinary.logic.visual.theme.ThemesValidation")
     initThemesValidation(result, node)
 
 proc initThemesValidation*(this: ThemesValidation, hashMap: HashMap) =
@@ -84,7 +84,7 @@ proc initThemesValidation*(this: ThemesValidation, hashMap: HashMap) =
         discard
 
 proc newThemesValidation*(hashMap: HashMap): ThemesValidation =
-    result = ThemesValidation()
+    result = jnewNamed(ThemesValidation(), "org.allbinary.logic.visual.theme.ThemesValidation")
     initThemesValidation(result, hashMap)
 
 method isValid*(this: ThemesValidation): bool {.discardable.} =

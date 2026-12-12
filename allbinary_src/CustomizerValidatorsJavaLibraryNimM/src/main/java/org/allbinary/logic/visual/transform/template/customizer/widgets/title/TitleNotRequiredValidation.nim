@@ -70,7 +70,7 @@ proc initTitleNotRequiredValidation*(this: TitleNotRequiredValidation) =
         this.initFieldsTitleNotRequiredValidation()
 
 proc newTitleNotRequiredValidation*(): TitleNotRequiredValidation =
-    result = TitleNotRequiredValidation()
+    result = jnewNamed(TitleNotRequiredValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation")
     initTitleNotRequiredValidation(result)
 
 proc initTitleNotRequiredValidation*(this: TitleNotRequiredValidation, node: Node) =
@@ -78,7 +78,7 @@ proc initTitleNotRequiredValidation*(this: TitleNotRequiredValidation, node: Nod
         this.initFieldsTitleNotRequiredValidation()
 
 proc newTitleNotRequiredValidation*(node: Node): TitleNotRequiredValidation =
-    result = TitleNotRequiredValidation()
+    result = jnewNamed(TitleNotRequiredValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation")
     initTitleNotRequiredValidation(result, node)
 
 proc initTitleNotRequiredValidation*(this: TitleNotRequiredValidation, hashMap: HashMap) =
@@ -86,7 +86,7 @@ proc initTitleNotRequiredValidation*(this: TitleNotRequiredValidation, hashMap: 
         this.initFieldsTitleNotRequiredValidation()
 
 proc newTitleNotRequiredValidation*(hashMap: HashMap): TitleNotRequiredValidation =
-    result = TitleNotRequiredValidation()
+    result = jnewNamed(TitleNotRequiredValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleNotRequiredValidation")
     initTitleNotRequiredValidation(result, hashMap)
 
 method isValid*(this: TitleNotRequiredValidation): bool {.base, discardable.} =

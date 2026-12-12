@@ -63,7 +63,7 @@ proc initImageModifierUtil_Anon_handleImage_1*(this: ImageModifierUtil_Anon_hand
         this.jouter = jouter
 
 proc newImageModifierUtil_Anon_handleImage_1*(image: JQ_javax_microedition_lcdui_ImageModule.Image, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image3: Image, jouter: ImageModifierUtil): ImageModifierUtil_Anon_handleImage_1 =
-    result = ImageModifierUtil_Anon_handleImage_1()
+    result = jnewNamed(ImageModifierUtil_Anon_handleImage_1(), "org.allbinary.media.image.ImageModifierUtil_Anon_handleImage_1")
     initImageModifierUtil_Anon_handleImage_1(result, image, imageArray, index, image3, jouter)
 
 method onSuccess*(this: ImageModifierUtil_Anon_handleImage_1, resource: JObject) =

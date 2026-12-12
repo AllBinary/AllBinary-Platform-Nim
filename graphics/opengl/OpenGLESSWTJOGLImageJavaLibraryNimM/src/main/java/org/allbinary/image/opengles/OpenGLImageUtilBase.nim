@@ -41,7 +41,7 @@ proc initOpenGLImageUtilBase*(this: OpenGLImageUtilBase) =
     discard
 
 proc newOpenGLImageUtilBase*(): OpenGLImageUtilBase =
-    result = OpenGLImageUtilBase()
+    result = jnewNamed(OpenGLImageUtilBase(), "org.allbinary.image.opengles.OpenGLImageUtilBase")
     initOpenGLImageUtilBase(result)
 
 method paint*(this: OpenGLImageUtilBase, alphaBitmap: OpenGLBitmap, originalBitmap: OpenGLBitmap, index: int32): OpenGLBitmap {.base, discardable.} =

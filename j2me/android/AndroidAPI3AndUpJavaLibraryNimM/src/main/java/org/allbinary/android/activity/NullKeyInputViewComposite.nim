@@ -54,7 +54,7 @@ proc initNullKeyInputViewComposite*(this: NullKeyInputViewComposite) =
     discard
 
 proc newNullKeyInputViewComposite*(): NullKeyInputViewComposite =
-    result = NullKeyInputViewComposite()
+    result = jnewNamed(NullKeyInputViewComposite(), "org.allbinary.android.activity.NullKeyInputViewComposite")
     initNullKeyInputViewComposite(result)
 
 method setKeyInputView*(this: NullKeyInputViewComposite, keyInputView: View) =

@@ -48,11 +48,11 @@ proc initStoreThemeCategoryPathView*(this: StoreThemeCategoryPathView, categoryI
         initCategoryView(this, StoreThemeCategoryInterface(JObject(categoryInterface)))
 
 proc newStoreThemeCategoryPathView*(categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoryPathView =
-    result = StoreThemeCategoryPathView()
+    result = jnewNamed(StoreThemeCategoryPathView(), "org.allbinary.business.category.store.theme.StoreThemeCategoryPathView")
     initStoreThemeCategoryPathView(result, categoryInterface)
 
 method toXmlNode*(this: StoreThemeCategoryPathView, document: Document): Node {.discardable.} =
-        var node: Node = procCall CategoryView(this).toXmlNode(document)
+        var node: Node = procCall(CategoryView(this).toXmlNode(document))
         var storeThemeCategoryInterface: StoreThemeCategoryInterface = StoreThemeCategoryInterface(JObject(this.getCategoryInterface()))
         var themeArray: JArray[JObject] = storeThemeCategoryInterface.getThemes().toArray()
         var size: int32 = themeArray.length

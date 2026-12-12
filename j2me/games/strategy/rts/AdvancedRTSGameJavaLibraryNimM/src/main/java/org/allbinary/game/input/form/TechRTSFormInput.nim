@@ -91,17 +91,17 @@ proc initTechRTSFormInput*(this: TechRTSFormInput, groupInterface: JArray[Group]
         this.noMoneyGameNotificationEvent = newGameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance().getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
 
 proc newTechRTSFormInput*(groupInterface: JArray[Group]): TechRTSFormInput =
-    result = TechRTSFormInput()
+    result = jnewNamed(TechRTSFormInput(), "org.allbinary.game.input.form.TechRTSFormInput")
     initTechRTSFormInput(result, groupInterface)
 
 method setAllBinaryGameLayerManager*(this: TechRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         this.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
 
 method processGameSpecific*(this: TechRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int32) =
-        jSuperStatement(procCall RTSFormInput(this).process(layerManager))
+        jSuperStatement(procCall(RTSFormInput(this).process(layerManager)))
         let commonStrings: CommonStrings = CommonStrings.getInstance()
         let stringMaker: StringMaker = newStringMaker()
         let technologyRTSInterfaceImageItem: TechnologyRTSInterfaceImageItem = TechnologyRTSInterfaceImageItem(JObject(item))

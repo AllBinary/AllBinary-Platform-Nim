@@ -68,7 +68,7 @@ proc initInventoryColumnUtil*(this: InventoryColumnUtil) =
     this.initFieldsInventoryColumnUtil()
 
 proc newInventoryColumnUtil*(): InventoryColumnUtil =
-    result = InventoryColumnUtil()
+    result = jnewNamed(InventoryColumnUtil(), "views.generic.inventory.InventoryColumnUtil")
     initInventoryColumnUtil(result)
 
 proc getInstance*(t: typedesc[InventoryColumnUtil]): InventoryColumnUtil {.discardable.} =
@@ -84,7 +84,7 @@ method getColumnWhereLike*(this: InventoryColumnUtil, inventoryEntity: Inventory
             while index < size:
                 defer: index = index +% 1
                 var hashMap: HashMap = HashMap(JObject(vectorOfHashMaps.get(index)))
-                var categoryName: string = jstr(hashMap.get(this.basicItemData.CATEGORY))
+                var categoryName: string = jCastString(hashMap.get(this.basicItemData.CATEGORY))
                 if (not StringValidationUtil.getInstance().isEmpty(categoryName)) and jStartsWith(categoryName, category):
                     keywords.add(hashMap.get(column))
         return keywords

@@ -56,7 +56,7 @@ proc initVirtualKeyboard*(this: VirtualKeyboard) =
     discard
 
 proc newVirtualKeyboard*(): VirtualKeyboard =
-    result = VirtualKeyboard()
+    result = jnewNamed(VirtualKeyboard(), "org.allbinary.android.input.VirtualKeyboard")
     initVirtualKeyboard(result)
 
 method onEvent*(this: VirtualKeyboard, eventObject: AllBinaryEventObject) {.base.} =

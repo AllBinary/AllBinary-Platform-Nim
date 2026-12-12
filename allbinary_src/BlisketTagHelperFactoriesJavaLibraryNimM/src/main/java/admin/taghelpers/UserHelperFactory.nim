@@ -53,7 +53,7 @@ proc initUserHelperFactory*(this: UserHelperFactory) =
         discard
 
 proc newUserHelperFactory*(): UserHelperFactory =
-    result = UserHelperFactory()
+    result = jnewNamed(UserHelperFactory(), "admin.taghelpers.UserHelperFactory")
     initUserHelperFactory(result)
 
 method getInstance*(this: UserHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

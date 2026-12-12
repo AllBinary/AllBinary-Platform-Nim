@@ -54,7 +54,7 @@ proc initNullLayer*(this: NullLayer) =
         initLayer(this, 0, 0)
 
 proc newNullLayer*(): NullLayer =
-    result = NullLayer()
+    result = jnewNamed(NullLayer(), "org.allbinary.layer.NullLayer")
     initNullLayer(result)
 
 method paint*(this: NullLayer, graphics: Graphics) =

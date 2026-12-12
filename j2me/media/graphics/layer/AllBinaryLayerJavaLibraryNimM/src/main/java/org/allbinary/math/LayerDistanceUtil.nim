@@ -60,7 +60,7 @@ proc initLayerDistanceUtil*(this: LayerDistanceUtil) =
     this.initFieldsLayerDistanceUtil()
 
 proc newLayerDistanceUtil*(): LayerDistanceUtil =
-    result = LayerDistanceUtil()
+    result = jnewNamed(LayerDistanceUtil(), "org.allbinary.math.LayerDistanceUtil")
     initLayerDistanceUtil(result)
 
 proc getInstance*(t: typedesc[LayerDistanceUtil]): LayerDistanceUtil {.discardable.} =

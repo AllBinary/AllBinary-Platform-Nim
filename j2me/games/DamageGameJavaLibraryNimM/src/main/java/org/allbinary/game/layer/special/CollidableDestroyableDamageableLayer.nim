@@ -201,7 +201,7 @@ proc initCollidableDestroyableDamageableLayer*(this: CollidableDestroyableDamage
         this.pickupBehavior = PickupBehavior.getNullInstance()
 
 proc newCollidableDestroyableDamageableLayer*(groupInterface: JArray[Group], name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase): CollidableDestroyableDamageableLayer =
-    result = CollidableDestroyableDamageableLayer()
+    result = jnewNamed(CollidableDestroyableDamageableLayer(), "org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
     initCollidableDestroyableDamageableLayer(result, groupInterface, name, layerInfo, viewPosition)
 
 method initPosition*(this: CollidableDestroyableDamageableLayer) {.base.} =
@@ -213,7 +213,7 @@ method initPositionXYZ*(this: CollidableDestroyableDamageableLayer, x: int32, y:
         this.initZ = z
 
 method paint*(this: CollidableDestroyableDamageableLayer, graphics: Graphics) =
-        jSuperStatement(procCall CollidableCompositeLayer(this).paint(graphics))
+        jSuperStatement(procCall(CollidableCompositeLayer(this).paint(graphics)))
 
 method damage*(this: CollidableDestroyableDamageableLayer, damage: int32, damageType: int32) =
         raise newJException("Exception", this.commonStrings.NOT_IMPLEMENTED)
@@ -328,7 +328,7 @@ method getPartInterfaceArray*(this: CollidableDestroyableDamageableLayer): JArra
 method toStringAppend*(this: CollidableDestroyableDamageableLayer, stringBuffer: StringMaker) =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
         let positionStrings: PositionStrings = PositionStrings.getInstance()
-        jSuperStatement(procCall CollidableCompositeLayer(this).toStringAppend(stringBuffer))
+        jSuperStatement(procCall(CollidableCompositeLayer(this).toStringAppend(stringBuffer)))
         stringBuffer.append(commonSeps.NEW_LINE)
         let groupInterfaceArray: JArray[Group] = this.getGroupInterface()
         let size: int32 = groupInterfaceArray.length

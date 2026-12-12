@@ -85,7 +85,7 @@ proc initLifePickedUpLayerInterfaceFactory*(this: LifePickedUpLayerInterfaceFact
         this.initFieldsLifePickedUpLayerInterfaceFactory()
 
 proc newLifePickedUpLayerInterfaceFactory*(): LifePickedUpLayerInterfaceFactory =
-    result = LifePickedUpLayerInterfaceFactory()
+    result = jnewNamed(LifePickedUpLayerInterfaceFactory(), "org.allbinary.game.ag.layer.pickup.life.LifePickedUpLayerInterfaceFactory")
     initLifePickedUpLayerInterfaceFactory(result)
 
 method getTotal*(this: LifePickedUpLayerInterfaceFactory): int32 {.base, discardable.} =

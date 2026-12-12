@@ -74,7 +74,7 @@ proc initFileJDialog*(this: FileJDialog) =
         this.getJFileChooser1().setMultiSelectionEnabled(true)
 
 proc newFileJDialog*(): FileJDialog =
-    result = FileJDialog()
+    result = jnewNamed(FileJDialog(), "org.allbinary.gui.dialog.FileJDialog")
     initFileJDialog(result)
 
 proc initFileJDialog*(this: FileJDialog, parent: Frame, modal: bool) =
@@ -84,7 +84,7 @@ proc initFileJDialog*(this: FileJDialog, parent: Frame, modal: bool) =
         this.getJFileChooser1().setMultiSelectionEnabled(true)
 
 proc newFileJDialog*(parent: Frame, modal: bool): FileJDialog =
-    result = FileJDialog()
+    result = jnewNamed(FileJDialog(), "org.allbinary.gui.dialog.FileJDialog")
     initFileJDialog(result, parent, modal)
 
 method addFinishedListener*(this: FileJDialog, finishedListenerInterface: FileJDialogListenerInterface) =

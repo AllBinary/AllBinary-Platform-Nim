@@ -40,7 +40,7 @@ proc initOpenGLESGL11ExtImageFactory*(this: OpenGLESGL11ExtImageFactory) =
     initOpenGLImageFactory(this)
 
 proc newOpenGLESGL11ExtImageFactory*(): OpenGLESGL11ExtImageFactory =
-    result = OpenGLESGL11ExtImageFactory()
+    result = jnewNamed(OpenGLESGL11ExtImageFactory(), "org.allbinary.image.opengles.OpenGLESGL11ExtImageFactory")
     initOpenGLESGL11ExtImageFactory(result)
 
 method getInstance*(this: OpenGLESGL11ExtImageFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =

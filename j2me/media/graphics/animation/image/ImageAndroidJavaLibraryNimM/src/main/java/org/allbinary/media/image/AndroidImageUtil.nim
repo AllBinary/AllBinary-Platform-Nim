@@ -62,7 +62,7 @@ proc initAndroidImageUtil*(this: AndroidImageUtil) =
     discard
 
 proc newAndroidImageUtil*(): AndroidImageUtil =
-    result = AndroidImageUtil()
+    result = jnewNamed(AndroidImageUtil(), "org.allbinary.media.image.AndroidImageUtil")
     initAndroidImageUtil(result)
 
 proc getInstance*(t: typedesc[AndroidImageUtil]): AndroidImageUtil {.discardable.} =

@@ -47,7 +47,7 @@ proc initScreenCaptureNoneFactory*(this: ScreenCaptureNoneFactory) =
     discard
 
 proc newScreenCaptureNoneFactory*(): ScreenCaptureNoneFactory =
-    result = ScreenCaptureNoneFactory()
+    result = jnewNamed(ScreenCaptureNoneFactory(), "org.allbinary.graphics.ScreenCaptureNoneFactory")
     initScreenCaptureNoneFactory(result)
 
 proc getInstance*(t: typedesc[ScreenCaptureNoneFactory]): ScreenCapture {.discardable.} =

@@ -62,7 +62,7 @@ proc initRightTrackballInputToGameKeyEventAction*(this: RightTrackballInputToGam
         initGameKeyCompleteMotionGestureInputEvent(this, "Right Action", TrackballMotionGestureFactory.getInstance().RIGHT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newRightTrackballInputToGameKeyEventAction*(): RightTrackballInputToGameKeyEventAction =
-    result = RightTrackballInputToGameKeyEventAction()
+    result = jnewNamed(RightTrackballInputToGameKeyEventAction(), "org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction")
     initRightTrackballInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

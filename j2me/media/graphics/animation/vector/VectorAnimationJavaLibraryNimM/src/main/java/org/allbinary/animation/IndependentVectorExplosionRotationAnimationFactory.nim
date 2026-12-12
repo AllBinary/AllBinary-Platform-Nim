@@ -68,7 +68,7 @@ proc initIndependentVectorExplosionRotationAnimationFactory*(this: IndependentVe
         this.init()
 
 proc newIndependentVectorExplosionRotationAnimationFactory*(vectorInfo: VectorInfo, basicColor: BasicColor, vectorAnimationFactoryInterface: VectorAnimationFactoryInterface): IndependentVectorExplosionRotationAnimationFactory =
-    result = IndependentVectorExplosionRotationAnimationFactory()
+    result = jnewNamed(IndependentVectorExplosionRotationAnimationFactory(), "org.allbinary.animation.IndependentVectorExplosionRotationAnimationFactory")
     initIndependentVectorExplosionRotationAnimationFactory(result, vectorInfo, basicColor, vectorAnimationFactoryInterface)
 
 method init*(this: IndependentVectorExplosionRotationAnimationFactory) {.base.} =

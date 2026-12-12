@@ -156,7 +156,7 @@ proc initAbSqlTableUtil*(this: AbSqlTableUtil) =
     this.initFieldsAbSqlTableUtil()
 
 proc newAbSqlTableUtil*(): AbSqlTableUtil =
-    result = AbSqlTableUtil()
+    result = jnewNamed(AbSqlTableUtil(), "org.allbinary.logic.communication.sql.AbSqlTableUtil")
     initAbSqlTableUtil(result)
 
 proc getInstance*(t: typedesc[AbSqlTableUtil]): AbSqlTableUtil {.discardable.} =

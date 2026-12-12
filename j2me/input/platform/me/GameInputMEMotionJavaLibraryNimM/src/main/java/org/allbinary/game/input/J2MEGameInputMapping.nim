@@ -45,13 +45,13 @@ proc initJ2MEGameInputMapping*(this: J2MEGameInputMapping) =
         initPersistentInputMapping(this, GamePersistanceStrings.getInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
 
 proc newJ2MEGameInputMapping*(): J2MEGameInputMapping =
-    result = J2MEGameInputMapping()
+    result = jnewNamed(J2MEGameInputMapping(), "org.allbinary.game.input.J2MEGameInputMapping")
     initJ2MEGameInputMapping(result)
 
 method init*(this: J2MEGameInputMapping, abeClientInformation: AbeClientInformationInterface) =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT)
         J2MEKeyFactory.getInstance().init()
-        jSuperStatement(procCall PersistentInputMapping(this).init(abeClientInformation))
+        jSuperStatement(procCall(PersistentInputMapping(this).init(abeClientInformation)))
         if this.getTotalMapped() == 0 or this.isDefaultNew():
             this.getInputMapping().addMapping(this.getDefault())
             this.save(abeClientInformation)

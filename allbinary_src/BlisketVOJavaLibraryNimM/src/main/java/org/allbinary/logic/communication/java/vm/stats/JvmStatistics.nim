@@ -74,7 +74,7 @@ proc initJvmStatistics*(this: JvmStatistics) =
         this.runtime = Runtime.getRuntime()
 
 proc newJvmStatistics*(): JvmStatistics =
-    result = JvmStatistics()
+    result = jnewNamed(JvmStatistics(), "org.allbinary.logic.communication.java.vm.stats.JvmStatistics")
     initJvmStatistics(result)
 
 method getFreeMemoryBytes*(this: JvmStatistics): int64 {.base, discardable.} =

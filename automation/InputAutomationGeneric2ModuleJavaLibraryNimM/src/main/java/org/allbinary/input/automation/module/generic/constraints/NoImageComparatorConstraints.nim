@@ -43,7 +43,7 @@ proc initNoImageComparatorConstraints*(this: NoImageComparatorConstraints) =
         this.setMaxNonMatchingPixelDeltas(Integer.MAX_VALUE)
 
 proc newNoImageComparatorConstraints*(): NoImageComparatorConstraints =
-    result = NoImageComparatorConstraints()
+    result = jnewNamed(NoImageComparatorConstraints(), "org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints")
     initNoImageComparatorConstraints(result)
 
 method isColorAllowed*(this: NoImageComparatorConstraints, frame: int32, point: GPoint, color: Color): bool {.discardable.} =

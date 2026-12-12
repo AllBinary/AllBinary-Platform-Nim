@@ -57,7 +57,7 @@ proc initPaymentProcessorComponent*(this: PaymentProcessorComponent, transformIn
         this.initFieldsPaymentProcessorComponent()
 
 proc newPaymentProcessorComponent*(transformInfoInterface: TransformInfoInterface): PaymentProcessorComponent =
-    result = PaymentProcessorComponent()
+    result = jnewNamed(PaymentProcessorComponent(), "views.admin.payment.PaymentProcessorComponent")
     initPaymentProcessorComponent(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: PaymentProcessorComponent) {.base.} =
@@ -70,7 +70,7 @@ method addDomNodeInterfaces*(this: PaymentProcessorComponent) {.base.} =
 method view*(this: PaymentProcessorComponent): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

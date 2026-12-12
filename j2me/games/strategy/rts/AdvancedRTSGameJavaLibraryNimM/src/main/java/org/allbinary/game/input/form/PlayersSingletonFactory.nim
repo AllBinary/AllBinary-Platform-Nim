@@ -47,7 +47,7 @@ proc initPlayersSingletonFactory*(this: PlayersSingletonFactory) =
     discard
 
 proc newPlayersSingletonFactory*(): PlayersSingletonFactory =
-    result = PlayersSingletonFactory()
+    result = jnewNamed(PlayersSingletonFactory(), "org.allbinary.game.input.form.PlayersSingletonFactory")
     initPlayersSingletonFactory(result)
 
 when defined(jStaticCheck):

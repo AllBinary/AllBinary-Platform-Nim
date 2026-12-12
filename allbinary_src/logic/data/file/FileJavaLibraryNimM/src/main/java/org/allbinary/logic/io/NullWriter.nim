@@ -54,7 +54,7 @@ proc initNullWriter*(this: NullWriter) =
     when declared(initWriter): initWriter(this)
 
 proc newNullWriter*(): NullWriter =
-    result = NullWriter()
+    result = jnewNamed(NullWriter(), "org.allbinary.logic.io.NullWriter")
     initNullWriter(result)
 
 method write*(this: NullWriter, c: int32) =

@@ -48,6 +48,6 @@ proc initAcceptableResponse*(this: AcceptableResponse, candidate: string, tagNam
         acceptableResponseUtil.tagNameVector.addAt(index, tagName)
 
 proc newAcceptableResponse*(candidate: string, tagName: string, index: int32): AcceptableResponse =
-    result = AcceptableResponse()
+    result = jnewNamed(AcceptableResponse(), "org.allbinary.logic.communication.http.AcceptableResponse")
     initAcceptableResponse(result, candidate, tagName, index)
 

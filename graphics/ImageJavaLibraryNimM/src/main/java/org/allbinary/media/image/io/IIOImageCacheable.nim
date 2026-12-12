@@ -50,7 +50,7 @@ proc initIIOImageCacheable*(this: IIOImageCacheable, key: string) =
         this.key = key
 
 proc newIIOImageCacheable*(key: string): IIOImageCacheable =
-    result = IIOImageCacheable()
+    result = jnewNamed(IIOImageCacheable(), "org.allbinary.media.image.io.IIOImageCacheable")
     initIIOImageCacheable(result, key)
 
 method getKey*(this: IIOImageCacheable): JObject {.discardable.} =

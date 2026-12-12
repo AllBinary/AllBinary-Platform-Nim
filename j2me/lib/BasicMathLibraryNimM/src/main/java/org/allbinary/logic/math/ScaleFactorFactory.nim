@@ -53,7 +53,7 @@ proc initScaleFactorFactory*(this: ScaleFactorFactory) =
     this.initFieldsScaleFactorFactory()
 
 proc newScaleFactorFactory*(): ScaleFactorFactory =
-    result = ScaleFactorFactory()
+    result = jnewNamed(ScaleFactorFactory(), "org.allbinary.logic.math.ScaleFactorFactory")
     initScaleFactorFactory(result)
 
 proc getInstance*(t: typedesc[ScaleFactorFactory]): ScaleFactorFactory {.discardable.} =

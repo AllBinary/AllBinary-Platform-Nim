@@ -47,7 +47,7 @@ proc initTestRemoteHighScoresNotFinished*(this: TestRemoteHighScoresNotFinished)
         discard
 
 proc newTestRemoteHighScoresNotFinished*(): TestRemoteHighScoresNotFinished =
-    result = TestRemoteHighScoresNotFinished()
+    result = jnewNamed(TestRemoteHighScoresNotFinished(), "org.allbinary.game.score.remote.TestRemoteHighScoresNotFinished")
     initTestRemoteHighScoresNotFinished(result)
 
 proc main*(t: typedesc[TestRemoteHighScoresNotFinished], args: JArray[string]) =

@@ -59,7 +59,7 @@ proc initCommandRunnable*(this: CommandRunnable, commandFormInputProcessor: Comm
         this.command = command
 
 proc newCommandRunnable*(commandFormInputProcessor: CommandFormInputProcessor, command: Command): CommandRunnable =
-    result = CommandRunnable()
+    result = jnewNamed(CommandRunnable(), "org.allbinary.game.displayable.canvas.CommandRunnable")
     initCommandRunnable(result, commandFormInputProcessor, command)
 
 method run*(this: CommandRunnable) =

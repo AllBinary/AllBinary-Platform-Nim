@@ -105,7 +105,7 @@ proc initStoreFrontsHelper*(this: StoreFrontsHelper, hashMap: HashMap, pageConte
         this.portion = newPortion(hashMap)
 
 proc newStoreFrontsHelper*(hashMap: HashMap, pageContext: PageContext): StoreFrontsHelper =
-    result = StoreFrontsHelper()
+    result = jnewNamed(StoreFrontsHelper(), "admin.taghelpers.StoreFrontsHelper")
     initStoreFrontsHelper(result, hashMap, pageContext)
 
 method drop*(this: StoreFrontsHelper): string {.discardable.} =
@@ -173,7 +173,7 @@ method generateSelect*(this: StoreFrontsHelper): string {.base, discardable.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var storeName: string = jstr(storeNamesVector.get(index))
+                    var storeName: string = jCastString(storeNamesVector.get(index))
                     storeSelect.addOption(storeName)
             success = success & jstr(storeSelect)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLTAGS):

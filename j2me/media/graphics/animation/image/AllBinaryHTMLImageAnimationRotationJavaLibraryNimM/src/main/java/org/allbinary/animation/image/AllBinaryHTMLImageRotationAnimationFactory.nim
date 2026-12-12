@@ -67,7 +67,7 @@ proc initAllBinaryHTMLImageRotationAnimationFactory*(this: AllBinaryHTMLImageRot
         this.angleIncrement = angleIncrement
 
 proc newAllBinaryHTMLImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryHTMLImageRotationAnimationFactory =
-    result = AllBinaryHTMLImageRotationAnimationFactory()
+    result = jnewNamed(AllBinaryHTMLImageRotationAnimationFactory(), "org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimationFactory")
     initAllBinaryHTMLImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory)
 
 method init*(this: AllBinaryHTMLImageRotationAnimationFactory, dx: int32, dy: int32) {.base.} =

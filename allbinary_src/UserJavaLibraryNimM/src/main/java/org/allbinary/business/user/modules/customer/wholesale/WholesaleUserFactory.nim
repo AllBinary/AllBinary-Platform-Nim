@@ -41,7 +41,7 @@ proc initWholesaleUserFactory*(this: WholesaleUserFactory) =
         discard
 
 proc newWholesaleUserFactory*(): WholesaleUserFactory =
-    result = WholesaleUserFactory()
+    result = jnewNamed(WholesaleUserFactory(), "org.allbinary.business.user.modules.customer.wholesale.WholesaleUserFactory")
     initWholesaleUserFactory(result)
 
 method getInstance*(this: WholesaleUserFactory): UserInterface {.discardable.} =

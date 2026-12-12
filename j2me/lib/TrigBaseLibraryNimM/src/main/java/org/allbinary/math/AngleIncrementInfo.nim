@@ -82,7 +82,7 @@ proc initAngleIncrementInfo*(this: AngleIncrementInfo, angleIncrement: int16) =
         this.RIGHT_FRAME = smallIntegerSingletonFactory.getAt(angleFactory.RIGHT.getValue() div this.angleIncrement)
 
 proc newAngleIncrementInfo*(angleIncrement: int16): AngleIncrementInfo =
-    result = AngleIncrementInfo()
+    result = jnewNamed(AngleIncrementInfo(), "org.allbinary.math.AngleIncrementInfo")
     initAngleIncrementInfo(result, angleIncrement)
 
 method getFrameAngle*(this: AngleIncrementInfo, frame: int32): int32 {.base, discardable.} =

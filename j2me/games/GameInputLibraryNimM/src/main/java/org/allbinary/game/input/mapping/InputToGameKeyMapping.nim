@@ -111,7 +111,7 @@ proc initInputToGameKeyMapping*(this: InputToGameKeyMapping) =
         this.clear()
 
 proc newInputToGameKeyMapping*(): InputToGameKeyMapping =
-    result = InputToGameKeyMapping()
+    result = jnewNamed(InputToGameKeyMapping(), "org.allbinary.game.input.mapping.InputToGameKeyMapping")
     initInputToGameKeyMapping(result)
 
 method clear*(this: InputToGameKeyMapping) {.base.} =
@@ -122,7 +122,7 @@ method clear*(this: InputToGameKeyMapping) {.base.} =
                 this.platformToGameKeyMapping[index] = this.gameKeyFactory.NONE
 
 method removeAll*(this: InputToGameKeyMapping) =
-        jSuperStatement(procCall InputMapping(this).removeAll())
+        jSuperStatement(procCall(InputMapping(this).removeAll()))
         this.clear()
 
 method addMapping*(this: InputToGameKeyMapping, inputToGameKeyMapping: InputToGameKeyMapping) =
@@ -143,12 +143,12 @@ method addAll*(this: InputToGameKeyMapping, input: Input, list: BasicArrayList) 
                 this.add(input, mappedToInput)
 
 method add*(this: InputToGameKeyMapping, input: Input, mappedToInput: Input) =
-        jSuperStatement(procCall InputMapping(this).add(input, mappedToInput))
+        jSuperStatement(procCall(InputMapping(this).add(input, mappedToInput)))
         this.set(input, mappedToInput)
 
 method remove*(this: InputToGameKeyMapping, input: Input, mappedToInput: Input) =
         this.logUtil.putF(newStringMaker().append(CommonLabels.getInstance().START_LABEL).append(StringUtil.getInstance().toString(input)).append(" == ").append(StringUtil.getInstance().toString(mappedToInput)).toString(), this, "InputToGameKeyMapping::remove")
-        jSuperStatement(procCall InputMapping(this).remove(input, mappedToInput))
+        jSuperStatement(procCall(InputMapping(this).remove(input, mappedToInput)))
         this.set(input, this.gameKeyFactory.NONE)
 
 method set*(this: InputToGameKeyMapping, input: Input, mappedToInput: Input) {.base.} =

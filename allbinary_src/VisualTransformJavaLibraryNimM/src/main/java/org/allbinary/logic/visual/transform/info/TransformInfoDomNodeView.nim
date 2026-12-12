@@ -54,28 +54,28 @@ proc initTransformInfoDomNodeView*(this: TransformInfoDomNodeView, transformInfo
         initTransformInfoDomNode(this, transformInfoInterface, mapping)
 
 proc newTransformInfoDomNodeView*(transformInfoInterface: TransformInfoInterface, mapping: string): TransformInfoDomNodeView =
-    result = TransformInfoDomNodeView()
+    result = jnewNamed(TransformInfoDomNodeView(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView")
     initTransformInfoDomNodeView(result, transformInfoInterface, mapping)
 
 proc initTransformInfoDomNodeView*(this: TransformInfoDomNodeView, transformInfoInterface: TransformInfoInterface) =
         initTransformInfoDomNode(this, transformInfoInterface)
 
 proc newTransformInfoDomNodeView*(transformInfoInterface: TransformInfoInterface): TransformInfoDomNodeView =
-    result = TransformInfoDomNodeView()
+    result = jnewNamed(TransformInfoDomNodeView(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView")
     initTransformInfoDomNodeView(result, transformInfoInterface)
 
 proc initTransformInfoDomNodeView*(this: TransformInfoDomNodeView, name: string, mappedName: string) =
         initTransformInfoDomNode(this, name, mappedName)
 
 proc newTransformInfoDomNodeView*(name: string, mappedName: string): TransformInfoDomNodeView =
-    result = TransformInfoDomNodeView()
+    result = jnewNamed(TransformInfoDomNodeView(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView")
     initTransformInfoDomNodeView(result, name, mappedName)
 
 proc initTransformInfoDomNodeView*(this: TransformInfoDomNodeView, name: string) =
         initTransformInfoDomNode(this, name, nil)
 
 proc newTransformInfoDomNodeView*(name: string): TransformInfoDomNodeView =
-    result = TransformInfoDomNodeView()
+    result = jnewNamed(TransformInfoDomNodeView(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView")
     initTransformInfoDomNodeView(result, name)
 
 method toXmlNode*(this: TransformInfoDomNodeView, document: Document): Node {.base, discardable.} =

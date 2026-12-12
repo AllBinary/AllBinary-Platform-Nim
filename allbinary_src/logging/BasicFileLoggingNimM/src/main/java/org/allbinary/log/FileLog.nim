@@ -255,7 +255,7 @@ proc initFileLog*(this: FileLog) =
         discard
 
 proc newFileLog*(): FileLog =
-    result = FileLog()
+    result = jnewNamed(FileLog(), "org.allbinary.log.FileLog")
     initFileLog(result)
 
 proc createLogFile*(t: typedesc[FileLog]): bool {.discardable.} =

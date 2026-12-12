@@ -38,7 +38,7 @@ proc initAdminConfigurationTag*(this: AdminConfigurationTag) =
         this.setTagRequestHelperFactory(newAdminConfigurationRequestHelperFactory())
 
 proc newAdminConfigurationTag*(): AdminConfigurationTag =
-    result = AdminConfigurationTag()
+    result = jnewNamed(AdminConfigurationTag(), "admin.tags.AdminConfigurationTag")
     initAdminConfigurationTag(result)
 
 when declared(newAdminConfigurationTagHook0):

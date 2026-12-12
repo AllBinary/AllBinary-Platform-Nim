@@ -46,6 +46,6 @@ proc initMultipartRequestParamsData*(this: MultipartRequestParamsData) =
         discard
 
 proc newMultipartRequestParamsData*(): MultipartRequestParamsData =
-    result = MultipartRequestParamsData()
+    result = jnewNamed(MultipartRequestParamsData(), "org.allbinary.logic.communication.http.request.MultipartRequestParamsData")
     initMultipartRequestParamsData(result)
 

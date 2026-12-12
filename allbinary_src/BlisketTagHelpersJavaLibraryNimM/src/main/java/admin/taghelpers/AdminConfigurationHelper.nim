@@ -52,7 +52,7 @@ proc initAdminConfigurationHelper*(this: AdminConfigurationHelper, hashMap: Hash
         discard
 
 proc newAdminConfigurationHelper*(hashMap: HashMap, pageContext: PageContext): AdminConfigurationHelper =
-    result = AdminConfigurationHelper()
+    result = jnewNamed(AdminConfigurationHelper(), "admin.taghelpers.AdminConfigurationHelper")
     initAdminConfigurationHelper(result, hashMap, pageContext)
 
 method create*(this: AdminConfigurationHelper): string {.discardable.} =

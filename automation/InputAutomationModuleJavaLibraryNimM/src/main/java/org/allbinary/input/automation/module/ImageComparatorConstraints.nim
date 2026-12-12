@@ -72,7 +72,7 @@ proc initImageComparatorConstraints*(this: ImageComparatorConstraints, doImageCo
         this.setAvoidVector(newBasicArrayListD())
 
 proc newImageComparatorConstraints*(doImageComparisonEveryNthFrame: int32): ImageComparatorConstraints =
-    result = ImageComparatorConstraints()
+    result = jnewNamed(ImageComparatorConstraints(), "org.allbinary.input.automation.module.ImageComparatorConstraints")
     initImageComparatorConstraints(result, doImageComparisonEveryNthFrame)
 
 method getAvoidVector*(this: ImageComparatorConstraints): BasicArrayList {.base, discardable.} =

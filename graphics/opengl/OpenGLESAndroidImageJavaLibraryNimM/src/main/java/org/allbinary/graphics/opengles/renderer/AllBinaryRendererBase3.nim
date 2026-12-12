@@ -47,7 +47,7 @@ proc initAllBinaryRendererBase3*(this: AllBinaryRendererBase3) =
     this.initFieldsAllBinaryRendererBase3()
 
 proc newAllBinaryRendererBase3*(): AllBinaryRendererBase3 =
-    result = AllBinaryRendererBase3()
+    result = jnewNamed(AllBinaryRendererBase3(), "org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3")
     initAllBinaryRendererBase3(result)
 
 method update*(this: AllBinaryRendererBase3, gl: GL10) {.base.} =

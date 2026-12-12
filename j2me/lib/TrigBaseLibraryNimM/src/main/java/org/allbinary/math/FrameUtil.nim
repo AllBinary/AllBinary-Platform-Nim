@@ -55,7 +55,7 @@ proc initFrameUtil*(this: FrameUtil) =
         discard
 
 proc newFrameUtil*(): FrameUtil =
-    result = FrameUtil()
+    result = jnewNamed(FrameUtil(), "org.allbinary.math.FrameUtil")
     initFrameUtil(result)
 
 method getFrameForAngle*(this: FrameUtil, angle: int16, angleIncrement: int32): int32 {.base, discardable.} =

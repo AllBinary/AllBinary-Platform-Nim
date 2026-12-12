@@ -63,7 +63,7 @@ proc initLineAnimation*(this: LineAnimation, basicColor: BasicColor) =
         this.setBasicColorP(basicColor)
 
 proc newLineAnimation*(basicColor: BasicColor): LineAnimation =
-    result = LineAnimation()
+    result = jnewNamed(LineAnimation(), "org.allbinary.animation.vector.LineAnimation")
     initLineAnimation(result, basicColor)
 
 method init*(this: LineAnimation, x: int32, y: int32) {.base.} =
@@ -93,10 +93,10 @@ method nextFrame*(this: LineAnimation) =
         discard
 
 method getBasicColorP*(this: LineAnimation): BasicColor {.discardable.} =
-        return procCall Animation(this).getBasicColorP()
+        return procCall(Animation(this).getBasicColorP())
 
 method setBasicColorP*(this: LineAnimation, basicColor: BasicColor) =
-        jSuperStatement(procCall Animation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(Animation(this).setBasicColorP(basicColor)))
 
 when declared(newLineAnimationHook1):
     newLineAnimationHook1 = proc (basicColor: BasicColor): Animation = newLineAnimation(basicColor)

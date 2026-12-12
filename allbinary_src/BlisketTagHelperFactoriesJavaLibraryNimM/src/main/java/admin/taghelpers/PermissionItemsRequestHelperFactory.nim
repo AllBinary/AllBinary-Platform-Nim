@@ -53,7 +53,7 @@ proc initPermissionItemsRequestHelperFactory*(this: PermissionItemsRequestHelper
         discard
 
 proc newPermissionItemsRequestHelperFactory*(): PermissionItemsRequestHelperFactory =
-    result = PermissionItemsRequestHelperFactory()
+    result = jnewNamed(PermissionItemsRequestHelperFactory(), "admin.taghelpers.PermissionItemsRequestHelperFactory")
     initPermissionItemsRequestHelperFactory(result)
 
 method getInstance*(this: PermissionItemsRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

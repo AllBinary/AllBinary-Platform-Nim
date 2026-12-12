@@ -70,7 +70,7 @@ proc initSmallBasicColorCacheFactory*(this: SmallBasicColorCacheFactory) =
         discard
 
 proc newSmallBasicColorCacheFactory*(): SmallBasicColorCacheFactory =
-    result = SmallBasicColorCacheFactory()
+    result = jnewNamed(SmallBasicColorCacheFactory(), "org.allbinary.graphics.color.SmallBasicColorCacheFactory")
     initSmallBasicColorCacheFactory(result)
 
 method add*(this: SmallBasicColorCacheFactory, basicDefaultColor: BasicColor) {.base.} =

@@ -32,7 +32,7 @@ proc initTouchFeature*(this: TouchFeature, name: string) =
         initFeature(this, name)
 
 proc newTouchFeature*(name: string): TouchFeature =
-    result = TouchFeature()
+    result = jnewNamed(TouchFeature(), "org.allbinary.game.configuration.feature.TouchFeature")
     initTouchFeature(result, name)
 
 when declared(newTouchFeatureHook1):

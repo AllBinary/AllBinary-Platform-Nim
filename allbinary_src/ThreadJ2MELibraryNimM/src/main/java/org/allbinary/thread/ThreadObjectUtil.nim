@@ -51,7 +51,7 @@ proc initThreadObjectUtil*(this: ThreadObjectUtil) =
     this.initFieldsThreadObjectUtil()
 
 proc newThreadObjectUtil*(): ThreadObjectUtil =
-    result = ThreadObjectUtil()
+    result = jnewNamed(ThreadObjectUtil(), "org.allbinary.thread.ThreadObjectUtil")
     initThreadObjectUtil(result)
 
 proc getInstance*(t: typedesc[ThreadObjectUtil]): ThreadObjectUtil {.discardable.} =

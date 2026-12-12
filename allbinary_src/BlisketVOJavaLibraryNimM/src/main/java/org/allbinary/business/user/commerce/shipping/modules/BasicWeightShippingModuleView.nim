@@ -68,7 +68,7 @@ proc initBasicWeightShippingModuleView*(this: BasicWeightShippingModuleView) =
         discard
 
 proc newBasicWeightShippingModuleView*(): BasicWeightShippingModuleView =
-    result = BasicWeightShippingModuleView()
+    result = jnewNamed(BasicWeightShippingModuleView(), "org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView")
     initBasicWeightShippingModuleView(result)
 
 method isValid*(this: BasicWeightShippingModuleView): bool {.base, discardable.} =

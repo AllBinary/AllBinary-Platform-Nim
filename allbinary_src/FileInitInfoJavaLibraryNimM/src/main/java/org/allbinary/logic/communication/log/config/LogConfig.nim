@@ -103,7 +103,7 @@ proc initLogConfig*(this: LogConfig, aName: string, aDescription: string, aPath:
         this.fileName = aFileName
 
 proc newLogConfig*(aName: string, aDescription: string, aPath: string, aFileName: string): LogConfig =
-    result = LogConfig()
+    result = jnewNamed(LogConfig(), "org.allbinary.logic.communication.log.config.LogConfig")
     initLogConfig(result, aName, aDescription, aPath, aFileName)
 
 proc initLogConfig*(this: LogConfig, node: Node) =
@@ -120,7 +120,7 @@ proc initLogConfig*(this: LogConfig, node: Node) =
         this.fileName = DomNodeHelper.getTextNodeValue(fileValueNode)
 
 proc newLogConfig*(node: Node): LogConfig =
-    result = LogConfig()
+    result = jnewNamed(LogConfig(), "org.allbinary.logic.communication.log.config.LogConfig")
     initLogConfig(result, node)
 
 method getName*(this: LogConfig): string {.base, discardable.} =

@@ -34,7 +34,7 @@ proc initPathFinderGraphVisitorFactoryBase*(this: PathFinderGraphVisitorFactoryB
     discard
 
 proc newPathFinderGraphVisitorFactoryBase*(): PathFinderGraphVisitorFactoryBase =
-    result = PathFinderGraphVisitorFactoryBase()
+    result = jnewNamed(PathFinderGraphVisitorFactoryBase(), "org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase")
     initPathFinderGraphVisitorFactoryBase(result)
 
 method getInstance*(this: PathFinderGraphVisitorFactoryBase, geographicMapInterface: BasicGeographicMap): PathFinderGraphVisitorBase {.base, discardable.} =

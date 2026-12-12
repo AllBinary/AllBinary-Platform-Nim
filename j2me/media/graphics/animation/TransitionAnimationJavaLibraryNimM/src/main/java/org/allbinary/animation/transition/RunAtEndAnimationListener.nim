@@ -44,7 +44,7 @@ proc initRunAtEndAnimationListener*(this: RunAtEndAnimationListener, runnable: R
         this.runnable = runnable
 
 proc newRunAtEndAnimationListener*(runnable: Runnable): RunAtEndAnimationListener =
-    result = RunAtEndAnimationListener()
+    result = jnewNamed(RunAtEndAnimationListener(), "org.allbinary.animation.transition.RunAtEndAnimationListener")
     initRunAtEndAnimationListener(result, runnable)
 
 method onPlatformAnimationStart*(this: RunAtEndAnimationListener) =

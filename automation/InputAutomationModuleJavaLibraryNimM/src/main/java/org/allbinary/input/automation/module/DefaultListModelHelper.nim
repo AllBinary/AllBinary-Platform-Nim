@@ -52,7 +52,7 @@ proc initDefaultListModelHelper*(this: DefaultListModelHelper) =
         this.defaultListModel = newDefaultListModel()
 
 proc newDefaultListModelHelper*(): DefaultListModelHelper =
-    result = DefaultListModelHelper()
+    result = jnewNamed(DefaultListModelHelper(), "org.allbinary.input.automation.module.DefaultListModelHelper")
     initDefaultListModelHelper(result)
 
 method initDefaultModelList*(this: DefaultListModelHelper) {.base.} =
@@ -62,7 +62,7 @@ method initDefaultModelList*(this: DefaultListModelHelper) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var moduleName: string = jstr(this.vector.get(index))
+                var moduleName: string = jCastString(this.vector.get(index))
                 this.defaultListModel.addElement(moduleName)
 
 method getListModel*(this: DefaultListModelHelper): ListModel {.base, discardable.} =

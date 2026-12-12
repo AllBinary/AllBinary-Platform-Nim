@@ -57,7 +57,7 @@ proc initEndGameProcessor*(this: EndGameProcessor, gameCanvas: AllBinaryGameCanv
         this.gameCanvas = gameCanvas
 
 proc newEndGameProcessor*(gameCanvas: AllBinaryGameCanvas): EndGameProcessor =
-    result = EndGameProcessor()
+    result = jnewNamed(EndGameProcessor(), "org.allbinary.game.displayable.canvas.EndGameProcessor")
     initEndGameProcessor(result, gameCanvas)
 
 method process*(this: EndGameProcessor) =

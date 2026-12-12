@@ -41,7 +41,7 @@ proc initDemoCanvasProgressUtil*(this: DemoCanvasProgressUtil) =
     discard
 
 proc newDemoCanvasProgressUtil*(): DemoCanvasProgressUtil =
-    result = DemoCanvasProgressUtil()
+    result = jnewNamed(DemoCanvasProgressUtil(), "org.allbinary.game.displayable.canvas.DemoCanvasProgressUtil")
     initDemoCanvasProgressUtil(result)
 
 proc showProgress*(t: typedesc[DemoCanvasProgressUtil], demoCanvas: DemoCanvas) =

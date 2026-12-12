@@ -101,7 +101,7 @@ proc initTouchButtonsPaintableComposite*(this: TouchButtonsPaintableComposite, i
         this.touchButtonsPaintable = newTouchButtonsMappingPaintable(basicColor)
 
 proc newTouchButtonsPaintableComposite*(inputMappingInterface: InputMappingInterface, basicColor: BasicColor): TouchButtonsPaintableComposite =
-    result = TouchButtonsPaintableComposite()
+    result = jnewNamed(TouchButtonsPaintableComposite(), "org.allbinary.input.motion.button.TouchButtonsPaintableComposite")
     initTouchButtonsPaintableComposite(result, inputMappingInterface, basicColor)
 
 method onEvent*(this: TouchButtonsPaintableComposite, eventObject: AllBinaryEventObject) =

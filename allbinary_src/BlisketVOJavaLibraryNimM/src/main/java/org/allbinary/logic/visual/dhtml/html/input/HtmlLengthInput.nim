@@ -49,7 +49,7 @@ proc initHtmlLengthInput*(this: HtmlLengthInput, before: string, `type`: string,
         this.initFieldsHtmlLengthInput()
 
 proc newHtmlLengthInput*(before: string, `type`: string, name: string, value: string, after: string): HtmlLengthInput =
-    result = HtmlLengthInput()
+    result = jnewNamed(HtmlLengthInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlLengthInput")
     initHtmlLengthInput(result, before, `type`, name, value, after)
 
 method setMaxLength*(this: HtmlLengthInput, length: int32) {.base.} =

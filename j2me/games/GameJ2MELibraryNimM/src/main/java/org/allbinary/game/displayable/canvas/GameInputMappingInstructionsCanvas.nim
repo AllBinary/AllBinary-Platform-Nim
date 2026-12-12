@@ -114,7 +114,7 @@ proc initGameInputMappingInstructionsCanvas*(this: GameInputMappingInstructionsC
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager.getBackgroundBasicColor(), false)
 
 proc newGameInputMappingInstructionsCanvas*(commandListener: CommandListener, allBinaryGameLayerManager: AllBinaryGameLayerManager): GameInputMappingInstructionsCanvas =
-    result = GameInputMappingInstructionsCanvas()
+    result = jnewNamed(GameInputMappingInstructionsCanvas(), "org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas")
     initGameInputMappingInstructionsCanvas(result, commandListener, allBinaryGameLayerManager)
 
 method initCommands*(this: GameInputMappingInstructionsCanvas, cmdListener: CommandListener) =
@@ -130,7 +130,7 @@ method paint*(this: GameInputMappingInstructionsCanvas, graphics: Graphics) =
         graphics.setColor(this.foregroundColor)
         graphics.drawString(this.TITLE, halfWidth -% beginWidth, this.fontHeight, this.anchor)
         this.drawStringUtil.drawCenterStrings(graphics, this.instructions, this.displayInfo.getLastWidth(), this.fontHeight, halfWidth, 3 *% this.fontHeight)
-        jSuperStatement(procCall GameCommandCanvas(this).paint(graphics))
+        jSuperStatement(procCall(GameCommandCanvas(this).paint(graphics)))
 
 when defined(jStaticCheck):
     proc jStaticCheckGameInputMappingInstructionsCanvas() {.used.} =

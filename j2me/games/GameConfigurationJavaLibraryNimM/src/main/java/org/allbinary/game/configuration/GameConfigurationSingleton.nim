@@ -76,7 +76,7 @@ proc initGameConfigurationSingleton*(this: GameConfigurationSingleton) =
         this.hashtable = StdUtil.getInstance().createHashtable()
 
 proc newGameConfigurationSingleton*(): GameConfigurationSingleton =
-    result = GameConfigurationSingleton()
+    result = jnewNamed(GameConfigurationSingleton(), "org.allbinary.game.configuration.GameConfigurationSingleton")
     initGameConfigurationSingleton(result)
 
 method getInstanceByName*(this: GameConfigurationSingleton, name: string): GameConfiguration {.base, discardable.} =

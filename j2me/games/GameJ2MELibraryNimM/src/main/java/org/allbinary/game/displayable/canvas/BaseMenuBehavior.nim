@@ -57,7 +57,7 @@ proc initBaseMenuBehavior*(this: BaseMenuBehavior) =
     discard
 
 proc newBaseMenuBehavior*(): BaseMenuBehavior =
-    result = BaseMenuBehavior()
+    result = jnewNamed(BaseMenuBehavior(), "org.allbinary.game.displayable.canvas.BaseMenuBehavior")
     initBaseMenuBehavior(result)
 
 proc getInstance*(t: typedesc[BaseMenuBehavior]): BaseMenuBehavior {.discardable.} =

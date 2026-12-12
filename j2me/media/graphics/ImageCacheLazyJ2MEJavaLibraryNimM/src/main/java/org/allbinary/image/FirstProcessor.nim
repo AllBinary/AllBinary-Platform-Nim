@@ -35,7 +35,7 @@ proc initFirstProcessor*(this: FirstProcessor, jouter: ImageCache) =
     initProcessor(this)
 
 proc newFirstProcessor*(jouter: ImageCache): FirstProcessor =
-    result = FirstProcessor()
+    result = jnewNamed(FirstProcessor(), "org.allbinary.image.FirstProcessor")
     initFirstProcessor(result, jouter)
 
 method process*(this: FirstProcessor) =

@@ -41,7 +41,7 @@ proc initMakeToast*(this: MakeToast, context: Context, string: string, time: int
         this.time = time
 
 proc newMakeToast*(context: Context, string: string, time: int32): MakeToast =
-    result = MakeToast()
+    result = jnewNamed(MakeToast(), "org.allbinary.android.MakeToast")
     initMakeToast(result, context, string, time)
 
 method run*(this: MakeToast) =

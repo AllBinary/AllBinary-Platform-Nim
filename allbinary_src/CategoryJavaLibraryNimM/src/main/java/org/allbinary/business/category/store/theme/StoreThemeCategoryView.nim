@@ -48,11 +48,11 @@ proc initStoreThemeCategoryView*(this: StoreThemeCategoryView, categoryInterface
         initCategoryView(this, StoreThemeCategoryInterface(JObject(categoryInterface)))
 
 proc newStoreThemeCategoryView*(categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoryView =
-    result = StoreThemeCategoryView()
+    result = jnewNamed(StoreThemeCategoryView(), "org.allbinary.business.category.store.theme.StoreThemeCategoryView")
     initStoreThemeCategoryView(result, categoryInterface)
 
 method toXmlNode*(this: StoreThemeCategoryView, document: Document): Node {.discardable.} =
-        let node: Node = procCall CategoryView(this).toXmlNode(document)
+        let node: Node = procCall(CategoryView(this).toXmlNode(document))
         let storeThemeCategoryInterface: StoreThemeCategoryInterface = StoreThemeCategoryInterface(JObject(this.getCategoryInterface()))
         let themeValidationArray: JArray[ThemeValidation] = cast[JArray[ThemeValidation]](storeThemeCategoryInterface.getThemes().toArray())
         Arrays.sort(themeValidationArray, newThemeComparator())

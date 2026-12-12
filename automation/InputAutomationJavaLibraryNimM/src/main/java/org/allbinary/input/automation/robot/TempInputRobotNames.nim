@@ -76,6 +76,6 @@ proc initTempInputRobotNames*(this: TempInputRobotNames) =
         discard
 
 proc newTempInputRobotNames*(): TempInputRobotNames =
-    result = TempInputRobotNames()
+    result = jnewNamed(TempInputRobotNames(), "org.allbinary.input.automation.robot.TempInputRobotNames")
     initTempInputRobotNames(result)
 

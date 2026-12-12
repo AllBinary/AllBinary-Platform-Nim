@@ -54,7 +54,7 @@ proc initGeographicMapCellPositionEvent*(this: GeographicMapCellPositionEvent, a
         this.geographicMapCellPosition = geographicMapCellPosition
 
 proc newGeographicMapCellPositionEvent*(anyType: JObject, geographicMapCellPosition: CellPosition): GeographicMapCellPositionEvent =
-    result = GeographicMapCellPositionEvent()
+    result = jnewNamed(GeographicMapCellPositionEvent(), "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent")
     initGeographicMapCellPositionEvent(result, anyType, geographicMapCellPosition)
 
 method init*(this: GeographicMapCellPositionEvent, anyType: JObject) {.base.} =

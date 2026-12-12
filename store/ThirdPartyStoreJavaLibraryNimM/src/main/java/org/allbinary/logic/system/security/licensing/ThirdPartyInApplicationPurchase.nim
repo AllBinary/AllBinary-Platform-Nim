@@ -48,7 +48,7 @@ proc initThirdPartyInApplicationPurchase*(this: ThirdPartyInApplicationPurchase)
     discard
 
 proc newThirdPartyInApplicationPurchase*(): ThirdPartyInApplicationPurchase =
-    result = ThirdPartyInApplicationPurchase()
+    result = jnewNamed(ThirdPartyInApplicationPurchase(), "org.allbinary.logic.system.security.licensing.ThirdPartyInApplicationPurchase")
     initThirdPartyInApplicationPurchase(result)
 
 method isPurchased*(this: ThirdPartyInApplicationPurchase, lockableFeature: LockableFeature): bool {.discardable.} =

@@ -88,7 +88,7 @@ proc initGeographicMapCellType*(this: GeographicMapCellType, `type`: int32, rese
                     raise newJException("RuntimeException", "")
 
 proc newGeographicMapCellType*(`type`: int32, reset: int32): GeographicMapCellType =
-    result = GeographicMapCellType()
+    result = jnewNamed(GeographicMapCellType(), "org.allbinary.media.graphics.geography.map.GeographicMapCellType")
     initGeographicMapCellType(result, `type`, reset)
 
 method getType*(this: GeographicMapCellType): int32 {.base, discardable.} =

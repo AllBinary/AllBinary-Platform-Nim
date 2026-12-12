@@ -67,7 +67,7 @@ proc initQuoteRequestEntityFactory*(this: QuoteRequestEntityFactory) =
         discard
 
 proc newQuoteRequestEntityFactory*(): QuoteRequestEntityFactory =
-    result = QuoteRequestEntityFactory()
+    result = jnewNamed(QuoteRequestEntityFactory(), "org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory")
     initQuoteRequestEntityFactory(result)
 
 method getQuoteRequestEntityInstance*(this: QuoteRequestEntityFactory): QuoteRequestEntity {.base, discardable.} =

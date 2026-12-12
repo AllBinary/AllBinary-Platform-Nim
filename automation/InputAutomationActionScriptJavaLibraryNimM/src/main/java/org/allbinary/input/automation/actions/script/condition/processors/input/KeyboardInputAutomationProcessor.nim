@@ -48,7 +48,7 @@ proc initKeyboardInputAutomationProcessor*(this: KeyboardInputAutomationProcesso
         discard
 
 proc newKeyboardInputAutomationProcessor*(): KeyboardInputAutomationProcessor =
-    result = KeyboardInputAutomationProcessor()
+    result = jnewNamed(KeyboardInputAutomationProcessor(), "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardInputAutomationProcessor")
     initKeyboardInputAutomationProcessor(result)
 
 proc process*(t: typedesc[KeyboardInputAutomationProcessor], keyActionScriptInputInterface: KeyboardActionScriptInputInterface) =

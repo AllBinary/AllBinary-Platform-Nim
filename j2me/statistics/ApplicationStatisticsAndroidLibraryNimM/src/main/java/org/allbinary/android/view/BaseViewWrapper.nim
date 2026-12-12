@@ -46,7 +46,7 @@ proc initBaseViewWrapper*(this: BaseViewWrapper) =
     discard
 
 proc newBaseViewWrapper*(): BaseViewWrapper =
-    result = BaseViewWrapper()
+    result = jnewNamed(BaseViewWrapper(), "org.allbinary.android.view.BaseViewWrapper")
     initBaseViewWrapper(result)
 
 method invalidate*(this: BaseViewWrapper) {.base.} =

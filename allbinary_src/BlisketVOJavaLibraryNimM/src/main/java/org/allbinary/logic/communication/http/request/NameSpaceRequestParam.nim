@@ -85,18 +85,18 @@ proc initNameSpaceRequestParam*(this: NameSpaceRequestParam, nameSpace: string, 
         var index: int32 = 0
         var size: int32 = nameSpaceWithPropertiesVector.size()
         while index < size:
-            var nameSpaceWithProperties: string = jstr(nameSpaceWithPropertiesVector.get(jPostIncrement(index)))
+            var nameSpaceWithProperties: string = jCastString(nameSpaceWithPropertiesVector.get(jPostIncrement(index)))
             list.clear()
             var nameSpaceAndPropertiesVector: BasicArrayList = nameSpaceAndPropertiesTokenizer.getTokensFromString(nameSpaceWithProperties, list)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                 this.logUtil.putF(jstr("\nPackageName and PackageName Properties Tokens: ") & jstr(nameSpaceAndPropertiesVector.toString()), this, "NameSpaceRequestParam()")
             if nameSpaceAndPropertiesVector.size() > 0:
-                var packageName: string = jstr(nameSpaceAndPropertiesVector.get(0))
+                var packageName: string = jCastString(nameSpaceAndPropertiesVector.get(0))
                 if (jIsNil(packageName)):
                     raise newJException("Exception", "Package Name Is Null")
                 this.nameSpaceVector.add(packageName)
                 if nameSpaceAndPropertiesVector.size() > 1:
-                    var properties: string = jstr(nameSpaceAndPropertiesVector.get(1))
+                    var properties: string = jCastString(nameSpaceAndPropertiesVector.get(1))
                     var packagePropertiesHashMap: HashMap = this.generatePackagePropertiesHashMap(properties)
                     this.nameSpacePropertiesHashMap.put(jstr(packageIndex), packagePropertiesHashMap)
                 packageIndex = packageIndex +% 1
@@ -104,7 +104,7 @@ proc initNameSpaceRequestParam*(this: NameSpaceRequestParam, nameSpace: string, 
             this.logUtil.putF(jstr("NameSpace: ") & jstr(this.nameSpaceVector.toString()), this, "NameSpaceRequestParam()")
 
 proc newNameSpaceRequestParam*(nameSpace: string, value: string): NameSpaceRequestParam =
-    result = NameSpaceRequestParam()
+    result = jnewNamed(NameSpaceRequestParam(), "org.allbinary.logic.communication.http.request.NameSpaceRequestParam")
     initNameSpaceRequestParam(result, nameSpace, value)
 
 method getPackages*(this: NameSpaceRequestParam): BasicArrayList {.base, discardable.} =
@@ -134,14 +134,14 @@ method generatePackagePropertiesHashMap*(this: NameSpaceRequestParam, properties
         var index: int32 = 0
         var size: int32 = propertyVector.size()
         while index < size:
-            var property: string = jstr(propertyVector.get(index))
+            var property: string = jCastString(propertyVector.get(index))
             list.clear()
             var propertyNameValueVector: BasicArrayList = propertyTokenizer.getTokensFromString(property, list)
             var index2: int32 = 0
             while index2 < propertyNameValueVector.size():
-                var propertyName: string = jstr(propertyNameValueVector.get(jPostIncrement(index2)))
+                var propertyName: string = jCastString(propertyNameValueVector.get(jPostIncrement(index2)))
                 if propertyNameValueVector.size() > 1:
-                    var propertyValue: string = jstr(propertyNameValueVector.get(jPostIncrement(index2)))
+                    var propertyValue: string = jCastString(propertyNameValueVector.get(jPostIncrement(index2)))
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                         this.logUtil.putF(jstr(jstr(jstr("\nProperty Name: ") & jstr(propertyName)) & jstr("\nProperty Value: ")) & jstr(propertyValue), this, "generatePackagePropertiesHashMap()")
                     packagePropertiesHashMap.put(propertyName, propertyValue)

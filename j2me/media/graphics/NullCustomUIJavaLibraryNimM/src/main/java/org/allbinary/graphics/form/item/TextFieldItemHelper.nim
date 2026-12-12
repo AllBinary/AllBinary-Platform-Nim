@@ -15,6 +15,6 @@ proc initTextFieldItemHelper*(this: TextFieldItemHelper) =
     discard
 
 proc newTextFieldItemHelper*(): TextFieldItemHelper =
-    result = TextFieldItemHelper()
+    result = jnewNamed(TextFieldItemHelper(), "org.allbinary.graphics.form.item.TextFieldItemHelper")
     initTextFieldItemHelper(result)
 

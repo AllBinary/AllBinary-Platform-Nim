@@ -50,7 +50,7 @@ proc initOpenGLESDeviceImageTranslate*(this: OpenGLESDeviceImageTranslate) =
     this.initFieldsOpenGLESDeviceImageTranslate()
 
 proc newOpenGLESDeviceImageTranslate*(): OpenGLESDeviceImageTranslate =
-    result = OpenGLESDeviceImageTranslate()
+    result = jnewNamed(OpenGLESDeviceImageTranslate(), "org.allbinary.image.opengles.OpenGLESDeviceImageTranslate")
     initOpenGLESDeviceImageTranslate(result)
 
 method translate*(this: OpenGLESDeviceImageTranslate, gl: GL10, openGLESImage: OpenGLESImage, x: float32, y: float32) =

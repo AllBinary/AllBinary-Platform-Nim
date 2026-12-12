@@ -61,17 +61,17 @@ proc initBuildingNumberHud*(this: BuildingNumberHud, label: string, maximum: int
         this.positionBeforeMeasurement = positionBeforeMeasurement
 
 proc newBuildingNumberHud*(label: string, maximum: int32, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: int32, baseY: int32, row: int32, prefixLength: int32, positionBeforeMeasurement: bool): BuildingNumberHud =
-    result = BuildingNumberHud()
+    result = jnewNamed(BuildingNumberHud(), "org.allbinary.game.layer.building.BuildingNumberHud")
     initBuildingNumberHud(result, label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement)
 
 method updateMeasurement*(this: BuildingNumberHud, graphics: Graphics) =
         if (not this.positionBeforeMeasurement):
-            jSuperStatement(procCall NumberStringHud(this).updateMeasurement(graphics))
+            jSuperStatement(procCall(NumberStringHud(this).updateMeasurement(graphics)))
         let font: Font = graphics.getFont()
         this.updateMaxWidth = this.baseTextX +% this.prefixLength *% font.getHeight()
         this.updateMaxHeight = this.baseY +% this.row *% font.getHeight()
         if this.positionBeforeMeasurement:
-            jSuperStatement(procCall NumberStringHud(this).updateMeasurement(graphics))
+            jSuperStatement(procCall(NumberStringHud(this).updateMeasurement(graphics)))
 
 when declared(newBuildingNumberHudHook9):
     newBuildingNumberHudHook9 = proc (label: string, maximum: int32, basicHudFactory: BasicHudFactory, basicColor: BasicColor, baseTextX: int32, baseY: int32, row: int32, prefixLength: int32, positionBeforeMeasurement: bool): NumberStringHud = newBuildingNumberHud(label, maximum, basicHudFactory, basicColor, baseTextX, baseY, row, prefixLength, positionBeforeMeasurement)

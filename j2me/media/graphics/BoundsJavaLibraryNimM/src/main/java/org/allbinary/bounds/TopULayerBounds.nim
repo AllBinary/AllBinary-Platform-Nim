@@ -37,7 +37,7 @@ proc initTopULayerBounds*(this: TopULayerBounds, rectangle: Rectangle) =
         initLayerBounds(this, rectangle)
 
 proc newTopULayerBounds*(rectangle: Rectangle): TopULayerBounds =
-    result = TopULayerBounds()
+    result = jnewNamed(TopULayerBounds(), "org.allbinary.bounds.TopULayerBounds")
     initTopULayerBounds(result, rectangle)
 
 method visit*(this: TopULayerBounds, boundsVisitorInterface: BoundsVisitorInterface) =

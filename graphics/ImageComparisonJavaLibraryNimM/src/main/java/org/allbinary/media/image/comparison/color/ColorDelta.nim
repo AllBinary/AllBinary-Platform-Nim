@@ -60,7 +60,7 @@ proc initColorDelta*(this: ColorDelta, rgb1: int32, rgb2: int32) =
         this.key = ColorDelta.getKey(rgb1, rgb2)
 
 proc newColorDelta*(rgb1: int32, rgb2: int32): ColorDelta =
-    result = ColorDelta()
+    result = jnewNamed(ColorDelta(), "org.allbinary.media.image.comparison.color.ColorDelta")
     initColorDelta(result, rgb1, rgb2)
 
 method getKey*(this: ColorDelta): JObject {.discardable.} =

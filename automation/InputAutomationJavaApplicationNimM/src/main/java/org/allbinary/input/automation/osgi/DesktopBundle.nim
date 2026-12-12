@@ -76,7 +76,7 @@ proc initDesktopBundle*(this: DesktopBundle) =
             textJDialog.setVisible(true)
 
 proc newDesktopBundle*(): DesktopBundle =
-    result = DesktopBundle()
+    result = jnewNamed(DesktopBundle(), "org.allbinary.input.automation.osgi.DesktopBundle")
     initDesktopBundle(result)
 
 method start*(this: DesktopBundle) {.base.} =

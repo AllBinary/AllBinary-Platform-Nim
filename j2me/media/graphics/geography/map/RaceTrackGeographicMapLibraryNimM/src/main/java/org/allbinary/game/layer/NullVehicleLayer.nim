@@ -98,7 +98,7 @@ proc initNullVehicleLayer*(this: NullVehicleLayer) =
     discard
 
 proc newNullVehicleLayer*(): NullVehicleLayer =
-    result = NullVehicleLayer()
+    result = jnewNamed(NullVehicleLayer(), "org.allbinary.game.layer.NullVehicleLayer")
     initNullVehicleLayer(result)
 
 method getName*(this: NullVehicleLayer): string {.discardable.} =

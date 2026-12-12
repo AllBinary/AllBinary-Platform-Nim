@@ -62,7 +62,7 @@ proc initPrimitiveLongSingleton*(this: PrimitiveLongSingleton) =
     this.initFieldsPrimitiveLongSingleton()
 
 proc newPrimitiveLongSingleton*(): PrimitiveLongSingleton =
-    result = PrimitiveLongSingleton()
+    result = jnewNamed(PrimitiveLongSingleton(), "org.allbinary.logic.math.PrimitiveLongSingleton")
     initPrimitiveLongSingleton(result)
 
 proc getInstance*(t: typedesc[PrimitiveLongSingleton]): PrimitiveLongSingleton {.discardable.} =

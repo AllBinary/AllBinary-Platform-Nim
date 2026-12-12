@@ -72,7 +72,7 @@ proc initValidationStoreFrontStatisticsView*(this: ValidationStoreFrontStatistic
         this.initFieldsValidationStoreFrontStatisticsView()
 
 proc newValidationStoreFrontStatisticsView*(transformInfoInterface: TransformInfoInterface): ValidationStoreFrontStatisticsView =
-    result = ValidationStoreFrontStatisticsView()
+    result = jnewNamed(ValidationStoreFrontStatisticsView(), "views.admin.storefront.statistics.ValidationStoreFrontStatisticsView")
     initValidationStoreFrontStatisticsView(result, transformInfoInterface)
 
 method isValid*(this: ValidationStoreFrontStatisticsView): bool {.base, discardable.} =
@@ -103,7 +103,7 @@ method toValidationInfoNode*(this: ValidationStoreFrontStatisticsView, document:
         return nil
 
 method getTransformInfoInterface*(this: ValidationStoreFrontStatisticsView): TransformInfoInterface {.discardable.} =
-        return procCall StoreFrontStatisticsComponent(this).getTransformInfoInterface()
+        return procCall(StoreFrontStatisticsComponent(this).getTransformInfoInterface())
 
 when declared(newValidationStoreFrontStatisticsViewHook1):
     newValidationStoreFrontStatisticsViewHook1 = proc (transformInfoInterface: TransformInfoInterface): StoreFrontStatisticsComponent = newValidationStoreFrontStatisticsView(transformInfoInterface)

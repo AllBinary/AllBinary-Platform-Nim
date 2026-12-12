@@ -45,7 +45,7 @@ proc initUpdateMyFontProcessor*(this: UpdateMyFontProcessor, keyValueDrawCharArr
         this.updateMeasurementProcessor = keyValueDrawCharArray
 
 proc newUpdateMyFontProcessor*(keyValueDrawCharArray: UpdateMyFontInterface): UpdateMyFontProcessor =
-    result = UpdateMyFontProcessor()
+    result = jnewNamed(UpdateMyFontProcessor(), "org.allbinary.graphics.font.UpdateMyFontProcessor")
     initUpdateMyFontProcessor(result, keyValueDrawCharArray)
 
 method process*(this: UpdateMyFontProcessor, graphics: Graphics) =

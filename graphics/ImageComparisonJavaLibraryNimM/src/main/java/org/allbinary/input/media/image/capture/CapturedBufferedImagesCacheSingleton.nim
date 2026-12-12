@@ -73,7 +73,7 @@ proc initCapturedBufferedImagesCacheSingleton*(this: CapturedBufferedImagesCache
         discard
 
 proc newCapturedBufferedImagesCacheSingleton*(): CapturedBufferedImagesCacheSingleton =
-    result = CapturedBufferedImagesCacheSingleton()
+    result = jnewNamed(CapturedBufferedImagesCacheSingleton(), "org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton")
     initCapturedBufferedImagesCacheSingleton(result)
 
 proc getInstance*(t: typedesc[CapturedBufferedImagesCacheSingleton]): CacheInterface {.discardable.} =

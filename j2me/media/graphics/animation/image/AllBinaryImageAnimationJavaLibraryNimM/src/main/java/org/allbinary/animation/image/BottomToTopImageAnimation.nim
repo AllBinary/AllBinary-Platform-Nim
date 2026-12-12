@@ -61,19 +61,19 @@ proc initBottomToTopImageAnimation*(this: BottomToTopImageAnimation, image: JQ_j
         this.setFrame(this.getSize() -% 1)
 
 proc newBottomToTopImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): BottomToTopImageAnimation =
-    result = BottomToTopImageAnimation()
+    result = jnewNamed(BottomToTopImageAnimation(), "org.allbinary.animation.image.BottomToTopImageAnimation")
     initBottomToTopImageAnimation(result, image, animationBehavior)
 
 method nextFrame*(this: BottomToTopImageAnimation) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+        jSuperStatement(procCall(ImageSegmentAnimation(this).previousFrame()))
         this.update()
 
 method previousFrame*(this: BottomToTopImageAnimation) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+        jSuperStatement(procCall(ImageSegmentAnimation(this).nextFrame()))
         this.update()
 
 method setFrame*(this: BottomToTopImageAnimation, index: int32) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).setFrame(index))
+        jSuperStatement(procCall(ImageSegmentAnimation(this).setFrame(index)))
         this.update()
 
 method update*(this: BottomToTopImageAnimation) {.base.} =

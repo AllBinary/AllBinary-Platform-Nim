@@ -71,7 +71,7 @@ proc initImageCompleteUtil*(this: ImageCompleteUtil) =
     this.initFieldsImageCompleteUtil()
 
 proc newImageCompleteUtil*(): ImageCompleteUtil =
-    result = ImageCompleteUtil()
+    result = jnewNamed(ImageCompleteUtil(), "org.allbinary.media.image.ImageCompleteUtil")
     initImageCompleteUtil(result)
 
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =
@@ -105,7 +105,7 @@ method waitForAll*(this: ImageCompleteUtil) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                this.waitForATime(JQ_javax_microedition_lcdui_ImageModule.Image(JObject(hashtable.get(objectArray[index]))), jstr(objectArray[index]), this.allTimeDelayHelper)
+                this.waitForATime(JQ_javax_microedition_lcdui_ImageModule.Image(JObject(hashtable.get(objectArray[index]))), jCastString(objectArray[index]), this.allTimeDelayHelper)
 
 when defined(jStaticCheck):
     proc jStaticCheckImageCompleteUtil() {.used.} =

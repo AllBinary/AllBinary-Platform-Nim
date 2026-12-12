@@ -34,14 +34,14 @@ proc initInitException*(this: InitException) =
         discard
 
 proc newInitException*(): InitException =
-    result = InitException()
+    result = jnewNamed(InitException(), "org.allbinary.business.init.InitException")
     initInitException(result)
 
 proc initInitException*(this: InitException, msg: string) =
         initJException(this, msg)
 
 proc newInitException*(msg: string): InitException =
-    result = InitException()
+    result = jnewNamed(InitException(), "org.allbinary.business.init.InitException")
     initInitException(result, msg)
 
 when declared(newInitExceptionHook0):

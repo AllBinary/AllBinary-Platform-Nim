@@ -281,7 +281,7 @@ proc initAndroidKeyFactory*(this: AndroidKeyFactory) =
     this.initFieldsAndroidKeyFactory()
 
 proc newAndroidKeyFactory*(): AndroidKeyFactory =
-    result = AndroidKeyFactory()
+    result = jnewNamed(AndroidKeyFactory(), "org.allbinary.game.input.AndroidKeyFactory")
     initAndroidKeyFactory(result)
 
 method init*(this: AndroidKeyFactory) {.base.} =

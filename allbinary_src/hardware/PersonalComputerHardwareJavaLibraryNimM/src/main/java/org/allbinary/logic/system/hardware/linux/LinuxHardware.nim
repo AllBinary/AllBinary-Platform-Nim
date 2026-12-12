@@ -162,7 +162,7 @@ proc initLinuxHardware*(this: LinuxHardware, path: string) =
         this.init(path)
 
 proc newLinuxHardware*(path: string): LinuxHardware =
-    result = LinuxHardware()
+    result = jnewNamed(LinuxHardware(), "org.allbinary.logic.system.hardware.linux.LinuxHardware")
     initLinuxHardware(result, path)
 
 proc initLinuxHardware*(this: LinuxHardware) =
@@ -178,7 +178,7 @@ proc initLinuxHardware*(this: LinuxHardware) =
             this.logUtil.putF(jstr("Hardware Data: ") & jstr(this.toString()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newLinuxHardware*(): LinuxHardware =
-    result = LinuxHardware()
+    result = jnewNamed(LinuxHardware(), "org.allbinary.logic.system.hardware.linux.LinuxHardware")
     initLinuxHardware(result)
 
 method init*(this: LinuxHardware, filePath: string) {.base.} =

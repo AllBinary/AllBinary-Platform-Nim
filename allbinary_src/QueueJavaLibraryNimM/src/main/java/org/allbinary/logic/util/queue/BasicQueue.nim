@@ -44,7 +44,7 @@ proc initBasicQueue*(this: BasicQueue) =
         discard
 
 proc newBasicQueue*(): BasicQueue =
-    result = BasicQueue()
+    result = jnewNamed(BasicQueue(), "org.allbinary.logic.util.queue.BasicQueue")
     initBasicQueue(result)
 
 method offer*(this: BasicQueue, anyType: JObject): bool {.base, discardable.} =

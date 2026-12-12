@@ -15,7 +15,7 @@ proc initBundleException*(this: BundleException) =
     when declared(initException): initException(this)
 
 proc newBundleException*(): BundleException =
-    result = BundleException()
+    result = jnewNamed(BundleException(), "org.osgi.framework.BundleException")
     initBundleException(result)
 
 when declared(newBundleExceptionHook0):

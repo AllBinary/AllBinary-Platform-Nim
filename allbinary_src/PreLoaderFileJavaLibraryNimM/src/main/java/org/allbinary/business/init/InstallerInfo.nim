@@ -173,7 +173,7 @@ proc initInstallerInfo*(this: InstallerInfo) =
         discard
 
 proc newInstallerInfo*(): InstallerInfo =
-    result = InstallerInfo()
+    result = jnewNamed(InstallerInfo(), "org.allbinary.business.init.InstallerInfo")
     initInstallerInfo(result)
 
 method write*(this: InstallerInfo) {.base.} =

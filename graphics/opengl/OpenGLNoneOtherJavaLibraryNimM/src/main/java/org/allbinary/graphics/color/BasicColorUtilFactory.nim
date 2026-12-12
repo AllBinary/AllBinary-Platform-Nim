@@ -32,7 +32,7 @@ proc initBasicColorUtilFactory*(this: BasicColorUtilFactory) =
     discard
 
 proc newBasicColorUtilFactory*(): BasicColorUtilFactory =
-    result = BasicColorUtilFactory()
+    result = jnewNamed(BasicColorUtilFactory(), "org.allbinary.graphics.color.BasicColorUtilFactory")
     initBasicColorUtilFactory(result)
 
 proc getInstance*(t: typedesc[BasicColorUtilFactory]): BasicColorUtil {.discardable.} =

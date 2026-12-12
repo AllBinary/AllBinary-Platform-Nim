@@ -37,14 +37,14 @@ proc initViewCustomizersTag*(this: ViewCustomizersTag) =
         discard
 
 proc newViewCustomizersTag*(): ViewCustomizersTag =
-    result = ViewCustomizersTag()
+    result = jnewNamed(ViewCustomizersTag(), "tags.admin.customizers.ViewCustomizersTag")
     initViewCustomizersTag(result)
 
 method doStartTag*(this: ViewCustomizersTag): int32 {.discardable.} =
         try:
             this.setName("Add Validation Customizers View")
             this.setObjectFile("views.admin.customizers.CustomizersValidationView")
-            return procCall StoreValidationTransformTag(this).doStartTag()
+            return procCall(StoreValidationTransformTag(this).doStartTag())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e)

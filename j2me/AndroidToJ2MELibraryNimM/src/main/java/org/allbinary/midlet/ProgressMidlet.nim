@@ -67,7 +67,7 @@ proc initProgressMidlet*(this: ProgressMidlet, clientInformationFactory: ClientI
         this.abeClientInformation = clientInformationFactory.getInstance()
 
 proc newProgressMidlet*(clientInformationFactory: ClientInformationFactory): ProgressMidlet =
-    result = ProgressMidlet()
+    result = jnewNamed(ProgressMidlet(), "org.allbinary.midlet.ProgressMidlet")
     initProgressMidlet(result, clientInformationFactory)
 
 method preInit*(this: ProgressMidlet) {.base.} =

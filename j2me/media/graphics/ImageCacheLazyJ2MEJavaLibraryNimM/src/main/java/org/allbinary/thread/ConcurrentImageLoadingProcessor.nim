@@ -59,7 +59,7 @@ proc initConcurrentImageLoadingProcessor*(this: ConcurrentImageLoadingProcessor,
         this.runnable = newImageCacheRunnable(this, imageCache)
 
 proc newConcurrentImageLoadingProcessor*(imageCache: ImageCache): ConcurrentImageLoadingProcessor =
-    result = ConcurrentImageLoadingProcessor()
+    result = jnewNamed(ConcurrentImageLoadingProcessor(), "org.allbinary.thread.ConcurrentImageLoadingProcessor")
     initConcurrentImageLoadingProcessor(result, imageCache)
 
 method runTask*(this: ConcurrentImageLoadingProcessor) =

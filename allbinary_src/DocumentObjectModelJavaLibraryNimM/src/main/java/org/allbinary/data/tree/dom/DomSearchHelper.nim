@@ -44,7 +44,7 @@ proc initDomSearchHelper*(this: DomSearchHelper) =
         discard
 
 proc newDomSearchHelper*(): DomSearchHelper =
-    result = DomSearchHelper()
+    result = jnewNamed(DomSearchHelper(), "org.allbinary.data.tree.dom.DomSearchHelper")
     initDomSearchHelper(result)
 
 proc getNodeNoThrow*(t: typedesc[DomSearchHelper], nodeName: string, nodeList: NodeList): Node {.discardable.} =

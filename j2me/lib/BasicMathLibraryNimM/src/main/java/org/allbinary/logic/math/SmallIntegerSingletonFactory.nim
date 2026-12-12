@@ -147,7 +147,7 @@ proc initSmallIntegerSingletonFactory*(this: SmallIntegerSingletonFactory) =
         this.initWithRange(23, 0)
 
 proc newSmallIntegerSingletonFactory*(): SmallIntegerSingletonFactory =
-    result = SmallIntegerSingletonFactory()
+    result = jnewNamed(SmallIntegerSingletonFactory(), "org.allbinary.logic.math.SmallIntegerSingletonFactory")
     initSmallIntegerSingletonFactory(result)
 
 method getAt*(this: SmallIntegerSingletonFactory, index: int32): int32 {.base, discardable.} =

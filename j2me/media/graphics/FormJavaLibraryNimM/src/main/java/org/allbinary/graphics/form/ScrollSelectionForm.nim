@@ -243,11 +243,11 @@ proc initScrollSelectionForm*(this: ScrollSelectionForm, title: string, items: J
         this.paintable = formPaintableFactory.getInstanceItemPaintable(this)
 
 proc newScrollSelectionForm*(title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, border: int32, adjustedExtraBorder: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollSelectionForm =
-    result = ScrollSelectionForm()
+    result = jnewNamed(ScrollSelectionForm(), "org.allbinary.graphics.form.ScrollSelectionForm")
     initScrollSelectionForm(result, title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor)
 
 method init*(this: ScrollSelectionForm, rectangle: Rectangle, formType: FormType) =
-        jSuperStatement(procCall PaintableForm(this).init(rectangle, formType))
+        jSuperStatement(procCall(PaintableForm(this).init(rectangle, formType)))
         let formTypeFactory: FormTypeFactory = FormTypeFactory.getInstance()
         if (jSame(formType, formTypeFactory.HORIZONTAL_FORM)):
             this.scrollSelectionFormFormTypeItemIndexPaintable = newScrollSelectionFormHorizontalPaintable(this)
@@ -287,7 +287,7 @@ method getSelectedIndexForPointTempHorizontalDx*(this: ScrollSelectionForm, inde
         return dx +% this.getDiffX(item)
 
 method append*(this: ScrollSelectionForm, item: ABCustomItem): int32 {.discardable.} =
-        return procCall PaintableForm(this).append(item)
+        return procCall(PaintableForm(this).append(item))
 
 method getSelectedItem*(this: ScrollSelectionForm, point: GPoint): ABCustomItem {.base, discardable.} =
         var index: int32 = this.getSelectedIndexForPoint(point)

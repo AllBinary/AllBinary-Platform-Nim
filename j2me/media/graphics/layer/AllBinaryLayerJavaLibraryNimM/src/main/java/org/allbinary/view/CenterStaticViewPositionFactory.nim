@@ -38,7 +38,7 @@ proc initCenterStaticViewPositionFactory*(this: CenterStaticViewPositionFactory)
         discard
 
 proc newCenterStaticViewPositionFactory*(): CenterStaticViewPositionFactory =
-    result = CenterStaticViewPositionFactory()
+    result = jnewNamed(CenterStaticViewPositionFactory(), "org.allbinary.view.CenterStaticViewPositionFactory")
     initCenterStaticViewPositionFactory(result)
 
 method getInstance*(this: CenterStaticViewPositionFactory, z: int32): ViewPositionBase {.base, discardable.} =

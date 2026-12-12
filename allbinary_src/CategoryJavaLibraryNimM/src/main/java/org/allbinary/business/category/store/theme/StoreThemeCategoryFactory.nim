@@ -84,7 +84,7 @@ proc initStoreThemeCategoryFactory*(this: StoreThemeCategoryFactory, transformIn
         this.transformInfoInterface = transformInfoInterface
 
 proc newStoreThemeCategoryFactory*(transformInfoInterface: TransformInfoInterface): StoreThemeCategoryFactory =
-    result = StoreThemeCategoryFactory()
+    result = jnewNamed(StoreThemeCategoryFactory(), "org.allbinary.business.category.store.theme.StoreThemeCategoryFactory")
     initStoreThemeCategoryFactory(result, transformInfoInterface)
 
 method getRootInstance*(this: StoreThemeCategoryFactory): CategoryInterface {.discardable.} =

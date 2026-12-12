@@ -78,7 +78,7 @@ proc initDirectory*(this: Directory) =
         discard
 
 proc newDirectory*(): Directory =
-    result = Directory()
+    result = jnewNamed(Directory(), "org.allbinary.logic.io.file.directory.Directory")
     initDirectory(result)
 
 method create*(this: Directory, directoryAbPath: AbPath): bool {.base, discardable.} =

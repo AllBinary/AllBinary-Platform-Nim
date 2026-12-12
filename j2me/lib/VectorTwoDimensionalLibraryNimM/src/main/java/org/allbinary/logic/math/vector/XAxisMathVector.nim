@@ -38,7 +38,7 @@ proc initXAxisMathVector*(this: XAxisMathVector, magnitudeBasicDecimal: BasicDec
         this.calculate()
 
 proc newXAxisMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): XAxisMathVector =
-    result = XAxisMathVector()
+    result = jnewNamed(XAxisMathVector(), "org.allbinary.logic.math.vector.XAxisMathVector")
     initXAxisMathVector(result, magnitudeBasicDecimal, direction)
 
 method calculate*(this: XAxisMathVector) {.base.} =

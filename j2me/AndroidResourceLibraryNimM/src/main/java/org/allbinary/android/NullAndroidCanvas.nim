@@ -63,7 +63,7 @@ proc initNullAndroidCanvas*(this: NullAndroidCanvas) =
     discard
 
 proc newNullAndroidCanvas*(): NullAndroidCanvas =
-    result = NullAndroidCanvas()
+    result = jnewNamed(NullAndroidCanvas(), "org.allbinary.android.NullAndroidCanvas")
     initNullAndroidCanvas(result)
 
 when defined(jStaticCheck):

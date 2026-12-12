@@ -153,7 +153,7 @@ proc initSelectedRTSLayersPlayerGameInput*(this: SelectedRTSLayersPlayerGameInpu
         this.downgradeGameNotificationEvent = newGameNotificationEvent(this, RTSGameStrings.getInstance().DOWNGRADE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
 
 proc newSelectedRTSLayersPlayerGameInput*(towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, list: BasicArrayList, playerInputId: int32, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface): SelectedRTSLayersPlayerGameInput =
-    result = SelectedRTSLayersPlayerGameInput()
+    result = jnewNamed(SelectedRTSLayersPlayerGameInput(), "org.allbinary.game.input.SelectedRTSLayersPlayerGameInput")
     initSelectedRTSLayersPlayerGameInput(result, towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface)
 
 method setAllBinaryGameLayerManager*(this: SelectedRTSLayersPlayerGameInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) {.base.} =

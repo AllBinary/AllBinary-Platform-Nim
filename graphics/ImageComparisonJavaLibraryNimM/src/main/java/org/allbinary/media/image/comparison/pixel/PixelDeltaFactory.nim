@@ -98,7 +98,7 @@ proc initPixelDeltaFactory*(this: PixelDeltaFactory) =
         discard
 
 proc newPixelDeltaFactory*(): PixelDeltaFactory =
-    result = PixelDeltaFactory()
+    result = jnewNamed(PixelDeltaFactory(), "org.allbinary.media.image.comparison.pixel.PixelDeltaFactory")
     initPixelDeltaFactory(result)
 
 proc getInstance*(t: typedesc[PixelDeltaFactory], x: int32, y: int32, rgb1: int32, rgb2: int32): PixelDelta {.discardable.} =

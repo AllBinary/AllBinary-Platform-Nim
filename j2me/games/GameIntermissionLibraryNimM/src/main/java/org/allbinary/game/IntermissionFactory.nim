@@ -61,7 +61,7 @@ proc initIntermissionFactory*(this: IntermissionFactory) =
     this.initFieldsIntermissionFactory()
 
 proc newIntermissionFactory*(): IntermissionFactory =
-    result = IntermissionFactory()
+    result = jnewNamed(IntermissionFactory(), "org.allbinary.game.IntermissionFactory")
     initIntermissionFactory(result)
 
 proc getInstance*(t: typedesc[IntermissionFactory]): IntermissionFactory {.discardable.} =

@@ -36,7 +36,7 @@ proc initWorkFlowTag*(this: WorkFlowTag) =
         this.setTagRequestHelperFactory(newWorkFlowHelperFactory())
 
 proc newWorkFlowTag*(): WorkFlowTag =
-    result = WorkFlowTag()
+    result = jnewNamed(WorkFlowTag(), "admin.tags.WorkFlowTag")
     initWorkFlowTag(result)
 
 when declared(newWorkFlowTagHook0):

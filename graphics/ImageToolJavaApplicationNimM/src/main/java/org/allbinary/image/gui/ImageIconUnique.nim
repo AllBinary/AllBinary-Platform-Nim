@@ -44,7 +44,7 @@ proc initImageIconUnique*(this: ImageIconUnique, bufferedImage: BufferedImage, i
         this.setId(index)
 
 proc newImageIconUnique*(bufferedImage: BufferedImage, index: int32): ImageIconUnique =
-    result = ImageIconUnique()
+    result = jnewNamed(ImageIconUnique(), "org.allbinary.image.gui.ImageIconUnique")
     initImageIconUnique(result, bufferedImage, index)
 
 method getId*(this: ImageIconUnique): int32 {.discardable.} =

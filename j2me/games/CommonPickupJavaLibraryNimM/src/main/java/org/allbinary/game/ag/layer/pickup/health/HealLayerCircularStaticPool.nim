@@ -41,10 +41,10 @@ export HealLayerModule
 
 proc initHealLayerCircularStaticPool*(this: HealLayerCircularStaticPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32) =
         initAllBinaryLayerCircularPool(this)
-        jSuperStatement(procCall AllBinaryLayerCircularPool(this).initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total))
+        jSuperStatement(procCall(AllBinaryLayerCircularPool(this).initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface, total)))
 
 proc newHealLayerCircularStaticPool*(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32): HealLayerCircularStaticPool =
-    result = HealLayerCircularStaticPool()
+    result = jnewNamed(HealLayerCircularStaticPool(), "org.allbinary.game.ag.layer.pickup.health.HealLayerCircularStaticPool")
     initHealLayerCircularStaticPool(result, allbinaryLayerFactoryInterface, total)
 
 method visit*(this: HealLayerCircularStaticPool, sourceLayerInterface: AllBinaryLayer) {.base.} =

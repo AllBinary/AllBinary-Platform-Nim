@@ -83,14 +83,14 @@ proc initLevelHudWidget*(this: LevelHudWidget, maxlevel: int32, location: int32,
         this.updateMaxHeight = 14
 
 proc newLevelHudWidget*(maxlevel: int32, location: int32, direction: int32): LevelHudWidget =
-    result = LevelHudWidget()
+    result = jnewNamed(LevelHudWidget(), "org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget")
     initLevelHudWidget(result, maxlevel, location, direction)
 
 method updateMeasurement*(this: LevelHudWidget, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.updateMaxWidth = font.getSize() *% 4
         this.offset = font.charsWidth(this.levelString, 0, this.levelString.length) +% font.getSize()
-        jSuperStatement(procCall BasicHud(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(BasicHud(this).updateMeasurement(graphics)))
 
 method update*(this: LevelHudWidget) {.base.} =
         this.levelNumberCharArray = this.primitiveLongUtil.getCharArray(this.level)
@@ -117,7 +117,7 @@ method isComplete*(this: LevelHudWidget): bool {.base, discardable.} =
             return true
 
 method paint*(this: LevelHudWidget, graphics: Graphics) =
-        jSuperStatement(procCall BasicHud(this).paintDX(graphics, this.levelString, 0, this.levelString.length, this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset))
+        jSuperStatement(procCall(BasicHud(this).paintDX(graphics, this.levelString, 0, this.levelString.length, this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset)))
 
 method paintThreed*(this: LevelHudWidget, graphics: Graphics) =
         discard

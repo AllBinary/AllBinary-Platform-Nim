@@ -90,7 +90,7 @@ proc initTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory*(this: Tou
         initBaseResourceAnimationInterfaceFactoryInterfaceFactory(this, name, StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable(), StdUtil.getInstance().createHashtable())
 
 proc newTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory*(name: string): TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory =
-    result = TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory()
+    result = jnewNamed(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(), "org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory")
     initTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(result, name)
 
 method init*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, level: int32) =
@@ -168,14 +168,14 @@ method initImageCache*(this: TouchButtonResourceAnimationInterfaceFactoryInterfa
             discard
         else:
             this.add(touchButtonStartResource.HINT, nullAnimationFactory)
-        jSuperStatement(procCall BaseResourceAnimationInterfaceFactoryInterfaceFactory(this).init(level))
+        jSuperStatement(procCall(BaseResourceAnimationInterfaceFactoryInterfaceFactory(this).init(level)))
 
 method isLoadingLevel*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory, level: int32): bool {.discardable.} =
         let resourceLoadingLevelFactory: ResourceLoadingLevelFactory = ResourceLoadingLevelFactory.getInstance()
         if level == resourceLoadingLevelFactory.LOAD_TOUCH.getLevel():
             return true
         else:
-            return procCall BaseResourceAnimationInterfaceFactoryInterfaceFactory(this).isLoadingLevel(level)
+            return procCall(BaseResourceAnimationInterfaceFactoryInterfaceFactory(this).isLoadingLevel(level))
 
 method isFeature*(this: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory): bool {.discardable.} =
         if (not Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().OPENGL)):

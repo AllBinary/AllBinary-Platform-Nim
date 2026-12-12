@@ -41,7 +41,7 @@ proc initViewEditorWebStoreAdminUserFactory*(this: ViewEditorWebStoreAdminUserFa
         discard
 
 proc newViewEditorWebStoreAdminUserFactory*(): ViewEditorWebStoreAdminUserFactory =
-    result = ViewEditorWebStoreAdminUserFactory()
+    result = jnewNamed(ViewEditorWebStoreAdminUserFactory(), "org.allbinary.business.user.modules.admin.store.web.view.editor.ViewEditorWebStoreAdminUserFactory")
     initViewEditorWebStoreAdminUserFactory(result)
 
 method getInstance*(this: ViewEditorWebStoreAdminUserFactory): UserInterface {.discardable.} =

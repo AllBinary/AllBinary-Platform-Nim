@@ -51,7 +51,7 @@ proc initTagStrings*(this: TagStrings) =
     this.initFieldsTagStrings()
 
 proc newTagStrings*(): TagStrings =
-    result = TagStrings()
+    result = jnewNamed(TagStrings(), "tags.TagStrings")
     initTagStrings(result)
 
 proc getInstance*(t: typedesc[TagStrings]): TagStrings {.discardable.} =

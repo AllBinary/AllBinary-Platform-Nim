@@ -161,7 +161,7 @@ proc initDiveAndDirectionalTrackingAI*(this: DiveAndDirectionalTrackingAI, owner
         this.init()
 
 proc newDiveAndDirectionalTrackingAI*(ownerLayerInterface: AllBinaryLayer, artificialIntelligenceInterface: ArtificialIntelligenceInterface, gameInput: GameInput, visitor: Visitor): DiveAndDirectionalTrackingAI =
-    result = DiveAndDirectionalTrackingAI()
+    result = jnewNamed(DiveAndDirectionalTrackingAI(), "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI")
     initDiveAndDirectionalTrackingAI(result, ownerLayerInterface, artificialIntelligenceInterface, gameInput, visitor)
 
 method processAI*(this: DiveAndDirectionalTrackingAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -269,7 +269,7 @@ method dive*(this: DiveAndDirectionalTrackingAI) {.base.} =
         this.aiVistor.visit(this)
 
 method attack*(this: DiveAndDirectionalTrackingAI) {.base.} =
-        jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM1))
+        jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_NUM1)))
 
 method drop*(this: DiveAndDirectionalTrackingAI) {.base.} =
         if this.timeDelayHelper.isTime(this.gameTickTimeDelayHelper.startTime):
@@ -315,10 +315,10 @@ method setLastDirection*(this: DiveAndDirectionalTrackingAI, lastDirection: Dire
         this.lastDirection = lastDirection
         var value: int32 = this.getLastDirection().getValue()
         if value < 4:
-            jSuperStatement(procCall BasicAI(this).setLastKey(this.directionToKeyMap[value]))
+            jSuperStatement(procCall(BasicAI(this).setLastKey(this.directionToKeyMap[value])))
 
 method setLastKey*(this: DiveAndDirectionalTrackingAI, lastKey: int32) =
-        jSuperStatement(procCall BasicAI(this).setLastKey(lastKey))
+        jSuperStatement(procCall(BasicAI(this).setLastKey(lastKey)))
         if this.getLastKey() == Canvas.LEFT:
             this.lastDirection = DirectionFactory.getInstance().LEFT
             discard
@@ -336,7 +336,7 @@ method getLastDirection*(this: DiveAndDirectionalTrackingAI): Direction {.base, 
 
 method toString*(this: DiveAndDirectionalTrackingAI): string {.discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall BasicAI(this).toString())
+        stringBuffer.append(procCall(BasicAI(this).toString()))
         stringBuffer.append(" LastDirection: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getLastDirection()))
         return stringBuffer.toString()

@@ -42,7 +42,7 @@ proc initABStringComponent*(this: ABStringComponent, backgroundBasicColor: Basic
         discard
 
 proc newABStringComponent*(backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABStringComponent =
-    result = ABStringComponent()
+    result = jnewNamed(ABStringComponent(), "org.allbinary.graphics.form.item.ABStringComponent")
     initABStringComponent(result, backgroundBasicColor, foregroundBasicColor)
 
 method getForegroundBasicColor*(this: ABStringComponent): BasicColor {.base, discardable.} =

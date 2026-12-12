@@ -120,12 +120,12 @@ proc initUserEntity*(this: UserEntity) =
         this.setTableName(this.tableNameOfUserEntity)
 
 proc newUserEntity*(): UserEntity =
-    result = UserEntity()
+    result = jnewNamed(UserEntity(), "org.allbinary.data.tables.user.UserEntity")
     initUserEntity(result)
 
 method insert*(this: UserEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfUserEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -141,7 +141,7 @@ method getStoreManagers*(this: UserEntity, storeFrontInterface: StoreFrontInterf
         var usersVector: BasicArrayList = newBasicArrayListD()
         keysAndValues.put(UserRoleData.NAME.toString(), UserRoleFactory.getInstance().STOREMANAGER.toString())
         keysAndValues.put(UserData.PERMISSIONS, storeFrontInterface.getName())
-        var usersHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var usersHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         var size: int32 = usersHashMapVector.size()
         block:
             var i: int32 = 0
@@ -159,7 +159,7 @@ method getUsersWithRole*(this: UserEntity, userRole: UserRole): BasicArrayList {
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         var usersVector: BasicArrayList = newBasicArrayListD()
         keysAndValues.put(UserRoleData.NAME.toString(), userRole.toString())
-        var usersHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var usersHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         let size: int32 = usersHashMapVector.size()
         block:
             var index: int32 = 0
@@ -174,7 +174,7 @@ method getUsers*(this: UserEntity, storeFrontInterface: StoreFrontInterface): Ba
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         var usersVector: BasicArrayList = newBasicArrayListD()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeFrontInterface.getName())
-        var usersHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var usersHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         let size: int32 = usersHashMapVector.size()
         block:
             var index: int32 = 0
@@ -188,7 +188,7 @@ method getUsers*(this: UserEntity, storeFrontInterface: StoreFrontInterface): Ba
 method getUser*(this: UserEntity, userName: string): UserInterface {.base, discardable.} =
         var row: HashMap = StdUtil.getInstance().createHashMap()
         row.put(UserData.USERNAME, userName)
-        var userHashMap: HashMap = procCall AbSqlBean(this).getRow(row)
+        var userHashMap: HashMap = procCall(AbSqlBean(this).getRow(row))
         if (not jIsNil(userHashMap)):
             return CreateUserFactory.getInstance(userHashMap)
         else:
@@ -196,7 +196,7 @@ method getUser*(this: UserEntity, userName: string): UserInterface {.base, disca
 
 method deleteWhere*(this: UserEntity, key: string, value: string) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(key, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfUserEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere")
         except CatchableError as jcaught:
@@ -207,8 +207,8 @@ method deleteWhere*(this: UserEntity, key: string, value: string) =
 method login*(this: UserEntity, userName: string, password: string): string {.base, discardable.} =
         try:
             var isUserNameAndPasswordCorrect: int32 = 0
-            var jresult: string = procCall AbSqlBean(this).getField(UserData.USERNAME, userName, UserData.PASSWORD)
-            var encryption: string = procCall AbSqlBean(this).getField(UserData.USERNAME, userName, EntryData.getInstance().ENCRYPTION)
+            var jresult: string = procCall(AbSqlBean(this).getField(UserData.USERNAME, userName, UserData.PASSWORD))
+            var encryption: string = procCall(AbSqlBean(this).getField(UserData.USERNAME, userName, EntryData.getInstance().ENCRYPTION))
             if (not jIsNil(encryption)) and jCompareTo(encryption, this.stringUtil.EMPTY_STRING) != 0:
                 isUserNameAndPasswordCorrect = jCompareTo(jresult, newSuperCrypt(jParseInt(encryption).intValue()).encrypt(password))
                 discard
@@ -246,10 +246,10 @@ method login*(this: UserEntity, userName: string, password: string): string {.ba
             return "Error"
 
 method update*(this: UserEntity, userName: string, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(UserData.USERNAME, userName, updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(UserData.USERNAME, userName, updatedValues)))
 
 method dropTables*(this: UserEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method createTableStatement*(this: UserEntity): string {.base, discardable.} =
         let entryData: EntryData = EntryData.getInstance()
@@ -258,10 +258,10 @@ method createTableStatement*(this: UserEntity): string {.base, discardable.} =
         return stringBuffer.toString()
 
 method createTable*(this: UserEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: UserEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newUserEntityHook0):
     newUserEntityHook0 = proc (): AbSqlBean = newUserEntity()

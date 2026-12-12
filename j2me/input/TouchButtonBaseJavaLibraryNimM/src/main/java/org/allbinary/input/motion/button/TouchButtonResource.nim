@@ -32,6 +32,6 @@ proc initTouchButtonResource*(this: TouchButtonResource, resource: string, hint:
         this.HINT = hint
 
 proc newTouchButtonResource*(resource: string, hint: string): TouchButtonResource =
-    result = TouchButtonResource()
+    result = jnewNamed(TouchButtonResource(), "org.allbinary.input.motion.button.TouchButtonResource")
     initTouchButtonResource(result, resource, hint)
 

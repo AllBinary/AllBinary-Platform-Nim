@@ -53,7 +53,7 @@ proc initGenericTrackingLayerCircularStaticPool*(this: GenericTrackingLayerCircu
         discard
 
 proc newGenericTrackingLayerCircularStaticPool*(): GenericTrackingLayerCircularStaticPool =
-    result = GenericTrackingLayerCircularStaticPool()
+    result = jnewNamed(GenericTrackingLayerCircularStaticPool(), "org.allbinary.game.tracking.GenericTrackingLayerCircularStaticPool")
     initGenericTrackingLayerCircularStaticPool(result)
 
 proc getInstance*(t: typedesc[GenericTrackingLayerCircularStaticPool]): GenericTrackingLayerCircularStaticPool {.discardable.} =

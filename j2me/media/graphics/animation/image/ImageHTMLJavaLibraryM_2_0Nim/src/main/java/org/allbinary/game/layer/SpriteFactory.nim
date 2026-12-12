@@ -60,7 +60,7 @@ proc initSpriteFactory*(this: SpriteFactory) =
     this.initFieldsSpriteFactory()
 
 proc newSpriteFactory*(): SpriteFactory =
-    result = SpriteFactory()
+    result = jnewNamed(SpriteFactory(), "org.allbinary.game.layer.SpriteFactory")
     initSpriteFactory(result)
 
 proc getInstance*(t: typedesc[SpriteFactory]): SpriteFactory {.discardable.} =

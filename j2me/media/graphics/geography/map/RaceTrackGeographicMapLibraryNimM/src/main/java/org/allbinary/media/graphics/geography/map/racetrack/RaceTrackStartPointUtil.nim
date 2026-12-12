@@ -44,7 +44,7 @@ proc initRaceTrackStartPointUtil*(this: RaceTrackStartPointUtil) =
     discard
 
 proc newRaceTrackStartPointUtil*(): RaceTrackStartPointUtil =
-    result = RaceTrackStartPointUtil()
+    result = jnewNamed(RaceTrackStartPointUtil(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackStartPointUtil")
     initRaceTrackStartPointUtil(result)
 
 proc get*(t: typedesc[RaceTrackStartPointUtil], geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, index: int32): GPoint {.discardable.} =

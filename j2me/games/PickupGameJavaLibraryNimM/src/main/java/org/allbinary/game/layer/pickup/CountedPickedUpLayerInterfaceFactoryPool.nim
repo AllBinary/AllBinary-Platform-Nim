@@ -62,7 +62,7 @@ proc initCountedPickedUpLayerInterfaceFactoryPool*(this: CountedPickedUpLayerInt
         this.list = newBasicArrayListD()
 
 proc newCountedPickedUpLayerInterfaceFactoryPool*(): CountedPickedUpLayerInterfaceFactoryPool =
-    result = CountedPickedUpLayerInterfaceFactoryPool()
+    result = jnewNamed(CountedPickedUpLayerInterfaceFactoryPool(), "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool")
     initCountedPickedUpLayerInterfaceFactoryPool(result)
 
 method getList*(this: CountedPickedUpLayerInterfaceFactoryPool): BasicArrayList {.base, discardable.} =

@@ -62,7 +62,7 @@ proc initAnyRandomDropCellPositionGenerator*(this: AnyRandomDropCellPositionGene
     this.initFieldsAnyRandomDropCellPositionGenerator()
 
 proc newAnyRandomDropCellPositionGenerator*(): AnyRandomDropCellPositionGenerator =
-    result = AnyRandomDropCellPositionGenerator()
+    result = jnewNamed(AnyRandomDropCellPositionGenerator(), "org.allbinary.media.graphics.geography.map.drop.AnyRandomDropCellPositionGenerator")
     initAnyRandomDropCellPositionGenerator(result)
 
 method update*(this: AnyRandomDropCellPositionGenerator, allBinaryGameLayerManager: AllBinaryGameLayerManager, geographicMapInterface: BasicGeographicMap) =

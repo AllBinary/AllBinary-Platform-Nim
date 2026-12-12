@@ -49,7 +49,7 @@ proc initRemoteHighScoresProcessorFactory*(this: RemoteHighScoresProcessorFactor
     discard
 
 proc newRemoteHighScoresProcessorFactory*(): RemoteHighScoresProcessorFactory =
-    result = RemoteHighScoresProcessorFactory()
+    result = jnewNamed(RemoteHighScoresProcessorFactory(), "org.allbinary.game.score.remote.RemoteHighScoresProcessorFactory")
     initRemoteHighScoresProcessorFactory(result)
 
 proc getInstance*(t: typedesc[RemoteHighScoresProcessorFactory]): RemoteHighScoresProcessorInterface {.discardable.} =

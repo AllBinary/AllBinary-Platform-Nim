@@ -46,7 +46,7 @@ proc initOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer*(this: Opti
         initLayerProcessor(this, newOptimizedAllBinaryCollisionLayerManager())
 
 proc newOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer*(): OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer =
-    result = OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer()
+    result = jnewNamed(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(), "org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer")
     initOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer(result)
 
 method processAt*(this: OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, startIndex: int32) =

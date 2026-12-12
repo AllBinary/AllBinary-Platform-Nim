@@ -38,7 +38,7 @@ proc initImageArrayRotationAnimationCacheableInterfaceFactory*(this: ImageArrayR
     discard
 
 proc newImageArrayRotationAnimationCacheableInterfaceFactory*(): ImageArrayRotationAnimationCacheableInterfaceFactory =
-    result = ImageArrayRotationAnimationCacheableInterfaceFactory()
+    result = jnewNamed(ImageArrayRotationAnimationCacheableInterfaceFactory(), "org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory")
     initImageArrayRotationAnimationCacheableInterfaceFactory(result)
 
 method getInstance*(this: ImageArrayRotationAnimationCacheableInterfaceFactory, key: JObject): CacheableInterface {.discardable.} =

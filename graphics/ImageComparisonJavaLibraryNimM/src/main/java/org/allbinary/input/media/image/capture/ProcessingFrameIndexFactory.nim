@@ -50,7 +50,7 @@ proc initProcessingFrameIndexFactory*(this: ProcessingFrameIndexFactory) =
         discard
 
 proc newProcessingFrameIndexFactory*(): ProcessingFrameIndexFactory =
-    result = ProcessingFrameIndexFactory()
+    result = jnewNamed(ProcessingFrameIndexFactory(), "org.allbinary.input.media.image.capture.ProcessingFrameIndexFactory")
     initProcessingFrameIndexFactory(result)
 
 proc next*(t: typedesc[ProcessingFrameIndexFactory]): int64 {.discardable.} =

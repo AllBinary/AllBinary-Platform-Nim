@@ -41,7 +41,7 @@ proc initInputProcessor*(this: InputProcessor) =
     this.initFieldsInputProcessor()
 
 proc newInputProcessor*(): InputProcessor =
-    result = InputProcessor()
+    result = jnewNamed(InputProcessor(), "org.allbinary.game.input.InputProcessor")
     initInputProcessor(result)
 
 method keyPressedByDevice*(this: InputProcessor, keyCode: int32, deviceId: int32) {.base.} =

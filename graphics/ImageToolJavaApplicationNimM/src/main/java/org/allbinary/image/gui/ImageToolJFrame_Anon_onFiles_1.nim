@@ -39,7 +39,7 @@ proc initImageToolJFrame_Anon_onFiles_1*(this: ImageToolJFrame_Anon_onFiles_1) =
         discard
 
 proc newImageToolJFrame_Anon_onFiles_1*(): ImageToolJFrame_Anon_onFiles_1 =
-    result = ImageToolJFrame_Anon_onFiles_1()
+    result = jnewNamed(ImageToolJFrame_Anon_onFiles_1(), "org.allbinary.image.gui.ImageToolJFrame_Anon_onFiles_1")
     initImageToolJFrame_Anon_onFiles_1(result)
 
 method compare*(this: ImageToolJFrame_Anon_onFiles_1, file1: JFile, file2: JFile): int32 {.discardable.} =

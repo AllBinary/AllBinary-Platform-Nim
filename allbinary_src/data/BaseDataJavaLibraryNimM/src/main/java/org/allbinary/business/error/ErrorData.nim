@@ -58,7 +58,7 @@ proc initErrorData*(this: ErrorData) =
         discard
 
 proc newErrorData*(): ErrorData =
-    result = ErrorData()
+    result = jnewNamed(ErrorData(), "org.allbinary.business.error.ErrorData")
     initErrorData(result)
 
 when defined(jStaticCheck):

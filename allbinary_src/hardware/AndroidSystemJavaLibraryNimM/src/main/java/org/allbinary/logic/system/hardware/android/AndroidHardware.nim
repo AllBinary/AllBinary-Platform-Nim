@@ -86,7 +86,7 @@ proc initAndroidHardware*(this: AndroidHardware) =
             raise newJException("Exception", "Not Enough Data For A Valid License On Linux")
 
 proc newAndroidHardware*(): AndroidHardware =
-    result = AndroidHardware()
+    result = jnewNamed(AndroidHardware(), "org.allbinary.logic.system.hardware.android.AndroidHardware")
     initAndroidHardware(result)
 
 method init*(this: AndroidHardware, filePath: string) {.base.} =

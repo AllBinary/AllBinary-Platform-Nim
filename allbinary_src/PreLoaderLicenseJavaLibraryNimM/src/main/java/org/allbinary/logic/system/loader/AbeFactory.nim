@@ -87,7 +87,7 @@ proc initAbeFactory*(this: AbeFactory) =
         discard
 
 proc newAbeFactory*(): AbeFactory =
-    result = AbeFactory()
+    result = jnewNamed(AbeFactory(), "org.allbinary.logic.system.loader.AbeFactory")
     initAbeFactory(result)
 
 method getInstance*(this: AbeFactory, abeClientInformation: AbeClientInformationInterface, className: string): JObject {.base, discardable.} =

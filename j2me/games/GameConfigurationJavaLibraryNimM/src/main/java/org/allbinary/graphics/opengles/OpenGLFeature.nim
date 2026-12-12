@@ -32,7 +32,7 @@ proc initOpenGLFeature*(this: OpenGLFeature, name: string) =
         initFeature(this, name)
 
 proc newOpenGLFeature*(name: string): OpenGLFeature =
-    result = OpenGLFeature()
+    result = jnewNamed(OpenGLFeature(), "org.allbinary.graphics.opengles.OpenGLFeature")
     initOpenGLFeature(result, name)
 
 when declared(newOpenGLFeatureHook1):

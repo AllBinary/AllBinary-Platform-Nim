@@ -121,6 +121,6 @@ proc initNameSpaceRequestParamData*(this: NameSpaceRequestParamData) =
         discard
 
 proc newNameSpaceRequestParamData*(): NameSpaceRequestParamData =
-    result = NameSpaceRequestParamData()
+    result = jnewNamed(NameSpaceRequestParamData(), "org.allbinary.logic.communication.http.request.NameSpaceRequestParamData")
     initNameSpaceRequestParamData(result)
 

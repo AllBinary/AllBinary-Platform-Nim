@@ -63,7 +63,7 @@ proc initAdvertisementAreaConstraints*(this: AdvertisementAreaConstraints, docum
         this.twoDimensionConstraintsInterface = newTwoDimensionalConstraint(node)
 
 proc newAdvertisementAreaConstraints*(document: Document): AdvertisementAreaConstraints =
-    result = AdvertisementAreaConstraints()
+    result = jnewNamed(AdvertisementAreaConstraints(), "org.allbinary.business.advertisement.area.AdvertisementAreaConstraints")
     initAdvertisementAreaConstraints(result, document)
 
 method setDisplayInBrowserContraints*(this: AdvertisementAreaConstraints, displayInBrowserContraintsInterface: DisplayInBrowserContraintsInterface) {.base.} =

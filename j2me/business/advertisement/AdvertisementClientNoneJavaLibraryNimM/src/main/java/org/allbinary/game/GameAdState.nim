@@ -47,14 +47,14 @@ proc initGameAdState*(this: GameAdState, adConfiguration: AdConfiguration) =
         VirtualKeyboardEventHandler.getInstance().addListenerInterface(this)
 
 proc newGameAdState*(adConfiguration: AdConfiguration): GameAdState =
-    result = GameAdState()
+    result = jnewNamed(GameAdState(), "org.allbinary.game.GameAdState")
     initGameAdState(result, adConfiguration)
 
 method onVirtualKeyboardEvent*(this: GameAdState, virtualKeyboardEvent: VirtualKeyboardEvent) =
         discard
 
 method onEvent*(this: GameAdState, eventObject: AllBinaryEventObject) =
-        jSuperStatement(procCall GameAdStateBase(this).onEvent(eventObject))
+        jSuperStatement(procCall(GameAdStateBase(this).onEvent(eventObject)))
 
 when declared(newGameAdStateHook1):
     newGameAdStateHook1 = proc (adConfiguration: AdConfiguration): GameAdStateBase = newGameAdState(adConfiguration)

@@ -77,7 +77,7 @@ proc initCategoryEntity*(this: CategoryEntity, categoryFactoryInterface: Categor
         this.setTableName(this.tableNameOfCategoryEntity)
 
 proc newCategoryEntity*(categoryFactoryInterface: CategoryFactoryInterface): CategoryEntity =
-    result = CategoryEntity()
+    result = jnewNamed(CategoryEntity(), "org.allbinary.data.tables.category.CategoryEntity")
     initCategoryEntity(result, categoryFactoryInterface)
 
 proc initCategoryEntity*(this: CategoryEntity) =
@@ -86,7 +86,7 @@ proc initCategoryEntity*(this: CategoryEntity) =
         this.setTableName(this.tableNameOfCategoryEntity)
 
 proc newCategoryEntity*(): CategoryEntity =
-    result = CategoryEntity()
+    result = jnewNamed(CategoryEntity(), "org.allbinary.data.tables.category.CategoryEntity")
     initCategoryEntity(result)
 
 method insert*(this: CategoryEntity, category: Category) =
@@ -95,7 +95,7 @@ method insert*(this: CategoryEntity, category: Category) =
             var values: BasicArrayList = newBasicArrayListD()
             values.add(categoryVector.get(0))
             values.add(categoryVector.get(1))
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfCategoryEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -105,7 +105,7 @@ method insert*(this: CategoryEntity, category: Category) =
 
 method delete*(this: CategoryEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(CategoryData.getInstance().NAME, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(CategoryData.getInstance().NAME, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfCategoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -128,16 +128,16 @@ method createTableStatement*(this: CategoryEntity): string {.base, discardable.}
         return stringBuffer.toString()
 
 method createTable*(this: CategoryEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method update*(this: CategoryEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(CategoryData.getInstance().NAME, jstr(updatedValues.get(CategoryData.getInstance().NAME)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(CategoryData.getInstance().NAME, jCastString(updatedValues.get(CategoryData.getInstance().NAME)), updatedValues)))
 
 method dropTable*(this: CategoryEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method insert*(this: CategoryEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 when declared(newCategoryEntityHook1):
     newCategoryEntityHook1 = proc (categoryFactoryInterface: CategoryFactoryInterface): AbSqlBean = newCategoryEntity(categoryFactoryInterface)

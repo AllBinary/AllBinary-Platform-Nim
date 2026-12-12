@@ -41,7 +41,7 @@ proc initSingleLayerLayerProcessor*(this: SingleLayerLayerProcessor) =
         initLayerProcessor(this, newSingleLayerLayerManager())
 
 proc newSingleLayerLayerProcessor*(): SingleLayerLayerProcessor =
-    result = SingleLayerLayerProcessor()
+    result = jnewNamed(SingleLayerLayerProcessor(), "org.allbinary.layer.SingleLayerLayerProcessor")
     initSingleLayerLayerProcessor(result)
 
 method process*(this: SingleLayerLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager) =

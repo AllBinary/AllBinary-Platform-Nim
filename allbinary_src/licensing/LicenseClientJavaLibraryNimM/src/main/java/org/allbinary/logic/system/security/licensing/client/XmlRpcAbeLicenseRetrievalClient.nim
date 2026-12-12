@@ -70,7 +70,7 @@ proc initXmlRpcAbeLicenseRetrievalClient*(this: XmlRpcAbeLicenseRetrievalClient,
         this.initFieldsXmlRpcAbeLicenseRetrievalClient()
 
 proc newXmlRpcAbeLicenseRetrievalClient*(clientInfo: AbeClientInformationInterface): XmlRpcAbeLicenseRetrievalClient =
-    result = XmlRpcAbeLicenseRetrievalClient()
+    result = jnewNamed(XmlRpcAbeLicenseRetrievalClient(), "org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient")
     initXmlRpcAbeLicenseRetrievalClient(result, clientInfo)
 
 method get*(this: XmlRpcAbeLicenseRetrievalClient, anyType: JObject, cryptInterface: CryptInterface): JObject {.base, discardable.} =

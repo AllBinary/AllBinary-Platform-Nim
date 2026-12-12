@@ -74,7 +74,7 @@ proc initImagesRatioUtil*(this: ImagesRatioUtil) =
         discard
 
 proc newImagesRatioUtil*(): ImagesRatioUtil =
-    result = ImagesRatioUtil()
+    result = jnewNamed(ImagesRatioUtil(), "org.allbinary.media.image.ImagesRatioUtil")
     initImagesRatioUtil(result)
 
 method isEqual*(this: ImagesRatioUtil, bufferedImageArray: JArray[BufferedImage], totalImages: int32): bool {.base, discardable.} =

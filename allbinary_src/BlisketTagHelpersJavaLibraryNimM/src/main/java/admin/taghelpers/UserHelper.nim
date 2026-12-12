@@ -97,7 +97,7 @@ proc initUserHelper*(this: UserHelper, hashMap: HashMap, pageContext: PageContex
         this.portion = newPortion(hashMap)
 
 proc newUserHelper*(hashMap: HashMap, pageContext: PageContext): UserHelper =
-    result = UserHelper()
+    result = jnewNamed(UserHelper(), "admin.taghelpers.UserHelper")
     initUserHelper(result, hashMap, pageContext)
 
 method delete*(this: UserHelper): string {.discardable.} =
@@ -125,7 +125,7 @@ method delete*(this: UserHelper): string {.discardable.} =
 method insert*(this: UserHelper): string {.discardable.} =
         try:
             var userInterface: UserInterface = NewUserFactory.getInstance(this.request, this.hashMap)
-            var enable: string = jstr(this.hashMap.get(EntryData.getInstance().ENABLE))
+            var enable: string = jCastString(this.hashMap.get(EntryData.getInstance().ENABLE))
             if (not StringValidationUtil.getInstance().isEmpty(enable)):
                 userInterface.setEnable(enable)
             var values: BasicArrayList = userInterface.toVector()

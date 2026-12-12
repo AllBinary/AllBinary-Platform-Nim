@@ -47,7 +47,7 @@ proc initSoundThreadPool*(this: SoundThreadPool) =
     discard
 
 proc newSoundThreadPool*(): SoundThreadPool =
-    result = SoundThreadPool()
+    result = jnewNamed(SoundThreadPool(), "org.allbinary.thread.SoundThreadPool")
     initSoundThreadPool(result)
 
 proc getInstance*(t: typedesc[SoundThreadPool]): ThreadPool {.discardable.} =

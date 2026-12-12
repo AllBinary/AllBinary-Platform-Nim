@@ -112,7 +112,7 @@ proc initOrderItemsEntity*(this: OrderItemsEntity) =
         this.setTableName(this.tableNameOfOrderItemsEntity)
 
 proc newOrderItemsEntity*(): OrderItemsEntity =
-    result = OrderItemsEntity()
+    result = jnewNamed(OrderItemsEntity(), "org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity")
     initOrderItemsEntity(result)
 
 method insert*(this: OrderItemsEntity, userName: string, order: OrderInterface) {.base.} =
@@ -129,7 +129,7 @@ method insert*(this: OrderItemsEntity, userName: string, order: OrderInterface) 
                 var i: int32 = 0
                 while i < itemsSize:
                     defer: i = i +% 1
-                    var item: string = jstr(itemsArray[i])
+                    var item: string = jCastString(itemsArray[i])
                     var itemInterface: ItemInterface = inventoryEntity.getItem(item)
                     vector = newBasicArrayListD()
                     vector.add(newOrderItemIdGenerator().getNext())
@@ -190,7 +190,7 @@ method setStatus*(this: OrderItemsEntity, orderId: string, groupId: string, stat
             whereHashMap.put(OrderData.ID, orderId)
             whereHashMap.put(ShippingMethodData.GROUP, groupId)
             updateHashMap.put(OrderHistoryData.STATUS, status)
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereHashMap, updateHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereHashMap, updateHashMap)))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -198,13 +198,13 @@ method setStatus*(this: OrderItemsEntity, orderId: string, groupId: string, stat
 
 method isEverythingShipped*(this: OrderItemsEntity, orderId: string): bool {.base, discardable.} =
         try:
-            let itemStatusVector: BasicArrayList = procCall AbSqlBean(this).getColumnWhere(OrderHistoryData.STATUS, OrderData.ID, orderId)
+            let itemStatusVector: BasicArrayList = procCall(AbSqlBean(this).getColumnWhere(OrderHistoryData.STATUS, OrderData.ID, orderId))
             let size: int32 = itemStatusVector.size()
             block:
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var status: string = jstr(itemStatusVector.get(index))
+                    var status: string = jCastString(itemStatusVector.get(index))
                     if jCompareTo(status, OrderHistoryData.SHIPPED) != 0:
                         return false
             return true
@@ -219,7 +219,7 @@ method getBasketReview*(this: OrderItemsEntity, orderId: string): BasketReview {
             var basketReview: BasketReview = newBasketReview()
             var keyValues: HashMap = StdUtil.getInstance().createHashMap()
             keyValues.put(OrderData.ID, orderId)
-            var items: BasicArrayList = procCall AbSqlBean(this).getRows(keyValues)
+            var items: BasicArrayList = procCall(AbSqlBean(this).getRows(keyValues))
             var entryData: EntryData = EntryData.getInstance()
             if (not jIsNil(items)) and items.size() > 0:
                 let EMPTY_STRING: string = StringUtil.getInstance().EMPTY_STRING
@@ -347,13 +347,13 @@ method createTableStatement*(this: OrderItemsEntity): string {.base, discardable
         return stringBuffer.toString()
 
 method createTable*(this: OrderItemsEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: OrderItemsEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method insert*(this: OrderItemsEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 when declared(newOrderItemsEntityHook0):
     newOrderItemsEntityHook0 = proc (): AbSqlBean = newOrderItemsEntity()

@@ -70,7 +70,7 @@ proc initOnDemandLoader*(this: OnDemandLoader, onDemandResourcesFactory: OnDeman
         this.resourceAnimationInterfaceFactoryInterfaceFactory = resourceAnimationInterfaceFactoryInterfaceFactory
 
 proc newOnDemandLoader*(onDemandResourcesFactory: OnDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory: BaseResourceAnimationInterfaceFactoryInterfaceFactory): OnDemandLoader =
-    result = OnDemandLoader()
+    result = jnewNamed(OnDemandLoader(), "org.allbinary.game.layer.resources.OnDemandLoader")
     initOnDemandLoader(result, onDemandResourcesFactory, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, resourceAnimationInterfaceFactoryInterfaceFactory)
 
 method init*(this: OnDemandLoader, imageCache: ImageCache, level: int32, loadingString: string) {.base.} =

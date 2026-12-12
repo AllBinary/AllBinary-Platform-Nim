@@ -98,7 +98,7 @@ proc initInventoryUploadMediaUtil*(this: InventoryUploadMediaUtil, storeFrontInt
         this.itemInterface = itemInterface
 
 proc newInventoryUploadMediaUtil*(storeFrontInterface: StoreFrontInterface, itemInterface: ItemInterface): InventoryUploadMediaUtil =
-    result = InventoryUploadMediaUtil()
+    result = jnewNamed(InventoryUploadMediaUtil(), "views.admin.inventory.InventoryUploadMediaUtil")
     initInventoryUploadMediaUtil(result, storeFrontInterface, itemInterface)
 
 method saveFiles*(this: InventoryUploadMediaUtil, byteArray: JArray[int8], fileName: string, mediaData: MediaData): ItemInterface {.base, discardable.} =

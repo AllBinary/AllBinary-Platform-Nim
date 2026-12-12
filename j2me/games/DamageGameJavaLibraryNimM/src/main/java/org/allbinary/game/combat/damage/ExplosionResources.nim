@@ -62,7 +62,7 @@ proc initExplosionResources*(this: ExplosionResources) =
         discard
 
 proc newExplosionResources*(): ExplosionResources =
-    result = ExplosionResources()
+    result = jnewNamed(ExplosionResources(), "org.allbinary.game.combat.damage.ExplosionResources")
     initExplosionResources(result)
 
 when defined(jStaticCheck):

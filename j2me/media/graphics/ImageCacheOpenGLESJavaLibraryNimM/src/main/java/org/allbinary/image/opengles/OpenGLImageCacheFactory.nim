@@ -51,7 +51,7 @@ proc initOpenGLImageCacheFactory*(this: OpenGLImageCacheFactory) =
     discard
 
 proc newOpenGLImageCacheFactory*(): OpenGLImageCacheFactory =
-    result = OpenGLImageCacheFactory()
+    result = jnewNamed(OpenGLImageCacheFactory(), "org.allbinary.image.opengles.OpenGLImageCacheFactory")
     initOpenGLImageCacheFactory(result)
 
 proc getInstance*(t: typedesc[OpenGLImageCacheFactory]): ImageCache {.discardable.} =

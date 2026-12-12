@@ -70,7 +70,7 @@ proc initNewUserView*(this: NewUserView, transformInfoInterface: TransformInfoIn
         this.user = NewUserFactory.getInstance()
 
 proc newNewUserView*(transformInfoInterface: TransformInfoInterface): NewUserView =
-    result = NewUserView()
+    result = jnewNamed(NewUserView(), "views.admin.user.NewUserView")
     initNewUserView(result, transformInfoInterface)
 
 method isValid*(this: NewUserView): bool {.base, discardable.} =
@@ -100,7 +100,7 @@ method toValidationInfoNode*(this: NewUserView, document: Document): Node {.base
         return nil
 
 method getTransformInfoInterface*(this: NewUserView): TransformInfoInterface {.discardable.} =
-        return procCall UserView(this).getTransformInfoInterface()
+        return procCall(UserView(this).getTransformInfoInterface())
 
 when declared(newNewUserViewHook1):
     newNewUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UserView = newNewUserView(transformInfoInterface)

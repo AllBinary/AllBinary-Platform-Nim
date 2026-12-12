@@ -63,7 +63,7 @@ proc initProgressCanvasFactory*(this: ProgressCanvasFactory) =
     discard
 
 proc newProgressCanvasFactory*(): ProgressCanvasFactory =
-    result = ProgressCanvasFactory()
+    result = jnewNamed(ProgressCanvasFactory(), "org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
     initProgressCanvasFactory(result)
 
 proc getInstance*(t: typedesc[ProgressCanvasFactory]): ProgressCanvas {.discardable.} =

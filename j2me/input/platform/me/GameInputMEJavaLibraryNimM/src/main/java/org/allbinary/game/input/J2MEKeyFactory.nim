@@ -73,7 +73,7 @@ proc initJ2MEKeyFactory*(this: J2MEKeyFactory) =
         discard
 
 proc newJ2MEKeyFactory*(): J2MEKeyFactory =
-    result = J2MEKeyFactory()
+    result = jnewNamed(J2MEKeyFactory(), "org.allbinary.game.input.J2MEKeyFactory")
     initJ2MEKeyFactory(result)
 
 method init*(this: J2MEKeyFactory) {.base.} =

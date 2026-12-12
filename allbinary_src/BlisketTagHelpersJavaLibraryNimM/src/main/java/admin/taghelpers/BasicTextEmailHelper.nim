@@ -64,12 +64,12 @@ proc initBasicTextEmailHelper*(this: BasicTextEmailHelper, hashMap: HashMap, pag
         this.hashMap = hashMap
 
 proc newBasicTextEmailHelper*(hashMap: HashMap, pageContext: PageContext): BasicTextEmailHelper =
-    result = BasicTextEmailHelper()
+    result = jnewNamed(BasicTextEmailHelper(), "admin.taghelpers.BasicTextEmailHelper")
     initBasicTextEmailHelper(result, hashMap, pageContext)
 
 method send*(this: BasicTextEmailHelper) {.base.} =
-        var adminEmailSubject: string = jstr(this.hashMap.get("Subject"))
-        var adminEmailTextBody: string = jstr(this.hashMap.get("Body"))
+        var adminEmailSubject: string = jCastString(this.hashMap.get("Subject"))
+        var adminEmailTextBody: string = jCastString(this.hashMap.get("Body"))
         var adminBasicEmailInfo: BasicEmailInfo = BasicEmailInfo(JObject(newAdminEmailInfo(adminEmailSubject, adminEmailTextBody)))
         var adminEmailInfo: EmailInfo = newEmailInfo(adminBasicEmailInfo)
         var adminUserEmailEventHandler: UserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance().getInstance(this.abeClientInformation, UserEmailEventNameData.INSTALLER)

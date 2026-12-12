@@ -57,7 +57,7 @@ proc initNoPlayerGameInput*(this: NoPlayerGameInput) =
         initPlayerGameInput(this, newBasicArrayListD(), newBasicArrayListD(), -1)
 
 proc newNoPlayerGameInput*(): NoPlayerGameInput =
-    result = NoPlayerGameInput()
+    result = jnewNamed(NoPlayerGameInput(), "org.allbinary.game.input.NoPlayerGameInput")
     initNoPlayerGameInput(result)
 
 method onDownGameKeyEvent*(this: NoPlayerGameInput, gameKeyEvent: GameKeyEvent) =

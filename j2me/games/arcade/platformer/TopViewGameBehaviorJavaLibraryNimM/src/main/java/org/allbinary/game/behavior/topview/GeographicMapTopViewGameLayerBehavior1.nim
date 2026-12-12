@@ -82,7 +82,7 @@ proc initGeographicMapTopViewGameLayerBehavior1*(this: GeographicMapTopViewGameL
         this.offsetY = offsetY
 
 proc newGeographicMapTopViewGameLayerBehavior1*(maxGravityActionIndex: int32, autoStepBlocks: bool, offsetY: int32): GeographicMapTopViewGameLayerBehavior1 =
-    result = GeographicMapTopViewGameLayerBehavior1()
+    result = jnewNamed(GeographicMapTopViewGameLayerBehavior1(), "org.allbinary.game.behavior.topview.GeographicMapTopViewGameLayerBehavior1")
     initGeographicMapTopViewGameLayerBehavior1(result, maxGravityActionIndex, autoStepBlocks, offsetY)
 
 method gravity*(this: GeographicMapTopViewGameLayerBehavior1, velocityProperties: VelocityProperties, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) =

@@ -31,6 +31,6 @@ proc initLicenseLoadingType*(this: LicenseLoadingType, name: string) =
         discard
 
 proc newLicenseLoadingType*(name: string): LicenseLoadingType =
-    result = LicenseLoadingType()
+    result = jnewNamed(LicenseLoadingType(), "org.allbinary.game.midlet.LicenseLoadingType")
     initLicenseLoadingType(result, name)
 

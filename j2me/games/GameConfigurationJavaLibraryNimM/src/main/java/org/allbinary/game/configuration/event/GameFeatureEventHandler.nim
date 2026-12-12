@@ -59,7 +59,7 @@ proc initGameFeatureEventHandler*(this: GameFeatureEventHandler) =
         discard
 
 proc newGameFeatureEventHandler*(): GameFeatureEventHandler =
-    result = GameFeatureEventHandler()
+    result = jnewNamed(GameFeatureEventHandler(), "org.allbinary.game.configuration.event.GameFeatureEventHandler")
     initGameFeatureEventHandler(result)
 
 proc getInstance*(t: typedesc[GameFeatureEventHandler]): GameFeatureEventHandler {.discardable.} =

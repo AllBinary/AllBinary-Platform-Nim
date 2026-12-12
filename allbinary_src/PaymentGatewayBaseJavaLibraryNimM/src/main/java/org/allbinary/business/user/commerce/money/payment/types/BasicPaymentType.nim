@@ -76,7 +76,7 @@ proc initBasicPaymentType*(this: BasicPaymentType, paymentMethod: string) =
         this.init(paymentMethod)
 
 proc newBasicPaymentType*(paymentMethod: string): BasicPaymentType =
-    result = BasicPaymentType()
+    result = jnewNamed(BasicPaymentType(), "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType")
     initBasicPaymentType(result, paymentMethod)
 
 proc initBasicPaymentType*(this: BasicPaymentType, paymentMethod: string, paymentGatewayInterfaceFactoryInterface: PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface: PaymentGatewayDomNodeFactoryInterface) =
@@ -86,7 +86,7 @@ proc initBasicPaymentType*(this: BasicPaymentType, paymentMethod: string, paymen
         this.paymentGatewayDomNodeFactoryInterface = paymentGatewayDomNodeFactoryInterface
 
 proc newBasicPaymentType*(paymentMethod: string, paymentGatewayInterfaceFactoryInterface: PaymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface: PaymentGatewayDomNodeFactoryInterface): BasicPaymentType =
-    result = BasicPaymentType()
+    result = jnewNamed(BasicPaymentType(), "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType")
     initBasicPaymentType(result, paymentMethod, paymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface)
 
 method init*(this: BasicPaymentType, paymentMethod: string) {.base.} =

@@ -55,7 +55,7 @@ proc initBlisketServletUtil*(this: BlisketServletUtil) =
     discard
 
 proc newBlisketServletUtil*(): BlisketServletUtil =
-    result = BlisketServletUtil()
+    result = jnewNamed(BlisketServletUtil(), "org.allbinary.servlet.BlisketServletUtil")
     initBlisketServletUtil(result)
 
 proc getInstance*(t: typedesc[BlisketServletUtil]): BlisketServletUtil {.discardable.} =

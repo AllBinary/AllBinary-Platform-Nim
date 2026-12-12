@@ -107,7 +107,7 @@ proc initBasicItemData*(this: BasicItemData) =
     this.initFieldsBasicItemData()
 
 proc newBasicItemData*(): BasicItemData =
-    result = BasicItemData()
+    result = jnewNamed(BasicItemData(), "org.allbinary.business.user.commerce.inventory.item.BasicItemData")
     initBasicItemData(result)
 
 proc getInstance*(t: typedesc[BasicItemData]): BasicItemData {.discardable.} =

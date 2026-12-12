@@ -119,7 +119,7 @@ proc initOpenGLESImage*(this: OpenGLESImage, image: JQ_javax_microedition_lcdui_
         this.textureFactory = textureFactory
 
 proc newOpenGLESImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage =
-    result = OpenGLESImage()
+    result = jnewNamed(OpenGLESImage(), "org.allbinary.image.opengles.OpenGLESImage")
     initOpenGLESImage(result, image, bitmapFactory, textureFactory)
 
 method set*(this: OpenGLESImage, gl: GL) =

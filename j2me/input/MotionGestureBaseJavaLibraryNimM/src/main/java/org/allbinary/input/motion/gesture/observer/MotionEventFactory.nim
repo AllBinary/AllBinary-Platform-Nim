@@ -74,7 +74,7 @@ proc initMotionEventFactory*(this: MotionEventFactory, source: JObject, id: int3
         MotionEventFactory.index = TouchMotionGestureFactory.getInstance().LAST_MOTION.getId()
 
 proc newMotionEventFactory*(source: JObject, id: int32): MotionEventFactory =
-    result = MotionEventFactory()
+    result = jnewNamed(MotionEventFactory(), "org.allbinary.input.motion.gesture.observer.MotionEventFactory")
     initMotionEventFactory(result, source, id)
 
 method getInstance*(this: MotionEventFactory): AllBinaryEventObject {.discardable.} =

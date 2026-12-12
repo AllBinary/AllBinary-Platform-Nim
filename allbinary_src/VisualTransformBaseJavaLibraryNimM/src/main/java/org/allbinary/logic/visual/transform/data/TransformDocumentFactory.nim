@@ -36,7 +36,7 @@ proc initTransformDocumentFactory*(this: TransformDocumentFactory) =
         discard
 
 proc newTransformDocumentFactory*(): TransformDocumentFactory =
-    result = TransformDocumentFactory()
+    result = jnewNamed(TransformDocumentFactory(), "org.allbinary.logic.visual.transform.data.TransformDocumentFactory")
     initTransformDocumentFactory(result)
 
 proc getInstance*(t: typedesc[TransformDocumentFactory]): TransformDocumentInterface {.discardable.} =

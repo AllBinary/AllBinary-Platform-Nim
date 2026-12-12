@@ -89,7 +89,7 @@ proc initGameConfigurationUtil*(this: GameConfigurationUtil) =
     this.initFieldsGameConfigurationUtil()
 
 proc newGameConfigurationUtil*(): GameConfigurationUtil =
-    result = GameConfigurationUtil()
+    result = jnewNamed(GameConfigurationUtil(), "org.allbinary.game.configuration.GameConfigurationUtil")
     initGameConfigurationUtil(result)
 
 proc getInstance*(t: typedesc[GameConfigurationUtil]): GameConfigurationUtil {.discardable.} =

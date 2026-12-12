@@ -53,7 +53,7 @@ proc initUserConfigurationDomDocumentMapping*(this: UserConfigurationDomDocument
         this.userConfigurationInterface = userConfigurationInterface
 
 proc newUserConfigurationDomDocumentMapping*(userConfigurationInterface: UserConfigurationInterface): UserConfigurationDomDocumentMapping =
-    result = UserConfigurationDomDocumentMapping()
+    result = jnewNamed(UserConfigurationDomDocumentMapping(), "org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping")
     initUserConfigurationDomDocumentMapping(result, userConfigurationInterface)
 
 method toXmlDoc*(this: UserConfigurationDomDocumentMapping): Document {.discardable.} =

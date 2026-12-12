@@ -47,7 +47,7 @@ proc initLoadedShaderManager*(this: LoadedShaderManager) =
     discard
 
 proc newLoadedShaderManager*(): LoadedShaderManager =
-    result = LoadedShaderManager()
+    result = jnewNamed(LoadedShaderManager(), "org.allbinary.graphics.opengles.shader.LoadedShaderManager")
     initLoadedShaderManager(result)
 
 proc getInstance*(t: typedesc[LoadedShaderManager]): ShaderManager {.discardable.} =

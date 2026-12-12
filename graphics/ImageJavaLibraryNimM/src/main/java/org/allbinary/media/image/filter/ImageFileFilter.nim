@@ -34,7 +34,7 @@ proc initImageFileFilter*(this: ImageFileFilter) =
     when declared(initFileFilter): initFileFilter(this)
 
 proc newImageFileFilter*(): ImageFileFilter =
-    result = ImageFileFilter()
+    result = jnewNamed(ImageFileFilter(), "org.allbinary.media.image.filter.ImageFileFilter")
     initImageFileFilter(result)
 
 method accept*(this: ImageFileFilter, f: JFile): bool {.discardable.} =

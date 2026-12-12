@@ -55,7 +55,7 @@ proc initCryptServiceFactory*(this: CryptServiceFactory) =
         discard
 
 proc newCryptServiceFactory*(): CryptServiceFactory =
-    result = CryptServiceFactory()
+    result = jnewNamed(CryptServiceFactory(), "org.allbinary.bundle.logic.system.loader.CryptServiceFactory")
     initCryptServiceFactory(result)
 
 method getService*(this: CryptServiceFactory, bundle: Bundle, registration: ServiceRegistration): JObject {.base, discardable.} =

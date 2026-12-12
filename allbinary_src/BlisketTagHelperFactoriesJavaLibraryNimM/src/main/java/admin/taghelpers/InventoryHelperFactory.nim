@@ -53,7 +53,7 @@ proc initInventoryHelperFactory*(this: InventoryHelperFactory) =
         discard
 
 proc newInventoryHelperFactory*(): InventoryHelperFactory =
-    result = InventoryHelperFactory()
+    result = jnewNamed(InventoryHelperFactory(), "admin.taghelpers.InventoryHelperFactory")
     initInventoryHelperFactory(result)
 
 method getInstance*(this: InventoryHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -71,7 +71,7 @@ proc initEditTitleBodyValidationView*(this: EditTitleBodyValidationView, transfo
         this.initFieldsEditTitleBodyValidationView()
 
 proc newEditTitleBodyValidationView*(transformInfoInterface: TransformInfoInterface): EditTitleBodyValidationView =
-    result = EditTitleBodyValidationView()
+    result = jnewNamed(EditTitleBodyValidationView(), "views.business.context.modules.storefront.customizer.bodies.generic.title.EditTitleBodyValidationView")
     initEditTitleBodyValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditTitleBodyValidationView): bool {.base, discardable.} =
@@ -104,7 +104,7 @@ method toValidationInfoNode*(this: EditTitleBodyValidationView, document: Docume
         return nil
 
 method getTransformInfoInterface*(this: EditTitleBodyValidationView): TransformInfoInterface {.discardable.} =
-        return procCall TitleBodyCustomizerView(this).getTransformInfoInterface()
+        return procCall(TitleBodyCustomizerView(this).getTransformInfoInterface())
 
 when declared(newEditTitleBodyValidationViewHook1):
     newEditTitleBodyValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TitleBodyCustomizerView = newEditTitleBodyValidationView(transformInfoInterface)

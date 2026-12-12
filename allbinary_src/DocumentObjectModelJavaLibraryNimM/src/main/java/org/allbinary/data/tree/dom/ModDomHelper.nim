@@ -64,7 +64,7 @@ proc initModDomHelper*(this: ModDomHelper) =
         discard
 
 proc newModDomHelper*(): ModDomHelper =
-    result = ModDomHelper()
+    result = jnewNamed(ModDomHelper(), "org.allbinary.data.tree.dom.ModDomHelper")
     initModDomHelper(result)
 
 proc createTextNode*(t: typedesc[ModDomHelper], document: Document, name: string, text: string): Node {.discardable.} =
@@ -111,14 +111,14 @@ proc createNameValueNodes*(t: typedesc[ModDomHelper], document: Document, node: 
             while i < size:
                 defer: i = i +% 1
                 var objectKey: JObject = keyArray[i]
-                var name: string = jstr(objectKey)
+                var name: string = jCastString(objectKey)
                 var anyType: JObject = JObject(JObject(hashMap.get(objectKey)))
                 if (jIsNil(anyType)):
                     var value: string = stringUtil.EMPTY_STRING
                     node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
                     discard
                 elif (anyType of JBoxedString):
-                    var value: string = stringUtil.getNonNull(jstr(anyType))
+                    var value: string = stringUtil.getNonNull(jCastString(anyType))
                     node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
                     discard
                 elif (anyType of HashMap):
@@ -136,7 +136,7 @@ proc createNameValueNodes*(t: typedesc[ModDomHelper], document: Document, rootNo
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var value: string = stringUtil.getNonNull(jstr(valueVector.get(i)))
+                var value: string = stringUtil.getNonNull(jCastString(valueVector.get(i)))
                 node.appendChild(ModDomHelper.createNameValueNodes(document, duplicateNodeName, value))
         return node
 
@@ -148,7 +148,7 @@ proc createNameValueIndexNodes*(t: typedesc[ModDomHelper], document: Document, r
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var value: string = stringUtil.getNonNull(jstr(valueVector.get(index)))
+                var value: string = stringUtil.getNonNull(jCastString(valueVector.get(index)))
                 node.appendChild(ModDomHelper.createNameValueIndexNodes(document, duplicateNodeName, index, value))
         return node
 
@@ -165,9 +165,9 @@ proc createNodeWithValueNodes*(t: typedesc[ModDomHelper], document: Document, no
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var name: string = jstr(keyArray[i])
+                var name: string = jCastString(keyArray[i])
                 var anyType: JObject = JObject(JObject(hashMap.get(name)))
-                var value: string = stringUtil.getNonNull(jstr(anyType))
+                var value: string = stringUtil.getNonNull(jCastString(anyType))
                 node.appendChild(ModDomHelper.createTextNode(document, name, value))
         return node
 

@@ -51,7 +51,7 @@ proc initUserRole*(this: UserRole, aBasicUserRole: BasicUserRole, aUserFactoryIn
         this.userFactoryInterface = aUserFactoryInterface
 
 proc newUserRole*(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRole =
-    result = UserRole()
+    result = jnewNamed(UserRole(), "org.allbinary.business.user.role.UserRole")
     initUserRole(result, aBasicUserRole, aUserFactoryInterface)
 
 method toString*(this: UserRole): string {.discardable.} =

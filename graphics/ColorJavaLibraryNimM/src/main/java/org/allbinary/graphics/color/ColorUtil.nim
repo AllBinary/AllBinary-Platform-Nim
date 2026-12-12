@@ -49,7 +49,7 @@ proc initColorUtil*(this: ColorUtil) =
     discard
 
 proc newColorUtil*(): ColorUtil =
-    result = ColorUtil()
+    result = jnewNamed(ColorUtil(), "org.allbinary.graphics.color.ColorUtil")
     initColorUtil(result)
 
 proc getInstance*(t: typedesc[ColorUtil]): ColorUtil {.discardable.} =

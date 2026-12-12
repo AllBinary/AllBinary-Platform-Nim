@@ -43,7 +43,7 @@ proc initGPointCircularPool*(this: GPointCircularPool, size: int32) =
                 this.OBJECT_ARRAY[index] = CustomGPoint.getInstance3(0, 0)
 
 proc newGPointCircularPool*(size: int32): GPointCircularPool =
-    result = GPointCircularPool()
+    result = jnewNamed(GPointCircularPool(), "org.allbinary.graphics.GPointCircularPool")
     initGPointCircularPool(result, size)
 
 when declared(newGPointCircularPoolHook1):

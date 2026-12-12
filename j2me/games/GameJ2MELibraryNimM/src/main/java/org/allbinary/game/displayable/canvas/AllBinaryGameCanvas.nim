@@ -727,7 +727,7 @@ proc initAllBinaryGameCanvas*(this: AllBinaryGameCanvas, commandListener: Comman
         DisplayChangeEventHandler.getInstance().addListenerInterface(this)
 
 proc newAllBinaryGameCanvas*(commandListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool): AllBinaryGameCanvas =
-    result = AllBinaryGameCanvas()
+    result = jnewNamed(AllBinaryGameCanvas(), "org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
     initAllBinaryGameCanvas(result, commandListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)
 
 method updateMeasurement*(this: AllBinaryGameCanvas, graphics: Graphics) =
@@ -752,10 +752,10 @@ method getInGameMenuBehavior*(this: AllBinaryGameCanvas): BaseMenuBehavior {.bas
 
 method setCurrentThread*(this: AllBinaryGameCanvas) =
         if J2MEUtil.isHTML():
-            jSuperStatement(procCall RunnableCanvas(this).setCurrentThreadFake())
+            jSuperStatement(procCall(RunnableCanvas(this).setCurrentThreadFake()))
             discard
         else:
-            jSuperStatement(procCall RunnableCanvas(this).setCurrentThread())
+            jSuperStatement(procCall(RunnableCanvas(this).setCurrentThread()))
 
 method onEvent*(this: AllBinaryGameCanvas, eventObject: AllBinaryEventObject) =
         ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, this)
@@ -778,7 +778,7 @@ method updateMenuFromEvent*(this: AllBinaryGameCanvas, displayChangeEvent: Displ
         this.myFontProcessor = this.updateMyFontProcessor
 
 method processSleep*(this: AllBinaryGameCanvas) =
-        jSuperStatement(procCall RunnableCanvas(this).processSleep())
+        jSuperStatement(procCall(RunnableCanvas(this).processSleep()))
         if AllBinaryMediaManager.update():
             if (not this.primaryPlayerQueue.process()):
                 this.secondaryPlayerQueue.process()
@@ -851,7 +851,7 @@ method updateMenu2*(this: AllBinaryGameCanvas) {.base.} =
 method pause*(this: AllBinaryGameCanvas) =
         this.gameBehavior.pause(this)
         this.closeMenu()
-        jSuperStatement(procCall RunnableCanvas(this).pause())
+        jSuperStatement(procCall(RunnableCanvas(this).pause()))
         this.touchButtonFactory.toggle(this.isPaused(), BasicArrayListUtil.getInstance().getImmutableInstance())
         this.tsUtil.gc()
 
@@ -859,7 +859,7 @@ method unPause*(this: AllBinaryGameCanvas) =
         this.logUtil.putF(this.commonStrings.START, this, this.gameStrings.UNPAUSE)
         this.closeMenu()
         this.tsUtil.gc()
-        jSuperStatement(procCall RunnableCanvas(this).unPause())
+        jSuperStatement(procCall(RunnableCanvas(this).unPause()))
         this.touchButtonFactory.toggle(this.isPaused(), BasicArrayListUtil.getInstance().getImmutableInstance())
         this.gameBehavior.unPause(this)
 
@@ -1241,7 +1241,7 @@ method loadState*(this: AllBinaryGameCanvas) {.base.} =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.LOAD)
         var hashtable: ABHashtable = this.getLoadStateHashtable()
         if (not jIsNil(hashtable)) and hashtable.size() > 0:
-            let levelAsString: string = jstr(hashtable.get(JObject(JObject(GameInfo.LEVEL_NAME))))
+            let levelAsString: string = jCastString(hashtable.get(JObject(JObject(GameInfo.LEVEL_NAME))))
             let level: int32 = jValueOfInt(levelAsString).intValue()
             let gameInfo: GameInfo = this.gameLayerManager.getGameInfo()
             gameInfo.setCurrentLevel(level)
@@ -1337,7 +1337,7 @@ method threadInit*(this: AllBinaryGameCanvas) {.base.} =
         discard
 
 method processGame*(this: AllBinaryGameCanvas) {.base.} =
-        jSuperStatement(procCall RunnableCanvas(this).process())
+        jSuperStatement(procCall(RunnableCanvas(this).process()))
         if AllBinaryMediaManager.update():
             if (not this.primaryPlayerQueue.process()):
                 this.secondaryPlayerQueue.process()
@@ -1417,7 +1417,7 @@ method run3*(this: AllBinaryGameCanvas) {.base.} =
         this.processLoopSleep()
 
 method setRunning*(this: AllBinaryGameCanvas, running: bool) =
-        jSuperStatement(procCall RunnableCanvas(this).setRunning(running))
+        jSuperStatement(procCall(RunnableCanvas(this).setRunning(running)))
         try:
             let features: Features = Features.getInstance()
             if running:
@@ -1652,10 +1652,10 @@ method getType*(this: AllBinaryGameCanvas): int32 {.discardable.} =
         return AllBinaryGameCanvas.TYPE
 
 method getTitle*(this: AllBinaryGameCanvas): string {.discardable.} =
-        return procCall RunnableCanvas(this).getTitle()
+        return procCall(RunnableCanvas(this).getTitle())
 
 method isPaused*(this: AllBinaryGameCanvas): bool {.discardable.} =
-        return procCall RunnableCanvas(this).isPaused()
+        return procCall(RunnableCanvas(this).isPaused())
 
 when declared(newAllBinaryGameCanvasHook5):
     newAllBinaryGameCanvasHook5 = proc (commandListener: CommandListener, gameLayerManager: AllBinaryGameLayerManager, highScoresFactoryInterface: HighScoresFactoryInterface, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, buffered: bool): RunnableCanvas = newAllBinaryGameCanvas(commandListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered)

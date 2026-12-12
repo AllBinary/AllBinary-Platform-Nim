@@ -57,12 +57,12 @@ proc initStoreFrontComponent*(this: StoreFrontComponent, transformInfoInterface:
             this.newStoreFrontInterface.setName(this.getWeblisketSession().getStoreName())
 
 proc newStoreFrontComponent*(transformInfoInterface: TransformInfoInterface): StoreFrontComponent =
-    result = StoreFrontComponent()
+    result = jnewNamed(StoreFrontComponent(), "views.admin.storefront.StoreFrontComponent")
     initStoreFrontComponent(result, transformInfoInterface)
 
 method view*(this: StoreFrontComponent): string {.discardable.} =
         try:
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

@@ -32,7 +32,7 @@ proc initAbFileItemFactory*(this: AbFileItemFactory) =
         when declared(initDefaultFileItemFactory): initDefaultFileItemFactory(this)
 
 proc newAbFileItemFactory*(): AbFileItemFactory =
-    result = AbFileItemFactory()
+    result = jnewNamed(AbFileItemFactory(), "org.allbinary.logic.communication.http.AbFileItemFactory")
     initAbFileItemFactory(result)
 
 when declared(newAbFileItemFactoryHook0):

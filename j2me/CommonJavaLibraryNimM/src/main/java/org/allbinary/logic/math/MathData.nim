@@ -74,7 +74,7 @@ proc initMathData*(this: MathData) =
         this.MULTIPLY = CommonPhoneStrings.getInstance().STAR
 
 proc newMathData*(): MathData =
-    result = MathData()
+    result = jnewNamed(MathData(), "org.allbinary.logic.math.MathData")
     initMathData(result)
 
 when defined(jStaticCheck):

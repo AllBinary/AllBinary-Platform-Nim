@@ -72,7 +72,7 @@ proc initAbCrypt*(this: AbCrypt, algorithm: string) =
         this.algorithm = algorithm
 
 proc newAbCrypt*(algorithm: string): AbCrypt =
-    result = AbCrypt()
+    result = jnewNamed(AbCrypt(), "org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt")
     initAbCrypt(result, algorithm)
 
 method init*(this: AbCrypt, keyAsString: string) {.base.} =

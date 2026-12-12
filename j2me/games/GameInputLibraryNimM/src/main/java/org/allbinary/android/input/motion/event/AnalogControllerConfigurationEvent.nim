@@ -32,7 +32,7 @@ proc initAnalogControllerConfigurationEvent*(this: AnalogControllerConfiguration
         initAllBinaryEventObject(this, anyType)
 
 proc newAnalogControllerConfigurationEvent*(anyType: JObject): AnalogControllerConfigurationEvent =
-    result = AnalogControllerConfigurationEvent()
+    result = jnewNamed(AnalogControllerConfigurationEvent(), "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent")
     initAnalogControllerConfigurationEvent(result, anyType)
 
 when declared(newAnalogControllerConfigurationEventHook1):

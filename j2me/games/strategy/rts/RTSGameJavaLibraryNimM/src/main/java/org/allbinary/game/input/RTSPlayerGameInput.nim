@@ -177,7 +177,7 @@ proc initRTSPlayerGameInput*(this: RTSPlayerGameInput, gameCanvas: AllBinaryGame
         this.layerPositionFinderInterface = layerPositionFinderInterface
 
 proc newRTSPlayerGameInput*(gameCanvas: AllBinaryGameCanvas, inputList: BasicArrayList, playerInputId: int32, towerInfoPaintable: RTSLayerInfoPaintable, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerPositionFinderInterface: LayerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface: SelectRTSLayerVisitorFactoryInterface): RTSPlayerGameInput =
-    result = RTSPlayerGameInput()
+    result = jnewNamed(RTSPlayerGameInput(), "org.allbinary.game.input.RTSPlayerGameInput")
     initRTSPlayerGameInput(result, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface)
 
 method setAllBinaryGameLayerManager*(this: RTSPlayerGameInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) {.base.} =

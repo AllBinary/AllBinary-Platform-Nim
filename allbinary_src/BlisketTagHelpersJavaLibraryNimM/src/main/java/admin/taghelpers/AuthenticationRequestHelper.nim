@@ -93,7 +93,7 @@ proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
 
 proc newAuthenticationRequestHelper*(hashMap: HashMap, pageContext: PageContext): AuthenticationRequestHelper =
-    result = AuthenticationRequestHelper()
+    result = jnewNamed(AuthenticationRequestHelper(), "admin.taghelpers.AuthenticationRequestHelper")
     initAuthenticationRequestHelper(result, hashMap, pageContext)
 
 proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap: HashMap, httpServletRequest: HttpServletRequest) =
@@ -103,7 +103,7 @@ proc initAuthenticationRequestHelper*(this: AuthenticationRequestHelper, hashMap
         this.request = httpServletRequest
 
 proc newAuthenticationRequestHelper*(hashMap: HashMap, httpServletRequest: HttpServletRequest): AuthenticationRequestHelper =
-    result = AuthenticationRequestHelper()
+    result = jnewNamed(AuthenticationRequestHelper(), "admin.taghelpers.AuthenticationRequestHelper")
     initAuthenticationRequestHelper(result, hashMap, httpServletRequest)
 
 method generateNewPassword*(this: AuthenticationRequestHelper): string {.base, discardable.} =

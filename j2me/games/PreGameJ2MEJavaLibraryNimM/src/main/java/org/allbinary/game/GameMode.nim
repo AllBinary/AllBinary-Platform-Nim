@@ -96,7 +96,7 @@ proc initGameMode*(this: GameMode, name: string) =
         this.setName(name)
 
 proc newGameMode*(name: string): GameMode =
-    result = GameMode()
+    result = jnewNamed(GameMode(), "org.allbinary.game.GameMode")
     initGameMode(result, name)
 
 method setName*(this: GameMode, name: string) {.base.} =

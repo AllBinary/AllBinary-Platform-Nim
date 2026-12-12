@@ -65,7 +65,7 @@ proc initOpenGLESImageExclusionUtil*(this: OpenGLESImageExclusionUtil) =
         discard
 
 proc newOpenGLESImageExclusionUtil*(): OpenGLESImageExclusionUtil =
-    result = OpenGLESImageExclusionUtil()
+    result = jnewNamed(OpenGLESImageExclusionUtil(), "org.allbinary.image.opengles.OpenGLESImageExclusionUtil")
     initOpenGLESImageExclusionUtil(result)
 
 method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image): bool {.base, discardable.} =
@@ -80,7 +80,7 @@ method isCustomScaling*(this: OpenGLESImageExclusionUtil, image: JQ_javax_microe
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    name = jstr(this.list.get(index))
+                    name = jCastString(this.list.get(index))
                     if jStartsWith(imageName, name):
                         isNormalScaling = true
         if isNormalScaling:

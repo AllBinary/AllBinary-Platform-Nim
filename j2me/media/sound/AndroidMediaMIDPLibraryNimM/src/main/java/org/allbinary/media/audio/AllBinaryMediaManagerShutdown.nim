@@ -49,7 +49,7 @@ proc initAllBinaryMediaManagerShutdown*(this: AllBinaryMediaManagerShutdown) =
     discard
 
 proc newAllBinaryMediaManagerShutdown*(): AllBinaryMediaManagerShutdown =
-    result = AllBinaryMediaManagerShutdown()
+    result = jnewNamed(AllBinaryMediaManagerShutdown(), "org.allbinary.media.audio.AllBinaryMediaManagerShutdown")
     initAllBinaryMediaManagerShutdown(result)
 
 proc shutdown*(t: typedesc[AllBinaryMediaManagerShutdown], soundsFactoryInterface: SoundsFactoryInterface) =

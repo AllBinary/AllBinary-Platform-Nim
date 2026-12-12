@@ -70,7 +70,7 @@ proc initBasicTextEmailHelperFactory*(this: BasicTextEmailHelperFactory) =
         discard
 
 proc newBasicTextEmailHelperFactory*(): BasicTextEmailHelperFactory =
-    result = BasicTextEmailHelperFactory()
+    result = jnewNamed(BasicTextEmailHelperFactory(), "admin.taghelpers.BasicTextEmailHelperFactory")
     initBasicTextEmailHelperFactory(result)
 
 method getInstance*(this: BasicTextEmailHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

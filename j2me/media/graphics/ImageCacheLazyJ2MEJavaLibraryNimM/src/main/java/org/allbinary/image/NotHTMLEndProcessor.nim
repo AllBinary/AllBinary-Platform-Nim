@@ -39,7 +39,7 @@ proc initNotHTMLEndProcessor*(this: NotHTMLEndProcessor, jouter: ImageCache) =
     initProcessor(this)
 
 proc newNotHTMLEndProcessor*(jouter: ImageCache): NotHTMLEndProcessor =
-    result = NotHTMLEndProcessor()
+    result = jnewNamed(NotHTMLEndProcessor(), "org.allbinary.image.NotHTMLEndProcessor")
     initNotHTMLEndProcessor(result, jouter)
 
 method process*(this: NotHTMLEndProcessor) =

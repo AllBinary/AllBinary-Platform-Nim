@@ -90,7 +90,7 @@ proc initBasicColor*(this: BasicColor, alphaValue: int32, value: int32, name: st
         this.value = tempValue
 
 proc newBasicColor*(alphaValue: int32, value: int32, name: string): BasicColor =
-    result = BasicColor()
+    result = jnewNamed(BasicColor(), "org.allbinary.graphics.color.BasicColor")
     initBasicColor(result, alphaValue, value, name)
 
 method intValue*(this: BasicColor): int32 {.base, discardable.} =

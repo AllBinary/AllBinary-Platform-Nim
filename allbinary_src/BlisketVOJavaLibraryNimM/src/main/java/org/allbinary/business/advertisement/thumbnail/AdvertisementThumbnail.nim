@@ -48,7 +48,7 @@ proc initAdvertisementThumbnail*(this: AdvertisementThumbnail) =
         discard
 
 proc newAdvertisementThumbnail*(): AdvertisementThumbnail =
-    result = AdvertisementThumbnail()
+    result = jnewNamed(AdvertisementThumbnail(), "org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnail")
     initAdvertisementThumbnail(result)
 
 method getFileName*(this: AdvertisementThumbnail): string {.discardable.} =

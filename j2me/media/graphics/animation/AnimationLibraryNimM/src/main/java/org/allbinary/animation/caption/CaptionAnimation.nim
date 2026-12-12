@@ -60,7 +60,7 @@ proc initCaptionAnimation*(this: CaptionAnimation, animationInterface: Animation
         this.dy = dy
 
 proc newCaptionAnimation*(animationInterface: Animation, overlayAnimationInterface: Animation, captionDx: int32, captionDy: int32, dx: int32, dy: int32): CaptionAnimation =
-    result = CaptionAnimation()
+    result = jnewNamed(CaptionAnimation(), "org.allbinary.animation.caption.CaptionAnimation")
     initCaptionAnimation(result, animationInterface, overlayAnimationInterface, captionDx, captionDy, dx, dy)
 
 method nextFrame*(this: CaptionAnimation) =

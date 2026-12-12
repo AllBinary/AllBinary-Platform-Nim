@@ -41,7 +41,7 @@ proc initScrollOverImmediateAI*(this: ScrollOverImmediateAI, ownerLayerInterface
         initBasicAI(this, ownerLayerInterface, gameInput)
 
 proc newScrollOverImmediateAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ScrollOverImmediateAI =
-    result = ScrollOverImmediateAI()
+    result = jnewNamed(ScrollOverImmediateAI(), "org.allbinary.game.ag.ai.ScrollOverImmediateAI")
     initScrollOverImmediateAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: ScrollOverImmediateAI, allBinaryLayerManager: AllBinaryLayerManager) =

@@ -61,7 +61,7 @@ proc initVectorAnimationInterfaceFactory*(this: VectorAnimationInterfaceFactory,
         this.animationBehaviorFactory = animationBehaviorFactory
 
 proc newVectorAnimationInterfaceFactory*(currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehaviorFactory: AnimationBehaviorFactory): VectorAnimationInterfaceFactory =
-    result = VectorAnimationInterfaceFactory()
+    result = jnewNamed(VectorAnimationInterfaceFactory(), "org.allbinary.animation.VectorAnimationInterfaceFactory")
     initVectorAnimationInterfaceFactory(result, currentPoints, basicColor, animationBehaviorFactory)
 
 method getInstance*(this: VectorAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.} =

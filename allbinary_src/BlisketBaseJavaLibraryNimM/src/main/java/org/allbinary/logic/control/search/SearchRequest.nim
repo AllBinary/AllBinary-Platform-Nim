@@ -77,7 +77,7 @@ proc initSearchRequest*(this: SearchRequest, storeFront: StoreFrontInterface, se
         this.contentType = contentType
 
 proc newSearchRequest*(storeFront: StoreFrontInterface, searchParams: SearchParams, xslFile: string, contentType: string, propertiesHashMap: HashMap, pageContext: PageContext): SearchRequest =
-    result = SearchRequest()
+    result = jnewNamed(SearchRequest(), "org.allbinary.logic.control.search.SearchRequest")
     initSearchRequest(result, storeFront, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
 
 method setStoreFront*(this: SearchRequest, storeFront: StoreFrontInterface) {.base.} =

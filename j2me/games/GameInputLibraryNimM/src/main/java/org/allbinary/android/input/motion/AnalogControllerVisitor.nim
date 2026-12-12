@@ -34,7 +34,7 @@ proc initAnalogControllerVisitor*(this: AnalogControllerVisitor) =
     discard
 
 proc newAnalogControllerVisitor*(): AnalogControllerVisitor =
-    result = AnalogControllerVisitor()
+    result = jnewNamed(AnalogControllerVisitor(), "org.allbinary.android.input.motion.AnalogControllerVisitor")
     initAnalogControllerVisitor(result)
 
 method process*(this: AnalogControllerVisitor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor) {.base.} =

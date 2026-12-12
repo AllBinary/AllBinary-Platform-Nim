@@ -109,7 +109,7 @@ proc initTaxFactory*(this: TaxFactory) =
         discard
 
 proc newTaxFactory*(): TaxFactory =
-    result = TaxFactory()
+    result = jnewNamed(TaxFactory(), "org.allbinary.business.user.commerce.money.tax.TaxFactory")
     initTaxFactory(result)
 
 method getInstance*(this: TaxFactory, abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): TaxModuleInterface {.base, discardable.} =

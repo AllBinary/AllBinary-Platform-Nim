@@ -57,7 +57,7 @@ proc initMineLayerCircularStaticPool*(this: MineLayerCircularStaticPool) =
     discard
 
 proc newMineLayerCircularStaticPool*(): MineLayerCircularStaticPool =
-    result = MineLayerCircularStaticPool()
+    result = jnewNamed(MineLayerCircularStaticPool(), "org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool")
     initMineLayerCircularStaticPool(result)
 
 proc init*(t: typedesc[MineLayerCircularStaticPool], viewPositionFactoryInterface: ViewPositionFactoryInterface) =

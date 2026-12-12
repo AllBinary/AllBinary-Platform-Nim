@@ -69,7 +69,7 @@ proc initBasicStoreFrontFactory*(this: BasicStoreFrontFactory) =
         discard
 
 proc newBasicStoreFrontFactory*(): BasicStoreFrontFactory =
-    result = BasicStoreFrontFactory()
+    result = jnewNamed(BasicStoreFrontFactory(), "org.allbinary.business.context.modules.storefronts.BasicStoreFrontFactory")
     initBasicStoreFrontFactory(result)
 
 method getInstance*(this: BasicStoreFrontFactory, storeName: string): BasicStoreFrontInterface {.base, discardable.} =

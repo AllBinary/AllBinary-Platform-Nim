@@ -58,7 +58,7 @@ proc initGeographicMapTopViewLayerBehavior*(this: GeographicMapTopViewLayerBehav
         initTopViewGameLayerBehavior(this, maxGravityActionIndex)
 
 proc newGeographicMapTopViewLayerBehavior*(maxGravityActionIndex: int32): GeographicMapTopViewLayerBehavior =
-    result = GeographicMapTopViewLayerBehavior()
+    result = jnewNamed(GeographicMapTopViewLayerBehavior(), "org.allbinary.game.behavior.topview.GeographicMapTopViewLayerBehavior")
     initGeographicMapTopViewLayerBehavior(result, maxGravityActionIndex)
 
 method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation*(this: GeographicMapTopViewLayerBehavior, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], velocityProperties: VelocityProperties, layer: AllBinaryLayer, x: int32, y: int32): GeographicMapCellPosition {.base, discardable.} =

@@ -75,7 +75,7 @@ proc initHttpFileUploadUtil*(this: HttpFileUploadUtil) =
         discard
 
 proc newHttpFileUploadUtil*(): HttpFileUploadUtil =
-    result = HttpFileUploadUtil()
+    result = jnewNamed(HttpFileUploadUtil(), "org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil")
     initHttpFileUploadUtil(result)
 
 method isValid*(this: HttpFileUploadUtil, anyType: JObject): bool {.base, discardable.} =

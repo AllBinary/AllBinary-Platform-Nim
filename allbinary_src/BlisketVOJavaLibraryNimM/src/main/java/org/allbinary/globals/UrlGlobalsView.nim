@@ -48,7 +48,7 @@ proc initUrlGlobalsView*(this: UrlGlobalsView) =
         discard
 
 proc newUrlGlobalsView*(): UrlGlobalsView =
-    result = UrlGlobalsView()
+    result = jnewNamed(UrlGlobalsView(), "org.allbinary.globals.UrlGlobalsView")
     initUrlGlobalsView(result)
 
 method toXmlNode*(this: UrlGlobalsView, document: Document): Node {.discardable.} =

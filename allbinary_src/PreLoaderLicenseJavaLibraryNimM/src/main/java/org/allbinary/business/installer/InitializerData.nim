@@ -134,7 +134,7 @@ proc initInitializerData*(this: InitializerData) =
     this.initFieldsInitializerData()
 
 proc newInitializerData*(): InitializerData =
-    result = InitializerData()
+    result = jnewNamed(InitializerData(), "org.allbinary.business.installer.InitializerData")
     initInitializerData(result)
 
 proc getInstance*(t: typedesc[InitializerData]): InitializerData {.discardable.} =

@@ -38,7 +38,7 @@ proc initTouchButtonsPaintableCompositeFactory*(this: TouchButtonsPaintableCompo
     discard
 
 proc newTouchButtonsPaintableCompositeFactory*(): TouchButtonsPaintableCompositeFactory =
-    result = TouchButtonsPaintableCompositeFactory()
+    result = jnewNamed(TouchButtonsPaintableCompositeFactory(), "org.allbinary.input.motion.button.TouchButtonsPaintableCompositeFactory")
     initTouchButtonsPaintableCompositeFactory(result)
 
 proc getInstance*(t: typedesc[TouchButtonsPaintableCompositeFactory], inputMappingInterface: InputMappingInterface, basicColor: BasicColor): ProcessPaintable {.discardable.} =

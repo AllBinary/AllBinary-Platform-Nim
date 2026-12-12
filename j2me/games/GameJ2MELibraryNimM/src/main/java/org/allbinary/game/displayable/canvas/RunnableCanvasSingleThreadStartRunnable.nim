@@ -50,7 +50,7 @@ proc initRunnableCanvasSingleThreadStartRunnable*(this: RunnableCanvasSingleThre
         this.runnableCanvas = demoCanvas
 
 proc newRunnableCanvasSingleThreadStartRunnable*(demoCanvas: RunnableCanvas): RunnableCanvasSingleThreadStartRunnable =
-    result = RunnableCanvasSingleThreadStartRunnable()
+    result = jnewNamed(RunnableCanvasSingleThreadStartRunnable(), "org.allbinary.game.displayable.canvas.RunnableCanvasSingleThreadStartRunnable")
     initRunnableCanvasSingleThreadStartRunnable(result, demoCanvas)
 
 method run*(this: RunnableCanvasSingleThreadStartRunnable) =

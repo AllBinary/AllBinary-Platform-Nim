@@ -59,7 +59,7 @@ proc initPointsResources*(this: PointsResources) =
         discard
 
 proc newPointsResources*(): PointsResources =
-    result = PointsResources()
+    result = jnewNamed(PointsResources(), "org.allbinary.game.ag.layer.pickup.points.PointsResources")
     initPointsResources(result)
 
 proc getInstance*(t: typedesc[PointsResources]): PointsResources {.discardable.} =

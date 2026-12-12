@@ -148,11 +148,11 @@ proc initWaypointRTSFormInput*(this: WaypointRTSFormInput, groupInterface: JArra
         this.noMoneyGameNotificationEvent = newGameNotificationEvent(this, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory.getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
 
 proc newWaypointRTSFormInput*(groupInterface: JArray[Group], isPrimaryWaypointCreator: bool): WaypointRTSFormInput =
-    result = WaypointRTSFormInput()
+    result = jnewNamed(WaypointRTSFormInput(), "org.allbinary.game.input.form.WaypointRTSFormInput")
     initWaypointRTSFormInput(result, groupInterface, isPrimaryWaypointCreator)
 
 method setAllBinaryGameLayerManager*(this: WaypointRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         this.dragToSpotGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
@@ -163,7 +163,7 @@ method setAllBinaryGameLayerManager*(this: WaypointRTSFormInput, allBinaryGameLa
         this.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
 
 method processAtPoint*(this: WaypointRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, point: GPoint) =
-        jSuperStatement(procCall RTSFormInput(this).process(layerManager))
+        jSuperStatement(procCall(RTSFormInput(this).process(layerManager)))
         if this.isStickyItemSelected() or (jSame(associatedRtsLayer, CollidableDestroyableDamageableLayer.getNullInstance())):
             if this.isStickyItemSelected() and (jSame(associatedRtsLayer, CollidableDestroyableDamageableLayer.getNullInstance())):
                 let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(layerManager))

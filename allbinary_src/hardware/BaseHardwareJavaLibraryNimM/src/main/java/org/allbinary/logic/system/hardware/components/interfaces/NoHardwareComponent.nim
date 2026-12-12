@@ -51,7 +51,7 @@ proc initNoHardwareComponent*(this: NoHardwareComponent) =
     discard
 
 proc newNoHardwareComponent*(): NoHardwareComponent =
-    result = NoHardwareComponent()
+    result = jnewNamed(NoHardwareComponent(), "org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent")
     initNoHardwareComponent(result)
 
 proc getInstance*(t: typedesc[NoHardwareComponent]): NoHardwareComponent {.discardable.} =

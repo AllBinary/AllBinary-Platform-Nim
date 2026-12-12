@@ -61,7 +61,7 @@ proc initKeyValueDrawCharArray*(this: KeyValueDrawCharArray, label: string, x: i
         this.labelX = x
 
 proc newKeyValueDrawCharArray*(label: string, x: int32): KeyValueDrawCharArray =
-    result = KeyValueDrawCharArray()
+    result = jnewNamed(KeyValueDrawCharArray(), "org.allbinary.graphics.draw.KeyValueDrawCharArray")
     initKeyValueDrawCharArray(result, label, x)
 
 method updateMeasurement*(this: KeyValueDrawCharArray, graphics: Graphics) =

@@ -91,7 +91,7 @@ proc initItem*(this: Item, itemHashMap: HashMap) =
         this.setData(itemHashMap)
 
 proc newItem*(itemHashMap: HashMap): Item =
-    result = Item()
+    result = jnewNamed(Item(), "org.allbinary.business.user.commerce.inventory.item.Item")
     initItem(result, itemHashMap)
 
 proc initItem*(this: Item) =
@@ -105,15 +105,15 @@ proc initItem*(this: Item) =
         this.shippingAddress = newStreetAddress()
 
 proc newItem*(): Item =
-    result = Item()
+    result = jnewNamed(Item(), "org.allbinary.business.user.commerce.inventory.item.Item")
     initItem(result)
 
 method setData*(this: Item, itemHashMap: HashMap) {.base.} =
-        this.group = jstr(itemHashMap.get(ShippingMethodData.GROUP))
-        this.tax = jstr(itemHashMap.get(OrderHistoryData.TAX))
-        this.shippingType = jstr(itemHashMap.get(ShippingMethodData.NAME))
-        this.shippingCost = jstr(itemHashMap.get(ShippingMethodData.COST))
-        this.shippedDate = jstr(itemHashMap.get(OrderHistoryData.SHIPPEDDATE))
+        this.group = jCastString(itemHashMap.get(ShippingMethodData.GROUP))
+        this.tax = jCastString(itemHashMap.get(OrderHistoryData.TAX))
+        this.shippingType = jCastString(itemHashMap.get(ShippingMethodData.NAME))
+        this.shippingCost = jCastString(itemHashMap.get(ShippingMethodData.COST))
+        this.shippedDate = jCastString(itemHashMap.get(OrderHistoryData.SHIPPEDDATE))
         itemHashMap.put(StreetAddressData.NAME, itemHashMap.get(ShippingAddressData.NAME))
         itemHashMap.put(StreetAddressData.STREET, itemHashMap.get(ShippingAddressData.STREET))
         itemHashMap.put(StreetAddressData.CITY, itemHashMap.get(ShippingAddressData.CITY))
@@ -159,7 +159,7 @@ method getSpecial*(this: Item): string {.base, discardable.} =
         return this.special
 
 method toHashMap*(this: Item): HashMap {.discardable.} =
-        var hashMap: HashMap = procCall BasicItem(this).toHashMap()
+        var hashMap: HashMap = procCall(BasicItem(this).toHashMap())
         hashMap.put(ShippingMethodData.GROUP, this.group)
         hashMap.put(OrderHistoryData.TAX, this.tax)
         hashMap.put(ShippingMethodData.NAME, this.shippingType)

@@ -113,7 +113,7 @@ proc initKeySingletonFactory*(this: KeySingletonFactory) =
         discard
 
 proc newKeySingletonFactory*(): KeySingletonFactory =
-    result = KeySingletonFactory()
+    result = jnewNamed(KeySingletonFactory(), "org.allbinary.input.KeySingletonFactory")
     initKeySingletonFactory(result)
 
 proc getHashtable*(t: typedesc[KeySingletonFactory]): ABHashtable {.discardable.} =

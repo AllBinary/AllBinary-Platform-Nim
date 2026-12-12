@@ -56,7 +56,7 @@ proc initNoSound*(this: NoSound) =
         this.setPlayerP(NoPlayer.NO_PLAYERStatic)
 
 proc newNoSound*(): NoSound =
-    result = NoSound()
+    result = jnewNamed(NoSound(), "org.allbinary.media.audio.NoSound")
     initNoSound(result)
 
 when defined(jStaticCheck):

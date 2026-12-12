@@ -95,7 +95,7 @@ proc initTransformInfoTag*(this: TransformInfoTag) =
         this.initFieldsTransformInfoTag()
 
 proc newTransformInfoTag*(): TransformInfoTag =
-    result = TransformInfoTag()
+    result = jnewNamed(TransformInfoTag(), "tags.transform.info.TransformInfoTag")
     initTransformInfoTag(result)
 
 proc initTransformInfoTag*(this: TransformInfoTag, tagHelperFactoryInterface: TagHelperFactoryInterface) =
@@ -103,7 +103,7 @@ proc initTransformInfoTag*(this: TransformInfoTag, tagHelperFactoryInterface: Ta
         this.initFieldsTransformInfoTag()
 
 proc newTransformInfoTag*(tagHelperFactoryInterface: TagHelperFactoryInterface): TransformInfoTag =
-    result = TransformInfoTag()
+    result = jnewNamed(TransformInfoTag(), "tags.transform.info.TransformInfoTag")
     initTransformInfoTag(result, tagHelperFactoryInterface)
 
 method setName*(this: TransformInfoTag, value: string) =
@@ -160,7 +160,7 @@ method getObjectFile*(this: TransformInfoTag): string {.discardable.} =
 
 method doStartTag*(this: TransformInfoTag): int32 {.discardable.} =
         try:
-            return procCall ModifyTag(this).doStartTag()
+            return procCall(ModifyTag(this).doStartTag())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e)

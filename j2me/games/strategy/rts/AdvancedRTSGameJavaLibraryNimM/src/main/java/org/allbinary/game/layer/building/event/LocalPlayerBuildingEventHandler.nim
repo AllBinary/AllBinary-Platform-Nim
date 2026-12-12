@@ -61,7 +61,7 @@ proc initLocalPlayerBuildingEventHandler*(this: LocalPlayerBuildingEventHandler)
         discard
 
 proc newLocalPlayerBuildingEventHandler*(): LocalPlayerBuildingEventHandler =
-    result = LocalPlayerBuildingEventHandler()
+    result = jnewNamed(LocalPlayerBuildingEventHandler(), "org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler")
     initLocalPlayerBuildingEventHandler(result)
 
 proc getInstance*(t: typedesc[LocalPlayerBuildingEventHandler]): LocalPlayerBuildingEventHandler {.discardable.} =

@@ -71,7 +71,7 @@ proc initSaveMotionRectanglesResultsWorker*(this: SaveMotionRectanglesResultsWor
         this.motionRectanglesVector = newBasicArrayListD()
 
 proc newSaveMotionRectanglesResultsWorker*(): SaveMotionRectanglesResultsWorker =
-    result = SaveMotionRectanglesResultsWorker()
+    result = jnewNamed(SaveMotionRectanglesResultsWorker(), "org.allbinary.media.image.comparison.motion.SaveMotionRectanglesResultsWorker")
     initSaveMotionRectanglesResultsWorker(result)
 
 method getMotionRectanglesVector*(this: SaveMotionRectanglesResultsWorker): BasicArrayList {.base, discardable.} =

@@ -52,7 +52,7 @@ proc initStoreFrontAdvertisementsStatisticsView*(this: StoreFrontAdvertisementsS
         this.storeFrontAdvertisementsStatisticsInterface = storeFrontAdvertisementsStatisticsInterface
 
 proc newStoreFrontAdvertisementsStatisticsView*(storeFrontAdvertisementsStatisticsInterface: StoreFrontAdvertisementsStatisticsInterface): StoreFrontAdvertisementsStatisticsView =
-    result = StoreFrontAdvertisementsStatisticsView()
+    result = jnewNamed(StoreFrontAdvertisementsStatisticsView(), "org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsView")
     initStoreFrontAdvertisementsStatisticsView(result, storeFrontAdvertisementsStatisticsInterface)
 
 method toXmlNode*(this: StoreFrontAdvertisementsStatisticsView, document: Document): Node {.discardable.} =

@@ -40,18 +40,18 @@ proc initPaymentStoreAdminUser*(this: PaymentStoreAdminUser) =
         initUser(this)
 
 proc newPaymentStoreAdminUser*(): PaymentStoreAdminUser =
-    result = PaymentStoreAdminUser()
+    result = jnewNamed(PaymentStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.payment.PaymentStoreAdminUser")
     initPaymentStoreAdminUser(result)
 
 proc initPaymentStoreAdminUser*(this: PaymentStoreAdminUser, userHashMap: HashMap) =
         initUser(this, userHashMap)
 
 proc newPaymentStoreAdminUser*(userHashMap: HashMap): PaymentStoreAdminUser =
-    result = PaymentStoreAdminUser()
+    result = jnewNamed(PaymentStoreAdminUser(), "org.allbinary.business.user.modules.admin.store.payment.PaymentStoreAdminUser")
     initPaymentStoreAdminUser(result, userHashMap)
 
 method validateSession*(this: PaymentStoreAdminUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: PaymentStoreAdminUser, weblisketSession: WeblisketSessionInterface) =

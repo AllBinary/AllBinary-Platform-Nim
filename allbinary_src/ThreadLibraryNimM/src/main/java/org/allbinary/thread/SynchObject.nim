@@ -29,6 +29,6 @@ proc initSynchObject*(this: SynchObject) =
     discard
 
 proc newSynchObject*(): SynchObject =
-    result = SynchObject()
+    result = jnewNamed(SynchObject(), "org.allbinary.thread.SynchObject")
     initSynchObject(result)
 

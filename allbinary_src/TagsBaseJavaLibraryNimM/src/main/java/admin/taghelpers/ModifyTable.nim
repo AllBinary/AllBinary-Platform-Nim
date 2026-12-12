@@ -46,7 +46,7 @@ proc initModifyTable*(this: ModifyTable) =
     this.initFieldsModifyTable()
 
 proc newModifyTable*(): ModifyTable =
-    result = ModifyTable()
+    result = jnewNamed(ModifyTable(), "admin.taghelpers.ModifyTable")
     initModifyTable(result)
 
 method insert*(this: ModifyTable): string {.discardable.} =

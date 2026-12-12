@@ -51,7 +51,7 @@ proc initLayerManagerEvent*(this: LayerManagerEvent, layerManager: LayerManager,
         this.crud = crud
 
 proc newLayerManagerEvent*(layerManager: LayerManager, crud: string): LayerManagerEvent =
-    result = LayerManagerEvent()
+    result = jnewNamed(LayerManagerEvent(), "org.allbinary.layer.event.LayerManagerEvent")
     initLayerManagerEvent(result, layerManager, crud)
 
 method getLayerInterface*(this: LayerManagerEvent): AllBinaryLayer {.base, discardable.} =

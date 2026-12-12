@@ -41,7 +41,7 @@ proc initWebStoreAdminUserFactory*(this: WebStoreAdminUserFactory) =
         discard
 
 proc newWebStoreAdminUserFactory*(): WebStoreAdminUserFactory =
-    result = WebStoreAdminUserFactory()
+    result = jnewNamed(WebStoreAdminUserFactory(), "org.allbinary.business.user.modules.admin.store.web.WebStoreAdminUserFactory")
     initWebStoreAdminUserFactory(result)
 
 method getInstance*(this: WebStoreAdminUserFactory): UserInterface {.discardable.} =

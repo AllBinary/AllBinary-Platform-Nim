@@ -99,7 +99,7 @@ proc initLogFormatUtil*(this: LogFormatUtil) =
         discard
 
 proc newLogFormatUtil*(): LogFormatUtil =
-    result = LogFormatUtil()
+    result = jnewNamed(LogFormatUtil(), "org.allbinary.logic.communication.log.LogFormatUtil")
     initLogFormatUtil(result)
 
 method get*(this: LogFormatUtil, className: string, functionName: string, specialMessage: string, exception: JObject): string {.base, discardable.} =

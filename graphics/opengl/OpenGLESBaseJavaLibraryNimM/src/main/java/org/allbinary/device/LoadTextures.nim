@@ -32,7 +32,7 @@ proc initLoadTextures*(this: LoadTextures) =
     discard
 
 proc newLoadTextures*(): LoadTextures =
-    result = LoadTextures()
+    result = jnewNamed(LoadTextures(), "org.allbinary.device.LoadTextures")
     initLoadTextures(result)
 
 method load*(this: LoadTextures, gl: GL10) {.base.} =

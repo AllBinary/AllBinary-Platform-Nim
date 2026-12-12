@@ -67,7 +67,7 @@ proc initCategoryEntityFactory*(this: CategoryEntityFactory) =
         discard
 
 proc newCategoryEntityFactory*(): CategoryEntityFactory =
-    result = CategoryEntityFactory()
+    result = jnewNamed(CategoryEntityFactory(), "org.allbinary.data.tables.category.CategoryEntityFactory")
     initCategoryEntityFactory(result)
 
 method getCategoryEntityInstance*(this: CategoryEntityFactory): CategoryEntity {.base, discardable.} =

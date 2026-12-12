@@ -53,7 +53,7 @@ proc initImageJ2SEUtil*(this: ImageJ2SEUtil) =
     this.initFieldsImageJ2SEUtil()
 
 proc newImageJ2SEUtil*(): ImageJ2SEUtil =
-    result = ImageJ2SEUtil()
+    result = jnewNamed(ImageJ2SEUtil(), "org.allbinary.media.image.ImageJ2SEUtil")
     initImageJ2SEUtil(result)
 
 proc getInstance*(t: typedesc[ImageJ2SEUtil]): ImageJ2SEUtil {.discardable.} =

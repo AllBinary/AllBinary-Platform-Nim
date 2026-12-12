@@ -78,7 +78,7 @@ proc initImageJ2MEScaleUtil*(this: ImageJ2MEScaleUtil) =
         discard
 
 proc newImageJ2MEScaleUtil*(): ImageJ2MEScaleUtil =
-    result = ImageJ2MEScaleUtil()
+    result = jnewNamed(ImageJ2MEScaleUtil(), "org.allbinary.media.image.ImageJ2MEScaleUtil")
     initImageJ2MEScaleUtil(result)
 
 method scaleArray*(this: ImageJ2MEScaleUtil, images: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], width: int32, height: int32): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =

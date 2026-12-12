@@ -34,7 +34,7 @@ proc initSolarisOS*(this: SolarisOS) =
         this.scalable = true
 
 proc newSolarisOS*(): SolarisOS =
-    result = SolarisOS()
+    result = jnewNamed(SolarisOS(), "org.allbinary.logic.system.os.solaris.SolarisOS")
     initSolarisOS(result)
 
 method isAutoHide*(this: SolarisOS): bool {.discardable.} =

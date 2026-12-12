@@ -41,7 +41,7 @@ proc initColorChooser*(this: ColorChooser) =
         this.initComponents()
 
 proc newColorChooser*(): ColorChooser =
-    result = ColorChooser()
+    result = jnewNamed(ColorChooser(), "org.allbinary.graphics.j2me.workarea.color.ColorChooser")
     initColorChooser(result)
 
 method initComponents*(this: ColorChooser) =

@@ -121,7 +121,7 @@ proc initHighScoreNamePersistanceSingleton*(this: HighScoreNamePersistanceSingle
     this.initFieldsHighScoreNamePersistanceSingleton()
 
 proc newHighScoreNamePersistanceSingleton*(): HighScoreNamePersistanceSingleton =
-    result = HighScoreNamePersistanceSingleton()
+    result = jnewNamed(HighScoreNamePersistanceSingleton(), "org.allbinary.game.score.HighScoreNamePersistanceSingleton")
     initHighScoreNamePersistanceSingleton(result)
 
 proc getInstance*(t: typedesc[HighScoreNamePersistanceSingleton]): HighScoreNamePersistanceSingleton {.discardable.} =

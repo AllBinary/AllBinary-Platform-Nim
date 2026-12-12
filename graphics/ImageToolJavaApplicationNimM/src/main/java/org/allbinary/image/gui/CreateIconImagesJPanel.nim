@@ -108,7 +108,7 @@ proc initCreateIconImagesJPanel*(this: CreateIconImagesJPanel, imageProcessorInp
             echo jstr("Alpha channel found !")
 
 proc newCreateIconImagesJPanel*(imageProcessorInput: ImageProcessorInput): CreateIconImagesJPanel =
-    result = CreateIconImagesJPanel()
+    result = jnewNamed(CreateIconImagesJPanel(), "org.allbinary.image.gui.CreateIconImagesJPanel")
     initCreateIconImagesJPanel(result, imageProcessorInput)
 
 method process*(this: CreateIconImagesJPanel) =

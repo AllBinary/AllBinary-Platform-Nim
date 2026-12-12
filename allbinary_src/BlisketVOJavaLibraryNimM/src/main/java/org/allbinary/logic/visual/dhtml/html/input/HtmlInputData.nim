@@ -67,7 +67,7 @@ proc initHtmlInputData*(this: HtmlInputData) =
     this.initFieldsHtmlInputData()
 
 proc newHtmlInputData*(): HtmlInputData =
-    result = HtmlInputData()
+    result = jnewNamed(HtmlInputData(), "org.allbinary.logic.visual.dhtml.html.input.HtmlInputData")
     initHtmlInputData(result)
 
 proc getInstance*(t: typedesc[HtmlInputData]): HtmlInputData {.discardable.} =

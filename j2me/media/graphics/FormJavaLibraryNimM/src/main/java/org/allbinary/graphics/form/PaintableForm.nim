@@ -82,7 +82,7 @@ proc initPaintableForm*(this: PaintableForm, title: string, items: JArray[ABCust
         this.setSelectedIndex(0)
 
 proc newPaintableForm*(title: string, items: JArray[ABCustomItem], backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): PaintableForm =
-    result = PaintableForm()
+    result = jnewNamed(PaintableForm(), "org.allbinary.graphics.form.PaintableForm")
     initPaintableForm(result, title, items, backgroundBasicColor, foregroundBasicColor)
 
 method init*(this: PaintableForm, rectangle: Rectangle, formType: FormType) {.base.} =

@@ -30,7 +30,7 @@ proc initAllBinaryVibrationME*(this: AllBinaryVibrationME) =
     discard
 
 proc newAllBinaryVibrationME*(): AllBinaryVibrationME =
-    result = AllBinaryVibrationME()
+    result = jnewNamed(AllBinaryVibrationME(), "org.allbinary.media.AllBinaryVibrationME")
     initAllBinaryVibrationME(result)
 
 method vibrate*(this: AllBinaryVibrationME, duration: int32, `type`: int32, volume: int32) {.base.} =

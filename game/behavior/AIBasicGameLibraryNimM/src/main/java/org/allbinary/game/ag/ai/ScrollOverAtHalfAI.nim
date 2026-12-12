@@ -41,7 +41,7 @@ proc initScrollOverAtHalfAI*(this: ScrollOverAtHalfAI, ownerLayerInterface: AllB
         initBasicAI(this, ownerLayerInterface, gameInput)
 
 proc newScrollOverAtHalfAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ScrollOverAtHalfAI =
-    result = ScrollOverAtHalfAI()
+    result = jnewNamed(ScrollOverAtHalfAI(), "org.allbinary.game.ag.ai.ScrollOverAtHalfAI")
     initScrollOverAtHalfAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: ScrollOverAtHalfAI, allBinaryLayerManager: AllBinaryLayerManager) =

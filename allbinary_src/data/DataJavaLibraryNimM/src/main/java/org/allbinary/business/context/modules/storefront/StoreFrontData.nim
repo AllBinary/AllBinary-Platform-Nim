@@ -117,7 +117,7 @@ proc initStoreFrontData*(this: StoreFrontData) =
     this.initFieldsStoreFrontData()
 
 proc newStoreFrontData*(): StoreFrontData =
-    result = StoreFrontData()
+    result = jnewNamed(StoreFrontData(), "org.allbinary.business.context.modules.storefront.StoreFrontData")
     initStoreFrontData(result)
 
 proc getInstance*(t: typedesc[StoreFrontData]): StoreFrontData {.discardable.} =

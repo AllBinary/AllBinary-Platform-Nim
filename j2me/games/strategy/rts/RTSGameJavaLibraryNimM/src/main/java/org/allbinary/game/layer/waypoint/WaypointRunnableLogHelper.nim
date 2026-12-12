@@ -49,7 +49,7 @@ proc initWaypointRunnableLogHelper*(this: WaypointRunnableLogHelper) =
     discard
 
 proc newWaypointRunnableLogHelper*(): WaypointRunnableLogHelper =
-    result = WaypointRunnableLogHelper()
+    result = jnewNamed(WaypointRunnableLogHelper(), "org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper")
     initWaypointRunnableLogHelper(result)
 
 proc getInstance*(t: typedesc[WaypointRunnableLogHelper]): WaypointRunnableLogHelper {.discardable.} =

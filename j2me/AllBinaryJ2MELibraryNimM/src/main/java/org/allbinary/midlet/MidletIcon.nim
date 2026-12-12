@@ -47,6 +47,6 @@ proc initMidletIcon*(this: MidletIcon) =
     discard
 
 proc newMidletIcon*(): MidletIcon =
-    result = MidletIcon()
+    result = jnewNamed(MidletIcon(), "org.allbinary.midlet.MidletIcon")
     initMidletIcon(result)
 

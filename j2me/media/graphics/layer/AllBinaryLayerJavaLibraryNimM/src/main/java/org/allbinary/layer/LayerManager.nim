@@ -68,7 +68,7 @@ proc initLayerManager*(this: LayerManager, layerManagerLogging: LayerManagerLogg
         this.layerManagerLogging = layerManagerLogging
 
 proc newLayerManager*(layerManagerLogging: LayerManagerLoggingBase): LayerManager =
-    result = LayerManager()
+    result = jnewNamed(LayerManager(), "org.allbinary.layer.LayerManager")
     initLayerManager(result, layerManagerLogging)
 
 method contains*(this: LayerManager, layerInterface: AllBinaryLayer): bool {.base, discardable.} =

@@ -49,7 +49,7 @@ proc initABSystemWrapper*(this: ABSystemWrapper) =
     discard
 
 proc newABSystemWrapper*(): ABSystemWrapper =
-    result = ABSystemWrapper()
+    result = jnewNamed(ABSystemWrapper(), "org.allbinary.logic.ABSystemWrapper")
     initABSystemWrapper(result)
 
 proc getInstance*(t: typedesc[ABSystemWrapper]): ABSystemWrapper {.discardable.} =

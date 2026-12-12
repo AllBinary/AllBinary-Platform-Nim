@@ -84,7 +84,7 @@ proc initAlwaysActionScriptConditionJPanel*(this: AlwaysActionScriptConditionJPa
         this.set()
 
 proc newAlwaysActionScriptConditionJPanel*(alwaysActionScriptConditionInterface: AlwaysActionScriptConditionInterface): AlwaysActionScriptConditionJPanel =
-    result = AlwaysActionScriptConditionJPanel()
+    result = jnewNamed(AlwaysActionScriptConditionJPanel(), "org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptConditionJPanel")
     initAlwaysActionScriptConditionJPanel(result, alwaysActionScriptConditionInterface)
 
 method set*(this: AlwaysActionScriptConditionJPanel) =

@@ -36,7 +36,7 @@ proc initExitCloseListener*(this: ExitCloseListener) =
         discard
 
 proc newExitCloseListener*(): ExitCloseListener =
-    result = ExitCloseListener()
+    result = jnewNamed(ExitCloseListener(), "org.allbinary.gui.dialog.ExitCloseListener")
     initExitCloseListener(result)
 
 method onClose*(this: ExitCloseListener) =

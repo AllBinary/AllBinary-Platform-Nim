@@ -64,7 +64,7 @@ proc initRTSLayerCompositePaintable*(this: RTSLayerCompositePaintable, upgradabl
         this.upgradableRTSLayerHudPaintable = upgradableRTSLayerHudPaintable
 
 proc newRTSLayerCompositePaintable*(upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable): RTSLayerCompositePaintable =
-    result = RTSLayerCompositePaintable()
+    result = jnewNamed(RTSLayerCompositePaintable(), "org.allbinary.game.layer.RTSLayerCompositePaintable")
     initRTSLayerCompositePaintable(result, upgradableRTSLayerHudPaintable)
 
 method update*(this: RTSLayerCompositePaintable, rtsLayer: RTSLayer) {.base.} =

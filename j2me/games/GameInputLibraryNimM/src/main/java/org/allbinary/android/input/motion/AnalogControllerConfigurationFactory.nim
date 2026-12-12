@@ -70,7 +70,7 @@ proc initAnalogControllerConfigurationFactory*(this: AnalogControllerConfigurati
         discard
 
 proc newAnalogControllerConfigurationFactory*(): AnalogControllerConfigurationFactory =
-    result = AnalogControllerConfigurationFactory()
+    result = jnewNamed(AnalogControllerConfigurationFactory(), "org.allbinary.android.input.motion.AnalogControllerConfigurationFactory")
     initAnalogControllerConfigurationFactory(result)
 
 method isAvailable*(this: AnalogControllerConfigurationFactory): bool {.base, discardable.} =

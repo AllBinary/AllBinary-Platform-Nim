@@ -46,6 +46,6 @@ proc initRootTransformInfoData*(this: RootTransformInfoData) =
         discard
 
 proc newRootTransformInfoData*(): RootTransformInfoData =
-    result = RootTransformInfoData()
+    result = jnewNamed(RootTransformInfoData(), "org.allbinary.logic.visual.transform.info.RootTransformInfoData")
     initRootTransformInfoData(result)
 

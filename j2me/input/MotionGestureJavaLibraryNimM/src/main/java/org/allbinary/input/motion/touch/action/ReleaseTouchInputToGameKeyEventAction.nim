@@ -85,7 +85,7 @@ proc initReleaseTouchInputToGameKeyEventAction*(this: ReleaseTouchInputToGameKey
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
 proc newReleaseTouchInputToGameKeyEventAction*(): ReleaseTouchInputToGameKeyEventAction =
-    result = ReleaseTouchInputToGameKeyEventAction()
+    result = jnewNamed(ReleaseTouchInputToGameKeyEventAction(), "org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction")
     initReleaseTouchInputToGameKeyEventAction(result)
 
 method update*(this: ReleaseTouchInputToGameKeyEventAction) =

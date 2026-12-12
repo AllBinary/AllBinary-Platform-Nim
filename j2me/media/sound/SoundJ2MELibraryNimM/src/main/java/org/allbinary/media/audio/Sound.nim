@@ -57,7 +57,7 @@ proc initSound*(this: Sound, resource: string) =
         this.resource = resource
 
 proc newSound*(resource: string): Sound =
-    result = Sound()
+    result = jnewNamed(Sound(), "org.allbinary.media.audio.Sound")
     initSound(result, resource)
 
 method getResource*(this: Sound): string {.discardable.} =

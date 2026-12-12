@@ -59,7 +59,7 @@ proc initNoPlayer*(this: NoPlayer) =
         discard
 
 proc newNoPlayer*(): NoPlayer =
-    result = NoPlayer()
+    result = jnewNamed(NoPlayer(), "org.allbinary.media.audio.NoPlayer")
     initNoPlayer(result)
 
 method close*(this: NoPlayer) =

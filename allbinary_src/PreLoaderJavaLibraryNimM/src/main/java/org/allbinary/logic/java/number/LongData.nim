@@ -51,7 +51,7 @@ proc initLongData*(this: LongData) =
         discard
 
 proc newLongData*(): LongData =
-    result = LongData()
+    result = jnewNamed(LongData(), "org.allbinary.logic.java.number.LongData")
     initLongData(result)
 
 when defined(jStaticCheck):

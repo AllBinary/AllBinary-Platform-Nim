@@ -34,7 +34,7 @@ proc initMidletFactoryInterface*(this: MidletFactoryInterface) =
     discard
 
 proc newMidletFactoryInterface*(): MidletFactoryInterface =
-    result = MidletFactoryInterface()
+    result = jnewNamed(MidletFactoryInterface(), "org.allbinary.midlet.MidletFactoryInterface")
     initMidletFactoryInterface(result)
 
 method getInstance*(this: MidletFactoryInterface): MIDlet {.base, discardable.} =

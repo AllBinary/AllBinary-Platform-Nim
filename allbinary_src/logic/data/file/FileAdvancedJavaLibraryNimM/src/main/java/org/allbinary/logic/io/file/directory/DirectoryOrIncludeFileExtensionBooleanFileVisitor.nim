@@ -49,7 +49,7 @@ proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrInc
         this.includesString = nil
 
 proc newDirectoryOrIncludeFileExtensionBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): DirectoryOrIncludeFileExtensionBooleanFileVisitor =
-    result = DirectoryOrIncludeFileExtensionBooleanFileVisitor()
+    result = jnewNamed(DirectoryOrIncludeFileExtensionBooleanFileVisitor(), "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor")
     initDirectoryOrIncludeFileExtensionBooleanFileVisitor(result, filterStringBasicArrayList)
 
 proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, filterStringBasicArrayList: BasicArrayList, includesString: string) =
@@ -58,14 +58,14 @@ proc initDirectoryOrIncludeFileExtensionBooleanFileVisitor*(this: DirectoryOrInc
         this.includesString = includesString
 
 proc newDirectoryOrIncludeFileExtensionBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList, includesString: string): DirectoryOrIncludeFileExtensionBooleanFileVisitor =
-    result = DirectoryOrIncludeFileExtensionBooleanFileVisitor()
+    result = jnewNamed(DirectoryOrIncludeFileExtensionBooleanFileVisitor(), "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor")
     initDirectoryOrIncludeFileExtensionBooleanFileVisitor(result, filterStringBasicArrayList, includesString)
 
 method visit*(this: DirectoryOrIncludeFileExtensionBooleanFileVisitor, file: AbFile): bool {.discardable.} =
         if file.isDirectory():
             return true
         if (jIsNil(this.includesString)) or file.getAbsolutePath().indexOf(this.includesString) >= 0:
-            return procCall IncludeFileExtensionsBooleanFileVisitor(this).visit(file)
+            return procCall(IncludeFileExtensionsBooleanFileVisitor(this).visit(file))
         else:
             return false
 

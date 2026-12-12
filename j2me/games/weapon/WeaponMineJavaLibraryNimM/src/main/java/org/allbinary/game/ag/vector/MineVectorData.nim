@@ -49,7 +49,7 @@ proc initMineVectorData*(this: MineVectorData) =
         discard
 
 proc newMineVectorData*(): MineVectorData =
-    result = MineVectorData()
+    result = jnewNamed(MineVectorData(), "org.allbinary.game.ag.vector.MineVectorData")
     initMineVectorData(result)
 
 when defined(jStaticCheck):

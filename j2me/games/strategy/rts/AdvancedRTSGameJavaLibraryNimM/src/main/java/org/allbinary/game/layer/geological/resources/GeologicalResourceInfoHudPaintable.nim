@@ -72,16 +72,16 @@ proc initGeologicalResourceInfoHudPaintable*(this: GeologicalResourceInfoHudPain
         this.keyvalueDrawStringOfGeologicalResourceInfoHudPaintable = newKeyValueDrawCharArray(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX)
 
 proc newGeologicalResourceInfoHudPaintable*(): GeologicalResourceInfoHudPaintable =
-    result = GeologicalResourceInfoHudPaintable()
+    result = jnewNamed(GeologicalResourceInfoHudPaintable(), "org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintable")
     initGeologicalResourceInfoHudPaintable(result)
 
 method updateMeasurement*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall WaypointInfoHudPaintable(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(WaypointInfoHudPaintable(this).updateMeasurement(graphics)))
         let font: Font = graphics.getFont()
         this.fontHeight = (2 *% font.getHeight())
 
 method updateSelectionInfo*(this: GeologicalResourceInfoHudPaintable) =
-        jSuperStatement(procCall WaypointInfoHudPaintable(this).updateSelectionInfo())
+        jSuperStatement(procCall(WaypointInfoHudPaintable(this).updateSelectionInfo()))
         let rtsLayer: RTSLayer = RTSLayer(JObject(this.rtsLayerP))
         let list: BasicArrayList = rtsLayer.geographicMapCellPositionAreaBase.getOccupyingGeographicMapCellPositionList()
         var total: int32 = 0
@@ -93,7 +93,7 @@ method updateSelectionInfo*(this: GeologicalResourceInfoHudPaintable) =
         this.keyvalueDrawStringOfGeologicalResourceInfoHudPaintable.update(this.getPrimitiveLongUtil().getCharArray(total), this.getPrimitiveLongUtil().getCurrentTotalDigits())
 
 method paint*(this: GeologicalResourceInfoHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall WaypointInfoHudPaintable(this).paint(graphics))
+        jSuperStatement(procCall(WaypointInfoHudPaintable(this).paint(graphics)))
         this.keyvalueDrawStringOfGeologicalResourceInfoHudPaintable.paint(graphics, (this.y +% this.fontHeight))
 
 when declared(newGeologicalResourceInfoHudPaintableHook0):

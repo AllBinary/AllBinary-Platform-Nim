@@ -44,7 +44,7 @@ proc initPathFindingNodeCostInfoFactory*(this: PathFindingNodeCostInfoFactory, m
         discard
 
 proc newPathFindingNodeCostInfoFactory*(max: int32): PathFindingNodeCostInfoFactory =
-    result = PathFindingNodeCostInfoFactory()
+    result = jnewNamed(PathFindingNodeCostInfoFactory(), "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory")
     initPathFindingNodeCostInfoFactory(result, max)
 
 method create*(this: PathFindingNodeCostInfoFactory, geographicMapInterface: BasicGeographicMap, goingToGeographicMapCellPosition: GeographicMapCellPosition, geographicMapCellPosition: GeographicMapCellPosition, costFromStart: int64, costToEnd: int64) =

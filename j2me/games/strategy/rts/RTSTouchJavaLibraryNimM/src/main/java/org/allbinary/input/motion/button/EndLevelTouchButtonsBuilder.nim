@@ -53,7 +53,7 @@ proc initEndLevelTouchButtonsBuilder*(this: EndLevelTouchButtonsBuilder) =
     this.initFieldsEndLevelTouchButtonsBuilder()
 
 proc newEndLevelTouchButtonsBuilder*(): EndLevelTouchButtonsBuilder =
-    result = EndLevelTouchButtonsBuilder()
+    result = jnewNamed(EndLevelTouchButtonsBuilder(), "org.allbinary.input.motion.button.EndLevelTouchButtonsBuilder")
     initEndLevelTouchButtonsBuilder(result)
 
 method getList*(this: EndLevelTouchButtonsBuilder): BasicArrayList {.discardable.} =

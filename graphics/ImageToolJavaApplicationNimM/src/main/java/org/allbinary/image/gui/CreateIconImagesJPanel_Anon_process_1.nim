@@ -68,7 +68,7 @@ proc initCreateIconImagesJPanel_Anon_process_1*(this: CreateIconImagesJPanel_Ano
         this.jouter = jouter
 
 proc newCreateIconImagesJPanel_Anon_process_1*(jouter: CreateIconImagesJPanel): CreateIconImagesJPanel_Anon_process_1 =
-    result = CreateIconImagesJPanel_Anon_process_1()
+    result = jnewNamed(CreateIconImagesJPanel_Anon_process_1(), "org.allbinary.image.gui.CreateIconImagesJPanel_Anon_process_1")
     initCreateIconImagesJPanel_Anon_process_1(result, jouter)
 
 method run*(this: CreateIconImagesJPanel_Anon_process_1) =

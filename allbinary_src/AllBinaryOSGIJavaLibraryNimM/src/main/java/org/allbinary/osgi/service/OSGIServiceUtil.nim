@@ -69,7 +69,7 @@ proc initOSGIServiceUtil*(this: OSGIServiceUtil) =
         discard
 
 proc newOSGIServiceUtil*(): OSGIServiceUtil =
-    result = OSGIServiceUtil()
+    result = jnewNamed(OSGIServiceUtil(), "org.allbinary.osgi.service.OSGIServiceUtil")
     initOSGIServiceUtil(result)
 
 method getServicesObjectVector*(this: OSGIServiceUtil, bundleContext: BundleContext, serviceReferences: JArray[ServiceReference]): BasicArrayList {.base, discardable.} =

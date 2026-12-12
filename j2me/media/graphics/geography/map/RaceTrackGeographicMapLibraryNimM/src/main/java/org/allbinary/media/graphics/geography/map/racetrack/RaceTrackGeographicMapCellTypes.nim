@@ -79,7 +79,7 @@ proc initRaceTrackGeographicMapCellTypes*(this: RaceTrackGeographicMapCellTypes)
         this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = newRaceTrackGeographicMapCellType("Finish Line", 8, 1, 0)
 
 proc newRaceTrackGeographicMapCellTypes*(): RaceTrackGeographicMapCellTypes =
-    result = RaceTrackGeographicMapCellTypes()
+    result = jnewNamed(RaceTrackGeographicMapCellTypes(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes")
     initRaceTrackGeographicMapCellTypes(result)
 
 when defined(jStaticCheck):

@@ -49,6 +49,6 @@ proc initEchoResponseTypeOneData*(this: EchoResponseTypeOneData) =
         discard
 
 proc newEchoResponseTypeOneData*(): EchoResponseTypeOneData =
-    result = EchoResponseTypeOneData()
+    result = jnewNamed(EchoResponseTypeOneData(), "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.echo.response.EchoResponseTypeOneData")
     initEchoResponseTypeOneData(result)
 

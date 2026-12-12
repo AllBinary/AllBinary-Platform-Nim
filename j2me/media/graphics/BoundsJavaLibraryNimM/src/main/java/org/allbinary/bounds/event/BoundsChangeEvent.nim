@@ -35,7 +35,7 @@ proc initBoundsChangeEvent*(this: BoundsChangeEvent, rectangle: Rectangle) =
         initAllBinaryEventObject(this, rectangle)
 
 proc newBoundsChangeEvent*(rectangle: Rectangle): BoundsChangeEvent =
-    result = BoundsChangeEvent()
+    result = jnewNamed(BoundsChangeEvent(), "org.allbinary.bounds.event.BoundsChangeEvent")
     initBoundsChangeEvent(result, rectangle)
 
 method getRectangle*(this: BoundsChangeEvent): Rectangle {.base, discardable.} =

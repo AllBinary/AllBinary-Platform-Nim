@@ -76,12 +76,12 @@ proc initStoreFrontsEntity*(this: StoreFrontsEntity) =
         this.setTableName(this.tableNameOfStoreFrontsEntity)
 
 proc newStoreFrontsEntity*(): StoreFrontsEntity =
-    result = StoreFrontsEntity()
+    result = jnewNamed(StoreFrontsEntity(), "org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity")
     initStoreFrontsEntity(result)
 
 method insert*(this: StoreFrontsEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStoreFrontsEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -91,7 +91,7 @@ method insert*(this: StoreFrontsEntity, values: BasicArrayList) =
 
 method delete*(this: StoreFrontsEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStoreFrontsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -102,18 +102,18 @@ method delete*(this: StoreFrontsEntity, value: string) {.base.} =
 method getStoreFrontInterface*(this: StoreFrontsEntity, name: string): StoreFront {.base, discardable.} =
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, name)
-        var storeHashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        var storeHashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
         if (not jIsNil(storeHashMap)):
             return newStoreFront(storeHashMap)
         else:
             return newStoreFront()
 
 method getStoreFrontNames*(this: StoreFrontsEntity): BasicArrayList {.base, discardable.} =
-        var storeFrontNames: BasicArrayList = procCall AbSqlBean(this).getColumn(StoreFrontData.getInstance().NAME)
+        var storeFrontNames: BasicArrayList = procCall(AbSqlBean(this).getColumn(StoreFrontData.getInstance().NAME))
         return storeFrontNames
 
 method update*(this: StoreFrontsEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(StoreFrontData.getInstance().NAME, jstr(updatedValues.get(StoreFrontData.getInstance().NAME)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(StoreFrontData.getInstance().NAME, jCastString(updatedValues.get(StoreFrontData.getInstance().NAME)), updatedValues)))
 
 method createTableStatement*(this: StoreFrontsEntity): string {.base, discardable.} =
         var storeFrontData: StoreFrontData = StoreFrontData.getInstance()
@@ -181,10 +181,10 @@ method createTableStatement*(this: StoreFrontsEntity): string {.base, discardabl
         return stringBuffer.toString()
 
 method createTable*(this: StoreFrontsEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: StoreFrontsEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newStoreFrontsEntityHook0):
     newStoreFrontsEntityHook0 = proc (): AbSqlBean = newStoreFrontsEntity()

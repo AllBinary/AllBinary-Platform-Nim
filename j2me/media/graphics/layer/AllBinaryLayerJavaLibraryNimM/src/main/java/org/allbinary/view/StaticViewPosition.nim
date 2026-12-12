@@ -35,7 +35,7 @@ proc initStaticViewPosition*(this: StaticViewPosition, x: int32, y: int32, z: in
         initViewPosition(this, x, y, z)
 
 proc newStaticViewPosition*(x: int32, y: int32, z: int32): StaticViewPosition =
-    result = StaticViewPosition()
+    result = jnewNamed(StaticViewPosition(), "org.allbinary.view.StaticViewPosition")
     initStaticViewPosition(result, x, y, z)
 
 method getX*(this: StaticViewPosition): int32 {.discardable.} =

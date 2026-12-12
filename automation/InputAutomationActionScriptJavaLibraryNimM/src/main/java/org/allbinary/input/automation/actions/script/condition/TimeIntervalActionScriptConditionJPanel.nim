@@ -88,7 +88,7 @@ proc initTimeIntervalActionScriptConditionJPanel*(this: TimeIntervalActionScript
         this.set()
 
 proc newTimeIntervalActionScriptConditionJPanel*(timeIntervalActionScriptConditionInterface: TimeIntervalActionScriptConditionInterface): TimeIntervalActionScriptConditionJPanel =
-    result = TimeIntervalActionScriptConditionJPanel()
+    result = jnewNamed(TimeIntervalActionScriptConditionJPanel(), "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel")
     initTimeIntervalActionScriptConditionJPanel(result, timeIntervalActionScriptConditionInterface)
 
 method set*(this: TimeIntervalActionScriptConditionJPanel) =

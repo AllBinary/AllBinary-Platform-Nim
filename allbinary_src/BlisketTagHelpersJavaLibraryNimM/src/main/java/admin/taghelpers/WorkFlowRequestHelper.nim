@@ -69,7 +69,7 @@ proc initWorkFlowRequestHelper*(this: WorkFlowRequestHelper, hashMap: HashMap, p
         this.workFlowInterface = NewWorkFlowFactory.getInstance().getInstance(this.abeClientInformation, hashMap, pageContext)
 
 proc newWorkFlowRequestHelper*(hashMap: HashMap, pageContext: PageContext): WorkFlowRequestHelper =
-    result = WorkFlowRequestHelper()
+    result = jnewNamed(WorkFlowRequestHelper(), "admin.taghelpers.WorkFlowRequestHelper")
     initWorkFlowRequestHelper(result, hashMap, pageContext)
 
 method delete*(this: WorkFlowRequestHelper): string {.discardable.} =

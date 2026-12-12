@@ -48,7 +48,7 @@ proc initDestroyableSimpleBehavior*(this: DestroyableSimpleBehavior, ownerLayer:
         this.ownerLayer = ownerLayer
 
 proc newDestroyableSimpleBehavior*(ownerLayer: CollidableCompositeLayer): DestroyableSimpleBehavior =
-    result = DestroyableSimpleBehavior()
+    result = jnewNamed(DestroyableSimpleBehavior(), "org.allbinary.game.combat.destroy.DestroyableSimpleBehavior")
     initDestroyableSimpleBehavior(result, ownerLayer)
 
 method isDestroyed*(this: DestroyableSimpleBehavior): bool {.discardable.} =

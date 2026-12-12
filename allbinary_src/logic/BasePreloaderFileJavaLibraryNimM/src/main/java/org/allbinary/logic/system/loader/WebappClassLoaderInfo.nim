@@ -55,7 +55,7 @@ proc initWebappClassLoaderInfo*(this: WebappClassLoaderInfo) =
         discard
 
 proc newWebappClassLoaderInfo*(): WebappClassLoaderInfo =
-    result = WebappClassLoaderInfo()
+    result = jnewNamed(WebappClassLoaderInfo(), "org.allbinary.logic.system.loader.WebappClassLoaderInfo")
     initWebappClassLoaderInfo(result)
 
 proc setLoader*(t: typedesc[WebappClassLoaderInfo], classLoader: ClassLoader) =

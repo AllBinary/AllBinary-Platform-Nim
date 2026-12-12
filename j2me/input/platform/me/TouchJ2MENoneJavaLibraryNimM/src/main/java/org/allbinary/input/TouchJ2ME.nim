@@ -35,7 +35,7 @@ proc initTouchJ2ME*(this: TouchJ2ME) =
         discard
 
 proc newTouchJ2ME*(): TouchJ2ME =
-    result = TouchJ2ME()
+    result = jnewNamed(TouchJ2ME(), "org.allbinary.input.TouchJ2ME")
     initTouchJ2ME(result)
 
 method pointerDragged*(this: TouchJ2ME, x: int32, y: int32) {.base.} =

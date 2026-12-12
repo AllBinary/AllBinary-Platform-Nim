@@ -42,7 +42,7 @@ proc initBaseBasicArrayListCache*(this: BaseBasicArrayListCache) =
     this.initFieldsBaseBasicArrayListCache()
 
 proc newBaseBasicArrayListCache*(): BaseBasicArrayListCache =
-    result = BaseBasicArrayListCache()
+    result = jnewNamed(BaseBasicArrayListCache(), "org.allbinary.logic.util.cache.BaseBasicArrayListCache")
     initBaseBasicArrayListCache(result)
 
 method log*(this: BaseBasicArrayListCache): string {.base, discardable.} =

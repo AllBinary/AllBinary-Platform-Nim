@@ -53,7 +53,7 @@ proc initJListSwingWorker*(this: JListSwingWorker, jList: JList, listModel: List
         this.setListModel(listModel)
 
 proc newJListSwingWorker*(jList: JList, listModel: ListModel): JListSwingWorker =
-    result = JListSwingWorker()
+    result = jnewNamed(JListSwingWorker(), "org.allbinary.gui.swing.workers.JListSwingWorker")
     initJListSwingWorker(result, jList, listModel)
 
 method doInBackground*(this: JListSwingWorker): JObject {.discardable.} =

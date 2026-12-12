@@ -79,7 +79,7 @@ proc initComponentFactory*(this: ComponentFactory) =
     this.initFieldsComponentFactory()
 
 proc newComponentFactory*(): ComponentFactory =
-    result = ComponentFactory()
+    result = jnewNamed(ComponentFactory(), "org.allbinary.logic.system.hardware.components.ComponentFactory")
     initComponentFactory(result)
 
 proc getInstance*(t: typedesc[ComponentFactory]): ComponentFactory {.discardable.} =

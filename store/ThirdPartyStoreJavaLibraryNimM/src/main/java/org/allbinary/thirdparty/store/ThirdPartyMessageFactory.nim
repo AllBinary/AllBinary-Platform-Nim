@@ -55,7 +55,7 @@ proc initThirdPartyMessageFactory*(this: ThirdPartyMessageFactory) =
     this.initFieldsThirdPartyMessageFactory()
 
 proc newThirdPartyMessageFactory*(): ThirdPartyMessageFactory =
-    result = ThirdPartyMessageFactory()
+    result = jnewNamed(ThirdPartyMessageFactory(), "org.allbinary.thirdparty.store.ThirdPartyMessageFactory")
     initThirdPartyMessageFactory(result)
 
 proc getInstance*(t: typedesc[ThirdPartyMessageFactory]): ThirdPartyMessageFactory {.discardable.} =

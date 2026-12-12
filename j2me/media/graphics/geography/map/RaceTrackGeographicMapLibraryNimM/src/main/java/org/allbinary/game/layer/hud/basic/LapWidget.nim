@@ -57,7 +57,7 @@ proc initLapWidget*(this: LapWidget, location: int32, direction: int32, basicCol
         this.updateMaxWidth = 40
 
 proc newLapWidget*(location: int32, direction: int32, basicColor: BasicColor): LapWidget =
-    result = LapWidget()
+    result = jnewNamed(LapWidget(), "org.allbinary.game.layer.hud.basic.LapWidget")
     initLapWidget(result, location, direction, basicColor)
 
 method update*(this: LapWidget, lapInfo: LapInfo) {.base.} =
@@ -70,7 +70,7 @@ method update*(this: LapWidget, lapInfo: LapInfo) {.base.} =
         this.string = stringBuffer.toString()
 
 method paint*(this: LapWidget, graphics: Graphics) {.base.} =
-        jSuperStatement(procCall BasicHud(this).paintString(graphics, this.string))
+        jSuperStatement(procCall(BasicHud(this).paintString(graphics, this.string)))
 
 when declared(newLapWidgetHook3):
     newLapWidgetHook3 = proc (location: int32, direction: int32, basicColor: BasicColor): BasicHud = newLapWidget(location, direction, basicColor)

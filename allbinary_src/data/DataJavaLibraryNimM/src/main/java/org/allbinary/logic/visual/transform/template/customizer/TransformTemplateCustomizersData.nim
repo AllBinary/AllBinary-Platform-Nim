@@ -49,6 +49,6 @@ proc initTransformTemplateCustomizersData*(this: TransformTemplateCustomizersDat
         discard
 
 proc newTransformTemplateCustomizersData*(): TransformTemplateCustomizersData =
-    result = TransformTemplateCustomizersData()
+    result = jnewNamed(TransformTemplateCustomizersData(), "org.allbinary.logic.visual.transform.template.customizer.TransformTemplateCustomizersData")
     initTransformTemplateCustomizersData(result)
 

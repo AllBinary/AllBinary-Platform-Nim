@@ -53,7 +53,7 @@ proc initAffiliateUser*(this: AffiliateUser) =
         this.affiliateSales = newAffiliateSales()
 
 proc newAffiliateUser*(): AffiliateUser =
-    result = AffiliateUser()
+    result = jnewNamed(AffiliateUser(), "org.allbinary.business.user.modules.customer.affiliate.AffiliateUser")
     initAffiliateUser(result)
 
 proc initAffiliateUser*(this: AffiliateUser, userHashMap: HashMap) =
@@ -62,11 +62,11 @@ proc initAffiliateUser*(this: AffiliateUser, userHashMap: HashMap) =
         this.affiliateSales = newAffiliateSales()
 
 proc newAffiliateUser*(userHashMap: HashMap): AffiliateUser =
-    result = AffiliateUser()
+    result = jnewNamed(AffiliateUser(), "org.allbinary.business.user.modules.customer.affiliate.AffiliateUser")
     initAffiliateUser(result, userHashMap)
 
 method validateSession*(this: AffiliateUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: AffiliateUser, weblisketSession: WeblisketSessionInterface) =

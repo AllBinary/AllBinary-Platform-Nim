@@ -66,14 +66,14 @@ proc initResizeImageJPanel_Anon_process_1*(this: ResizeImageJPanel_Anon_process_
         this.jouter = jouter
 
 proc newResizeImageJPanel_Anon_process_1*(jouter: ResizeImageJPanel): ResizeImageJPanel_Anon_process_1 =
-    result = ResizeImageJPanel_Anon_process_1()
+    result = jnewNamed(ResizeImageJPanel_Anon_process_1(), "org.allbinary.image.gui.ResizeImageJPanel_Anon_process_1")
     initResizeImageJPanel_Anon_process_1(result, jouter)
 
 method run*(this: ResizeImageJPanel_Anon_process_1) =
         let logUtil: LogUtil = LogUtil.getInstance()
         try:
             let imageUtil: ImageUtil = ImageUtil.getInstance()
-            let percent: int32 = jUnboxInteger(jValueOfInt(jstr(this.jouter.jComboBox1.getSelectedItem())))
+            let percent: int32 = jUnboxInteger(jValueOfInt(jCastString(this.jouter.jComboBox1.getSelectedItem())))
             let percentAsFloat: float32 = jUnboxFloat(jParseDouble(this.jouter.floatPercentJTextField.getText()))
             let imageProcessorInput: ImageProcessorInput = this.jouter.getImageProcessorInput()
             let files: JArray[JFile] = imageProcessorInput.getFiles()
@@ -85,8 +85,8 @@ method run*(this: ResizeImageJPanel_Anon_process_1) =
                 generatedBufferedImageArray = imageUtil.createBufferedImageForResize(imageProcessorInput.getBufferedImageArray(), percent, true)
                 discard
             else:
-                let width: int32 = jUnboxInteger(jValueOfInt(jstr(this.jouter.jTextField1.getText())))
-                let height: int32 = jUnboxInteger(jValueOfInt(jstr(this.jouter.jTextField2.getText())))
+                let width: int32 = jUnboxInteger(jValueOfInt(jCastString(this.jouter.jTextField1.getText())))
+                let height: int32 = jUnboxInteger(jValueOfInt(jCastString(this.jouter.jTextField2.getText())))
                 generatedBufferedImageArray = imageUtil.createBufferedImage3(imageProcessorInput.getBufferedImageArray(), width, height, true)
             let araster: Raster = generatedBufferedImageArray[0].getAlphaRaster()
             if (jIsNil(araster)):

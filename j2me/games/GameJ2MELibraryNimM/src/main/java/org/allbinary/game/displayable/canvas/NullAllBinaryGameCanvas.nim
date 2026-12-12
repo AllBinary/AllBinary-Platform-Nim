@@ -58,7 +58,7 @@ proc initNullAllBinaryGameCanvas*(this: NullAllBinaryGameCanvas) =
     discard
 
 proc newNullAllBinaryGameCanvas*(): NullAllBinaryGameCanvas =
-    result = NullAllBinaryGameCanvas()
+    result = jnewNamed(NullAllBinaryGameCanvas(), "org.allbinary.game.displayable.canvas.NullAllBinaryGameCanvas")
     initNullAllBinaryGameCanvas(result)
 
 method getLayerManager*(this: NullAllBinaryGameCanvas): AllBinaryGameLayerManager {.discardable.} =

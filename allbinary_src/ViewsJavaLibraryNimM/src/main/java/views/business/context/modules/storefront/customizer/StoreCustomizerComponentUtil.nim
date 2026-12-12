@@ -78,7 +78,7 @@ proc initStoreCustomizerComponentUtil*(this: StoreCustomizerComponentUtil) =
         discard
 
 proc newStoreCustomizerComponentUtil*(): StoreCustomizerComponentUtil =
-    result = StoreCustomizerComponentUtil()
+    result = jnewNamed(StoreCustomizerComponentUtil(), "views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil")
     initStoreCustomizerComponentUtil(result)
 
 method generate*(this: StoreCustomizerComponentUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): string {.base, discardable.} =

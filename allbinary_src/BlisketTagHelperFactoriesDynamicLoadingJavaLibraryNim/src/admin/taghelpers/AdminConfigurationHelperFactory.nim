@@ -70,7 +70,7 @@ proc initAdminConfigurationHelperFactory*(this: AdminConfigurationHelperFactory)
         discard
 
 proc newAdminConfigurationHelperFactory*(): AdminConfigurationHelperFactory =
-    result = AdminConfigurationHelperFactory()
+    result = jnewNamed(AdminConfigurationHelperFactory(), "admin.taghelpers.AdminConfigurationHelperFactory")
     initAdminConfigurationHelperFactory(result)
 
 method getInstance*(this: AdminConfigurationHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -32,7 +32,7 @@ proc initViewPositionEvent*(this: ViewPositionEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 
 proc newViewPositionEvent*(anyType: JObject): ViewPositionEvent =
-    result = ViewPositionEvent()
+    result = jnewNamed(ViewPositionEvent(), "org.allbinary.view.event.ViewPositionEvent")
     initViewPositionEvent(result, anyType)
 
 when declared(newViewPositionEventHook1):

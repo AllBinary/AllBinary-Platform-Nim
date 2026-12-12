@@ -145,7 +145,7 @@ proc initBasicHud*(this: BasicHud, location: int32, direction: int32, bufferZone
         this.color = basicColor.intValue()
 
 proc newBasicHud*(location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): BasicHud =
-    result = BasicHud()
+    result = jnewNamed(BasicHud(), "org.allbinary.game.graphics.hud.BasicHud")
     initBasicHud(result, location, direction, bufferZone, basicColor)
 
 method updateMeasurement*(this: BasicHud, graphics: Graphics) =

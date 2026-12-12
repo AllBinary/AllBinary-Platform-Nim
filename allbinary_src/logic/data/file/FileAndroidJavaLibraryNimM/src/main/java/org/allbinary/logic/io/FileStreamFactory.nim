@@ -75,7 +75,7 @@ proc initFileStreamFactory*(this: FileStreamFactory, context: Context) =
         this.context = context
 
 proc newFileStreamFactory*(context: Context): FileStreamFactory =
-    result = FileStreamFactory()
+    result = jnewNamed(FileStreamFactory(), "org.allbinary.logic.io.FileStreamFactory")
     initFileStreamFactory(result, context)
 
 method getFileInputStreamInstance*(this: FileStreamFactory, path: string, fileName: string): AbFileInputStream {.base, discardable.} =

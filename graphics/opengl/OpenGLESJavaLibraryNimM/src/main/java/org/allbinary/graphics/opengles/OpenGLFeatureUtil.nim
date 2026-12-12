@@ -66,7 +66,7 @@ proc initOpenGLFeatureUtil*(this: OpenGLFeatureUtil) =
         this.anyThreed = openGLConfiguration.isOpenGL() and (features.isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) or features.isFeature(openGLFeatureFactory.OPENGL_3D))
 
 proc newOpenGLFeatureUtil*(): OpenGLFeatureUtil =
-    result = OpenGLFeatureUtil()
+    result = jnewNamed(OpenGLFeatureUtil(), "org.allbinary.graphics.opengles.OpenGLFeatureUtil")
     initOpenGLFeatureUtil(result)
 
 method isAnyThreed*(this: OpenGLFeatureUtil): bool {.base, discardable.} =

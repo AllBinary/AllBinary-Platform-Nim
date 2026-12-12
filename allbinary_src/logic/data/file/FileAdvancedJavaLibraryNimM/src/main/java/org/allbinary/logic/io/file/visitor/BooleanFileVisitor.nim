@@ -57,7 +57,7 @@ proc initBooleanFileVisitor*(this: BooleanFileVisitor, filterStringBasicArrayLis
         PreLogUtil.put(jstr("Filter BasicArrayList: ") & jstr(this.getFilterStringBasicArrayList().toString()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): BooleanFileVisitor =
-    result = BooleanFileVisitor()
+    result = jnewNamed(BooleanFileVisitor(), "org.allbinary.logic.io.file.visitor.BooleanFileVisitor")
     initBooleanFileVisitor(result, filterStringBasicArrayList)
 
 method visit*(this: BooleanFileVisitor, anyType: JObject): JObject {.discardable.} =
@@ -71,7 +71,7 @@ method visit*(this: BooleanFileVisitor, file: AbFile): bool {.discardable.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                nextFileFilterString = jstr(list.get(index))
+                nextFileFilterString = jCastString(list.get(index))
                 if this.visit(file, nextFileFilterString).booleanValue():
                     return true
         return false

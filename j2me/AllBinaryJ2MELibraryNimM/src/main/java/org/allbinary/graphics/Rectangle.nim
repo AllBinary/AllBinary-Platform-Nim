@@ -60,7 +60,7 @@ proc initRectangle*(this: Rectangle, point: GPoint, width: int32, height: int32)
         this.height = height
 
 proc newRectangle*(point: GPoint, width: int32, height: int32): Rectangle =
-    result = Rectangle()
+    result = jnewNamed(Rectangle(), "org.allbinary.graphics.Rectangle")
     initRectangle(result, point, width, height)
 
 method getPoint*(this: Rectangle): GPoint {.base, discardable.} =

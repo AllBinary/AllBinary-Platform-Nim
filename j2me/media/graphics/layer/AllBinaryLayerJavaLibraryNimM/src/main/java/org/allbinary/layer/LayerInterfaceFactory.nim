@@ -82,7 +82,7 @@ proc initLayerInterfaceFactory*(this: LayerInterfaceFactory) =
     this.initFieldsLayerInterfaceFactory()
 
 proc newLayerInterfaceFactory*(): LayerInterfaceFactory =
-    result = LayerInterfaceFactory()
+    result = jnewNamed(LayerInterfaceFactory(), "org.allbinary.layer.LayerInterfaceFactory")
     initLayerInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[LayerInterfaceFactory]): LayerInterfaceFactory {.discardable.} =

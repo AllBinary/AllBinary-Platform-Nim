@@ -74,7 +74,7 @@ proc initWaypoint2LogHelper*(this: Waypoint2LogHelper) =
     discard
 
 proc newWaypoint2LogHelper*(): Waypoint2LogHelper =
-    result = Waypoint2LogHelper()
+    result = jnewNamed(Waypoint2LogHelper(), "org.allbinary.game.layer.waypoint.Waypoint2LogHelper")
     initWaypoint2LogHelper(result)
 
 proc getInstance*(t: typedesc[Waypoint2LogHelper]): Waypoint2LogHelper {.discardable.} =

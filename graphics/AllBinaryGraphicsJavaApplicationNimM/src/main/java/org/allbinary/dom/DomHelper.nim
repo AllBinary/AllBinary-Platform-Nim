@@ -82,7 +82,7 @@ proc initDomHelper*(this: DomHelper) =
         discard
 
 proc newDomHelper*(): DomHelper =
-    result = DomHelper()
+    result = jnewNamed(DomHelper(), "org.allbinary.dom.DomHelper")
     initDomHelper(result)
 
 method createDocument*(this: DomHelper): Document {.base, discardable.} =

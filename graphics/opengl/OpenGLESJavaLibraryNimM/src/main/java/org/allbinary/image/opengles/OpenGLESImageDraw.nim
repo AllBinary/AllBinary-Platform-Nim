@@ -49,7 +49,7 @@ proc initOpenGLESImageDraw*(this: OpenGLESImageDraw) =
     discard
 
 proc newOpenGLESImageDraw*(): OpenGLESImageDraw =
-    result = OpenGLESImageDraw()
+    result = jnewNamed(OpenGLESImageDraw(), "org.allbinary.image.opengles.OpenGLESImageDraw")
     initOpenGLESImageDraw(result)
 
 proc getInstance*(t: typedesc[OpenGLESImageDraw]): OpenGLESImageDraw {.discardable.} =

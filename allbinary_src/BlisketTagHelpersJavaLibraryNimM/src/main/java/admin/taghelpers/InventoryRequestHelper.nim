@@ -78,7 +78,7 @@ proc initInventoryRequestHelper*(this: InventoryRequestHelper, propertiesHashMap
         this.itemInterface = itemView.getItemInterface()
 
 proc newInventoryRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): InventoryRequestHelper =
-    result = InventoryRequestHelper()
+    result = jnewNamed(InventoryRequestHelper(), "admin.taghelpers.InventoryRequestHelper")
     initInventoryRequestHelper(result, propertiesHashMap, pageContext)
 
 method insert*(this: InventoryRequestHelper): string {.discardable.} =
@@ -100,7 +100,7 @@ method insert*(this: InventoryRequestHelper): string {.discardable.} =
 method delete*(this: InventoryRequestHelper): string {.discardable.} =
         try:
             var dataMappingInterface: TableMappingInterface = TableMappingInterface(JObject(this.getItemInterface()))
-            var id: string = jstr(dataMappingInterface.getKey())
+            var id: string = jCastString(dataMappingInterface.getKey())
             InventoryEntityFactory.getInstance().getInventoryEntityInstance().deleteWhere(this.basicItemData.ID, id)
             var stringBuffer: StringMaker = newStringMaker()
             stringBuffer.append("Successfully Removed the item with ")

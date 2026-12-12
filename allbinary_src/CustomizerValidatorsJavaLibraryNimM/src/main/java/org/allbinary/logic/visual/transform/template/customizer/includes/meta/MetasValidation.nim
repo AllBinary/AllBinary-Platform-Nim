@@ -94,7 +94,7 @@ proc initMetasValidation*(this: MetasValidation, storeName: string) =
         this.metaValidationVector.add(descriptionMetaValidation)
 
 proc newMetasValidation*(storeName: string): MetasValidation =
-    result = MetasValidation()
+    result = jnewNamed(MetasValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation")
     initMetasValidation(result, storeName)
 
 proc initMetasValidation*(this: MetasValidation, document: Document) =
@@ -103,7 +103,7 @@ proc initMetasValidation*(this: MetasValidation, document: Document) =
         raise newJException("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED)
 
 proc newMetasValidation*(document: Document): MetasValidation =
-    result = MetasValidation()
+    result = jnewNamed(MetasValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation")
     initMetasValidation(result, document)
 
 method isValid*(this: MetasValidation): bool {.discardable.} =

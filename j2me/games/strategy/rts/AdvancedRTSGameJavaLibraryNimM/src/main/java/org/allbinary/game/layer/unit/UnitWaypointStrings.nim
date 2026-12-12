@@ -87,7 +87,7 @@ proc initUnitWaypointStrings*(this: UnitWaypointStrings) =
     this.initFieldsUnitWaypointStrings()
 
 proc newUnitWaypointStrings*(): UnitWaypointStrings =
-    result = UnitWaypointStrings()
+    result = jnewNamed(UnitWaypointStrings(), "org.allbinary.game.layer.unit.UnitWaypointStrings")
     initUnitWaypointStrings(result)
 
 proc getInstance*(t: typedesc[UnitWaypointStrings]): UnitWaypointStrings {.discardable.} =

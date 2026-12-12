@@ -82,7 +82,7 @@ proc initLocalPlayerInputIdFactory*(this: LocalPlayerInputIdFactory) =
                 this.deviceIdToplayerId[index] = -1
 
 proc newLocalPlayerInputIdFactory*(): LocalPlayerInputIdFactory =
-    result = LocalPlayerInputIdFactory()
+    result = jnewNamed(LocalPlayerInputIdFactory(), "org.allbinary.game.input.LocalPlayerInputIdFactory")
     initLocalPlayerInputIdFactory(result)
 
 proc getInstance*(t: typedesc[LocalPlayerInputIdFactory]): LocalPlayerInputIdFactory {.discardable.} =

@@ -62,7 +62,7 @@ proc initLogHelper*(this: LogHelper, hashMap: HashMap, pageContext: PageContext)
         this.portion = newPortion(hashMap)
 
 proc newLogHelper*(hashMap: HashMap, pageContext: PageContext): LogHelper =
-    result = LogHelper()
+    result = jnewNamed(LogHelper(), "admin.taghelpers.LogHelper")
     initLogHelper(result, hashMap, pageContext)
 
 method drop*(this: LogHelper): string {.discardable.} =

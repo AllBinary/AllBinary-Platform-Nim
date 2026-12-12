@@ -61,7 +61,7 @@ proc initBasicHighScoresGameInfoFactory*(this: BasicHighScoresGameInfoFactory) =
     this.initFieldsBasicHighScoresGameInfoFactory()
 
 proc newBasicHighScoresGameInfoFactory*(): BasicHighScoresGameInfoFactory =
-    result = BasicHighScoresGameInfoFactory()
+    result = jnewNamed(BasicHighScoresGameInfoFactory(), "org.allbinary.game.BasicHighScoresGameInfoFactory")
     initBasicHighScoresGameInfoFactory(result)
 
 proc getInstance*(t: typedesc[BasicHighScoresGameInfoFactory]): BasicHighScoresGameInfoFactory {.discardable.} =

@@ -42,7 +42,7 @@ proc initActivityFractureInputUtilFactory*(this: ActivityFractureInputUtilFactor
     discard
 
 proc newActivityFractureInputUtilFactory*(): ActivityFractureInputUtilFactory =
-    result = ActivityFractureInputUtilFactory()
+    result = jnewNamed(ActivityFractureInputUtilFactory(), "org.allbinary.android.input.motion.ActivityFractureInputUtilFactory")
     initActivityFractureInputUtilFactory(result)
 
 proc getInstance*(t: typedesc[ActivityFractureInputUtilFactory]): ActivityFractureUtil {.discardable.} =

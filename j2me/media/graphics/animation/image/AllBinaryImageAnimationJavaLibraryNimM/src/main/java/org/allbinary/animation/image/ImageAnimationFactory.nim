@@ -51,7 +51,7 @@ proc initImageAnimationFactory*(this: ImageAnimationFactory, image: JQ_javax_mic
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), width, height, dx, dy, animationBehaviorFactory)
 
 proc newImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageAnimationFactory =
-    result = ImageAnimationFactory()
+    result = jnewNamed(ImageAnimationFactory(), "org.allbinary.animation.image.ImageAnimationFactory")
     initImageAnimationFactory(result, image, width, height, dx, dy, animationBehaviorFactory)
 
 method getInstance*(this: ImageAnimationFactory, instanceId: int32): Animation {.discardable.} =

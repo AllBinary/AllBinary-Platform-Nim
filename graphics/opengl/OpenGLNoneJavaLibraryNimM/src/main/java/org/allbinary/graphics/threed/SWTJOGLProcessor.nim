@@ -74,7 +74,7 @@ proc initSWTJOGLProcessor*(this: SWTJOGLProcessor) =
     discard
 
 proc newSWTJOGLProcessor*(): SWTJOGLProcessor =
-    result = SWTJOGLProcessor()
+    result = jnewNamed(SWTJOGLProcessor(), "org.allbinary.graphics.threed.SWTJOGLProcessor")
     initSWTJOGLProcessor(result)
 
 proc getInstance*(t: typedesc[SWTJOGLProcessor]): SWTJOGLProcessor {.discardable.} =

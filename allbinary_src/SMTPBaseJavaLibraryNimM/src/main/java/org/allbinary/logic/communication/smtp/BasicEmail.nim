@@ -61,7 +61,7 @@ proc initBasicEmail*(this: BasicEmail, emailInfo: EmailInfo, to: string) =
         this.email = newAbEmail(basicEmailInfo.getEmailServerConfigurationInterface().getSmtpServer(), basicEmailInfo.getEmailServerConfigurationInterface().getAccountName(), to, basicEmailInfo.getSubject(), basicEmailInfo.getTextBody(), emailInfo.getHtmlAttachment(), emailInfo.getContentBase())
 
 proc newBasicEmail*(emailInfo: EmailInfo, to: string): BasicEmail =
-    result = BasicEmail()
+    result = jnewNamed(BasicEmail(), "org.allbinary.logic.communication.smtp.BasicEmail")
     initBasicEmail(result, emailInfo, to)
 
 method getEmail*(this: BasicEmail): Email {.base, discardable.} =

@@ -47,14 +47,14 @@ proc initTempExplosionWeaponLayer*(this: TempExplosionWeaponLayer, name: string,
         this.timeDelayHelper.delay = timeDelay
 
 proc newTempExplosionWeaponLayer*(name: string, movement: Movement, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, timeDelay: int32): TempExplosionWeaponLayer =
-    result = TempExplosionWeaponLayer()
+    result = jnewNamed(TempExplosionWeaponLayer(), "org.allbinary.game.layer.weapon.TempExplosionWeaponLayer")
     initTempExplosionWeaponLayer(result, name, movement, animationInterface, rectangle, viewPosition, timeDelay)
 
 method processTick*(this: TempExplosionWeaponLayer, allBinaryLayerManager: AllBinaryLayerManager) =
         if this.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
             this.getCollidableInferface().collide(this, this)
             this.totalDamage = this.getInitDamage() +% 1
-        jSuperStatement(procCall SimpleWeaponLayer(this).processTick(allBinaryLayerManager))
+        jSuperStatement(procCall(SimpleWeaponLayer(this).processTick(allBinaryLayerManager)))
 
 when declared(newTempExplosionWeaponLayerHook6):
     newTempExplosionWeaponLayerHook6 = proc (name: string, movement: Movement, animationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, timeDelay: int32): SimpleWeaponLayer = newTempExplosionWeaponLayer(name, movement, animationInterface, rectangle, viewPosition, timeDelay)

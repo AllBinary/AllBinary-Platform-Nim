@@ -51,7 +51,7 @@ proc initSpecialGameInput*(this: SpecialGameInput) =
     discard
 
 proc newSpecialGameInput*(): SpecialGameInput =
-    result = SpecialGameInput()
+    result = jnewNamed(SpecialGameInput(), "org.allbinary.game.layer.special.SpecialGameInput")
     initSpecialGameInput(result)
 
 method up*(this: SpecialGameInput) =

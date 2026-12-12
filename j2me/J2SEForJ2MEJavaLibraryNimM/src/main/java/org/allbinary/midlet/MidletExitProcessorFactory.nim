@@ -56,7 +56,7 @@ proc initMidletExitProcessorFactory*(this: MidletExitProcessorFactory) =
     discard
 
 proc newMidletExitProcessorFactory*(): MidletExitProcessorFactory =
-    result = MidletExitProcessorFactory()
+    result = jnewNamed(MidletExitProcessorFactory(), "org.allbinary.midlet.MidletExitProcessorFactory")
     initMidletExitProcessorFactory(result)
 
 proc getInstance*(t: typedesc[MidletExitProcessorFactory]): MidletExitProcessorFactory {.discardable.} =

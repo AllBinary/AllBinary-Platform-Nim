@@ -29,6 +29,6 @@ proc initBaseMusicService*(this: BaseMusicService) =
     discard
 
 proc newBaseMusicService*(): BaseMusicService =
-    result = BaseMusicService()
+    result = jnewNamed(BaseMusicService(), "org.allbinary.media.audio.music.BaseMusicService")
     initBaseMusicService(result)
 

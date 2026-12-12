@@ -56,7 +56,7 @@ proc initColorAttributePointerOpenGLProcessor*(this: ColorAttributePointerOpenGL
         discard
 
 proc newColorAttributePointerOpenGLProcessor*(): ColorAttributePointerOpenGLProcessor =
-    result = ColorAttributePointerOpenGLProcessor()
+    result = jnewNamed(ColorAttributePointerOpenGLProcessor(), "org.allbinary.graphics.opengles.ColorAttributePointerOpenGLProcessor")
     initColorAttributePointerOpenGLProcessor(result)
 
 method process*(this: ColorAttributePointerOpenGLProcessor, gl: GL10, anyType: JObject) =

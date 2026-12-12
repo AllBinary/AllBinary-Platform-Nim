@@ -73,7 +73,7 @@ proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration) =
         this.init()
 
 proc newUserEmailEventsConfiguration*(): UserEmailEventsConfiguration =
-    result = UserEmailEventsConfiguration()
+    result = jnewNamed(UserEmailEventsConfiguration(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration")
     initUserEmailEventsConfiguration(result)
 
 proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration, hashMap: HashMap) =
@@ -81,7 +81,7 @@ proc initUserEmailEventsConfiguration*(this: UserEmailEventsConfiguration, hashM
         this.init()
 
 proc newUserEmailEventsConfiguration*(hashMap: HashMap): UserEmailEventsConfiguration =
-    result = UserEmailEventsConfiguration()
+    result = jnewNamed(UserEmailEventsConfiguration(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration")
     initUserEmailEventsConfiguration(result, hashMap)
 
 method init*(this: UserEmailEventsConfiguration) {.base.} =

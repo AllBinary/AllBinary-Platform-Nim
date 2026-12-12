@@ -45,7 +45,7 @@ proc initHighScoreCommandsBaseFactory*(this: HighScoreCommandsBaseFactory, HIGH_
         this.HIGH_SCORE_COMMANDS = HIGH_SCORE_COMMANDS
 
 proc newHighScoreCommandsBaseFactory*(HIGH_SCORE_COMMANDS: JArray[Command]): HighScoreCommandsBaseFactory =
-    result = HighScoreCommandsBaseFactory()
+    result = jnewNamed(HighScoreCommandsBaseFactory(), "org.allbinary.game.score.HighScoreCommandsBaseFactory")
     initHighScoreCommandsBaseFactory(result, HIGH_SCORE_COMMANDS)
 
 method isHighScoreCommand*(this: HighScoreCommandsBaseFactory, command: Command): bool {.base, discardable.} =

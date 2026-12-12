@@ -79,7 +79,7 @@ proc initAddValidationUserView*(this: AddValidationUserView, transformInfoInterf
         this.user = NewUserFactory.getInstance(transformInfoInterface)
 
 proc newAddValidationUserView*(transformInfoInterface: TransformInfoInterface): AddValidationUserView =
-    result = AddValidationUserView()
+    result = jnewNamed(AddValidationUserView(), "views.admin.user.AddValidationUserView")
     initAddValidationUserView(result, transformInfoInterface)
 
 method isValid*(this: AddValidationUserView): bool {.base, discardable.} =
@@ -123,7 +123,7 @@ method view*(this: AddValidationUserView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: AddValidationUserView): TransformInfoInterface {.discardable.} =
-        return procCall HttpContextView(this).getTransformInfoInterface()
+        return procCall(HttpContextView(this).getTransformInfoInterface())
 
 when declared(newAddValidationUserViewHook1):
     newAddValidationUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpContextView = newAddValidationUserView(transformInfoInterface)

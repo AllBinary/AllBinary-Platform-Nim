@@ -46,7 +46,7 @@ proc initSimpleWeaponProperties*(this: SimpleWeaponProperties) =
     this.initFieldsSimpleWeaponProperties()
 
 proc newSimpleWeaponProperties*(): SimpleWeaponProperties =
-    result = SimpleWeaponProperties()
+    result = jnewNamed(SimpleWeaponProperties(), "org.allbinary.game.combat.weapon.SimpleWeaponProperties")
     initSimpleWeaponProperties(result)
 
 method set*(this: SimpleWeaponProperties, simpleWeaponProperties: SimpleWeaponProperties) {.base.} =

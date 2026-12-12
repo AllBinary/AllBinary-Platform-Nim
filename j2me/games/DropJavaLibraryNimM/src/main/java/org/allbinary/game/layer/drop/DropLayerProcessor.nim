@@ -59,7 +59,7 @@ proc initDropLayerProcessor*(this: DropLayerProcessor) =
         discard
 
 proc newDropLayerProcessor*(): DropLayerProcessor =
-    result = DropLayerProcessor()
+    result = jnewNamed(DropLayerProcessor(), "org.allbinary.game.layer.drop.DropLayerProcessor")
     initDropLayerProcessor(result)
 
 proc getInstance*(t: typedesc[DropLayerProcessor]): BasicLayerProcessor {.discardable.} =

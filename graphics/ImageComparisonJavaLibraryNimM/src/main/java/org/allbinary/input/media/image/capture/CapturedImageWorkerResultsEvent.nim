@@ -50,7 +50,7 @@ proc initCapturedImageWorkerResultsEvent*(this: CapturedImageWorkerResultsEvent,
         this.setBufferedImage(bufferedImage)
 
 proc newCapturedImageWorkerResultsEvent*(anyType: JObject, frame: int64, bufferedImage: BufferedImage): CapturedImageWorkerResultsEvent =
-    result = CapturedImageWorkerResultsEvent()
+    result = jnewNamed(CapturedImageWorkerResultsEvent(), "org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent")
     initCapturedImageWorkerResultsEvent(result, anyType, frame, bufferedImage)
 
 method getBufferedImage*(this: CapturedImageWorkerResultsEvent): BufferedImage {.base, discardable.} =

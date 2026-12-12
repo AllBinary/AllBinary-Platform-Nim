@@ -43,7 +43,7 @@ proc initSteeringVisitor*(this: SteeringVisitor) =
     this.initFieldsSteeringVisitor()
 
 proc newSteeringVisitor*(): SteeringVisitor =
-    result = SteeringVisitor()
+    result = jnewNamed(SteeringVisitor(), "org.allbinary.game.layer.SteeringVisitor")
     initSteeringVisitor(result)
 
 method getList*(this: SteeringVisitor): BasicArrayList {.base, discardable.} =

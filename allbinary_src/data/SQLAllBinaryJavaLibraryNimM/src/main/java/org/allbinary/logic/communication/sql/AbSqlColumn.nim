@@ -70,7 +70,7 @@ proc initAbSqlColumn*(this: AbSqlColumn, databaseConnectionInfoInterface: DbConn
         this.initFieldsAbSqlColumn()
 
 proc newAbSqlColumn*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlColumn =
-    result = AbSqlColumn()
+    result = jnewNamed(AbSqlColumn(), "org.allbinary.logic.communication.sql.AbSqlColumn")
     initAbSqlColumn(result, databaseConnectionInfoInterface)
 
 method getLargestIntegerInColumnWhere*(this: AbSqlColumn, columnName: string, key: string, value: string): string {.base, discardable.} =

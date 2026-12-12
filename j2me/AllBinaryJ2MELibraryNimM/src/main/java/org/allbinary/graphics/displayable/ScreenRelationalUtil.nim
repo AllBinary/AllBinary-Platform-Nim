@@ -40,7 +40,7 @@ proc initScreenRelationalUtil*(this: ScreenRelationalUtil) =
     discard
 
 proc newScreenRelationalUtil*(): ScreenRelationalUtil =
-    result = ScreenRelationalUtil()
+    result = jnewNamed(ScreenRelationalUtil(), "org.allbinary.graphics.displayable.ScreenRelationalUtil")
     initScreenRelationalUtil(result)
 
 proc getInstance*(t: typedesc[ScreenRelationalUtil]): ScreenRelationalUtil {.discardable.} =

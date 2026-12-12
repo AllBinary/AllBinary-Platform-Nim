@@ -46,7 +46,7 @@ proc initGenericProfileCaptureWorkerFactory*(this: GenericProfileCaptureWorkerFa
         discard
 
 proc newGenericProfileCaptureWorkerFactory*(): GenericProfileCaptureWorkerFactory =
-    result = GenericProfileCaptureWorkerFactory()
+    result = jnewNamed(GenericProfileCaptureWorkerFactory(), "org.allbinary.input.automation.module.generic.GenericProfileCaptureWorkerFactory")
     initGenericProfileCaptureWorkerFactory(result)
 
 proc getInstance*(t: typedesc[GenericProfileCaptureWorkerFactory], genericProfile: GenericProfile): CaptureWorkerInterface {.discardable.} =

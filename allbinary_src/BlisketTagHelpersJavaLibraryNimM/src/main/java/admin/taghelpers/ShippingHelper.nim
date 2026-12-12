@@ -73,14 +73,14 @@ proc initShippingHelper*(this: ShippingHelper, hashMap: HashMap, pageContext: Pa
         this.initFieldsShippingHelper()
         this.pageContext = pageContext
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
-        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
         this.weblisketSession = newWeblisketSession(hashMap, pageContext)
         this.getFormData()
 
 proc newShippingHelper*(hashMap: HashMap, pageContext: PageContext): ShippingHelper =
-    result = ShippingHelper()
+    result = jnewNamed(ShippingHelper(), "admin.taghelpers.ShippingHelper")
     initShippingHelper(result, hashMap, pageContext)
 
 method getFormData*(this: ShippingHelper) {.base.} =

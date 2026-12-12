@@ -91,7 +91,7 @@ proc initRotateJDialog*(this: RotateJDialog, parent: Frame, modal: bool) =
         this.initComponents()
 
 proc newRotateJDialog*(parent: Frame, modal: bool): RotateJDialog =
-    result = RotateJDialog()
+    result = jnewNamed(RotateJDialog(), "org.allbinary.graphics.j2me.dialog.RotateJDialog")
     initRotateJDialog(result, parent, modal)
 
 method initComponents*(this: RotateJDialog) =

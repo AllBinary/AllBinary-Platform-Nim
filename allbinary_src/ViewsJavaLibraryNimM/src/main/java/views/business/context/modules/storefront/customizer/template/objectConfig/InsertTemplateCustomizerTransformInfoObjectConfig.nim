@@ -64,7 +64,7 @@ proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplate
         this.initFieldsInsertTemplateCustomizerTransformInfoObjectConfig()
 
 proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): InsertTemplateCustomizerTransformInfoObjectConfig =
-    result = InsertTemplateCustomizerTransformInfoObjectConfig()
+    result = jnewNamed(InsertTemplateCustomizerTransformInfoObjectConfig(), "views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig")
     initInsertTemplateCustomizerTransformInfoObjectConfig(result, transformInfoInterface)
 
 proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document) =
@@ -73,7 +73,7 @@ proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplate
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): InsertTemplateCustomizerTransformInfoObjectConfig =
-    result = InsertTemplateCustomizerTransformInfoObjectConfig()
+    result = jnewNamed(InsertTemplateCustomizerTransformInfoObjectConfig(), "views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig")
     initInsertTemplateCustomizerTransformInfoObjectConfig(result, transformInfoInterface, document)
 
 proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplateCustomizerTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
@@ -82,7 +82,7 @@ proc initInsertTemplateCustomizerTransformInfoObjectConfig*(this: InsertTemplate
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newInsertTemplateCustomizerTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): InsertTemplateCustomizerTransformInfoObjectConfig =
-    result = InsertTemplateCustomizerTransformInfoObjectConfig()
+    result = jnewNamed(InsertTemplateCustomizerTransformInfoObjectConfig(), "views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig")
     initInsertTemplateCustomizerTransformInfoObjectConfig(result, transformInfoInterface, name, `type`)
 
 method set*(this: InsertTemplateCustomizerTransformInfoObjectConfig, aParentViewName: string) {.base.} =

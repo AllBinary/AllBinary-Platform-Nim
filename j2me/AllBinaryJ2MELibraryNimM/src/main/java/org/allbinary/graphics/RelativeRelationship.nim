@@ -74,7 +74,7 @@ proc initRelativeRelationship*(this: RelativeRelationship, point: GPoint, typesA
         this.typesAllowedList = typesAllowedList
 
 proc newRelativeRelationship*(point: GPoint, typesAllowedList: BasicArrayList): RelativeRelationship =
-    result = RelativeRelationship()
+    result = jnewNamed(RelativeRelationship(), "org.allbinary.graphics.RelativeRelationship")
     initRelativeRelationship(result, point, typesAllowedList)
 
 method getX*(this: RelativeRelationship): int32 {.base, discardable.} =

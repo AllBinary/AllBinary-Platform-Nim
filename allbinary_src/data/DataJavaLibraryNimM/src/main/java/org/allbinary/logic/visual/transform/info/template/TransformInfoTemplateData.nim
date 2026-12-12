@@ -58,7 +58,7 @@ proc initTransformInfoTemplateData*(this: TransformInfoTemplateData) =
         discard
 
 proc newTransformInfoTemplateData*(): TransformInfoTemplateData =
-    result = TransformInfoTemplateData()
+    result = jnewNamed(TransformInfoTemplateData(), "org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData")
     initTransformInfoTemplateData(result)
 
 when defined(jStaticCheck):

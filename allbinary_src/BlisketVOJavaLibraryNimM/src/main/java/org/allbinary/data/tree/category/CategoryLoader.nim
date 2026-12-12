@@ -84,7 +84,7 @@ proc initCategoryLoader*(this: CategoryLoader, categoryFactoryInterface: Categor
             this.logUtilOfCategoryLoader.putF(this.commonStrings.START, this, "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")
 
 proc newCategoryLoader*(categoryFactoryInterface: CategoryFactoryInterface): CategoryLoader =
-    result = CategoryLoader()
+    result = jnewNamed(CategoryLoader(), "org.allbinary.data.tree.category.CategoryLoader")
     initCategoryLoader(result, categoryFactoryInterface)
 
 method getDoc*(this: CategoryLoader, categoryInterface: CategoryInterface): Document {.base, discardable.} =

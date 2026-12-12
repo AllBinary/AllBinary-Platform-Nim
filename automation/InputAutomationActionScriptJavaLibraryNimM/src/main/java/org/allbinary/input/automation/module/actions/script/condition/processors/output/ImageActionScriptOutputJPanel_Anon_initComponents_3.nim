@@ -40,7 +40,7 @@ proc initImageActionScriptOutputJPanel_Anon_initComponents_3*(this: ImageActionS
         this.strings = newJArrayFrom[string](["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"])
 
 proc newImageActionScriptOutputJPanel_Anon_initComponents_3*(): ImageActionScriptOutputJPanel_Anon_initComponents_3 =
-    result = ImageActionScriptOutputJPanel_Anon_initComponents_3()
+    result = jnewNamed(ImageActionScriptOutputJPanel_Anon_initComponents_3(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputJPanel_Anon_initComponents_3")
     initImageActionScriptOutputJPanel_Anon_initComponents_3(result)
 
 method getSize*(this: ImageActionScriptOutputJPanel_Anon_initComponents_3): int32 {.discardable.} =

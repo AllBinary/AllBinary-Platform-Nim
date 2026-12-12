@@ -15,6 +15,6 @@ proc initImageItem*(this: ImageItem) =
     discard
 
 proc newImageItem*(): ImageItem =
-    result = ImageItem()
+    result = jnewNamed(ImageItem(), "org.allbinary.graphics.form.item.ImageItem")
     initImageItem(result)
 

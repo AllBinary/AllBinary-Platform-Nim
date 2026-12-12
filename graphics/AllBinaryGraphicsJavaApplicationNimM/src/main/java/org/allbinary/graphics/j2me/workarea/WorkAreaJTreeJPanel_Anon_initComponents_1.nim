@@ -43,7 +43,7 @@ proc initWorkAreaJTreeJPanel_Anon_initComponents_1*(this: WorkAreaJTreeJPanel_An
         this.jouter = jouter
 
 proc newWorkAreaJTreeJPanel_Anon_initComponents_1*(jouter: WorkAreaJTreeJPanel): WorkAreaJTreeJPanel_Anon_initComponents_1 =
-    result = WorkAreaJTreeJPanel_Anon_initComponents_1()
+    result = jnewNamed(WorkAreaJTreeJPanel_Anon_initComponents_1(), "org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_Anon_initComponents_1")
     initWorkAreaJTreeJPanel_Anon_initComponents_1(result, jouter)
 
 method popupMenuCanceled*(this: WorkAreaJTreeJPanel_Anon_initComponents_1, evt: PopupMenuEvent) =

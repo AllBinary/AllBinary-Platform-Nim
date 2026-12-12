@@ -69,7 +69,7 @@ proc initGamePerformanceInitUpdatePaintable*(this: GamePerformanceInitUpdatePain
     this.initFieldsGamePerformanceInitUpdatePaintable()
 
 proc newGamePerformanceInitUpdatePaintable*(): GamePerformanceInitUpdatePaintable =
-    result = GamePerformanceInitUpdatePaintable()
+    result = jnewNamed(GamePerformanceInitUpdatePaintable(), "org.allbinary.game.displayable.canvas.GamePerformanceInitUpdatePaintable")
     initGamePerformanceInitUpdatePaintable(result)
 
 method updateMeasurement*(this: GamePerformanceInitUpdatePaintable, graphics: Graphics) =

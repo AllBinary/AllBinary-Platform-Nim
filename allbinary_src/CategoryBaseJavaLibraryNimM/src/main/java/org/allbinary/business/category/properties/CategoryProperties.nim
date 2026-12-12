@@ -114,7 +114,7 @@ proc initCategoryProperties*(this: CategoryProperties, name: string) =
         this.category = name
 
 proc newCategoryProperties*(name: string): CategoryProperties =
-    result = CategoryProperties()
+    result = jnewNamed(CategoryProperties(), "org.allbinary.business.category.properties.CategoryProperties")
     initCategoryProperties(result, name)
 
 proc initCategoryProperties*(this: CategoryProperties, node: Node) =
@@ -122,15 +122,15 @@ proc initCategoryProperties*(this: CategoryProperties, node: Node) =
         this.category = CategoryUtil.getNameFromNode(node)
 
 proc newCategoryProperties*(node: Node): CategoryProperties =
-    result = CategoryProperties()
+    result = jnewNamed(CategoryProperties(), "org.allbinary.business.category.properties.CategoryProperties")
     initCategoryProperties(result, node)
 
 proc initCategoryProperties*(this: CategoryProperties, categoryPropertiesHashMap: HashMap) =
         this.initFieldsCategoryProperties()
-        this.category = jNewString(jstr(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME)))
+        this.category = jNewString(jCastString(categoryPropertiesHashMap.get(CategoryData.getInstance().NAME)))
 
 proc newCategoryProperties*(categoryPropertiesHashMap: HashMap): CategoryProperties =
-    result = CategoryProperties()
+    result = jnewNamed(CategoryProperties(), "org.allbinary.business.category.properties.CategoryProperties")
     initCategoryProperties(result, categoryPropertiesHashMap)
 
 method isRealRoot*(this: CategoryProperties): bool {.discardable.} =
@@ -174,7 +174,7 @@ method getPath*(this: CategoryProperties, categoryHierarchyInterface: CategoryHi
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                pathStringBuffer.append(jstr(list.get(index)))
+                pathStringBuffer.append(jCastString(list.get(index)))
         pathStringBuffer.append(abPathData.SEPARATOR)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY):
             this.logUtil.putF(jstr("path = ") & jstr(pathStringBuffer.toString()), this, "getPath")

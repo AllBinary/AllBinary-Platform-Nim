@@ -81,7 +81,7 @@ proc initMyFormUtil*(this: MyFormUtil) =
     this.initFieldsMyFormUtil()
 
 proc newMyFormUtil*(): MyFormUtil =
-    result = MyFormUtil()
+    result = jnewNamed(MyFormUtil(), "org.allbinary.game.displayable.canvas.MyFormUtil")
     initMyFormUtil(result)
 
 proc getInstance*(t: typedesc[MyFormUtil]): MyFormUtil {.discardable.} =

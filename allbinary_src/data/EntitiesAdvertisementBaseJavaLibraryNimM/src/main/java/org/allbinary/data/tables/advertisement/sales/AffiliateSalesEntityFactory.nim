@@ -59,7 +59,7 @@ proc initAffiliateSalesEntityFactory*(this: AffiliateSalesEntityFactory) =
         discard
 
 proc newAffiliateSalesEntityFactory*(): AffiliateSalesEntityFactory =
-    result = AffiliateSalesEntityFactory()
+    result = jnewNamed(AffiliateSalesEntityFactory(), "org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntityFactory")
     initAffiliateSalesEntityFactory(result)
 
 proc getInstance*(t: typedesc[AffiliateSalesEntityFactory]): AffiliateSalesEntityInterface {.discardable.} =

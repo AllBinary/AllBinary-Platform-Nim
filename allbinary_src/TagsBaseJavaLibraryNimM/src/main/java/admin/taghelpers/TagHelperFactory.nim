@@ -44,7 +44,7 @@ proc initTagHelperFactory*(this: TagHelperFactory) =
     this.initFieldsTagHelperFactory()
 
 proc newTagHelperFactory*(): TagHelperFactory =
-    result = TagHelperFactory()
+    result = jnewNamed(TagHelperFactory(), "admin.taghelpers.TagHelperFactory")
     initTagHelperFactory(result)
 
 method getInstance*(this: TagHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

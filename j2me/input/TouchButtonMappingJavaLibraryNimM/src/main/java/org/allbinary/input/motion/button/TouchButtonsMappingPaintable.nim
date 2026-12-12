@@ -70,7 +70,7 @@ proc initTouchButtonsMappingPaintable*(this: TouchButtonsMappingPaintable, basic
         this.init()
 
 proc newTouchButtonsMappingPaintable*(basicColor: BasicColor): TouchButtonsMappingPaintable =
-    result = TouchButtonsMappingPaintable()
+    result = jnewNamed(TouchButtonsMappingPaintable(), "org.allbinary.input.motion.button.TouchButtonsMappingPaintable")
     initTouchButtonsMappingPaintable(result, basicColor)
 
 method init*(this: TouchButtonsMappingPaintable) {.base.} =

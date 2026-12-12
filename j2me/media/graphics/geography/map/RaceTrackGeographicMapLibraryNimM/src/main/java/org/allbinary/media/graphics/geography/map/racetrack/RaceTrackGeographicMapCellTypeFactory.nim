@@ -97,7 +97,7 @@ proc initRaceTrackGeographicMapCellTypeFactory*(this: RaceTrackGeographicMapCell
         this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
 
 proc newRaceTrackGeographicMapCellTypeFactory*(): RaceTrackGeographicMapCellTypeFactory =
-    result = RaceTrackGeographicMapCellTypeFactory()
+    result = jnewNamed(RaceTrackGeographicMapCellTypeFactory(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
     initRaceTrackGeographicMapCellTypeFactory(result)
 
 method getStartType*(this: RaceTrackGeographicMapCellTypeFactory): int32 {.discardable.} =

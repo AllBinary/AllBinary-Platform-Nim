@@ -41,7 +41,7 @@ proc initRaceTracksPathPrinter*(this: RaceTracksPathPrinter) =
     discard
 
 proc newRaceTracksPathPrinter*(): RaceTracksPathPrinter =
-    result = RaceTracksPathPrinter()
+    result = jnewNamed(RaceTracksPathPrinter(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter")
     initRaceTracksPathPrinter(result)
 
 method printPath*(this: RaceTracksPathPrinter, list: BasicArrayList) {.base.} =

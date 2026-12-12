@@ -112,7 +112,7 @@ proc initBasicGeographicMap*(this: BasicGeographicMap, id: int32, name: string, 
         this.geographicMapCellTypeFactoryOfBasicGeographicMap = geographicMapCellTypeFactory
 
 proc newBasicGeographicMap*(id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BasicGeographicMap =
-    result = BasicGeographicMap()
+    result = jnewNamed(BasicGeographicMap(), "org.allbinary.media.graphics.geography.map.BasicGeographicMap")
     initBasicGeographicMap(result, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory)
 
 method getCellPosition*(this: BasicGeographicMap, direction: int32, oldGeographicMapCellPosition: GeographicMapCellPosition): GeographicMapCellPosition {.base, discardable.} =
@@ -244,28 +244,28 @@ method getGeographicMapCellTypeFactory*(this: BasicGeographicMap): GeographicMap
         return this.geographicMapCellTypeFactoryOfBasicGeographicMap
 
 method getId*(this: BasicGeographicMap): int32 {.discardable.} =
-        return procCall SimpleGeographicMap(this).getId()
+        return procCall(SimpleGeographicMap(this).getId())
 
 method getName*(this: BasicGeographicMap): string {.discardable.} =
-        return procCall SimpleGeographicMap(this).getName()
+        return procCall(SimpleGeographicMap(this).getName())
 
 method reset*(this: BasicGeographicMap) =
-        jSuperStatement(procCall SimpleGeographicMap(this).reset())
+        jSuperStatement(procCall(SimpleGeographicMap(this).reset()))
 
 method getAllBinaryTiledLayer*(this: BasicGeographicMap): AllBinaryTiledLayer {.discardable.} =
-        return procCall SimpleGeographicMap(this).getAllBinaryTiledLayer()
+        return procCall(SimpleGeographicMap(this).getAllBinaryTiledLayer())
 
 method getCellTypeFromMapCellTypeInt*(this: BasicGeographicMap, cellTypeId: int32): int32 {.discardable.} =
-        return procCall SimpleGeographicMap(this).getCellTypeFromMapCellTypeInt(cellTypeId)
+        return procCall(SimpleGeographicMap(this).getCellTypeFromMapCellTypeInt(cellTypeId))
 
 method getCellTypeAt*(this: BasicGeographicMap, cellPosition: GeographicMapCellPosition): GeographicMapCellType {.discardable.} =
-        return procCall SimpleGeographicMap(this).getCellTypeAt(cellPosition)
+        return procCall(SimpleGeographicMap(this).getCellTypeAt(cellPosition))
 
 method getForegroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.} =
-        return procCall SimpleGeographicMap(this).getForegroundBasicColor()
+        return procCall(SimpleGeographicMap(this).getForegroundBasicColor())
 
 method getBackgroundBasicColor*(this: BasicGeographicMap): BasicColor {.discardable.} =
-        return procCall SimpleGeographicMap(this).getBackgroundBasicColor()
+        return procCall(SimpleGeographicMap(this).getBackgroundBasicColor())
 
 when defined(jStaticCheck):
     proc jStaticCheckBasicGeographicMap() {.used.} =

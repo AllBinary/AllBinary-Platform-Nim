@@ -77,7 +77,7 @@ proc initOrderTag*(this: OrderTag) =
         discard
 
 proc newOrderTag*(): OrderTag =
-    result = OrderTag()
+    result = jnewNamed(OrderTag(), "admin.tags.OrderTag")
     initOrderTag(result)
 
 method setCommand*(this: OrderTag, command: string) =
@@ -91,7 +91,7 @@ method process*(this: OrderTag): string {.discardable.} =
             var anyType: JObject = newOrderHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod(this.commonStrings.PROCESS, nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

@@ -75,7 +75,7 @@ proc initNewGlobalsValidationView*(this: NewGlobalsValidationView, transformInfo
         this.initFieldsNewGlobalsValidationView()
 
 proc newNewGlobalsValidationView*(transformInfoInterface: TransformInfoInterface): NewGlobalsValidationView =
-    result = NewGlobalsValidationView()
+    result = jnewNamed(NewGlobalsValidationView(), "views.business.context.modules.storefront.customizer.includes.globals.NewGlobalsValidationView")
     initNewGlobalsValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: NewGlobalsValidationView): Document {.discardable.} =
@@ -112,7 +112,7 @@ method view*(this: NewGlobalsValidationView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: NewGlobalsValidationView): TransformInfoInterface {.discardable.} =
-        return procCall GlobalsView(this).getTransformInfoInterface()
+        return procCall(GlobalsView(this).getTransformInfoInterface())
 
 when declared(newNewGlobalsValidationViewHook1):
     newNewGlobalsValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): GlobalsView = newNewGlobalsValidationView(transformInfoInterface)

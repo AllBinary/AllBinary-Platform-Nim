@@ -54,7 +54,7 @@ proc initEmailServerConfigurationMapping*(this: EmailServerConfigurationMapping,
         this.emailServerConfigurationInterface = emailServerConfigurationInterface
 
 proc newEmailServerConfigurationMapping*(emailServerConfigurationInterface: EmailServerConfigurationInterface): EmailServerConfigurationMapping =
-    result = EmailServerConfigurationMapping()
+    result = jnewNamed(EmailServerConfigurationMapping(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationMapping")
     initEmailServerConfigurationMapping(result, emailServerConfigurationInterface)
 
 method toHashMap*(this: EmailServerConfigurationMapping): HashMap {.discardable.} =

@@ -95,7 +95,7 @@ proc initGameKeyMappingFactory*(this: GameKeyMappingFactory) =
         this.setGameKey(gameKeyFactory.LEVEL_UP)
 
 proc newGameKeyMappingFactory*(): GameKeyMappingFactory =
-    result = GameKeyMappingFactory()
+    result = jnewNamed(GameKeyMappingFactory(), "org.allbinary.game.input.GameKeyMappingFactory")
     initGameKeyMappingFactory(result)
 
 method getGameKey*(this: GameKeyMappingFactory, key: int32): GameKey {.base, discardable.} =

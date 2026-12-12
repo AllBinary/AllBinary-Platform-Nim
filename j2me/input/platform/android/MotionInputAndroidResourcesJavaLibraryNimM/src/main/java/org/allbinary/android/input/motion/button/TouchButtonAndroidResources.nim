@@ -62,7 +62,7 @@ proc initTouchButtonAndroidResources*(this: TouchButtonAndroidResources) =
     initInit(this)
 
 proc newTouchButtonAndroidResources*(): TouchButtonAndroidResources =
-    result = TouchButtonAndroidResources()
+    result = jnewNamed(TouchButtonAndroidResources(), "org.allbinary.android.input.motion.button.TouchButtonAndroidResources")
     initTouchButtonAndroidResources(result)
 
 method init*(this: TouchButtonAndroidResources) =

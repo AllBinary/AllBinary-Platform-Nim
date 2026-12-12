@@ -34,7 +34,7 @@ proc initDebugFactory*(this: DebugFactory) =
     discard
 
 proc newDebugFactory*(): DebugFactory =
-    result = DebugFactory()
+    result = jnewNamed(DebugFactory(), "org.allbinary.debug.DebugFactory")
     initDebugFactory(result)
 
 proc getInstance*(t: typedesc[DebugFactory]): DebugInterface {.discardable.} =

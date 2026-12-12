@@ -62,7 +62,7 @@ proc initScrollMapEventHandler*(this: ScrollMapEventHandler) =
         discard
 
 proc newScrollMapEventHandler*(): ScrollMapEventHandler =
-    result = ScrollMapEventHandler()
+    result = jnewNamed(ScrollMapEventHandler(), "org.allbinary.layer.event.ScrollMapEventHandler")
     initScrollMapEventHandler(result)
 
 proc getInstance*(t: typedesc[ScrollMapEventHandler]): ScrollMapEventHandler {.discardable.} =

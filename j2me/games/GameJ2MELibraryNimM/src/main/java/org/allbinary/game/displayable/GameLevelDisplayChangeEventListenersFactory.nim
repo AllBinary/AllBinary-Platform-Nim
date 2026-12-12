@@ -63,7 +63,7 @@ proc initGameLevelDisplayChangeEventListenersFactory*(this: GameLevelDisplayChan
     this.initFieldsGameLevelDisplayChangeEventListenersFactory()
 
 proc newGameLevelDisplayChangeEventListenersFactory*(): GameLevelDisplayChangeEventListenersFactory =
-    result = GameLevelDisplayChangeEventListenersFactory()
+    result = jnewNamed(GameLevelDisplayChangeEventListenersFactory(), "org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory")
     initGameLevelDisplayChangeEventListenersFactory(result)
 
 proc getInstance*(t: typedesc[GameLevelDisplayChangeEventListenersFactory]): GameLevelDisplayChangeEventListenersFactory {.discardable.} =

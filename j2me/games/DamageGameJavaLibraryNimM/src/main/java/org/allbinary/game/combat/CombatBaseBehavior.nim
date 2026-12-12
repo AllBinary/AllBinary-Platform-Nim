@@ -65,7 +65,7 @@ proc initCombatBaseBehavior*(this: CombatBaseBehavior, damageableBaseBehavior: D
         this.destroyableBaseBehavior = destroyableBaseBehavior
 
 proc newCombatBaseBehavior*(damageableBaseBehavior: DamageableBaseBehavior, destroyableBaseBehavior: DestroyableBaseBehavior): CombatBaseBehavior =
-    result = CombatBaseBehavior()
+    result = jnewNamed(CombatBaseBehavior(), "org.allbinary.game.combat.CombatBaseBehavior")
     initCombatBaseBehavior(result, damageableBaseBehavior, destroyableBaseBehavior)
 
 method getDamageableBaseBehavior*(this: CombatBaseBehavior): DamageableBaseBehavior {.base, discardable.} =

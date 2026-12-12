@@ -79,12 +79,12 @@ proc initStoreTagWorkFlowFactory*(this: StoreTagWorkFlowFactory) =
         discard
 
 proc newStoreTagWorkFlowFactory*(): StoreTagWorkFlowFactory =
-    result = StoreTagWorkFlowFactory()
+    result = jnewNamed(StoreTagWorkFlowFactory(), "org.allbinary.logic.control.workflow.StoreTagWorkFlowFactory")
     initStoreTagWorkFlowFactory(result)
 
 method getInstance*(this: StoreTagWorkFlowFactory, abeClientInformation: AbeClientInformationInterface, propertiesHashMap: HashMap, pageContext: PageContext): StoreWorkFlowInterface {.base, discardable.} =
         try:
-            var workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+            var workFlowClassName: string = jCastString(propertiesHashMap.get(DynamicObjectData.NAME))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
                 var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Creating WorkFlow: ")
@@ -105,7 +105,7 @@ method getInstance*(this: StoreTagWorkFlowFactory, abeClientInformation: AbeClie
             if jCatches(jexception, "LicensingException"):
                 let e = LicensingException(jexception)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                    var workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+                    var workFlowClassName: string = jCastString(propertiesHashMap.get(DynamicObjectData.NAME))
                     var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Error Creating WorkFlow: ")
                     stringBuffer.append(workFlowClassName)
@@ -117,7 +117,7 @@ method getInstance*(this: StoreTagWorkFlowFactory, abeClientInformation: AbeClie
             else:
                 let e = jexception
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
-                    var workFlowClassName: string = jstr(propertiesHashMap.get(DynamicObjectData.NAME))
+                    var workFlowClassName: string = jCastString(propertiesHashMap.get(DynamicObjectData.NAME))
                     var stringBuffer: StringMaker = newStringMaker()
                     stringBuffer.append("Error Creating WorkFlow: ")
                     stringBuffer.append(workFlowClassName)

@@ -72,7 +72,7 @@ proc initImageArrayRotationUtil*(this: ImageArrayRotationUtil) =
     this.initFieldsImageArrayRotationUtil()
 
 proc newImageArrayRotationUtil*(): ImageArrayRotationUtil =
-    result = ImageArrayRotationUtil()
+    result = jnewNamed(ImageArrayRotationUtil(), "org.allbinary.media.image.ImageArrayRotationUtil")
     initImageArrayRotationUtil(result)
 
 proc getInstance*(t: typedesc[ImageArrayRotationUtil]): ImageArrayRotationUtil {.discardable.} =

@@ -53,7 +53,7 @@ proc initImageUnifierProperties*(this: ImageUnifierProperties) =
         discard
 
 proc newImageUnifierProperties*(): ImageUnifierProperties =
-    result = ImageUnifierProperties()
+    result = jnewNamed(ImageUnifierProperties(), "org.allbinary.media.image.ImageUnifierProperties")
     initImageUnifierProperties(result)
 
 method getWidth*(this: ImageUnifierProperties): int32 {.base, discardable.} =

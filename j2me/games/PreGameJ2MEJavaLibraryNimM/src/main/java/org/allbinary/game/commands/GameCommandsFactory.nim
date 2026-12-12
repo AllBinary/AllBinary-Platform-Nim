@@ -123,7 +123,7 @@ proc initGameCommandsFactory*(this: GameCommandsFactory) =
         discard
 
 proc newGameCommandsFactory*(): GameCommandsFactory =
-    result = GameCommandsFactory()
+    result = jnewNamed(GameCommandsFactory(), "org.allbinary.game.commands.GameCommandsFactory")
     initGameCommandsFactory(result)
 
 when defined(jStaticCheck):

@@ -80,17 +80,17 @@ proc initStaticTileLayerIntoPositionViewPosition*(this: StaticTileLayerIntoPosit
         initViewPosition(this, 0, 0, 0)
 
 proc newStaticTileLayerIntoPositionViewPosition*(): StaticTileLayerIntoPositionViewPosition =
-    result = StaticTileLayerIntoPositionViewPosition()
+    result = jnewNamed(StaticTileLayerIntoPositionViewPosition(), "org.allbinary.game.view.StaticTileLayerIntoPositionViewPosition")
     initStaticTileLayerIntoPositionViewPosition(result)
 
 method getX*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getX() -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
+        return procCall(ViewPosition(this).getX()) -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getXP()
 
 method getY*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getY() -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
+        return procCall(ViewPosition(this).getY()) -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getYP()
 
 method getZ*(this: StaticTileLayerIntoPositionViewPosition): int32 {.discardable.} =
-        return procCall ViewPosition(this).getZ() -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
+        return procCall(ViewPosition(this).getZ()) -% StaticTileLayerIntoPositionViewPosition.tiledLayer.getZP()
 
 proc setTiledLayer*(t: typedesc[StaticTileLayerIntoPositionViewPosition], tiledLayer: AllBinaryTiledLayer) =
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer

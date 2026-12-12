@@ -143,7 +143,7 @@ proc initPaymentTypeUtil*(this: PaymentTypeUtil) =
         this.PAYMENTGATEWAYFILEPATHSTRING = stringBuffer.toString()
 
 proc newPaymentTypeUtil*(): PaymentTypeUtil =
-    result = PaymentTypeUtil()
+    result = jnewNamed(PaymentTypeUtil(), "org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil")
     initPaymentTypeUtil(result)
 
 method add*(this: PaymentTypeUtil, paymentType: PaymentType) {.base.} =

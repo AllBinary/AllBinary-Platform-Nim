@@ -49,7 +49,7 @@ proc initLineAnimationFactory*(this: LineAnimationFactory, basicColor: BasicColo
         this.basicColor = basicColor
 
 proc newLineAnimationFactory*(basicColor: BasicColor): LineAnimationFactory =
-    result = LineAnimationFactory()
+    result = jnewNamed(LineAnimationFactory(), "org.allbinary.animation.vector.LineAnimationFactory")
     initLineAnimationFactory(result, basicColor)
 
 method getInstance*(this: LineAnimationFactory, instanceId: int32): Animation {.discardable.} =

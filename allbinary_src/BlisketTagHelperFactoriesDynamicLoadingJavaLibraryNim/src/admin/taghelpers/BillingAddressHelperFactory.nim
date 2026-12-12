@@ -70,7 +70,7 @@ proc initBillingAddressHelperFactory*(this: BillingAddressHelperFactory) =
         discard
 
 proc newBillingAddressHelperFactory*(): BillingAddressHelperFactory =
-    result = BillingAddressHelperFactory()
+    result = jnewNamed(BillingAddressHelperFactory(), "admin.taghelpers.BillingAddressHelperFactory")
     initBillingAddressHelperFactory(result)
 
 method getInstance*(this: BillingAddressHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

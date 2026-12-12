@@ -45,7 +45,7 @@ proc initBasicTextJDialog_Anon_initComponents_1*(this: BasicTextJDialog_Anon_ini
         this.jouter = jouter
 
 proc newBasicTextJDialog_Anon_initComponents_1*(jouter: BasicTextJDialog): BasicTextJDialog_Anon_initComponents_1 =
-    result = BasicTextJDialog_Anon_initComponents_1()
+    result = jnewNamed(BasicTextJDialog_Anon_initComponents_1(), "org.allbinary.gui.dialog.BasicTextJDialog_Anon_initComponents_1")
     initBasicTextJDialog_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: BasicTextJDialog_Anon_initComponents_1, evt: ActionEvent) =

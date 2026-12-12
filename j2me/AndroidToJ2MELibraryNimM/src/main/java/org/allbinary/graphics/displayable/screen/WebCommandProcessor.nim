@@ -81,7 +81,7 @@ proc initWebCommandProcessor*(this: WebCommandProcessor) =
     this.initFieldsWebCommandProcessor()
 
 proc newWebCommandProcessor*(): WebCommandProcessor =
-    result = WebCommandProcessor()
+    result = jnewNamed(WebCommandProcessor(), "org.allbinary.graphics.displayable.screen.WebCommandProcessor")
     initWebCommandProcessor(result)
 
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.} =
@@ -91,7 +91,7 @@ method process*(this: WebCommandProcessor, midletCommandListener: CommandListene
         try:
             let context: Context = Context(JObject(this.aboutCommandProcessor.getContext()))
             let intent: Intent = newIntent(context, TsUtil.getInstance().getClassClassLoader(this).loadClass(this.WEB_VIEW_ACTIVITY))
-            intent.putExtra(this.aboutCommandProcessor.URL, jstr(this.list.removeAt(0)))
+            intent.putExtra(this.aboutCommandProcessor.URL, jCastString(this.list.removeAt(0)))
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(intent)
         except CatchableError as jcaught:

@@ -102,7 +102,7 @@ proc initBasicTouchInputFactory*(this: BasicTouchInputFactory) =
     this.initFieldsBasicTouchInputFactory()
 
 proc newBasicTouchInputFactory*(): BasicTouchInputFactory =
-    result = BasicTouchInputFactory()
+    result = jnewNamed(BasicTouchInputFactory(), "org.allbinary.input.motion.button.BasicTouchInputFactory")
     initBasicTouchInputFactory(result)
 
 proc getInstance*(t: typedesc[BasicTouchInputFactory]): BasicTouchInputFactory {.discardable.} =

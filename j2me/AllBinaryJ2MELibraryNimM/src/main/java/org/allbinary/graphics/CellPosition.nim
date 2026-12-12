@@ -56,7 +56,7 @@ proc initCellPosition*(this: CellPosition, column: int32, row: int32, columns: i
         this.id = (row *% columns) +% column
 
 proc newCellPosition*(column: int32, row: int32, columns: int32, rows: int32): CellPosition =
-    result = CellPosition()
+    result = jnewNamed(CellPosition(), "org.allbinary.graphics.CellPosition")
     initCellPosition(result, column, row, columns, rows)
 
 method getColumn*(this: CellPosition): int32 {.base, discardable.} =

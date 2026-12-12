@@ -40,7 +40,7 @@ proc initTerrainEventFactory*(this: TerrainEventFactory) =
         discard
 
 proc newTerrainEventFactory*(): TerrainEventFactory =
-    result = TerrainEventFactory()
+    result = jnewNamed(TerrainEventFactory(), "org.allbinary.game.terrain.TerrainEventFactory")
     initTerrainEventFactory(result)
 
 method getInstance*(this: TerrainEventFactory): AllBinaryEventObject {.discardable.} =

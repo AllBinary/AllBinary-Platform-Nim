@@ -55,7 +55,7 @@ proc initInitHelper*(this: InitHelper, hashMap: HashMap, pageContext: PageContex
         discard
 
 proc newInitHelper*(hashMap: HashMap, pageContext: PageContext): InitHelper =
-    result = InitHelper()
+    result = jnewNamed(InitHelper(), "admin.taghelpers.InitHelper")
     initInitHelper(result, hashMap, pageContext)
 
 method drop*(this: InitHelper): string {.discardable.} =

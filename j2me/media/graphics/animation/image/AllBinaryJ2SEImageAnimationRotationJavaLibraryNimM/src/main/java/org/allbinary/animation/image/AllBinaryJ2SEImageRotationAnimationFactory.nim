@@ -79,7 +79,7 @@ proc initAllBinaryJ2SEImageRotationAnimationFactory*(this: AllBinaryJ2SEImageRot
         this.resizeCanvasForRotation = resizeCanvasForRotation
 
 proc newAllBinaryJ2SEImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryJ2SEImageRotationAnimationFactory =
-    result = AllBinaryJ2SEImageRotationAnimationFactory()
+    result = jnewNamed(AllBinaryJ2SEImageRotationAnimationFactory(), "org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimationFactory")
     initAllBinaryJ2SEImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 
 method getCanvasImage*(this: AllBinaryJ2SEImageRotationAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

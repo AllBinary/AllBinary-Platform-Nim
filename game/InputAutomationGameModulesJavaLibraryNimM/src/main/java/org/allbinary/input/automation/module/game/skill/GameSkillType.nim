@@ -132,7 +132,7 @@ proc initGameSkillType*(this: GameSkillType, name: string) =
         this.setName(name)
 
 proc newGameSkillType*(name: string): GameSkillType =
-    result = GameSkillType()
+    result = jnewNamed(GameSkillType(), "org.allbinary.input.automation.module.game.skill.GameSkillType")
     initGameSkillType(result, name)
 
 method getName*(this: GameSkillType): string {.base, discardable.} =

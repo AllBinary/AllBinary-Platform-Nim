@@ -87,15 +87,15 @@ proc initEditValidationView*(this: EditValidationView, transformInfoInterface: T
         this.getFormData()
 
 proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView =
-    result = EditValidationView()
+    result = jnewNamed(EditValidationView(), "views.admin.inventory.download.EditValidationView")
     initEditValidationView(result, transformInfoInterface)
 
 method getFormData*(this: EditValidationView) =
         var hashMap: HashMap = newRequestParams(this.request).toHashMap()
         if (jIsNil(hashMap)):
             raise newJException("Exception", "No Request Params Found")
-        this.id = jstr(hashMap.get(this.basicItemData.ID))
-        this.downloadItemId = jstr(hashMap.get(DownloadItemData.ID))
+        this.id = jCastString(hashMap.get(this.basicItemData.ID))
+        this.downloadItemId = jCastString(hashMap.get(DownloadItemData.ID))
 
 method isValid*(this: EditValidationView): bool {.base, discardable.} =
         if (jIsNil(this.id)) or (not StringValidationUtil.getInstance().isNumber(this.id)):
@@ -136,7 +136,7 @@ method validationInfo*(this: EditValidationView): string {.base, discardable.} =
         return stringBuffer.toString()
 
 method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.} =
-        return procCall DownloadableInventoryItemView(this).getTransformInfoInterface()
+        return procCall(DownloadableInventoryItemView(this).getTransformInfoInterface())
 
 when declared(newEditValidationViewHook1):
     newEditValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView = newEditValidationView(transformInfoInterface)

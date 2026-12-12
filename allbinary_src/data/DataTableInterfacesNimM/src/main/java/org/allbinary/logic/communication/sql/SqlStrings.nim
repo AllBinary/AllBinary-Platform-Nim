@@ -107,7 +107,7 @@ proc initSqlStrings*(this: SqlStrings) =
     this.initFieldsSqlStrings()
 
 proc newSqlStrings*(): SqlStrings =
-    result = SqlStrings()
+    result = jnewNamed(SqlStrings(), "org.allbinary.logic.communication.sql.SqlStrings")
     initSqlStrings(result)
 
 proc getInstance*(t: typedesc[SqlStrings]): SqlStrings {.discardable.} =

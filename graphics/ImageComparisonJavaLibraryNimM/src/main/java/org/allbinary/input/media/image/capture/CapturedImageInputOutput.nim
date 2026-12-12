@@ -65,7 +65,7 @@ proc initCapturedImageInputOutput*(this: CapturedImageInputOutput) =
     this.initFieldsCapturedImageInputOutput()
 
 proc newCapturedImageInputOutput*(): CapturedImageInputOutput =
-    result = CapturedImageInputOutput()
+    result = jnewNamed(CapturedImageInputOutput(), "org.allbinary.input.media.image.capture.CapturedImageInputOutput")
     initCapturedImageInputOutput(result)
 
 method save*(this: CapturedImageInputOutput, frame: int64) =

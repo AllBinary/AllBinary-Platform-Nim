@@ -72,7 +72,7 @@ proc initInsertMetaValidationView*(this: InsertMetaValidationView, transformInfo
         this.initFieldsInsertMetaValidationView()
 
 proc newInsertMetaValidationView*(transformInfoInterface: TransformInfoInterface): InsertMetaValidationView =
-    result = InsertMetaValidationView()
+    result = jnewNamed(InsertMetaValidationView(), "views.business.context.modules.storefront.customizer.includes.meta.InsertMetaValidationView")
     initInsertMetaValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: InsertMetaValidationView): Document {.discardable.} =
@@ -106,7 +106,7 @@ method toValidationInfoNode*(this: InsertMetaValidationView, document: Document)
         return nil
 
 method getTransformInfoInterface*(this: InsertMetaValidationView): TransformInfoInterface {.discardable.} =
-        return procCall MetaView(this).getTransformInfoInterface()
+        return procCall(MetaView(this).getTransformInfoInterface())
 
 when declared(newInsertMetaValidationViewHook1):
     newInsertMetaValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): MetaView = newInsertMetaValidationView(transformInfoInterface)

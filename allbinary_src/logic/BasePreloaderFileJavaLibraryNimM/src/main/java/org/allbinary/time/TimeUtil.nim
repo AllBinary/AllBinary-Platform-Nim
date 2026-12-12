@@ -68,7 +68,7 @@ proc initTimeUtil*(this: TimeUtil) =
     discard
 
 proc newTimeUtil*(): TimeUtil =
-    result = TimeUtil()
+    result = jnewNamed(TimeUtil(), "org.allbinary.time.TimeUtil")
     initTimeUtil(result)
 
 proc getInstance*(t: typedesc[TimeUtil]): TimeUtil {.discardable.} =

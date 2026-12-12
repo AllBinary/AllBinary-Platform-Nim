@@ -62,7 +62,7 @@ proc initCssElementValidation*(this: CssElementValidation) =
         this.initFieldsCssElementValidation()
 
 proc newCssElementValidation*(): CssElementValidation =
-    result = CssElementValidation()
+    result = jnewNamed(CssElementValidation(), "org.allbinary.logic.visual.dhtml.style.css.CssElementValidation")
     initCssElementValidation(result)
 
 proc initCssElementValidation*(this: CssElementValidation, node: Node) =
@@ -70,7 +70,7 @@ proc initCssElementValidation*(this: CssElementValidation, node: Node) =
         this.initFieldsCssElementValidation()
 
 proc newCssElementValidation*(node: Node): CssElementValidation =
-    result = CssElementValidation()
+    result = jnewNamed(CssElementValidation(), "org.allbinary.logic.visual.dhtml.style.css.CssElementValidation")
     initCssElementValidation(result, node)
 
 method isValid*(this: CssElementValidation): bool {.base, discardable.} =

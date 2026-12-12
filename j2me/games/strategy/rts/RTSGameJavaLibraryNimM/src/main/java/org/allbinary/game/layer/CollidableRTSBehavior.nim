@@ -41,7 +41,7 @@ proc initCollidableRTSBehavior*(this: CollidableRTSBehavior, collidable: bool) =
         initCollidableDestroyableDamageableBehavior(this, collidable)
 
 proc newCollidableRTSBehavior*(collidable: bool): CollidableRTSBehavior =
-    result = CollidableRTSBehavior()
+    result = jnewNamed(CollidableRTSBehavior(), "org.allbinary.game.layer.CollidableRTSBehavior")
     initCollidableRTSBehavior(result, collidable)
 
 method isCollision*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer): bool {.discardable.} =
@@ -50,7 +50,7 @@ method isCollision*(this: CollidableRTSBehavior, ownerLayer: CollidableComposite
         if (jSame(collisionType, collisionTypeFactory.PICKUP)):
             discard
         elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
-            return procCall CollidableDestroyableDamageableBehavior(this).isCollision(ownerLayer, collidableInterfaceCompositeInterface)
+            return procCall(CollidableDestroyableDamageableBehavior(this).isCollision(ownerLayer, collidableInterfaceCompositeInterface))
         else:
             if collidableInterfaceCompositeInterface.getX2() <= ownerLayer.getXP() or collidableInterfaceCompositeInterface.getY2() <= ownerLayer.getYP() or collidableInterfaceCompositeInterface.getYP() >= ownerLayer.getY2() or collidableInterfaceCompositeInterface.getXP() >= ownerLayer.getX2():
                 return false
@@ -64,7 +64,7 @@ method collide*(this: CollidableRTSBehavior, ownerLayer: CollidableCompositeLaye
         if (jSame(collisionType, collisionTypeFactory.PICKUP)):
             discard
         elif (jSame(collisionType, collisionTypeFactory.COLLISION)):
-            jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
+            jSuperStatement(procCall(CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface)))
             discard
         else:
             this.collideNone(ownerLayer, collidableInterfaceCompositeInterface)

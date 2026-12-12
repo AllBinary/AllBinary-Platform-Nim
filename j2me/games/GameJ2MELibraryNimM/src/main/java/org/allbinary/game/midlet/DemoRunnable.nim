@@ -67,7 +67,7 @@ proc initDemoRunnable*(this: DemoRunnable, demoGameMidlet: DemoGameMidlet) =
         this.startDemoGameMidletEvent = newDemoGameMidletEvent(this.demoGameMidlet, DemoGameMidletStateFactory.getInstance().START_DEMO)
 
 proc newDemoRunnable*(demoGameMidlet: DemoGameMidlet): DemoRunnable =
-    result = DemoRunnable()
+    result = jnewNamed(DemoRunnable(), "org.allbinary.game.midlet.DemoRunnable")
     initDemoRunnable(result, demoGameMidlet)
 
 method run*(this: DemoRunnable) =

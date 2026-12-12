@@ -74,7 +74,7 @@ proc initBasicHudFactory*(this: BasicHudFactory) =
         discard
 
 proc newBasicHudFactory*(): BasicHudFactory =
-    result = BasicHudFactory()
+    result = jnewNamed(BasicHudFactory(), "org.allbinary.game.graphics.hud.BasicHudFactory")
     initBasicHudFactory(result)
 
 when defined(jStaticCheck):

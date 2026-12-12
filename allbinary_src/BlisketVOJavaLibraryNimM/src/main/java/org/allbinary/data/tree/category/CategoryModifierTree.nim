@@ -68,7 +68,7 @@ proc initCategoryModifierTree*(this: CategoryModifierTree, categoryFactoryInterf
             this.logUtilOfCategoryModifierTree.putF(this.commonStrings.START, this, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
 
 proc newCategoryModifierTree*(categoryFactoryInterface: CategoryFactoryInterface): CategoryModifierTree =
-    result = CategoryModifierTree()
+    result = jnewNamed(CategoryModifierTree(), "org.allbinary.data.tree.category.CategoryModifierTree")
     initCategoryModifierTree(result, categoryFactoryInterface)
 
 method insert*(this: CategoryModifierTree, parentCategoryInterface: CategoryInterface, newChildCategoryInterface: CategoryInterface) {.base.} =

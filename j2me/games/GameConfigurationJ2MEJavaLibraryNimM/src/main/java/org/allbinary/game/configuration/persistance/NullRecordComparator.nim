@@ -47,7 +47,7 @@ proc initNullRecordComparator*(this: NullRecordComparator) =
     discard
 
 proc newNullRecordComparator*(): NullRecordComparator =
-    result = NullRecordComparator()
+    result = jnewNamed(NullRecordComparator(), "org.allbinary.game.configuration.persistance.NullRecordComparator")
     initNullRecordComparator(result)
 
 method compare*(this: NullRecordComparator, rec1: JArray[int8], rec2: JArray[int8]): int32 {.discardable.} =

@@ -50,7 +50,7 @@ proc initMotionRectanglesResultsEvent*(this: MotionRectanglesResultsEvent, anyTy
         this.setMotionRectangles(motionRectangles)
 
 proc newMotionRectanglesResultsEvent*(anyType: JObject, frame: int64, motionRectangles: MotionRectangles): MotionRectanglesResultsEvent =
-    result = MotionRectanglesResultsEvent()
+    result = jnewNamed(MotionRectanglesResultsEvent(), "org.allbinary.media.image.comparison.motion.MotionRectanglesResultsEvent")
     initMotionRectanglesResultsEvent(result, anyType, frame, motionRectangles)
 
 method getMotionRectangles*(this: MotionRectanglesResultsEvent): MotionRectangles {.base, discardable.} =

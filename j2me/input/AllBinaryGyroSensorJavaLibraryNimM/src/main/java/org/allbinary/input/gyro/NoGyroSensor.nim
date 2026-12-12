@@ -40,7 +40,7 @@ proc initNoGyroSensor*(this: NoGyroSensor) =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newNoGyroSensor*(): NoGyroSensor =
-    result = NoGyroSensor()
+    result = jnewNamed(NoGyroSensor(), "org.allbinary.input.gyro.NoGyroSensor")
     initNoGyroSensor(result)
 
 method getOrientation*(this: NoGyroSensor): Orientation {.discardable.} =

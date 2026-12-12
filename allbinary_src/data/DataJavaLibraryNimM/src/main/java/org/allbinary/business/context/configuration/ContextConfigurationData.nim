@@ -62,7 +62,7 @@ proc initContextConfigurationData*(this: ContextConfigurationData) =
         discard
 
 proc newContextConfigurationData*(): ContextConfigurationData =
-    result = ContextConfigurationData()
+    result = jnewNamed(ContextConfigurationData(), "org.allbinary.business.context.configuration.ContextConfigurationData")
     initContextConfigurationData(result)
 
 when defined(jStaticCheck):

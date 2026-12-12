@@ -256,6 +256,6 @@ proc initShippingAddressData*(this: ShippingAddressData) =
         discard
 
 proc newShippingAddressData*(): ShippingAddressData =
-    result = ShippingAddressData()
+    result = jnewNamed(ShippingAddressData(), "org.allbinary.business.user.address.ShippingAddressData")
     initShippingAddressData(result)
 

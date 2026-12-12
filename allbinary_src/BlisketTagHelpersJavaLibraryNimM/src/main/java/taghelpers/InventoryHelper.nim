@@ -90,8 +90,8 @@ proc initInventoryHelper*(this: InventoryHelper, propertiesHashMap: HashMap, pag
         this.initFieldsInventoryHelper()
         this.response = HttpServletResponse(JObject(pageContext.getResponse()))
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
-        var storeName: string = jstr(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
-        var xslFile: string = jstr(propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME))
+        var storeName: string = jCastString(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        var xslFile: string = jCastString(propertiesHashMap.get(TransformInfoData.getInstance().TEMPLATEFILENAME))
         if (not jIsNil(storeName)):
             var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(storeName)
             var contentType: string = AcceptableResponseGenerator.getInstance().get(this.request)
@@ -100,7 +100,7 @@ proc initInventoryHelper*(this: InventoryHelper, propertiesHashMap: HashMap, pag
         this.getFormData()
 
 proc newInventoryHelper*(propertiesHashMap: HashMap, pageContext: PageContext): InventoryHelper =
-    result = InventoryHelper()
+    result = jnewNamed(InventoryHelper(), "taghelpers.InventoryHelper")
     initInventoryHelper(result, propertiesHashMap, pageContext)
 
 method getFormData*(this: InventoryHelper) {.base.} =
@@ -123,7 +123,7 @@ method viewSummary*(this: InventoryHelper): string {.base, discardable.} =
 method search*(this: InventoryHelper): string {.base, discardable.} =
         try:
             let stringUtil: StringUtil = StringUtil.getInstance()
-            var keywords: string = jstr(this.searchRequest.getParams().get().get(this.basicItemData.KEYWORDS))
+            var keywords: string = jCastString(this.searchRequest.getParams().get().get(this.basicItemData.KEYWORDS))
             if (jIsNil(keywords)) or jCompareTo(keywords, stringUtil.EMPTY_STRING) == 0:
                 return "Please enter a keyword in the search field above the Search button."
             var inventoryViewSearchInterface: InventoryViewSearchInterface = InventoryViewFactory.getInstance(this.searchRequest)

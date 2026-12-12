@@ -49,7 +49,7 @@ proc initLifeLayer*(this: LifeLayer) =
         initAllBinaryLayer(this, StringUtil.getInstance().EMPTY_STRING, newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD())
 
 proc newLifeLayer*(): LifeLayer =
-    result = LifeLayer()
+    result = jnewNamed(LifeLayer(), "org.allbinary.game.ag.layer.pickup.life.LifeLayer")
     initLifeLayer(result)
 
 method paint*(this: LifeLayer, graphics: Graphics) =

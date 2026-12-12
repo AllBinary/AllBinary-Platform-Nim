@@ -44,7 +44,7 @@ proc initCollisionHelper*(this: CollisionHelper, sourceLayerInterface: AllBinary
         this.sourceLayerInterface = sourceLayerInterface
 
 proc newCollisionHelper*(sourceLayerInterface: AllBinaryLayer): CollisionHelper =
-    result = CollisionHelper()
+    result = jnewNamed(CollisionHelper(), "org.allbinary.game.collision.CollisionHelper")
     initCollisionHelper(result, sourceLayerInterface)
 
 method isCollidable*(this: CollisionHelper, layerInterface: CollidableCompositeLayer): bool {.base, discardable.} =

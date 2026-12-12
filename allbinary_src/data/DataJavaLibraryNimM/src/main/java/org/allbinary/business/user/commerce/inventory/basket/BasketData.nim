@@ -196,6 +196,6 @@ proc initBasketData*(this: BasketData) =
         discard
 
 proc newBasketData*(): BasketData =
-    result = BasketData()
+    result = jnewNamed(BasketData(), "org.allbinary.business.user.commerce.inventory.basket.BasketData")
     initBasketData(result)
 

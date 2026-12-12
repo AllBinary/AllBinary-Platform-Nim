@@ -34,7 +34,7 @@ proc initOptimizedArtificialIntelligenceLayerManager*(this: OptimizedArtificialI
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newOptimizedArtificialIntelligenceLayerManager*(): OptimizedArtificialIntelligenceLayerManager =
-    result = OptimizedArtificialIntelligenceLayerManager()
+    result = jnewNamed(OptimizedArtificialIntelligenceLayerManager(), "org.allbinary.ai.OptimizedArtificialIntelligenceLayerManager")
     initOptimizedArtificialIntelligenceLayerManager(result)
 
 when declared(newOptimizedArtificialIntelligenceLayerManagerHook0):

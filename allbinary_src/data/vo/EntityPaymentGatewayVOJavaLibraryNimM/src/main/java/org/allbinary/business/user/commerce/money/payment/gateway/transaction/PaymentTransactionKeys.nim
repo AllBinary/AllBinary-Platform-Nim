@@ -38,7 +38,7 @@ proc initPaymentTransactionKeys*(this: PaymentTransactionKeys, value: string) =
         this.key = value
 
 proc newPaymentTransactionKeys*(value: string): PaymentTransactionKeys =
-    result = PaymentTransactionKeys()
+    result = jnewNamed(PaymentTransactionKeys(), "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeys")
     initPaymentTransactionKeys(result, value)
 
 method toString*(this: PaymentTransactionKeys): string {.discardable.} =

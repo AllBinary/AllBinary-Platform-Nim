@@ -52,7 +52,7 @@ proc initActivityFractureUtilAPI16*(this: ActivityFractureUtilAPI16) =
     initActivityFractureUtilAPI5(this)
 
 proc newActivityFractureUtilAPI16*(): ActivityFractureUtilAPI16 =
-    result = ActivityFractureUtilAPI16()
+    result = jnewNamed(ActivityFractureUtilAPI16(), "org.allbinary.android.api16.ActivityFractureUtilAPI16")
     initActivityFractureUtilAPI16(result)
 
 proc getInstance*(t: typedesc[ActivityFractureUtilAPI16]): ActivityFractureUtilAPI16 {.discardable.} =

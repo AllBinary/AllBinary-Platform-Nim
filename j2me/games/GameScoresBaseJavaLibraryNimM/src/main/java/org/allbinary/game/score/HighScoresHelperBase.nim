@@ -58,7 +58,7 @@ proc initHighScoresHelperBase*(this: HighScoresHelperBase) =
     this.initFieldsHighScoresHelperBase()
 
 proc newHighScoresHelperBase*(): HighScoresHelperBase =
-    result = HighScoresHelperBase()
+    result = jnewNamed(HighScoresHelperBase(), "org.allbinary.game.score.HighScoresHelperBase")
     initHighScoresHelperBase(result)
 
 method setHighScoresArray*(this: HighScoresHelperBase, highScoresArrayP: JArray[HighScores]) =

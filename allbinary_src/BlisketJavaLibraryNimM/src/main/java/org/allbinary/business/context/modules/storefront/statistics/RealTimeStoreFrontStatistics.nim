@@ -70,7 +70,7 @@ proc initRealTimeStoreFrontStatistics*(this: RealTimeStoreFrontStatistics, store
         this.storeFrontOrderHistoryStatisticsInterface = StoreFrontOrdersHistoryStatisticsInterface(JObject(newStoreFrontOrdersHistoryStatistics(storeFrontInterface)))
 
 proc newRealTimeStoreFrontStatistics*(storeFrontInterface: StoreFrontInterface): RealTimeStoreFrontStatistics =
-    result = RealTimeStoreFrontStatistics()
+    result = jnewNamed(RealTimeStoreFrontStatistics(), "org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatistics")
     initRealTimeStoreFrontStatistics(result, storeFrontInterface)
 
 method getAdvertisements*(this: RealTimeStoreFrontStatistics): StoreFrontAdvertisementsStatisticsInterface {.discardable.} =

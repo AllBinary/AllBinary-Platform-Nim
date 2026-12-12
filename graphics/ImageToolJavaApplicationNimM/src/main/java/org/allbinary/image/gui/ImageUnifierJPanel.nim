@@ -209,7 +209,7 @@ proc initImageUnifierJPanel*(this: ImageUnifierJPanel, imageProcessorInput: Imag
         this.setImageProcessorInput(imageProcessorInput)
 
 proc newImageUnifierJPanel*(imageProcessorInput: ImageProcessorInput): ImageUnifierJPanel =
-    result = ImageUnifierJPanel()
+    result = jnewNamed(ImageUnifierJPanel(), "org.allbinary.image.gui.ImageUnifierJPanel")
     initImageUnifierJPanel(result, imageProcessorInput)
 
 method init*(this: ImageUnifierJPanel) =

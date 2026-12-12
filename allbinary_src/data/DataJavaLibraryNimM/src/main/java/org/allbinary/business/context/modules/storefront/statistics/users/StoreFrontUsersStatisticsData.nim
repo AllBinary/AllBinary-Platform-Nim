@@ -55,7 +55,7 @@ proc initStoreFrontUsersStatisticsData*(this: StoreFrontUsersStatisticsData) =
         discard
 
 proc newStoreFrontUsersStatisticsData*(): StoreFrontUsersStatisticsData =
-    result = StoreFrontUsersStatisticsData()
+    result = jnewNamed(StoreFrontUsersStatisticsData(), "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsData")
     initStoreFrontUsersStatisticsData(result)
 
 proc getInstance*(t: typedesc[StoreFrontUsersStatisticsData]): StoreFrontUsersStatisticsData {.discardable.} =

@@ -203,96 +203,96 @@ proc initPaymentGateway*(this: PaymentGateway, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newPaymentGateway*(hashMap: HashMap): PaymentGateway =
-    result = PaymentGateway()
+    result = jnewNamed(PaymentGateway(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway")
     initPaymentGateway(result, hashMap)
 
 method getFormData*(this: PaymentGateway, hashMap: HashMap) {.base.} =
         var stringUtil: StringUtil = StringUtil.getInstance()
         let empty: string = stringUtil.EMPTY_STRING
-        this.storeName = jstr(hashMap.get(StoreFrontData.getInstance().NAME.toString()))
-        this.name = jstr(hashMap.get(PaymentGatewayData.NAME.toString()))
-        this.enable = stringUtil.getNonNull(jstr(hashMap.get(EntryData.getInstance().ENABLE.toString())))
-        this.paymentMethod = stringUtil.getNonNull(jstr(hashMap.get(PaymentData.METHOD.toString())))
-        this.mode = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.MODE.toString())))
-        this.testProtocol = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.TESTPROTOCOL.toString())))
-        this.testServer = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.TESTSERVER.toString())))
-        this.testPort = stringUtil.getNonNull(jstr(hashMap.get(PaymentGatewayData.TESTPORT.toString())))
-        this.testPath = jstr(hashMap.get(PaymentGatewayData.TESTPATH.toString()))
+        this.storeName = jCastString(hashMap.get(StoreFrontData.getInstance().NAME.toString()))
+        this.name = jCastString(hashMap.get(PaymentGatewayData.NAME.toString()))
+        this.enable = stringUtil.getNonNull(jCastString(hashMap.get(EntryData.getInstance().ENABLE.toString())))
+        this.paymentMethod = stringUtil.getNonNull(jCastString(hashMap.get(PaymentData.METHOD.toString())))
+        this.mode = stringUtil.getNonNull(jCastString(hashMap.get(PaymentGatewayData.MODE.toString())))
+        this.testProtocol = stringUtil.getNonNull(jCastString(hashMap.get(PaymentGatewayData.TESTPROTOCOL.toString())))
+        this.testServer = stringUtil.getNonNull(jCastString(hashMap.get(PaymentGatewayData.TESTSERVER.toString())))
+        this.testPort = stringUtil.getNonNull(jCastString(hashMap.get(PaymentGatewayData.TESTPORT.toString())))
+        this.testPath = jCastString(hashMap.get(PaymentGatewayData.TESTPATH.toString()))
         if (jIsNil(this.testPath)):
             this.testPath = empty
-        this.serverProtocol = jstr(hashMap.get(PaymentGatewayData.SERVERPROTOCOL.toString()))
+        this.serverProtocol = jCastString(hashMap.get(PaymentGatewayData.SERVERPROTOCOL.toString()))
         if (jIsNil(this.serverProtocol)):
             this.serverProtocol = empty
-        this.server = jstr(hashMap.get(PaymentGatewayData.SERVER.toString()))
+        this.server = jCastString(hashMap.get(PaymentGatewayData.SERVER.toString()))
         if (jIsNil(this.server)):
             this.server = empty
-        this.serverPort = jstr(hashMap.get(PaymentGatewayData.SERVERPORT.toString()))
+        this.serverPort = jCastString(hashMap.get(PaymentGatewayData.SERVERPORT.toString()))
         if (jIsNil(this.serverPort)):
             this.serverPort = empty
-        this.serverPath = jstr(hashMap.get(PaymentGatewayData.SERVERPATH.toString()))
+        this.serverPath = jCastString(hashMap.get(PaymentGatewayData.SERVERPATH.toString()))
         if (jIsNil(this.serverPath)):
             this.serverPath = empty
-        this.userName = jstr(hashMap.get(UserData.USERNAME.toString()))
+        this.userName = jCastString(hashMap.get(UserData.USERNAME.toString()))
         if (jIsNil(this.userName)):
             this.userName = empty
-        this.password = jstr(hashMap.get(UserData.PASSWORD.toString()))
+        this.password = jCastString(hashMap.get(UserData.PASSWORD.toString()))
         if (jIsNil(this.password)):
             this.password = empty
-        this.timeout = jstr(hashMap.get(PaymentGatewayData.TIMEOUT.toString()))
+        this.timeout = jCastString(hashMap.get(PaymentGatewayData.TIMEOUT.toString()))
         if (jIsNil(this.timeout)):
             this.timeout = empty
-        this.proxyProtocol = jstr(hashMap.get(PaymentGatewayData.PROXYPROTOCOL.toString()))
+        this.proxyProtocol = jCastString(hashMap.get(PaymentGatewayData.PROXYPROTOCOL.toString()))
         if (jIsNil(this.proxyProtocol)):
             this.proxyProtocol = empty
-        this.proxyServer = jstr(hashMap.get(PaymentGatewayData.PROXYSERVER.toString()))
+        this.proxyServer = jCastString(hashMap.get(PaymentGatewayData.PROXYSERVER.toString()))
         if (jIsNil(this.proxyServer)):
             this.proxyServer = empty
-        this.proxyPort = jstr(hashMap.get(PaymentGatewayData.PROXYPORT.toString()))
+        this.proxyPort = jCastString(hashMap.get(PaymentGatewayData.PROXYPORT.toString()))
         if (jIsNil(this.proxyPort)):
             this.proxyPort = empty
-        this.proxyPath = jstr(hashMap.get(PaymentGatewayData.PROXYPATH.toString()))
+        this.proxyPath = jCastString(hashMap.get(PaymentGatewayData.PROXYPATH.toString()))
         if (jIsNil(this.proxyPath)):
             this.proxyPath = empty
-        this.proxyUserName = jstr(hashMap.get(PaymentGatewayData.PROXYUSERNAME.toString()))
+        this.proxyUserName = jCastString(hashMap.get(PaymentGatewayData.PROXYUSERNAME.toString()))
         if (jIsNil(this.proxyUserName)):
             this.proxyUserName = empty
-        this.proxyPassword = jstr(hashMap.get(PaymentGatewayData.PROXYPASSWORD.toString()))
+        this.proxyPassword = jCastString(hashMap.get(PaymentGatewayData.PROXYPASSWORD.toString()))
         if (jIsNil(this.proxyPassword)):
             this.proxyPassword = empty
-        this.proxyTimeout = jstr(hashMap.get(PaymentGatewayData.PROXYTIMEOUT.toString()))
+        this.proxyTimeout = jCastString(hashMap.get(PaymentGatewayData.PROXYTIMEOUT.toString()))
         if (jIsNil(this.proxyTimeout)):
             this.proxyTimeout = empty
-        this.special1 = jstr(hashMap.get(PaymentGatewayData.SPECIAL1.toString()))
+        this.special1 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL1.toString()))
         if (jIsNil(this.special1)):
             this.special1 = empty
-        this.special2 = jstr(hashMap.get(PaymentGatewayData.SPECIAL2.toString()))
+        this.special2 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL2.toString()))
         if (jIsNil(this.special2)):
             this.special2 = empty
-        this.special3 = jstr(hashMap.get(PaymentGatewayData.SPECIAL3.toString()))
+        this.special3 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL3.toString()))
         if (jIsNil(this.special3)):
             this.special3 = empty
-        this.special4 = jstr(hashMap.get(PaymentGatewayData.SPECIAL4.toString()))
+        this.special4 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL4.toString()))
         if (jIsNil(this.special4)):
             this.special4 = empty
-        this.special5 = jstr(hashMap.get(PaymentGatewayData.SPECIAL5.toString()))
+        this.special5 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL5.toString()))
         if (jIsNil(this.special5)):
             this.special5 = empty
-        this.special6 = jstr(hashMap.get(PaymentGatewayData.SPECIAL6.toString()))
+        this.special6 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL6.toString()))
         if (jIsNil(this.special6)):
             this.special6 = empty
-        this.special7 = jstr(hashMap.get(PaymentGatewayData.SPECIAL7.toString()))
+        this.special7 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL7.toString()))
         if (jIsNil(this.special7)):
             this.special7 = empty
-        this.special8 = jstr(hashMap.get(PaymentGatewayData.SPECIAL8.toString()))
+        this.special8 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL8.toString()))
         if (jIsNil(this.special8)):
             this.special8 = empty
-        this.special9 = jstr(hashMap.get(PaymentGatewayData.SPECIAL9.toString()))
+        this.special9 = jCastString(hashMap.get(PaymentGatewayData.SPECIAL9.toString()))
         if (jIsNil(this.special9)):
             this.special9 = empty
-        this.lastModified = jstr(hashMap.get(EntryData.getInstance().LASTMODIFIED.toString()))
+        this.lastModified = jCastString(hashMap.get(EntryData.getInstance().LASTMODIFIED.toString()))
         if (jIsNil(this.lastModified)):
             this.lastModified = empty
-        this.timeEntered = jstr(hashMap.get(EntryData.getInstance().TIMECREATED.toString()))
+        this.timeEntered = jCastString(hashMap.get(EntryData.getInstance().TIMECREATED.toString()))
         if (jIsNil(this.timeEntered)):
             this.timeEntered = empty
 

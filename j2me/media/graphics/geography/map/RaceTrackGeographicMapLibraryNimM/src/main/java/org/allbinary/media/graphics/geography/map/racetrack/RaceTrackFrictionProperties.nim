@@ -44,7 +44,7 @@ proc initRaceTrackFrictionProperties*(this: RaceTrackFrictionProperties, roadFri
         this.GROUND_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() -% groundFriction
 
 proc newRaceTrackFrictionProperties*(roadFriction: int32, groundFriction: int32): RaceTrackFrictionProperties =
-    result = RaceTrackFrictionProperties()
+    result = jnewNamed(RaceTrackFrictionProperties(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackFrictionProperties")
     initRaceTrackFrictionProperties(result, roadFriction, groundFriction)
 
 method getRoadFrictionNominator*(this: RaceTrackFrictionProperties): int32 {.base, discardable.} =

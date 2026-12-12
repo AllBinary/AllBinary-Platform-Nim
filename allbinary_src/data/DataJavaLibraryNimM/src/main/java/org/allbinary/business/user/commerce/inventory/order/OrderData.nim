@@ -134,6 +134,6 @@ proc initOrderData*(this: OrderData) =
     discard
 
 proc newOrderData*(): OrderData =
-    result = OrderData()
+    result = jnewNamed(OrderData(), "org.allbinary.business.user.commerce.inventory.order.OrderData")
     initOrderData(result)
 

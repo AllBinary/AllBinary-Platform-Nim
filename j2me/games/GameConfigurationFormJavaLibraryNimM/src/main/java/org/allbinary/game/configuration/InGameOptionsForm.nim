@@ -99,7 +99,7 @@ proc initInGameOptionsForm*(this: InGameOptionsForm, commandListener: CommandLis
         this.initCommands(commandListener)
 
 proc newInGameOptionsForm*(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): InGameOptionsForm =
-    result = InGameOptionsForm()
+    result = jnewNamed(InGameOptionsForm(), "org.allbinary.game.configuration.InGameOptionsForm")
     initInGameOptionsForm(result, commandListener, title, backgrounBasicColor, foregroundBasicColor)
 
 method initCommands*(this: InGameOptionsForm, cmdListener: CommandListener) =

@@ -70,7 +70,7 @@ proc initTitleValidation*(this: TitleValidation) =
         this.initFieldsTitleValidation()
 
 proc newTitleValidation*(): TitleValidation =
-    result = TitleValidation()
+    result = jnewNamed(TitleValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation")
     initTitleValidation(result)
 
 proc initTitleValidation*(this: TitleValidation, node: Node) =
@@ -78,7 +78,7 @@ proc initTitleValidation*(this: TitleValidation, node: Node) =
         this.initFieldsTitleValidation()
 
 proc newTitleValidation*(node: Node): TitleValidation =
-    result = TitleValidation()
+    result = jnewNamed(TitleValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation")
     initTitleValidation(result, node)
 
 proc initTitleValidation*(this: TitleValidation, hashMap: HashMap) =
@@ -86,7 +86,7 @@ proc initTitleValidation*(this: TitleValidation, hashMap: HashMap) =
         this.initFieldsTitleValidation()
 
 proc newTitleValidation*(hashMap: HashMap): TitleValidation =
-    result = TitleValidation()
+    result = jnewNamed(TitleValidation(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation")
     initTitleValidation(result, hashMap)
 
 method isValid*(this: TitleValidation): bool {.base, discardable.} =

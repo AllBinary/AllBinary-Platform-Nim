@@ -34,7 +34,7 @@ proc initVelocityBehaviorBase*(this: VelocityBehaviorBase) =
     discard
 
 proc newVelocityBehaviorBase*(): VelocityBehaviorBase =
-    result = VelocityBehaviorBase()
+    result = jnewNamed(VelocityBehaviorBase(), "org.allbinary.game.physics.velocity.VelocityBehaviorBase")
     initVelocityBehaviorBase(result)
 
 method reduce*(this: VelocityBehaviorBase, velocityProperties: BasicVelocityProperties, nominator: int32, denominator: int32) {.base.} =

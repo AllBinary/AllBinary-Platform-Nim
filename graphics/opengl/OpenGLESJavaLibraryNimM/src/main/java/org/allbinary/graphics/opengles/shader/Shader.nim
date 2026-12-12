@@ -47,6 +47,6 @@ proc initShader*(this: Shader) =
     this.initFieldsShader()
 
 proc newShader*(): Shader =
-    result = Shader()
+    result = jnewNamed(Shader(), "org.allbinary.graphics.opengles.shader.Shader")
     initShader(result)
 

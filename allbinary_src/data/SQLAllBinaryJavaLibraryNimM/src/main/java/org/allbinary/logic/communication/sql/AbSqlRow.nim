@@ -107,7 +107,7 @@ proc initAbSqlRow*(this: AbSqlRow, databaseConnectionInfoInterface: DbConnection
         this.initFieldsAbSqlRow()
 
 proc newAbSqlRow*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlRow =
-    result = AbSqlRow()
+    result = jnewNamed(AbSqlRow(), "org.allbinary.logic.communication.sql.AbSqlRow")
     initAbSqlRow(result, databaseConnectionInfoInterface)
 
 method getValue*(this: AbSqlRow, value: string): string {.base, discardable.} =
@@ -132,7 +132,7 @@ method updateWhere*(this: AbSqlRow, key: string, value: string, updatedKeyValueP
                     stringBuffer.append(this.commonSeps.SPACE)
                     stringBuffer.append(columnName)
                     stringBuffer.append(this.EQUAL_QUOTE)
-                    var columnValue: string = jstr(updatedKeyValuePairs.get(columnName))
+                    var columnValue: string = jCastString(updatedKeyValuePairs.get(columnName))
                     if (jIsNil(columnValue)):
                         columnValue = this.stringUtil.EMPTY_STRING
                         discard
@@ -174,7 +174,7 @@ method updateWhere*(this: AbSqlRow, whereKeyValuePairs: HashMap, updatedKeyValue
                     stringBuffer.append(this.EQUAL_QUOTE)
                     if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                         this.logUtilOfAbSqlRow.putF(jstr(this.COLUMN_NAME_LABEL) & jstr(columnName), this, this.METHOD_UPDATE_WHERE)
-                    var columnValue: string = jstr(updatedKeyValuePairs.get(columnName))
+                    var columnValue: string = jCastString(updatedKeyValuePairs.get(columnName))
                     if (jIsNil(columnValue)):
                         columnValue = this.stringUtil.EMPTY_STRING
                         discard
@@ -192,8 +192,8 @@ method updateWhere*(this: AbSqlRow, whereKeyValuePairs: HashMap, updatedKeyValue
                 var i: int32 = 0
                 while i < size2:
                     defer: i = i +% 1
-                    let key: string = jstr(keyArray2[i])
-                    let value: string = jstr(whereKeyValuePairs.get(key))
+                    let key: string = jCastString(keyArray2[i])
+                    let value: string = jCastString(whereKeyValuePairs.get(key))
                     block:
                         stringBuffer.append(key)
                         stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
@@ -245,8 +245,8 @@ method deleteWhere*(this: AbSqlRow, keysAndValues: HashMap) {.base.} =
                 var i: int32 = 0
                 while i < size:
                     defer: i = i +% 1
-                    var key: string = jstr(keyArray[i])
-                    var value: string = jNewString(jstr(keysAndValues.get(key)))
+                    var key: string = jCastString(keyArray[i])
+                    var value: string = jNewString(jCastString(keysAndValues.get(key)))
                     stringBuffer.append(key)
                     stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(this.getValue(value))
@@ -272,11 +272,11 @@ method insert*(this: AbSqlRow, values: BasicArrayList) {.base.} =
                 var i: int32 = 0
                 while i < values.size() -% 1:
                     defer: i = i +% 1
-                    var value: string = this.getValue(jstr(values.get(i)))
+                    var value: string = this.getValue(jCastString(values.get(i)))
                     value = newReplace(this.sqlStrings.ESCAPE, this.sqlStrings.DOUBLE_ESCAPE).all(value)
                     stringBuffer.append(value)
                     stringBuffer.append(this.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-            var value: string = this.getValue(jstr(values.get(values.size() -% 1)))
+            var value: string = this.getValue(jCastString(values.get(values.size() -% 1)))
             value = newReplace(this.sqlStrings.ESCAPE, this.sqlStrings.DOUBLE_ESCAPE).all(value)
             stringBuffer.append(value)
             stringBuffer.append(this.INSERT_END)
@@ -303,8 +303,8 @@ method getRow*(this: AbSqlRow, keysAndValues: HashMap): HashMap {.base, discarda
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    let key: string = jstr(keyArray[index])
-                    let value: string = jNewString(jstr(keysAndValues.get(key)))
+                    let key: string = jCastString(keyArray[index])
+                    let value: string = jNewString(jCastString(keysAndValues.get(key)))
                     stringBuffer.append(key)
                     stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(this.getValue(value))
@@ -355,8 +355,8 @@ method getRows*(this: AbSqlRow, keysAndValues: HashMap, more: string): BasicArra
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    let key: string = jstr(keyArray[index])
-                    let value: string = jNewString(jstr(keysAndValues.get(key)))
+                    let key: string = jCastString(keyArray[index])
+                    let value: string = jNewString(jCastString(keysAndValues.get(key)))
                     stringBuffer.append(key)
                     stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(this.getValue(value))
@@ -437,8 +437,8 @@ method getRowsWhereBetween*(this: AbSqlRow, whereKeyValuePairs: HashMap, between
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    key = jstr(keyArray[index])
-                    value = jstr(whereKeyValuePairs.get(key))
+                    key = jCastString(keyArray[index])
+                    value = jCastString(whereKeyValuePairs.get(key))
                     stringBuffer.append(key)
                     stringBuffer.append(this.sqlStrings.EQUAL_QUOTE)
                     stringBuffer.append(this.getValue(value))

@@ -85,12 +85,12 @@ proc initCommandCurrentSelectionForm*(this: CommandCurrentSelectionForm, title: 
         this.addAll(items)
 
 proc newCommandCurrentSelectionForm*(title: string, items: JArray[ABCustomItem], border: int32, moveForSmallScreen: bool, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CommandCurrentSelectionForm =
-    result = CommandCurrentSelectionForm()
+    result = jnewNamed(CommandCurrentSelectionForm(), "org.allbinary.graphics.form.CommandCurrentSelectionForm")
     initCommandCurrentSelectionForm(result, title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
 
 method updateMeasurement*(this: CommandCurrentSelectionForm, graphics: Graphics) =
         this.updateAll(graphics, this.getAllitems())
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).updateMeasurement(graphics)))
 
 method initAnimations*(this: CommandCurrentSelectionForm) {.base.} =
         let nullAnimation: Animation = NullAnimationFactory.getFactoryInstance().getInstance(0)
@@ -181,39 +181,39 @@ method updateAt*(this: CommandCurrentSelectionForm, index: int32, item: ABCustom
             rectangleAdjustedAnimation.setBasicColorP(buttonColor)
 
 method getSelectedCommand*(this: CommandCurrentSelectionForm): Command {.base, discardable.} =
-        let index: int32 = procCall ScrollCurrentSelectionForm(this).getSelectedIndex()
+        let index: int32 = procCall(ScrollCurrentSelectionForm(this).getSelectedIndex())
         let commandTextItem: CommandTextItem = CommandTextItem(JObject(this.get(index)))
         return commandTextItem.getCommand()
 
 method append*(this: CommandCurrentSelectionForm, item: ABCustomItem): int32 {.discardable.} =
-        var jresult: int32 = procCall ScrollCurrentSelectionForm(this).append(item)
+        var jresult: int32 = procCall(ScrollCurrentSelectionForm(this).append(item))
         this.addAt(jresult, item)
         return jresult
 
 method delete*(this: CommandCurrentSelectionForm, itemNum: int32) =
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).delete(itemNum))
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).delete(itemNum)))
 
 method deleteAll*(this: CommandCurrentSelectionForm) =
         this.initAnimations()
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).deleteAll())
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).deleteAll()))
 
 method insert*(this: CommandCurrentSelectionForm, itemNum: int32, item: ABCustomItem) =
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).insert(itemNum, item))
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).insert(itemNum, item)))
 
 method set*(this: CommandCurrentSelectionForm, itemNum: int32, item: ABCustomItem) =
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).set(itemNum, item))
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).set(itemNum, item)))
 
 method paint*(this: CommandCurrentSelectionForm, graphics: Graphics) =
         this.myFontProcessor.process(graphics)
-        jSuperStatement(procCall ScrollCurrentSelectionForm(this).paint(graphics))
+        jSuperStatement(procCall(ScrollCurrentSelectionForm(this).paint(graphics)))
 
 method paintItem*(this: CommandCurrentSelectionForm, graphics: Graphics, index: int32, item: ABCustomItem, x: int32, y: int32): int32 {.discardable.} =
         this.selectedAnimationArray[index].paintXY(graphics, x, y)
-        return procCall ScrollCurrentSelectionForm(this).paintItem(graphics, index, item, x, y)
+        return procCall(ScrollCurrentSelectionForm(this).paintItem(graphics, index, item, x, y))
 
 method paintUnselectedItem*(this: CommandCurrentSelectionForm, graphics: Graphics, index: int32, item: ABCustomItem, x: int32, y: int32): int32 {.discardable.} =
         this.unSelectedAnimationArray[index].paintXY(graphics, x, y)
-        return procCall ScrollCurrentSelectionForm(this).paintUnselectedItem(graphics, index, item, x, y)
+        return procCall(ScrollCurrentSelectionForm(this).paintUnselectedItem(graphics, index, item, x, y))
 
 when declared(newCommandCurrentSelectionFormHook6):
     newCommandCurrentSelectionFormHook6 = proc (title: string, items: JArray[ABCustomItem], border: int32, moveForSmallScreen: bool, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollCurrentSelectionForm = newCommandCurrentSelectionForm(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)

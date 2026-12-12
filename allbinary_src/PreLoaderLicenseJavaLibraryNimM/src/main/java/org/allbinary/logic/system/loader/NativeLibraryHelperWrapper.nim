@@ -58,7 +58,7 @@ proc initNativeLibraryHelperWrapper*(this: NativeLibraryHelperWrapper, libraryNa
         this.setLibraryName(libraryName)
 
 proc newNativeLibraryHelperWrapper*(libraryName: string): NativeLibraryHelperWrapper =
-    result = NativeLibraryHelperWrapper()
+    result = jnewNamed(NativeLibraryHelperWrapper(), "org.allbinary.logic.system.loader.NativeLibraryHelperWrapper")
     initNativeLibraryHelperWrapper(result, libraryName)
 
 method load*(this: NativeLibraryHelperWrapper) {.base.} =

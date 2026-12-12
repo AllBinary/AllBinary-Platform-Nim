@@ -88,7 +88,7 @@ proc initImageComparisonResultCacheSingleton*(this: ImageComparisonResultCacheSi
         discard
 
 proc newImageComparisonResultCacheSingleton*(): ImageComparisonResultCacheSingleton =
-    result = ImageComparisonResultCacheSingleton()
+    result = jnewNamed(ImageComparisonResultCacheSingleton(), "org.allbinary.media.image.comparison.ImageComparisonResultCacheSingleton")
     initImageComparisonResultCacheSingleton(result)
 
 proc getInstance*(t: typedesc[ImageComparisonResultCacheSingleton]): CacheInterface {.discardable.} =

@@ -39,7 +39,7 @@ proc initCustomCustomItem*(this: CustomCustomItem, label: string, backgroundBasi
         this.initFieldsCustomCustomItem()
 
 proc newCustomCustomItem*(label: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): CustomCustomItem =
-    result = CustomCustomItem()
+    result = jnewNamed(CustomCustomItem(), "org.allbinary.graphics.form.item.CustomCustomItem")
     initCustomCustomItem(result, label, backgroundBasicColor, foregroundBasicColor)
 
 method updateMeasurement*(this: CustomCustomItem, graphics: Graphics) =

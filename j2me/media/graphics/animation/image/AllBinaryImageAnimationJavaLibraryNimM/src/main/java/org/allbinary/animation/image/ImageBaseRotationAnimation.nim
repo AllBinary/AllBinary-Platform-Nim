@@ -67,7 +67,7 @@ proc initImageBaseRotationAnimation*(this: ImageBaseRotationAnimation, image: JQ
         this.image = image
 
 proc newImageBaseRotationAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): ImageBaseRotationAnimation =
-    result = ImageBaseRotationAnimation()
+    result = jnewNamed(ImageBaseRotationAnimation(), "org.allbinary.animation.image.ImageBaseRotationAnimation")
     initImageBaseRotationAnimation(result, image, angleInfo, totalAngle, animationBehavior)
 
 method getAnimationSize*(this: ImageBaseRotationAnimation): int32 {.discardable.} =

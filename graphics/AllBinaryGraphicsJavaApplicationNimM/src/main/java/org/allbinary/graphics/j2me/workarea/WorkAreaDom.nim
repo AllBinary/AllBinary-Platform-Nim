@@ -110,7 +110,7 @@ proc initWorkAreaDom*(this: WorkAreaDom, document: Document) =
             raise newJException("Exception", "workArea Node Not Found")
 
 proc newWorkAreaDom*(document: Document): WorkAreaDom =
-    result = WorkAreaDom()
+    result = jnewNamed(WorkAreaDom(), "org.allbinary.graphics.j2me.workarea.WorkAreaDom")
     initWorkAreaDom(result, document)
 
 method getName*(this: WorkAreaDom): string {.base, discardable.} =

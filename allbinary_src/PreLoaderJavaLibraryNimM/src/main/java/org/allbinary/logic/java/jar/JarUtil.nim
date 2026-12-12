@@ -51,7 +51,7 @@ proc initJarUtil*(this: JarUtil, jarURL: URL) =
         this.jarURL = jarURL
 
 proc newJarUtil*(jarURL: URL): JarUtil =
-    result = JarUtil()
+    result = jnewNamed(JarUtil(), "org.allbinary.logic.java.jar.JarUtil")
     initJarUtil(result, jarURL)
 
 method show*(this: JarUtil) {.base.} =

@@ -50,7 +50,7 @@ proc initRTSScrollSelectionFormFactory*(this: RTSScrollSelectionFormFactory) =
     discard
 
 proc newRTSScrollSelectionFormFactory*(): RTSScrollSelectionFormFactory =
-    result = RTSScrollSelectionFormFactory()
+    result = jnewNamed(RTSScrollSelectionFormFactory(), "org.allbinary.game.layer.RTSScrollSelectionFormFactory")
     initRTSScrollSelectionFormFactory(result)
 
 proc getInstance*(t: typedesc[RTSScrollSelectionFormFactory], formLabel: string, items: JArray[ABCustomItem]): ScrollSelectionForm {.discardable.} =

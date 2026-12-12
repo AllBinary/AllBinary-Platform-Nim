@@ -53,7 +53,7 @@ proc initImageStrings*(this: ImageStrings) =
     this.initFieldsImageStrings()
 
 proc newImageStrings*(): ImageStrings =
-    result = ImageStrings()
+    result = jnewNamed(ImageStrings(), "org.allbinary.media.image.ImageStrings")
     initImageStrings(result)
 
 proc getInstance*(t: typedesc[ImageStrings]): ImageStrings {.discardable.} =

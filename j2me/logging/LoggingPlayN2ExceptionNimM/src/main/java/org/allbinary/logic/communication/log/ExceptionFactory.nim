@@ -30,7 +30,7 @@ proc initExceptionFactory*(this: ExceptionFactory) =
     discard
 
 proc newExceptionFactory*(): ExceptionFactory =
-    result = ExceptionFactory()
+    result = jnewNamed(ExceptionFactory(), "org.allbinary.logic.communication.log.ExceptionFactory")
     initExceptionFactory(result)
 
 proc createThrowable*(t: typedesc[ExceptionFactory], message: string): JException {.discardable.} =

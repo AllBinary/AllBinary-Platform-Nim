@@ -106,6 +106,6 @@ proc initUrlGlobalsData*(this: UrlGlobalsData) =
         discard
 
 proc newUrlGlobalsData*(): UrlGlobalsData =
-    result = UrlGlobalsData()
+    result = jnewNamed(UrlGlobalsData(), "org.allbinary.globals.UrlGlobalsData")
     initUrlGlobalsData(result)
 

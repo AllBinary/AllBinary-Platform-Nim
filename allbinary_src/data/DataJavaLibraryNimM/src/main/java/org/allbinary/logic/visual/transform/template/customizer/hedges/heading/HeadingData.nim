@@ -46,6 +46,6 @@ proc initHeadingData*(this: HeadingData) =
         discard
 
 proc newHeadingData*(): HeadingData =
-    result = HeadingData()
+    result = jnewNamed(HeadingData(), "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingData")
     initHeadingData(result)
 

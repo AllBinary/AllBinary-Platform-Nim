@@ -98,7 +98,7 @@ proc initNullClip*(this: NullClip) =
     discard
 
 proc newNullClip*(): NullClip =
-    result = NullClip()
+    result = jnewNamed(NullClip(), "org.allbinary.media.audio.NullClip")
     initNullClip(result)
 
 method open*(this: NullClip, format: AudioFormat, data: JArray[int8], offset: int32, bufferSize: int32) =

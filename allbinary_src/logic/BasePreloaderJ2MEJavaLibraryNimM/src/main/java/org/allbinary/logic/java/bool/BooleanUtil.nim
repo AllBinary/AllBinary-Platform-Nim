@@ -67,7 +67,7 @@ proc initBooleanUtil*(this: BooleanUtil) =
         discard
 
 proc newBooleanUtil*(): BooleanUtil =
-    result = BooleanUtil()
+    result = jnewNamed(BooleanUtil(), "org.allbinary.logic.java.bool.BooleanUtil")
     initBooleanUtil(result)
 
 method getFromString*(this: BooleanUtil, booleanString: string): bool {.base, discardable.} =

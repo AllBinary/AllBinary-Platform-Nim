@@ -48,7 +48,7 @@ proc initBaseSecretComposite*(this: BaseSecretComposite) =
     discard
 
 proc newBaseSecretComposite*(): BaseSecretComposite =
-    result = BaseSecretComposite()
+    result = jnewNamed(BaseSecretComposite(), "org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite")
     initBaseSecretComposite(result)
 
 method encrypt*(this: BaseSecretComposite, array: JArray[int8]): JArray[int8] {.base, discardable.} =

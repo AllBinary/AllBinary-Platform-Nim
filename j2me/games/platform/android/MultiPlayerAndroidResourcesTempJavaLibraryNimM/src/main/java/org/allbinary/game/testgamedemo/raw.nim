@@ -682,6 +682,6 @@ proc initraw*(this: raw) =
     discard
 
 proc newraw*(): raw =
-    result = raw()
+    result = jnewNamed(raw(), "org.allbinary.game.testgamedemo.raw")
     initraw(result)
 

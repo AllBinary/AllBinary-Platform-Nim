@@ -67,7 +67,7 @@ proc initUpdateView*(this: UpdateView, transformInfoInterface: TransformInfoInte
         this.initFieldsUpdateView()
 
 proc newUpdateView*(transformInfoInterface: TransformInfoInterface): UpdateView =
-    result = UpdateView()
+    result = jnewNamed(UpdateView(), "views.admin.workflow.UpdateView")
     initUpdateView(result, transformInfoInterface)
 
 method isValid*(this: UpdateView): bool {.base, discardable.} =
@@ -96,7 +96,7 @@ method toValidationInfoNode*(this: UpdateView, document: Document): Node {.base,
         return nil
 
 method getTransformInfoInterface*(this: UpdateView): TransformInfoInterface {.discardable.} =
-        return procCall WorkFlowView(this).getTransformInfoInterface()
+        return procCall(WorkFlowView(this).getTransformInfoInterface())
 
 when declared(newUpdateViewHook1):
     newUpdateViewHook1 = proc (transformInfoInterface: TransformInfoInterface): WorkFlowView = newUpdateView(transformInfoInterface)

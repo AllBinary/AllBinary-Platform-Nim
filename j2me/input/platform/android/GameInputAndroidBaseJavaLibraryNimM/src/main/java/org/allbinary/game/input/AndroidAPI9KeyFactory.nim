@@ -63,7 +63,7 @@ proc initAndroidAPI9KeyFactory*(this: AndroidAPI9KeyFactory) =
         this.KEYCODE_BUTTON_Z = newAndroidGameKey(KeyEvent.KEYCODE_BUTTON_Z, "BUTTON Z")
 
 proc newAndroidAPI9KeyFactory*(): AndroidAPI9KeyFactory =
-    result = AndroidAPI9KeyFactory()
+    result = jnewNamed(AndroidAPI9KeyFactory(), "org.allbinary.game.input.AndroidAPI9KeyFactory")
     initAndroidAPI9KeyFactory(result)
 
 when defined(jStaticCheck):

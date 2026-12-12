@@ -38,7 +38,7 @@ proc initCustomItemsTag*(this: CustomItemsTag) =
         this.setTagRequestHelperFactory(newCustomItemsRequestHelperFactory())
 
 proc newCustomItemsTag*(): CustomItemsTag =
-    result = CustomItemsTag()
+    result = jnewNamed(CustomItemsTag(), "admin.tags.CustomItemsTag")
     initCustomItemsTag(result)
 
 when declared(newCustomItemsTagHook0):

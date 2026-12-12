@@ -46,7 +46,7 @@ proc initAnimationBehavior*(this: AnimationBehavior) =
     discard
 
 proc newAnimationBehavior*(): AnimationBehavior =
-    result = AnimationBehavior()
+    result = jnewNamed(AnimationBehavior(), "org.allbinary.animation.AnimationBehavior")
     initAnimationBehavior(result)
 
 proc getInstance*(t: typedesc[AnimationBehavior]): AnimationBehavior {.discardable.} =

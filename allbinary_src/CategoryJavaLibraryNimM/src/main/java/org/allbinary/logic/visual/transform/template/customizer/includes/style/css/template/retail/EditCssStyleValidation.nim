@@ -63,28 +63,28 @@ proc initEditCssStyleValidation*(this: EditCssStyleValidation) =
         discard
 
 proc newEditCssStyleValidation*(): EditCssStyleValidation =
-    result = EditCssStyleValidation()
+    result = jnewNamed(EditCssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.EditCssStyleValidation")
     initEditCssStyleValidation(result)
 
 proc initEditCssStyleValidation*(this: EditCssStyleValidation, document: Document) =
         initCssStyleValidation(this, document)
 
 proc newEditCssStyleValidation*(document: Document): EditCssStyleValidation =
-    result = EditCssStyleValidation()
+    result = jnewNamed(EditCssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.EditCssStyleValidation")
     initEditCssStyleValidation(result, document)
 
 proc initEditCssStyleValidation*(this: EditCssStyleValidation, hashMap: HashMap) =
         initCssStyleValidation(this, hashMap)
 
 proc newEditCssStyleValidation*(hashMap: HashMap): EditCssStyleValidation =
-    result = EditCssStyleValidation()
+    result = jnewNamed(EditCssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.EditCssStyleValidation")
     initEditCssStyleValidation(result, hashMap)
 
 method isValid*(this: EditCssStyleValidation): bool {.discardable.} =
-        return procCall CssStyleValidation(this).isValid()
+        return procCall(CssStyleValidation(this).isValid())
 
 method validationInfo*(this: EditCssStyleValidation): string {.discardable.} =
-        return procCall CssStyleValidation(this).validationInfo()
+        return procCall(CssStyleValidation(this).validationInfo())
 
 method toValidationInfoDoc*(this: EditCssStyleValidation): Document {.discardable.} =
         return nil

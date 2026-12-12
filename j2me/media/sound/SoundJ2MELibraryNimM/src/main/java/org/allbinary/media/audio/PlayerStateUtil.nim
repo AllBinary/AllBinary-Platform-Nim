@@ -66,7 +66,7 @@ proc initPlayerStateUtil*(this: PlayerStateUtil) =
     this.initFieldsPlayerStateUtil()
 
 proc newPlayerStateUtil*(): PlayerStateUtil =
-    result = PlayerStateUtil()
+    result = jnewNamed(PlayerStateUtil(), "org.allbinary.media.audio.PlayerStateUtil")
     initPlayerStateUtil(result)
 
 proc getInstance*(t: typedesc[PlayerStateUtil]): PlayerStateUtil {.discardable.} =

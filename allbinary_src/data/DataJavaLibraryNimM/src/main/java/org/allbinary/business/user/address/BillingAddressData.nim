@@ -286,6 +286,6 @@ proc initBillingAddressData*(this: BillingAddressData) =
         discard
 
 proc newBillingAddressData*(): BillingAddressData =
-    result = BillingAddressData()
+    result = jnewNamed(BillingAddressData(), "org.allbinary.business.user.address.BillingAddressData")
     initBillingAddressData(result)
 

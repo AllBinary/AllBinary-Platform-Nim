@@ -50,7 +50,7 @@ proc initResizableListenerHandler*(this: ResizableListenerHandler) =
     discard
 
 proc newResizableListenerHandler*(): ResizableListenerHandler =
-    result = ResizableListenerHandler()
+    result = jnewNamed(ResizableListenerHandler(), "org.allbinary.graphics.ResizableListenerHandler")
     initResizableListenerHandler(result)
 
 proc getInstance*(t: typedesc[ResizableListenerHandler]): ResizableListenerHandler {.discardable.} =

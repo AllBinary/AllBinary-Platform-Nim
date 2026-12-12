@@ -75,7 +75,7 @@ proc initHealthIncludingLifeBar*(this: HealthIncludingLifeBar, layerInterface: A
         this.onHealthChange()
 
 proc newHealthIncludingLifeBar*(layerInterface: AllBinaryLayer, life: Life, healthInterface: Health, animationInterface: HealthBarAnimation, direction: int32): HealthIncludingLifeBar =
-    result = HealthIncludingLifeBar()
+    result = jnewNamed(HealthIncludingLifeBar(), "org.allbinary.game.ag.life.HealthIncludingLifeBar")
     initHealthIncludingLifeBar(result, layerInterface, life, healthInterface, animationInterface, direction)
 
 method onHealthChange*(this: HealthIncludingLifeBar) =

@@ -55,7 +55,7 @@ proc initEmailEvent*(this: EmailEvent, emailEventHandler: JObject, userEmailEven
         this.emailInfo = emailInfo
 
 proc newEmailEvent*(emailEventHandler: JObject, userEmailEventNameData: UserEmailEventNameData, emailInfo: EmailInfo, attempts: int32): EmailEvent =
-    result = EmailEvent()
+    result = jnewNamed(EmailEvent(), "org.allbinary.logic.communication.smtp.event.EmailEvent")
     initEmailEvent(result, emailEventHandler, userEmailEventNameData, emailInfo, attempts)
 
 method getEmailInfo*(this: EmailEvent): EmailInfo {.discardable.} =

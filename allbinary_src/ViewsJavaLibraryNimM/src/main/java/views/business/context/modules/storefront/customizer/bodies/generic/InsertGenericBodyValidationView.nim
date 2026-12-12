@@ -83,7 +83,7 @@ proc initInsertGenericBodyValidationView*(this: InsertGenericBodyValidationView,
         this.body = newGenericBodyValidation(requestHashMap)
 
 proc newInsertGenericBodyValidationView*(transformInfoInterface: TransformInfoInterface): InsertGenericBodyValidationView =
-    result = InsertGenericBodyValidationView()
+    result = jnewNamed(InsertGenericBodyValidationView(), "views.business.context.modules.storefront.customizer.bodies.generic.InsertGenericBodyValidationView")
     initInsertGenericBodyValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: InsertGenericBodyValidationView): Document {.discardable.} =
@@ -130,7 +130,7 @@ method view*(this: InsertGenericBodyValidationView): string {.discardable.} =
             raise e
 
 method getTransformInfoInterface*(this: InsertGenericBodyValidationView): TransformInfoInterface {.discardable.} =
-        return procCall GenericBodyCustomizerView(this).getTransformInfoInterface()
+        return procCall(GenericBodyCustomizerView(this).getTransformInfoInterface())
 
 when declared(newInsertGenericBodyValidationViewHook1):
     newInsertGenericBodyValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): GenericBodyCustomizerView = newInsertGenericBodyValidationView(transformInfoInterface)

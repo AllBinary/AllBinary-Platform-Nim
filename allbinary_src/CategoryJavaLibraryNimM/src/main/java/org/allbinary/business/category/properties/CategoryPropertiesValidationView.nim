@@ -62,7 +62,7 @@ proc initCategoryPropertiesValidationView*(this: CategoryPropertiesValidationVie
         this.initFieldsCategoryPropertiesValidationView()
 
 proc newCategoryPropertiesValidationView*(categoryPropertiesInterface: CategoryPropertiesInterface): CategoryPropertiesValidationView =
-    result = CategoryPropertiesValidationView()
+    result = jnewNamed(CategoryPropertiesValidationView(), "org.allbinary.business.category.properties.CategoryPropertiesValidationView")
     initCategoryPropertiesValidationView(result, categoryPropertiesInterface)
 
 method isValid*(this: CategoryPropertiesValidationView): bool {.base, discardable.} =

@@ -112,7 +112,7 @@ proc initLayerManagerLogging*(this: LayerManagerLogging) =
     this.initFieldsLayerManagerLogging()
 
 proc newLayerManagerLogging*(): LayerManagerLogging =
-    result = LayerManagerLogging()
+    result = jnewNamed(LayerManagerLogging(), "org.allbinary.layer.LayerManagerLogging")
     initLayerManagerLogging(result)
 
 proc getInstance*(t: typedesc[LayerManagerLogging]): LayerManagerLogging {.discardable.} =

@@ -148,7 +148,7 @@ proc initOpenGLESImage*(this: OpenGLESImage, image: JQ_javax_microedition_lcdui_
         this.platformImage = OpenGLESPostLoadPlatformImage.getInstance()
 
 proc newOpenGLESImage*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESImage =
-    result = OpenGLESImage()
+    result = jnewNamed(OpenGLESImage(), "org.allbinary.image.opengles.OpenGLESImage")
     initOpenGLESImage(result, image, bitmapFactory, textureFactory)
 
 method getHeight*(this: OpenGLESImage): int32 {.discardable.} =
@@ -188,7 +188,7 @@ method getType*(this: OpenGLESImage): int32 {.discardable.} =
 
 method toString*(this: OpenGLESImage): string {.discardable.} =
         let graphicsStrings: GraphicsStrings = GraphicsStrings.getInstance()
-        return newStringMaker().append(this.getName()).append(procCall Image(this).toString()).append(graphicsStrings.OPACITY).appendfloat(this.openGLESImageProperties.alphaf).toString()
+        return newStringMaker().append(this.getName()).append(procCall(Image(this).toString())).append(graphicsStrings.OPACITY).appendfloat(this.openGLESImageProperties.alphaf).toString()
 
 when defined(jStaticCheck):
     proc jStaticCheckOpenGLESImage() {.used.} =

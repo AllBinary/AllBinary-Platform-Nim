@@ -53,7 +53,7 @@ proc initDragVelocityBehavior*(this: DragVelocityBehavior) =
     initVelocityBehaviorBase(this)
 
 proc newDragVelocityBehavior*(): DragVelocityBehavior =
-    result = DragVelocityBehavior()
+    result = jnewNamed(DragVelocityBehavior(), "org.allbinary.game.physics.velocity.DragVelocityBehavior")
     initDragVelocityBehavior(result)
 
 method reduce*(this: DragVelocityBehavior, velocityProperties: BasicVelocityProperties, nominator: int32, denominator: int32) =

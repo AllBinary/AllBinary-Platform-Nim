@@ -67,7 +67,7 @@ proc initPermissionItemsEntityFactory*(this: PermissionItemsEntityFactory) =
         discard
 
 proc newPermissionItemsEntityFactory*(): PermissionItemsEntityFactory =
-    result = PermissionItemsEntityFactory()
+    result = jnewNamed(PermissionItemsEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory")
     initPermissionItemsEntityFactory(result)
 
 proc getPermissionItemsEntityInstance*(t: typedesc[PermissionItemsEntityFactory]): PermissionItemsEntity {.discardable.} =

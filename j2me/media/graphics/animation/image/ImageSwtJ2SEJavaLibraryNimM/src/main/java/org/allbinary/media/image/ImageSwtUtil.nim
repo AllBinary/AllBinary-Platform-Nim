@@ -45,7 +45,7 @@ proc initImageSwtUtil*(this: ImageSwtUtil) =
     discard
 
 proc newImageSwtUtil*(): ImageSwtUtil =
-    result = ImageSwtUtil()
+    result = jnewNamed(ImageSwtUtil(), "org.allbinary.media.image.ImageSwtUtil")
     initImageSwtUtil(result)
 
 proc getInstance*(t: typedesc[ImageSwtUtil]): ImageSwtUtil {.discardable.} =

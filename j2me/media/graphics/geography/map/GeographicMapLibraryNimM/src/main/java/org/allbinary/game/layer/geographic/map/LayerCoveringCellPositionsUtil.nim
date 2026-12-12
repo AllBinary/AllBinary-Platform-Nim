@@ -63,7 +63,7 @@ proc initLayerCoveringCellPositionsUtil*(this: LayerCoveringCellPositionsUtil) =
     this.initFieldsLayerCoveringCellPositionsUtil()
 
 proc newLayerCoveringCellPositionsUtil*(): LayerCoveringCellPositionsUtil =
-    result = LayerCoveringCellPositionsUtil()
+    result = jnewNamed(LayerCoveringCellPositionsUtil(), "org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil")
     initLayerCoveringCellPositionsUtil(result)
 
 proc getInstance*(t: typedesc[LayerCoveringCellPositionsUtil]): LayerCoveringCellPositionsUtil {.discardable.} =

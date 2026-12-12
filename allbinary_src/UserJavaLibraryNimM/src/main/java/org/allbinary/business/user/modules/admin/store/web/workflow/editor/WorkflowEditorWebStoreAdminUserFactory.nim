@@ -41,7 +41,7 @@ proc initWorkflowEditorWebStoreAdminUserFactory*(this: WorkflowEditorWebStoreAdm
         discard
 
 proc newWorkflowEditorWebStoreAdminUserFactory*(): WorkflowEditorWebStoreAdminUserFactory =
-    result = WorkflowEditorWebStoreAdminUserFactory()
+    result = jnewNamed(WorkflowEditorWebStoreAdminUserFactory(), "org.allbinary.business.user.modules.admin.store.web.workflow.editor.WorkflowEditorWebStoreAdminUserFactory")
     initWorkflowEditorWebStoreAdminUserFactory(result)
 
 method getInstance*(this: WorkflowEditorWebStoreAdminUserFactory): UserInterface {.discardable.} =

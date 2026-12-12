@@ -48,7 +48,7 @@ proc initCollidableCharacterNoDamageBehavior*(this: CollidableCharacterNoDamageB
         initCollidableDestroyableDamageableBehavior(this, collidable)
 
 proc newCollidableCharacterNoDamageBehavior*(collidable: bool): CollidableCharacterNoDamageBehavior =
-    result = CollidableCharacterNoDamageBehavior()
+    result = jnewNamed(CollidableCharacterNoDamageBehavior(), "org.allbinary.game.layer.special.CollidableCharacterNoDamageBehavior")
     initCollidableCharacterNoDamageBehavior(result, collidable)
 
 method collide*(this: CollidableCharacterNoDamageBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =

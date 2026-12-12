@@ -60,7 +60,7 @@ proc initAdvertisementAreaData*(this: AdvertisementAreaData) =
         discard
 
 proc newAdvertisementAreaData*(): AdvertisementAreaData =
-    result = AdvertisementAreaData()
+    result = jnewNamed(AdvertisementAreaData(), "org.allbinary.business.advertisement.area.AdvertisementAreaData")
     initAdvertisementAreaData(result)
 
 when defined(jStaticCheck):

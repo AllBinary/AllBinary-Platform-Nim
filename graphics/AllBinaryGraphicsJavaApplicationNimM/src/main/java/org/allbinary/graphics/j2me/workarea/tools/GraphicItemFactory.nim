@@ -83,7 +83,7 @@ proc initGraphicItemFactory*(this: GraphicItemFactory) =
         this.graphicItems.put(LinesGraphicItem.getStaticName(), newLinesGraphicItemFactory())
 
 proc newGraphicItemFactory*(): GraphicItemFactory =
-    result = GraphicItemFactory()
+    result = jnewNamed(GraphicItemFactory(), "org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory")
     initGraphicItemFactory(result)
 
 method getInstance*(this: GraphicItemFactory, itemName: string): GraphicsItemInterfaceFactoryInterface {.base, discardable.} =

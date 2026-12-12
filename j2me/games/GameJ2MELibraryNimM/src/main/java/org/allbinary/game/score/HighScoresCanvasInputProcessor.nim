@@ -55,7 +55,7 @@ proc initHighScoresCanvasInputProcessor*(this: HighScoresCanvasInputProcessor, h
         this.highScoresCanvas = highScoresCanvas
 
 proc newHighScoresCanvasInputProcessor*(highScoresCanvas: HighScoresCanvas): HighScoresCanvasInputProcessor =
-    result = HighScoresCanvasInputProcessor()
+    result = jnewNamed(HighScoresCanvasInputProcessor(), "org.allbinary.game.score.HighScoresCanvasInputProcessor")
     initHighScoresCanvasInputProcessor(result, highScoresCanvas)
 
 method open*(this: HighScoresCanvasInputProcessor) {.base.} =
@@ -65,15 +65,15 @@ method close*(this: HighScoresCanvasInputProcessor) {.base.} =
         discard
 
 method onPressGameKeyEvent*(this: HighScoresCanvasInputProcessor, gameKeyEvent: GameKeyEvent) =
-        jSuperStatement(procCall PlayerGameInput(this).onPressGameKeyEvent(gameKeyEvent))
+        jSuperStatement(procCall(PlayerGameInput(this).onPressGameKeyEvent(gameKeyEvent)))
         this.update()
 
 method onDownGameKeyEvent*(this: HighScoresCanvasInputProcessor, gameKeyEvent: GameKeyEvent) =
-        jSuperStatement(procCall PlayerGameInput(this).onDownGameKeyEvent(gameKeyEvent))
+        jSuperStatement(procCall(PlayerGameInput(this).onDownGameKeyEvent(gameKeyEvent)))
         this.update()
 
 method onUpGameKeyEvent*(this: HighScoresCanvasInputProcessor, gameKeyEvent: GameKeyEvent) =
-        jSuperStatement(procCall PlayerGameInput(this).onUpGameKeyEvent(gameKeyEvent))
+        jSuperStatement(procCall(PlayerGameInput(this).onUpGameKeyEvent(gameKeyEvent)))
         this.update()
 
 method paint*(this: HighScoresCanvasInputProcessor, graphics: Graphics) {.base.} =

@@ -58,7 +58,7 @@ proc initMediaTypeData*(this: MediaTypeData) =
         discard
 
 proc newMediaTypeData*(): MediaTypeData =
-    result = MediaTypeData()
+    result = jnewNamed(MediaTypeData(), "org.allbinary.logic.visual.media.MediaTypeData")
     initMediaTypeData(result)
 
 when defined(jStaticCheck):

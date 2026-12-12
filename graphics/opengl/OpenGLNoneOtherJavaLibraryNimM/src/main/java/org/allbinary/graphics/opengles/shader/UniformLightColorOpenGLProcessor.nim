@@ -39,7 +39,7 @@ proc initUniformLightColorOpenGLProcessor*(this: UniformLightColorOpenGLProcesso
         discard
 
 proc newUniformLightColorOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformLightColorOpenGLProcessor =
-    result = UniformLightColorOpenGLProcessor()
+    result = jnewNamed(UniformLightColorOpenGLProcessor(), "org.allbinary.graphics.opengles.shader.UniformLightColorOpenGLProcessor")
     initUniformLightColorOpenGLProcessor(result, shaderComposite, handleIndex)
 
 method process*(this: UniformLightColorOpenGLProcessor, gl: GL10, unused: JObject) =

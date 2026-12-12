@@ -57,7 +57,7 @@ proc initAnalogControllerHelper*(this: AnalogControllerHelper, reduceTimeFactor:
         this.reduceTimeFactor = reduceTimeFactor
 
 proc newAnalogControllerHelper*(reduceTimeFactor: int32): AnalogControllerHelper =
-    result = AnalogControllerHelper()
+    result = jnewNamed(AnalogControllerHelper(), "org.allbinary.android.input.motion.AnalogControllerHelper")
     initAnalogControllerHelper(result, reduceTimeFactor)
 
 method right*(this: AnalogControllerHelper, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer, xAnalogValue: int32) {.base.} =

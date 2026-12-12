@@ -70,7 +70,7 @@ proc initDamageUtil*(this: DamageUtil) =
         discard
 
 proc newDamageUtil*(): DamageUtil =
-    result = DamageUtil()
+    result = jnewNamed(DamageUtil(), "org.allbinary.game.combat.damage.DamageUtil")
     initDamageUtil(result)
 
 method process*(this: DamageUtil, damageableInterface: DamageableInterface, damageableInterface2: DamageableInterface) {.base.} =

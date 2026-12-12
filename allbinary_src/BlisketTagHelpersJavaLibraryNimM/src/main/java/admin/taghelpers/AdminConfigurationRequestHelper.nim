@@ -59,7 +59,7 @@ proc initAdminConfigurationRequestHelper*(this: AdminConfigurationRequestHelper,
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
 
 proc newAdminConfigurationRequestHelper*(hashMap: HashMap, pageContext: PageContext): AdminConfigurationRequestHelper =
-    result = AdminConfigurationRequestHelper()
+    result = jnewNamed(AdminConfigurationRequestHelper(), "admin.taghelpers.AdminConfigurationRequestHelper")
     initAdminConfigurationRequestHelper(result, hashMap, pageContext)
 
 method insert*(this: AdminConfigurationRequestHelper): string {.discardable.} =

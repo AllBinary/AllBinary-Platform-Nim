@@ -49,7 +49,7 @@ proc initNullHighScoresSingletonFactory*(this: NullHighScoresSingletonFactory) =
     discard
 
 proc newNullHighScoresSingletonFactory*(): NullHighScoresSingletonFactory =
-    result = NullHighScoresSingletonFactory()
+    result = jnewNamed(NullHighScoresSingletonFactory(), "org.allbinary.game.score.NullHighScoresSingletonFactory")
     initNullHighScoresSingletonFactory(result)
 
 proc getInstance*(t: typedesc[NullHighScoresSingletonFactory]): HighScores {.discardable.} =

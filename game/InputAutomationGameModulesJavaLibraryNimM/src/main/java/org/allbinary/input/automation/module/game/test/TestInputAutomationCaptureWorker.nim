@@ -79,7 +79,7 @@ proc initTestInputAutomationCaptureWorker*(this: TestInputAutomationCaptureWorke
         this.setGenericProfileActions(genericProfileActions)
 
 proc newTestInputAutomationCaptureWorker*(inputAutomationActionInterface: InputAutomationActionInterface, genericProfileActions: GenericProfileActions, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): TestInputAutomationCaptureWorker =
-    result = TestInputAutomationCaptureWorker()
+    result = jnewNamed(TestInputAutomationCaptureWorker(), "org.allbinary.input.automation.module.game.test.TestInputAutomationCaptureWorker")
     initTestInputAutomationCaptureWorker(result, inputAutomationActionInterface, genericProfileActions, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface)
 
 method processDataWorkerResults*(this: TestInputAutomationCaptureWorker) =
@@ -95,7 +95,7 @@ method processDataWorkerResults*(this: TestInputAutomationCaptureWorker) =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var actionNameString: string = jstr(actionNameArray[index])
+                    var actionNameString: string = jCastString(actionNameArray[index])
                     var genericProfileAction: GenericProfileAction = GenericProfileAction(JObject(hashMap.get(actionNameString)))
                     var genericProfileActionScript: GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()
                     var vector: BasicArrayList = genericProfileActionScript.getProfileActionConditionInterfaceVector()

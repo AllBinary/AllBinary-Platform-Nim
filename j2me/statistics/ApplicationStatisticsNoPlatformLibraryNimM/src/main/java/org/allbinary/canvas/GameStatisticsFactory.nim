@@ -50,7 +50,7 @@ proc initGameStatisticsFactory*(this: GameStatisticsFactory) =
     initBaseGameStatistics(this)
 
 proc newGameStatisticsFactory*(): GameStatisticsFactory =
-    result = GameStatisticsFactory()
+    result = jnewNamed(GameStatisticsFactory(), "org.allbinary.canvas.GameStatisticsFactory")
     initGameStatisticsFactory(result)
 
 proc getInstance*(t: typedesc[GameStatisticsFactory]): GameStatisticsFactory {.discardable.} =

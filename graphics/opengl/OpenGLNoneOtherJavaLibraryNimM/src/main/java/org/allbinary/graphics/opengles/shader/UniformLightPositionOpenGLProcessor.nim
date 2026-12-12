@@ -39,7 +39,7 @@ proc initUniformLightPositionOpenGLProcessor*(this: UniformLightPositionOpenGLPr
         discard
 
 proc newUniformLightPositionOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformLightPositionOpenGLProcessor =
-    result = UniformLightPositionOpenGLProcessor()
+    result = jnewNamed(UniformLightPositionOpenGLProcessor(), "org.allbinary.graphics.opengles.shader.UniformLightPositionOpenGLProcessor")
     initUniformLightPositionOpenGLProcessor(result, shaderComposite, handleIndex)
 
 method process*(this: UniformLightPositionOpenGLProcessor, gl: GL10, unused: JObject) =

@@ -31,7 +31,7 @@ proc initABPriorityQueue*(this: ABPriorityQueue) =
     when declared(initPriorityQueue): initPriorityQueue(this)
 
 proc newABPriorityQueue*(): ABPriorityQueue =
-    result = ABPriorityQueue()
+    result = jnewNamed(ABPriorityQueue(), "org.allbinary.util.ABPriorityQueue")
     initABPriorityQueue(result)
 
 when declared(newABPriorityQueueHook0):

@@ -47,7 +47,7 @@ proc initNullDropCellPositionGenerator*(this: NullDropCellPositionGenerator) =
     initBaseDropCellPositionGenerator(this)
 
 proc newNullDropCellPositionGenerator*(): NullDropCellPositionGenerator =
-    result = NullDropCellPositionGenerator()
+    result = jnewNamed(NullDropCellPositionGenerator(), "org.allbinary.media.graphics.geography.map.drop.NullDropCellPositionGenerator")
     initNullDropCellPositionGenerator(result)
 
 proc getInstance*(t: typedesc[NullDropCellPositionGenerator]): NullDropCellPositionGenerator {.discardable.} =

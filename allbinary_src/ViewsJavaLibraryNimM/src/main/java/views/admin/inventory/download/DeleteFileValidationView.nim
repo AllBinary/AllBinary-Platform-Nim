@@ -83,15 +83,15 @@ proc initDeleteFileValidationView*(this: DeleteFileValidationView, transformInfo
         this.getFormData()
 
 proc newDeleteFileValidationView*(transformInfoInterface: TransformInfoInterface): DeleteFileValidationView =
-    result = DeleteFileValidationView()
+    result = jnewNamed(DeleteFileValidationView(), "views.admin.inventory.download.DeleteFileValidationView")
     initDeleteFileValidationView(result, transformInfoInterface)
 
 method getFormData*(this: DeleteFileValidationView) =
         var hashMap: HashMap = newRequestParams(this.request).toHashMap()
         if (jIsNil(hashMap)):
             raise newJException("Exception", "No Request Params Found")
-        this.id = jstr(hashMap.get(this.basicItemData.ID))
-        this.downloadItemId = jstr(hashMap.get(DownloadItemData.ID))
+        this.id = jCastString(hashMap.get(this.basicItemData.ID))
+        this.downloadItemId = jCastString(hashMap.get(DownloadItemData.ID))
 
 method isValid*(this: DeleteFileValidationView): bool {.base, discardable.} =
         try:
@@ -135,7 +135,7 @@ method validationInfo*(this: DeleteFileValidationView): string {.base, discardab
             return "Unkown Validation Error.<br />"
 
 method getTransformInfoInterface*(this: DeleteFileValidationView): TransformInfoInterface {.discardable.} =
-        return procCall DownloadableInventoryItemView(this).getTransformInfoInterface()
+        return procCall(DownloadableInventoryItemView(this).getTransformInfoInterface())
 
 when declared(newDeleteFileValidationViewHook1):
     newDeleteFileValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView = newDeleteFileValidationView(transformInfoInterface)

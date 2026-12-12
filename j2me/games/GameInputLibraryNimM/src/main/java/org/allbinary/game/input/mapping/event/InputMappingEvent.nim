@@ -43,7 +43,7 @@ proc initInputMappingEvent*(this: InputMappingEvent, anyType: JObject) =
         this.initFieldsInputMappingEvent()
 
 proc newInputMappingEvent*(anyType: JObject): InputMappingEvent =
-    result = InputMappingEvent()
+    result = jnewNamed(InputMappingEvent(), "org.allbinary.game.input.mapping.event.InputMappingEvent")
     initInputMappingEvent(result, anyType)
 
 method setInputToGameKeyMapping*(this: InputMappingEvent, inputToGameKeyMapping: InputToGameKeyMapping) {.base.} =

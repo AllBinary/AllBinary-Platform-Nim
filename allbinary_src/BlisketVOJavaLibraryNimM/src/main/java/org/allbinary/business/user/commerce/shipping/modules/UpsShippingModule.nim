@@ -48,7 +48,7 @@ proc initUpsShippingModule*(this: UpsShippingModule) =
         discard
 
 proc newUpsShippingModule*(): UpsShippingModule =
-    result = UpsShippingModule()
+    result = jnewNamed(UpsShippingModule(), "org.allbinary.business.user.commerce.shipping.modules.UpsShippingModule")
     initUpsShippingModule(result)
 
 method getCost*(this: UpsShippingModule, order: OrderInterface): Money {.discardable.} =

@@ -69,7 +69,7 @@ proc initContextUriResolver*(this: ContextUriResolver, basicURIResolver: BasicUr
         this.basicURIResolver = basicURIResolver
 
 proc newContextUriResolver*(basicURIResolver: BasicUriResolver): ContextUriResolver =
-    result = ContextUriResolver()
+    result = jnewNamed(ContextUriResolver(), "org.allbinary.data.tree.dom.ContextUriResolver")
     initContextUriResolver(result, basicURIResolver)
 
 method resolve*(this: ContextUriResolver, href: string, base: string): Source {.discardable.} =

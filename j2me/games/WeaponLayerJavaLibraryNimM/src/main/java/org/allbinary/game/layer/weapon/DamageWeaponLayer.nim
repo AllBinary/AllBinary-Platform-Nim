@@ -45,7 +45,7 @@ proc initDamageWeaponLayer*(this: DamageWeaponLayer, name: string, remoteInfo: R
         this.setCollidableInferface(newCollidableDamageWeaponBehavior(true))
 
 proc newDamageWeaponLayer*(name: string, remoteInfo: RemoteInfo, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase, username: string, actorSessionId: int32, id: int32, multiPlayerType: int32): DamageWeaponLayer =
-    result = DamageWeaponLayer()
+    result = jnewNamed(DamageWeaponLayer(), "org.allbinary.game.layer.weapon.DamageWeaponLayer")
     initDamageWeaponLayer(result, name, remoteInfo, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition, username, actorSessionId, id, multiPlayerType)
 
 when declared(newDamageWeaponLayerHook11):

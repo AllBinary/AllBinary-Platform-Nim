@@ -93,7 +93,7 @@ proc initUpKeyEventHandlerBase*(this: UpKeyEventHandlerBase) =
         discard
 
 proc newUpKeyEventHandlerBase*(): UpKeyEventHandlerBase =
-    result = UpKeyEventHandlerBase()
+    result = jnewNamed(UpKeyEventHandlerBase(), "org.allbinary.game.input.event.UpKeyEventHandlerBase")
     initUpKeyEventHandlerBase(result)
 
 method addListener*(this: UpKeyEventHandlerBase, playerGameInput: PlayerGameInput) {.base.} =
@@ -102,15 +102,15 @@ method addListener*(this: UpKeyEventHandlerBase, playerGameInput: PlayerGameInpu
 
 method removeAllListeners*(this: UpKeyEventHandlerBase) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListenerSingleThreaded*(this: UpKeyEventHandlerBase, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListenerSingleThreaded(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListenerSingleThreaded(eventListenerInterface)))
 
 method removeListener*(this: UpKeyEventHandlerBase, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEventForInteger*(this: UpKeyEventHandlerBase, eventObject: int32) {.base.} =
         block:
@@ -139,7 +139,7 @@ method processForInteger*(this: UpKeyEventHandlerBase, eventObject: int32, event
 
 method toString*(this: UpKeyEventHandlerBase): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall BasicEventHandler(this).toString())
+        stringBuffer.append(procCall(BasicEventHandler(this).toString()))
         stringBuffer.append(UpKeyEventHandlerBase.TOTAL_LISTENERSPrivate)
         stringBuffer.appendint(this.list.size())
         block:

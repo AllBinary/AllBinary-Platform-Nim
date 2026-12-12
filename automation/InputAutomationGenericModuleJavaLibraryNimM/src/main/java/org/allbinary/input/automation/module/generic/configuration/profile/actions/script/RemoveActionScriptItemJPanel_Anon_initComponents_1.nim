@@ -45,7 +45,7 @@ proc initRemoveActionScriptItemJPanel_Anon_initComponents_1*(this: RemoveActionS
         this.jouter = jouter
 
 proc newRemoveActionScriptItemJPanel_Anon_initComponents_1*(jouter: RemoveActionScriptItemJPanel): RemoveActionScriptItemJPanel_Anon_initComponents_1 =
-    result = RemoveActionScriptItemJPanel_Anon_initComponents_1()
+    result = jnewNamed(RemoveActionScriptItemJPanel_Anon_initComponents_1(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.RemoveActionScriptItemJPanel_Anon_initComponents_1")
     initRemoveActionScriptItemJPanel_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: RemoveActionScriptItemJPanel_Anon_initComponents_1, evt: ActionEvent) =

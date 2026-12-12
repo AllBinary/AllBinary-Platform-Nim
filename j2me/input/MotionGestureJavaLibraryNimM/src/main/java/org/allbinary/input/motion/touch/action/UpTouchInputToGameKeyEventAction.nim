@@ -62,7 +62,7 @@ proc initUpTouchInputToGameKeyEventAction*(this: UpTouchInputToGameKeyEventActio
         initGameKeyCompleteMotionGestureInputEvent(this, "Up Action", TouchMotionGestureFactory.getInstance().UP, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newUpTouchInputToGameKeyEventAction*(): UpTouchInputToGameKeyEventAction =
-    result = UpTouchInputToGameKeyEventAction()
+    result = jnewNamed(UpTouchInputToGameKeyEventAction(), "org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction")
     initUpTouchInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

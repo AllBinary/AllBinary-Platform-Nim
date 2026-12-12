@@ -32,7 +32,7 @@ proc initPrimitiveArrayToString*(this: PrimitiveArrayToString) =
     discard
 
 proc newPrimitiveArrayToString*(): PrimitiveArrayToString =
-    result = PrimitiveArrayToString()
+    result = jnewNamed(PrimitiveArrayToString(), "org.allbinary.logic.java.PrimitiveArrayToString")
     initPrimitiveArrayToString(result)
 
 proc toString*(t: typedesc[PrimitiveArrayToString], floats: JArray[float32]): string {.discardable.} =

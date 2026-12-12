@@ -34,7 +34,7 @@ proc initAllBinaryMagneticFieldSensor*(this: AllBinaryMagneticFieldSensor) =
         discard
 
 proc newAllBinaryMagneticFieldSensor*(): AllBinaryMagneticFieldSensor =
-    result = AllBinaryMagneticFieldSensor()
+    result = jnewNamed(AllBinaryMagneticFieldSensor(), "org.allbinary.input.magnetic.field.AllBinaryMagneticFieldSensor")
     initAllBinaryMagneticFieldSensor(result)
 
 when declared(newAllBinaryMagneticFieldSensorHook0):

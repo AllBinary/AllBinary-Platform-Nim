@@ -34,7 +34,7 @@ proc initParamsUtil*(this: ParamsUtil) =
         discard
 
 proc newParamsUtil*(): ParamsUtil =
-    result = ParamsUtil()
+    result = jnewNamed(ParamsUtil(), "org.allbinary.logic.java.anyType.ParamsUtil")
     initParamsUtil(result)
 
 proc viewParams*(t: typedesc[ParamsUtil], params: JArray[string]): string {.discardable.} =

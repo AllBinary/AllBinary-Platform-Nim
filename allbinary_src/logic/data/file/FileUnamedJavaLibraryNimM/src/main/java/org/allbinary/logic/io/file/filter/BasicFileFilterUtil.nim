@@ -42,7 +42,7 @@ proc initBasicFileFilterUtil*(this: BasicFileFilterUtil) =
         discard
 
 proc newBasicFileFilterUtil*(): BasicFileFilterUtil =
-    result = BasicFileFilterUtil()
+    result = jnewNamed(BasicFileFilterUtil(), "org.allbinary.logic.io.file.filter.BasicFileFilterUtil")
     initBasicFileFilterUtil(result)
 
 proc getInstance*(t: typedesc[BasicFileFilterUtil], extension: string): FileFilter {.discardable.} =

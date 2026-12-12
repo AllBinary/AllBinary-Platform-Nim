@@ -121,7 +121,7 @@ proc initFileAuthenticationTag*(this: FileAuthenticationTag) =
         discard
 
 proc newFileAuthenticationTag*(): FileAuthenticationTag =
-    result = FileAuthenticationTag()
+    result = jnewNamed(FileAuthenticationTag(), "admin.tags.FileAuthenticationTag")
     initFileAuthenticationTag(result)
 
 method setCommand*(this: FileAuthenticationTag, command: string) =

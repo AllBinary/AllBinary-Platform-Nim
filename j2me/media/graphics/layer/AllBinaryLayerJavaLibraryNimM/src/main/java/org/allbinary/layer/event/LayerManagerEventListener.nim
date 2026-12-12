@@ -38,7 +38,7 @@ proc initLayerManagerEventListener*(this: LayerManagerEventListener) =
     discard
 
 proc newLayerManagerEventListener*(): LayerManagerEventListener =
-    result = LayerManagerEventListener()
+    result = jnewNamed(LayerManagerEventListener(), "org.allbinary.layer.event.LayerManagerEventListener")
     initLayerManagerEventListener(result)
 
 method onEvent*(this: LayerManagerEventListener, eventObject: AllBinaryEventObject) =

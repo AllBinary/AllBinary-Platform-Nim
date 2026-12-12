@@ -77,7 +77,7 @@ proc initPlayerGameInput*(this: PlayerGameInput, gameKeyEventList: BasicArrayLis
         this.playerInputId = playerInputId
 
 proc newPlayerGameInput*(gameKeyEventList: BasicArrayList, removalGameKeyEventList: BasicArrayList, playerInputId: int32): PlayerGameInput =
-    result = PlayerGameInput()
+    result = jnewNamed(PlayerGameInput(), "org.allbinary.game.input.PlayerGameInput")
     initPlayerGameInput(result, gameKeyEventList, removalGameKeyEventList, playerInputId)
 
 method onPressGameKeyEvent*(this: PlayerGameInput, gameKeyEvent: GameKeyEvent) =

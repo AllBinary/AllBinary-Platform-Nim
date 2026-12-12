@@ -518,7 +518,7 @@ proc initPaymentGatewayData*(this: PaymentGatewayData, value: string) =
         this.key = value
 
 proc newPaymentGatewayData*(value: string): PaymentGatewayData =
-    result = PaymentGatewayData()
+    result = jnewNamed(PaymentGatewayData(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData")
     initPaymentGatewayData(result, value)
 
 method toString*(this: PaymentGatewayData): string {.discardable.} =

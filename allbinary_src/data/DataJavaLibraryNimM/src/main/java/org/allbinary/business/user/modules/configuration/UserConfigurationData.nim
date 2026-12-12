@@ -78,7 +78,7 @@ proc initUserConfigurationData*(this: UserConfigurationData) =
         discard
 
 proc newUserConfigurationData*(): UserConfigurationData =
-    result = UserConfigurationData()
+    result = jnewNamed(UserConfigurationData(), "org.allbinary.business.user.modules.configuration.UserConfigurationData")
     initUserConfigurationData(result)
 
 when defined(jStaticCheck):

@@ -134,7 +134,7 @@ proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActio
         this.load()
 
 proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, name: string): GenericProfileActions =
-    result = GenericProfileActions()
+    result = jnewNamed(GenericProfileActions(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions")
     initGenericProfileActions(result, genericProfileActionsJPanel, name)
 
 proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string) =
@@ -144,7 +144,7 @@ proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActio
         this.load()
 
 proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, abPath: AbPath, name: string): GenericProfileActions =
-    result = GenericProfileActions()
+    result = jnewNamed(GenericProfileActions(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions")
     initGenericProfileActions(result, genericProfileActionsJPanel, abPath, name)
 
 proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string) =
@@ -154,7 +154,7 @@ proc initGenericProfileActions*(this: GenericProfileActions, genericProfileActio
         this.fileInit(fileInputStream)
 
 proc newGenericProfileActions*(genericProfileActionsJPanel: GenericProfileActionsJPanel, fileInputStream: FileInputStream, name: string): GenericProfileActions =
-    result = GenericProfileActions()
+    result = jnewNamed(GenericProfileActions(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions")
     initGenericProfileActions(result, genericProfileActionsJPanel, fileInputStream, name)
 
 method init*(this: GenericProfileActions, genericProfileActionsJPanel: GenericProfileActionsJPanel) {.base.} =
@@ -249,7 +249,7 @@ method toXmlNode*(this: GenericProfileActions, document: Document): Node {.disca
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var nextActionName: string = jstr(actionNameArray[index])
+                var nextActionName: string = jCastString(actionNameArray[index])
                 var nextGenericProfileAction: GenericProfileAction = GenericProfileAction(JObject(this.getAction(nextActionName)))
                 node.appendChild(nextGenericProfileAction.toXmlNode(document))
         return node

@@ -48,7 +48,7 @@ proc initPaintableLayerComposite*(this: PaintableLayerComposite, paintableArray:
         this.paintableArray = paintableArray
 
 proc newPaintableLayerComposite*(paintableArray: JArray[Layer]): PaintableLayerComposite =
-    result = PaintableLayerComposite()
+    result = jnewNamed(PaintableLayerComposite(), "org.allbinary.game.layer.PaintableLayerComposite")
     initPaintableLayerComposite(result, paintableArray)
 
 method paint*(this: PaintableLayerComposite, graphics: Graphics) =

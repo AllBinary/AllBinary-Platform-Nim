@@ -68,7 +68,7 @@ proc initResourceLoadingLevelFactory*(this: ResourceLoadingLevelFactory) =
     this.initFieldsResourceLoadingLevelFactory()
 
 proc newResourceLoadingLevelFactory*(): ResourceLoadingLevelFactory =
-    result = ResourceLoadingLevelFactory()
+    result = jnewNamed(ResourceLoadingLevelFactory(), "org.allbinary.game.resource.ResourceLoadingLevelFactory")
     initResourceLoadingLevelFactory(result)
 
 proc getInstance*(t: typedesc[ResourceLoadingLevelFactory]): ResourceLoadingLevelFactory {.discardable.} =

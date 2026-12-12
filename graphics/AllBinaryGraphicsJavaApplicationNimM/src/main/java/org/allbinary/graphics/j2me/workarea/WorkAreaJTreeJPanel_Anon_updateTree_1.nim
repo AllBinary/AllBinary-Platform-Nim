@@ -46,7 +46,7 @@ proc initWorkAreaJTreeJPanel_Anon_updateTree_1*(this: WorkAreaJTreeJPanel_Anon_u
         this.jouter = jouter
 
 proc newWorkAreaJTreeJPanel_Anon_updateTree_1*(jouter: WorkAreaJTreeJPanel): WorkAreaJTreeJPanel_Anon_updateTree_1 =
-    result = WorkAreaJTreeJPanel_Anon_updateTree_1()
+    result = jnewNamed(WorkAreaJTreeJPanel_Anon_updateTree_1(), "org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_Anon_updateTree_1")
     initWorkAreaJTreeJPanel_Anon_updateTree_1(result, jouter)
 
 method mousePressed*(this: WorkAreaJTreeJPanel_Anon_updateTree_1, evt: MouseEvent) =

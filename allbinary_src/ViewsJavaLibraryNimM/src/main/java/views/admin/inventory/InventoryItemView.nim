@@ -136,7 +136,7 @@ proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: Tra
         this.getFormData()
 
 proc newInventoryItemView*(transformInfoInterface: TransformInfoInterface): InventoryItemView =
-    result = InventoryItemView()
+    result = jnewNamed(InventoryItemView(), "views.admin.inventory.InventoryItemView")
     initInventoryItemView(result, transformInfoInterface)
 
 proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: TransformInfoInterface, empty: string) =
@@ -145,7 +145,7 @@ proc initInventoryItemView*(this: InventoryItemView, transformInfoInterface: Tra
         this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
 
 proc newInventoryItemView*(transformInfoInterface: TransformInfoInterface, empty: string): InventoryItemView =
-    result = InventoryItemView()
+    result = jnewNamed(InventoryItemView(), "views.admin.inventory.InventoryItemView")
     initInventoryItemView(result, transformInfoInterface, empty)
 
 method getTypeId*(this: InventoryItemView): int32 {.discardable.} =
@@ -189,7 +189,7 @@ method getItemInterface*(this: InventoryItemView): ItemInterface {.base, discard
 method view*(this: InventoryItemView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):
@@ -204,7 +204,7 @@ method processImageFiles*(this: InventoryItemView) {.base.} =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var fieldName: string = jstr(fieldNameArray[index])
+                var fieldName: string = jCastString(fieldNameArray[index])
                 if jCompareTo(fieldName, this.basicItemData.IMAGE) == 0:
                     var storeFrontInterface: StoreFrontInterface = StoreFrontFactory.getInstance(this.getWeblisketSession().getStoreName())
                     var inventoryUploadMediaUtil: InventoryUploadMediaUtil = newInventoryUploadMediaUtil(storeFrontInterface, this.itemInterface)

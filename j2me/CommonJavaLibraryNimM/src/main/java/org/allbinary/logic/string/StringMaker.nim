@@ -47,7 +47,7 @@ proc initStringMaker*(this: StringMaker) =
         this.charArray = newJArray[uint16](20, default(uint16))
 
 proc newStringMaker*(): StringMaker =
-    result = StringMaker()
+    result = jnewNamed(StringMaker(), "org.allbinary.logic.string.StringMaker")
     initStringMaker(result)
 
 method append*(this: StringMaker, string: string): StringMaker {.base, discardable.} =

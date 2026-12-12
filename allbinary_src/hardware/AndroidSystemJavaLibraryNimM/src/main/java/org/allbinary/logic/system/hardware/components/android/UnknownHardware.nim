@@ -41,7 +41,7 @@ proc initUnknownHardware*(this: UnknownHardware, data: string) =
         this.data = data
 
 proc newUnknownHardware*(data: string): UnknownHardware =
-    result = UnknownHardware()
+    result = jnewNamed(UnknownHardware(), "org.allbinary.logic.system.hardware.components.android.UnknownHardware")
     initUnknownHardware(result, data)
 
 method compareTo*(this: UnknownHardware, componentInterface: HardwareComponentInterface): bool {.discardable.} =

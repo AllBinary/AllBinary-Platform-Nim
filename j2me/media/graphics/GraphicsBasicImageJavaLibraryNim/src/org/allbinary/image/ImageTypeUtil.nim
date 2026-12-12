@@ -69,7 +69,7 @@ proc initImageTypeUtil*(this: ImageTypeUtil) =
         this.list.add(this.PNG)
 
 proc newImageTypeUtil*(): ImageTypeUtil =
-    result = ImageTypeUtil()
+    result = jnewNamed(ImageTypeUtil(), "org.allbinary.image.ImageTypeUtil")
     initImageTypeUtil(result)
 
 method isSupported*(this: ImageTypeUtil, mediaFileType: string): bool {.base, discardable.} =
@@ -79,7 +79,7 @@ method isSupported*(this: ImageTypeUtil, mediaFileType: string): bool {.base, di
             var index: int32 = this.list.size() -% 1
             while index >= 0:
                 defer: index = index -% 1
-                var name: string = jstr(this.list.objectArray[index])
+                var name: string = jCastString(this.list.objectArray[index])
                 if jCompareTo(mediaFileType, name) == 0:
                     return true
         return false

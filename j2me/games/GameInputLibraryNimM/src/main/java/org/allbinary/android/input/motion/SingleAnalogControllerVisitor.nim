@@ -49,7 +49,7 @@ proc initSingleAnalogControllerVisitor*(this: SingleAnalogControllerVisitor, pla
         this.playerInputId = playerInputId
 
 proc newSingleAnalogControllerVisitor*(playerInputId: int32): SingleAnalogControllerVisitor =
-    result = SingleAnalogControllerVisitor()
+    result = jnewNamed(SingleAnalogControllerVisitor(), "org.allbinary.android.input.motion.SingleAnalogControllerVisitor")
     initSingleAnalogControllerVisitor(result, playerInputId)
 
 method process*(this: SingleAnalogControllerVisitor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInputProcessor: AnalogLocationInputProcessor) =

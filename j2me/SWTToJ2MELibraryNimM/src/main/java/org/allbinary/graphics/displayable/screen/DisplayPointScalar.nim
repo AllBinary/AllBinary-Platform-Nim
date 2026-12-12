@@ -55,7 +55,7 @@ proc initDisplayPointScalar*(this: DisplayPointScalar) =
         discard
 
 proc newDisplayPointScalar*(): DisplayPointScalar =
-    result = DisplayPointScalar()
+    result = jnewNamed(DisplayPointScalar(), "org.allbinary.graphics.displayable.screen.DisplayPointScalar")
     initDisplayPointScalar(result)
 
 method processX*(this: DisplayPointScalar, value: int32): int32 {.base, discardable.} =

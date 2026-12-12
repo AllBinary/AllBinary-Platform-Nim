@@ -38,7 +38,7 @@ proc initXmlOptionItemsTag*(this: XmlOptionItemsTag) =
         this.setTagRequestHelperFactory(newXmlOptionItemsRequestHelperFactory())
 
 proc newXmlOptionItemsTag*(): XmlOptionItemsTag =
-    result = XmlOptionItemsTag()
+    result = jnewNamed(XmlOptionItemsTag(), "admin.tags.XmlOptionItemsTag")
     initXmlOptionItemsTag(result)
 
 when declared(newXmlOptionItemsTagHook0):

@@ -62,7 +62,7 @@ proc initHtmlInput*(this: HtmlInput, before: string, `type`: string, name: strin
         this.after = after
 
 proc newHtmlInput*(before: string, `type`: string, name: string, after: string): HtmlInput =
-    result = HtmlInput()
+    result = jnewNamed(HtmlInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlInput")
     initHtmlInput(result, before, `type`, name, after)
 
 method toString*(this: HtmlInput): string {.discardable.} =
@@ -82,8 +82,8 @@ method toString*(this: HtmlInput): string {.discardable.} =
             var i: int32 = 0
             while i < attributeSize:
                 defer: i = i +% 1
-                var key: string = jstr(attributeKeys[i])
-                var value: string = jstr(this.otherAttributes.get(key))
+                var key: string = jCastString(attributeKeys[i])
+                var value: string = jCastString(this.otherAttributes.get(key))
                 if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
                     jresult = jresult & jstr(key)
                     jresult = jresult & jstr("=\"")

@@ -53,7 +53,7 @@ proc initLogConfigTypesData*(this: LogConfigTypesData) =
     this.initFieldsLogConfigTypesData()
 
 proc newLogConfigTypesData*(): LogConfigTypesData =
-    result = LogConfigTypesData()
+    result = jnewNamed(LogConfigTypesData(), "org.allbinary.logic.communication.log.config.type.LogConfigTypesData")
     initLogConfigTypesData(result)
 
 proc getInstance*(t: typedesc[LogConfigTypesData]): LogConfigTypesData {.discardable.} =

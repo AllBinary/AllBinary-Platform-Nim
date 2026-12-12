@@ -80,7 +80,7 @@ proc initStaticPathGenerator*(this: StaticPathGenerator) =
         PreLogUtil.put("Using Static Path Finding", this, CommonStrings.getInstance().CONSTRUCTOR)
 
 proc newStaticPathGenerator*(): StaticPathGenerator =
-    result = StaticPathGenerator()
+    result = jnewNamed(StaticPathGenerator(), "org.allbinary.media.graphics.geography.pathfinding.StaticPathGenerator")
     initStaticPathGenerator(result)
 
 method init*(this: StaticPathGenerator, geographicMapInterface: JObject, totalPaths: int32) {.base.} =

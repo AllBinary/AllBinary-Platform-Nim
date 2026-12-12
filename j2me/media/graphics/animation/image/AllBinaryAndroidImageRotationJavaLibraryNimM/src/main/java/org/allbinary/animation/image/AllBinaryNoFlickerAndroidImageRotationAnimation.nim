@@ -91,7 +91,7 @@ proc initAllBinaryNoFlickerAndroidImageRotationAnimation*(this: AllBinaryNoFlick
         this.twoImages[1] = ImageCopyUtil.getInstance().createImage(image)
 
 proc newAllBinaryNoFlickerAndroidImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryNoFlickerAndroidImageRotationAnimation =
-    result = AllBinaryNoFlickerAndroidImageRotationAnimation()
+    result = jnewNamed(AllBinaryNoFlickerAndroidImageRotationAnimation(), "org.allbinary.animation.image.AllBinaryNoFlickerAndroidImageRotationAnimation")
     initAllBinaryNoFlickerAndroidImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
 
 method setBasicColorP*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, basicColor: BasicColor) =
@@ -99,7 +99,7 @@ method setBasicColorP*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, ba
         if (jIsNil(this.getBasicColorP())) or this.getBasicColorP().intValue() != basicColor.intValue():
             this.imageModifierUtil.setColor(this.originalImage, this.imageToShow, 0, basicColor)
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setBasicColorP(basicColor)))
         if changed:
             this.matrix.setRotate(0.0'f32, float32(this.halfWidth), float32(this.halfHeight))
             this.updateImage()
@@ -111,19 +111,19 @@ method setAlpha*(this: AllBinaryNoFlickerAndroidImageRotationAnimation, alpha: i
         var changed: bool = false
         if this.alphaP != alpha:
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setAlpha(alpha))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setAlpha(alpha)))
         this.imageModifierUtil.setAlpha(this.originalImage, this.imageToShow, 0, this.alphaP)
         if changed:
             this.matrix.setRotate(0.0'f32, float32(this.halfWidth), float32(this.halfHeight))
             this.updateImage()
 
 method nextRotation*(this: AllBinaryNoFlickerAndroidImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).nextRotation())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).nextRotation()))
         this.matrix.setRotate(float32(this.increment), float32(this.halfWidth), float32(this.halfHeight))
         this.updateImage()
 
 method previousRotation*(this: AllBinaryNoFlickerAndroidImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).previousRotation())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).previousRotation()))
         this.matrix.setRotate(float32(-this.increment), float32(this.halfWidth), float32(this.halfHeight))
         this.updateImage()
 

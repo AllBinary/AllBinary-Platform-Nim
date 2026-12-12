@@ -54,7 +54,7 @@ proc initAllBinarySpriteRotationAnimation*(this: AllBinarySpriteRotationAnimatio
         this.angleInfo.adjustAngle(this.sprite.getFrame())
 
 proc newAllBinarySpriteRotationAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): AllBinarySpriteRotationAnimation =
-    result = AllBinarySpriteRotationAnimation()
+    result = jnewNamed(AllBinarySpriteRotationAnimation(), "org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimation")
     initAllBinarySpriteRotationAnimation(result, sprite, image, animationBehavior)
 
 method nextRotation*(this: AllBinarySpriteRotationAnimation) =

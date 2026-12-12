@@ -95,7 +95,7 @@ proc initPageValidationView*(this: PageValidationView, transformInfoInterface: T
             this.logUtilOfPageValidationView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "PageViewValidation()")
 
 proc newPageValidationView*(transformInfoInterface: TransformInfoInterface): PageValidationView =
-    result = PageValidationView()
+    result = jnewNamed(PageValidationView(), "views.business.context.modules.storefront.customizer.generic.page.PageValidationView")
     initPageValidationView(result, transformInfoInterface)
 
 method isValid*(this: PageValidationView): bool {.base, discardable.} =
@@ -200,7 +200,7 @@ method toValidationInfoNode*(this: PageValidationView, document: Document): Node
         return nil
 
 method getTransformInfoInterface*(this: PageValidationView): TransformInfoInterface {.discardable.} =
-        return procCall PageView(this).getTransformInfoInterface()
+        return procCall(PageView(this).getTransformInfoInterface())
 
 when declared(newPageValidationViewHook1):
     newPageValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): PageView = newPageValidationView(transformInfoInterface)

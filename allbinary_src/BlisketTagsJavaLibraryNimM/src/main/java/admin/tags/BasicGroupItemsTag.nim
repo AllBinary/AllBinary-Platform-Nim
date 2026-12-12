@@ -47,7 +47,7 @@ proc initBasicGroupItemsTag*(this: BasicGroupItemsTag) =
         this.setTagRequestHelperFactory(newBasicGroupItemsRequestHelperFactory())
 
 proc newBasicGroupItemsTag*(): BasicGroupItemsTag =
-    result = BasicGroupItemsTag()
+    result = jnewNamed(BasicGroupItemsTag(), "admin.tags.BasicGroupItemsTag")
     initBasicGroupItemsTag(result)
 
 when declared(newBasicGroupItemsTagHook0):

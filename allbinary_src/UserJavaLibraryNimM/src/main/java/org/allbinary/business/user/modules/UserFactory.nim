@@ -40,7 +40,7 @@ proc initUserFactory*(this: UserFactory) =
         discard
 
 proc newUserFactory*(): UserFactory =
-    result = UserFactory()
+    result = jnewNamed(UserFactory(), "org.allbinary.business.user.modules.UserFactory")
     initUserFactory(result)
 
 method getInstance*(this: UserFactory, hashMap: HashMap): UserInterface {.discardable.} =

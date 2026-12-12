@@ -39,7 +39,7 @@ proc initOrderTag*(this: OrderTag) =
         discard
 
 proc newOrderTag*(): OrderTag =
-    result = OrderTag()
+    result = jnewNamed(OrderTag(), "tags.generic.order.OrderTag")
     initOrderTag(result)
 
 method doStartTag*(this: OrderTag): int32 {.discardable.} =
@@ -51,7 +51,7 @@ method doStartTag*(this: OrderTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let e = jToException(jcaught)

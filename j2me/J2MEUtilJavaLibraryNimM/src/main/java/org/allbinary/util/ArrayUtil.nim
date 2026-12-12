@@ -62,7 +62,7 @@ proc initArrayUtil*(this: ArrayUtil) =
     this.initFieldsArrayUtil()
 
 proc newArrayUtil*(): ArrayUtil =
-    result = ArrayUtil()
+    result = jnewNamed(ArrayUtil(), "org.allbinary.util.ArrayUtil")
     initArrayUtil(result)
 
 proc getInstance*(t: typedesc[ArrayUtil]): ArrayUtil {.discardable.} =

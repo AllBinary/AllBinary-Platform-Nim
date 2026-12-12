@@ -62,7 +62,7 @@ proc initRollLeftOrientationInputToGameKeyEventAction*(this: RollLeftOrientation
         initGameKeyCompleteMotionGestureInputEvent(this, "Roll Left Action", OrientationMotionGestureFactory.getInstance().ROLL_LEFT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newRollLeftOrientationInputToGameKeyEventAction*(): RollLeftOrientationInputToGameKeyEventAction =
-    result = RollLeftOrientationInputToGameKeyEventAction()
+    result = jnewNamed(RollLeftOrientationInputToGameKeyEventAction(), "org.allbinary.input.motion.gyro.action.RollLeftOrientationInputToGameKeyEventAction")
     initRollLeftOrientationInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

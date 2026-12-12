@@ -107,33 +107,33 @@ proc initQuoteRequest*(this: QuoteRequest, userName: string, request: HttpServle
         var quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
         this.id = newQuoteRequestIdGenerator().getNext()
         this.setUserName(userName)
-        this.setProjectInfo(jstr(request.getParameter(quoteRequestData.PROJECT_INFO)))
-        this.setUserComments(jstr(request.getParameter(quoteRequestData.CUSTOMER_COMMENTS)))
-        this.setBudget(jstr(request.getParameter(quoteRequestData.BUDGET)))
-        this.setTimeFrame(jstr(request.getParameter(quoteRequestData.TIMEFRAME)))
-        this.setComments(jstr(request.getParameter(quoteRequestData.COMMENTS)))
+        this.setProjectInfo(jCastString(request.getParameter(quoteRequestData.PROJECT_INFO)))
+        this.setUserComments(jCastString(request.getParameter(quoteRequestData.CUSTOMER_COMMENTS)))
+        this.setBudget(jCastString(request.getParameter(quoteRequestData.BUDGET)))
+        this.setTimeFrame(jCastString(request.getParameter(quoteRequestData.TIMEFRAME)))
+        this.setComments(jCastString(request.getParameter(quoteRequestData.COMMENTS)))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
             this.logUtil.putF(jstr("Created with: ") & jstr(this.toHashMap()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newQuoteRequest*(userName: string, request: HttpServletRequest): QuoteRequest =
-    result = QuoteRequest()
+    result = jnewNamed(QuoteRequest(), "org.allbinary.business.user.quoterequest.QuoteRequest")
     initQuoteRequest(result, userName, request)
 
 proc initQuoteRequest*(this: QuoteRequest, hashMap: HashMap) =
         this.initFieldsQuoteRequest()
         var quoteRequestData: QuoteRequestData = QuoteRequestData.getInstance()
-        this.id = jstr(hashMap.get(quoteRequestData.ID))
-        this.setUserName(jstr(hashMap.get(UserData.USERNAME)))
-        this.setProjectInfo(jstr(hashMap.get(quoteRequestData.PROJECT_INFO)))
-        this.setUserComments(jstr(hashMap.get(quoteRequestData.CUSTOMER_COMMENTS)))
-        this.setBudget(jstr(hashMap.get(quoteRequestData.BUDGET)))
-        this.setTimeFrame(jstr(hashMap.get(quoteRequestData.TIMEFRAME)))
-        this.setComments(jstr(hashMap.get(quoteRequestData.COMMENTS)))
+        this.id = jCastString(hashMap.get(quoteRequestData.ID))
+        this.setUserName(jCastString(hashMap.get(UserData.USERNAME)))
+        this.setProjectInfo(jCastString(hashMap.get(quoteRequestData.PROJECT_INFO)))
+        this.setUserComments(jCastString(hashMap.get(quoteRequestData.CUSTOMER_COMMENTS)))
+        this.setBudget(jCastString(hashMap.get(quoteRequestData.BUDGET)))
+        this.setTimeFrame(jCastString(hashMap.get(quoteRequestData.TIMEFRAME)))
+        this.setComments(jCastString(hashMap.get(quoteRequestData.COMMENTS)))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPER):
             this.logUtil.putF(jstr("Created with: ") & jstr(this.toHashMap()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newQuoteRequest*(hashMap: HashMap): QuoteRequest =
-    result = QuoteRequest()
+    result = jnewNamed(QuoteRequest(), "org.allbinary.business.user.quoterequest.QuoteRequest")
     initQuoteRequest(result, hashMap)
 
 method isValid*(this: QuoteRequest): bool {.base, discardable.} =

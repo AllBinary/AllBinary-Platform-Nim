@@ -121,6 +121,6 @@ proc initAbSqlData*(this: AbSqlData) =
         discard
 
 proc newAbSqlData*(): AbSqlData =
-    result = AbSqlData()
+    result = jnewNamed(AbSqlData(), "org.allbinary.logic.communication.sql.AbSqlData")
     initAbSqlData(result)
 

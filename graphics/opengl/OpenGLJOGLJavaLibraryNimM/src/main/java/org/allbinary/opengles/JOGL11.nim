@@ -100,7 +100,7 @@ proc initJOGL11*(this: JOGL11, gl: GL) =
         initJOGL11(this, gl, GL2(JObject(gl)))
 
 proc newJOGL11*(gl: GL): JOGL11 =
-    result = JOGL11()
+    result = jnewNamed(JOGL11(), "org.allbinary.opengles.JOGL11")
     initJOGL11(result, gl)
 
 proc initJOGL11*(this: JOGL11, gl: GL, gl2: GL2) =
@@ -109,7 +109,7 @@ proc initJOGL11*(this: JOGL11, gl: GL, gl2: GL2) =
         this.gl11 = this.getJOGLGL()
 
 proc newJOGL11*(gl: GL, gl2: GL2): JOGL11 =
-    result = JOGL11()
+    result = jnewNamed(JOGL11(), "org.allbinary.opengles.JOGL11")
     initJOGL11(result, gl, gl2)
 
 method glBindBuffer*(this: JOGL11, target: int32, buffer: int32) {.base.} =

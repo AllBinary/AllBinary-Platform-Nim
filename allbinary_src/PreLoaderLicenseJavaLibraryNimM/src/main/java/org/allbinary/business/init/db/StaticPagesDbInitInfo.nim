@@ -49,14 +49,14 @@ proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo) =
         initDbInitInfo(this, StaticPagesDbInitInfo.INITFILE, true)
 
 proc newStaticPagesDbInitInfo*(): StaticPagesDbInitInfo =
-    result = StaticPagesDbInitInfo()
+    result = jnewNamed(StaticPagesDbInitInfo(), "org.allbinary.business.init.db.StaticPagesDbInitInfo")
     initStaticPagesDbInitInfo(result)
 
 proc initStaticPagesDbInitInfo*(this: StaticPagesDbInitInfo, read: bool) =
         initDbInitInfo(this, StaticPagesDbInitInfo.INITFILE, read)
 
 proc newStaticPagesDbInitInfo*(read: bool): StaticPagesDbInitInfo =
-    result = StaticPagesDbInitInfo()
+    result = jnewNamed(StaticPagesDbInitInfo(), "org.allbinary.business.init.db.StaticPagesDbInitInfo")
     initStaticPagesDbInitInfo(result, read)
 
 when declared(newStaticPagesDbInitInfoHook0):

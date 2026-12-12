@@ -107,7 +107,7 @@ proc initHighScoreUtil*(this: HighScoreUtil, highScoresFactoryInterface: HighSco
         this.gameInfo = gameInfo
 
 proc newHighScoreUtil*(highScoresFactoryInterface: HighScoresFactoryInterface, highScoresHelper: HighScoresHelperBaseInterface, abeClientInformation: AbeClientInformationInterface, gameInfo: GameInfo, cmdListener: CommandListener, name: string, highScore: HighScore): HighScoreUtil =
-    result = HighScoreUtil()
+    result = jnewNamed(HighScoreUtil(), "org.allbinary.game.score.displayable.HighScoreUtil")
     initHighScoreUtil(result, highScoresFactoryInterface, highScoresHelper, abeClientInformation, gameInfo, cmdListener, name, highScore)
 
 method setHighScoresArray*(this: HighScoreUtil, highScoresArray: JArray[HighScores]) =

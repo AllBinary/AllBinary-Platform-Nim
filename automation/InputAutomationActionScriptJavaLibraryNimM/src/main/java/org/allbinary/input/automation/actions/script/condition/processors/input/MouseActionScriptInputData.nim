@@ -121,6 +121,6 @@ proc initMouseActionScriptInputData*(this: MouseActionScriptInputData) =
         discard
 
 proc newMouseActionScriptInputData*(): MouseActionScriptInputData =
-    result = MouseActionScriptInputData()
+    result = jnewNamed(MouseActionScriptInputData(), "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputData")
     initMouseActionScriptInputData(result)
 

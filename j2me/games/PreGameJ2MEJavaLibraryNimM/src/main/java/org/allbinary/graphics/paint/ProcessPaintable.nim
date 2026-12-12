@@ -32,7 +32,7 @@ proc initProcessPaintable*(this: ProcessPaintable) =
     initPaintable(this)
 
 proc newProcessPaintable*(): ProcessPaintable =
-    result = ProcessPaintable()
+    result = jnewNamed(ProcessPaintable(), "org.allbinary.graphics.paint.ProcessPaintable")
     initProcessPaintable(result)
 
 method process*(this: ProcessPaintable) {.base.} =

@@ -51,7 +51,7 @@ proc initTouchButtonUpResource*(this: TouchButtonUpResource) =
         initTouchButtonResource(this, "/touch_button_up_arrow_64_by_64.png", "/touch_button_up_arrow_hint_64_by_64.png")
 
 proc newTouchButtonUpResource*(): TouchButtonUpResource =
-    result = TouchButtonUpResource()
+    result = jnewNamed(TouchButtonUpResource(), "org.allbinary.input.motion.button.TouchButtonUpResource")
     initTouchButtonUpResource(result)
 
 when defined(jStaticCheck):

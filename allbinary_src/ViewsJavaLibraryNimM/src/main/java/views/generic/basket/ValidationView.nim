@@ -54,7 +54,7 @@ proc initValidationView*(this: ValidationView, transformInfoInterface: Transform
         initBasketView(this, transformInfoInterface)
 
 proc newValidationView*(transformInfoInterface: TransformInfoInterface): ValidationView =
-    result = ValidationView()
+    result = jnewNamed(ValidationView(), "views.generic.basket.ValidationView")
     initValidationView(result, transformInfoInterface)
 
 method isValid*(this: ValidationView): bool {.base, discardable.} =
@@ -70,7 +70,7 @@ method validationInfo*(this: ValidationView): string {.base, discardable.} =
         return MESSAGES.CONTACTADMIN
 
 method getTransformInfoInterface*(this: ValidationView): TransformInfoInterface {.discardable.} =
-        return procCall BasketView(this).getTransformInfoInterface()
+        return procCall(BasketView(this).getTransformInfoInterface())
 
 when declared(newValidationViewHook1):
     newValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): BasketView = newValidationView(transformInfoInterface)

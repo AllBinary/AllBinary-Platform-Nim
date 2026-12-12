@@ -62,12 +62,12 @@ proc initMusicThreadPool*(this: MusicThreadPool, poolName: string, numThreads: i
         initThreadPool(this, poolName, numThreads, priority)
 
 proc newMusicThreadPool*(poolName: string, numThreads: int32, priority: int32): MusicThreadPool =
-    result = MusicThreadPool()
+    result = jnewNamed(MusicThreadPool(), "org.allbinary.thread.MusicThreadPool")
     initMusicThreadPool(result, poolName, numThreads, priority)
 
 method runTask*(this: MusicThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(StringUtil.getInstance().toString(task)).appendlong(jCurrentTimeMillis()).toString(), this, this.threadPoolStrings.ADD_TASK)
-        jSuperStatement(procCall ThreadPool(this).runTask(task))
+        jSuperStatement(procCall(ThreadPool(this).runTask(task)))
 
 method startTask*(this: MusicThreadPool, task: Runnable) =
         this.logUtil.putF(newStringMaker().append(this.threadPoolStrings.START_TASK).append(StringUtil.getInstance().toString(task)).appendlong(jCurrentTimeMillis()).toString(), this, this.commonStrings.RUN)

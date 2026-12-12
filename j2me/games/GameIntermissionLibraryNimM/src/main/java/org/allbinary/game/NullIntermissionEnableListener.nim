@@ -53,7 +53,7 @@ proc initNullIntermissionEnableListener*(this: NullIntermissionEnableListener) =
         discard
 
 proc newNullIntermissionEnableListener*(): NullIntermissionEnableListener =
-    result = NullIntermissionEnableListener()
+    result = jnewNamed(NullIntermissionEnableListener(), "org.allbinary.game.NullIntermissionEnableListener")
     initNullIntermissionEnableListener(result)
 
 method notifyIntermission*(this: NullIntermissionEnableListener, enable: bool) =

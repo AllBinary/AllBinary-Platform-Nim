@@ -47,7 +47,7 @@ proc initLastKeyAIVisitorFactory*(this: LastKeyAIVisitorFactory) =
     discard
 
 proc newLastKeyAIVisitorFactory*(): LastKeyAIVisitorFactory =
-    result = LastKeyAIVisitorFactory()
+    result = jnewNamed(LastKeyAIVisitorFactory(), "org.allbinary.game.ag.ai.LastKeyAIVisitorFactory")
     initLastKeyAIVisitorFactory(result)
 
 proc getInstance*(t: typedesc[LastKeyAIVisitorFactory]): LastKeyAIVisitor {.discardable.} =

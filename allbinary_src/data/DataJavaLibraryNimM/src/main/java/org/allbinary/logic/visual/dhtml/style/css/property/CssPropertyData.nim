@@ -58,7 +58,7 @@ proc initCssPropertyData*(this: CssPropertyData) =
         discard
 
 proc newCssPropertyData*(): CssPropertyData =
-    result = CssPropertyData()
+    result = jnewNamed(CssPropertyData(), "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData")
     initCssPropertyData(result)
 
 when defined(jStaticCheck):

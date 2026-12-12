@@ -103,7 +103,7 @@ proc initBasicPlayer*(this: BasicPlayer) =
         this.setState(Player.UNREALIZED)
 
 proc newBasicPlayer*(): BasicPlayer =
-    result = BasicPlayer()
+    result = jnewNamed(BasicPlayer(), "org.allbinary.media.audio.BasicPlayer")
     initBasicPlayer(result)
 
 method getContentType*(this: BasicPlayer): string {.discardable.} =

@@ -58,7 +58,7 @@ proc initDecalAnimationInterfaceFactory*(this: DecalAnimationInterfaceFactory) =
     discard
 
 proc newDecalAnimationInterfaceFactory*(): DecalAnimationInterfaceFactory =
-    result = DecalAnimationInterfaceFactory()
+    result = jnewNamed(DecalAnimationInterfaceFactory(), "org.allbinary.game.layer.unit.DecalAnimationInterfaceFactory")
     initDecalAnimationInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[DecalAnimationInterfaceFactory]): DecalAnimationInterfaceFactory {.discardable.} =

@@ -46,7 +46,7 @@ proc initStoreFrontFactory*(this: StoreFrontFactory) =
         discard
 
 proc newStoreFrontFactory*(): StoreFrontFactory =
-    result = StoreFrontFactory()
+    result = jnewNamed(StoreFrontFactory(), "org.allbinary.business.context.modules.storefront.StoreFrontFactory")
     initStoreFrontFactory(result)
 
 proc getInstance*(t: typedesc[StoreFrontFactory], storeName: string): StoreFront {.discardable.} =

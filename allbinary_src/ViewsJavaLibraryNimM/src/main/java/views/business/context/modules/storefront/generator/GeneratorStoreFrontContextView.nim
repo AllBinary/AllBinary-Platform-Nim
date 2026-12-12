@@ -57,7 +57,7 @@ proc initGeneratorStoreFrontContextView*(this: GeneratorStoreFrontContextView, t
             this.logUtilOfGeneratorStoreFrontContextView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newGeneratorStoreFrontContextView*(transformInfoInterface: TransformInfoInterface): GeneratorStoreFrontContextView =
-    result = GeneratorStoreFrontContextView()
+    result = jnewNamed(GeneratorStoreFrontContextView(), "views.business.context.modules.storefront.generator.GeneratorStoreFrontContextView")
     initGeneratorStoreFrontContextView(result, transformInfoInterface)
 
 method view*(this: GeneratorStoreFrontContextView, group: string): string {.base, discardable.} =

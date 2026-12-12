@@ -78,7 +78,7 @@ proc initWindowsHardware*(this: WindowsHardware) =
         discard
 
 proc newWindowsHardware*(): WindowsHardware =
-    result = WindowsHardware()
+    result = jnewNamed(WindowsHardware(), "org.allbinary.logic.system.hardware.windows.WindowsHardware")
     initWindowsHardware(result)
 
 method getMultimedia*(this: WindowsHardware, index: int32): MediaInterface {.base, discardable.} =

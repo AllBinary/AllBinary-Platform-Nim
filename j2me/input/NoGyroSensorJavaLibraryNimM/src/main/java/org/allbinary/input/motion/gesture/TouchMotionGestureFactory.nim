@@ -107,7 +107,7 @@ proc initTouchMotionGestureFactory*(this: TouchMotionGestureFactory) =
         this.LAST_MOTION = newMotionGestureInput(MAX -% 19, "Last Motion")
 
 proc newTouchMotionGestureFactory*(): TouchMotionGestureFactory =
-    result = TouchMotionGestureFactory()
+    result = jnewNamed(TouchMotionGestureFactory(), "org.allbinary.input.motion.gesture.TouchMotionGestureFactory")
     initTouchMotionGestureFactory(result)
 
 when defined(jStaticCheck):

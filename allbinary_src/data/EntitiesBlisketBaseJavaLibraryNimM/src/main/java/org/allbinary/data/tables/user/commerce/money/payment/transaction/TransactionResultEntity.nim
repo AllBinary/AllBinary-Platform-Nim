@@ -86,15 +86,15 @@ proc initTransactionResultEntity*(this: TransactionResultEntity) =
         this.setTableName(this.tableNameOfTransactionResultEntity)
 
 proc newTransactionResultEntity*(): TransactionResultEntity =
-    result = TransactionResultEntity()
+    result = jnewNamed(TransactionResultEntity(), "org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntity")
     initTransactionResultEntity(result)
 
 method remove*(this: TransactionResultEntity, userName: string, orderNumber: string) {.base.} =
         try:
             var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap.put(OrderData.ID, jstr(orderNumber))
+            whereHashMap.put(OrderData.ID, jCastString(orderNumber))
             whereHashMap.put(UserData.USERNAME, userName)
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(whereHashMap)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfTransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "remove")
         except CatchableError as jcaught:
@@ -112,7 +112,7 @@ method add*(this: TransactionResultEntity, userName: string, orderNumber: string
             var time: string = calendar.getTimeInMillis().toString()
             values.add(time)
             values.add(time)
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfTransactionResultEntity.putF(this.commonStrings.SUCCESS, this, "add")
         except CatchableError as jcaught:
@@ -125,7 +125,7 @@ method getTransactionResultInterface*(this: TransactionResultEntity, orderNumber
             var resultHashMap: HashMap = StdUtil.getInstance().createHashMap()
             var updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             updateKeyAndValue.put(OrderData.ID, orderNumber)
-            resultHashMap = procCall AbSqlBean(this).getRow(updateKeyAndValue)
+            resultHashMap = procCall(AbSqlBean(this).getRow(updateKeyAndValue))
             if (not jIsNil(resultHashMap)):
                 var transactionResult: TransactionResult = newTransactionResult(resultHashMap)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -155,10 +155,10 @@ method createTableStatement*(this: TransactionResultEntity): string {.base, disc
         return stringBuffer.toString()
 
 method createTable*(this: TransactionResultEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: TransactionResultEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newTransactionResultEntityHook0):
     newTransactionResultEntityHook0 = proc (): AbSqlBean = newTransactionResultEntity()

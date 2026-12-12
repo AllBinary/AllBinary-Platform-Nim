@@ -71,7 +71,7 @@ proc initRealTimeStoreFrontStatisticsView*(this: RealTimeStoreFrontStatisticsVie
         this.userRole = userRole
 
 proc newRealTimeStoreFrontStatisticsView*(storeFrontStatisticsInterface: StoreFrontStatisticsInterface, userRole: UserRole): RealTimeStoreFrontStatisticsView =
-    result = RealTimeStoreFrontStatisticsView()
+    result = jnewNamed(RealTimeStoreFrontStatisticsView(), "org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatisticsView")
     initRealTimeStoreFrontStatisticsView(result, storeFrontStatisticsInterface, userRole)
 
 method toXmlNode*(this: RealTimeStoreFrontStatisticsView, document: Document): Node {.discardable.} =

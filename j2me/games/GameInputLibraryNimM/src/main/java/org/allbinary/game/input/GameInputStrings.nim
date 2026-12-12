@@ -81,7 +81,7 @@ proc initGameInputStrings*(this: GameInputStrings) =
     this.initFieldsGameInputStrings()
 
 proc newGameInputStrings*(): GameInputStrings =
-    result = GameInputStrings()
+    result = jnewNamed(GameInputStrings(), "org.allbinary.game.input.GameInputStrings")
     initGameInputStrings(result)
 
 proc getInstance*(t: typedesc[GameInputStrings]): GameInputStrings {.discardable.} =

@@ -54,7 +54,7 @@ proc initThirdPartyStoreFactory*(this: ThirdPartyStoreFactory) =
         discard
 
 proc newThirdPartyStoreFactory*(): ThirdPartyStoreFactory =
-    result = ThirdPartyStoreFactory()
+    result = jnewNamed(ThirdPartyStoreFactory(), "org.allbinary.thirdparty.store.ThirdPartyStoreFactory")
     initThirdPartyStoreFactory(result)
 
 when defined(jStaticCheck):

@@ -95,7 +95,7 @@ proc initMultipleScrollSelectionHorizontalForm*(this: MultipleScrollSelectionHor
             this.rectPaintable = newMultipleScrollSelectionFormRectPaintable(this)
 
 proc newMultipleScrollSelectionHorizontalForm*(title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, border: int32, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): MultipleScrollSelectionHorizontalForm =
-    result = MultipleScrollSelectionHorizontalForm()
+    result = jnewNamed(MultipleScrollSelectionHorizontalForm(), "org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm")
     initMultipleScrollSelectionHorizontalForm(result, title, items, formPaintableFactory, border, backgroundBasicColor, foregroundBasicColor)
 
 method fillRect*(this: MultipleScrollSelectionHorizontalForm, graphics: Graphics) {.base.} =
@@ -103,7 +103,7 @@ method fillRect*(this: MultipleScrollSelectionHorizontalForm, graphics: Graphics
         graphics.fillRect(this.x, this.y, this.rectangle.getWidth(), this.rectangle.getHeight())
 
 method init*(this: MultipleScrollSelectionHorizontalForm, rectangle: Rectangle, formType: FormType) =
-        jSuperStatement(procCall ScrollSelectionForm(this).init(rectangle, formType))
+        jSuperStatement(procCall(ScrollSelectionForm(this).init(rectangle, formType)))
         let formTypeFactory: FormTypeFactory = FormTypeFactory.getInstance()
         if (jSame(formType, formTypeFactory.HORIZONTAL_FORM)):
             this.multipleScrollSelectionHorizontalFormTypeItemIndexPaintable = newMultipleScrollSelectionFormHorizontalPaintable(this)

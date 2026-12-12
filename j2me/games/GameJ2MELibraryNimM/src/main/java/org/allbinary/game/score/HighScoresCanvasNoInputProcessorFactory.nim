@@ -36,7 +36,7 @@ proc initHighScoresCanvasNoInputProcessorFactory*(this: HighScoresCanvasNoInputP
     discard
 
 proc newHighScoresCanvasNoInputProcessorFactory*(): HighScoresCanvasNoInputProcessorFactory =
-    result = HighScoresCanvasNoInputProcessorFactory()
+    result = jnewNamed(HighScoresCanvasNoInputProcessorFactory(), "org.allbinary.game.score.HighScoresCanvasNoInputProcessorFactory")
     initHighScoresCanvasNoInputProcessorFactory(result)
 
 method getInstance*(this: HighScoresCanvasNoInputProcessorFactory, highScoresCanvas: HighScoresCanvas): HighScoresCanvasInputProcessor {.discardable.} =

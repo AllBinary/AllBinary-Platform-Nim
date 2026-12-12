@@ -57,7 +57,7 @@ proc initCustomLoaderHelper*(this: CustomLoaderHelper, hashMap: HashMap, pageCon
         discard
 
 proc newCustomLoaderHelper*(hashMap: HashMap, pageContext: PageContext): CustomLoaderHelper =
-    result = CustomLoaderHelper()
+    result = jnewNamed(CustomLoaderHelper(), "admin.taghelpers.CustomLoaderHelper")
     initCustomLoaderHelper(result, hashMap, pageContext)
 
 proc initCustomLoaderHelper*(this: CustomLoaderHelper) =
@@ -65,7 +65,7 @@ proc initCustomLoaderHelper*(this: CustomLoaderHelper) =
         discard
 
 proc newCustomLoaderHelper*(): CustomLoaderHelper =
-    result = CustomLoaderHelper()
+    result = jnewNamed(CustomLoaderHelper(), "admin.taghelpers.CustomLoaderHelper")
     initCustomLoaderHelper(result)
 
 method getWebappPath*(this: CustomLoaderHelper): string {.base, discardable.} =

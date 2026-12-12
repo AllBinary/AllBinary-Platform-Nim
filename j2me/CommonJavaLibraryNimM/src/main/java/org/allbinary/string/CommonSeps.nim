@@ -105,7 +105,7 @@ proc initCommonSeps*(this: CommonSeps) =
     this.initFieldsCommonSeps()
 
 proc newCommonSeps*(): CommonSeps =
-    result = CommonSeps()
+    result = jnewNamed(CommonSeps(), "org.allbinary.string.CommonSeps")
     initCommonSeps(result)
 
 proc getInstance*(t: typedesc[CommonSeps]): CommonSeps {.discardable.} =

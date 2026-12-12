@@ -50,7 +50,7 @@ proc initNullInitUpdatePaintable*(this: NullInitUpdatePaintable) =
         discard
 
 proc newNullInitUpdatePaintable*(): NullInitUpdatePaintable =
-    result = NullInitUpdatePaintable()
+    result = jnewNamed(NullInitUpdatePaintable(), "org.allbinary.graphics.paint.NullInitUpdatePaintable")
     initNullInitUpdatePaintable(result)
 
 proc getInstance*(t: typedesc[NullInitUpdatePaintable]): InitUpdatePaintable {.discardable.} =

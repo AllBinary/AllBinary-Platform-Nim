@@ -65,7 +65,7 @@ proc initAllBinaryScreenRelationalImageAnimationInterfaceFactory*(this: AllBinar
         this.lastImage = ImageScaleUtil.getInstance().createImage(GameFeatureImageCacheFactory.getInstance(), this.getImage(), scale, scale, false)
 
 proc newAllBinaryScreenRelationalImageAnimationInterfaceFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryScreenRelationalImageAnimationInterfaceFactory =
-    result = AllBinaryScreenRelationalImageAnimationInterfaceFactory()
+    result = jnewNamed(AllBinaryScreenRelationalImageAnimationInterfaceFactory(), "org.allbinary.animation.image.AllBinaryScreenRelationalImageAnimationInterfaceFactory")
     initAllBinaryScreenRelationalImageAnimationInterfaceFactory(result, image, animationBehaviorFactory)
 
 method getInstance*(this: AllBinaryScreenRelationalImageAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.} =

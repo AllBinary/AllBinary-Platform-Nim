@@ -49,6 +49,6 @@ proc initMESSAGES*(this: MESSAGES) =
         discard
 
 proc newMESSAGES*(): MESSAGES =
-    result = MESSAGES()
+    result = jnewNamed(MESSAGES(), "org.allbinary.globals.MESSAGES")
     initMESSAGES(result)
 

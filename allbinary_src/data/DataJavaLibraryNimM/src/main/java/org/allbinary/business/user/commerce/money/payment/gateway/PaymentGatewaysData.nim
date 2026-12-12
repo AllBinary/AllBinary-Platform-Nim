@@ -49,6 +49,6 @@ proc initPaymentGatewaysData*(this: PaymentGatewaysData) =
         discard
 
 proc newPaymentGatewaysData*(): PaymentGatewaysData =
-    result = PaymentGatewaysData()
+    result = jnewNamed(PaymentGatewaysData(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData")
     initPaymentGatewaysData(result)
 

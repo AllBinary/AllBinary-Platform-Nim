@@ -33,14 +33,14 @@ proc initARectangleFilledAnimation*(this: ARectangleFilledAnimation) =
         this.initFieldsARectangleFilledAnimation()
 
 proc newARectangleFilledAnimation*(): ARectangleFilledAnimation =
-    result = ARectangleFilledAnimation()
+    result = jnewNamed(ARectangleFilledAnimation(), "org.allbinary.animation.vector.ARectangleFilledAnimation")
     initARectangleFilledAnimation(result)
 
 method nextFrame*(this: ARectangleFilledAnimation) =
         discard
 
 method paintXY*(this: ARectangleFilledAnimation, graphics: Graphics, unusedX: int32, unusedY: int32) =
-        jSuperStatement(procCall RectangleFilledAnimation(this).paintXY(graphics, this.x, this.y))
+        jSuperStatement(procCall(RectangleFilledAnimation(this).paintXY(graphics, this.x, this.y)))
 
 when declared(newARectangleFilledAnimationHook0):
     newARectangleFilledAnimationHook0 = proc (): RectangleFilledAnimation = newARectangleFilledAnimation()

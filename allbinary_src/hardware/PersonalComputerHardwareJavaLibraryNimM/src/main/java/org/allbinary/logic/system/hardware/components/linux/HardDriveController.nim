@@ -44,7 +44,7 @@ proc initHardDriveController*(this: HardDriveController, data: string) =
         this.data = data
 
 proc newHardDriveController*(data: string): HardDriveController =
-    result = HardDriveController()
+    result = jnewNamed(HardDriveController(), "org.allbinary.logic.system.hardware.components.linux.HardDriveController")
     initHardDriveController(result, data)
 
 method compareTo*(this: HardDriveController, componentInterface: HardwareComponentInterface): bool {.discardable.} =

@@ -79,12 +79,12 @@ proc initStaticPagesEntity*(this: StaticPagesEntity) =
         this.setTableName(this.TABLENAME)
 
 proc newStaticPagesEntity*(): StaticPagesEntity =
-    result = StaticPagesEntity()
+    result = jnewNamed(StaticPagesEntity(), "org.allbinary.data.tables.staticpages.StaticPagesEntity")
     initStaticPagesEntity(result)
 
 method insert*(this: StaticPagesEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStaticPagesEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -96,18 +96,18 @@ method getFile*(this: StaticPagesEntity, store: string, keywords: string): strin
         var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
         whereHashMap.put(StoreFrontData.getInstance().NAME, store)
         whereHashMap.put(this.basicItemData.KEYWORDS, keywords)
-        var file: string = procCall AbSqlBean(this).getField(whereHashMap, SearchData.PAGE)
+        var file: string = procCall(AbSqlBean(this).getField(whereHashMap, SearchData.PAGE))
         return file
 
 method delete*(this: StaticPagesEntity, keywords: string) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.KEYWORDS, keywords))
+        jSuperStatement(procCall(AbSqlBean(this).deleteWhere(this.basicItemData.KEYWORDS, keywords)))
 
 method dropTable*(this: StaticPagesEntity): string {.discardable.} =
-        var returnStr: string = procCall AbSqlBean(this).dropTable()
+        var returnStr: string = procCall(AbSqlBean(this).dropTable())
         return returnStr
 
 method update*(this: StaticPagesEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.KEYWORDS, jstr(updatedValues.get(this.basicItemData.KEYWORDS)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(this.basicItemData.KEYWORDS, jCastString(updatedValues.get(this.basicItemData.KEYWORDS)), updatedValues)))
 
 method createTableStatement*(this: StaticPagesEntity): string {.base, discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
@@ -115,7 +115,7 @@ method createTableStatement*(this: StaticPagesEntity): string {.base, discardabl
         return stringBuffer.toString()
 
 method createTable*(this: StaticPagesEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 when declared(newStaticPagesEntityHook0):
     newStaticPagesEntityHook0 = proc (): AbSqlBean = newStaticPagesEntity()

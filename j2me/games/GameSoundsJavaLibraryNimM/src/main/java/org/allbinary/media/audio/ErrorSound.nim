@@ -53,7 +53,7 @@ proc initErrorSound*(this: ErrorSound) =
         initCompositeSound(this, "resource:/wav/error.wav")
 
 proc newErrorSound*(): ErrorSound =
-    result = ErrorSound()
+    result = jnewNamed(ErrorSound(), "org.allbinary.media.audio.ErrorSound")
     initErrorSound(result)
 
 proc getInstance*(t: typedesc[ErrorSound]): Sound {.discardable.} =

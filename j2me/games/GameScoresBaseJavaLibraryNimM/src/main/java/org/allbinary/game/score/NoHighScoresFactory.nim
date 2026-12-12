@@ -75,7 +75,7 @@ proc initNoHighScoresFactory*(this: NoHighScoresFactory) =
         discard
 
 proc newNoHighScoresFactory*(): NoHighScoresFactory =
-    result = NoHighScoresFactory()
+    result = jnewNamed(NoHighScoresFactory(), "org.allbinary.game.score.NoHighScoresFactory")
     initNoHighScoresFactory(result)
 
 method fetchHighScores*(this: NoHighScoresFactory, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener) =

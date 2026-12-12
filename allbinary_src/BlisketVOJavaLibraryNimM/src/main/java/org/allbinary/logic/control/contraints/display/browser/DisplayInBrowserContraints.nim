@@ -55,7 +55,7 @@ proc initDisplayInBrowserContraints*(this: DisplayInBrowserContraints, node: Nod
         discard
 
 proc newDisplayInBrowserContraints*(node: Node): DisplayInBrowserContraints =
-    result = DisplayInBrowserContraints()
+    result = jnewNamed(DisplayInBrowserContraints(), "org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraints")
     initDisplayInBrowserContraints(result, node)
 
 method isMountable*(this: DisplayInBrowserContraints): bool {.discardable.} =

@@ -67,7 +67,7 @@ proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, node:
         this.emailServerConfigurationInterface = EmailServerConfigurationInterface(JObject(newEmailServerConfiguration(accountName, password, server)))
 
 proc newEmailServerConfigurationView*(node: Node): EmailServerConfigurationView =
-    result = EmailServerConfigurationView()
+    result = jnewNamed(EmailServerConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationView")
     initEmailServerConfigurationView(result, node)
 
 proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, emailServerConfigurationInterface: EmailServerConfigurationInterface) =
@@ -75,7 +75,7 @@ proc initEmailServerConfigurationView*(this: EmailServerConfigurationView, email
         this.emailServerConfigurationInterface = emailServerConfigurationInterface
 
 proc newEmailServerConfigurationView*(emailServerConfigurationInterface: EmailServerConfigurationInterface): EmailServerConfigurationView =
-    result = EmailServerConfigurationView()
+    result = jnewNamed(EmailServerConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationView")
     initEmailServerConfigurationView(result, emailServerConfigurationInterface)
 
 method getEmailConfigurationInterface*(this: EmailServerConfigurationView): EmailServerConfigurationInterface {.base, discardable.} =

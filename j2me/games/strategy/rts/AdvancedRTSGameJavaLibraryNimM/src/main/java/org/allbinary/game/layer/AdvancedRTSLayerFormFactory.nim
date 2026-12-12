@@ -65,7 +65,7 @@ proc initAdvancedRTSLayerFormFactory*(this: AdvancedRTSLayerFormFactory, label: 
         this.scrollSelectionForm = scrollSelectionForm
 
 proc newAdvancedRTSLayerFormFactory*(label: string, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface): AdvancedRTSLayerFormFactory =
-    result = AdvancedRTSLayerFormFactory()
+    result = jnewNamed(AdvancedRTSLayerFormFactory(), "org.allbinary.game.layer.AdvancedRTSLayerFormFactory")
     initAdvancedRTSLayerFormFactory(result, label, itemArrayFactoryInterface)
 
 method getInstance*(this: AdvancedRTSLayerFormFactory, rtsLayer: RTSLayer): ScrollSelectionForm {.discardable.} =

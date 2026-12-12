@@ -50,7 +50,7 @@ proc initInGameFeatures*(this: InGameFeatures) =
     initInit(this)
 
 proc newInGameFeatures*(): InGameFeatures =
-    result = InGameFeatures()
+    result = jnewNamed(InGameFeatures(), "org.allbinary.game.configuration.InGameFeatures")
     initInGameFeatures(result)
 
 method init*(this: InGameFeatures) =

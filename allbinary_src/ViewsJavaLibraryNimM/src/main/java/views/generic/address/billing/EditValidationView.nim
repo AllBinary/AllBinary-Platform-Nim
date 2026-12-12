@@ -66,7 +66,7 @@ proc initEditValidationView*(this: EditValidationView, transformInfoInterface: T
         this.value = this.getPageContext().getRequest().getParameter(StreetAddressData.ID)
 
 proc newEditValidationView*(transformInfoInterface: TransformInfoInterface): EditValidationView =
-    result = EditValidationView()
+    result = jnewNamed(EditValidationView(), "views.generic.address.billing.EditValidationView")
     initEditValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditValidationView): bool {.base, discardable.} =
@@ -88,7 +88,7 @@ method toValidationInfoNode*(this: EditValidationView, document: Document): Node
         return nil
 
 method getTransformInfoInterface*(this: EditValidationView): TransformInfoInterface {.discardable.} =
-        return procCall BillingAddressView(this).getTransformInfoInterface()
+        return procCall(BillingAddressView(this).getTransformInfoInterface())
 
 when declared(newEditValidationViewHook1):
     newEditValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): BillingAddressView = newEditValidationView(transformInfoInterface)

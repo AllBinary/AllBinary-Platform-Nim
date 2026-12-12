@@ -43,7 +43,7 @@ proc initBasicTable*(this: BasicTable) =
     this.initFieldsBasicTable()
 
 proc newBasicTable*(): BasicTable =
-    result = BasicTable()
+    result = jnewNamed(BasicTable(), "admin.taghelpers.BasicTable")
     initBasicTable(result)
 
 method drop*(this: BasicTable): string {.discardable.} =

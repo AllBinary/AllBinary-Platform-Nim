@@ -52,7 +52,7 @@ proc initGeologicalGeographicMapCellPositionFactory*(this: GeologicalGeographicM
         this.resourcePerMapCellType = resourcePerMapCellType
 
 proc newGeologicalGeographicMapCellPositionFactory*(resourcePerMapCellType: JArray[int32]): GeologicalGeographicMapCellPositionFactory =
-    result = GeologicalGeographicMapCellPositionFactory()
+    result = jnewNamed(GeologicalGeographicMapCellPositionFactory(), "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactory")
     initGeologicalGeographicMapCellPositionFactory(result, resourcePerMapCellType)
 
 method getInstance*(this: GeologicalGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.} =

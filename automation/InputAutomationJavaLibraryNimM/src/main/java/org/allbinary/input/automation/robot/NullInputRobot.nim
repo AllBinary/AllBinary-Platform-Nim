@@ -107,7 +107,7 @@ proc initNullInputRobot*(this: NullInputRobot) =
         this.initFieldsNullInputRobot()
 
 proc newNullInputRobot*(): NullInputRobot =
-    result = NullInputRobot()
+    result = jnewNamed(NullInputRobot(), "org.allbinary.input.automation.robot.NullInputRobot")
     initNullInputRobot(result)
 
 method getName*(this: NullInputRobot): string {.base, discardable.} =
@@ -165,13 +165,13 @@ method waitForIdle*(this: NullInputRobot) {.base.} =
         discard
 
 method mouseMove*(this: NullInputRobot, point: Point) =
-        jSuperStatement(procCall AbstractInputRobot(this).mouseMove(point))
+        jSuperStatement(procCall(AbstractInputRobot(this).mouseMove(point)))
 
 method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle) =
-        jSuperStatement(procCall AbstractInputRobot(this).mouseMoveToTarget(rectangle))
+        jSuperStatement(procCall(AbstractInputRobot(this).mouseMoveToTarget(rectangle)))
 
 method mouseMoveToTarget*(this: NullInputRobot, rectangle: Rectangle, x: int32, y: int32) =
-        jSuperStatement(procCall AbstractInputRobot(this).mouseMoveToTarget(rectangle, x, y))
+        jSuperStatement(procCall(AbstractInputRobot(this).mouseMoveToTarget(rectangle, x, y)))
 
 when declared(newNullInputRobotHook0):
     newNullInputRobotHook0 = proc (): AbstractInputRobot = newNullInputRobot()

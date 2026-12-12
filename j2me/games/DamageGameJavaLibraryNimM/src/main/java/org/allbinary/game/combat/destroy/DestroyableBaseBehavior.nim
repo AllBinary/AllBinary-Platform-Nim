@@ -52,7 +52,7 @@ proc initDestroyableBaseBehavior*(this: DestroyableBaseBehavior) =
     discard
 
 proc newDestroyableBaseBehavior*(): DestroyableBaseBehavior =
-    result = DestroyableBaseBehavior()
+    result = jnewNamed(DestroyableBaseBehavior(), "org.allbinary.game.combat.destroy.DestroyableBaseBehavior")
     initDestroyableBaseBehavior(result)
 
 proc getInstance*(t: typedesc[DestroyableBaseBehavior]): DestroyableBaseBehavior {.discardable.} =

@@ -109,7 +109,7 @@ proc initMotionLaptopDefaultGameInputMapping*(this: MotionLaptopDefaultGameInput
         inputToGameKeyMapping.add(gameKeyFactory.LEVEL_UP, pcKeyFactory.PERIOD)
 
 proc newMotionLaptopDefaultGameInputMapping*(): MotionLaptopDefaultGameInputMapping =
-    result = MotionLaptopDefaultGameInputMapping()
+    result = jnewNamed(MotionLaptopDefaultGameInputMapping(), "org.allbinary.game.input.MotionLaptopDefaultGameInputMapping")
     initMotionLaptopDefaultGameInputMapping(result)
 
 when declared(newMotionLaptopDefaultGameInputMappingHook0):

@@ -125,7 +125,7 @@ proc initAngleFactory*(this: AngleFactory) =
                 this.angleArray[index] = newAngle(jToInt16(index))
 
 proc newAngleFactory*(): AngleFactory =
-    result = AngleFactory()
+    result = jnewNamed(AngleFactory(), "org.allbinary.math.AngleFactory")
     initAngleFactory(result)
 
 method getAt*(this: AngleFactory, index: int32): Angle {.base, discardable.} =

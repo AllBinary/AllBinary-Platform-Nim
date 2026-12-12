@@ -78,7 +78,7 @@ proc initBasicPlatormGeographicMapCellTypeFactory*(this: BasicPlatormGeographicM
         var key: string = ""
         var basicPlatormGeographicMapCellType: BasicPlatormGeographicMapCellType = nil
         while this.enumerationUtil.hasMoreElements(enumeration):
-            key = jstr(this.enumerationUtil.nextElement(enumeration))
+            key = jCastString(this.enumerationUtil.nextElement(enumeration))
             this.logUtil.putF(key, this, commonStrings.INIT)
             idsWithTypeList = BasicArrayList(JObject(tileTypeToTileIdsMap.get(key)))
             basicPlatormGeographicMapCellType = newBasicPlatormGeographicMapCellType(idsWithTypeList)
@@ -95,7 +95,7 @@ proc initBasicPlatormGeographicMapCellTypeFactory*(this: BasicPlatormGeographicM
         discard newGeographicMapCellType(this.maxTileId -% 2, 0)
 
 proc newBasicPlatormGeographicMapCellTypeFactory*(tileTypeToTileIdsMap: ABHashtable, maxTileId: int32): BasicPlatormGeographicMapCellTypeFactory =
-    result = BasicPlatormGeographicMapCellTypeFactory()
+    result = jnewNamed(BasicPlatormGeographicMapCellTypeFactory(), "org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellTypeFactory")
     initBasicPlatormGeographicMapCellTypeFactory(result, tileTypeToTileIdsMap, maxTileId)
 
 method getStartType*(this: BasicPlatormGeographicMapCellTypeFactory): int32 {.discardable.} =

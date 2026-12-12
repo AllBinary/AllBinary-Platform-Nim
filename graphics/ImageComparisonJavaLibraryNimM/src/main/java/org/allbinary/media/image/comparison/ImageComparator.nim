@@ -66,7 +66,7 @@ proc initImageComparator*(this: ImageComparator, imageComparatorConstraintsInter
         this.imageComparatorConstraintsInterface = imageComparatorConstraintsInterface
 
 proc newImageComparator*(imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface): ImageComparator =
-    result = ImageComparator()
+    result = jnewNamed(ImageComparator(), "org.allbinary.media.image.comparison.ImageComparator")
     initImageComparator(result, imageComparatorConstraintsInterface)
 
 method process*(this: ImageComparator, imageComparisonInfo: ImageComparisonResult, point: GPoint) {.base.} =

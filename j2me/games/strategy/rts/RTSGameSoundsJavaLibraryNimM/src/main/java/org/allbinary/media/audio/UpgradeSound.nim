@@ -52,7 +52,7 @@ proc initUpgradeSound*(this: UpgradeSound) =
         initCompositeSound(this, "resource:/wav/upgrade.wav")
 
 proc newUpgradeSound*(): UpgradeSound =
-    result = UpgradeSound()
+    result = jnewNamed(UpgradeSound(), "org.allbinary.media.audio.UpgradeSound")
     initUpgradeSound(result)
 
 proc getInstance*(t: typedesc[UpgradeSound]): Sound {.discardable.} =

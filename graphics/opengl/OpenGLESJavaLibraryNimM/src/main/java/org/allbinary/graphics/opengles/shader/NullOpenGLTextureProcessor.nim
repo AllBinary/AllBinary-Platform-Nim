@@ -47,7 +47,7 @@ proc initNullOpenGLTextureProcessor*(this: NullOpenGLTextureProcessor) =
     discard
 
 proc newNullOpenGLTextureProcessor*(): NullOpenGLTextureProcessor =
-    result = NullOpenGLTextureProcessor()
+    result = jnewNamed(NullOpenGLTextureProcessor(), "org.allbinary.graphics.opengles.shader.NullOpenGLTextureProcessor")
     initNullOpenGLTextureProcessor(result)
 
 proc getInstance*(t: typedesc[NullOpenGLTextureProcessor]): OpenGLObject3dProcessor {.discardable.} =

@@ -43,7 +43,7 @@ proc initAbFilePath*(this: AbFilePath, aPath: string) =
         this.setPath(abPathUtil.adjust(this.getPathFromPath(abPathUtil.removeNameFromPath(aPath).toString())))
 
 proc newAbFilePath*(aPath: string): AbFilePath =
-    result = AbFilePath()
+    result = jnewNamed(AbFilePath(), "org.allbinary.logic.io.path.AbFilePath")
     initAbFilePath(result, aPath)
 
 when declared(newAbFilePathHook1):

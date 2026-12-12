@@ -48,7 +48,7 @@ proc initDomDocumentFileHelper*(this: DomDocumentFileHelper) =
         discard
 
 proc newDomDocumentFileHelper*(): DomDocumentFileHelper =
-    result = DomDocumentFileHelper()
+    result = jnewNamed(DomDocumentFileHelper(), "org.allbinary.data.tree.dom.document.DomDocumentFileHelper")
     initDomDocumentFileHelper(result)
 
 proc createDocument*(t: typedesc[DomDocumentFileHelper], xmlFile: AbFile): Document {.discardable.} =

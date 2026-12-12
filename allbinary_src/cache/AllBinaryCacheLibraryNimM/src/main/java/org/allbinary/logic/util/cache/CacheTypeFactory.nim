@@ -47,7 +47,7 @@ proc initCacheTypeFactory*(this: CacheTypeFactory) =
     this.initFieldsCacheTypeFactory()
 
 proc newCacheTypeFactory*(): CacheTypeFactory =
-    result = CacheTypeFactory()
+    result = jnewNamed(CacheTypeFactory(), "org.allbinary.logic.util.cache.CacheTypeFactory")
     initCacheTypeFactory(result)
 
 proc getInstance*(t: typedesc[CacheTypeFactory]): CacheTypeFactory {.discardable.} =

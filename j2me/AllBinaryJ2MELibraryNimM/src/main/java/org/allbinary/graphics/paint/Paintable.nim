@@ -38,7 +38,7 @@ proc initPaintable*(this: Paintable) =
     discard
 
 proc newPaintable*(): Paintable =
-    result = Paintable()
+    result = jnewNamed(Paintable(), "org.allbinary.graphics.paint.Paintable")
     initPaintable(result)
 
 method setBasicColorP*(this: Paintable, basicColor: BasicColor) {.base.} =

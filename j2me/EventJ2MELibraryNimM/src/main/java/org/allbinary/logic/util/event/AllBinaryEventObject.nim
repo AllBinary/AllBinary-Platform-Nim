@@ -56,7 +56,7 @@ proc initAllBinaryEventObject*(this: AllBinaryEventObject, anyType: JObject) =
         this.source = anyType
 
 proc newAllBinaryEventObject*(anyType: JObject): AllBinaryEventObject =
-    result = AllBinaryEventObject()
+    result = jnewNamed(AllBinaryEventObject(), "org.allbinary.logic.util.event.AllBinaryEventObject")
     initAllBinaryEventObject(result, anyType)
 
 method getSource*(this: AllBinaryEventObject): JObject {.base, discardable.} =

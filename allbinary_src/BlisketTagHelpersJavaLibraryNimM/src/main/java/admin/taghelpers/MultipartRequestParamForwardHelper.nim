@@ -80,7 +80,7 @@ proc initMultipartRequestParamForwardHelper*(this: MultipartRequestParamForwardH
         this.requestMapInterface = InventoryItemViewParentTagHelper.getInstance().getRequestMapInterface(parentHelperTag)
 
 proc newMultipartRequestParamForwardHelper*(parentHelperTag: HelperTag, page: string, command: string, paramVector: BasicArrayList, pageContext: PageContext): MultipartRequestParamForwardHelper =
-    result = MultipartRequestParamForwardHelper()
+    result = jnewNamed(MultipartRequestParamForwardHelper(), "admin.taghelpers.MultipartRequestParamForwardHelper")
     initMultipartRequestParamForwardHelper(result, parentHelperTag, page, command, paramVector, pageContext)
 
 method forward*(this: MultipartRequestParamForwardHelper) {.base.} =
@@ -109,8 +109,8 @@ method getParams*(this: MultipartRequestParamForwardHelper): string {.base, disc
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var key: string = jstr(this.paramVector.get(index))
-                var value: string = jstr(hashMap.get(key))
+                var key: string = jCastString(this.paramVector.get(index))
+                var value: string = jCastString(hashMap.get(key))
                 if index != 0:
                     stringBuffer.append(AMP)
                     discard
@@ -123,7 +123,7 @@ method getParams*(this: MultipartRequestParamForwardHelper): string {.base, disc
 
 method shouldForward*(this: MultipartRequestParamForwardHelper): bool {.base, discardable.} =
         let hashMap: HashMap = this.requestMapInterface.getRequestHashMap()
-        var requestCommand: string = jstr(hashMap.get(GLOBALS2.ADMINCOMMAND))
+        var requestCommand: string = jCastString(hashMap.get(GLOBALS2.ADMINCOMMAND))
         if StringValidationUtil.getInstance().isEmpty(this.command) or ((not StringValidationUtil.getInstance().isEmpty(requestCommand)) and jCompareTo(this.command, requestCommand) == 0):
             return true
         return false

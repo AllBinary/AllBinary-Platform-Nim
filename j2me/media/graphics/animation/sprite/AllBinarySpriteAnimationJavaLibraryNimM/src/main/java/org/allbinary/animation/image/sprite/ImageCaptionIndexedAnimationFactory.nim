@@ -109,7 +109,7 @@ proc initImageCaptionIndexedAnimationFactory*(this: ImageCaptionIndexedAnimation
         this.animationBehaviorFactory = animationBehaviorFactory
 
 proc newImageCaptionIndexedAnimationFactory*(captionImage: JQ_javax_microedition_lcdui_ImageModule.Image, spriteMovieImage: JQ_javax_microedition_lcdui_ImageModule.Image, soundInterface: Sound, frameWidth: int32, frameHeight: int32, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehaviorFactory: AnimationBehaviorFactory): ImageCaptionIndexedAnimationFactory =
-    result = ImageCaptionIndexedAnimationFactory()
+    result = jnewNamed(ImageCaptionIndexedAnimationFactory(), "org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimationFactory")
     initImageCaptionIndexedAnimationFactory(result, captionImage, spriteMovieImage, soundInterface, frameWidth, frameHeight, captionDx, captionDy, dx, dy, time, animationBehaviorFactory)
 
 method getInstance*(this: ImageCaptionIndexedAnimationFactory, instanceId: int32): Animation {.discardable.} =

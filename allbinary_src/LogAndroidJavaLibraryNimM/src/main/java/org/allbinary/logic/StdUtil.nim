@@ -68,7 +68,7 @@ proc initStdUtil*(this: StdUtil) =
     this.initFieldsStdUtil()
 
 proc newStdUtil*(): StdUtil =
-    result = StdUtil()
+    result = jnewNamed(StdUtil(), "org.allbinary.logic.StdUtil")
     initStdUtil(result)
 
 proc getInstance*(t: typedesc[StdUtil]): StdUtil {.discardable.} =

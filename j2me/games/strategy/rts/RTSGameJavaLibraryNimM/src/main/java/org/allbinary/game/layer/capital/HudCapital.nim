@@ -45,18 +45,18 @@ proc initHudCapital*(this: HudCapital, moneyGraphic: NumberStringHud) =
         this.capitalGraphic = moneyGraphic
 
 proc newHudCapital*(moneyGraphic: NumberStringHud): HudCapital =
-    result = HudCapital()
+    result = jnewNamed(HudCapital(), "org.allbinary.game.layer.capital.HudCapital")
     initHudCapital(result, moneyGraphic)
 
 method removeMoney*(this: HudCapital, points: int32) =
-        jSuperStatement(procCall Capital(this).removeMoney(points))
+        jSuperStatement(procCall(Capital(this).removeMoney(points)))
         this.capitalGraphic.reduce(points)
 
 method getTotalMoney*(this: HudCapital): int32 {.discardable.} =
         return this.capitalGraphic.get()
 
 method addMoney*(this: HudCapital, points: int32) =
-        jSuperStatement(procCall Capital(this).addMoney(points))
+        jSuperStatement(procCall(Capital(this).addMoney(points)))
         this.capitalGraphic.add(points)
 
 when declared(newHudCapitalHook1):

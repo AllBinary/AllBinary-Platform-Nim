@@ -52,7 +52,7 @@ proc initTimeStampUtil*(this: TimeStampUtil) =
         discard
 
 proc newTimeStampUtil*(): TimeStampUtil =
-    result = TimeStampUtil()
+    result = jnewNamed(TimeStampUtil(), "org.allbinary.time.TimeStampUtil")
     initTimeStampUtil(result)
 
 method getAsString*(this: TimeStampUtil): string {.base, discardable.} =

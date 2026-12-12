@@ -112,7 +112,7 @@ proc initVisibleCellPositionsSingleton*(this: VisibleCellPositionsSingleton) =
         ScrollMapEventHandler.getInstance().addListenerInterface(this)
 
 proc newVisibleCellPositionsSingleton*(): VisibleCellPositionsSingleton =
-    result = VisibleCellPositionsSingleton()
+    result = jnewNamed(VisibleCellPositionsSingleton(), "org.allbinary.game.input.form.VisibleCellPositionsSingleton")
     initVisibleCellPositionsSingleton(result)
 
 method init*(this: VisibleCellPositionsSingleton, simpleTiledLayer: SimpleTiledLayer) {.base.} =

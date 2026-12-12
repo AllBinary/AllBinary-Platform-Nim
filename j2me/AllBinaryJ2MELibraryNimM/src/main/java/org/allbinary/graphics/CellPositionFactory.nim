@@ -80,7 +80,7 @@ proc initCellPositionFactory*(this: CellPositionFactory) =
         discard
 
 proc newCellPositionFactory*(): CellPositionFactory =
-    result = CellPositionFactory()
+    result = jnewNamed(CellPositionFactory(), "org.allbinary.graphics.CellPositionFactory")
     initCellPositionFactory(result)
 
 method init*(this: CellPositionFactory, columns: int32, rows: int32) {.base.} =

@@ -146,7 +146,7 @@ proc initMouseActionScriptInput*(this: MouseActionScriptInput, node: Node) =
         this.mouseActionScriptInputJPanel = newMouseActionScriptInputJPanel(this)
 
 proc newMouseActionScriptInput*(node: Node): MouseActionScriptInput =
-    result = MouseActionScriptInput()
+    result = jnewNamed(MouseActionScriptInput(), "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput")
     initMouseActionScriptInput(result, node)
 
 proc initMouseActionScriptInput*(this: MouseActionScriptInput) =
@@ -157,7 +157,7 @@ proc initMouseActionScriptInput*(this: MouseActionScriptInput) =
         this.mouseActionScriptInputJPanel = newMouseActionScriptInputJPanel(this)
 
 proc newMouseActionScriptInput*(): MouseActionScriptInput =
-    result = MouseActionScriptInput()
+    result = jnewNamed(MouseActionScriptInput(), "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput")
     initMouseActionScriptInput(result)
 
 method setPoint*(this: MouseActionScriptInput, point: Point) =
@@ -182,7 +182,7 @@ method toHashMap*(this: MouseActionScriptInput): HashMap {.discardable.} =
         return hashMap
 
 method toXmlNode*(this: MouseActionScriptInput, document: Document): Node {.discardable.} =
-        var node: Node = procCall BasicProfileActionScriptInput(this).toXmlNode(document)
+        var node: Node = procCall(BasicProfileActionScriptInput(this).toXmlNode(document))
         var mouseNode: Node = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, this.toHashMap())
         node.appendChild(mouseNode)
         var hashMap: HashMap = StdUtil.getInstance().createHashMap()

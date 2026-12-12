@@ -77,7 +77,7 @@ proc initUserConfigurationInterfaceFactory*(this: UserConfigurationInterfaceFact
         discard
 
 proc newUserConfigurationInterfaceFactory*(): UserConfigurationInterfaceFactory =
-    result = UserConfigurationInterfaceFactory()
+    result = jnewNamed(UserConfigurationInterfaceFactory(), "org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory")
     initUserConfigurationInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[UserConfigurationInterfaceFactory], document: Document): UserConfigurationInterface {.discardable.} =

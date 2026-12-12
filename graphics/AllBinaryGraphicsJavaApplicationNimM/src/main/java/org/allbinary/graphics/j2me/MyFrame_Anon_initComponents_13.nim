@@ -45,7 +45,7 @@ proc initMyFrame_Anon_initComponents_13*(this: MyFrame_Anon_initComponents_13, j
         this.jouter = jouter
 
 proc newMyFrame_Anon_initComponents_13*(jouter: MyFrame): MyFrame_Anon_initComponents_13 =
-    result = MyFrame_Anon_initComponents_13()
+    result = jnewNamed(MyFrame_Anon_initComponents_13(), "org.allbinary.graphics.j2me.MyFrame_Anon_initComponents_13")
     initMyFrame_Anon_initComponents_13(result, jouter)
 
 method actionPerformed*(this: MyFrame_Anon_initComponents_13, evt: ActionEvent) =

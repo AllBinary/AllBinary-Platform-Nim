@@ -117,7 +117,7 @@ proc initTransformInfoDomNode*(this: TransformInfoDomNode, node: Node) =
             this.mappedName = this.getTransformInfoInterface().getName()
 
 proc newTransformInfoDomNode*(node: Node): TransformInfoDomNode =
-    result = TransformInfoDomNode()
+    result = jnewNamed(TransformInfoDomNode(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNode")
     initTransformInfoDomNode(result, node)
 
 proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterface: TransformInfoInterface) =
@@ -126,7 +126,7 @@ proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterfac
         this.mappedName = transformInfoInterface.getName()
 
 proc newTransformInfoDomNode*(transformInfoInterface: TransformInfoInterface): TransformInfoDomNode =
-    result = TransformInfoDomNode()
+    result = jnewNamed(TransformInfoDomNode(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNode")
     initTransformInfoDomNode(result, transformInfoInterface)
 
 proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterface: TransformInfoInterface, mappedName: string) =
@@ -135,7 +135,7 @@ proc initTransformInfoDomNode*(this: TransformInfoDomNode, transformInfoInterfac
         this.mappedName = mappedName
 
 proc newTransformInfoDomNode*(transformInfoInterface: TransformInfoInterface, mappedName: string): TransformInfoDomNode =
-    result = TransformInfoDomNode()
+    result = jnewNamed(TransformInfoDomNode(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNode")
     initTransformInfoDomNode(result, transformInfoInterface, mappedName)
 
 proc initTransformInfoDomNode*(this: TransformInfoDomNode, name: string, mappedName: string) =
@@ -144,7 +144,7 @@ proc initTransformInfoDomNode*(this: TransformInfoDomNode, name: string, mappedN
         this.mappedName = mappedName
 
 proc newTransformInfoDomNode*(name: string, mappedName: string): TransformInfoDomNode =
-    result = TransformInfoDomNode()
+    result = jnewNamed(TransformInfoDomNode(), "org.allbinary.logic.visual.transform.info.TransformInfoDomNode")
     initTransformInfoDomNode(result, name, mappedName)
 
 method getTransformInfoInterface*(this: TransformInfoDomNode): TransformInfoInterface {.base, discardable.} =

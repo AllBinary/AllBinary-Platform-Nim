@@ -49,7 +49,7 @@ proc initColorCacheable*(this: ColorCacheable, key: JObject) =
         this.color = newColor((jUnboxInteger(key)).intValue())
 
 proc newColorCacheable*(key: JObject): ColorCacheable =
-    result = ColorCacheable()
+    result = jnewNamed(ColorCacheable(), "org.allbinary.graphics.color.ColorCacheable")
     initColorCacheable(result, key)
 
 method getKey*(this: ColorCacheable): JObject {.discardable.} =

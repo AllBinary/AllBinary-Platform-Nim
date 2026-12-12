@@ -37,11 +37,11 @@ proc initTextItemVisitor*(this: TextItemVisitor) =
         discard
 
 proc newTextItemVisitor*(): TextItemVisitor =
-    result = TextItemVisitor()
+    result = jnewNamed(TextItemVisitor(), "org.allbinary.graphics.form.item.validation.TextItemVisitor")
     initTextItemVisitor(result)
 
 method visit*(this: TextItemVisitor, anyType: JObject): JObject {.discardable.} =
-        let value: string = jstr(anyType)
+        let value: string = jCastString(anyType)
         if jLength(value) < 2:
             return BooleanFactory.getInstance().TRUE
         else:

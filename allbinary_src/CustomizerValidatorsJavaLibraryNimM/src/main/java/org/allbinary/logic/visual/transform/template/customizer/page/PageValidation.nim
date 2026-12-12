@@ -79,7 +79,7 @@ proc initPageValidation*(this: PageValidation) =
         this.title = newTitleValidation()
 
 proc newPageValidation*(): PageValidation =
-    result = PageValidation()
+    result = jnewNamed(PageValidation(), "org.allbinary.logic.visual.transform.template.customizer.page.PageValidation")
     initPageValidation(result)
 
 proc initPageValidation*(this: PageValidation, document: Document) =
@@ -89,7 +89,7 @@ proc initPageValidation*(this: PageValidation, document: Document) =
         this.title = newTitleValidation(node)
 
 proc newPageValidation*(document: Document): PageValidation =
-    result = PageValidation()
+    result = jnewNamed(PageValidation(), "org.allbinary.logic.visual.transform.template.customizer.page.PageValidation")
     initPageValidation(result, document)
 
 proc initPageValidation*(this: PageValidation, hashMap: HashMap) =
@@ -98,7 +98,7 @@ proc initPageValidation*(this: PageValidation, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newPageValidation*(hashMap: HashMap): PageValidation =
-    result = PageValidation()
+    result = jnewNamed(PageValidation(), "org.allbinary.logic.visual.transform.template.customizer.page.PageValidation")
     initPageValidation(result, hashMap)
 
 method getFormData*(this: PageValidation, hashMap: HashMap) {.base.} =

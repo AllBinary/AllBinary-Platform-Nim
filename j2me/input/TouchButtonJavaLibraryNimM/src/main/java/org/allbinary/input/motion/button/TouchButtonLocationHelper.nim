@@ -67,7 +67,7 @@ proc initTouchButtonLocationHelper*(this: TouchButtonLocationHelper) =
         this.rowsRemainderHalf = (ashr(this.rowsRemainder, 1))
 
 proc newTouchButtonLocationHelper*(): TouchButtonLocationHelper =
-    result = TouchButtonLocationHelper()
+    result = jnewNamed(TouchButtonLocationHelper(), "org.allbinary.input.motion.button.TouchButtonLocationHelper")
     initTouchButtonLocationHelper(result)
 
 method getTotalColumns*(this: TouchButtonLocationHelper): int32 {.base, discardable.} =

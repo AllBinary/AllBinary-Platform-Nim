@@ -151,6 +151,6 @@ proc initEmailData*(this: EmailData) =
         discard
 
 proc newEmailData*(): EmailData =
-    result = EmailData()
+    result = jnewNamed(EmailData(), "org.allbinary.logic.communication.smtp.EmailData")
     initEmailData(result)
 

@@ -81,7 +81,7 @@ proc initCheatGameInputProcessor*(this: CheatGameInputProcessor, gameCanvas: All
         this.gameCanvas = gameCanvas
 
 proc newCheatGameInputProcessor*(gameCanvas: AllBinaryGameCanvas): CheatGameInputProcessor =
-    result = CheatGameInputProcessor()
+    result = jnewNamed(CheatGameInputProcessor(), "org.allbinary.game.displayable.canvas.CheatGameInputProcessor")
     initCheatGameInputProcessor(result, gameCanvas)
 
 method update*(this: CheatGameInputProcessor) =

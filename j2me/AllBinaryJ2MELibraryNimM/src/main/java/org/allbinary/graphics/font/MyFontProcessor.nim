@@ -52,7 +52,7 @@ proc initMyFontProcessor*(this: MyFontProcessor) =
     discard
 
 proc newMyFontProcessor*(): MyFontProcessor =
-    result = MyFontProcessor()
+    result = jnewNamed(MyFontProcessor(), "org.allbinary.graphics.font.MyFontProcessor")
     initMyFontProcessor(result)
 
 proc defaultCharWidth*(t: typedesc[MyFontProcessor], font: Font): int32 {.discardable.} =

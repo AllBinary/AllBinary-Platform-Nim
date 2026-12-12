@@ -129,7 +129,7 @@ proc initSVGAsJSONSimpleLoader*(this: SVGAsJSONSimpleLoader) =
     this.initFieldsSVGAsJSONSimpleLoader()
 
 proc newSVGAsJSONSimpleLoader*(): SVGAsJSONSimpleLoader =
-    result = SVGAsJSONSimpleLoader()
+    result = jnewNamed(SVGAsJSONSimpleLoader(), "org.allbinary.animation.SVGAsJSONSimpleLoader")
     initSVGAsJSONSimpleLoader(result)
 
 proc getInstance*(t: typedesc[SVGAsJSONSimpleLoader]): SVGAsJSONSimpleLoader {.discardable.} =
@@ -149,7 +149,7 @@ method load*(this: SVGAsJSONSimpleLoader, svgAsJson: string): JArray[JArray[int3
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    let key: string = jstr(objectArray[index])
+                    let key: string = jCastString(objectArray[index])
                     let value: JObject = svg.opt(key)
                     if this.shapeTypeFactory.KEY_LINE.equals(key):
                         this.addShapes(pointVector, value, this.shapeTypeFactory.LINE)
@@ -248,7 +248,7 @@ method toInt*(this: SVGAsJSONSimpleLoader, value: JObject, key: string): int32 {
         if jIsNumber(value):
             return int32(jround((JObject(JObject(value))).doubleValue()))
         if (value of JBoxedString):
-            return int32(jround(jParseDouble(jstr(value))))
+            return int32(jround(jParseDouble(jCastString(value))))
         raise newJException("IllegalArgumentException", jstr(this.ERROR_INVALID_NUMBER_PREFIX) & jstr(key))
 
 method asObject*(this: SVGAsJSONSimpleLoader, value: JObject, name: string): JSONObject {.base, discardable.} =

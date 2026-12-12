@@ -177,7 +177,7 @@ proc initNullGL10*(this: NullGL10) =
     discard
 
 proc newNullGL10*(): NullGL10 =
-    result = NullGL10()
+    result = jnewNamed(NullGL10(), "org.allbinary.device.NullGL10")
     initNullGL10(result)
 
 method glActiveTexture*(this: NullGL10, texture: int32) =

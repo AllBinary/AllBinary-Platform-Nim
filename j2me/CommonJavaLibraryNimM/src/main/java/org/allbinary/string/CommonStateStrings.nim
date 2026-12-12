@@ -73,7 +73,7 @@ proc initCommonStateStrings*(this: CommonStateStrings) =
     this.initFieldsCommonStateStrings()
 
 proc newCommonStateStrings*(): CommonStateStrings =
-    result = CommonStateStrings()
+    result = jnewNamed(CommonStateStrings(), "org.allbinary.string.CommonStateStrings")
     initCommonStateStrings(result)
 
 proc getInstance*(t: typedesc[CommonStateStrings]): CommonStateStrings {.discardable.} =

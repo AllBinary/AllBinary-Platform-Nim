@@ -48,7 +48,7 @@ proc initLicenseRegistrationUtil*(this: LicenseRegistrationUtil) =
         discard
 
 proc newLicenseRegistrationUtil*(): LicenseRegistrationUtil =
-    result = LicenseRegistrationUtil()
+    result = jnewNamed(LicenseRegistrationUtil(), "org.allbinary.logic.system.security.licensing.registration.LicenseRegistrationUtil")
     initLicenseRegistrationUtil(result)
 
 proc process*(t: typedesc[LicenseRegistrationUtil], abeClientInformation: AbeClientInformationInterface, registrationId: string) =

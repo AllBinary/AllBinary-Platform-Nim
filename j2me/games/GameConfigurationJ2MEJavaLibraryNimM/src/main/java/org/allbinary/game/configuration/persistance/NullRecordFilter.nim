@@ -50,7 +50,7 @@ proc initNullRecordFilter*(this: NullRecordFilter) =
     discard
 
 proc newNullRecordFilter*(): NullRecordFilter =
-    result = NullRecordFilter()
+    result = jnewNamed(NullRecordFilter(), "org.allbinary.game.configuration.persistance.NullRecordFilter")
     initNullRecordFilter(result)
 
 method matches*(this: NullRecordFilter, candidate: JArray[int8]): bool {.discardable.} =

@@ -51,7 +51,7 @@ proc initMultiplayerBehavior*(this: MultiplayerBehavior, username: string) =
         discard
 
 proc newMultiplayerBehavior*(username: string): MultiplayerBehavior =
-    result = MultiplayerBehavior()
+    result = jnewNamed(MultiplayerBehavior(), "org.allbinary.game.multiplayer.layer.MultiplayerBehavior")
     initMultiplayerBehavior(result, username)
 
 method startTick*(this: MultiplayerBehavior) {.base.} =

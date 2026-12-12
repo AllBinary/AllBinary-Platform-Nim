@@ -20,7 +20,7 @@ proc initOpenGLESGraphicsFactory*(this: OpenGLESGraphicsFactory) =
     discard
 
 proc newOpenGLESGraphicsFactory*(): OpenGLESGraphicsFactory =
-    result = OpenGLESGraphicsFactory()
+    result = jnewNamed(OpenGLESGraphicsFactory(), "org.allbinary.device.OpenGLESGraphicsFactory")
     initOpenGLESGraphicsFactory(result)
 
 method getOpenGLESGraphicsInstance*(this: OpenGLESGraphicsFactory): OpenGLESGraphics {.base, discardable.} =

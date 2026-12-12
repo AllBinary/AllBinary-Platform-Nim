@@ -34,7 +34,7 @@ proc initSubscription*(this: Subscription) =
         discard
 
 proc newSubscription*(): Subscription =
-    result = Subscription()
+    result = jnewNamed(Subscription(), "org.allbinary.business.user.subscription.Subscription")
     initSubscription(result)
 
 method isSubscribed*(this: Subscription): bool {.base, discardable.} =

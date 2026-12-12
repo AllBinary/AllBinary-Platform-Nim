@@ -76,7 +76,7 @@ proc initVectorToImageArrayRotationAnimationFactory*(this: VectorToImageArrayRot
         this.init()
 
 proc newVectorToImageArrayRotationAnimationFactory*(vectorInfo: VectorInfo, basicColor: BasicColor, animationBehaviorFactory: AnimationBehaviorFactory): VectorToImageArrayRotationAnimationFactory =
-    result = VectorToImageArrayRotationAnimationFactory()
+    result = jnewNamed(VectorToImageArrayRotationAnimationFactory(), "org.allbinary.animation.image.VectorToImageArrayRotationAnimationFactory")
     initVectorToImageArrayRotationAnimationFactory(result, vectorInfo, basicColor, animationBehaviorFactory)
 
 method init*(this: VectorToImageArrayRotationAnimationFactory) {.base.} =

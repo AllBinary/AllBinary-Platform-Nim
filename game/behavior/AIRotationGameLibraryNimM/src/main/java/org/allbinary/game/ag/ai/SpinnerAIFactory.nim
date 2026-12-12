@@ -44,7 +44,7 @@ proc initSpinnerAIFactory*(this: SpinnerAIFactory) =
     discard
 
 proc newSpinnerAIFactory*(): SpinnerAIFactory =
-    result = SpinnerAIFactory()
+    result = jnewNamed(SpinnerAIFactory(), "org.allbinary.game.ag.ai.SpinnerAIFactory")
     initSpinnerAIFactory(result)
 
 method getInstance*(this: SpinnerAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

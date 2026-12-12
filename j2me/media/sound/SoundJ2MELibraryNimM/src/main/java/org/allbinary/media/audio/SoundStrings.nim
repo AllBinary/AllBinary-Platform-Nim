@@ -61,7 +61,7 @@ proc initSoundStrings*(this: SoundStrings) =
     this.initFieldsSoundStrings()
 
 proc newSoundStrings*(): SoundStrings =
-    result = SoundStrings()
+    result = jnewNamed(SoundStrings(), "org.allbinary.media.audio.SoundStrings")
     initSoundStrings(result)
 
 proc getInstance*(t: typedesc[SoundStrings]): SoundStrings {.discardable.} =

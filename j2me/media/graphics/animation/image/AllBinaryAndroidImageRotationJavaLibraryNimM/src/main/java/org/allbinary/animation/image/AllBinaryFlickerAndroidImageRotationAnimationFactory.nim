@@ -68,7 +68,7 @@ proc initAllBinaryFlickerAndroidImageRotationAnimationFactory*(this: AllBinaryFl
         this.animationBehaviorFactory = animationBehaviorFactory
 
 proc newAllBinaryFlickerAndroidImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): AllBinaryFlickerAndroidImageRotationAnimationFactory =
-    result = AllBinaryFlickerAndroidImageRotationAnimationFactory()
+    result = jnewNamed(AllBinaryFlickerAndroidImageRotationAnimationFactory(), "org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimationFactory")
     initAllBinaryFlickerAndroidImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory)
 
 method getInstance*(this: AllBinaryFlickerAndroidImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =

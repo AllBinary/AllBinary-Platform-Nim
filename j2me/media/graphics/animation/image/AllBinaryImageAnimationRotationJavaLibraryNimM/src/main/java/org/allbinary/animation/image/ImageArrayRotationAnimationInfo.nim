@@ -62,7 +62,7 @@ proc initImageArrayRotationAnimationInfo*(this: ImageArrayRotationAnimationInfo,
         this.dy = dy
 
 proc newImageArrayRotationAnimationInfo*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleIncrement: int32, totalAngle: int32, dx: int32, dy: int32): ImageArrayRotationAnimationInfo =
-    result = ImageArrayRotationAnimationInfo()
+    result = jnewNamed(ImageArrayRotationAnimationInfo(), "org.allbinary.animation.image.ImageArrayRotationAnimationInfo")
     initImageArrayRotationAnimationInfo(result, imageArray, angleIncrement, totalAngle, dx, dy)
 
 method setImageArray*(this: ImageArrayRotationAnimationInfo, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) {.base.} =

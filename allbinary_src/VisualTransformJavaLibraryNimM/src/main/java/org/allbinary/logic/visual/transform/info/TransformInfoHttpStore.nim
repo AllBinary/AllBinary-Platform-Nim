@@ -79,7 +79,7 @@ proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, propertiesHashMap
             this.logUtilOfTransformInfoHttpStore.putF(jstr("Properties HashMap: ") & jstr(propertiesHashMap.toString()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newTransformInfoHttpStore*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore =
-    result = TransformInfoHttpStore()
+    result = jnewNamed(TransformInfoHttpStore(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpStore")
     initTransformInfoHttpStore(result, propertiesHashMap, pageContext)
 
 proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) =
@@ -92,10 +92,10 @@ proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, databaseHashMap: 
             stringBuffer.append("\nProperties HashMap: ")
             stringBuffer.append(propertiesHashMap.toString())
             this.logUtilOfTransformInfoHttpStore.putF(stringBuffer.toString(), this, "Constructor(HashMap, HashMap , PageContext)")
-        this.setStoreName(jstr(databaseHashMap.get(StoreFrontData.getInstance().NAME)))
+        this.setStoreName(jCastString(databaseHashMap.get(StoreFrontData.getInstance().NAME)))
 
 proc newTransformInfoHttpStore*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore =
-    result = TransformInfoHttpStore()
+    result = jnewNamed(TransformInfoHttpStore(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpStore")
     initTransformInfoHttpStore(result, databaseHashMap, propertiesHashMap, pageContext)
 
 proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext) =
@@ -106,7 +106,7 @@ proc initTransformInfoHttpStore*(this: TransformInfoHttpStore, storeFrontInterfa
         this.setStoreName(storeFrontInterface.getName())
 
 proc newTransformInfoHttpStore*(storeFrontInterface: StoreFrontInterface, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStore =
-    result = TransformInfoHttpStore()
+    result = jnewNamed(TransformInfoHttpStore(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpStore")
     initTransformInfoHttpStore(result, storeFrontInterface, propertiesHashMap, pageContext)
 
 method getPath*(this: TransformInfoHttpStore): string {.base, discardable.} =
@@ -127,10 +127,10 @@ method getDataFilePath*(this: TransformInfoHttpStore): AbPath {.discardable.} =
         return newAbPath(this.getPath(), this.getDataFile())
 
 method setStoreName*(this: TransformInfoHttpStore, value: string) =
-        jSuperStatement(procCall TransformInfoHttp(this).setStoreName(value))
+        jSuperStatement(procCall(TransformInfoHttp(this).setStoreName(value)))
 
 method getStoreName*(this: TransformInfoHttpStore): string {.discardable.} =
-        return procCall TransformInfoHttp(this).getStoreName()
+        return procCall(TransformInfoHttp(this).getStoreName())
 
 when declared(newTransformInfoHttpStoreHook2):
     newTransformInfoHttpStoreHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp = newTransformInfoHttpStore(propertiesHashMap, pageContext)

@@ -64,7 +64,7 @@ proc initLicenseServerInitFileUtil*(this: LicenseServerInitFileUtil) =
     this.initFieldsLicenseServerInitFileUtil()
 
 proc newLicenseServerInitFileUtil*(): LicenseServerInitFileUtil =
-    result = LicenseServerInitFileUtil()
+    result = jnewNamed(LicenseServerInitFileUtil(), "org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil")
     initLicenseServerInitFileUtil(result)
 
 method init*(this: LicenseServerInitFileUtil) {.base.} =

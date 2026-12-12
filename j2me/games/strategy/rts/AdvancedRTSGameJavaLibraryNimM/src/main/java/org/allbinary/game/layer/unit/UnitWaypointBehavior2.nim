@@ -211,11 +211,11 @@ proc initUnitWaypointBehavior2*(this: UnitWaypointBehavior2, ownerAdvancedRTSGam
         this.waypointPathRunnable = (if J2MEUtil.isHTML(): newMultipassWaypointPathRunnable() else: newWaypointPathRunnable())
 
 proc newUnitWaypointBehavior2*(ownerAdvancedRTSGameLayer: UnitLayer, fakeWaypoint: AdvancedRTSGameLayer): UnitWaypointBehavior2 =
-    result = UnitWaypointBehavior2()
+    result = jnewNamed(UnitWaypointBehavior2(), "org.allbinary.game.layer.unit.UnitWaypointBehavior2")
     initUnitWaypointBehavior2(result, ownerAdvancedRTSGameLayer, fakeWaypoint)
 
 method initRange*(this: UnitWaypointBehavior2, weaponRange: int32) =
-        jSuperStatement(procCall UnitWaypointBehavior(this).initRange(weaponRange))
+        jSuperStatement(procCall(UnitWaypointBehavior(this).initRange(weaponRange)))
         this.closeRange = weaponRange
         this.sensorRange = weaponRange *% 4
         this.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange)
@@ -323,7 +323,7 @@ method setTargetPath*(this: UnitWaypointBehavior2) {.base.} =
 method setGeographicMapCellHistoryPath*(this: UnitWaypointBehavior2, geographicMapCellPositionBasicArrayList: BasicArrayList) =
         this.setCurrentPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
         this.nextUnvisitedPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        jSuperStatement(procCall UnitWaypointBehavior(this).setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList))
+        jSuperStatement(procCall(UnitWaypointBehavior(this).setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)))
 
 method processWaypoint*(this: UnitWaypointBehavior2) {.base.} =
         let size: int32 = this.targetList.size()

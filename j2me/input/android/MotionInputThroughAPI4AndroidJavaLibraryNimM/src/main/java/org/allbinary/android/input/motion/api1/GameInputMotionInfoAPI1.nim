@@ -51,7 +51,7 @@ proc initGameInputMotionInfoAPI1*(this: GameInputMotionInfoAPI1) =
         initGameInputMotionInfo(this, 4, 1)
 
 proc newGameInputMotionInfoAPI1*(): GameInputMotionInfoAPI1 =
-    result = GameInputMotionInfoAPI1()
+    result = jnewNamed(GameInputMotionInfoAPI1(), "org.allbinary.android.input.motion.api1.GameInputMotionInfoAPI1")
     initGameInputMotionInfoAPI1(result)
 
 when defined(jStaticCheck):

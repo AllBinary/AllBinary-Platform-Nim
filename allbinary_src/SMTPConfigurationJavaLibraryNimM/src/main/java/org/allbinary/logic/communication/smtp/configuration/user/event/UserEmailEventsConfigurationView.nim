@@ -93,7 +93,7 @@ proc initUserEmailEventsConfigurationView*(this: UserEmailEventsConfigurationVie
                 this.userEmailEventsConfigurationInterface.addUserEmailEventConfiguration(userEmailEventConfigurationView.getUserEmailEventConfigurationInterface())
 
 proc newUserEmailEventsConfigurationView*(node: Node): UserEmailEventsConfigurationView =
-    result = UserEmailEventsConfigurationView()
+    result = jnewNamed(UserEmailEventsConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationView")
     initUserEmailEventsConfigurationView(result, node)
 
 proc initUserEmailEventsConfigurationView*(this: UserEmailEventsConfigurationView, userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface) =
@@ -101,7 +101,7 @@ proc initUserEmailEventsConfigurationView*(this: UserEmailEventsConfigurationVie
         this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
 
 proc newUserEmailEventsConfigurationView*(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): UserEmailEventsConfigurationView =
-    result = UserEmailEventsConfigurationView()
+    result = jnewNamed(UserEmailEventsConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationView")
     initUserEmailEventsConfigurationView(result, userEmailEventsConfigurationInterface)
 
 method getUserEmailEventsConfigurationInterface*(this: UserEmailEventsConfigurationView): UserEmailEventsConfigurationInterface {.base, discardable.} =
@@ -120,7 +120,7 @@ method toXmlNode*(this: UserEmailEventsConfigurationView, document: Document): N
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var eventName: string = jstr(eventNameArray[index])
+                var eventName: string = jCastString(eventNameArray[index])
                 var userEmailEventsConfigurationInterface: UserEmailEventConfigurationInterface = UserEmailEventConfigurationInterface(JObject(emailEventHashMap.get(eventName)))
                 var userEmailEventConfigurationView: UserEmailEventConfigurationView = newUserEmailEventConfigurationView(userEmailEventsConfigurationInterface)
                 node.appendChild(userEmailEventConfigurationView.toXmlNode(document))

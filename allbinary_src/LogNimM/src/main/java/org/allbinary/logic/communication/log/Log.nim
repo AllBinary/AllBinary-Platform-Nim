@@ -57,7 +57,7 @@ proc initLog*(this: Log, specialMessage: string, anyType: JObject, functionName:
         this.exception = exception
 
 proc newLog*(specialMessage: string, anyType: JObject, functionName: string, exception: JObject): Log =
-    result = Log()
+    result = jnewNamed(Log(), "org.allbinary.logic.communication.log.Log")
     initLog(result, specialMessage, anyType, functionName, exception)
 
 method getSpecialMessage*(this: Log): string {.base, discardable.} =

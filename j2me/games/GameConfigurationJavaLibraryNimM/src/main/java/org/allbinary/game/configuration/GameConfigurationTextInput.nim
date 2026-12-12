@@ -109,7 +109,7 @@ proc initGameConfigurationTextInput*(this: GameConfigurationTextInput, label: st
         GameConfigurationTextInput.hashtable.put(this.getLabel(), this)
 
 proc newGameConfigurationTextInput*(label: string, text: string): GameConfigurationTextInput =
-    result = GameConfigurationTextInput()
+    result = jnewNamed(GameConfigurationTextInput(), "org.allbinary.game.configuration.GameConfigurationTextInput")
     initGameConfigurationTextInput(result, label, text)
 
 proc update*(t: typedesc[GameConfigurationTextInput], textField: TextField) =

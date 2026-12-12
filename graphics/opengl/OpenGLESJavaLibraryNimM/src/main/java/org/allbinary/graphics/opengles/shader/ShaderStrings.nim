@@ -57,7 +57,7 @@ proc initShaderStrings*(this: ShaderStrings) =
     this.initFieldsShaderStrings()
 
 proc newShaderStrings*(): ShaderStrings =
-    result = ShaderStrings()
+    result = jnewNamed(ShaderStrings(), "org.allbinary.graphics.opengles.shader.ShaderStrings")
     initShaderStrings(result)
 
 proc getInstance*(t: typedesc[ShaderStrings]): ShaderStrings {.discardable.} =

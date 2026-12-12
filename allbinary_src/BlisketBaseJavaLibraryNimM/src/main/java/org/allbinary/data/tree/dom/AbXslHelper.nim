@@ -56,7 +56,7 @@ proc initAbXslHelper*(this: AbXslHelper) =
     discard
 
 proc newAbXslHelper*(): AbXslHelper =
-    result = AbXslHelper()
+    result = jnewNamed(AbXslHelper(), "org.allbinary.data.tree.dom.AbXslHelper")
     initAbXslHelper(result)
 
 proc getInstance*(t: typedesc[AbXslHelper]): AbXslHelper {.discardable.} =

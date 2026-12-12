@@ -38,7 +38,7 @@ proc initCanvasTreeLabel*(this: CanvasTreeLabel, str: string) =
         this.label = str
 
 proc newCanvasTreeLabel*(str: string): CanvasTreeLabel =
-    result = CanvasTreeLabel()
+    result = jnewNamed(CanvasTreeLabel(), "org.allbinary.graphics.j2me.workarea.canvas.CanvasTreeLabel")
     initCanvasTreeLabel(result, str)
 
 method toString*(this: CanvasTreeLabel): string {.discardable.} =

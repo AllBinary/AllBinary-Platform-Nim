@@ -47,7 +47,7 @@ proc initRTSLayerEvent*(this: RTSLayerEvent, rtsLayer: PathFindingLayerInterface
         this.initFieldsRTSLayerEvent()
 
 proc newRTSLayerEvent*(rtsLayer: PathFindingLayerInterface): RTSLayerEvent =
-    result = RTSLayerEvent()
+    result = jnewNamed(RTSLayerEvent(), "org.allbinary.game.layer.RTSLayerEvent")
     initRTSLayerEvent(result, rtsLayer)
 
 method toString*(this: RTSLayerEvent): string {.discardable.} =

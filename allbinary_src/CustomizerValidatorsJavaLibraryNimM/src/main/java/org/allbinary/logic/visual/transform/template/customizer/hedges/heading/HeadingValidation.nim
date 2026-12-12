@@ -88,7 +88,7 @@ proc initHeadingValidation*(this: HeadingValidation) =
         this.logo = newLogoValidation()
 
 proc newHeadingValidation*(): HeadingValidation =
-    result = HeadingValidation()
+    result = jnewNamed(HeadingValidation(), "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation")
     initHeadingValidation(result)
 
 proc initHeadingValidation*(this: HeadingValidation, document: Document) =
@@ -101,7 +101,7 @@ proc initHeadingValidation*(this: HeadingValidation, document: Document) =
         this.logo = newLogoValidation(logoNode)
 
 proc newHeadingValidation*(document: Document): HeadingValidation =
-    result = HeadingValidation()
+    result = jnewNamed(HeadingValidation(), "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation")
     initHeadingValidation(result, document)
 
 proc initHeadingValidation*(this: HeadingValidation, hashMap: HashMap) =
@@ -110,7 +110,7 @@ proc initHeadingValidation*(this: HeadingValidation, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newHeadingValidation*(hashMap: HashMap): HeadingValidation =
-    result = HeadingValidation()
+    result = jnewNamed(HeadingValidation(), "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation")
     initHeadingValidation(result, hashMap)
 
 method getFormData*(this: HeadingValidation, hashMap: HashMap) {.base.} =

@@ -71,7 +71,7 @@ proc initBasicGameResources*(this: BasicGameResources) =
         discard
 
 proc newBasicGameResources*(): BasicGameResources =
-    result = BasicGameResources()
+    result = jnewNamed(BasicGameResources(), "org.allbinary.game.layer.resources.BasicGameResources")
     initBasicGameResources(result)
 
 method init*(this: BasicGameResources, ROOT: string, SIZE: JArray[string]) {.base.} =

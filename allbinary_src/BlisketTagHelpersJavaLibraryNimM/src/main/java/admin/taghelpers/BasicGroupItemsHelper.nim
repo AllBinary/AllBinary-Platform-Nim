@@ -62,7 +62,7 @@ proc initBasicGroupItemsHelper*(this: BasicGroupItemsHelper, hashMap: HashMap, p
         this.portion = newPortion(hashMap)
 
 proc newBasicGroupItemsHelper*(hashMap: HashMap, pageContext: PageContext): BasicGroupItemsHelper =
-    result = BasicGroupItemsHelper()
+    result = jnewNamed(BasicGroupItemsHelper(), "admin.taghelpers.BasicGroupItemsHelper")
     initBasicGroupItemsHelper(result, hashMap, pageContext)
 
 method create*(this: BasicGroupItemsHelper): string {.discardable.} =

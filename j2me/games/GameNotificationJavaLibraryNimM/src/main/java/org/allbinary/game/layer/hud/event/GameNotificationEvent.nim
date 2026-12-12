@@ -65,7 +65,7 @@ proc initGameNotificationEvent*(this: GameNotificationEvent, anyType: JObject, s
         this.removeable = permanent
 
 proc newGameNotificationEvent*(anyType: JObject, string: string, seconds: int32, basicColor: BasicColor, permanent: bool): GameNotificationEvent =
-    result = GameNotificationEvent()
+    result = jnewNamed(GameNotificationEvent(), "org.allbinary.game.layer.hud.event.GameNotificationEvent")
     initGameNotificationEvent(result, anyType, string, seconds, basicColor, permanent)
 
 method getString*(this: GameNotificationEvent): string {.base, discardable.} =

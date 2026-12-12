@@ -34,7 +34,7 @@ proc initCustomMapGeneratorBase*(this: CustomMapGeneratorBase) =
     discard
 
 proc newCustomMapGeneratorBase*(): CustomMapGeneratorBase =
-    result = CustomMapGeneratorBase()
+    result = jnewNamed(CustomMapGeneratorBase(), "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase")
     initCustomMapGeneratorBase(result)
 
 method copyMapIntoCustomMap*(this: CustomMapGeneratorBase) {.base.} =

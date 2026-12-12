@@ -71,7 +71,7 @@ proc initEditHeaderValidationView*(this: EditHeaderValidationView, transformInfo
         this.initFieldsEditHeaderValidationView()
 
 proc newEditHeaderValidationView*(transformInfoInterface: TransformInfoInterface): EditHeaderValidationView =
-    result = EditHeaderValidationView()
+    result = jnewNamed(EditHeaderValidationView(), "views.business.context.modules.storefront.customizer.hedges.header.EditHeaderValidationView")
     initEditHeaderValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditHeaderValidationView): bool {.base, discardable.} =
@@ -103,7 +103,7 @@ method toValidationInfoNode*(this: EditHeaderValidationView, document: Document)
         return nil
 
 method getTransformInfoInterface*(this: EditHeaderValidationView): TransformInfoInterface {.discardable.} =
-        return procCall TopBarView(this).getTransformInfoInterface()
+        return procCall(TopBarView(this).getTransformInfoInterface())
 
 when declared(newEditHeaderValidationViewHook1):
     newEditHeaderValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TopBarView = newEditHeaderValidationView(transformInfoInterface)

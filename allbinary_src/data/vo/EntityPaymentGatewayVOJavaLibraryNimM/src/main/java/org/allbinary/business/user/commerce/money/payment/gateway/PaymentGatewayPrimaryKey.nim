@@ -55,7 +55,7 @@ proc initPaymentGatewayPrimaryKey*(this: PaymentGatewayPrimaryKey, storeName: st
         this.setName(gatewayName)
 
 proc newPaymentGatewayPrimaryKey*(storeName: string, gatewayName: string): PaymentGatewayPrimaryKey =
-    result = PaymentGatewayPrimaryKey()
+    result = jnewNamed(PaymentGatewayPrimaryKey(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey")
     initPaymentGatewayPrimaryKey(result, storeName, gatewayName)
 
 method getStoreName*(this: PaymentGatewayPrimaryKey): string {.discardable.} =

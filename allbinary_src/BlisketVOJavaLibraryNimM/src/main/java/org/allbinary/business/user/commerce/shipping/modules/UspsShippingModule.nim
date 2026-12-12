@@ -48,7 +48,7 @@ proc initUspsShippingModule*(this: UspsShippingModule) =
         discard
 
 proc newUspsShippingModule*(): UspsShippingModule =
-    result = UspsShippingModule()
+    result = jnewNamed(UspsShippingModule(), "org.allbinary.business.user.commerce.shipping.modules.UspsShippingModule")
     initUspsShippingModule(result)
 
 method getCost*(this: UspsShippingModule, order: OrderInterface): Money {.discardable.} =

@@ -45,7 +45,7 @@ proc initProgressPaintable*(this: ProgressPaintable, progressCanvas: ProgressCan
         this.progressCanvas = progressCanvas
 
 proc newProgressPaintable*(progressCanvas: ProgressCanvas): ProgressPaintable =
-    result = ProgressPaintable()
+    result = jnewNamed(ProgressPaintable(), "org.allbinary.graphics.canvas.transition.progress.ProgressPaintable")
     initProgressPaintable(result, progressCanvas)
 
 method paint*(this: ProgressPaintable, graphics: Graphics) =

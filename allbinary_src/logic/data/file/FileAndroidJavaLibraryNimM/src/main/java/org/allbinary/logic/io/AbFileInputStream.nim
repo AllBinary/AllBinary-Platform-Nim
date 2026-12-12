@@ -58,7 +58,7 @@ proc initAbFileInputStream*(this: AbFileInputStream, fileInputStream: FileInputS
         this.fileInputStream = fileInputStream
 
 proc newAbFileInputStream*(fileInputStream: FileInputStream): AbFileInputStream =
-    result = AbFileInputStream()
+    result = jnewNamed(AbFileInputStream(), "org.allbinary.logic.io.AbFileInputStream")
     initAbFileInputStream(result, fileInputStream)
 
 method mark*(this: AbFileInputStream, readlimit: int32) =

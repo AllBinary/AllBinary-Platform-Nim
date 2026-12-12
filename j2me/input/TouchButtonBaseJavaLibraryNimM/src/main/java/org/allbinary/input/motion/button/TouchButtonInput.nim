@@ -67,7 +67,7 @@ proc initTouchButtonInput*(this: TouchButtonInput, id: int32, name: string) =
         inputFactory.add(this.getId(), this)
 
 proc newTouchButtonInput*(id: int32, name: string): TouchButtonInput =
-    result = TouchButtonInput()
+    result = jnewNamed(TouchButtonInput(), "org.allbinary.input.motion.button.TouchButtonInput")
     initTouchButtonInput(result, id, name)
 
 method update*(this: TouchButtonInput, inputToGameKeyMapping: InputToGameKeyMapping) {.base.} =

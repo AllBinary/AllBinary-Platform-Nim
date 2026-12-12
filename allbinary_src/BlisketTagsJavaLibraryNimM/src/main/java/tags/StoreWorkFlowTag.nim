@@ -67,7 +67,7 @@ proc initStoreWorkFlowTag*(this: StoreWorkFlowTag) =
             this.logUtilOfStoreWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newStoreWorkFlowTag*(): StoreWorkFlowTag =
-    result = StoreWorkFlowTag()
+    result = jnewNamed(StoreWorkFlowTag(), "tags.StoreWorkFlowTag")
     initStoreWorkFlowTag(result)
 
 method setName*(this: StoreWorkFlowTag, value: string) =

@@ -61,13 +61,13 @@ proc initBasicStoreFrontsEntity*(this: BasicStoreFrontsEntity) =
         this.setTable(this.tableNameOfBasicStoreFrontsEntity)
 
 proc newBasicStoreFrontsEntity*(): BasicStoreFrontsEntity =
-    result = BasicStoreFrontsEntity()
+    result = jnewNamed(BasicStoreFrontsEntity(), "org.allbinary.business.context.modules.storefronts.BasicStoreFrontsEntity")
     initBasicStoreFrontsEntity(result)
 
 method getStoreFrontInterface*(this: BasicStoreFrontsEntity, name: string): BasicStoreFrontInterface {.base, discardable.} =
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, name)
-        var storeHashMap: HashMap = procCall InitSql(this).getRow(keysAndValues)
+        var storeHashMap: HashMap = procCall(InitSql(this).getRow(keysAndValues))
         if (jIsNil(storeHashMap)):
             raise newJException("Exception", jstr("No Such Store: ") & jstr(name))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().FACTORYERROR):

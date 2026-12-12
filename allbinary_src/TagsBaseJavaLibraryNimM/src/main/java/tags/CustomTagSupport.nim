@@ -42,7 +42,7 @@ proc initCustomTagSupport*(this: CustomTagSupport) =
     this.initFieldsCustomTagSupport()
 
 proc newCustomTagSupport*(): CustomTagSupport =
-    result = CustomTagSupport()
+    result = jnewNamed(CustomTagSupport(), "tags.CustomTagSupport")
     initCustomTagSupport(result)
 
 when declared(newCustomTagSupportHook0):

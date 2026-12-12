@@ -33,7 +33,7 @@ proc initAndroidUtil*(this: AndroidUtil) =
         discard
 
 proc newAndroidUtil*(): AndroidUtil =
-    result = AndroidUtil()
+    result = jnewNamed(AndroidUtil(), "org.allbinary.AndroidUtil")
     initAndroidUtil(result)
 
 proc isMemoryRestrictive*(t: typedesc[AndroidUtil]): bool {.discardable.} =

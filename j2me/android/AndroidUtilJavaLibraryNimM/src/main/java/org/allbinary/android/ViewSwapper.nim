@@ -56,7 +56,7 @@ proc initViewSwapper*(this: ViewSwapper, activity: Activity, rootViewId: int32) 
         this.rootViewId = rootViewId
 
 proc newViewSwapper*(activity: Activity, rootViewId: int32): ViewSwapper =
-    result = ViewSwapper()
+    result = jnewNamed(ViewSwapper(), "org.allbinary.android.ViewSwapper")
     initViewSwapper(result, activity, rootViewId)
 
 method setMainViews*(this: ViewSwapper, viewArray: JArray[View]) {.base.} =

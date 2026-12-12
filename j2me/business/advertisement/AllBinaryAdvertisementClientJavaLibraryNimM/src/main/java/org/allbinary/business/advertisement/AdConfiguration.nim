@@ -48,12 +48,12 @@ proc initFieldsAdConfiguration(this: AdConfiguration) =
 
 proc initAdConfiguration*(this: AdConfiguration, advertIdArray: JArray[JObject]) =
         this.initFieldsAdConfiguration()
-        this.INNERACTIVE = jstr(advertIdArray[0])
-        this.ADMOB = jstr(advertIdArray[1])
-        this.LEADBOLT = jstr(advertIdArray[2])
+        this.INNERACTIVE = jCastString(advertIdArray[0])
+        this.ADMOB = jCastString(advertIdArray[1])
+        this.LEADBOLT = jCastString(advertIdArray[2])
 
 proc newAdConfiguration*(advertIdArray: JArray[JObject]): AdConfiguration =
-    result = AdConfiguration()
+    result = jnewNamed(AdConfiguration(), "org.allbinary.business.advertisement.AdConfiguration")
     initAdConfiguration(result, advertIdArray)
 
 method getValidAdSpots*(this: AdConfiguration): JArray[Direction] {.base, discardable.} =

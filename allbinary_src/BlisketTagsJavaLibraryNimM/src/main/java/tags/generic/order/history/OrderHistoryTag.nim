@@ -63,7 +63,7 @@ proc initOrderHistoryTag*(this: OrderHistoryTag) =
         discard
 
 proc newOrderHistoryTag*(): OrderHistoryTag =
-    result = OrderHistoryTag()
+    result = jnewNamed(OrderHistoryTag(), "tags.generic.order.history.OrderHistoryTag")
     initOrderHistoryTag(result)
 
 method setStatus*(this: OrderHistoryTag, value: string) =
@@ -74,7 +74,7 @@ method setOrderStatus*(this: OrderHistoryTag): string {.discardable.} =
             var anyType: JObject = newOrderHistoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod("setOrderStatus", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -101,7 +101,7 @@ method doStartTag*(this: OrderHistoryTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

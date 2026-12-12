@@ -68,7 +68,7 @@ proc initUsersValidationView*(this: UsersValidationView, transformInfoInterface:
         this.userVector = UserEntityFactory.getInstance().getCustomers()
 
 proc newUsersValidationView*(transformInfoInterface: TransformInfoInterface): UsersValidationView =
-    result = UsersValidationView()
+    result = jnewNamed(UsersValidationView(), "views.generic.user.UsersValidationView")
     initUsersValidationView(result, transformInfoInterface)
 
 method isValid*(this: UsersValidationView): bool {.discardable.} =
@@ -99,7 +99,7 @@ method toValidationInfoNode*(this: UsersValidationView, document: Document): Nod
         return nil
 
 method getTransformInfoInterface*(this: UsersValidationView): TransformInfoInterface {.discardable.} =
-        return procCall UsersView(this).getTransformInfoInterface()
+        return procCall(UsersView(this).getTransformInfoInterface())
 
 when declared(newUsersValidationViewHook1):
     newUsersValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UsersView = newUsersValidationView(transformInfoInterface)

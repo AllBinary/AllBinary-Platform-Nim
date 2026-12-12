@@ -46,7 +46,7 @@ proc initAndroidAPI1KeyFactory*(this: AndroidAPI1KeyFactory) =
         discard
 
 proc newAndroidAPI1KeyFactory*(): AndroidAPI1KeyFactory =
-    result = AndroidAPI1KeyFactory()
+    result = jnewNamed(AndroidAPI1KeyFactory(), "org.allbinary.game.input.AndroidAPI1KeyFactory")
     initAndroidAPI1KeyFactory(result)
 
 when defined(jStaticCheck):

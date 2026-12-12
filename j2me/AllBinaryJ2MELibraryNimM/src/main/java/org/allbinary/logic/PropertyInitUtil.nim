@@ -51,7 +51,7 @@ proc initPropertyInitUtil*(this: PropertyInitUtil) =
     discard
 
 proc newPropertyInitUtil*(): PropertyInitUtil =
-    result = PropertyInitUtil()
+    result = jnewNamed(PropertyInitUtil(), "org.allbinary.logic.PropertyInitUtil")
     initPropertyInitUtil(result)
 
 proc getInstance*(t: typedesc[PropertyInitUtil], value: int32): PropertyInitUtil {.discardable.} =

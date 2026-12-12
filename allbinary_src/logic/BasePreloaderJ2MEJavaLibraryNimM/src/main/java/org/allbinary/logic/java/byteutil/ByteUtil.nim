@@ -55,7 +55,7 @@ proc initByteUtil*(this: ByteUtil) =
         discard
 
 proc newByteUtil*(): ByteUtil =
-    result = ByteUtil()
+    result = jnewNamed(ByteUtil(), "org.allbinary.logic.java.byteutil.ByteUtil")
     initByteUtil(result)
 
 method `xor`*(this: ByteUtil, array: JArray[int8], mask: int8): JArray[int8] {.base, discardable.} =

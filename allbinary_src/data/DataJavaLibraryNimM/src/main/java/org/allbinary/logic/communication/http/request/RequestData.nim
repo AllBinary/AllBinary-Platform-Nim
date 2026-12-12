@@ -91,6 +91,6 @@ proc initRequestData*(this: RequestData) =
         discard
 
 proc newRequestData*(): RequestData =
-    result = RequestData()
+    result = jnewNamed(RequestData(), "org.allbinary.logic.communication.http.request.RequestData")
     initRequestData(result)
 

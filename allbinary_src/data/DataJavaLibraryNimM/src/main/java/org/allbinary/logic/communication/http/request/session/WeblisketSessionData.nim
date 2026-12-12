@@ -151,6 +151,6 @@ proc initWeblisketSessionData*(this: WeblisketSessionData) =
         discard
 
 proc newWeblisketSessionData*(): WeblisketSessionData =
-    result = WeblisketSessionData()
+    result = jnewNamed(WeblisketSessionData(), "org.allbinary.logic.communication.http.request.session.WeblisketSessionData")
     initWeblisketSessionData(result)
 

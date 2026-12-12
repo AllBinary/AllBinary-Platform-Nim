@@ -116,7 +116,7 @@ proc initTrueTypeFontUtil*(this: TrueTypeFontUtil) =
         this.widthScale = (if (this.scale == 2): 1.2'f32 else: 1.0'f32)
 
 proc newTrueTypeFontUtil*(): TrueTypeFontUtil =
-    result = TrueTypeFontUtil()
+    result = jnewNamed(TrueTypeFontUtil(), "org.allbinary.emulator.device.TrueTypeFontUtil")
     initTrueTypeFontUtil(result)
 
 method getFontBitmapGL*(this: TrueTypeFontUtil, gl: GL10, filename: string, cellSize: int32, basicColor: BasicColor): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

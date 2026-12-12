@@ -41,7 +41,7 @@ proc initScrollOverAllowOutsideAtEndAI*(this: ScrollOverAllowOutsideAtEndAI, own
         initBasicAI(this, ownerLayerInterface, gameInput)
 
 proc newScrollOverAllowOutsideAtEndAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ScrollOverAllowOutsideAtEndAI =
-    result = ScrollOverAllowOutsideAtEndAI()
+    result = jnewNamed(ScrollOverAllowOutsideAtEndAI(), "org.allbinary.game.ag.ai.ScrollOverAllowOutsideAtEndAI")
     initScrollOverAllowOutsideAtEndAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: ScrollOverAllowOutsideAtEndAI, allBinaryLayerManager: AllBinaryLayerManager) =

@@ -105,7 +105,7 @@ proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, lab
         this.setInputRobotInterface(InputRobotFactory.getInstance().get(inputTypeString))
 
 proc newBasicProfileActionScriptInput*(label: string, node: Node): BasicProfileActionScriptInput =
-    result = BasicProfileActionScriptInput()
+    result = jnewNamed(BasicProfileActionScriptInput(), "org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput")
     initBasicProfileActionScriptInput(result, label, node)
 
 proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, label: string) =
@@ -116,11 +116,11 @@ proc initBasicProfileActionScriptInput*(this: BasicProfileActionScriptInput, lab
         let hashtable: ABHashtable = ABHashtable(JObject(inputRobotFactory.get()))
         let set: Set = hashtable.keySet()
         let `iterator`: Iterator = set.`iterator`()
-        this.setInputRobotInterface(inputRobotFactory.get(jstr(`iterator`.next())))
+        this.setInputRobotInterface(inputRobotFactory.get(jCastString(`iterator`.next())))
         this.setTime(0)
 
 proc newBasicProfileActionScriptInput*(label: string): BasicProfileActionScriptInput =
-    result = BasicProfileActionScriptInput()
+    result = jnewNamed(BasicProfileActionScriptInput(), "org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput")
     initBasicProfileActionScriptInput(result, label)
 
 method getTime*(this: BasicProfileActionScriptInput): int32 {.discardable.} =
@@ -148,7 +148,7 @@ method getInputRobotInterface*(this: BasicProfileActionScriptInput): InputRobotI
 
 method toString*(this: BasicProfileActionScriptInput): string {.discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall BasicProfileActionScriptProcessor(this).toString())
+        stringBuffer.append(procCall(BasicProfileActionScriptProcessor(this).toString()))
         stringBuffer.append(" Input Type: ")
         if (not jIsNil(this.getInputRobotInterface())):
             stringBuffer.append(this.getInputRobotInterface().getName())

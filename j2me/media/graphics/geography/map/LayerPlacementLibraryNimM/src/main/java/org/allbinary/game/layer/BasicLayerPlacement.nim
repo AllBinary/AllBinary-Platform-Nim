@@ -49,7 +49,7 @@ proc initBasicLayerPlacement*(this: BasicLayerPlacement, layerType: LayerPlaceme
         this.height = height
 
 proc newBasicLayerPlacement*(layerType: LayerPlacementType, width: int32, height: int32): BasicLayerPlacement =
-    result = BasicLayerPlacement()
+    result = jnewNamed(BasicLayerPlacement(), "org.allbinary.game.layer.BasicLayerPlacement")
     initBasicLayerPlacement(result, layerType, width, height)
 
 method getWidth*(this: BasicLayerPlacement): int32 {.base, discardable.} =

@@ -52,7 +52,7 @@ proc initStoreFrontOrdersHistoryStatisticsView*(this: StoreFrontOrdersHistorySta
         this.storeFrontOrdersHistoryStatisticsInterface = storeFrontOrdersHistoryStatisticsInterface
 
 proc newStoreFrontOrdersHistoryStatisticsView*(storeFrontOrdersHistoryStatisticsInterface: StoreFrontOrdersHistoryStatisticsInterface): StoreFrontOrdersHistoryStatisticsView =
-    result = StoreFrontOrdersHistoryStatisticsView()
+    result = jnewNamed(StoreFrontOrdersHistoryStatisticsView(), "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsView")
     initStoreFrontOrdersHistoryStatisticsView(result, storeFrontOrdersHistoryStatisticsInterface)
 
 method toXmlNode*(this: StoreFrontOrdersHistoryStatisticsView, document: Document): Node {.discardable.} =

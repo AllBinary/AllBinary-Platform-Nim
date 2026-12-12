@@ -32,7 +32,7 @@ proc initResizableEmptyListener*(this: ResizableEmptyListener) =
     discard
 
 proc newResizableEmptyListener*(): ResizableEmptyListener =
-    result = ResizableEmptyListener()
+    result = jnewNamed(ResizableEmptyListener(), "org.allbinary.graphics.ResizableEmptyListener")
     initResizableEmptyListener(result)
 
 method onResizable*(this: ResizableEmptyListener, isResizable: bool) =

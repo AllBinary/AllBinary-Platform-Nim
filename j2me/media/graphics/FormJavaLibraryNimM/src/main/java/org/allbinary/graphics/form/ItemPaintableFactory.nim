@@ -50,7 +50,7 @@ proc initItemPaintableFactory*(this: ItemPaintableFactory) =
     initItemPaintable(this)
 
 proc newItemPaintableFactory*(): ItemPaintableFactory =
-    result = ItemPaintableFactory()
+    result = jnewNamed(ItemPaintableFactory(), "org.allbinary.graphics.form.ItemPaintableFactory")
     initItemPaintableFactory(result)
 
 proc getInstance*(t: typedesc[ItemPaintableFactory]): ItemPaintableFactory {.discardable.} =

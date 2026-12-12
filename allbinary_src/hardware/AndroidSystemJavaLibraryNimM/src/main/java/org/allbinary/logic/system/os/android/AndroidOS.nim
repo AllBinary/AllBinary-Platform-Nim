@@ -124,7 +124,7 @@ proc initAndroidOS*(this: AndroidOS) =
         this.stringBuffer.append(commonStrings.SPACE)
 
 proc newAndroidOS*(): AndroidOS =
-    result = AndroidOS()
+    result = jnewNamed(AndroidOS(), "org.allbinary.logic.system.os.android.AndroidOS")
     initAndroidOS(result)
 
 method isOverScan*(this: AndroidOS): bool {.discardable.} =
@@ -141,7 +141,7 @@ method getOverScanYPercent*(this: AndroidOS): int32 {.discardable.} =
 
 method toString*(this: AndroidOS): string {.discardable.} =
         var osBuffer: StringMaker = newStringMaker()
-        osBuffer.append(procCall GenericOperatingSystem(this).toString())
+        osBuffer.append(procCall(GenericOperatingSystem(this).toString()))
         osBuffer.append(CommonSeps.getInstance().SPACE)
         osBuffer.append("Other System Info: \n")
         osBuffer.append(this.stringBuffer.toString())

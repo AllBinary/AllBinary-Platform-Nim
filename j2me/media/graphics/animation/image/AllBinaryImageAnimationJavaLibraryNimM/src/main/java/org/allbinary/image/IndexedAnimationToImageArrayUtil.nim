@@ -36,7 +36,7 @@ proc initIndexedAnimationToImageArrayUtil*(this: IndexedAnimationToImageArrayUti
     discard
 
 proc newIndexedAnimationToImageArrayUtil*(): IndexedAnimationToImageArrayUtil =
-    result = IndexedAnimationToImageArrayUtil()
+    result = jnewNamed(IndexedAnimationToImageArrayUtil(), "org.allbinary.image.IndexedAnimationToImageArrayUtil")
     initIndexedAnimationToImageArrayUtil(result)
 
 proc getInstance*(t: typedesc[IndexedAnimationToImageArrayUtil], width: int32, height: int32, sequentialAnimationInterface: IndexedAnimation): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.discardable.} =

@@ -130,7 +130,7 @@ proc initInventorySearchUtil*(this: InventorySearchUtil) =
     this.initFieldsInventorySearchUtil()
 
 proc newInventorySearchUtil*(): InventorySearchUtil =
-    result = InventorySearchUtil()
+    result = jnewNamed(InventorySearchUtil(), "views.generic.inventory.InventorySearchUtil")
     initInventorySearchUtil(result)
 
 proc getInstance*(t: typedesc[InventorySearchUtil]): InventorySearchUtil {.discardable.} =
@@ -149,7 +149,7 @@ method getBasicItemIdColumn*(this: InventorySearchUtil, searchRequest: SearchReq
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var subStore: string = jstr(subStoreVector.get(index))
+                var subStore: string = jCastString(subStoreVector.get(index))
                 var substoreIdColumn: BasicArrayList = inventorySearchUtil.getColumnWhereLike(inventoryEntityInterface, subStore, this.basicItemData.ID)
                 column.addAllList(substoreIdColumn)
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PRODUCTSEARCHLOGGING):
@@ -173,7 +173,7 @@ method search*(this: InventorySearchUtil, abeClientInformation: AbeClientInforma
             var pageLength: int32 = searchParams.getLengthInt().intValue()
             var savedPagesInRange: int32 = 0
             var columnValueHashMap: HashMap = searchParams.get()
-            var keyword: string = newReplace("-", CommonSeps.getInstance().SPACE).all(jstr(columnValueHashMap.get(this.basicItemData.KEYWORDS)))
+            var keyword: string = newReplace("-", CommonSeps.getInstance().SPACE).all(jCastString(columnValueHashMap.get(this.basicItemData.KEYWORDS)))
             if StringValidationUtil.getInstance().isEmpty(keyword):
                 return nil
             var stringBuffer: StringMaker = newStringMaker()
@@ -200,7 +200,7 @@ method search*(this: InventorySearchUtil, abeClientInformation: AbeClientInforma
                     var index: int32 = 0
                     while index < size:
                         defer: index = index +% 1
-                        var product: string = jNewString(jstr(column.get(index)))
+                        var product: string = jNewString(jCastString(column.get(index)))
                         var itemInterface: ItemInterface = inventoryEntityInterface.getItem(product)
                         var keywords: string = itemInterface.getKeywords()
                         keywords = jToUpperCase(keywords)

@@ -108,7 +108,7 @@ proc initTransformTemplateCustomizerUtil*(this: TransformTemplateCustomizerUtil)
         this.GLOBALS_UPDATE = jstr(commonStrings.UPDATE) & jstr(SPACE)
 
 proc newTransformTemplateCustomizerUtil*(): TransformTemplateCustomizerUtil =
-    result = TransformTemplateCustomizerUtil()
+    result = jnewNamed(TransformTemplateCustomizerUtil(), "org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil")
     initTransformTemplateCustomizerUtil(result)
 
 method getPageNameHack*(this: TransformTemplateCustomizerUtil, viewName: string, storeName: string): string {.base, discardable.} =

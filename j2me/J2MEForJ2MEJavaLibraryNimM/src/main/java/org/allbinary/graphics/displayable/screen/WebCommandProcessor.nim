@@ -72,7 +72,7 @@ proc initWebCommandProcessor*(this: WebCommandProcessor) =
     this.initFieldsWebCommandProcessor()
 
 proc newWebCommandProcessor*(): WebCommandProcessor =
-    result = WebCommandProcessor()
+    result = jnewNamed(WebCommandProcessor(), "org.allbinary.graphics.displayable.screen.WebCommandProcessor")
     initWebCommandProcessor(result)
 
 proc getInstance*(t: typedesc[WebCommandProcessor]): WebCommandProcessor {.discardable.} =

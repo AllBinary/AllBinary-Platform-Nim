@@ -153,7 +153,7 @@ proc initGenericProfileDataWorkerType*(this: GenericProfileDataWorkerType, name:
         GenericProfileDataWorkerType.hashMap.put(this.getName(), this)
 
 proc newGenericProfileDataWorkerType*(name: string): GenericProfileDataWorkerType =
-    result = GenericProfileDataWorkerType()
+    result = jnewNamed(GenericProfileDataWorkerType(), "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType")
     initGenericProfileDataWorkerType(result, name)
 
 method getName*(this: GenericProfileDataWorkerType): string {.discardable.} =

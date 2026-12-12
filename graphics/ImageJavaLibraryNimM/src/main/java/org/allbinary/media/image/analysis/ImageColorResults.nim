@@ -54,7 +54,7 @@ proc initImageColorResults*(this: ImageColorResults) =
         this.setColorAverage(newColorAverage())
 
 proc newImageColorResults*(): ImageColorResults =
-    result = ImageColorResults()
+    result = jnewNamed(ImageColorResults(), "org.allbinary.media.image.analysis.ImageColorResults")
     initImageColorResults(result)
 
 method getColorRange*(this: ImageColorResults): ColorRange {.base, discardable.} =

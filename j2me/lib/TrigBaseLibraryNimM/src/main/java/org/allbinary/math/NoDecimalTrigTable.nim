@@ -1172,7 +1172,7 @@ proc initNoDecimalTrigTable*(this: NoDecimalTrigTable) =
         this.noDecimalTan[0] = int64(-174)
 
 proc newNoDecimalTrigTable*(): NoDecimalTrigTable =
-    result = NoDecimalTrigTable()
+    result = jnewNamed(NoDecimalTrigTable(), "org.allbinary.math.NoDecimalTrigTable")
     initNoDecimalTrigTable(result)
 
 method sin*(this: NoDecimalTrigTable, angle: int32): int64 {.base, discardable.} =

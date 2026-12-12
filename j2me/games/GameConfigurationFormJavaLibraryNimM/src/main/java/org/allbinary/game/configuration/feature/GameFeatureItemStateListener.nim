@@ -98,7 +98,7 @@ proc initGameFeatureItemStateListener*(this: GameFeatureItemStateListener, gameO
         GameFeatureItemStateListener.add(gameFeatureFactory.TICKABLE_LAYER_PROCESSOR)
 
 proc newGameFeatureItemStateListener*(gameOptionsForm: GameOptionsForm): GameFeatureItemStateListener =
-    result = GameFeatureItemStateListener()
+    result = jnewNamed(GameFeatureItemStateListener(), "org.allbinary.game.configuration.feature.GameFeatureItemStateListener")
     initGameFeatureItemStateListener(result, gameOptionsForm)
 
 proc add*(t: typedesc[GameFeatureItemStateListener], gameFeature: GameFeature) =

@@ -36,7 +36,7 @@ proc initDesktopGameInputMapping*(this: DesktopGameInputMapping) =
     initPCGameInputMapping(this)
 
 proc newDesktopGameInputMapping*(): DesktopGameInputMapping =
-    result = DesktopGameInputMapping()
+    result = jnewNamed(DesktopGameInputMapping(), "org.allbinary.game.input.DesktopGameInputMapping")
     initDesktopGameInputMapping(result)
 
 method getDefault*(this: DesktopGameInputMapping): InputToGameKeyMapping {.discardable.} =

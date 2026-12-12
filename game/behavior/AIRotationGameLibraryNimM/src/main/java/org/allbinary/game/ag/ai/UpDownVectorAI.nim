@@ -57,7 +57,7 @@ proc initUpDownVectorAI*(this: UpDownVectorAI, ownerLayerInterface: AllBinaryLay
         this.velocityInterface.getVelocityYBasicDecimalP().setint(0)
 
 proc newUpDownVectorAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): UpDownVectorAI =
-    result = UpDownVectorAI()
+    result = jnewNamed(UpDownVectorAI(), "org.allbinary.game.ag.ai.UpDownVectorAI")
     initUpDownVectorAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: UpDownVectorAI, allBinaryLayerManager: AllBinaryLayerManager) =

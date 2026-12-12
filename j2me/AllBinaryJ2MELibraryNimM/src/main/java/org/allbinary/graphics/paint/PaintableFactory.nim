@@ -34,7 +34,7 @@ proc initPaintableFactory*(this: PaintableFactory) =
     discard
 
 proc newPaintableFactory*(): PaintableFactory =
-    result = PaintableFactory()
+    result = jnewNamed(PaintableFactory(), "org.allbinary.graphics.paint.PaintableFactory")
     initPaintableFactory(result)
 
 method getInstance*(this: PaintableFactory): Paintable {.base, discardable.} =

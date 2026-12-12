@@ -58,7 +58,7 @@ proc initScreenScavangerRobot*(this: ScreenScavangerRobot) =
         discard
 
 proc newScreenScavangerRobot*(): ScreenScavangerRobot =
-    result = ScreenScavangerRobot()
+    result = jnewNamed(ScreenScavangerRobot(), "org.allbinary.input.media.image.capture.ScreenScavangerRobot")
     initScreenScavangerRobot(result)
 
 method getScreenAsBufferedImages*(this: ScreenScavangerRobot): JArray[BufferedImage] {.base, discardable.} =

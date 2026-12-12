@@ -74,7 +74,7 @@ proc initConstrainedMotionRectangles*(this: ConstrainedMotionRectangles, motionR
         this.setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
 
 proc newConstrainedMotionRectangles*(motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, motionRectangles: MotionRectangles): ConstrainedMotionRectangles =
-    result = ConstrainedMotionRectangles()
+    result = jnewNamed(ConstrainedMotionRectangles(), "org.allbinary.media.image.comparison.motion.ConstrainedMotionRectangles")
     initConstrainedMotionRectangles(result, motionRectangleConstraintsInterface, motionRectangles)
 
 method applyMotionRectangleConstraints*(this: ConstrainedMotionRectangles, motionRectangles: MotionRectangles) {.base.} =

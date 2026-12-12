@@ -46,7 +46,7 @@ proc initHtmlValueInput*(this: HtmlValueInput, before: string, `type`: string, n
         this.addAttribute(this.VALUE, value)
 
 proc newHtmlValueInput*(before: string, `type`: string, name: string, value: string, after: string): HtmlValueInput =
-    result = HtmlValueInput()
+    result = jnewNamed(HtmlValueInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput")
     initHtmlValueInput(result, before, `type`, name, value, after)
 
 when declared(newHtmlValueInputHook5):

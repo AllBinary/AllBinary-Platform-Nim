@@ -87,7 +87,7 @@ proc initWaypointBehaviorBase*(this: WaypointBehaviorBase) =
         this.ownedWaypointList = newBasicArrayListS(1)
 
 proc newWaypointBehaviorBase*(): WaypointBehaviorBase =
-    result = WaypointBehaviorBase()
+    result = jnewNamed(WaypointBehaviorBase(), "org.allbinary.game.layer.WaypointBehaviorBase")
     initWaypointBehaviorBase(result)
 
 method getName*(this: WaypointBehaviorBase): string {.discardable.} =

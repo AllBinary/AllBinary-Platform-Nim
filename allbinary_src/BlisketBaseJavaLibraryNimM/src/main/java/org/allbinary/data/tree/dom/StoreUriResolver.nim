@@ -76,7 +76,7 @@ proc initStoreUriResolver*(this: StoreUriResolver, parentTransformInfoInterface:
         this.basicURIResolver = basicURIResolver
 
 proc newStoreUriResolver*(parentTransformInfoInterface: TransformInfoInterface, basicURIResolver: BasicUriResolver): StoreUriResolver =
-    result = StoreUriResolver()
+    result = jnewNamed(StoreUriResolver(), "org.allbinary.data.tree.dom.StoreUriResolver")
     initStoreUriResolver(result, parentTransformInfoInterface, basicURIResolver)
 
 method resolve*(this: StoreUriResolver, href: string, base: string): Source {.discardable.} =

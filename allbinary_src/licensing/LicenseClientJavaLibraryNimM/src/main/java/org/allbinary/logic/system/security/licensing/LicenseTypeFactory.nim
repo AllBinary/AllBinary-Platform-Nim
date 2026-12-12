@@ -60,7 +60,7 @@ proc initLicenseTypeFactory*(this: LicenseTypeFactory) =
     this.initFieldsLicenseTypeFactory()
 
 proc newLicenseTypeFactory*(): LicenseTypeFactory =
-    result = LicenseTypeFactory()
+    result = jnewNamed(LicenseTypeFactory(), "org.allbinary.logic.system.security.licensing.LicenseTypeFactory")
     initLicenseTypeFactory(result)
 
 proc getInstance*(t: typedesc[LicenseTypeFactory]): LicenseTypeFactory {.discardable.} =

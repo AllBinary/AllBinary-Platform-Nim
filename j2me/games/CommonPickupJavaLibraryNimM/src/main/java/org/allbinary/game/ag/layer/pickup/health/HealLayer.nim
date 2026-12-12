@@ -49,7 +49,7 @@ proc initHealLayer*(this: HealLayer) =
         initAllBinaryLayer(this, StringUtil.getInstance().EMPTY_STRING, newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD())
 
 proc newHealLayer*(): HealLayer =
-    result = HealLayer()
+    result = jnewNamed(HealLayer(), "org.allbinary.game.ag.layer.pickup.health.HealLayer")
     initHealLayer(result)
 
 method paint*(this: HealLayer, graphics: Graphics) =

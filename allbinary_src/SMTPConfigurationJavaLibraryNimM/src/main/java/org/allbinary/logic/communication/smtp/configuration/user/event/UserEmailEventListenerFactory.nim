@@ -42,7 +42,7 @@ proc initUserEmailEventListenerFactory*(this: UserEmailEventListenerFactory) =
         discard
 
 proc newUserEmailEventListenerFactory*(): UserEmailEventListenerFactory =
-    result = UserEmailEventListenerFactory()
+    result = jnewNamed(UserEmailEventListenerFactory(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventListenerFactory")
     initUserEmailEventListenerFactory(result)
 
 proc getInstance*(t: typedesc[UserEmailEventListenerFactory], abeClientInformation: AbeClientInformationInterface, userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface, userInterface: UserInterface): UserEmailEventListenerInterface {.discardable.} =

@@ -69,7 +69,7 @@ proc initActualRotationAnimation*(this: ActualRotationAnimation, jouter: LazyIma
         this.lazyImageRotationAnimation = lazyImageRotationAnimation
 
 proc newActualRotationAnimation*(jouter: LazyImageRotationAnimation, lazyImageRotationAnimation: LazyImageRotationAnimation, animationBehavior: AnimationBehavior): ActualRotationAnimation =
-    result = ActualRotationAnimation()
+    result = jnewNamed(ActualRotationAnimation(), "org.allbinary.animation.image.ActualRotationAnimation")
     initActualRotationAnimation(result, jouter, lazyImageRotationAnimation, animationBehavior)
 
 method setFrame*(this: ActualRotationAnimation, index: int32) =

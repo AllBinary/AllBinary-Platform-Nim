@@ -38,7 +38,7 @@ proc initLongUtil*(this: LongUtil) =
         discard
 
 proc newLongUtil*(): LongUtil =
-    result = LongUtil()
+    result = jnewNamed(LongUtil(), "org.allbinary.logic.java.number.LongUtil")
     initLongUtil(result)
 
 proc fillIn*(t: typedesc[LongUtil], `end`: string): string {.discardable.} =

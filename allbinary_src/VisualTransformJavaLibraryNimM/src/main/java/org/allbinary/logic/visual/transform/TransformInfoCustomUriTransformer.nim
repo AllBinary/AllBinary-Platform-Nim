@@ -46,7 +46,7 @@ proc initTransformInfoCustomUriTransformer*(this: TransformInfoCustomUriTransfor
         this.setURIResolver(URIResolver(JObject(newCustomUriResolver(transformInfoObjectConfigInterface.getImportUriPath(), BasicUriResolver(JObject(this.getURIResolver()))))))
 
 proc newTransformInfoCustomUriTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInfoCustomUriTransformer =
-    result = TransformInfoCustomUriTransformer()
+    result = jnewNamed(TransformInfoCustomUriTransformer(), "org.allbinary.logic.visual.transform.TransformInfoCustomUriTransformer")
     initTransformInfoCustomUriTransformer(result, abeClientInformation, transformInfoInterface)
 
 when declared(newTransformInfoCustomUriTransformerHook2):

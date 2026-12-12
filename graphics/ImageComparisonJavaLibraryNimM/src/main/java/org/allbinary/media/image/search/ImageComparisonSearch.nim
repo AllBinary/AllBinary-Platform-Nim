@@ -103,7 +103,7 @@ proc initImageComparisonSearch*(this: ImageComparisonSearch, bufferedImage: Buff
             this.logUtil.putF(jstr("2: ") & jstr(imageUtil.toString(bufferedImage2)), this, this.commonStrings.CONSTRUCTOR)
 
 proc newImageComparisonSearch*(bufferedImage: BufferedImage, bufferedImage2: BufferedImage, tolerance: int32): ImageComparisonSearch =
-    result = ImageComparisonSearch()
+    result = jnewNamed(ImageComparisonSearch(), "org.allbinary.media.image.search.ImageComparisonSearch")
     initImageComparisonSearch(result, bufferedImage, bufferedImage2, tolerance)
 
 method getMatchingPercent*(this: ImageComparisonSearch): float32 {.base, discardable.} =

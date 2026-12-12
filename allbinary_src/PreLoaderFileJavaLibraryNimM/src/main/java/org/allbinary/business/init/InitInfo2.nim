@@ -57,7 +57,7 @@ proc initInitInfo2*(this: InitInfo2) =
     this.initFieldsInitInfo2()
 
 proc newInitInfo2*(): InitInfo2 =
-    result = InitInfo2()
+    result = jnewNamed(InitInfo2(), "org.allbinary.business.init.InitInfo2")
     initInitInfo2(result)
 
 proc getInstance*(t: typedesc[InitInfo2]): InitInfo2 {.discardable.} =

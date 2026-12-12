@@ -96,7 +96,7 @@ proc initTechnologyRTSInterfaceImageItem*(this: TechnologyRTSInterfaceImageItem,
         this.update()
 
 proc newTechnologyRTSInterfaceImageItem*(label: string, img: JQ_javax_microedition_lcdui_ImageModule.Image, layout: int32, altText: string, basicColor: BasicColor, rtsInterface: RTSInterface): TechnologyRTSInterfaceImageItem =
-    result = TechnologyRTSInterfaceImageItem()
+    result = jnewNamed(TechnologyRTSInterfaceImageItem(), "org.allbinary.game.layer.TechnologyRTSInterfaceImageItem")
     initTechnologyRTSInterfaceImageItem(result, label, img, layout, altText, basicColor, rtsInterface)
 
 method updateMeasurement*(this: TechnologyRTSInterfaceImageItem, graphics: Graphics) =
@@ -122,7 +122,7 @@ method update*(this: TechnologyRTSInterfaceImageItem) {.base.} =
 
 method paintXY*(this: TechnologyRTSInterfaceImageItem, graphics: Graphics, x: int32, y: int32) =
         this.myFontProcessorOfTechnologyRTSInterfaceImageItem.process(graphics)
-        jSuperStatement(procCall ABCustomImageItem(this).paintXY(graphics, x, y))
+        jSuperStatement(procCall(ABCustomImageItem(this).paintXY(graphics, x, y)))
         var xa: int32 = x +% 2
         graphics.drawString(this.COST, xa, y +% this.adjustedCostLabelY, 0)
         graphics.drawString(this.DOLLAR, xa, y +% this.adjustedCostY, 0)

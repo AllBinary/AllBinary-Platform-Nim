@@ -68,7 +68,7 @@ proc initImageHealthGraphic*(this: ImageHealthGraphic, animationInterface: Anima
                         this.animationInterface.paint(this.image[numOfHealth].getGraphics(), numOfHealth *% 10, 0)
 
 proc newImageHealthGraphic*(animationInterface: AnimationInterface, healthInterface: HealthInterface, location: int32, direction: int32): ImageHealthGraphic =
-    result = ImageHealthGraphic()
+    result = jnewNamed(ImageHealthGraphic(), "org.allbinary.game.layer.hud.basic.ImageHealthGraphic")
     initImageHealthGraphic(result, animationInterface, healthInterface, location, direction)
 
 method paint*(this: ImageHealthGraphic, graphics: Graphics) =

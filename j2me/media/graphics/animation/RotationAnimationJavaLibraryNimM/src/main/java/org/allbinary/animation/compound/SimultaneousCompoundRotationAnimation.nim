@@ -78,7 +78,7 @@ proc initSimultaneousCompoundRotationAnimation*(this: SimultaneousCompoundRotati
         this.animationInterfaceArray = animationInterfaceArray
 
 proc newSimultaneousCompoundRotationAnimation*(animationInterfaceArray: JArray[RotationAnimation], animationBehavior: AnimationBehavior): SimultaneousCompoundRotationAnimation =
-    result = SimultaneousCompoundRotationAnimation()
+    result = jnewNamed(SimultaneousCompoundRotationAnimation(), "org.allbinary.animation.compound.SimultaneousCompoundRotationAnimation")
     initSimultaneousCompoundRotationAnimation(result, animationInterfaceArray, animationBehavior)
 
 method setFrame*(this: SimultaneousCompoundRotationAnimation, frameIndex: int32) =

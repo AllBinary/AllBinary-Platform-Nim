@@ -51,7 +51,7 @@ proc initVisitorFileFilter*(this: VisitorFileFilter, booleanVisitorInterface: Vi
         this.booleanVisitorInterface = booleanVisitorInterface
 
 proc newVisitorFileFilter*(booleanVisitorInterface: VisitorInterface): VisitorFileFilter =
-    result = VisitorFileFilter()
+    result = jnewNamed(VisitorFileFilter(), "org.allbinary.logic.io.file.filter.VisitorFileFilter")
     initVisitorFileFilter(result, booleanVisitorInterface)
 
 method accept*(this: VisitorFileFilter, file: JFile): bool {.discardable.} =

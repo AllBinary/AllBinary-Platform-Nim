@@ -67,7 +67,7 @@ proc initEditGlobalsValidationView*(this: EditGlobalsValidationView, transformIn
         this.initFieldsEditGlobalsValidationView()
 
 proc newEditGlobalsValidationView*(transformInfoInterface: TransformInfoInterface): EditGlobalsValidationView =
-    result = EditGlobalsValidationView()
+    result = jnewNamed(EditGlobalsValidationView(), "views.business.context.modules.storefront.customizer.includes.globals.EditGlobalsValidationView")
     initEditGlobalsValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditGlobalsValidationView): bool {.base, discardable.} =
@@ -97,7 +97,7 @@ method toValidationInfoNode*(this: EditGlobalsValidationView, document: Document
         return nil
 
 method getTransformInfoInterface*(this: EditGlobalsValidationView): TransformInfoInterface {.discardable.} =
-        return procCall GlobalsView(this).getTransformInfoInterface()
+        return procCall(GlobalsView(this).getTransformInfoInterface())
 
 when declared(newEditGlobalsValidationViewHook1):
     newEditGlobalsValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): GlobalsView = newEditGlobalsValidationView(transformInfoInterface)

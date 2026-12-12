@@ -67,6 +67,6 @@ proc initGenericProfileActionScriptOutputData*(this: GenericProfileActionScriptO
         discard
 
 proc newGenericProfileActionScriptOutputData*(): GenericProfileActionScriptOutputData =
-    result = GenericProfileActionScriptOutputData()
+    result = jnewNamed(GenericProfileActionScriptOutputData(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData")
     initGenericProfileActionScriptOutputData(result)
 

@@ -40,13 +40,13 @@ proc initIncludeFileExtensionsBooleanFileVisitor*(this: IncludeFileExtensionsBoo
         initBooleanFileVisitor(this, filterStringBasicArrayList)
 
 proc newIncludeFileExtensionsBooleanFileVisitor*(filterStringBasicArrayList: BasicArrayList): IncludeFileExtensionsBooleanFileVisitor =
-    result = IncludeFileExtensionsBooleanFileVisitor()
+    result = jnewNamed(IncludeFileExtensionsBooleanFileVisitor(), "org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor")
     initIncludeFileExtensionsBooleanFileVisitor(result, filterStringBasicArrayList)
 
 method visit*(this: IncludeFileExtensionsBooleanFileVisitor, file: AbFile): bool {.discardable.} =
         if this.getFilterStringBasicArrayList().size() == 0:
             return false
-        return procCall BooleanFileVisitor(this).visit(file)
+        return procCall(BooleanFileVisitor(this).visit(file))
 
 method visit*(this: IncludeFileExtensionsBooleanFileVisitor, file: AbFile, fileNameString: string): bool {.discardable.} =
         var fileNameAndExtension: string = file.getPath()

@@ -49,14 +49,14 @@ proc initLicensingException*(this: LicensingException) =
         discard
 
 proc newLicensingException*(): LicensingException =
-    result = LicensingException()
+    result = jnewNamed(LicensingException(), "org.allbinary.logic.system.security.licensing.LicensingException")
     initLicensingException(result)
 
 proc initLicensingException*(this: LicensingException, msg: string) =
         initJException(this, msg)
 
 proc newLicensingException*(msg: string): LicensingException =
-    result = LicensingException()
+    result = jnewNamed(LicensingException(), "org.allbinary.logic.system.security.licensing.LicensingException")
     initLicensingException(result, msg)
 
 when declared(newLicensingExceptionHook0):

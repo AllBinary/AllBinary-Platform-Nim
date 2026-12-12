@@ -31,7 +31,7 @@ proc initCenterViewPositionFactory*(this: CenterViewPositionFactory) =
     initCenterStaticViewPositionFactory(this)
 
 proc newCenterViewPositionFactory*(): CenterViewPositionFactory =
-    result = CenterViewPositionFactory()
+    result = jnewNamed(CenterViewPositionFactory(), "org.allbinary.view.CenterViewPositionFactory")
     initCenterViewPositionFactory(result)
 
 when declared(newCenterViewPositionFactoryHook0):

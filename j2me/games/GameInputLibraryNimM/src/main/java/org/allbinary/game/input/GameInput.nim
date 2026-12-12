@@ -67,7 +67,7 @@ proc initGameInput*(this: GameInput, gameKeyEventList: BasicArrayList, removalGa
         this.isRemoveDuplicateKeyPresses = Features.getInstance().isFeature(InputFeatureFactory.getInstance().REMOVE_DUPLICATE_KEY_PRESSES)
 
 proc newGameInput*(gameKeyEventList: BasicArrayList, removalGameKeyEventList: BasicArrayList): GameInput =
-    result = GameInput()
+    result = jnewNamed(GameInput(), "org.allbinary.game.input.GameInput")
     initGameInput(result, gameKeyEventList, removalGameKeyEventList)
 
 method add*(this: GameInput, gameKeyEvent: GameKeyEvent) {.base.} =

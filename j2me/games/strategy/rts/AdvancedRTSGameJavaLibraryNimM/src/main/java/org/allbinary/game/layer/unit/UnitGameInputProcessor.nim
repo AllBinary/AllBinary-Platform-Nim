@@ -42,7 +42,7 @@ proc initUnitGameInputProcessor*(this: UnitGameInputProcessor, unitLayer: UnitLa
         this.unitLayer = unitLayer
 
 proc newUnitGameInputProcessor*(unitLayer: UnitLayer): UnitGameInputProcessor =
-    result = UnitGameInputProcessor()
+    result = jnewNamed(UnitGameInputProcessor(), "org.allbinary.game.layer.unit.UnitGameInputProcessor")
     initUnitGameInputProcessor(result, unitLayer)
 
 when declared(newUnitGameInputProcessorHook1):

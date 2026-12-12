@@ -102,7 +102,7 @@ proc initAllBinaryAndroidImageRotationAnimationFactory*(this: AllBinaryAndroidIm
         this.resizeCanvasForRotation = resizeCanvasForRotation
 
 proc newAllBinaryAndroidImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryAndroidImageRotationAnimationFactory =
-    result = AllBinaryAndroidImageRotationAnimationFactory()
+    result = jnewNamed(AllBinaryAndroidImageRotationAnimationFactory(), "org.allbinary.animation.image.AllBinaryAndroidImageRotationAnimationFactory")
     initAllBinaryAndroidImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 
 method getCanvasImage*(this: AllBinaryAndroidImageRotationAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

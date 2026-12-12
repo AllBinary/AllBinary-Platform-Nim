@@ -51,7 +51,7 @@ proc initTouchButtonReverseResource*(this: TouchButtonReverseResource) =
         initTouchButtonResource(this, "/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png")
 
 proc newTouchButtonReverseResource*(): TouchButtonReverseResource =
-    result = TouchButtonReverseResource()
+    result = jnewNamed(TouchButtonReverseResource(), "org.allbinary.input.motion.button.TouchButtonReverseResource")
     initTouchButtonReverseResource(result)
 
 when defined(jStaticCheck):

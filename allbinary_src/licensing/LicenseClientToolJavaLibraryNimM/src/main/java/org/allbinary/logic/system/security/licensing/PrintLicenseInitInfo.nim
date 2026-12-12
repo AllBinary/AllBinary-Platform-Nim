@@ -60,7 +60,7 @@ proc initPrintLicenseInitInfo*(this: PrintLicenseInitInfo, options: JArray[strin
         LicenseInitInfoUtil.getInstance().setFilePath(jstr(PrintLicenseInitInfo.PATH) & jstr(PATH_GLOBALS.getInstance().INIT_PATH))
 
 proc newPrintLicenseInitInfo*(options: JArray[string]): PrintLicenseInitInfo =
-    result = PrintLicenseInitInfo()
+    result = jnewNamed(PrintLicenseInitInfo(), "org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo")
     initPrintLicenseInitInfo(result, options)
 
 method getLicenseInitInfo*(this: PrintLicenseInitInfo): LicenseInitInfo {.base, discardable.} =

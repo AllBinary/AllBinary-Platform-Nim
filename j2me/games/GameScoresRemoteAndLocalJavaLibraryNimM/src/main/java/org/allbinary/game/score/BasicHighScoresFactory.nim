@@ -99,7 +99,7 @@ proc initBasicHighScoresFactory*(this: BasicHighScoresFactory, abeClientInformat
         this.softwareInformation = softwareInformation
 
 proc newBasicHighScoresFactory*(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation): BasicHighScoresFactory =
-    result = BasicHighScoresFactory()
+    result = jnewNamed(BasicHighScoresFactory(), "org.allbinary.game.score.BasicHighScoresFactory")
     initBasicHighScoresFactory(result, abeClientInformation, softwareInformation)
 
 method fetchHighScores*(this: BasicHighScoresFactory, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener) =

@@ -63,7 +63,7 @@ proc initTestInputAutomationActionWorker*(this: TestInputAutomationActionWorker,
         this.sleep = sleep
 
 proc newTestInputAutomationActionWorker*(sleep: int32, inputAutomationActionInterface: InputAutomationActionInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface): TestInputAutomationActionWorker =
-    result = TestInputAutomationActionWorker()
+    result = jnewNamed(TestInputAutomationActionWorker(), "org.allbinary.input.automation.module.TestInputAutomationActionWorker")
     initTestInputAutomationActionWorker(result, sleep, inputAutomationActionInterface, imageComparatorConstraintsInterface, motionRectangleConstraintsInterface)
 
 method processBetweenWorkers*(this: TestInputAutomationActionWorker) =
@@ -79,7 +79,7 @@ method process*(this: TestInputAutomationActionWorker) =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var inputTypeNameString: string = jstr(inputTypeNameArray[index])
+                var inputTypeNameString: string = jCastString(inputTypeNameArray[index])
                 var robot: InputRobotInterface = InputRobotInterface(JObject(hashtable.get(inputTypeNameString)))
                 if this.sleep > 0:
                     JThread.sleep(this.sleep)

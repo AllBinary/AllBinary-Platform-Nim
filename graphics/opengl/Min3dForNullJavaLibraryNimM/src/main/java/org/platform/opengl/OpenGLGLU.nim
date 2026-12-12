@@ -37,7 +37,7 @@ proc initOpenGLGLU*(this: OpenGLGLU) =
     discard
 
 proc newOpenGLGLU*(): OpenGLGLU =
-    result = OpenGLGLU()
+    result = jnewNamed(OpenGLGLU(), "org.platform.opengl.OpenGLGLU")
     initOpenGLGLU(result)
 
 proc getInstance*(t: typedesc[OpenGLGLU]): OpenGLGLU {.discardable.} =

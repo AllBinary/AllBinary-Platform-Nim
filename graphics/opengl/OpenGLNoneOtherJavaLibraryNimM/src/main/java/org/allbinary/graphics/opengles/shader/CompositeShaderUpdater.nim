@@ -71,7 +71,7 @@ proc initCompositeShaderUpdater*(this: CompositeShaderUpdater, uniformBlockArray
         discard
 
 proc newCompositeShaderUpdater*(uniformBlockArray: JArray[string], uniformArray: JArray[string], attributeArray: JArray[string], attributeHandleArray: JArray[int32]): CompositeShaderUpdater =
-    result = CompositeShaderUpdater()
+    result = jnewNamed(CompositeShaderUpdater(), "org.allbinary.graphics.opengles.shader.CompositeShaderUpdater")
     initCompositeShaderUpdater(result, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray)
 
 method onSurfaceCreated*(this: CompositeShaderUpdater, gl: GL10, eglConfig: EGLConfig, programHandle: int32) {.base.} =

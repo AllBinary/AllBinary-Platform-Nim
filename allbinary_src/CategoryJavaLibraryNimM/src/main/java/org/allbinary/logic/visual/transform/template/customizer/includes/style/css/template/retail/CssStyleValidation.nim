@@ -82,7 +82,7 @@ proc initCssStyleValidation*(this: CssStyleValidation) =
         this.cssStyleElementVector = newBasicArrayListD()
 
 proc newCssStyleValidation*(): CssStyleValidation =
-    result = CssStyleValidation()
+    result = jnewNamed(CssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation")
     initCssStyleValidation(result)
 
 proc initCssStyleValidation*(this: CssStyleValidation, document: Document) =
@@ -91,7 +91,7 @@ proc initCssStyleValidation*(this: CssStyleValidation, document: Document) =
         this.cssStyleElementVector = StylesValidationFactory.getInstance().getInstance(document)
 
 proc newCssStyleValidation*(document: Document): CssStyleValidation =
-    result = CssStyleValidation()
+    result = jnewNamed(CssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation")
     initCssStyleValidation(result, document)
 
 proc initCssStyleValidation*(this: CssStyleValidation, hashMap: HashMap) =
@@ -100,7 +100,7 @@ proc initCssStyleValidation*(this: CssStyleValidation, hashMap: HashMap) =
         this.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
 
 proc newCssStyleValidation*(hashMap: HashMap): CssStyleValidation =
-    result = CssStyleValidation()
+    result = jnewNamed(CssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation")
     initCssStyleValidation(result, hashMap)
 
 method isValid*(this: CssStyleValidation): bool {.discardable.} =

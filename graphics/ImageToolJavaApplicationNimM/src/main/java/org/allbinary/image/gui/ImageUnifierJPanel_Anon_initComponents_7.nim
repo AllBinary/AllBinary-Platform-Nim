@@ -47,7 +47,7 @@ proc initImageUnifierJPanel_Anon_initComponents_7*(this: ImageUnifierJPanel_Anon
         this.jouter = jouter
 
 proc newImageUnifierJPanel_Anon_initComponents_7*(jouter: ImageUnifierJPanel): ImageUnifierJPanel_Anon_initComponents_7 =
-    result = ImageUnifierJPanel_Anon_initComponents_7()
+    result = jnewNamed(ImageUnifierJPanel_Anon_initComponents_7(), "org.allbinary.image.gui.ImageUnifierJPanel_Anon_initComponents_7")
     initImageUnifierJPanel_Anon_initComponents_7(result, jouter)
 
 method keyPressed*(this: ImageUnifierJPanel_Anon_initComponents_7, evt: KeyEvent) =

@@ -32,7 +32,7 @@ proc initGyroSensorUpdateProcessor*(this: GyroSensorUpdateProcessor) =
     initProcessor(this)
 
 proc newGyroSensorUpdateProcessor*(): GyroSensorUpdateProcessor =
-    result = GyroSensorUpdateProcessor()
+    result = jnewNamed(GyroSensorUpdateProcessor(), "org.allbinary.input.gyro.GyroSensorUpdateProcessor")
     initGyroSensorUpdateProcessor(result)
 
 method process*(this: GyroSensorUpdateProcessor) =

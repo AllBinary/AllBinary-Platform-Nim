@@ -46,7 +46,7 @@ proc initPCClipWavPlayer_Anon_close_1*(this: PCClipWavPlayer_Anon_close_1, joute
         this.jouter = jouter
 
 proc newPCClipWavPlayer_Anon_close_1*(jouter: PCClipWavPlayer): PCClipWavPlayer_Anon_close_1 =
-    result = PCClipWavPlayer_Anon_close_1()
+    result = jnewNamed(PCClipWavPlayer_Anon_close_1(), "org.allbinary.media.audio.PCClipWavPlayer_Anon_close_1")
     initPCClipWavPlayer_Anon_close_1(result, jouter)
 
 method run*(this: PCClipWavPlayer_Anon_close_1) =

@@ -87,7 +87,7 @@ proc initTestInputForMotionRectanglesResultsWorker*(this: TestInputForMotionRect
         this.motionRectanglesVector = newBasicArrayListD()
 
 proc newTestInputForMotionRectanglesResultsWorker*(): TestInputForMotionRectanglesResultsWorker =
-    result = TestInputForMotionRectanglesResultsWorker()
+    result = jnewNamed(TestInputForMotionRectanglesResultsWorker(), "org.allbinary.media.image.comparison.motion.TestInputForMotionRectanglesResultsWorker")
     initTestInputForMotionRectanglesResultsWorker(result)
 
 method getMotionRectanglesVector*(this: TestInputForMotionRectanglesResultsWorker): BasicArrayList {.base, discardable.} =
@@ -123,7 +123,7 @@ method run*(this: TestInputForMotionRectanglesResultsWorker) =
                     var index: int32 = 0
                     while index < size:
                         defer: index = index +% 1
-                        var inputTypeNameString: string = jstr(inputTypeNameArray[index])
+                        var inputTypeNameString: string = jCastString(inputTypeNameArray[index])
                         var inputRobotInterface: InputRobotInterface = InputRobotInterface(JObject(robotHashtable.get(inputTypeNameString)))
                         inputRobotInterface.mouseMoveToTarget(rectangle)
                         if inputRobotInterface.getName().compareTo(TempInputRobotNames.DX_NAME) == 0:

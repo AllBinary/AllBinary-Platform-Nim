@@ -76,7 +76,7 @@ proc initSaveCapturedImageWorker*(this: SaveCapturedImageWorker) =
         discard
 
 proc newSaveCapturedImageWorker*(): SaveCapturedImageWorker =
-    result = SaveCapturedImageWorker()
+    result = jnewNamed(SaveCapturedImageWorker(), "org.allbinary.input.media.image.capture.SaveCapturedImageWorker")
     initSaveCapturedImageWorker(result)
 
 method isRunning*(this: SaveCapturedImageWorker): bool {.base, discardable.} =

@@ -69,7 +69,7 @@ proc initPlayerGameInputGameLayer*(this: PlayerGameInputGameLayer, playerInputId
         this.logUtil.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", this, canvasStrings.PAINT)
 
 proc newPlayerGameInputGameLayer*(playerInputId: int32): PlayerGameInputGameLayer =
-    result = PlayerGameInputGameLayer()
+    result = jnewNamed(PlayerGameInputGameLayer(), "org.allbinary.game.layer.PlayerGameInputGameLayer")
     initPlayerGameInputGameLayer(result, playerInputId)
 
 method getPlayerGameInput*(this: PlayerGameInputGameLayer): PlayerGameInput {.discardable.} =

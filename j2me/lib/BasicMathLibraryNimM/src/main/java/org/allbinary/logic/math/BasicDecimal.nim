@@ -88,7 +88,7 @@ proc initBasicDecimal*(this: BasicDecimal, units: int64) =
         this.updateScaled()
 
 proc newBasicDecimal*(units: int64): BasicDecimal =
-    result = BasicDecimal()
+    result = jnewNamed(BasicDecimal(), "org.allbinary.logic.math.BasicDecimal")
     initBasicDecimal(result, units)
 
 method setint*(this: BasicDecimal, value: int32) {.base.} =

@@ -32,7 +32,7 @@ proc initScrollSelectionFormNoneFactory*(this: ScrollSelectionFormNoneFactory) =
     discard
 
 proc newScrollSelectionFormNoneFactory*(): ScrollSelectionFormNoneFactory =
-    result = ScrollSelectionFormNoneFactory()
+    result = jnewNamed(ScrollSelectionFormNoneFactory(), "org.allbinary.graphics.form.ScrollSelectionFormNoneFactory")
     initScrollSelectionFormNoneFactory(result)
 
 proc getInstance*(t: typedesc[ScrollSelectionFormNoneFactory]): ScrollSelectionForm {.discardable.} =

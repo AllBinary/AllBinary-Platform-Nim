@@ -58,7 +58,7 @@ proc initShaderInitializer*(this: ShaderInitializer) =
     this.initFieldsShaderInitializer()
 
 proc newShaderInitializer*(): ShaderInitializer =
-    result = ShaderInitializer()
+    result = jnewNamed(ShaderInitializer(), "org.allbinary.graphics.opengles.shader.ShaderInitializer")
     initShaderInitializer(result)
 
 proc getInstance*(t: typedesc[ShaderInitializer]): ShaderInitializer {.discardable.} =

@@ -68,7 +68,7 @@ proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPr
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface)))
 
 proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface): RootStoreThemeCategoryPropertiesFactory =
-    result = RootStoreThemeCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreThemeCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory")
     initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface)
 
 proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, abPath: AbPath) =
@@ -76,7 +76,7 @@ proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPr
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface, abPath)))
 
 proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, abPath: AbPath): RootStoreThemeCategoryPropertiesFactory =
-    result = RootStoreThemeCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreThemeCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory")
     initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface, abPath)
 
 proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, node: Node) =
@@ -84,7 +84,7 @@ proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPr
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface, node)))
 
 proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, node: Node): RootStoreThemeCategoryPropertiesFactory =
-    result = RootStoreThemeCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreThemeCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory")
     initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface, node)
 
 proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPropertiesFactory, transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap) =
@@ -92,7 +92,7 @@ proc initRootStoreThemeCategoryPropertiesFactory*(this: RootStoreThemeCategoryPr
         this.categoryPropertiesInterface = CategoryPropertiesInterface(JObject(newRootStoreThemeCategoryProperties(transformInfoInterface, categoryPropertiesHashMap)))
 
 proc newRootStoreThemeCategoryPropertiesFactory*(transformInfoInterface: TransformInfoInterface, categoryPropertiesHashMap: HashMap): RootStoreThemeCategoryPropertiesFactory =
-    result = RootStoreThemeCategoryPropertiesFactory()
+    result = jnewNamed(RootStoreThemeCategoryPropertiesFactory(), "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory")
     initRootStoreThemeCategoryPropertiesFactory(result, transformInfoInterface, categoryPropertiesHashMap)
 
 method getInstance*(this: RootStoreThemeCategoryPropertiesFactory): CategoryPropertiesInterface {.discardable.} =

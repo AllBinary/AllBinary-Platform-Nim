@@ -97,7 +97,7 @@ proc initStreetAddressesEntity*(this: StreetAddressesEntity) =
         this.initFieldsStreetAddressesEntity()
 
 proc newStreetAddressesEntity*(): StreetAddressesEntity =
-    result = StreetAddressesEntity()
+    result = jnewNamed(StreetAddressesEntity(), "org.allbinary.data.tables.user.address.StreetAddressesEntity")
     initStreetAddressesEntity(result)
 
 proc initStreetAddressesEntity*(this: StreetAddressesEntity, userName: string) =
@@ -106,15 +106,15 @@ proc initStreetAddressesEntity*(this: StreetAddressesEntity, userName: string) =
         this.userName = userName
 
 proc newStreetAddressesEntity*(userName: string): StreetAddressesEntity =
-    result = StreetAddressesEntity()
+    result = jnewNamed(StreetAddressesEntity(), "org.allbinary.data.tables.user.address.StreetAddressesEntity")
     initStreetAddressesEntity(result, userName)
 
 method remove*(this: StreetAddressesEntity, index: int32) {.base.} =
         try:
             var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
             whereHashMap.put(UserData.USERNAME, this.userName)
-            whereHashMap.put(StreetAddressData.ID, jstr(index.toString()))
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            whereHashMap.put(StreetAddressData.ID, jCastString(index.toString()))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(whereHashMap)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "remove")
         except CatchableError as jcaught:
@@ -140,7 +140,7 @@ method add*(this: StreetAddressesEntity, address: StreetAddress, index: string) 
             var calendar: Calendar = Calendar.getInstance()
             var time: string = jNewString(calendar.getTimeInMillis().toString())
             values.add(time)
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             this.setDefault(this.getLastId())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "add")
@@ -155,7 +155,7 @@ method update*(this: StreetAddressesEntity, address: StreetAddress) {.base.} =
             var whereKeyValuePairs: HashMap = StdUtil.getInstance().createHashMap()
             whereKeyValuePairs.put(StreetAddressData.ID, address.getId())
             whereKeyValuePairs.put(UserData.USERNAME, this.userName)
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyValuePairs, addressHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereKeyValuePairs, addressHashMap)))
             this.setDefault(address.getId())
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "update")
@@ -165,14 +165,14 @@ method update*(this: StreetAddressesEntity, address: StreetAddress) {.base.} =
                 this.logUtilOfStreetAddressesEntity.put(this.commonStrings.FAILURE, this, "add", e)
 
 method getLastId*(this: StreetAddressesEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).getLargestIntegerInColumnWhere(StreetAddressData.ID, UserData.USERNAME, this.userName)
+        return procCall(AbSqlBean(this).getLargestIntegerInColumnWhere(StreetAddressData.ID, UserData.USERNAME, this.userName))
 
 method get*(this: StreetAddressesEntity): BasicArrayList {.base, discardable.} =
         try:
             var streetAddressVector: BasicArrayList = newBasicArrayListD()
             var keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             keyAndValue.put(UserData.USERNAME, this.userName)
-            var addressList: BasicArrayList = procCall AbSqlBean(this).getRows(keyAndValue)
+            var addressList: BasicArrayList = procCall(AbSqlBean(this).getRows(keyAndValue))
             let size: int32 = addressList.size()
             block:
                 var index: int32 = 0
@@ -194,7 +194,7 @@ method get*(this: StreetAddressesEntity, index: int32): StreetAddress {.base, di
             var keyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             keyAndValue.put(UserData.USERNAME, this.userName)
             keyAndValue.put(StreetAddressData.ID, index.toString())
-            var addressHashMap: HashMap = procCall AbSqlBean(this).getRow(keyAndValue)
+            var addressHashMap: HashMap = procCall(AbSqlBean(this).getRow(keyAndValue))
             if (not jIsNil(addressHashMap)):
                 return newStreetAddress(addressHashMap)
             else:
@@ -211,7 +211,7 @@ method getDefault*(this: StreetAddressesEntity): StreetAddress {.base, discardab
             var updateKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT)
             updateKeyAndValue.put(UserData.USERNAME, this.userName)
-            addressHashMap = procCall AbSqlBean(this).getRow(updateKeyAndValue)
+            addressHashMap = procCall(AbSqlBean(this).getRow(updateKeyAndValue))
             if (not jIsNil(addressHashMap)):
                 var streetAddress: StreetAddress = newStreetAddress(addressHashMap)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -236,10 +236,10 @@ method setDefault*(this: StreetAddressesEntity, value: string) {.base.} =
             if (not jIsNil(streetAddress)):
                 updateKeyAndValue.put(StreetAddressData.DEFAULT, StringUtil.getInstance().EMPTY_STRING)
                 whereKeyAndValue.put(StreetAddressData.ID, streetAddress.getId())
-                jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue))
+                jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue)))
             whereKeyAndValue.put(StreetAddressData.ID, value)
             updateKeyAndValue.put(StreetAddressData.DEFAULT, StreetAddressData.DEFAULT)
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereKeyAndValue, updateKeyAndValue)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfStreetAddressesEntity.putF(this.commonStrings.SUCCESS, this, "setDefault")
         except CatchableError as jcaught:
@@ -256,13 +256,13 @@ method createTableStatement*(this: StreetAddressesEntity): string {.base, discar
         return stringBuffer.toString()
 
 method createTable*(this: StreetAddressesEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method drop*(this: StreetAddressesEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method dropTable*(this: StreetAddressesEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newStreetAddressesEntityHook0):
     newStreetAddressesEntityHook0 = proc (): AbSqlBean = newStreetAddressesEntity()

@@ -77,7 +77,7 @@ proc initTrackballMotionGestureFactory*(this: TrackballMotionGestureFactory) =
         this.DOWN = newMotionGestureInput(MAX -% 29, "D Trackball")
 
 proc newTrackballMotionGestureFactory*(): TrackballMotionGestureFactory =
-    result = TrackballMotionGestureFactory()
+    result = jnewNamed(TrackballMotionGestureFactory(), "org.allbinary.input.motion.gesture.TrackballMotionGestureFactory")
     initTrackballMotionGestureFactory(result)
 
 when defined(jStaticCheck):

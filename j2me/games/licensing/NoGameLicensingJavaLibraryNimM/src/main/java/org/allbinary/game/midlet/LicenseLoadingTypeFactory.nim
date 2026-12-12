@@ -59,7 +59,7 @@ proc initLicenseLoadingTypeFactory*(this: LicenseLoadingTypeFactory) =
     this.initFieldsLicenseLoadingTypeFactory()
 
 proc newLicenseLoadingTypeFactory*(): LicenseLoadingTypeFactory =
-    result = LicenseLoadingTypeFactory()
+    result = jnewNamed(LicenseLoadingTypeFactory(), "org.allbinary.game.midlet.LicenseLoadingTypeFactory")
     initLicenseLoadingTypeFactory(result)
 
 proc getIntance*(t: typedesc[LicenseLoadingTypeFactory]): LicenseLoadingTypeFactory {.discardable.} =

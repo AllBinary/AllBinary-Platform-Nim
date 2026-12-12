@@ -62,7 +62,7 @@ proc initRightTouchInputToGameKeyEventAction*(this: RightTouchInputToGameKeyEven
         initGameKeyCompleteMotionGestureInputEvent(this, "Right Action", TouchMotionGestureFactory.getInstance().RIGHT, PlatformInputMappingFactory.getInstance().getPersistentInputMappingInstance().getInputMapping())
 
 proc newRightTouchInputToGameKeyEventAction*(): RightTouchInputToGameKeyEventAction =
-    result = RightTouchInputToGameKeyEventAction()
+    result = jnewNamed(RightTouchInputToGameKeyEventAction(), "org.allbinary.input.motion.touch.action.RightTouchInputToGameKeyEventAction")
     initRightTouchInputToGameKeyEventAction(result)
 
 when defined(jStaticCheck):

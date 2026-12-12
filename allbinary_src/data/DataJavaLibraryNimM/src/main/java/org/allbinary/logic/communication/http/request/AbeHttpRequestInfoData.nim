@@ -66,7 +66,7 @@ proc initAbeHttpRequestInfoData*(this: AbeHttpRequestInfoData) =
         discard
 
 proc newAbeHttpRequestInfoData*(): AbeHttpRequestInfoData =
-    result = AbeHttpRequestInfoData()
+    result = jnewNamed(AbeHttpRequestInfoData(), "org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData")
     initAbeHttpRequestInfoData(result)
 
 when defined(jStaticCheck):

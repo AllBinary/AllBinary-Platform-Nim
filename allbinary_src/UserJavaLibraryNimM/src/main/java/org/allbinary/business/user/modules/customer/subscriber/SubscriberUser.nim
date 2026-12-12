@@ -53,7 +53,7 @@ proc initSubscriberUser*(this: SubscriberUser) =
         this.subscription = newSubscription()
 
 proc newSubscriberUser*(): SubscriberUser =
-    result = SubscriberUser()
+    result = jnewNamed(SubscriberUser(), "org.allbinary.business.user.modules.customer.subscriber.SubscriberUser")
     initSubscriberUser(result)
 
 proc initSubscriberUser*(this: SubscriberUser, userHashMap: HashMap) =
@@ -62,11 +62,11 @@ proc initSubscriberUser*(this: SubscriberUser, userHashMap: HashMap) =
         this.subscription = newSubscription()
 
 proc newSubscriberUser*(userHashMap: HashMap): SubscriberUser =
-    result = SubscriberUser()
+    result = jnewNamed(SubscriberUser(), "org.allbinary.business.user.modules.customer.subscriber.SubscriberUser")
     initSubscriberUser(result, userHashMap)
 
 method validateSession*(this: SubscriberUser, weblisketSession: WeblisketSessionInterface) =
-        jSuperStatement(procCall User(this).validateSession(weblisketSession))
+        jSuperStatement(procCall(User(this).validateSession(weblisketSession)))
         this.updateSession(weblisketSession)
 
 method updateSession*(this: SubscriberUser, weblisketSession: WeblisketSessionInterface) =

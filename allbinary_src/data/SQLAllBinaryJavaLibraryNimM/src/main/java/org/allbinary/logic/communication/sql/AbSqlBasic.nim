@@ -129,7 +129,7 @@ proc initAbSqlBasic*(this: AbSqlBasic, databaseConnectionInfoInterface: DbConnec
         this.conn = nil
 
 proc newAbSqlBasic*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlBasic =
-    result = AbSqlBasic()
+    result = jnewNamed(AbSqlBasic(), "org.allbinary.logic.communication.sql.AbSqlBasic")
     initAbSqlBasic(result, databaseConnectionInfoInterface)
 
 method executeSQLStatement*(this: AbSqlBasic, statement: string): ResultSet {.base, discardable.} =

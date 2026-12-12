@@ -69,7 +69,7 @@ proc initDestroyedLayerProcessor*(this: DestroyedLayerProcessor) =
         discard
 
 proc newDestroyedLayerProcessor*(): DestroyedLayerProcessor =
-    result = DestroyedLayerProcessor()
+    result = jnewNamed(DestroyedLayerProcessor(), "org.allbinary.game.combat.destroy.DestroyedLayerProcessor")
     initDestroyedLayerProcessor(result)
 
 proc init*(t: typedesc[DestroyedLayerProcessor]) =

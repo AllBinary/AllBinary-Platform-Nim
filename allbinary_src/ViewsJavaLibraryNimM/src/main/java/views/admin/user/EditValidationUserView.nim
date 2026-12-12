@@ -80,7 +80,7 @@ proc initEditValidationUserView*(this: EditValidationUserView, transformInfoInte
         this.userName = newUserName(hashMap).get()
 
 proc newEditValidationUserView*(transformInfoInterface: TransformInfoInterface): EditValidationUserView =
-    result = EditValidationUserView()
+    result = jnewNamed(EditValidationUserView(), "views.admin.user.EditValidationUserView")
     initEditValidationUserView(result, transformInfoInterface)
 
 method isValid*(this: EditValidationUserView): bool {.base, discardable.} =
@@ -130,7 +130,7 @@ method toValidationInfoNode*(this: EditValidationUserView, document: Document): 
         return nil
 
 method getTransformInfoInterface*(this: EditValidationUserView): TransformInfoInterface {.discardable.} =
-        return procCall UserView(this).getTransformInfoInterface()
+        return procCall(UserView(this).getTransformInfoInterface())
 
 when declared(newEditValidationUserViewHook1):
     newEditValidationUserViewHook1 = proc (transformInfoInterface: TransformInfoInterface): UserView = newEditValidationUserView(transformInfoInterface)

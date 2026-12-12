@@ -82,7 +82,7 @@ proc initSimpleGeographicMap*(this: SimpleGeographicMap, id: int32, name: string
         this.setForegroundBasicColor(foregroundBasicColor)
 
 proc newSimpleGeographicMap*(id: int32, name: string, cellTypeIdToGeographicMapCellType: JArray[int32], tiledLayer: AllBinaryTiledLayer, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor): SimpleGeographicMap =
-    result = SimpleGeographicMap()
+    result = jnewNamed(SimpleGeographicMap(), "org.allbinary.media.graphics.geography.map.SimpleGeographicMap")
     initSimpleGeographicMap(result, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor)
 
 method getId*(this: SimpleGeographicMap): int32 {.base, discardable.} =

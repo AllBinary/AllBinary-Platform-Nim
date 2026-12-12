@@ -39,7 +39,7 @@ proc initOpenGLStrings*(this: OpenGLStrings) =
     this.initFieldsOpenGLStrings()
 
 proc newOpenGLStrings*(): OpenGLStrings =
-    result = OpenGLStrings()
+    result = jnewNamed(OpenGLStrings(), "org.allbinary.image.opengles.OpenGLStrings")
     initOpenGLStrings(result)
 
 proc getInstance*(t: typedesc[OpenGLStrings]): OpenGLStrings {.discardable.} =

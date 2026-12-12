@@ -71,7 +71,7 @@ proc initCategoryAbstractFactory*(this: CategoryAbstractFactory) =
         discard
 
 proc newCategoryAbstractFactory*(): CategoryAbstractFactory =
-    result = CategoryAbstractFactory()
+    result = jnewNamed(CategoryAbstractFactory(), "org.allbinary.business.category.CategoryAbstractFactory")
     initCategoryAbstractFactory(result)
 
 method getRootInstance*(this: CategoryAbstractFactory): CategoryInterface {.discardable.} =

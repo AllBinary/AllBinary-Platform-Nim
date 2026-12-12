@@ -34,7 +34,7 @@ proc initWindowsOS*(this: WindowsOS) =
         this.scalable = true
 
 proc newWindowsOS*(): WindowsOS =
-    result = WindowsOS()
+    result = jnewNamed(WindowsOS(), "org.allbinary.logic.system.os.windows.WindowsOS")
     initWindowsOS(result)
 
 method isAutoHide*(this: WindowsOS): bool {.discardable.} =

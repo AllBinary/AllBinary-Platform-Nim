@@ -46,7 +46,7 @@ proc initWorkAreaJTreeJPanel_Anon_initComponents_4*(this: WorkAreaJTreeJPanel_An
         this.jouter = jouter
 
 proc newWorkAreaJTreeJPanel_Anon_initComponents_4*(jouter: WorkAreaJTreeJPanel): WorkAreaJTreeJPanel_Anon_initComponents_4 =
-    result = WorkAreaJTreeJPanel_Anon_initComponents_4()
+    result = jnewNamed(WorkAreaJTreeJPanel_Anon_initComponents_4(), "org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel_Anon_initComponents_4")
     initWorkAreaJTreeJPanel_Anon_initComponents_4(result, jouter)
 
 method mousePressed*(this: WorkAreaJTreeJPanel_Anon_initComponents_4, evt: MouseEvent) =

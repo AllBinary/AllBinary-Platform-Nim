@@ -66,7 +66,7 @@ proc initImageServlet*(this: ImageServlet) =
     this.initFieldsImageServlet()
 
 proc newImageServlet*(): ImageServlet =
-    result = ImageServlet()
+    result = jnewNamed(ImageServlet(), "org.allbinary.servlet.ImageServlet")
     initImageServlet(result)
 
 method processRequest*(this: ImageServlet, request: HttpServletRequest, response: HttpServletResponse) =

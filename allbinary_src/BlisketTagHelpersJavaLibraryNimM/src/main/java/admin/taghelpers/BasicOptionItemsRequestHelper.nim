@@ -96,7 +96,7 @@ proc initBasicOptionItemsRequestHelper*(this: BasicOptionItemsRequestHelper, has
         this.getFormData()
 
 proc newBasicOptionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): BasicOptionItemsRequestHelper =
-    result = BasicOptionItemsRequestHelper()
+    result = jnewNamed(BasicOptionItemsRequestHelper(), "admin.taghelpers.BasicOptionItemsRequestHelper")
     initBasicOptionItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: BasicOptionItemsRequestHelper) {.base.} =

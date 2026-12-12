@@ -54,7 +54,7 @@ proc initSetColorProcessor*(this: SetColorProcessor) =
     initModifierBaseProcessor(this)
 
 proc newSetColorProcessor*(): SetColorProcessor =
-    result = SetColorProcessor()
+    result = jnewNamed(SetColorProcessor(), "org.allbinary.animation.image.SetColorProcessor")
     initSetColorProcessor(result)
 
 proc getInstance*(t: typedesc[SetColorProcessor]): SetColorProcessor {.discardable.} =

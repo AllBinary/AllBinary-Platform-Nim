@@ -495,7 +495,7 @@ proc initDemoCanvas*(this: DemoCanvas, abeClientInformation: AbeClientInformatio
         DisplayChangeEventHandler.getInstance().addListenerInterface(this)
 
 proc newDemoCanvas*(abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, highScoresFactoryInterface: HighScoresFactoryInterface, paintable: Paintable, overlayPaintable: InitUpdatePaintable, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, isContinue: bool): DemoCanvas =
-    result = DemoCanvas()
+    result = jnewNamed(DemoCanvas(), "org.allbinary.game.displayable.canvas.DemoCanvas")
     initDemoCanvas(result, abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)
 
 method onEvent*(this: DemoCanvas, eventObject: AllBinaryEventObject) =
@@ -762,7 +762,7 @@ method preDemoProcess*(this: DemoCanvas) {.base.} =
         this.overlayPaintable.update()
 
 method process*(this: DemoCanvas) =
-        jSuperStatement(procCall RunnableCanvas(this).process())
+        jSuperStatement(procCall(RunnableCanvas(this).process()))
         this.getMenuInputProcessor().processInputList()
         this.preDemoProcess()
         if this.state == 0:
@@ -871,7 +871,7 @@ method run3*(this: DemoCanvas) {.base.} =
         this.processLoopSleep()
 
 method setRunning*(this: DemoCanvas, running: bool) =
-        jSuperStatement(procCall RunnableCanvas(this).setRunning(running))
+        jSuperStatement(procCall(RunnableCanvas(this).setRunning(running)))
         try:
             let features: Features = Features.getInstance()
             let openGLFeatureFactory: OpenGLFeatureFactory = OpenGLFeatureFactory.getInstance()
@@ -998,10 +998,10 @@ method getType*(this: DemoCanvas): int32 {.discardable.} =
         return DemoCanvas.TYPE
 
 method getTitle*(this: DemoCanvas): string {.discardable.} =
-        return procCall RunnableCanvas(this).getTitle()
+        return procCall(RunnableCanvas(this).getTitle())
 
 method isPaused*(this: DemoCanvas): bool {.discardable.} =
-        return procCall RunnableCanvas(this).isPaused()
+        return procCall(RunnableCanvas(this).isPaused())
 
 when declared(newDemoCanvasHook7):
     newDemoCanvasHook7 = proc (abeClientInformation: AbeClientInformationInterface, commandListener: CommandListener, highScoresFactoryInterface: HighScoresFactoryInterface, paintable: Paintable, overlayPaintable: InitUpdatePaintable, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory, isContinue: bool): RunnableCanvas = newDemoCanvas(abeClientInformation, commandListener, highScoresFactoryInterface, paintable, overlayPaintable, gameInitializationInterfaceFactoryInterface, isContinue)

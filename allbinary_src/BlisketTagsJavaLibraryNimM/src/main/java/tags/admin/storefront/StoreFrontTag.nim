@@ -41,7 +41,7 @@ proc initStoreFrontTag*(this: StoreFrontTag) =
         discard
 
 proc newStoreFrontTag*(): StoreFrontTag =
-    result = StoreFrontTag()
+    result = jnewNamed(StoreFrontTag(), "tags.admin.storefront.StoreFrontTag")
     initStoreFrontTag(result)
 
 method doStartTag*(this: StoreFrontTag): int32 {.discardable.} =
@@ -75,7 +75,7 @@ method doStartTag*(this: StoreFrontTag): int32 {.discardable.} =
                     raise newJException("Exception", "View not implemented")
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

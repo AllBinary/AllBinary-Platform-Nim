@@ -53,7 +53,7 @@ proc initDatabaseEncoder*(this: DatabaseEncoder) =
         discard
 
 proc newDatabaseEncoder*(): DatabaseEncoder =
-    result = DatabaseEncoder()
+    result = jnewNamed(DatabaseEncoder(), "org.allbinary.logic.system.security.crypt.DatabaseEncoder")
     initDatabaseEncoder(result)
 
 proc encode*(t: typedesc[DatabaseEncoder], value: JArray[int8]): string {.discardable.} =
@@ -85,7 +85,7 @@ proc decode*(t: typedesc[DatabaseEncoder], value: string): JArray[int8] {.discar
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    byteOfData = jstr(vector.objectArray[index])
+                    byteOfData = jCastString(vector.objectArray[index])
                     decode[index] = Byte.parseByte(byteOfData)
             return decode
         except CatchableError as jcaught:

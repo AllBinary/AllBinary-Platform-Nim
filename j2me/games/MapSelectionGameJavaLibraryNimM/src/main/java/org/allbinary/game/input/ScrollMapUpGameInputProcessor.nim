@@ -39,7 +39,7 @@ proc initScrollMapUpGameInputProcessor*(this: ScrollMapUpGameInputProcessor, scr
         initScrollMapGameInputProcessor(this, scrollMapPlayerGameInput)
 
 proc newScrollMapUpGameInputProcessor*(scrollMapPlayerGameInput: ScrollMapPlayerGameInput): ScrollMapUpGameInputProcessor =
-    result = ScrollMapUpGameInputProcessor()
+    result = jnewNamed(ScrollMapUpGameInputProcessor(), "org.allbinary.game.input.ScrollMapUpGameInputProcessor")
     initScrollMapUpGameInputProcessor(result, scrollMapPlayerGameInput)
 
 method processEvent*(this: ScrollMapUpGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

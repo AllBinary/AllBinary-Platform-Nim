@@ -85,7 +85,7 @@ proc initTextAnimation*(this: TextAnimation, text: string, animationBehavior: An
         this.setText(text)
 
 proc newTextAnimation*(text: string, animationBehavior: AnimationBehavior): TextAnimation =
-    result = TextAnimation()
+    result = jnewNamed(TextAnimation(), "org.allbinary.animation.text.TextAnimation")
     initTextAnimation(result, text, animationBehavior)
 
 method updateMeasurement*(this: TextAnimation, graphics: Graphics) =
@@ -140,7 +140,7 @@ method setText*(this: TextAnimation, text: string) {.base.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    textArray[index] = jstr(list.get(index))
+                    textArray[index] = jCastString(list.get(index))
             this.textArrayP = textArray
             discard
         else:

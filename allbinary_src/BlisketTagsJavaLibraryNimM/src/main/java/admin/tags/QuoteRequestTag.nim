@@ -64,7 +64,7 @@ proc initQuoteRequestTag*(this: QuoteRequestTag) =
         this.setTagRequestHelperFactory(newQuoteRequestHelperFactory())
 
 proc newQuoteRequestTag*(): QuoteRequestTag =
-    result = QuoteRequestTag()
+    result = jnewNamed(QuoteRequestTag(), "admin.tags.QuoteRequestTag")
     initQuoteRequestTag(result)
 
 method setStoreName*(this: QuoteRequestTag, storeName: string) =
@@ -75,7 +75,7 @@ method email*(this: QuoteRequestTag): string {.discardable.} =
             var anyType: JObject = newQuoteHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod("email", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -97,7 +97,7 @@ method doStartTag*(this: QuoteRequestTag): int32 {.discardable.} =
                     this.email()
                     return this.EVAL_BODY_INCLUDE
                 else:
-                    return procCall TableTag(this).doStartTag()
+                    return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

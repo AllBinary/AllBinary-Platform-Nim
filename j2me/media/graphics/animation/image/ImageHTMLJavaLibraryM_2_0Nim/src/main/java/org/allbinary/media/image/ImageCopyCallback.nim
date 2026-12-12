@@ -69,7 +69,7 @@ proc initImageCopyCallback*(this: ImageCopyCallback, jouter: ImageModifierUtil, 
         this.image3 = image3
 
 proc newImageCopyCallback*(jouter: ImageModifierUtil, imageModifierUtil: ImageModifierUtil, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], index: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, image3: CoreImage): ImageCopyCallback =
-    result = ImageCopyCallback()
+    result = jnewNamed(ImageCopyCallback(), "org.allbinary.media.image.ImageCopyCallback")
     initImageCopyCallback(result, jouter, imageModifierUtil, imageArray, index, image, image3)
 
 method onSuccess*(this: ImageCopyCallback, resource: JObject) =

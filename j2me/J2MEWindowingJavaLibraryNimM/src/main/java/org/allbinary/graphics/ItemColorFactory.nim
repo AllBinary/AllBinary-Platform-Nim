@@ -55,7 +55,7 @@ proc initItemColorFactory*(this: ItemColorFactory) =
     this.initFieldsItemColorFactory()
 
 proc newItemColorFactory*(): ItemColorFactory =
-    result = ItemColorFactory()
+    result = jnewNamed(ItemColorFactory(), "org.allbinary.graphics.ItemColorFactory")
     initItemColorFactory(result)
 
 proc getInstance*(t: typedesc[ItemColorFactory]): ItemColorFactory {.discardable.} =

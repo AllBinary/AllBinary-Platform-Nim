@@ -94,7 +94,7 @@ proc initBaseGameStatistics*(this: BaseGameStatistics) =
         discard
 
 proc newBaseGameStatistics*(): BaseGameStatistics =
-    result = BaseGameStatistics()
+    result = jnewNamed(BaseGameStatistics(), "org.allbinary.canvas.BaseGameStatistics")
     initBaseGameStatistics(result)
 
 method init*(this: BaseGameStatistics) {.base.} =

@@ -86,7 +86,7 @@ proc initBasicComponentView*(this: BasicComponentView, transformInfoInterface: T
         this.setTransformDocumentInterface(TransformDocumentFactory.getInstance())
 
 proc newBasicComponentView*(transformInfoInterface: TransformInfoInterface): BasicComponentView =
-    result = BasicComponentView()
+    result = jnewNamed(BasicComponentView(), "views.BasicComponentView")
     initBasicComponentView(result, transformInfoInterface)
 
 method getTypeId*(this: BasicComponentView): int32 {.discardable.} =

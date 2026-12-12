@@ -179,6 +179,6 @@ proc initBasicGroupItemData*(this: BasicGroupItemData) =
     discard
 
 proc newBasicGroupItemData*(): BasicGroupItemData =
-    result = BasicGroupItemData()
+    result = jnewNamed(BasicGroupItemData(), "org.allbinary.business.user.commerce.inventory.item.group.BasicGroupItemData")
     initBasicGroupItemData(result)
 

@@ -56,7 +56,7 @@ proc initLayerCaptionResources*(this: LayerCaptionResources) =
         discard
 
 proc newLayerCaptionResources*(): LayerCaptionResources =
-    result = LayerCaptionResources()
+    result = jnewNamed(LayerCaptionResources(), "org.allbinary.game.layer.LayerCaptionResources")
     initLayerCaptionResources(result)
 
 when defined(jStaticCheck):

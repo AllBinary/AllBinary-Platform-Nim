@@ -69,7 +69,7 @@ proc initInputFeatureFactory*(this: InputFeatureFactory) =
         discard
 
 proc newInputFeatureFactory*(): InputFeatureFactory =
-    result = InputFeatureFactory()
+    result = jnewNamed(InputFeatureFactory(), "org.allbinary.game.configuration.feature.InputFeatureFactory")
     initInputFeatureFactory(result)
 
 method isSingleKeyProcessing*(this: InputFeatureFactory): bool {.base, discardable.} =

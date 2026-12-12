@@ -114,7 +114,7 @@ proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition, node: N
         this.init()
 
 proc newAlwaysActionScriptCondition*(node: Node): AlwaysActionScriptCondition =
-    result = AlwaysActionScriptCondition()
+    result = jnewNamed(AlwaysActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition")
     initAlwaysActionScriptCondition(result, node)
 
 proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition) =
@@ -123,7 +123,7 @@ proc initAlwaysActionScriptCondition*(this: AlwaysActionScriptCondition) =
         this.init()
 
 proc newAlwaysActionScriptCondition*(): AlwaysActionScriptCondition =
-    result = AlwaysActionScriptCondition()
+    result = jnewNamed(AlwaysActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition")
     initAlwaysActionScriptCondition(result)
 
 method init*(this: AlwaysActionScriptCondition) =
@@ -145,13 +145,13 @@ method toHashMap*(this: AlwaysActionScriptCondition): HashMap {.discardable.} =
         return hashMap
 
 method toXmlNode*(this: AlwaysActionScriptCondition, document: Document): Node {.discardable.} =
-        var node: Node = procCall BasicProfileActionScriptCondition(this).toXmlNode(document)
+        var node: Node = procCall(BasicProfileActionScriptCondition(this).toXmlNode(document))
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, AlwaysActionScriptConditionData.NAME, this.toHashMap()))
         return node
 
 method shouldProcess*(this: AlwaysActionScriptCondition, frame: int64): bool {.discardable.} =
         if this.isIsOn():
-            return procCall BasicProfileActionScriptCondition(this).shouldProcess(frame)
+            return procCall(BasicProfileActionScriptCondition(this).shouldProcess(frame))
         return false
 
 method log*(this: AlwaysActionScriptCondition) =

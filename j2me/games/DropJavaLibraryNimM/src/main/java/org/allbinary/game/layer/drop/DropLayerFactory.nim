@@ -68,7 +68,7 @@ proc initDropLayerFactory*(this: DropLayerFactory) =
         discard
 
 proc newDropLayerFactory*(): DropLayerFactory =
-    result = DropLayerFactory()
+    result = jnewNamed(DropLayerFactory(), "org.allbinary.game.layer.drop.DropLayerFactory")
     initDropLayerFactory(result)
 
 method clear*(this: DropLayerFactory) {.base.} =

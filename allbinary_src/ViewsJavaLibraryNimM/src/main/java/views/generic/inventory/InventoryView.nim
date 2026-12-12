@@ -79,7 +79,7 @@ proc initInventoryView*(this: InventoryView, transformInfoInterface: TransformIn
         this.initFieldsInventoryView()
 
 proc newInventoryView*(transformInfoInterface: TransformInfoInterface): InventoryView =
-    result = InventoryView()
+    result = jnewNamed(InventoryView(), "views.generic.inventory.InventoryView")
     initInventoryView(result, transformInfoInterface)
 
 method toXmlNode*(this: InventoryView, document: Document): Node {.base, discardable.} =
@@ -115,7 +115,7 @@ method addDomNodeInterfaces*(this: InventoryView) {.base.} =
 method view*(this: InventoryView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             var error: string = "Failed to view Inventory"

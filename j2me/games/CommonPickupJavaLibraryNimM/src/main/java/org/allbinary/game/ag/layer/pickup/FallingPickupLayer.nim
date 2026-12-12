@@ -67,7 +67,7 @@ proc initFallingPickupLayer*(this: FallingPickupLayer, remoteInfo: RemoteInfo) =
         initPickupLayer(this, FallingPickupLayer.NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance().getInstance(0), newRectangle(PointFactory.getInstance().ZERO_ZERO, 0, 0), ViewPosition.getInstanceD())
 
 proc newFallingPickupLayer*(remoteInfo: RemoteInfo): FallingPickupLayer =
-    result = FallingPickupLayer()
+    result = jnewNamed(FallingPickupLayer(), "org.allbinary.game.ag.layer.pickup.FallingPickupLayer")
     initFallingPickupLayer(result, remoteInfo)
 
 method processTick*(this: FallingPickupLayer, allBinaryLayerManager: AllBinaryLayerManager) =

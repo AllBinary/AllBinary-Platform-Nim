@@ -158,38 +158,38 @@ proc initAllBinaryLayer*(this: AllBinaryLayer, name: string, rectangle: Rectangl
         this.viewPosition.setAllbinaryLayer(this)
 
 proc newAllBinaryLayer*(name: string, rectangle: Rectangle, viewPosition: ViewPositionBase): AllBinaryLayer =
-    result = AllBinaryLayer()
+    result = jnewNamed(AllBinaryLayer(), "org.allbinary.layer.AllBinaryLayer")
     initAllBinaryLayer(result, name, rectangle, viewPosition)
 
 method setPosition*(this: AllBinaryLayer, x: int32, y: int32, z: int32) =
-        jSuperStatement(procCall Layer(this).setPosition(x, y, z))
+        jSuperStatement(procCall(Layer(this).setPosition(x, y, z)))
 
 method moveDXYZ*(this: AllBinaryLayer, dx: int32, dy: int32, dz: int32) =
-        jSuperStatement(procCall Layer(this).moveDXYZ(dx, dy, dz))
+        jSuperStatement(procCall(Layer(this).moveDXYZ(dx, dy, dz)))
 
 method getXP*(this: AllBinaryLayer): int32 {.discardable.} =
-        return procCall Layer(this).getXP()
+        return procCall(Layer(this).getXP())
 
 method getYP*(this: AllBinaryLayer): int32 {.discardable.} =
-        return procCall Layer(this).getYP()
+        return procCall(Layer(this).getYP())
 
 method getZP*(this: AllBinaryLayer): int32 {.discardable.} =
-        return procCall Layer(this).getZP()
+        return procCall(Layer(this).getZP())
 
 method getWidth*(this: AllBinaryLayer): int32 {.discardable.} =
-        return procCall Layer(this).getWidth()
+        return procCall(Layer(this).getWidth())
 
 method getHeight*(this: AllBinaryLayer): int32 {.discardable.} =
-        return procCall Layer(this).getHeight()
+        return procCall(Layer(this).getHeight())
 
 method setVisible*(this: AllBinaryLayer, visible: bool) =
-        jSuperStatement(procCall Layer(this).setVisible(visible))
+        jSuperStatement(procCall(Layer(this).setVisible(visible)))
 
 method isVisible*(this: AllBinaryLayer): bool {.discardable.} =
-        return procCall Layer(this).isVisible()
+        return procCall(Layer(this).isVisible())
 
 method paint*(this: AllBinaryLayer, graphics: Graphics) =
-        jSuperStatement(procCall Layer(this).paint(graphics))
+        jSuperStatement(procCall(Layer(this).paint(graphics)))
 
 method onChangeEvent*(this: AllBinaryLayer, layerManagerEvent: ViewPositionEvent) {.base.} =
         discard

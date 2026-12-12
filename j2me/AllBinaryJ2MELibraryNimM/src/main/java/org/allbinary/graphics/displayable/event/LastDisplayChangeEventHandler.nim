@@ -62,7 +62,7 @@ proc initLastDisplayChangeEventHandler*(this: LastDisplayChangeEventHandler) =
         discard
 
 proc newLastDisplayChangeEventHandler*(): LastDisplayChangeEventHandler =
-    result = LastDisplayChangeEventHandler()
+    result = jnewNamed(LastDisplayChangeEventHandler(), "org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler")
     initLastDisplayChangeEventHandler(result)
 
 method process*(this: LastDisplayChangeEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

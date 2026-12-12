@@ -78,7 +78,7 @@ proc initLoadGameForm*(this: LoadGameForm, commandListener: CommandListener, tit
         this.initCommands(commandListener)
 
 proc newLoadGameForm*(commandListener: CommandListener, title: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): LoadGameForm =
-    result = LoadGameForm()
+    result = jnewNamed(LoadGameForm(), "org.allbinary.game.configuration.LoadGameForm")
     initLoadGameForm(result, commandListener, title, backgrounBasicColor, foregroundBasicColor)
 
 method initCommands*(this: LoadGameForm, cmdListener: CommandListener) =
@@ -99,7 +99,7 @@ method update*(this: LoadGameForm) =
         else:
             this.meUtil.appendItem(this, newStringItem("No Saved Games", StringUtil.getInstance().EMPTY_STRING, Item.PLAIN))
             this.areChoices = false
-        jSuperStatement(procCall CommandForm(this).update())
+        jSuperStatement(procCall(CommandForm(this).update()))
 
 method add*(this: LoadGameForm, list: BasicArrayList, name: string, option: int32) {.base.} =
         var choiceGroup: ChoiceGroup = this.getChoiceGroup(list, name, option)

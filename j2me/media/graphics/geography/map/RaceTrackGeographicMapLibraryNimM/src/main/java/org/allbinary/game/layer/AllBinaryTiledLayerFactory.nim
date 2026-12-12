@@ -49,7 +49,7 @@ proc initAllBinaryTiledLayerFactory*(this: AllBinaryTiledLayerFactory) =
     discard
 
 proc newAllBinaryTiledLayerFactory*(): AllBinaryTiledLayerFactory =
-    result = AllBinaryTiledLayerFactory()
+    result = jnewNamed(AllBinaryTiledLayerFactory(), "org.allbinary.game.layer.AllBinaryTiledLayerFactory")
     initAllBinaryTiledLayerFactory(result)
 
 method getInstance*(this: AllBinaryTiledLayerFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData): AllBinaryTiledLayer {.discardable.} =

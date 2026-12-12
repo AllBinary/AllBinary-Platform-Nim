@@ -66,7 +66,7 @@ proc initCanvasTrimUtil*(this: CanvasTrimUtil) =
     this.initFieldsCanvasTrimUtil()
 
 proc newCanvasTrimUtil*(): CanvasTrimUtil =
-    result = CanvasTrimUtil()
+    result = jnewNamed(CanvasTrimUtil(), "org.allbinary.media.image.CanvasTrimUtil")
     initCanvasTrimUtil(result)
 
 proc getInstance*(t: typedesc[CanvasTrimUtil]): CanvasTrimUtil {.discardable.} =

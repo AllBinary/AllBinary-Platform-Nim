@@ -60,7 +60,7 @@ proc initPaymentTransactionResultHelper*(this: PaymentTransactionResultHelper, h
         this.portion = newPortion(hashMap)
 
 proc newPaymentTransactionResultHelper*(hashMap: HashMap, pageContext: PageContext): PaymentTransactionResultHelper =
-    result = PaymentTransactionResultHelper()
+    result = jnewNamed(PaymentTransactionResultHelper(), "admin.taghelpers.PaymentTransactionResultHelper")
     initPaymentTransactionResultHelper(result, hashMap, pageContext)
 
 method drop*(this: PaymentTransactionResultHelper): string {.discardable.} =

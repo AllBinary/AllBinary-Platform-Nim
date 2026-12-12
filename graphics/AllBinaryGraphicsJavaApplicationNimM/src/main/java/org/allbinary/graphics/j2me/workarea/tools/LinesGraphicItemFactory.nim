@@ -38,7 +38,7 @@ proc initLinesGraphicItemFactory*(this: LinesGraphicItemFactory) =
     discard
 
 proc newLinesGraphicItemFactory*(): LinesGraphicItemFactory =
-    result = LinesGraphicItemFactory()
+    result = jnewNamed(LinesGraphicItemFactory(), "org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItemFactory")
     initLinesGraphicItemFactory(result)
 
 method getInstance*(this: LinesGraphicItemFactory, canvasJPanel: CanvasJPanel): GraphicItemInterface {.discardable.} =

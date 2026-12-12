@@ -68,7 +68,7 @@ proc initGroupCommonFactory*(this: GroupCommonFactory) =
     this.initFieldsGroupCommonFactory()
 
 proc newGroupCommonFactory*(): GroupCommonFactory =
-    result = GroupCommonFactory()
+    result = jnewNamed(GroupCommonFactory(), "org.allbinary.game.identification.GroupCommonFactory")
     initGroupCommonFactory(result)
 
 proc getInstance*(t: typedesc[GroupCommonFactory]): GroupCommonFactory {.discardable.} =

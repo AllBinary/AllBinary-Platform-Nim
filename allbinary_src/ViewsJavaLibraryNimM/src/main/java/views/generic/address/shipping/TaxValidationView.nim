@@ -62,7 +62,7 @@ proc initTaxValidationView*(this: TaxValidationView, transformInfoInterface: Tra
         initShippingAddressView(this, transformInfoInterface)
 
 proc newTaxValidationView*(transformInfoInterface: TransformInfoInterface): TaxValidationView =
-    result = TaxValidationView()
+    result = jnewNamed(TaxValidationView(), "views.generic.address.shipping.TaxValidationView")
     initTaxValidationView(result, transformInfoInterface)
 
 method isValid*(this: TaxValidationView): bool {.base, discardable.} =
@@ -91,7 +91,7 @@ method toValidationInfoNode*(this: TaxValidationView, document: Document): Node 
         return nil
 
 method getTransformInfoInterface*(this: TaxValidationView): TransformInfoInterface {.discardable.} =
-        return procCall ShippingAddressView(this).getTransformInfoInterface()
+        return procCall(ShippingAddressView(this).getTransformInfoInterface())
 
 when declared(newTaxValidationViewHook1):
     newTaxValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): ShippingAddressView = newTaxValidationView(transformInfoInterface)

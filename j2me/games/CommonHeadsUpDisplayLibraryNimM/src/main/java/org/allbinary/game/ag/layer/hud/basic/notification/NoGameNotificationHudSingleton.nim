@@ -75,7 +75,7 @@ proc initNoGameNotificationHudSingleton*(this: NoGameNotificationHudSingleton) =
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
 proc newNoGameNotificationHudSingleton*(): NoGameNotificationHudSingleton =
-    result = NoGameNotificationHudSingleton()
+    result = jnewNamed(NoGameNotificationHudSingleton(), "org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton")
     initNoGameNotificationHudSingleton(result)
 
 method getGameNotificationHud*(this: NoGameNotificationHudSingleton): GameNotificationHud {.base, discardable.} =

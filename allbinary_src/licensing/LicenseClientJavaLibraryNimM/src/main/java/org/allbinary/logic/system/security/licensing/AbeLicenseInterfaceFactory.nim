@@ -91,7 +91,7 @@ proc initAbeLicenseInterfaceFactory*(this: AbeLicenseInterfaceFactory) =
         discard
 
 proc newAbeLicenseInterfaceFactory*(): AbeLicenseInterfaceFactory =
-    result = AbeLicenseInterfaceFactory()
+    result = jnewNamed(AbeLicenseInterfaceFactory(), "org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory")
     initAbeLicenseInterfaceFactory(result)
 
 method getLicenseInstance*(this: AbeLicenseInterfaceFactory, abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface {.base, discardable.} =

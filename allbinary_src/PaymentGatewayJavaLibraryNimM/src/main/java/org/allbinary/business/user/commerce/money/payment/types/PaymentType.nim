@@ -69,7 +69,7 @@ proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType) =
         PaymentTypeUtil.getInstance().add(this)
 
 proc newPaymentType*(basicPaymentType: BasicPaymentType): PaymentType =
-    result = PaymentType()
+    result = jnewNamed(PaymentType(), "org.allbinary.business.user.commerce.money.payment.types.PaymentType")
     initPaymentType(result, basicPaymentType)
 
 proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface) =
@@ -80,7 +80,7 @@ proc initPaymentType*(this: PaymentType, basicPaymentType: BasicPaymentType, pay
         PaymentTypeUtil.getInstance().add(this)
 
 proc newPaymentType*(basicPaymentType: BasicPaymentType, paymentTransactionInterfaceFactoryInterface: PaymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface: PaymentProcessorInterfaceFactoryInterface): PaymentType =
-    result = PaymentType()
+    result = jnewNamed(PaymentType(), "org.allbinary.business.user.commerce.money.payment.types.PaymentType")
     initPaymentType(result, basicPaymentType, paymentTransactionInterfaceFactoryInterface, paymentProcessorInterfaceFactoryInterface)
 
 method getPaymentTransactionInterfaceFactoryInterface*(this: PaymentType): PaymentTransactionInterfaceFactoryInterface {.base, discardable.} =

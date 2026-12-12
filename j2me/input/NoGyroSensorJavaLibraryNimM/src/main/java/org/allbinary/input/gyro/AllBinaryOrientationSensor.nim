@@ -66,7 +66,7 @@ proc initAllBinaryOrientationSensor*(this: AllBinaryOrientationSensor) =
         discard
 
 proc newAllBinaryOrientationSensor*(): AllBinaryOrientationSensor =
-    result = AllBinaryOrientationSensor()
+    result = jnewNamed(AllBinaryOrientationSensor(), "org.allbinary.input.gyro.AllBinaryOrientationSensor")
     initAllBinaryOrientationSensor(result)
 
 method getOrientation*(this: AllBinaryOrientationSensor): Orientation {.base, discardable.} =

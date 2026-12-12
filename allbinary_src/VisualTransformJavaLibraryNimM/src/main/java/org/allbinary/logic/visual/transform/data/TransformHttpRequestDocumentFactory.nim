@@ -38,7 +38,7 @@ proc initTransformHttpRequestDocumentFactory*(this: TransformHttpRequestDocument
         discard
 
 proc newTransformHttpRequestDocumentFactory*(): TransformHttpRequestDocumentFactory =
-    result = TransformHttpRequestDocumentFactory()
+    result = jnewNamed(TransformHttpRequestDocumentFactory(), "org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory")
     initTransformHttpRequestDocumentFactory(result)
 
 proc getInstance*(t: typedesc[TransformHttpRequestDocumentFactory], pageContext: PageContext, weblisketSession: WeblisketSession): TransformDocumentInterface {.discardable.} =

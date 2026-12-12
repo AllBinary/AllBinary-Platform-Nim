@@ -80,12 +80,12 @@ proc initQuoteRequestEntity*(this: QuoteRequestEntity) =
         this.setTableName(this.tableNameOfQuoteRequestEntity)
 
 proc newQuoteRequestEntity*(): QuoteRequestEntity =
-    result = QuoteRequestEntity()
+    result = jnewNamed(QuoteRequestEntity(), "org.allbinary.data.tables.user.quoterequest.QuoteRequestEntity")
     initQuoteRequestEntity(result)
 
 method insert*(this: QuoteRequestEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfQuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -97,18 +97,18 @@ method get*(this: QuoteRequestEntity, userName: string, id: int32): QuoteRequest
         var row: HashMap = StdUtil.getInstance().createHashMap()
         row.put(UserData.USERNAME, userName)
         row.put(QuoteRequestData.getInstance().ID, jstr(id))
-        var quoteRequestHashMap: HashMap = procCall AbSqlBean(this).getRow(row)
+        var quoteRequestHashMap: HashMap = procCall(AbSqlBean(this).getRow(row))
         if (not jIsNil(quoteRequestHashMap)):
             return newQuoteRequest(quoteRequestHashMap)
         else:
             return nil
 
 method getIds*(this: QuoteRequestEntity, userName: string): BasicArrayList {.base, discardable.} =
-        return procCall AbSqlBean(this).getColumnWhere(QuoteRequestData.getInstance().ID, UserData.USERNAME, userName)
+        return procCall(AbSqlBean(this).getColumnWhere(QuoteRequestData.getInstance().ID, UserData.USERNAME, userName))
 
 method deleteWhere*(this: QuoteRequestEntity, key: string, value: string) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(key, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfQuoteRequestEntity.putF(this.commonStrings.SUCCESS, this, "deleteWhere")
         except CatchableError as jcaught:
@@ -143,14 +143,14 @@ method createTableStatement*(this: QuoteRequestEntity): string {.base, discardab
         return stringBuffer.toString()
 
 method createTable*(this: QuoteRequestEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: QuoteRequestEntity): string {.discardable.} =
-        var jresult: string = jNewString(procCall AbSqlBean(this).dropTable())
+        var jresult: string = jNewString(procCall(AbSqlBean(this).dropTable()))
         return jresult
 
 method update*(this: QuoteRequestEntity, userName: string, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(UserData.USERNAME, userName, updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(UserData.USERNAME, userName, updatedValues)))
 
 when declared(newQuoteRequestEntityHook0):
     newQuoteRequestEntityHook0 = proc (): AbSqlBean = newQuoteRequestEntity()

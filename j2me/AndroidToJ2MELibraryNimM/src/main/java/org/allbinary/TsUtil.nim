@@ -82,7 +82,7 @@ proc initTsUtil*(this: TsUtil) =
     discard
 
 proc newTsUtil*(): TsUtil =
-    result = TsUtil()
+    result = jnewNamed(TsUtil(), "org.allbinary.TsUtil")
     initTsUtil(result)
 
 proc getInstance*(t: typedesc[TsUtil]): TsUtil {.discardable.} =

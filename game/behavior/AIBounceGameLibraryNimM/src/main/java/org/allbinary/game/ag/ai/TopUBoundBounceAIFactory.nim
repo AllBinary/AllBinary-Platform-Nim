@@ -58,7 +58,7 @@ proc initTopUBoundBounceAIFactory*(this: TopUBoundBounceAIFactory) =
     discard
 
 proc newTopUBoundBounceAIFactory*(): TopUBoundBounceAIFactory =
-    result = TopUBoundBounceAIFactory()
+    result = jnewNamed(TopUBoundBounceAIFactory(), "org.allbinary.game.ag.ai.TopUBoundBounceAIFactory")
     initTopUBoundBounceAIFactory(result)
 
 method getInstance*(this: TopUBoundBounceAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

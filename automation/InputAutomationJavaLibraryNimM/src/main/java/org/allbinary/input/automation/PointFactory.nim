@@ -52,7 +52,7 @@ proc initPointFactory*(this: PointFactory) =
         discard
 
 proc newPointFactory*(): PointFactory =
-    result = PointFactory()
+    result = jnewNamed(PointFactory(), "org.allbinary.input.automation.PointFactory")
     initPointFactory(result)
 
 proc getInstance*(t: typedesc[PointFactory], x: int32, y: int32): Point {.discardable.} =

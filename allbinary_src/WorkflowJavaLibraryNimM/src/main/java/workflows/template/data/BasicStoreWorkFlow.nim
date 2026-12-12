@@ -41,11 +41,11 @@ proc initBasicStoreWorkFlow*(this: BasicStoreWorkFlow, propertiesHashMap: HashMa
         initBasicWorkFlow(this, propertiesHashMap, pageContext)
 
 proc newBasicStoreWorkFlow*(propertiesHashMap: HashMap, pageContext: PageContext): BasicStoreWorkFlow =
-    result = BasicStoreWorkFlow()
+    result = jnewNamed(BasicStoreWorkFlow(), "workflows.template.data.BasicStoreWorkFlow")
     initBasicStoreWorkFlow(result, propertiesHashMap, pageContext)
 
 method getStoreName*(this: BasicStoreWorkFlow): string {.base, discardable.} =
-        return jstr(this.getPropertiesHashMap().get(StoreFrontData.getInstance().NAME))
+        return jCastString(this.getPropertiesHashMap().get(StoreFrontData.getInstance().NAME))
 
 when declared(newBasicStoreWorkFlowHook2):
     newBasicStoreWorkFlowHook2 = proc (propertiesHashMap: HashMap, pageContext: PageContext): BasicWorkFlow = newBasicStoreWorkFlow(propertiesHashMap, pageContext)

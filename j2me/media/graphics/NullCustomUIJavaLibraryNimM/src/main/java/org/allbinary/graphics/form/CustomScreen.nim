@@ -17,7 +17,7 @@ proc initCustomScreen*(this: CustomScreen) =
     initCustomDisplayable(this)
 
 proc newCustomScreen*(): CustomScreen =
-    result = CustomScreen()
+    result = jnewNamed(CustomScreen(), "org.allbinary.graphics.form.CustomScreen")
     initCustomScreen(result)
 
 when declared(newCustomScreenHook0):

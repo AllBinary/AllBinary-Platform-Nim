@@ -63,7 +63,7 @@ proc initTransactionTypeFactory*(this: TransactionTypeFactory) =
     this.initFieldsTransactionTypeFactory()
 
 proc newTransactionTypeFactory*(): TransactionTypeFactory =
-    result = TransactionTypeFactory()
+    result = jnewNamed(TransactionTypeFactory(), "org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory")
     initTransactionTypeFactory(result)
 
 proc getInstance*(t: typedesc[TransactionTypeFactory]): TransactionTypeFactory {.discardable.} =

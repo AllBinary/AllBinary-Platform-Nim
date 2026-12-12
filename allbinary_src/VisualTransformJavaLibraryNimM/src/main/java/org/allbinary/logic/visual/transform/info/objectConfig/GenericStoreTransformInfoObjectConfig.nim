@@ -94,7 +94,7 @@ proc initGenericStoreTransformInfoObjectConfig*(this: GenericStoreTransformInfoO
         this.abeClientInformation = abeClientInformation
 
 proc newGenericStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): GenericStoreTransformInfoObjectConfig =
-    result = GenericStoreTransformInfoObjectConfig()
+    result = jnewNamed(GenericStoreTransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig")
     initGenericStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface)
 
 proc initGenericStoreTransformInfoObjectConfig*(this: GenericStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) =
@@ -104,7 +104,7 @@ proc initGenericStoreTransformInfoObjectConfig*(this: GenericStoreTransformInfoO
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newGenericStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): GenericStoreTransformInfoObjectConfig =
-    result = GenericStoreTransformInfoObjectConfig()
+    result = jnewNamed(GenericStoreTransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig")
     initGenericStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, document)
 
 proc initGenericStoreTransformInfoObjectConfig*(this: GenericStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
@@ -114,7 +114,7 @@ proc initGenericStoreTransformInfoObjectConfig*(this: GenericStoreTransformInfoO
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newGenericStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string): GenericStoreTransformInfoObjectConfig =
-    result = GenericStoreTransformInfoObjectConfig()
+    result = jnewNamed(GenericStoreTransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig")
     initGenericStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, name, `type`)
 
 method generate*(this: GenericStoreTransformInfoObjectConfig, objectConfigDocument: Document): Document {.base, discardable.} =
@@ -145,7 +145,7 @@ method createHashMap*(this: GenericStoreTransformInfoObjectConfig, transformInfo
         var hashMap: HashMap = StdUtil.getInstance().createHashMap()
         var storeName: string = transformInfoHttpStoreInterface.getStoreName()
         var propertiesHashMap: HashMap = transformInfoHttpStoreInterface.getPropertiesHashMap()
-        var templateNameOverride: string = StringUtil.getInstance().getNonNull(jstr(propertiesHashMap.get(TransformInfoData.getInstance().PARTIAL)))
+        var templateNameOverride: string = StringUtil.getInstance().getNonNull(jCastString(propertiesHashMap.get(TransformInfoData.getInstance().PARTIAL)))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             this.logUtilOfGenericStoreTransformInfoObjectConfig.putF(jstr("TemplateNameOverride: ") & jstr(templateNameOverride), this, "generate()")
         var templateNameStringBuffer: StringMaker = newStringMaker()

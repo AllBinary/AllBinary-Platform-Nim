@@ -61,7 +61,7 @@ proc initOnDemandResources*(this: OnDemandResources) =
         discard
 
 proc newOnDemandResources*(): OnDemandResources =
-    result = OnDemandResources()
+    result = jnewNamed(OnDemandResources(), "org.allbinary.game.layer.resources.OnDemandResources")
     initOnDemandResources(result)
 
 method waitFor*(this: OnDemandResources) {.base.} =

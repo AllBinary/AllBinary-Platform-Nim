@@ -75,7 +75,7 @@ proc initCanvasDrawLineString*(this: CanvasDrawLineString, x: int32, y: int32) =
         this.y = y
 
 proc newCanvasDrawLineString*(x: int32, y: int32): CanvasDrawLineString =
-    result = CanvasDrawLineString()
+    result = jnewNamed(CanvasDrawLineString(), "org.allbinary.graphics.draw.CanvasDrawLineString")
     initCanvasDrawLineString(result, x, y)
 
 method updateMeasurement*(this: CanvasDrawLineString, graphics: Graphics) =

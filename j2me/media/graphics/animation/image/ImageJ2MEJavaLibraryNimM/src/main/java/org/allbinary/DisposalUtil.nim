@@ -51,7 +51,7 @@ proc initDisposalUtil*(this: DisposalUtil) =
     discard
 
 proc newDisposalUtil*(): DisposalUtil =
-    result = DisposalUtil()
+    result = jnewNamed(DisposalUtil(), "org.allbinary.DisposalUtil")
     initDisposalUtil(result)
 
 proc getInstance*(t: typedesc[DisposalUtil]): DisposalUtil {.discardable.} =

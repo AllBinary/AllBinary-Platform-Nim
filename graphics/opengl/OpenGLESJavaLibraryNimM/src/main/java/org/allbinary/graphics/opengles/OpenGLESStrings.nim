@@ -44,7 +44,7 @@ proc initOpenGLESStrings*(this: OpenGLESStrings) =
     discard
 
 proc newOpenGLESStrings*(): OpenGLESStrings =
-    result = OpenGLESStrings()
+    result = jnewNamed(OpenGLESStrings(), "org.allbinary.graphics.opengles.OpenGLESStrings")
     initOpenGLESStrings(result)
 
 method set*(this: OpenGLESStrings, gl: GL10) {.base.} =

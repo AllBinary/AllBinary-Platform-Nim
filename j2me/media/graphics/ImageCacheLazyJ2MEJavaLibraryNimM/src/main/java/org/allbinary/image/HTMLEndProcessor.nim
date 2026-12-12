@@ -41,7 +41,7 @@ proc initHTMLEndProcessor*(this: HTMLEndProcessor, jouter: ImageCache) =
     initProcessor(this)
 
 proc newHTMLEndProcessor*(jouter: ImageCache): HTMLEndProcessor =
-    result = HTMLEndProcessor()
+    result = jnewNamed(HTMLEndProcessor(), "org.allbinary.image.HTMLEndProcessor")
     initHTMLEndProcessor(result, jouter)
 
 method process*(this: HTMLEndProcessor) =

@@ -49,7 +49,7 @@ proc initTwoDimensionalConstraint*(this: TwoDimensionalConstraint, node: Node) =
         discard
 
 proc newTwoDimensionalConstraint*(node: Node): TwoDimensionalConstraint =
-    result = TwoDimensionalConstraint()
+    result = jnewNamed(TwoDimensionalConstraint(), "org.allbinary.logic.control.contraints.size.TwoDimensionalConstraint")
     initTwoDimensionalConstraint(result, node)
 
 method getHeight*(this: TwoDimensionalConstraint): SizeConstraintInterface {.discardable.} =

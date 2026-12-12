@@ -47,7 +47,7 @@ proc initInputAutomationClientInformationFactory*(this: InputAutomationClientInf
     discard
 
 proc newInputAutomationClientInformationFactory*(): InputAutomationClientInformationFactory =
-    result = InputAutomationClientInformationFactory()
+    result = jnewNamed(InputAutomationClientInformationFactory(), "org.allbinary.logic.system.security.licensing.InputAutomationClientInformationFactory")
     initInputAutomationClientInformationFactory(result)
 
 proc getInstance*(t: typedesc[InputAutomationClientInformationFactory]): InputAutomationClientInformation {.discardable.} =

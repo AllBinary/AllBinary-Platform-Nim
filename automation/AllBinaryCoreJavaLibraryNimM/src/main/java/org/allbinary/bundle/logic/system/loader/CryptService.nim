@@ -75,7 +75,7 @@ proc initCryptService*(this: CryptService) =
         this.logUtil.putF(jstr("Set Globals: ") & jstr(URLGLOBALS.getWebappPath()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newCryptService*(): CryptService =
-    result = CryptService()
+    result = jnewNamed(CryptService(), "org.allbinary.bundle.logic.system.loader.CryptService")
     initCryptService(result)
 
 method getDecryptedInputStream*(this: CryptService, abeClientInformation: AbeClientInformationInterface, name: string, inputStream: InputStream): InputStream {.base, discardable.} =

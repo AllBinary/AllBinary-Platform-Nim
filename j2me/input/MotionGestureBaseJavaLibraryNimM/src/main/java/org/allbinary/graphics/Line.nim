@@ -58,7 +58,7 @@ proc initLine*(this: Line, p1: GPoint, p2: GPoint) =
         this.setP2(p2)
 
 proc newLine*(p1: GPoint, p2: GPoint): Line =
-    result = Line()
+    result = jnewNamed(Line(), "org.allbinary.graphics.Line")
     initLine(result, p1, p2)
 
 method getGradient*(this: Line): float64 {.base, discardable.} =

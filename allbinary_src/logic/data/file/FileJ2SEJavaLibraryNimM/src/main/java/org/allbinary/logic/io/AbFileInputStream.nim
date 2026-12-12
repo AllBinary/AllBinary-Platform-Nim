@@ -42,7 +42,7 @@ proc initAbFileInputStream*(this: AbFileInputStream, name: string) =
         initFileInputStream(this, name)
 
 proc newAbFileInputStream*(name: string): AbFileInputStream =
-    result = AbFileInputStream()
+    result = jnewNamed(AbFileInputStream(), "org.allbinary.logic.io.AbFileInputStream")
     initAbFileInputStream(result, name)
 
 proc createFromAbFile*(t: typedesc[AbFileInputStream], file: AbFile): AbFileInputStream {.discardable.} =

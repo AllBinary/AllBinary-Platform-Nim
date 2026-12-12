@@ -34,7 +34,7 @@ proc initAbCrypt*(this: AbCrypt, algorithm: string, key: string) =
         discard
 
 proc newAbCrypt*(algorithm: string, key: string): AbCrypt =
-    result = AbCrypt()
+    result = jnewNamed(AbCrypt(), "org.allbinary.logic.control.crypt.jcehelper.AbCrypt")
     initAbCrypt(result, algorithm, key)
 
 method encrypt*(this: AbCrypt, array: JArray[int8]): JArray[int8] {.base, discardable.} =

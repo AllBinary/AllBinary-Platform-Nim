@@ -47,7 +47,7 @@ proc initNullDemoPaintable*(this: NullDemoPaintable) =
     discard
 
 proc newNullDemoPaintable*(): NullDemoPaintable =
-    result = NullDemoPaintable()
+    result = jnewNamed(NullDemoPaintable(), "org.allbinary.game.displayable.canvas.NullDemoPaintable")
     initNullDemoPaintable(result)
 
 method showGamePaintable*(this: NullDemoPaintable) =

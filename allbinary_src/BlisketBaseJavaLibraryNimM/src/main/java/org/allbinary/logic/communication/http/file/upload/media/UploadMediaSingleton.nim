@@ -98,7 +98,7 @@ proc initUploadMediaSingleton*(this: UploadMediaSingleton) =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var mediaDataName: string = jstr(mediaDataNameArray[index])
+                var mediaDataName: string = jCastString(mediaDataNameArray[index])
                 var mediaData: MediaData = MediaData(JObject(hashMap.get(mediaDataName)))
                 this.readerFileTypesHashMap.put(mediaData.getName(), mediaData.getType())
         var mediaIOUtil: MediaIOUtil = MediaIOUtil.getInstance()
@@ -124,7 +124,7 @@ proc initUploadMediaSingleton*(this: UploadMediaSingleton) =
             this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.CONSTRUCTOR)
 
 proc newUploadMediaSingleton*(): UploadMediaSingleton =
-    result = UploadMediaSingleton()
+    result = jnewNamed(UploadMediaSingleton(), "org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton")
     initUploadMediaSingleton(result)
 
 proc getInstance*(t: typedesc[UploadMediaSingleton]): UploadMediaSingleton {.discardable.} =
@@ -152,7 +152,7 @@ method isWriterMedia*(this: UploadMediaSingleton, mediaFileType: string, aMediaT
 
 method isMedia*(this: UploadMediaSingleton, mediaFileType: string, aMediaType: string, hashMap: HashMap): bool {.base, discardable.} =
         if hashMap.containsKey(mediaFileType):
-            var mediaType: string = jstr(hashMap.get(mediaFileType))
+            var mediaType: string = jCastString(hashMap.get(mediaFileType))
             if jCompareTo(mediaType, aMediaType) == 0:
                 return true
             else:

@@ -33,7 +33,7 @@ proc initHtmlPostForm*(this: HtmlPostForm, action: string) =
         this.setPost()
 
 proc newHtmlPostForm*(action: string): HtmlPostForm =
-    result = HtmlPostForm()
+    result = jnewNamed(HtmlPostForm(), "org.allbinary.logic.visual.dhtml.html.HtmlPostForm")
     initHtmlPostForm(result, action)
 
 when declared(newHtmlPostFormHook1):

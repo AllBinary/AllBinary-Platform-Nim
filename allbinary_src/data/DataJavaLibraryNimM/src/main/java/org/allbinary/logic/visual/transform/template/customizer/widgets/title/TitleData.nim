@@ -62,7 +62,7 @@ proc initTitleData*(this: TitleData) =
         discard
 
 proc newTitleData*(): TitleData =
-    result = TitleData()
+    result = jnewNamed(TitleData(), "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData")
     initTitleData(result)
 
 when defined(jStaticCheck):

@@ -70,7 +70,7 @@ proc initSaveImageComparisonWorker*(this: SaveImageComparisonWorker) =
         discard
 
 proc newSaveImageComparisonWorker*(): SaveImageComparisonWorker =
-    result = SaveImageComparisonWorker()
+    result = jnewNamed(SaveImageComparisonWorker(), "org.allbinary.media.image.comparison.SaveImageComparisonWorker")
     initSaveImageComparisonWorker(result)
 
 method onImageComparisonResultsEvent*(this: SaveImageComparisonWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) =

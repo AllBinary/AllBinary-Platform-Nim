@@ -71,7 +71,7 @@ proc initCustomMapGenerator*(this: CustomMapGenerator, raceTrackGeographicMap: R
             raise newJException("Exception", "Array Incorrect")
 
 proc newCustomMapGenerator*(raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGenerator =
-    result = CustomMapGenerator()
+    result = jnewNamed(CustomMapGenerator(), "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator")
     initCustomMapGenerator(result, raceTrackGeographicMap)
 
 method copyMapIntoCustomMap*(this: CustomMapGenerator) =

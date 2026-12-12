@@ -22,7 +22,7 @@ proc initCryptFileWriter*(this: CryptFileWriter, decryptedExtension: string, enc
         discard
 
 proc newCryptFileWriter*(decryptedExtension: string, encryptedExtension: string): CryptFileWriter =
-    result = CryptFileWriter()
+    result = jnewNamed(CryptFileWriter(), "org.allbinary.logic.control.crypt.file.CryptFileWriter")
     initCryptFileWriter(result, decryptedExtension, encryptedExtension)
 
 method write*(this: CryptFileWriter, fileAbPath: AbPath, document: Document) {.base.} =

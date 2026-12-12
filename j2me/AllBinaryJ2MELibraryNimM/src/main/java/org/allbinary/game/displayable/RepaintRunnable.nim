@@ -49,7 +49,7 @@ proc initRepaintRunnable*(this: RepaintRunnable, canvas: Canvas) =
         this.canvas = canvas
 
 proc newRepaintRunnable*(canvas: Canvas): RepaintRunnable =
-    result = RepaintRunnable()
+    result = jnewNamed(RepaintRunnable(), "org.allbinary.game.displayable.RepaintRunnable")
     initRepaintRunnable(result, canvas)
 
 method run*(this: RepaintRunnable) =

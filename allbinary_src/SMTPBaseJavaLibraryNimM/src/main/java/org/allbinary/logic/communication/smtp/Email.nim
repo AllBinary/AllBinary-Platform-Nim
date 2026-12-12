@@ -180,7 +180,7 @@ proc initEmail*(this: Email, `from`: string, to: string, subject: string, server
         this.init(`from`, to, subject, server, textBody, htmlAttachment, contentBase)
 
 proc newEmail*(`from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string): Email =
-    result = Email()
+    result = jnewNamed(Email(), "org.allbinary.logic.communication.smtp.Email")
     initEmail(result, `from`, to, subject, server, textBody, htmlAttachment, contentBase)
 
 proc initEmail*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: bool) =
@@ -189,7 +189,7 @@ proc initEmail*(this: Email, `from`: string, to: string, subject: string, server
         this.init(`from`, to, subject, server, textBody, htmlAttachment, contentBase)
 
 proc newEmail*(`from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string, isDebug: bool): Email =
-    result = Email()
+    result = jnewNamed(Email(), "org.allbinary.logic.communication.smtp.Email")
     initEmail(result, `from`, to, subject, server, textBody, htmlAttachment, contentBase, isDebug)
 
 method init*(this: Email, `from`: string, to: string, subject: string, server: string, textBody: string, htmlAttachment: string, contentBase: string) {.base.} =
@@ -263,7 +263,7 @@ method log*(this: Email): string {.discardable.} =
 method toHashMap*(this: Email): HashMap {.base, discardable.} =
         try:
             var hashMap: HashMap = StdUtil.getInstance().createHashMap()
-            hashMap.put(EmailData.SERVER, jstr(this.properties.get(Email.SMTP_HOSTPrivate)))
+            hashMap.put(EmailData.SERVER, jCastString(this.properties.get(Email.SMTP_HOSTPrivate)))
             var addresses: JArray[Address] = this.msg.getFrom()
             if (not jIsNil(addresses)):
                 block:
@@ -299,7 +299,7 @@ method toHashMap*(this: Email): HashMap {.base, discardable.} =
                     var index: int32 = 0
                     while index < mimeMultipart.getCount():
                         defer: index = index +% 1
-                        var content: string = jstr(mimeMultipart.getBodyPart(index).getContent())
+                        var content: string = jCastString(mimeMultipart.getBodyPart(index).getContent())
                         hashMap.put(EmailData.CONTENT, content)
             return hashMap
         except CatchableError as jcaught:

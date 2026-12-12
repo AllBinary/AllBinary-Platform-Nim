@@ -48,7 +48,7 @@ proc initWorkAreaJPanel_Anon_initComponents_1*(this: WorkAreaJPanel_Anon_initCom
         this.jouter = jouter
 
 proc newWorkAreaJPanel_Anon_initComponents_1*(jouter: WorkAreaJPanel): WorkAreaJPanel_Anon_initComponents_1 =
-    result = WorkAreaJPanel_Anon_initComponents_1()
+    result = jnewNamed(WorkAreaJPanel_Anon_initComponents_1(), "org.allbinary.graphics.j2me.workarea.WorkAreaJPanel_Anon_initComponents_1")
     initWorkAreaJPanel_Anon_initComponents_1(result, jouter)
 
 method keyTyped*(this: WorkAreaJPanel_Anon_initComponents_1, evt: KeyEvent) =

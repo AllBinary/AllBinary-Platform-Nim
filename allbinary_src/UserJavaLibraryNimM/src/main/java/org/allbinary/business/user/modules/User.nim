@@ -209,7 +209,7 @@ proc initUser*(this: User) =
         this.password = newPassword(StringUtil.getInstance().EMPTY_STRING)
 
 proc newUser*(): User =
-    result = User()
+    result = jnewNamed(User(), "org.allbinary.business.user.modules.User")
     initUser(result)
 
 proc initUser*(this: User, request: HttpServletRequest) =
@@ -218,7 +218,7 @@ proc initUser*(this: User, request: HttpServletRequest) =
         this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
 
 proc newUser*(request: HttpServletRequest): User =
-    result = User()
+    result = jnewNamed(User(), "org.allbinary.business.user.modules.User")
     initUser(result, request)
 
 proc initUser*(this: User, userHashMap: HashMap) =
@@ -227,43 +227,43 @@ proc initUser*(this: User, userHashMap: HashMap) =
         this.userConfigurationInterface = UserConfigurationInterfaceFactory.getInstance(this.getRole())
 
 proc newUser*(userHashMap: HashMap): User =
-    result = User()
+    result = jnewNamed(User(), "org.allbinary.business.user.modules.User")
     initUser(result, userHashMap)
 
 method getFormData*(this: User, userHashMap: HashMap) {.base.} =
         this.userName = newUserName(userHashMap).get()
         let stringUtil: StringUtil = StringUtil.getInstance()
-        var passwordString: string = stringUtil.getNonNull(jstr(userHashMap.get(UserData.PASSWORD)))
+        var passwordString: string = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.PASSWORD)))
         let stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
         if stringValidationUtil.isEmpty(this.userName) and stringValidationUtil.isEmpty(passwordString):
-            this.userName = stringUtil.getNonNull(jstr(userHashMap.get(WeblisketSessionData.REMOVABLEUSERNAME)))
-            passwordString = stringUtil.getNonNull(jstr(userHashMap.get(WeblisketSessionData.REMOVABLEPASSWORD)))
-        var encryption: string = stringUtil.getNonNull(jstr(userHashMap.get(EntryData.getInstance().ENCRYPTION)))
-        var secret: string = stringUtil.getNonNull(jstr(userHashMap.get(UserData.SECRET)))
+            this.userName = stringUtil.getNonNull(jCastString(userHashMap.get(WeblisketSessionData.REMOVABLEUSERNAME)))
+            passwordString = stringUtil.getNonNull(jCastString(userHashMap.get(WeblisketSessionData.REMOVABLEPASSWORD)))
+        var encryption: string = stringUtil.getNonNull(jCastString(userHashMap.get(EntryData.getInstance().ENCRYPTION)))
+        var secret: string = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.SECRET)))
         this.password = newPassword(passwordString)
-        this.prefixName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.PREFIXNAME)))
-        this.firstName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.FIRSTNAME)))
-        this.lastName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.LASTNAME)))
-        this.middleName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.MIDDLENAME)))
-        this.suffixName = stringUtil.getNonNull(jstr(userHashMap.get(UserData.SUFFIXNAME)))
-        this.company = stringUtil.getNonNull(jstr(userHashMap.get(UserData.COMPANY)))
-        this.positionAtCompany = stringUtil.getNonNull(jstr(userHashMap.get(UserData.POSITIONATCOMPANY)))
-        this.mainEmail = stringUtil.getNonNull(jstr(userHashMap.get(UserData.MAINEMAIL)))
-        this.secondaryEmail = stringUtil.getNonNull(jstr(userHashMap.get(UserData.SECONDARYEMAIL)))
-        this.homePhone = stringUtil.getNonNull(jstr(userHashMap.get(UserData.HOMEPHONE)))
-        this.cellPhone = stringUtil.getNonNull(jstr(userHashMap.get(UserData.CELLPHONE)))
-        this.workPhone = stringUtil.getNonNull(jstr(userHashMap.get(UserData.WORKPHONE)))
-        this.otherContact = stringUtil.getNonNull(jstr(userHashMap.get(UserData.OTHERCONTACT)))
-        this.electronicDevice = stringUtil.getNonNull(jstr(userHashMap.get(UserData.ELECTRONICDEVICE)))
-        this.fax = stringUtil.getNonNull(jstr(userHashMap.get(UserData.FAX)))
-        this.role = UserRoleB.getRole(jstr(userHashMap.get(UserRoleData.NAME.toString())))
-        this.permissions = stringUtil.getNonNull(jstr(userHashMap.get(UserData.PERMISSIONS)))
+        this.prefixName = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.PREFIXNAME)))
+        this.firstName = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.FIRSTNAME)))
+        this.lastName = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.LASTNAME)))
+        this.middleName = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.MIDDLENAME)))
+        this.suffixName = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.SUFFIXNAME)))
+        this.company = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.COMPANY)))
+        this.positionAtCompany = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.POSITIONATCOMPANY)))
+        this.mainEmail = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.MAINEMAIL)))
+        this.secondaryEmail = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.SECONDARYEMAIL)))
+        this.homePhone = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.HOMEPHONE)))
+        this.cellPhone = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.CELLPHONE)))
+        this.workPhone = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.WORKPHONE)))
+        this.otherContact = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.OTHERCONTACT)))
+        this.electronicDevice = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.ELECTRONICDEVICE)))
+        this.fax = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.FAX)))
+        this.role = UserRoleB.getRole(jCastString(userHashMap.get(UserRoleData.NAME.toString())))
+        this.permissions = stringUtil.getNonNull(jCastString(userHashMap.get(UserData.PERMISSIONS)))
         if (not stringValidationUtil.isEmpty(this.permissions)) and jCompareTo(this.permissions, StoreFrontData.getInstance().NAME) == 0:
-            this.permissions = stringUtil.getNonNull(jstr(userHashMap.get(StoreFrontData.getInstance().NAME)))
+            this.permissions = stringUtil.getNonNull(jCastString(userHashMap.get(StoreFrontData.getInstance().NAME)))
             discard
         elif (jIsNil(this.permissions)):
             this.permissions = "No Permissions"
-        this.enable = stringUtil.getNonNull(jstr(userHashMap.get(EntryData.getInstance().ENABLE)))
+        this.enable = stringUtil.getNonNull(jCastString(userHashMap.get(EntryData.getInstance().ENABLE)))
 
 method isValid*(this: User): bool {.base, discardable.} =
         try:

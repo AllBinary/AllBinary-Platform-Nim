@@ -66,7 +66,7 @@ proc initRootContextView*(this: RootContextView, transformInfoInterface: Transfo
             this.logUtilOfRootContextView.putF(jstr("View Name: ") & jstr(transformInfoInterface.getName()), this, "RootContextView()")
 
 proc newRootContextView*(transformInfoInterface: TransformInfoInterface): RootContextView =
-    result = RootContextView()
+    result = jnewNamed(RootContextView(), "views.business.context.RootContextView")
     initRootContextView(result, transformInfoInterface)
 
 method view*(this: RootContextView): string {.discardable.} =

@@ -69,7 +69,7 @@ proc initNoZBasicConstantVelocityMovement*(this: NoZBasicConstantVelocityMovemen
         this.velocityProperties = velocityProperties
 
 proc newNoZBasicConstantVelocityMovement*(basicDecimal: BasicDecimal, velocityProperties: BasicVelocityProperties): NoZBasicConstantVelocityMovement =
-    result = NoZBasicConstantVelocityMovement()
+    result = jnewNamed(NoZBasicConstantVelocityMovement(), "org.allbinary.physics.movement.NoZBasicConstantVelocityMovement")
     initNoZBasicConstantVelocityMovement(result, basicDecimal, velocityProperties)
 
 method init*(this: NoZBasicConstantVelocityMovement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32) =

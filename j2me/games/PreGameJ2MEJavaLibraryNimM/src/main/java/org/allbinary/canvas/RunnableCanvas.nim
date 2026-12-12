@@ -144,7 +144,7 @@ proc initRunnableCanvas*(this: RunnableCanvas, commandListener: CommandListener,
             this.logUtil.putF("commandListener was null", this, "initCommands")
 
 proc newRunnableCanvas*(commandListener: CommandListener, childNameList: BasicArrayList, hasParam: bool): RunnableCanvas =
-    result = RunnableCanvas()
+    result = jnewNamed(RunnableCanvas(), "org.allbinary.canvas.RunnableCanvas")
     initRunnableCanvas(result, commandListener, childNameList, hasParam)
 
 method initCommands*(this: RunnableCanvas, cmdListener: CommandListener) {.base.} =

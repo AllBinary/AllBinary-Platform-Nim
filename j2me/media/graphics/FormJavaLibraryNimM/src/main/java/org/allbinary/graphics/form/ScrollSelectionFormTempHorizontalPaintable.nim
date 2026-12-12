@@ -47,7 +47,7 @@ proc initScrollSelectionFormTempHorizontalPaintable*(this: ScrollSelectionFormTe
         this.scrollSelectionForm = scrollSelectionForm
 
 proc newScrollSelectionFormTempHorizontalPaintable*(scrollSelectionForm: ScrollSelectionForm): ScrollSelectionFormTempHorizontalPaintable =
-    result = ScrollSelectionFormTempHorizontalPaintable()
+    result = jnewNamed(ScrollSelectionFormTempHorizontalPaintable(), "org.allbinary.graphics.form.ScrollSelectionFormTempHorizontalPaintable")
     initScrollSelectionFormTempHorizontalPaintable(result, scrollSelectionForm)
 
 method paint*(this: ScrollSelectionFormTempHorizontalPaintable, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.} =

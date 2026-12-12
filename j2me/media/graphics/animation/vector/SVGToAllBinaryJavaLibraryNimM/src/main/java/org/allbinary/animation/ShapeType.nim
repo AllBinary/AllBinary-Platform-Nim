@@ -38,7 +38,7 @@ proc initShapeType*(this: ShapeType, name: string) =
         this.name = name
 
 proc newShapeType*(name: string): ShapeType =
-    result = ShapeType()
+    result = jnewNamed(ShapeType(), "org.allbinary.animation.ShapeType")
     initShapeType(result, name)
 
 method getName*(this: ShapeType): string {.base, discardable.} =

@@ -32,7 +32,7 @@ proc initARunnable*(this: ARunnable) =
     discard
 
 proc newARunnable*(): ARunnable =
-    result = ARunnable()
+    result = jnewNamed(ARunnable(), "org.allbinary.thread.ARunnable")
     initARunnable(result)
 
 method run*(this: ARunnable) =

@@ -79,7 +79,7 @@ proc initBasketTag*(this: BasketTag) =
         discard
 
 proc newBasketTag*(): BasketTag =
-    result = BasketTag()
+    result = jnewNamed(BasketTag(), "admin.tags.BasketTag")
     initBasketTag(result)
 
 method setCommand*(this: BasketTag, command: string) =

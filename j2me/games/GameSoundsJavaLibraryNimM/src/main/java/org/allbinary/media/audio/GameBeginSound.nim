@@ -54,7 +54,7 @@ proc initGameBeginSound*(this: GameBeginSound) =
         initCompositeSound(this, "resource:/wav/begin.wav")
 
 proc newGameBeginSound*(): GameBeginSound =
-    result = GameBeginSound()
+    result = jnewNamed(GameBeginSound(), "org.allbinary.media.audio.GameBeginSound")
     initGameBeginSound(result)
 
 proc getInstance*(t: typedesc[GameBeginSound]): Sound {.discardable.} =

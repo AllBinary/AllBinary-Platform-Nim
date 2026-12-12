@@ -90,7 +90,7 @@ proc initAbstractInputAutomationWorker*(this: AbstractInputAutomationWorker, inp
         discard
 
 proc newAbstractInputAutomationWorker*(inputAutomationActionInterface: InputAutomationActionInterface): AbstractInputAutomationWorker =
-    result = AbstractInputAutomationWorker()
+    result = jnewNamed(AbstractInputAutomationWorker(), "org.allbinary.input.automation.module.AbstractInputAutomationWorker")
     initAbstractInputAutomationWorker(result, inputAutomationActionInterface)
 
 method setThread*(this: AbstractInputAutomationWorker, thread: JThread) =

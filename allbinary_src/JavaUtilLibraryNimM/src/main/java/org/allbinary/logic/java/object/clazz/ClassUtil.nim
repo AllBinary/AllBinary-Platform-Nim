@@ -40,7 +40,7 @@ proc initClassUtil*(this: ClassUtil) =
         discard
 
 proc newClassUtil*(): ClassUtil =
-    result = ClassUtil()
+    result = jnewNamed(ClassUtil(), "org.allbinary.logic.java.anyType.clazz.ClassUtil")
     initClassUtil(result)
 
 proc viewAll*(t: typedesc[ClassUtil], anyType: JObject, lineBreak: string): string {.discardable.} =

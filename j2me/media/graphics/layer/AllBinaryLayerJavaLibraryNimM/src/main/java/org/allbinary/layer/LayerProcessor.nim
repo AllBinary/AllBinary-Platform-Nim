@@ -53,7 +53,7 @@ proc initLayerProcessor*(this: LayerProcessor, layerManager: LayerManager) =
         this.layerManager = layerManager
 
 proc newLayerProcessor*(layerManager: LayerManager): LayerProcessor =
-    result = LayerProcessor()
+    result = jnewNamed(LayerProcessor(), "org.allbinary.layer.LayerProcessor")
     initLayerProcessor(result, layerManager)
 
 method processAt*(this: LayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

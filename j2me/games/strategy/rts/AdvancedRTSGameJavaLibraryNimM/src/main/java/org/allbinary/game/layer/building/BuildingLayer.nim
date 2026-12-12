@@ -212,7 +212,7 @@ proc initBuildingLayer*(this: BuildingLayer, remoteInfo: RemoteInfo, buildingPro
         this.trackingEvent = buildingPropertiesFactory.getTrackingEvent(this)
 
 proc newBuildingLayer*(remoteInfo: RemoteInfo, buildingPropertiesFactory: BuildingPropertiesFactory, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32): BuildingLayer =
-    result = BuildingLayer()
+    result = jnewNamed(BuildingLayer(), "org.allbinary.game.layer.building.BuildingLayer")
     initBuildingLayer(result, remoteInfo, buildingPropertiesFactory, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y)
 
 method initVisibility*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
@@ -223,10 +223,10 @@ method initVisibility*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLa
             discard
         else:
             this.local = false
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).initVisibility(rtsPlayerLayerInterface))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).initVisibility(rtsPlayerLayerInterface)))
 
 method construct*(this: BuildingLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).construct(rtsPlayerLayerInterface))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).construct(rtsPlayerLayerInterface)))
         TrackingEventHandler.getInstance().addListenerInterface(this)
 
 method onMovement*(this: BuildingLayer, trackingEvent: TrackingEvent) =
@@ -258,7 +258,7 @@ method processBuiltTick*(this: BuildingLayer, allBinaryLayerManager: AllBinaryLa
                 this.timeDelayHelper.setStartTimeTNT()
                 this.setReadyForExplosion(true)
         else:
-            jSuperStatement(procCall AdvancedRTSGameLayer(this).processBuiltTick(allBinaryLayerManager))
+            jSuperStatement(procCall(AdvancedRTSGameLayer(this).processBuiltTick(allBinaryLayerManager)))
         this.indexedButShouldBeRotationAnimationInterface.nextFrame()
 
 method calculateEfficiency*(this: BuildingLayer): int32 {.base, discardable.} =
@@ -278,13 +278,13 @@ method getUpgradeCost*(this: BuildingLayer): int32 {.discardable.} =
         return jToInt32(upgradeCost)
 
 method downgrade*(this: BuildingLayer) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).downgrade())
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).downgrade()))
         this.setProductivity(this.getProductivity() -% 1)
         this.setEfficiency(this.getEfficiency() -% this.calculateEfficiency())
         this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() -% ((this.getLevel() +% 1) *% 100))
 
 method upgrade*(this: BuildingLayer) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).upgrade())
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).upgrade()))
         this.setProductivity(this.getProductivity() +% 1)
         this.setEfficiency(this.getEfficiency() +% this.calculateEfficiency())
         this.getHealthInterface().setMaxHealth(this.getHealthInterface().getMaxHealth() +% (this.getLevel() *% 100))
@@ -345,12 +345,12 @@ method shouldHandleStartSameAsEnd*(this: BuildingLayer): bool {.discardable.} =
 
 method paint*(this: BuildingLayer, graphics: Graphics) =
         if this.isVisible():
-            jSuperStatement(procCall AdvancedRTSGameLayer(this).paint(graphics))
+            jSuperStatement(procCall(AdvancedRTSGameLayer(this).paint(graphics)))
             this.damageFloatersPaintableInterface.paint(graphics)
             this.healthBar.paint(graphics)
 
 method damage*(this: BuildingLayer, damage: int32, damageType: int32) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).damage(damage, damageType))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).damage(damage, damageType)))
         this.damageFloaters.add(damage)
         if damage > 0:
             this.getHealthInterface().damage(damage)
@@ -372,7 +372,7 @@ method removeVisibility*(this: BuildingLayer) {.base.} =
         VisibleCellPositionsSingleton.getInstance().removeStationaryCellPositions(surroundList)
 
 method setDestroyed*(this: BuildingLayer, destroyed: bool) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).setDestroyed(destroyed))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).setDestroyed(destroyed)))
         if this.isDestroyed():
             DropCellPositionHistory.getInstance().removeAll(this)
             TrackingEventHandler.getInstance().removeListener(this)
@@ -411,10 +411,10 @@ proc getStaticType*(t: typedesc[BuildingLayer]): int32 {.discardable.} =
         return 2
 
 method getRotationAnimationInterface*(this: BuildingLayer): RotationAnimation {.discardable.} =
-        return procCall AdvancedRTSGameLayer(this).getRotationAnimationInterface()
+        return procCall(AdvancedRTSGameLayer(this).getRotationAnimationInterface())
 
 method setFrame*(this: BuildingLayer, index: int32) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).setFrame(index))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).setFrame(index)))
 
 when defined(jStaticCheck):
     proc jStaticCheckBuildingLayer() {.used.} =

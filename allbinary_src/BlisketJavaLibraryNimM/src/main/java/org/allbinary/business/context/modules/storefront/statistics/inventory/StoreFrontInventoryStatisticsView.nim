@@ -52,7 +52,7 @@ proc initStoreFrontInventoryStatisticsView*(this: StoreFrontInventoryStatisticsV
         this.storeFrontInventoryStatisticsInterface = storeFrontInventoryStatisticsInterface
 
 proc newStoreFrontInventoryStatisticsView*(storeFrontInventoryStatisticsInterface: StoreFrontInventoryStatisticsInterface): StoreFrontInventoryStatisticsView =
-    result = StoreFrontInventoryStatisticsView()
+    result = jnewNamed(StoreFrontInventoryStatisticsView(), "org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsView")
     initStoreFrontInventoryStatisticsView(result, storeFrontInventoryStatisticsInterface)
 
 method toXmlNode*(this: StoreFrontInventoryStatisticsView, document: Document): Node {.discardable.} =

@@ -57,7 +57,7 @@ proc initBasicDirectionAIHelper*(this: BasicDirectionAIHelper, name: string, ang
         this.angleInfo = angleInfo
 
 proc newBasicDirectionAIHelper*(name: string, angleInfo: AngleInfo): BasicDirectionAIHelper =
-    result = BasicDirectionAIHelper()
+    result = jnewNamed(BasicDirectionAIHelper(), "org.allbinary.game.ai.path.BasicDirectionAIHelper")
     initBasicDirectionAIHelper(result, name, angleInfo)
 
 method turnAI*(this: BasicDirectionAIHelper, frame: int32): int32 {.base, discardable.} =

@@ -44,7 +44,7 @@ proc initSpecialDemoGameMidlet*(this: SpecialDemoGameMidlet, clientInformationFa
         initDemoGameMidlet(this, clientInformationFactory)
 
 proc newSpecialDemoGameMidlet*(clientInformationFactory: ClientInformationFactory, licenseLoadingType: LicenseLoadingType, demoSetupFactory: LicensedDemoSetupFactory, licenseCheckRunnableFactory: LicenseCheckRunnableFactory): SpecialDemoGameMidlet =
-    result = SpecialDemoGameMidlet()
+    result = jnewNamed(SpecialDemoGameMidlet(), "org.allbinary.game.midlet.SpecialDemoGameMidlet")
     initSpecialDemoGameMidlet(result, clientInformationFactory, licenseLoadingType, demoSetupFactory, licenseCheckRunnableFactory)
 
 method initView*(this: SpecialDemoGameMidlet) {.base.} =

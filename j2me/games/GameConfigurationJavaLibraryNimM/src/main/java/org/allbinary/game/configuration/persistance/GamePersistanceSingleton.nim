@@ -56,7 +56,7 @@ proc initGamePersistanceSingleton*(this: GamePersistanceSingleton) =
         initKeyValuePersistance(this, GamePersistanceStrings.getInstance().SAVED_GAME_RECORD_ID)
 
 proc newGamePersistanceSingleton*(): GamePersistanceSingleton =
-    result = GamePersistanceSingleton()
+    result = jnewNamed(GamePersistanceSingleton(), "org.allbinary.game.configuration.persistance.GamePersistanceSingleton")
     initGamePersistanceSingleton(result)
 
 when defined(jStaticCheck):

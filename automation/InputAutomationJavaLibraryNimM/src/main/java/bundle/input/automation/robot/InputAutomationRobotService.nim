@@ -43,7 +43,7 @@ proc initInputAutomationRobotService*(this: InputAutomationRobotService, inputRo
         this.setInputRobotInterfaceArray(inputRobotInterfaceArray)
 
 proc newInputAutomationRobotService*(inputRobotInterfaceArray: JArray[InputRobotInterface]): InputAutomationRobotService =
-    result = InputAutomationRobotService()
+    result = jnewNamed(InputAutomationRobotService(), "bundle.input.automation.robot.InputAutomationRobotService")
     initInputAutomationRobotService(result, inputRobotInterfaceArray)
 
 method getInputRobotInterfaceArray*(this: InputAutomationRobotService): JArray[InputRobotInterface] {.discardable.} =

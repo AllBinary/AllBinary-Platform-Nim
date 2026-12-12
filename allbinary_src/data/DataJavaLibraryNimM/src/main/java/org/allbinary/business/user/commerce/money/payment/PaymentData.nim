@@ -374,6 +374,6 @@ proc initPaymentData*(this: PaymentData) =
     discard
 
 proc newPaymentData*(): PaymentData =
-    result = PaymentData()
+    result = jnewNamed(PaymentData(), "org.allbinary.business.user.commerce.money.payment.PaymentData")
     initPaymentData(result)
 

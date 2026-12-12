@@ -53,7 +53,7 @@ proc initInitEmulatorFactory*(this: InitEmulatorFactory) =
     this.initFieldsInitEmulatorFactory()
 
 proc newInitEmulatorFactory*(): InitEmulatorFactory =
-    result = InitEmulatorFactory()
+    result = jnewNamed(InitEmulatorFactory(), "org.allbinary.emulator.InitEmulatorFactory")
     initInitEmulatorFactory(result)
 
 proc getInstance*(t: typedesc[InitEmulatorFactory]): InitEmulatorFactory {.discardable.} =

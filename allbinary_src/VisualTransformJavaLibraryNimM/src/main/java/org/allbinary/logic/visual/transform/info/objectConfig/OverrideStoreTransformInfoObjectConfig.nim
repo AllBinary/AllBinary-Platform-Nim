@@ -43,7 +43,7 @@ proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInf
         initGenericStoreTransformInfoObjectConfig(this, abeClientInformation, transformInfoInterface)
 
 proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): OverrideStoreTransformInfoObjectConfig =
-    result = OverrideStoreTransformInfoObjectConfig()
+    result = jnewNamed(OverrideStoreTransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.OverrideStoreTransformInfoObjectConfig")
     initOverrideStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface)
 
 proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) =
@@ -51,7 +51,7 @@ proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInf
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): OverrideStoreTransformInfoObjectConfig =
-    result = OverrideStoreTransformInfoObjectConfig()
+    result = jnewNamed(OverrideStoreTransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.OverrideStoreTransformInfoObjectConfig")
     initOverrideStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, document)
 
 proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
@@ -59,11 +59,11 @@ proc initOverrideStoreTransformInfoObjectConfig*(this: OverrideStoreTransformInf
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newOverrideStoreTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string): OverrideStoreTransformInfoObjectConfig =
-    result = OverrideStoreTransformInfoObjectConfig()
+    result = jnewNamed(OverrideStoreTransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.OverrideStoreTransformInfoObjectConfig")
     initOverrideStoreTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, name, `type`)
 
 method generate*(this: OverrideStoreTransformInfoObjectConfig, objectConfigDocument: Document): Document {.discardable.} =
-        var newObjectConfigDocument: Document = procCall GenericStoreTransformInfoObjectConfig(this).generate(objectConfigDocument)
+        var newObjectConfigDocument: Document = procCall(GenericStoreTransformInfoObjectConfig(this).generate(objectConfigDocument))
         return newObjectConfigDocument
 
 when declared(newOverrideStoreTransformInfoObjectConfigHook2):

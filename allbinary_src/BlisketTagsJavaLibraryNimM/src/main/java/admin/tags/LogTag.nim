@@ -36,7 +36,7 @@ proc initLogTag*(this: LogTag) =
         this.setTagRequestHelperFactory(newLogHelperFactory())
 
 proc newLogTag*(): LogTag =
-    result = LogTag()
+    result = jnewNamed(LogTag(), "admin.tags.LogTag")
     initLogTag(result)
 
 when declared(newLogTagHook0):

@@ -48,7 +48,7 @@ proc initModelViewProjection*(this: ModelViewProjection) =
     discard
 
 proc newModelViewProjection*(): ModelViewProjection =
-    result = ModelViewProjection()
+    result = jnewNamed(ModelViewProjection(), "org.allbinary.graphics.opengles.shader.ModelViewProjection")
     initModelViewProjection(result)
 
 proc getInstance*(t: typedesc[ModelViewProjection]): ModelViewProjection {.discardable.} =

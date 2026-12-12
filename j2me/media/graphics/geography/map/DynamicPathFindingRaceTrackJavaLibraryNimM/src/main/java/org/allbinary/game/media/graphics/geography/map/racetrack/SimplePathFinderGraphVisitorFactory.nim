@@ -53,7 +53,7 @@ proc initSimplePathFinderGraphVisitorFactory*(this: SimplePathFinderGraphVisitor
         this.maxPathWeight = maxPathWeight
 
 proc newSimplePathFinderGraphVisitorFactory*(edgeMinimum: int32, minPathWeight: int32, maxPathWeight: int32): SimplePathFinderGraphVisitorFactory =
-    result = SimplePathFinderGraphVisitorFactory()
+    result = jnewNamed(SimplePathFinderGraphVisitorFactory(), "org.allbinary.game.media.graphics.geography.map.racetrack.SimplePathFinderGraphVisitorFactory")
     initSimplePathFinderGraphVisitorFactory(result, edgeMinimum, minPathWeight, maxPathWeight)
 
 method getInstance*(this: SimplePathFinderGraphVisitorFactory, geographicMapInterface: BasicGeographicMap): PathFinderGraphVisitorBase {.discardable.} =

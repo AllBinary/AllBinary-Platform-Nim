@@ -68,7 +68,7 @@ proc initBasicPlatormGeographicMapCellType*(this: BasicPlatormGeographicMapCellT
         this.types = typeArray
 
 proc newBasicPlatormGeographicMapCellType*(types: BasicArrayList): BasicPlatormGeographicMapCellType =
-    result = BasicPlatormGeographicMapCellType()
+    result = jnewNamed(BasicPlatormGeographicMapCellType(), "org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType")
     initBasicPlatormGeographicMapCellType(result, types)
 
 method isType*(this: BasicPlatormGeographicMapCellType, `type`: GeographicMapCellType): bool {.base, discardable.} =

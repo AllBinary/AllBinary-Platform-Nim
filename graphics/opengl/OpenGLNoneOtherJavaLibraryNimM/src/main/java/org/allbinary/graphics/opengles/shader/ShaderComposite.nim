@@ -109,7 +109,7 @@ proc initShaderComposite*(this: ShaderComposite, requiresOpenGLVersion: string, 
         this.disableProgramShaderOpenGLProcessor = disableProgramShaderOpenGLProcessor
 
 proc newShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): ShaderComposite =
-    result = ShaderComposite()
+    result = jnewNamed(ShaderComposite(), "org.allbinary.graphics.opengles.shader.ShaderComposite")
     initShaderComposite(result, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
 
 method init*(this: ShaderComposite, gl: GL10) {.base.} =

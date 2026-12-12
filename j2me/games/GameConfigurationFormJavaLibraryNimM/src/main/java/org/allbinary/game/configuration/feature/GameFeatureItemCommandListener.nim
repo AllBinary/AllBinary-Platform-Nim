@@ -62,7 +62,7 @@ proc initGameFeatureItemCommandListener*(this: GameFeatureItemCommandListener, g
         this.gameOptionsForm = gameOptionsForm
 
 proc newGameFeatureItemCommandListener*(gameOptionsForm: GameOptionsForm): GameFeatureItemCommandListener =
-    result = GameFeatureItemCommandListener()
+    result = jnewNamed(GameFeatureItemCommandListener(), "org.allbinary.game.configuration.feature.GameFeatureItemCommandListener")
     initGameFeatureItemCommandListener(result, gameOptionsForm)
 
 method commandAction*(this: GameFeatureItemCommandListener, command: Command, item: Item) =

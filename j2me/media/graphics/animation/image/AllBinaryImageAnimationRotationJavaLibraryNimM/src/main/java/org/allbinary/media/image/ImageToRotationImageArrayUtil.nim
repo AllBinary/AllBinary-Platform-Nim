@@ -55,7 +55,7 @@ proc initImageToRotationImageArrayUtil*(this: ImageToRotationImageArrayUtil) =
         discard
 
 proc newImageToRotationImageArrayUtil*(): ImageToRotationImageArrayUtil =
-    result = ImageToRotationImageArrayUtil()
+    result = jnewNamed(ImageToRotationImageArrayUtil(), "org.allbinary.media.image.ImageToRotationImageArrayUtil")
     initImageToRotationImageArrayUtil(result)
 
 method generate*(this: ImageToRotationImageArrayUtil, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleIncrement: int32, totalAngle: int32): JArray[JQ_javax_microedition_lcdui_ImageModule.Image] {.base, discardable.} =

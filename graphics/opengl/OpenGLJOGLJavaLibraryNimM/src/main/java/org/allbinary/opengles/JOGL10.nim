@@ -178,7 +178,7 @@ proc initJOGL10*(this: JOGL10, gl: GL, gl2: GL2) =
         this.GL_QUAD_STRIP = GL2.GL_QUAD_STRIP
 
 proc newJOGL10*(gl: GL, gl2: GL2): JOGL10 =
-    result = JOGL10()
+    result = jnewNamed(JOGL10(), "org.allbinary.opengles.JOGL10")
     initJOGL10(result, gl, gl2)
 
 method getJOGLGL*(this: JOGL10): GL2 {.base, discardable.} =

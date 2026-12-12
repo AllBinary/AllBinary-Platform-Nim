@@ -63,7 +63,7 @@ proc initColorsView*(this: ColorsView) =
         discard
 
 proc newColorsView*(): ColorsView =
-    result = ColorsView()
+    result = jnewNamed(ColorsView(), "org.allbinary.logic.visual.dhtml.style.color.ColorsView")
     initColorsView(result)
 
 method getColorNode*(this: ColorsView, document: Document, redIndex: int32, greenIndex: int32, blueIndex: int32): Node {.base, discardable.} =

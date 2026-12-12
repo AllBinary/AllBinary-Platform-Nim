@@ -64,7 +64,7 @@ proc initAppRendererShaderUpdaterFactory*(this: AppRendererShaderUpdaterFactory)
     this.initFieldsAppRendererShaderUpdaterFactory()
 
 proc newAppRendererShaderUpdaterFactory*(): AppRendererShaderUpdaterFactory =
-    result = AppRendererShaderUpdaterFactory()
+    result = jnewNamed(AppRendererShaderUpdaterFactory(), "org.allbinary.graphics.opengles.shader.AppRendererShaderUpdaterFactory")
     initAppRendererShaderUpdaterFactory(result)
 
 proc getInstance*(t: typedesc[AppRendererShaderUpdaterFactory]): AppRendererShaderUpdaterFactory {.discardable.} =

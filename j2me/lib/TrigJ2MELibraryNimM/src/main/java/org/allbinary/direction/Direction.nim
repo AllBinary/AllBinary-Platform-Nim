@@ -73,7 +73,7 @@ proc initDirection*(this: Direction, name: string, otherName: string, value: int
         Direction.directionArray[value] = this
 
 proc newDirection*(name: string, otherName: string, value: int32, frameFactor: int32): Direction =
-    result = Direction()
+    result = jnewNamed(Direction(), "org.allbinary.direction.Direction")
     initDirection(result, name, otherName, value, frameFactor)
 
 proc getInstance*(t: typedesc[Direction], direction: int32): Direction {.discardable.} =

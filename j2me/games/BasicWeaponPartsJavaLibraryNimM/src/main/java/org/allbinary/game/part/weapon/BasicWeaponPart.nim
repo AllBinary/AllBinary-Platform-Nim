@@ -103,7 +103,7 @@ proc initBasicWeaponPart*(this: BasicWeaponPart, animationInterface: Animation, 
         this.setAnimationInterface(animationInterface)
 
 proc newBasicWeaponPart*(animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): BasicWeaponPart =
-    result = BasicWeaponPart()
+    result = jnewNamed(BasicWeaponPart(), "org.allbinary.game.part.weapon.BasicWeaponPart")
     initBasicWeaponPart(result, animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship)
 
 method init*(this: BasicWeaponPart, sourceLayerInterface: AllBinaryLayer, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship) {.base.} =

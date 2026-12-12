@@ -60,7 +60,7 @@ proc initImageRotationAnimationFactory*(this: ImageRotationAnimationFactory, ima
         this.animationFactoryInitializationVisitor.dy = dy
 
 proc newImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, dx: int32, dy: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory): ImageRotationAnimationFactory =
-    result = ImageRotationAnimationFactory()
+    result = jnewNamed(ImageRotationAnimationFactory(), "org.allbinary.animation.image.ImageRotationAnimationFactory")
     initImageRotationAnimationFactory(result, image, width, height, dx, dy, angleIncrement, animationBehaviorFactory)
 
 method getInstance*(this: ImageRotationAnimationFactory, instanceId: int32): Animation {.discardable.} =

@@ -39,7 +39,7 @@ proc initYAxisMathVector*(this: YAxisMathVector, magnitudeBasicDecimal: BasicDec
         this.calculate()
 
 proc newYAxisMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): YAxisMathVector =
-    result = YAxisMathVector()
+    result = jnewNamed(YAxisMathVector(), "org.allbinary.logic.math.vector.YAxisMathVector")
     initYAxisMathVector(result, magnitudeBasicDecimal, direction)
 
 method getResult*(this: YAxisMathVector): BasicDecimal {.discardable.} =

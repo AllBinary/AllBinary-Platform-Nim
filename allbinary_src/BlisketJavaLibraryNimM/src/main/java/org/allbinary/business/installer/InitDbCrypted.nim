@@ -115,7 +115,7 @@ proc initInitDbCrypted*(this: InitDbCrypted, databaseConnectionInfoInterface: Da
         this.initFieldsInitDbCrypted()
 
 proc newInitDbCrypted*(databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): InitDbCrypted =
-    result = InitDbCrypted()
+    result = jnewNamed(InitDbCrypted(), "org.allbinary.business.installer.InitDbCrypted")
     initInitDbCrypted(result, databaseConnectionInfoInterface)
 
 method addUsers*(this: InitDbCrypted): bool {.base, discardable.} =

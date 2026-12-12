@@ -66,7 +66,7 @@ proc initGLUtil*(this: GLUtil) =
     this.initFieldsGLUtil()
 
 proc newGLUtil*(): GLUtil =
-    result = GLUtil()
+    result = jnewNamed(GLUtil(), "org.allbinary.opengles.GLUtil")
     initGLUtil(result)
 
 proc getInstance*(t: typedesc[GLUtil]): GLUtil {.discardable.} =

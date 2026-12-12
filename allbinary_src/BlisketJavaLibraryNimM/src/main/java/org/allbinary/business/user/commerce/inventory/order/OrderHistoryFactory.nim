@@ -51,7 +51,7 @@ proc initOrderHistoryFactory*(this: OrderHistoryFactory) =
         discard
 
 proc newOrderHistoryFactory*(): OrderHistoryFactory =
-    result = OrderHistoryFactory()
+    result = jnewNamed(OrderHistoryFactory(), "org.allbinary.business.user.commerce.inventory.order.OrderHistoryFactory")
     initOrderHistoryFactory(result)
 
 proc getInstance*(t: typedesc[OrderHistoryFactory], id: string): OrderHistory {.discardable.} =

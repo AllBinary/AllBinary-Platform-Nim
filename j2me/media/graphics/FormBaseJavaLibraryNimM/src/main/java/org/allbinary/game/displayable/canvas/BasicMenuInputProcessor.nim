@@ -63,7 +63,7 @@ proc initBasicMenuInputProcessor*(this: BasicMenuInputProcessor, gameKeyEventLis
         this.canvas = gameCanvas
 
 proc newBasicMenuInputProcessor*(gameKeyEventList: BasicArrayList, playerInputId: int32, gameCanvas: Canvas): BasicMenuInputProcessor =
-    result = BasicMenuInputProcessor()
+    result = jnewNamed(BasicMenuInputProcessor(), "org.allbinary.game.displayable.canvas.BasicMenuInputProcessor")
     initBasicMenuInputProcessor(result, gameKeyEventList, playerInputId, gameCanvas)
 
 method onMotionGestureEvent*(this: BasicMenuInputProcessor, motionGestureEvent: MotionGestureEvent) =

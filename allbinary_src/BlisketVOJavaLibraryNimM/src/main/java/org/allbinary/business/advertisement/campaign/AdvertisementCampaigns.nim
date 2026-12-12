@@ -52,7 +52,7 @@ proc initAdvertisementCampaigns*(this: AdvertisementCampaigns, vector: BasicArra
         this.advertisementsVector = this.advertisementsVector
 
 proc newAdvertisementCampaigns*(vector: BasicArrayList): AdvertisementCampaigns =
-    result = AdvertisementCampaigns()
+    result = jnewNamed(AdvertisementCampaigns(), "org.allbinary.business.advertisement.campaign.AdvertisementCampaigns")
     initAdvertisementCampaigns(result, vector)
 
 method add*(this: AdvertisementCampaigns, advertisementInterface: AdvertisementInterface) =

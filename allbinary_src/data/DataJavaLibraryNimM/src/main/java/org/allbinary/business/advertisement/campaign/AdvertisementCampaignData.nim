@@ -60,7 +60,7 @@ proc initAdvertisementCampaignData*(this: AdvertisementCampaignData) =
         discard
 
 proc newAdvertisementCampaignData*(): AdvertisementCampaignData =
-    result = AdvertisementCampaignData()
+    result = jnewNamed(AdvertisementCampaignData(), "org.allbinary.business.advertisement.campaign.AdvertisementCampaignData")
     initAdvertisementCampaignData(result)
 
 when defined(jStaticCheck):

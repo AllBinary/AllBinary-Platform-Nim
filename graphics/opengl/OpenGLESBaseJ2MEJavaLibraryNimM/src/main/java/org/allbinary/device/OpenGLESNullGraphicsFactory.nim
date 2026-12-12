@@ -33,7 +33,7 @@ proc initOpenGLESNullGraphicsFactory*(this: OpenGLESNullGraphicsFactory) =
     discard
 
 proc newOpenGLESNullGraphicsFactory*(): OpenGLESNullGraphicsFactory =
-    result = OpenGLESNullGraphicsFactory()
+    result = jnewNamed(OpenGLESNullGraphicsFactory(), "org.allbinary.device.OpenGLESNullGraphicsFactory")
     initOpenGLESNullGraphicsFactory(result)
 
 proc getInstance*(t: typedesc[OpenGLESNullGraphicsFactory]): OpenGLESGraphics {.discardable.} =

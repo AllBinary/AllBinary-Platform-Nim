@@ -48,7 +48,7 @@ proc initTransformInfoEntityFactory*(this: TransformInfoEntityFactory) =
         discard
 
 proc newTransformInfoEntityFactory*(): TransformInfoEntityFactory =
-    result = TransformInfoEntityFactory()
+    result = jnewNamed(TransformInfoEntityFactory(), "org.allbinary.data.tables.transform.info.TransformInfoEntityFactory")
     initTransformInfoEntityFactory(result)
 
 proc getInstance*(t: typedesc[TransformInfoEntityFactory], transformInfoObjectConfigGeneratorFactoryInterface: TransformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface: TransformInfoObjectConfigAndManipulatorFactoryBase, transformInfoFactoryInterface: TransformInfoFactoryInterface): TransformInfoEntity {.discardable.} =

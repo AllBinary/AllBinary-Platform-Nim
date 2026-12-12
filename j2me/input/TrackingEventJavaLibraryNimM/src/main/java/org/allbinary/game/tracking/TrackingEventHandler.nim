@@ -62,7 +62,7 @@ proc initTrackingEventHandler*(this: TrackingEventHandler) =
         discard
 
 proc newTrackingEventHandler*(): TrackingEventHandler =
-    result = TrackingEventHandler()
+    result = jnewNamed(TrackingEventHandler(), "org.allbinary.game.tracking.TrackingEventHandler")
     initTrackingEventHandler(result)
 
 method process*(this: TrackingEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

@@ -91,7 +91,7 @@ proc initRaceTrackDropCellPositionGenerator*(this: RaceTrackDropCellPositionGene
         this.timeDelayHelper = newTimeDelayHelper(10000)
 
 proc newRaceTrackDropCellPositionGenerator*(): RaceTrackDropCellPositionGenerator =
-    result = RaceTrackDropCellPositionGenerator()
+    result = jnewNamed(RaceTrackDropCellPositionGenerator(), "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator")
     initRaceTrackDropCellPositionGenerator(result)
 
 method init*(this: RaceTrackDropCellPositionGenerator) {.base.} =

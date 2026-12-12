@@ -53,7 +53,7 @@ proc initCategoryUtil*(this: CategoryUtil) =
         discard
 
 proc newCategoryUtil*(): CategoryUtil =
-    result = CategoryUtil()
+    result = jnewNamed(CategoryUtil(), "org.allbinary.business.category.CategoryUtil")
     initCategoryUtil(result)
 
 proc getPathLevel*(t: typedesc[CategoryUtil], categoryPath: AbPath): int32 {.discardable.} =

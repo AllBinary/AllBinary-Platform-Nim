@@ -48,7 +48,7 @@ proc initBasicGeographicMapFactory*(this: BasicGeographicMapFactory) =
     discard
 
 proc newBasicGeographicMapFactory*(): BasicGeographicMapFactory =
-    result = BasicGeographicMapFactory()
+    result = jnewNamed(BasicGeographicMapFactory(), "org.allbinary.media.graphics.geography.map.racetrack.BasicGeographicMapFactory")
     initBasicGeographicMapFactory(result)
 
 method getInstance*(this: BasicGeographicMapFactory, raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory: GeographicMapCellTypeFactory): BasicGeographicMap {.base, discardable.} =

@@ -74,7 +74,7 @@ proc initRaceTrackPickupLayer*(this: RaceTrackPickupLayer) =
         this.initFieldsRaceTrackPickupLayer()
 
 proc newRaceTrackPickupLayer*(): RaceTrackPickupLayer =
-    result = RaceTrackPickupLayer()
+    result = jnewNamed(RaceTrackPickupLayer(), "org.allbinary.game.layer.pickup.RaceTrackPickupLayer")
     initRaceTrackPickupLayer(result)
 
 method setTiledLayer*(this: RaceTrackPickupLayer, tiledLayer: AllBinaryTiledLayer) {.base.} =
@@ -83,7 +83,7 @@ method setTiledLayer*(this: RaceTrackPickupLayer, tiledLayer: AllBinaryTiledLaye
         this.viewPositionEventHandler.addListener(AllBinaryLayer(JObject(this)))
 
 method setDestroyed*(this: RaceTrackPickupLayer, destroyed: bool) =
-        jSuperStatement(procCall PickupLayer(this).setDestroyed(destroyed))
+        jSuperStatement(procCall(PickupLayer(this).setDestroyed(destroyed)))
         if this.isDestroyed():
             this.viewPositionEventHandler.removeListener(this)
 

@@ -61,7 +61,7 @@ proc initBasicGameDemoPaintable*(this: BasicGameDemoPaintable, mainDemoStatePain
         this.helpPaintableInterface = helpPaintableInterface
 
 proc newBasicGameDemoPaintable*(mainDemoStatePaintable: Paintable, ownershipPaintable: Paintable, helpPaintableInterface: Paintable): BasicGameDemoPaintable =
-    result = BasicGameDemoPaintable()
+    result = jnewNamed(BasicGameDemoPaintable(), "org.allbinary.game.paint.BasicGameDemoPaintable")
     initBasicGameDemoPaintable(result, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface)
 
 method setState*(this: BasicGameDemoPaintable, state: int32) =

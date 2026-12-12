@@ -71,20 +71,20 @@ proc initGeologicalGameResources*(this: GeologicalGameResources) =
         let SIZE_FIVE: string = SMALL
         let SIZE_SIX: string = SMALL
         let SIZE: JArray[string] = newJArrayFrom[string]([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX])
-        jSuperStatement(procCall BasicGameResources(this).init(ROOT, SIZE))
+        jSuperStatement(procCall(BasicGameResources(this).init(ROOT, SIZE)))
 
 proc newGeologicalGameResources*(): GeologicalGameResources =
-    result = GeologicalGameResources()
+    result = jnewNamed(GeologicalGameResources(), "org.allbinary.game.layer.geological.resources.GeologicalGameResources")
     initGeologicalGameResources(result)
 
 method append*(this: GeologicalGameResources, ROOT: string, sizeString: string) =
-        jSuperStatement(procCall BasicGameResources(this).append(ROOT, sizeString))
+        jSuperStatement(procCall(BasicGameResources(this).append(ROOT, sizeString)))
 
 method getString*(this: GeologicalGameResources): string {.discardable.} =
         if AndroidUtil.isAndroid():
             return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
         else:
-            return procCall BasicGameResources(this).getString()
+            return procCall(BasicGameResources(this).getString())
 
 when defined(jStaticCheck):
     proc jStaticCheckGeologicalGameResources() {.used.} =

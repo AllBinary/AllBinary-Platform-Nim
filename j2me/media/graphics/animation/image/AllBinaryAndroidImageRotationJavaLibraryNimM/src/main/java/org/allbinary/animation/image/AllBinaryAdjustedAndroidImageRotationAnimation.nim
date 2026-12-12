@@ -56,7 +56,7 @@ proc initAllBinaryAdjustedAndroidImageRotationAnimation*(this: AllBinaryAdjusted
         this.init(dx, dy)
 
 proc newAllBinaryAdjustedAndroidImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedAndroidImageRotationAnimation =
-    result = AllBinaryAdjustedAndroidImageRotationAnimation()
+    result = jnewNamed(AllBinaryAdjustedAndroidImageRotationAnimation(), "org.allbinary.animation.image.AllBinaryAdjustedAndroidImageRotationAnimation")
     initAllBinaryAdjustedAndroidImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)
 
 method init*(this: AllBinaryAdjustedAndroidImageRotationAnimation, dx: int32, dy: int32) {.base.} =
@@ -76,7 +76,7 @@ method getDy*(this: AllBinaryAdjustedAndroidImageRotationAnimation): int32 {.dis
         return this.dy
 
 method paintXY*(this: AllBinaryAdjustedAndroidImageRotationAnimation, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall AllBinaryFlickerAndroidImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+        jSuperStatement(procCall(AllBinaryFlickerAndroidImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy)))
 
 when declared(newAllBinaryAdjustedAndroidImageRotationAnimationHook7):
     newAllBinaryAdjustedAndroidImageRotationAnimationHook7 = proc (originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryFlickerAndroidImageRotationAnimation = newAllBinaryAdjustedAndroidImageRotationAnimation(originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)

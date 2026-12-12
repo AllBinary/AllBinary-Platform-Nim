@@ -59,18 +59,18 @@ proc initFtpConfiguration*(this: FtpConfiguration) =
         discard
 
 proc newFtpConfiguration*(): FtpConfiguration =
-    result = FtpConfiguration()
+    result = jnewNamed(FtpConfiguration(), "org.allbinary.logic.communication.ftp.configuration.FtpConfiguration")
     initFtpConfiguration(result)
 
 proc initFtpConfiguration*(this: FtpConfiguration, hashMap: HashMap) =
         this.initFieldsFtpConfiguration()
-        this.ftpServer = jstr(hashMap.get(FtpConfigurationData.SERVER))
-        this.ftpPath = jstr(hashMap.get(FtpConfigurationData.PATH))
-        this.ftpUserName = jstr(hashMap.get(FtpConfigurationData.USERNAME))
-        this.ftpPassword = jstr(hashMap.get(FtpConfigurationData.PASSWORD))
+        this.ftpServer = jCastString(hashMap.get(FtpConfigurationData.SERVER))
+        this.ftpPath = jCastString(hashMap.get(FtpConfigurationData.PATH))
+        this.ftpUserName = jCastString(hashMap.get(FtpConfigurationData.USERNAME))
+        this.ftpPassword = jCastString(hashMap.get(FtpConfigurationData.PASSWORD))
 
 proc newFtpConfiguration*(hashMap: HashMap): FtpConfiguration =
-    result = FtpConfiguration()
+    result = jnewNamed(FtpConfiguration(), "org.allbinary.logic.communication.ftp.configuration.FtpConfiguration")
     initFtpConfiguration(result, hashMap)
 
 method getServer*(this: FtpConfiguration): string {.discardable.} =

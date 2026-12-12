@@ -83,7 +83,7 @@ proc initZipFileUtil*(this: ZipFileUtil) =
     this.initFieldsZipFileUtil()
 
 proc newZipFileUtil*(): ZipFileUtil =
-    result = ZipFileUtil()
+    result = jnewNamed(ZipFileUtil(), "org.allbinary.logic.io.file.zip.ZipFileUtil")
     initZipFileUtil(result)
 
 proc getInstance*(t: typedesc[ZipFileUtil]): ZipFileUtil {.discardable.} =

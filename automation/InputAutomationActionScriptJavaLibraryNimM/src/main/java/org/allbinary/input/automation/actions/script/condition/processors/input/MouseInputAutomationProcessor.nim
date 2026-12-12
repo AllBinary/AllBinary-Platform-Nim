@@ -44,7 +44,7 @@ proc initMouseInputAutomationProcessor*(this: MouseInputAutomationProcessor) =
         discard
 
 proc newMouseInputAutomationProcessor*(): MouseInputAutomationProcessor =
-    result = MouseInputAutomationProcessor()
+    result = jnewNamed(MouseInputAutomationProcessor(), "org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor")
     initMouseInputAutomationProcessor(result)
 
 proc process*(t: typedesc[MouseInputAutomationProcessor], mouseActionScriptInputInterface: MouseActionScriptInputInterface) =

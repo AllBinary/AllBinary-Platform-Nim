@@ -34,7 +34,7 @@ proc initOptimizedGameInputLayerManager*(this: OptimizedGameInputLayerManager) =
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newOptimizedGameInputLayerManager*(): OptimizedGameInputLayerManager =
-    result = OptimizedGameInputLayerManager()
+    result = jnewNamed(OptimizedGameInputLayerManager(), "org.allbinary.game.input.OptimizedGameInputLayerManager")
     initOptimizedGameInputLayerManager(result)
 
 when declared(newOptimizedGameInputLayerManagerHook0):

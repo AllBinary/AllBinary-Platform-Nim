@@ -32,7 +32,7 @@ proc initLicensedDemoSetupFactory*(this: LicensedDemoSetupFactory) =
     discard
 
 proc newLicensedDemoSetupFactory*(): LicensedDemoSetupFactory =
-    result = LicensedDemoSetupFactory()
+    result = jnewNamed(LicensedDemoSetupFactory(), "org.allbinary.game.midlet.LicensedDemoSetupFactory")
     initLicensedDemoSetupFactory(result)
 
 method getInstance*(this: LicensedDemoSetupFactory): DemoSetup {.base, discardable.} =

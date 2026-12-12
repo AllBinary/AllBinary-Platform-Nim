@@ -57,7 +57,7 @@ proc initFullScreenUtil*(this: FullScreenUtil) =
     discard
 
 proc newFullScreenUtil*(): FullScreenUtil =
-    result = FullScreenUtil()
+    result = jnewNamed(FullScreenUtil(), "org.allbinary.canvas.FullScreenUtil")
     initFullScreenUtil(result)
 
 proc getInstance*(t: typedesc[FullScreenUtil]): FullScreenUtil {.discardable.} =

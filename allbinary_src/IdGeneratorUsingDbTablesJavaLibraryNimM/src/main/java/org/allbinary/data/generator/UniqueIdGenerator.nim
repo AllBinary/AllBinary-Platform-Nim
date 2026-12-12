@@ -81,7 +81,7 @@ proc initUniqueIdGenerator*(this: UniqueIdGenerator) =
         this.idGeneratorEntity = IdGeneratorEntity(JObject(IdGeneratorEntityFactory.getInstance()))
 
 proc newUniqueIdGenerator*(): UniqueIdGenerator =
-    result = UniqueIdGenerator()
+    result = jnewNamed(UniqueIdGenerator(), "org.allbinary.data.generator.UniqueIdGenerator")
     initUniqueIdGenerator(result)
 
 method initialize*(this: UniqueIdGenerator, value: int32) {.base.} =

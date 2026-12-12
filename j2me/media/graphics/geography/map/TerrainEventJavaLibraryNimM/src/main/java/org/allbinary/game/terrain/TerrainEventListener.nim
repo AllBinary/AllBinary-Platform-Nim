@@ -38,7 +38,7 @@ proc initTerrainEventListener*(this: TerrainEventListener) =
     this.initFieldsTerrainEventListener()
 
 proc newTerrainEventListener*(): TerrainEventListener =
-    result = TerrainEventListener()
+    result = jnewNamed(TerrainEventListener(), "org.allbinary.game.terrain.TerrainEventListener")
     initTerrainEventListener(result)
 
 method onEvent*(this: TerrainEventListener, eventObject: AllBinaryEventObject) =

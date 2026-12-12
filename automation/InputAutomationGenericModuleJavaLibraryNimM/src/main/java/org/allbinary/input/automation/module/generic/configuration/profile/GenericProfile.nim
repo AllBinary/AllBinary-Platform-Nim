@@ -89,7 +89,7 @@ proc initGenericProfile*(this: GenericProfile, node: Node) =
                     this.vector.add(genericProfileDataWorkerType)
 
 proc newGenericProfile*(node: Node): GenericProfile =
-    result = GenericProfile()
+    result = jnewNamed(GenericProfile(), "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile")
     initGenericProfile(result, node)
 
 proc initGenericProfile*(this: GenericProfile, name: string) =
@@ -98,7 +98,7 @@ proc initGenericProfile*(this: GenericProfile, name: string) =
         this.vector = newBasicArrayListD()
 
 proc newGenericProfile*(name: string): GenericProfile =
-    result = GenericProfile()
+    result = jnewNamed(GenericProfile(), "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile")
     initGenericProfile(result, name)
 
 method getGenericProfileDataWorkerTypeVector*(this: GenericProfile): BasicArrayList {.base, discardable.} =

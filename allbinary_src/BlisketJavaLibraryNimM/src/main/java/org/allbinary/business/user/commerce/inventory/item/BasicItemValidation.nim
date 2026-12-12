@@ -70,7 +70,7 @@ proc initBasicItemValidation*(this: BasicItemValidation, itemInterface: ItemInte
         this.itemInterface = itemInterface
 
 proc newBasicItemValidation*(itemInterface: ItemInterface): BasicItemValidation =
-    result = BasicItemValidation()
+    result = jnewNamed(BasicItemValidation(), "org.allbinary.business.user.commerce.inventory.item.BasicItemValidation")
     initBasicItemValidation(result, itemInterface)
 
 method isValid*(this: BasicItemValidation): bool {.discardable.} =

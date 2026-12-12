@@ -47,7 +47,7 @@ proc initOnlyTouchButtonRecognizer*(this: OnlyTouchButtonRecognizer) =
         this.touchButtonRecognizer = newTouchButtonRecognizer()
 
 proc newOnlyTouchButtonRecognizer*(): OnlyTouchButtonRecognizer =
-    result = OnlyTouchButtonRecognizer()
+    result = jnewNamed(OnlyTouchButtonRecognizer(), "org.allbinary.input.motion.OnlyTouchButtonRecognizer")
     initOnlyTouchButtonRecognizer(result)
 
 method processStartMotionEvent*(this: OnlyTouchButtonRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) =

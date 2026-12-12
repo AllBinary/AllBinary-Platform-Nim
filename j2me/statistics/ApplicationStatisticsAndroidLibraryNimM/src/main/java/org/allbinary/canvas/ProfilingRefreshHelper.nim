@@ -76,11 +76,11 @@ proc initProfilingRefreshHelper*(this: ProfilingRefreshHelper) =
         discard
 
 proc newProfilingRefreshHelper*(): ProfilingRefreshHelper =
-    result = ProfilingRefreshHelper()
+    result = jnewNamed(ProfilingRefreshHelper(), "org.allbinary.canvas.ProfilingRefreshHelper")
     initProfilingRefreshHelper(result)
 
 method initView*(this: ProfilingRefreshHelper, view: View) =
-        jSuperStatement(procCall AndroidGameStatistics(this).initView(view))
+        jSuperStatement(procCall(AndroidGameStatistics(this).initView(view)))
         this.frameProcessingTimeElapsed = this.getTimeDelayHelper().getStartTime()
         this.bestFrameProcessingTime = Integer.MAX_VALUE
         this.worstFrameProcessingTime = 0
@@ -94,10 +94,10 @@ method nextFrame*(this: ProfilingRefreshHelper) =
                 this.bestFrameProcessingTime = jToInt32(this.frameProcessingTimeElapsed)
         else:
             this.firstTime = false
-        jSuperStatement(procCall AndroidGameStatistics(this).nextFrame())
+        jSuperStatement(procCall(AndroidGameStatistics(this).nextFrame()))
 
 method toString*(this: ProfilingRefreshHelper): string {.discardable.} =
-        return newStringMaker().append(procCall AndroidGameStatistics(this).toString()).append(" Worst: ").appendint(this.worstFrameProcessingTime).append(" Best: ").appendint(this.bestFrameProcessingTime).toString()
+        return newStringMaker().append(procCall(AndroidGameStatistics(this).toString())).append(" Worst: ").appendint(this.worstFrameProcessingTime).append(" Best: ").appendint(this.bestFrameProcessingTime).toString()
 
 when defined(jStaticCheck):
     proc jStaticCheckProfilingRefreshHelper() {.used.} =

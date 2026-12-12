@@ -77,7 +77,7 @@ proc initAnimationDamageFloaters*(this: AnimationDamageFloaters, layerInterface:
         this.dy = dy
 
 proc newAnimationDamageFloaters*(layerInterface: AllBinaryLayer, animationInterfaceArray: JArray[IndexedAnimation], dx: int32, dy: int32): AnimationDamageFloaters =
-    result = AnimationDamageFloaters()
+    result = jnewNamed(AnimationDamageFloaters(), "org.allbinary.game.combat.damage.AnimationDamageFloaters")
     initAnimationDamageFloaters(result, layerInterface, animationInterfaceArray, dx, dy)
 
 method add*(this: AnimationDamageFloaters, damage: int32) =

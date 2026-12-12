@@ -108,7 +108,7 @@ proc initGenericInputAutomationWorker*(this: GenericInputAutomationWorker, input
                     this.getImageComparisonWorker().addListenerInterface(this.getMotionRectanglesWorker())
 
 proc newGenericInputAutomationWorker*(inputAutomationActionInterface: InputAutomationActionInterface, genericProfile: GenericProfile, motionRectangleConstraintsInterface: MotionRectangleConstraintsInterface, imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface): GenericInputAutomationWorker =
-    result = GenericInputAutomationWorker()
+    result = jnewNamed(GenericInputAutomationWorker(), "org.allbinary.input.automation.module.generic.GenericInputAutomationWorker")
     initGenericInputAutomationWorker(result, inputAutomationActionInterface, genericProfile, motionRectangleConstraintsInterface, imageComparatorConstraintsInterface)
 
 method processDataWorkerResults*(this: GenericInputAutomationWorker) =
@@ -130,7 +130,7 @@ method processDataWorkerResults*(this: GenericInputAutomationWorker) =
                     var index: int32 = 0
                     while index < size:
                         defer: index = index +% 1
-                        var actionNameString: string = jstr(actionNameArray[index])
+                        var actionNameString: string = jCastString(actionNameArray[index])
                         this.logUtilOfGenericInputAutomationWorker.putF(jstr("Processing Action: ") & jstr(actionNameString), this, this.PROCESS_DATA_WORKER_RESULTS)
                         let genericProfileAction: GenericProfileAction = GenericProfileAction(JObject(hashMap.get(actionNameString)))
                         let genericProfileActionScript: GenericProfileActionScript = genericProfileAction.getGenericProfileActionScript()

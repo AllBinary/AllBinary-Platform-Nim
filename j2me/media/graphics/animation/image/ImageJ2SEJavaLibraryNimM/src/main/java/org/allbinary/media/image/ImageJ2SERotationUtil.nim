@@ -77,7 +77,7 @@ proc initImageJ2SERotationUtil*(this: ImageJ2SERotationUtil) =
         discard
 
 proc newImageJ2SERotationUtil*(): ImageJ2SERotationUtil =
-    result = ImageJ2SERotationUtil()
+    result = jnewNamed(ImageJ2SERotationUtil(), "org.allbinary.media.image.ImageJ2SERotationUtil")
     initImageJ2SERotationUtil(result)
 
 method getRotatedImage*(this: ImageJ2SERotationUtil, bufferedImage: Image, totalAngle: int32): BufferedImage {.base, discardable.} =

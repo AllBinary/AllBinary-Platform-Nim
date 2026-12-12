@@ -99,7 +99,7 @@ proc initTitleBodyValidation*(this: TitleBodyValidation) =
         this.titleValidation = newTitleNotRequiredValidation()
 
 proc newTitleBodyValidation*(): TitleBodyValidation =
-    result = TitleBodyValidation()
+    result = jnewNamed(TitleBodyValidation(), "org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation")
     initTitleBodyValidation(result)
 
 proc initTitleBodyValidation*(this: TitleBodyValidation, document: Document) =
@@ -122,7 +122,7 @@ proc initTitleBodyValidation*(this: TitleBodyValidation, document: Document) =
                         this.logUtil.putF("To Many Body Nodes", this, this.commonStrings.CONSTRUCTOR)
 
 proc newTitleBodyValidation*(document: Document): TitleBodyValidation =
-    result = TitleBodyValidation()
+    result = jnewNamed(TitleBodyValidation(), "org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation")
     initTitleBodyValidation(result, document)
 
 proc initTitleBodyValidation*(this: TitleBodyValidation, hashMap: HashMap) =
@@ -133,11 +133,11 @@ proc initTitleBodyValidation*(this: TitleBodyValidation, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newTitleBodyValidation*(hashMap: HashMap): TitleBodyValidation =
-    result = TitleBodyValidation()
+    result = jnewNamed(TitleBodyValidation(), "org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation")
     initTitleBodyValidation(result, hashMap)
 
 method getFormData*(this: TitleBodyValidation, hashMap: HashMap) {.base.} =
-        this.body = jstr(hashMap.get(BodyData.getInstance().NAME))
+        this.body = jCastString(hashMap.get(BodyData.getInstance().NAME))
         this.titleValidation = newTitleNotRequiredValidation(hashMap)
 
 method isValid*(this: TitleBodyValidation): bool {.discardable.} =

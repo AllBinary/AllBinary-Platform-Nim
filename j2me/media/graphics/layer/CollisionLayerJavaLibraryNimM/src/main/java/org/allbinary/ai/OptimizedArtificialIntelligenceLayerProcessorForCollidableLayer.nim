@@ -42,7 +42,7 @@ proc initOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer*(this: 
         initLayerProcessor(this, newOptimizedArtificialIntelligenceLayerManager())
 
 proc newOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer*(): OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer =
-    result = OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer()
+    result = jnewNamed(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer(), "org.allbinary.ai.OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer")
     initOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer(result)
 
 method processAt*(this: OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

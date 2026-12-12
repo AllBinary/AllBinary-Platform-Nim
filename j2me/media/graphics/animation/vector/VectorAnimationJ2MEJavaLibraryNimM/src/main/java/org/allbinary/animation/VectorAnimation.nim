@@ -96,14 +96,14 @@ proc initVectorAnimation*(this: VectorAnimation, currentPoints: JArray[JArray[JA
         this.setBasicColorP(basicColor)
 
 proc newVectorAnimation*(currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): VectorAnimation =
-    result = VectorAnimation()
+    result = jnewNamed(VectorAnimation(), "org.allbinary.animation.VectorAnimation")
     initVectorAnimation(result, currentPoints, basicColor, animationBehavior)
 
 method setBasicColorP*(this: VectorAnimation, basicColor: BasicColor) =
         var changed: bool = false
         if (jIsNil(this.getBasicColorP())) or this.getBasicColorP().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall IndexedAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(IndexedAnimation(this).setBasicColorP(basicColor)))
         if changed:
             this.updateModifiers()
 
@@ -111,7 +111,7 @@ method changeBasicColor*(this: VectorAnimation, basicColor: BasicColor) =
         var changed: bool = false
         if (jIsNil(this.getChangeBasicColor())) or this.getChangeBasicColor().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall IndexedAnimation(this).changeBasicColor(basicColor))
+        jSuperStatement(procCall(IndexedAnimation(this).changeBasicColor(basicColor)))
         if changed:
             this.updateModifiers()
 
@@ -119,7 +119,7 @@ method setAlpha*(this: VectorAnimation, alpha: int32) =
         var changed: bool = false
         if this.alphaP != alpha:
             changed = true
-        jSuperStatement(procCall IndexedAnimation(this).setAlpha(alpha))
+        jSuperStatement(procCall(IndexedAnimation(this).setAlpha(alpha)))
         if changed:
             this.updateModifiers()
 
@@ -191,7 +191,7 @@ method setPoints*(this: VectorAnimation, currentPoints: JArray[JArray[JArray[int
         this.circularIndexUtil = CircularIndexUtil.createInstance(currentPoints.length)
 
 method getBasicColorP*(this: VectorAnimation): BasicColor {.discardable.} =
-        return procCall IndexedAnimation(this).getBasicColorP()
+        return procCall(IndexedAnimation(this).getBasicColorP())
 
 when defined(jStaticCheck):
     proc jStaticCheckVectorAnimation() {.used.} =

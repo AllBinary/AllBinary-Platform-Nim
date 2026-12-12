@@ -92,7 +92,7 @@ proc initNotificationUtil*(this: NotificationUtil) =
             this.notificationBuilder = NotificationBuilder.NULL_NOTIFICATION_BUILDER
 
 proc newNotificationUtil*(): NotificationUtil =
-    result = NotificationUtil()
+    result = jnewNamed(NotificationUtil(), "org.allbinary.content.NotificationUtil")
     initNotificationUtil(result)
 
 method notify*(this: NotificationUtil, command: Command, resource: string, message: string) {.base.} =

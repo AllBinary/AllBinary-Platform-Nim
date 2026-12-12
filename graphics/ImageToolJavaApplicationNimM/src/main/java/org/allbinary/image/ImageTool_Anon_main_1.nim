@@ -39,7 +39,7 @@ proc initImageTool_Anon_main_1*(this: ImageTool_Anon_main_1) =
         initARunnable(this)
 
 proc newImageTool_Anon_main_1*(): ImageTool_Anon_main_1 =
-    result = ImageTool_Anon_main_1()
+    result = jnewNamed(ImageTool_Anon_main_1(), "org.allbinary.image.ImageTool_Anon_main_1")
     initImageTool_Anon_main_1(result)
 
 method run*(this: ImageTool_Anon_main_1) =

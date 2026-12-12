@@ -62,7 +62,7 @@ proc initWorkFlowData*(this: WorkFlowData) =
         discard
 
 proc newWorkFlowData*(): WorkFlowData =
-    result = WorkFlowData()
+    result = jnewNamed(WorkFlowData(), "org.allbinary.logic.control.workflow.WorkFlowData")
     initWorkFlowData(result)
 
 when defined(jStaticCheck):

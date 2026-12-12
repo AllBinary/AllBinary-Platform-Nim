@@ -53,7 +53,7 @@ proc initLastKeyAIVisitor*(this: LastKeyAIVisitor) =
         discard
 
 proc newLastKeyAIVisitor*(): LastKeyAIVisitor =
-    result = LastKeyAIVisitor()
+    result = jnewNamed(LastKeyAIVisitor(), "org.allbinary.game.ag.ai.LastKeyAIVisitor")
     initLastKeyAIVisitor(result)
 
 method visit*(this: LastKeyAIVisitor, anyType: JObject): JObject {.discardable.} =

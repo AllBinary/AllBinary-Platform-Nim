@@ -62,7 +62,7 @@ proc initRegistrationConfiguration*(this: RegistrationConfiguration) =
         discard
 
 proc newRegistrationConfiguration*(): RegistrationConfiguration =
-    result = RegistrationConfiguration()
+    result = jnewNamed(RegistrationConfiguration(), "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration")
     initRegistrationConfiguration(result)
 
 proc getInstance*(t: typedesc[RegistrationConfiguration]): RegistrationConfiguration {.discardable.} =

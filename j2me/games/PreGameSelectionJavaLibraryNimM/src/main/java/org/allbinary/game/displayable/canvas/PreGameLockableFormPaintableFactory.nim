@@ -49,7 +49,7 @@ proc initPreGameLockableFormPaintableFactory*(this: PreGameLockableFormPaintable
         this.lockedIndex = lockedIndex
 
 proc newPreGameLockableFormPaintableFactory*(lockedIndex: int32): PreGameLockableFormPaintableFactory =
-    result = PreGameLockableFormPaintableFactory()
+    result = jnewNamed(PreGameLockableFormPaintableFactory(), "org.allbinary.game.displayable.canvas.PreGameLockableFormPaintableFactory")
     initPreGameLockableFormPaintableFactory(result, lockedIndex)
 
 method getInstanceItemPaintable*(this: PreGameLockableFormPaintableFactory, paintableForm: PaintableForm): ItemPaintable {.discardable.} =

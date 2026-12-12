@@ -106,6 +106,6 @@ proc initDisplayInBrowserContraintsData*(this: DisplayInBrowserContraintsData) =
         discard
 
 proc newDisplayInBrowserContraintsData*(): DisplayInBrowserContraintsData =
-    result = DisplayInBrowserContraintsData()
+    result = jnewNamed(DisplayInBrowserContraintsData(), "org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsData")
     initDisplayInBrowserContraintsData(result)
 

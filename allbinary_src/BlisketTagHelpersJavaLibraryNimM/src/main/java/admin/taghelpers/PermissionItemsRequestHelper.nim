@@ -104,7 +104,7 @@ proc initPermissionItemsRequestHelper*(this: PermissionItemsRequestHelper, hashM
         this.getFormData()
 
 proc newPermissionItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): PermissionItemsRequestHelper =
-    result = PermissionItemsRequestHelper()
+    result = jnewNamed(PermissionItemsRequestHelper(), "admin.taghelpers.PermissionItemsRequestHelper")
     initPermissionItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: PermissionItemsRequestHelper) {.base.} =

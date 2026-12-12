@@ -88,7 +88,7 @@ proc initInsertThemeValidationView*(this: InsertThemeValidationView, transformIn
             this.logUtilOfInsertThemeValidationView.putF(this.commonStrings.CONSTRUCTOR, this, "begin loading theme")
 
 proc newInsertThemeValidationView*(transformInfoInterface: TransformInfoInterface): InsertThemeValidationView =
-    result = InsertThemeValidationView()
+    result = jnewNamed(InsertThemeValidationView(), "views.business.context.modules.storefront.customizer.includes.style.theme.InsertThemeValidationView")
     initInsertThemeValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: InsertThemeValidationView): Document {.discardable.} =
@@ -139,7 +139,7 @@ method view*(this: InsertThemeValidationView): string {.discardable.} =
             raise e
 
 method getTransformInfoInterface*(this: InsertThemeValidationView): TransformInfoInterface {.discardable.} =
-        return procCall ThemeCustomizerView(this).getTransformInfoInterface()
+        return procCall(ThemeCustomizerView(this).getTransformInfoInterface())
 
 when declared(newInsertThemeValidationViewHook1):
     newInsertThemeValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): ThemeCustomizerView = newInsertThemeValidationView(transformInfoInterface)

@@ -50,7 +50,7 @@ proc initImageTool*(this: ImageTool) =
         discard
 
 proc newImageTool*(): ImageTool =
-    result = ImageTool()
+    result = jnewNamed(ImageTool(), "org.allbinary.image.ImageTool")
     initImageTool(result)
 
 proc main*(t: typedesc[ImageTool], args: JArray[string]) =

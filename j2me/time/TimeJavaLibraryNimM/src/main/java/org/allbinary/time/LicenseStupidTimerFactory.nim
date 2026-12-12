@@ -47,7 +47,7 @@ proc initLicenseStupidTimerFactory*(this: LicenseStupidTimerFactory) =
     discard
 
 proc newLicenseStupidTimerFactory*(): LicenseStupidTimerFactory =
-    result = LicenseStupidTimerFactory()
+    result = jnewNamed(LicenseStupidTimerFactory(), "org.allbinary.time.LicenseStupidTimerFactory")
     initLicenseStupidTimerFactory(result)
 
 proc getInstance*(t: typedesc[LicenseStupidTimerFactory]): StupidTimer {.discardable.} =

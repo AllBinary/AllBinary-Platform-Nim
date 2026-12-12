@@ -70,7 +70,7 @@ proc initPaymentTag*(this: PaymentTag) =
         this.setTagRequestHelperFactory(newPaymentHelperFactory())
 
 proc newPaymentTag*(): PaymentTag =
-    result = PaymentTag()
+    result = jnewNamed(PaymentTag(), "admin.tags.PaymentTag")
     initPaymentTag(result)
 
 method setStoreName*(this: PaymentTag, value: string) =
@@ -81,7 +81,7 @@ method select*(this: PaymentTag): string {.discardable.} =
             var anyType: JObject = newPaymentHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("select", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -107,7 +107,7 @@ method doStartTag*(this: PaymentTag): int32 {.discardable.} =
                             this.pageContext.getOut().print(jstr(output) & jstr("<br />"))
                         return this.EVAL_BODY_INCLUDE
                     else:
-                        return procCall TableTag(this).doStartTag()
+                        return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

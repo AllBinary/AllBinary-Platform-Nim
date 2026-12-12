@@ -46,6 +46,6 @@ proc initDynamicObjectData*(this: DynamicObjectData) =
         discard
 
 proc newDynamicObjectData*(): DynamicObjectData =
-    result = DynamicObjectData()
+    result = jnewNamed(DynamicObjectData(), "org.allbinary.business.DynamicObjectData")
     initDynamicObjectData(result)
 

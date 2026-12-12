@@ -81,7 +81,7 @@ proc initUniqueTokens*(this: UniqueTokens) =
         this.specialCharacters.add("`")
 
 proc newUniqueTokens*(): UniqueTokens =
-    result = UniqueTokens()
+    result = jnewNamed(UniqueTokens(), "org.allbinary.logic.string.tokens.UniqueTokens")
     initUniqueTokens(result)
 
 method getWhithoutDashesAndSkipNumberOnlyTokens*(this: UniqueTokens, stringVector: BasicArrayList): HashSet {.base, discardable.} =
@@ -90,14 +90,14 @@ method getWhithoutDashesAndSkipNumberOnlyTokens*(this: UniqueTokens, stringVecto
             var index: int32 = 0
             var commonSeps: CommonSeps = CommonSeps.getInstance()
             while index < stringVector.size():
-                var keywords: string = jstr(stringVector.get(index))
+                var keywords: string = jCastString(stringVector.get(index))
                 var tokenizer: Tokenizer = newTokenizer(commonSeps.COMMA)
                 var keywordVector: BasicArrayList = tokenizer.getTokensFromString(keywords, newBasicArrayListD())
                 block:
                     var forIndex: int32 = 0
                     while forIndex < keywordVector.size():
                         defer: forIndex = forIndex +% 1
-                        var cleanString: string = jstr(keywordVector.get(forIndex))
+                        var cleanString: string = jCastString(keywordVector.get(forIndex))
                         cleanString = jTrim(cleanString)
                         if jIndexOf(cleanString, uint16(ord('-'))) != -1:
                             cleanString = newReplace("-", commonSeps.SPACE).all(cleanString)
@@ -109,7 +109,7 @@ method getWhithoutDashesAndSkipNumberOnlyTokens*(this: UniqueTokens, stringVecto
                                 var spaceIndex: int32 = 0
                                 while spaceIndex < subKeywordVector.size():
                                     defer: spaceIndex = spaceIndex +% 1
-                                    var subCleanString: string = jstr(subKeywordVector.get(spaceIndex))
+                                    var subCleanString: string = jCastString(subKeywordVector.get(spaceIndex))
                                     if (not this.isSpecialCharacter(subCleanString)) and (not this.numberOnly(subCleanString)):
                                         hashSet.add(subCleanString)
                 index = index +% 1
@@ -135,7 +135,7 @@ method isSpecialCharacter*(this: UniqueTokens, subCleaningString: string): bool 
             var index: int32 = 0
             while index < this.specialCharacters.size():
                 defer: index = index +% 1
-                if jCompareTo(subCleaningString, jstr(this.specialCharacters.get(index))) == 0:
+                if jCompareTo(subCleaningString, jCastString(this.specialCharacters.get(index))) == 0:
                     return true
         return false
 

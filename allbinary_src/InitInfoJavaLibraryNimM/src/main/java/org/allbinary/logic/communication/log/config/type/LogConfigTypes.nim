@@ -99,7 +99,7 @@ proc initLogConfigTypes*(this: LogConfigTypes) =
         discard
 
 proc newLogConfigTypes*(): LogConfigTypes =
-    result = LogConfigTypes()
+    result = jnewNamed(LogConfigTypes(), "org.allbinary.logic.communication.log.config.type.LogConfigTypes")
     initLogConfigTypes(result)
 
 proc init*(t: typedesc[LogConfigTypes]) =

@@ -41,7 +41,7 @@ proc initPoolType*(this: PoolType, cacheType: CacheType) =
         this.cacheType = cacheType
 
 proc newPoolType*(cacheType: CacheType): PoolType =
-    result = PoolType()
+    result = jnewNamed(PoolType(), "org.allbinary.logic.util.cache.PoolType")
     initPoolType(result, cacheType)
 
 method getCacheType*(this: PoolType): CacheType {.base, discardable.} =

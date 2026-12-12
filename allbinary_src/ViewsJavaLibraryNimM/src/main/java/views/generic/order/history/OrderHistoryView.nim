@@ -89,7 +89,7 @@ proc initOrderHistoryView*(this: OrderHistoryView, transformInfoInterface: Trans
         this.cancelled = this.request.getParameter(OrderHistoryData.CANCELLEDNAME)
 
 proc newOrderHistoryView*(transformInfoInterface: TransformInfoInterface): OrderHistoryView =
-    result = OrderHistoryView()
+    result = jnewNamed(OrderHistoryView(), "views.generic.order.history.OrderHistoryView")
     initOrderHistoryView(result, transformInfoInterface)
 
 method toXmlNode*(this: OrderHistoryView, document: Document): Node {.base, discardable.} =
@@ -127,7 +127,7 @@ method addDomNodeInterfaces*(this: OrderHistoryView) {.base.} =
 method view*(this: OrderHistoryView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

@@ -36,7 +36,7 @@ proc initBasicTextJDialog_Anon_main_1*(this: BasicTextJDialog_Anon_main_1) =
         initARunnable(this)
 
 proc newBasicTextJDialog_Anon_main_1*(): BasicTextJDialog_Anon_main_1 =
-    result = BasicTextJDialog_Anon_main_1()
+    result = jnewNamed(BasicTextJDialog_Anon_main_1(), "org.allbinary.gui.dialog.BasicTextJDialog_Anon_main_1")
     initBasicTextJDialog_Anon_main_1(result)
 
 method run*(this: BasicTextJDialog_Anon_main_1) =

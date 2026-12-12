@@ -40,7 +40,7 @@ proc initOpenGLESGL10ImageFactory*(this: OpenGLESGL10ImageFactory) =
     initOpenGLImageFactory(this)
 
 proc newOpenGLESGL10ImageFactory*(): OpenGLESGL10ImageFactory =
-    result = OpenGLESGL10ImageFactory()
+    result = jnewNamed(OpenGLESGL10ImageFactory(), "org.allbinary.image.opengles.OpenGLESGL10ImageFactory")
     initOpenGLESGL10ImageFactory(result)
 
 method getInstance*(this: OpenGLESGL10ImageFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =

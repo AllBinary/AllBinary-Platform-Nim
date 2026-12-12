@@ -59,27 +59,27 @@ proc initLeftToRightImageAnimation*(this: LeftToRightImageAnimation, image: JQ_j
             this.setFrame(this.getSize() -% 1)
 
 proc newLeftToRightImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): LeftToRightImageAnimation =
-    result = LeftToRightImageAnimation()
+    result = jnewNamed(LeftToRightImageAnimation(), "org.allbinary.animation.image.LeftToRightImageAnimation")
     initLeftToRightImageAnimation(result, image, sequenceArray, animationBehavior)
 
 method nextFrame*(this: LeftToRightImageAnimation) =
         if this.getSequence()[0] == -1:
-            jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).previousFrame()))
             discard
         else:
-            jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).nextFrame()))
         this.update()
 
 method previousFrame*(this: LeftToRightImageAnimation) =
         if this.getSequence()[0] == -1:
-            jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).nextFrame()))
             discard
         else:
-            jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).previousFrame()))
         this.update()
 
 method setFrame*(this: LeftToRightImageAnimation, index: int32) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).setFrame(index))
+        jSuperStatement(procCall(ImageSegmentAnimation(this).setFrame(index)))
         this.update()
 
 method update*(this: LeftToRightImageAnimation) {.base.} =

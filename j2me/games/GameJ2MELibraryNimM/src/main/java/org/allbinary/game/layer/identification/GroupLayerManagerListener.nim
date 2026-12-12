@@ -106,7 +106,7 @@ proc initGroupLayerManagerListener*(this: GroupLayerManagerListener) =
         LayerManagerEventHandler.getInstance().addListener(this)
 
 proc newGroupLayerManagerListener*(): GroupLayerManagerListener =
-    result = GroupLayerManagerListener()
+    result = jnewNamed(GroupLayerManagerListener(), "org.allbinary.game.layer.identification.GroupLayerManagerListener")
     initGroupLayerManagerListener(result)
 
 method clear*(this: GroupLayerManagerListener) {.base.} =

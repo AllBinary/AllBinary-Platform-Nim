@@ -47,7 +47,7 @@ proc initHealthVectorData*(this: HealthVectorData) =
     discard
 
 proc newHealthVectorData*(): HealthVectorData =
-    result = HealthVectorData()
+    result = jnewNamed(HealthVectorData(), "org.allbinary.ag.game.vector.HealthVectorData")
     initHealthVectorData(result)
 
 when defined(jStaticCheck):

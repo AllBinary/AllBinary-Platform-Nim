@@ -70,7 +70,7 @@ proc initBasicGroupItemsHelperFactory*(this: BasicGroupItemsHelperFactory) =
         discard
 
 proc newBasicGroupItemsHelperFactory*(): BasicGroupItemsHelperFactory =
-    result = BasicGroupItemsHelperFactory()
+    result = jnewNamed(BasicGroupItemsHelperFactory(), "admin.taghelpers.BasicGroupItemsHelperFactory")
     initBasicGroupItemsHelperFactory(result)
 
 method getInstance*(this: BasicGroupItemsHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

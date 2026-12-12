@@ -113,7 +113,7 @@ proc initPreGameSelectionGameInputProcessor*(this: PreGameSelectionGameInputProc
         this.lockedIndex = lockedIndex
 
 proc newPreGameSelectionGameInputProcessor*(gameCanvas: AllBinaryGameCanvas, preGameSelectorPaintable: PreGameSelectorPaintable, nextGameState: GameState, lockedIndex: int32): PreGameSelectionGameInputProcessor =
-    result = PreGameSelectionGameInputProcessor()
+    result = jnewNamed(PreGameSelectionGameInputProcessor(), "org.allbinary.game.input.PreGameSelectionGameInputProcessor")
     initPreGameSelectionGameInputProcessor(result, gameCanvas, preGameSelectorPaintable, nextGameState, lockedIndex)
 
 method process*(this: PreGameSelectionGameInputProcessor) =

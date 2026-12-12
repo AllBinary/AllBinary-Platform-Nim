@@ -135,6 +135,6 @@ proc initBasicTouchButtonCellPositionFactory*(this: BasicTouchButtonCellPosition
             this.TOP_SECOND_FROM_RIGHT = cellPositionFactory.NONE
 
 proc newBasicTouchButtonCellPositionFactory*(): BasicTouchButtonCellPositionFactory =
-    result = BasicTouchButtonCellPositionFactory()
+    result = jnewNamed(BasicTouchButtonCellPositionFactory(), "org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory")
     initBasicTouchButtonCellPositionFactory(result)
 

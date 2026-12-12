@@ -66,7 +66,7 @@ proc initTransformStoreDocument*(this: TransformStoreDocument, pageContext: Page
             raise e
 
 proc newTransformStoreDocument*(pageContext: PageContext, weblisketSession: WeblisketSession): TransformStoreDocument =
-    result = TransformStoreDocument()
+    result = jnewNamed(TransformStoreDocument(), "org.allbinary.logic.visual.transform.data.TransformStoreDocument")
     initTransformStoreDocument(result, pageContext, weblisketSession)
 
 proc initTransformStoreDocument*(this: TransformStoreDocument, searchRequest: SearchRequest) =
@@ -82,7 +82,7 @@ proc initTransformStoreDocument*(this: TransformStoreDocument, searchRequest: Se
             raise e
 
 proc newTransformStoreDocument*(searchRequest: SearchRequest): TransformStoreDocument =
-    result = TransformStoreDocument()
+    result = jnewNamed(TransformStoreDocument(), "org.allbinary.logic.visual.transform.data.TransformStoreDocument")
     initTransformStoreDocument(result, searchRequest)
 
 when declared(newTransformStoreDocumentHook2):

@@ -52,7 +52,7 @@ proc initAppletUtil*(this: AppletUtil) =
         discard
 
 proc newAppletUtil*(): AppletUtil =
-    result = AppletUtil()
+    result = jnewNamed(AppletUtil(), "org.allbinary.AppletUtil")
     initAppletUtil(result)
 
 proc setApplet*(t: typedesc[AppletUtil]) =

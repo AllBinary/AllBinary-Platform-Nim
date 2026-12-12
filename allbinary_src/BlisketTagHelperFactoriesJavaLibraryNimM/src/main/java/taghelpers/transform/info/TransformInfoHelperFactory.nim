@@ -53,7 +53,7 @@ proc initTransformInfoHelperFactory*(this: TransformInfoHelperFactory) =
         discard
 
 proc newTransformInfoHelperFactory*(): TransformInfoHelperFactory =
-    result = TransformInfoHelperFactory()
+    result = jnewNamed(TransformInfoHelperFactory(), "taghelpers.transform.info.TransformInfoHelperFactory")
     initTransformInfoHelperFactory(result)
 
 method getInstance*(this: TransformInfoHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

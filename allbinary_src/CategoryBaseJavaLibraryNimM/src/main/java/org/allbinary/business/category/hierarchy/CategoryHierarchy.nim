@@ -66,7 +66,7 @@ proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: Cate
         this.setParent(parentCategoryInterface)
 
 proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface): CategoryHierarchy =
-    result = CategoryHierarchy()
+    result = jnewNamed(CategoryHierarchy(), "org.allbinary.business.category.hierarchy.CategoryHierarchy")
     initCategoryHierarchy(result, rootCategoryInterface, parentCategoryInterface)
 
 proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int32) =
@@ -76,18 +76,18 @@ proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: Cate
         this.setParent(parentCategoryInterface)
 
 proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, level: int32): CategoryHierarchy =
-    result = CategoryHierarchy()
+    result = jnewNamed(CategoryHierarchy(), "org.allbinary.business.category.hierarchy.CategoryHierarchy")
     initCategoryHierarchy(result, rootCategoryInterface, parentCategoryInterface, level)
 
 proc initCategoryHierarchy*(this: CategoryHierarchy, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap) =
         this.initFieldsCategoryHierarchy()
-        var levelString: string = StringUtil.getInstance().getNonNull(jstr(categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL)))
+        var levelString: string = StringUtil.getInstance().getNonNull(jCastString(categoryPropertiesHashMap.get(CategoryData.getInstance().LEVEL)))
         this.level = jValueOfInt(levelString).intValue()
         this.setRoot(rootCategoryInterface)
         this.setParent(parentCategoryInterface)
 
 proc newCategoryHierarchy*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesHashMap: HashMap): CategoryHierarchy =
-    result = CategoryHierarchy()
+    result = jnewNamed(CategoryHierarchy(), "org.allbinary.business.category.hierarchy.CategoryHierarchy")
     initCategoryHierarchy(result, rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
 
 method getLevel*(this: CategoryHierarchy): int32 {.discardable.} =

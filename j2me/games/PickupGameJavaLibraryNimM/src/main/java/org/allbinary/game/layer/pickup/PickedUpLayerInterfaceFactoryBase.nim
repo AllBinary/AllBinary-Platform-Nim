@@ -55,7 +55,7 @@ proc initPickedUpLayerInterfaceFactoryBase*(this: PickedUpLayerInterfaceFactoryB
     discard
 
 proc newPickedUpLayerInterfaceFactoryBase*(): PickedUpLayerInterfaceFactoryBase =
-    result = PickedUpLayerInterfaceFactoryBase()
+    result = jnewNamed(PickedUpLayerInterfaceFactoryBase(), "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase")
     initPickedUpLayerInterfaceFactoryBase(result)
 
 method getIconLayer*(this: PickedUpLayerInterfaceFactoryBase): AllBinaryLayer {.discardable.} =

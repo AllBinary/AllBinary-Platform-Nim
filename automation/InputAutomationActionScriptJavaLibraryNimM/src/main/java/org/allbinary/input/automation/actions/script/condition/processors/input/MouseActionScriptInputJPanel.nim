@@ -135,7 +135,7 @@ proc initMouseActionScriptInputJPanel*(this: MouseActionScriptInputJPanel, mouse
         this.set()
 
 proc newMouseActionScriptInputJPanel*(mouseActionScriptInputInterface: MouseActionScriptInputInterface): MouseActionScriptInputJPanel =
-    result = MouseActionScriptInputJPanel()
+    result = jnewNamed(MouseActionScriptInputJPanel(), "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputJPanel")
     initMouseActionScriptInputJPanel(result, mouseActionScriptInputInterface)
 
 method set*(this: MouseActionScriptInputJPanel) =
@@ -158,7 +158,7 @@ method set*(this: MouseActionScriptInputJPanel) =
 
 method updateInputType*(this: MouseActionScriptInputJPanel) =
         let comboBoxModel: ComboBoxModel = this.inputAutomationTypeJComboBox.getModel()
-        let selectedItem: string = jstr(comboBoxModel.getSelectedItem())
+        let selectedItem: string = jCastString(comboBoxModel.getSelectedItem())
         if (not StringValidationUtil.getInstance().isEmpty(selectedItem)):
             this.mouseActionScriptInputInterface.setInputRobotInterface(InputRobotFactory.getInstance().get(selectedItem))
 

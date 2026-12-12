@@ -63,7 +63,7 @@ proc initGameTypeFactory*(this: GameTypeFactory) =
     this.initFieldsGameTypeFactory()
 
 proc newGameTypeFactory*(): GameTypeFactory =
-    result = GameTypeFactory()
+    result = jnewNamed(GameTypeFactory(), "org.allbinary.game.GameTypeFactory")
     initGameTypeFactory(result)
 
 proc getInstance*(t: typedesc[GameTypeFactory]): GameTypeFactory {.discardable.} =

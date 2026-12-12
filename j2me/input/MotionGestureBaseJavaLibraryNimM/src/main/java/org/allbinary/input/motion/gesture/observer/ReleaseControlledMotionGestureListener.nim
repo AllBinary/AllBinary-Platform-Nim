@@ -87,7 +87,7 @@ proc initReleaseControlledMotionGestureListener*(this: ReleaseControlledMotionGe
         this.signed = signed
 
 proc newReleaseControlledMotionGestureListener*(signed: CompleteMotionGestureListenerInterface): ReleaseControlledMotionGestureListener =
-    result = ReleaseControlledMotionGestureListener()
+    result = jnewNamed(ReleaseControlledMotionGestureListener(), "org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGestureListener")
     initReleaseControlledMotionGestureListener(result, signed)
 
 method onEvent*(this: ReleaseControlledMotionGestureListener, eventObject: AllBinaryEventObject) =

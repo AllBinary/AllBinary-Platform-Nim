@@ -40,6 +40,6 @@ proc initGameInputMotionInfo*(this: GameInputMotionInfo, maxApi: int32, maxPoint
         this.MAX_POINTERS = maxPointers
 
 proc newGameInputMotionInfo*(maxApi: int32, maxPointers: int32): GameInputMotionInfo =
-    result = GameInputMotionInfo()
+    result = jnewNamed(GameInputMotionInfo(), "org.allbinary.android.input.motion.GameInputMotionInfo")
     initGameInputMotionInfo(result, maxApi, maxPointers)
 

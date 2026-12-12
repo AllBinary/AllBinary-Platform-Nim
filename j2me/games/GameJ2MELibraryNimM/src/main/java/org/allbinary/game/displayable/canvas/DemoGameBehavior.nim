@@ -74,7 +74,7 @@ proc initDemoGameBehavior*(this: DemoGameBehavior) =
     this.initFieldsDemoGameBehavior()
 
 proc newDemoGameBehavior*(): DemoGameBehavior =
-    result = DemoGameBehavior()
+    result = jnewNamed(DemoGameBehavior(), "org.allbinary.game.displayable.canvas.DemoGameBehavior")
     initDemoGameBehavior(result)
 
 proc getInstance*(t: typedesc[DemoGameBehavior]): DemoGameBehavior {.discardable.} =

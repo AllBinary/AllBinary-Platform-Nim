@@ -78,7 +78,7 @@ proc initRaceTrackGeographicMapCellPositionFactoryInitVisitor*(this: RaceTrackGe
         this.finishLineId = raceTrackGeographicMapCellTypeFactory.getEndType()
 
 proc newRaceTrackGeographicMapCellPositionFactoryInitVisitor*(jouter: BasePathFindingInfoFactory, pathFindingInfoFactory: BasePathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, pathFindingInfo: PathFindingInfo, mapArray: JArray[JArray[int32]]): RaceTrackGeographicMapCellPositionFactoryInitVisitor =
-    result = RaceTrackGeographicMapCellPositionFactoryInitVisitor()
+    result = jnewNamed(RaceTrackGeographicMapCellPositionFactoryInitVisitor(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellPositionFactoryInitVisitor")
     initRaceTrackGeographicMapCellPositionFactoryInitVisitor(result, jouter, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray)
 
 method visit*(this: RaceTrackGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) =

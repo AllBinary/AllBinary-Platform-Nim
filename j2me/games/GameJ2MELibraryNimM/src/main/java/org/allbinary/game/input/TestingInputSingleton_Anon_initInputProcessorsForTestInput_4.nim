@@ -47,7 +47,7 @@ proc initTestingInputSingleton_Anon_initInputProcessorsForTestInput_4*(this: Tes
         this.testInputInterface = testInputInterface
 
 proc newTestingInputSingleton_Anon_initInputProcessorsForTestInput_4*(testInputInterface: TestInputInterface): TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 =
-    result = TestingInputSingleton_Anon_initInputProcessorsForTestInput_4()
+    result = jnewNamed(TestingInputSingleton_Anon_initInputProcessorsForTestInput_4(), "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_4")
     initTestingInputSingleton_Anon_initInputProcessorsForTestInput_4(result, testInputInterface)
 
 method processEvent*(this: TestingInputSingleton_Anon_initInputProcessorsForTestInput_4, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

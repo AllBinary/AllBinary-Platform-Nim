@@ -44,7 +44,7 @@ proc initStoreFrontAdvertisementsStatistics*(this: StoreFrontAdvertisementsStati
         discard
 
 proc newStoreFrontAdvertisementsStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontAdvertisementsStatistics =
-    result = StoreFrontAdvertisementsStatistics()
+    result = jnewNamed(StoreFrontAdvertisementsStatistics(), "org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatistics")
     initStoreFrontAdvertisementsStatistics(result, storeFrontInterface)
 
 method toHashMap*(this: StoreFrontAdvertisementsStatistics): HashMap {.discardable.} =

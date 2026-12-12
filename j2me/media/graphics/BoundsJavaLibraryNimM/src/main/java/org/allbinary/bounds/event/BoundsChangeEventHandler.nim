@@ -62,7 +62,7 @@ proc initBoundsChangeEventHandler*(this: BoundsChangeEventHandler) =
         discard
 
 proc newBoundsChangeEventHandler*(): BoundsChangeEventHandler =
-    result = BoundsChangeEventHandler()
+    result = jnewNamed(BoundsChangeEventHandler(), "org.allbinary.bounds.event.BoundsChangeEventHandler")
     initBoundsChangeEventHandler(result)
 
 proc getInstance*(t: typedesc[BoundsChangeEventHandler]): BasicEventHandler {.discardable.} =

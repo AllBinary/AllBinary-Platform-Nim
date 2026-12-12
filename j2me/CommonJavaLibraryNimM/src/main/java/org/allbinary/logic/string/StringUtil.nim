@@ -70,7 +70,7 @@ proc initStringUtil*(this: StringUtil) =
         discard
 
 proc newStringUtil*(): StringUtil =
-    result = StringUtil()
+    result = jnewNamed(StringUtil(), "org.allbinary.logic.string.StringUtil")
     initStringUtil(result)
 
 method getNonNull*(this: StringUtil, string: string): string {.base, discardable.} =

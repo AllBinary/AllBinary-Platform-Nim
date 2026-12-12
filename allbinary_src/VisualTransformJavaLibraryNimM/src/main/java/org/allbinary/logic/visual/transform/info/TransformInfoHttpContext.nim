@@ -73,7 +73,7 @@ proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, databaseHashM
         this.setStoreName(StringUtil.getInstance().EMPTY_STRING)
 
 proc newTransformInfoHttpContext*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpContext =
-    result = TransformInfoHttpContext()
+    result = jnewNamed(TransformInfoHttpContext(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpContext")
     initTransformInfoHttpContext(result, databaseHashMap, propertiesHashMap, pageContext)
 
 proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, propertiesHashMap: HashMap, pageContext: PageContext) =
@@ -84,7 +84,7 @@ proc initTransformInfoHttpContext*(this: TransformInfoHttpContext, propertiesHas
         this.setStoreName(StringUtil.getInstance().EMPTY_STRING)
 
 proc newTransformInfoHttpContext*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpContext =
-    result = TransformInfoHttpContext()
+    result = jnewNamed(TransformInfoHttpContext(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpContext")
     initTransformInfoHttpContext(result, propertiesHashMap, pageContext)
 
 method getPath*(this: TransformInfoHttpContext): string {.base, discardable.} =

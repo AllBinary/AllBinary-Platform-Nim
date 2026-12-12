@@ -40,7 +40,7 @@ proc initLogFactory*(this: LogFactory) =
     discard
 
 proc newLogFactory*(): LogFactory =
-    result = LogFactory()
+    result = jnewNamed(LogFactory(), "org.allbinary.logic.communication.log.LogFactory")
     initLogFactory(result)
 
 proc getInstanceD*(t: typedesc[LogFactory]): Log {.discardable.} =

@@ -77,7 +77,7 @@ proc initResourceUtil*(this: ResourceUtil) =
         discard
 
 proc newResourceUtil*(): ResourceUtil =
-    result = ResourceUtil()
+    result = jnewNamed(ResourceUtil(), "org.allbinary.data.resource.ResourceUtil")
     initResourceUtil(result)
 
 method setLoadingPaths*(this: ResourceUtil, path: string, ext: string) {.base.} =

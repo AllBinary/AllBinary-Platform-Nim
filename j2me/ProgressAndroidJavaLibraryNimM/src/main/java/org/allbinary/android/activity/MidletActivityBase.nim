@@ -68,7 +68,7 @@ proc initMidletActivityBase*(this: MidletActivityBase) =
     when declared(initActivity): initActivity(this)
 
 proc newMidletActivityBase*(): MidletActivityBase =
-    result = MidletActivityBase()
+    result = jnewNamed(MidletActivityBase(), "org.allbinary.android.activity.MidletActivityBase")
     initMidletActivityBase(result)
 
 method onGameFeatureChange*(this: MidletActivityBase, gameFeatureEvent: GameFeatureEvent) =

@@ -34,7 +34,7 @@ proc initKeyUtil*(this: KeyUtil) =
         discard
 
 proc newKeyUtil*(): KeyUtil =
-    result = KeyUtil()
+    result = jnewNamed(KeyUtil(), "org.allbinary.input.KeyUtil")
     initKeyUtil(result)
 
 proc isNormallyDisplayed*(t: typedesc[KeyUtil], keyCode: int32): bool {.discardable.} =

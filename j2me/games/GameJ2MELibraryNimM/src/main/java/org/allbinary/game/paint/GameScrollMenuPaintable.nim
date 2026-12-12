@@ -59,7 +59,7 @@ proc initGameScrollMenuPaintable*(this: GameScrollMenuPaintable, mainDemoStatePa
         ColorChangeEventHandler.getInstance().addListenerInterface(this)
 
 proc newGameScrollMenuPaintable*(mainDemoStatePaintable: Paintable, ownershipPaintable: Paintable, helpPaintableInterface: Paintable, basicColor: BasicColor): GameScrollMenuPaintable =
-    result = GameScrollMenuPaintable()
+    result = jnewNamed(GameScrollMenuPaintable(), "org.allbinary.game.paint.GameScrollMenuPaintable")
     initGameScrollMenuPaintable(result, mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface, basicColor)
 
 method setState*(this: GameScrollMenuPaintable, state: int32) =

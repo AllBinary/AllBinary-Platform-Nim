@@ -177,7 +177,7 @@ proc initPaymentGatewayPageData*(this: PaymentGatewayPageData, location: string,
         this.FINISH = stringBuffer.toString()
 
 proc newPaymentGatewayPageData*(location: string, paymentMethod: string): PaymentGatewayPageData =
-    result = PaymentGatewayPageData()
+    result = jnewNamed(PaymentGatewayPageData(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPageData")
     initPaymentGatewayPageData(result, location, paymentMethod)
 
 when defined(jStaticCheck):

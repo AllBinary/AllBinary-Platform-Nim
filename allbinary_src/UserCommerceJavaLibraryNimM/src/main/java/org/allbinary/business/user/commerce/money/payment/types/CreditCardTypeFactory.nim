@@ -59,7 +59,7 @@ proc initCreditCardTypeFactory*(this: CreditCardTypeFactory) =
     this.initFieldsCreditCardTypeFactory()
 
 proc newCreditCardTypeFactory*(): CreditCardTypeFactory =
-    result = CreditCardTypeFactory()
+    result = jnewNamed(CreditCardTypeFactory(), "org.allbinary.business.user.commerce.money.payment.types.CreditCardTypeFactory")
     initCreditCardTypeFactory(result)
 
 proc getInstance*(t: typedesc[CreditCardTypeFactory]): CreditCardTypeFactory {.discardable.} =

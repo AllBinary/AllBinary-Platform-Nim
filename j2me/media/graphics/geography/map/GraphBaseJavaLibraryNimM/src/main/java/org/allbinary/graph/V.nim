@@ -16,7 +16,7 @@ proc initV*(this: V) =
     discard
 
 proc newV*(): V =
-    result = V()
+    result = jnewNamed(V(), "org.allbinary.graph.V")
     initV(result)
 
 method getId*(this: V): int32 {.base, discardable.} =

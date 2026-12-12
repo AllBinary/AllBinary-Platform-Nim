@@ -89,7 +89,7 @@ proc initCanvasStrings*(this: CanvasStrings) =
     this.initFieldsCanvasStrings()
 
 proc newCanvasStrings*(): CanvasStrings =
-    result = CanvasStrings()
+    result = jnewNamed(CanvasStrings(), "org.allbinary.graphics.displayable.CanvasStrings")
     initCanvasStrings(result)
 
 proc getInstance*(t: typedesc[CanvasStrings]): CanvasStrings {.discardable.} =

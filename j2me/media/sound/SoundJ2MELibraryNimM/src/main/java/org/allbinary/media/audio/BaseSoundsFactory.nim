@@ -43,7 +43,7 @@ proc initBaseSoundsFactory*(this: BaseSoundsFactory) =
     this.initFieldsBaseSoundsFactory()
 
 proc newBaseSoundsFactory*(): BaseSoundsFactory =
-    result = BaseSoundsFactory()
+    result = jnewNamed(BaseSoundsFactory(), "org.allbinary.media.audio.BaseSoundsFactory")
     initBaseSoundsFactory(result)
 
 method init*(this: BaseSoundsFactory) =

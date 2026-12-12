@@ -30,7 +30,7 @@ proc initDisplay*(this: Display) =
     discard
 
 proc newDisplay*(): Display =
-    result = Display()
+    result = jnewNamed(Display(), "org.eclipse.swt.widgets.Display")
     initDisplay(result)
 
 method sleep*(this: Display) {.base.} =

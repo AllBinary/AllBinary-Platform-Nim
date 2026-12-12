@@ -67,7 +67,7 @@ proc initCustomItemsEntityFactory*(this: CustomItemsEntityFactory) =
         discard
 
 proc newCustomItemsEntityFactory*(): CustomItemsEntityFactory =
-    result = CustomItemsEntityFactory()
+    result = jnewNamed(CustomItemsEntityFactory(), "org.allbinary.data.tables.user.commerce.inventory.item.customs.CustomItemsEntityFactory")
     initCustomItemsEntityFactory(result)
 
 method getCustomItemsEntityInstance*(this: CustomItemsEntityFactory): CustomItemsEntity {.base, discardable.} =

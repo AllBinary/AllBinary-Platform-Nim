@@ -53,7 +53,7 @@ proc initBasicWorkFlowTag*(this: BasicWorkFlowTag) =
             this.logUtilOfBasicWorkFlowTag.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newBasicWorkFlowTag*(): BasicWorkFlowTag =
-    result = BasicWorkFlowTag()
+    result = jnewNamed(BasicWorkFlowTag(), "tags.workflow.processing.basic.BasicWorkFlowTag")
     initBasicWorkFlowTag(result)
 
 method doStartTag*(this: BasicWorkFlowTag): int32 {.discardable.} =
@@ -61,7 +61,7 @@ method doStartTag*(this: BasicWorkFlowTag): int32 {.discardable.} =
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().JSPTAG):
                 this.logUtilOfBasicWorkFlowTag.putF(this.commonStrings.START, this, this.tagStrings.DO_START_TAG)
             this.getPropertiesHashMap().put(DynamicObjectData.NAME, "workflows.template.data.BasicStoreWorkFlow")
-            return procCall StoreWorkFlowTag(this).doStartTag()
+            return procCall(StoreWorkFlowTag(this).doStartTag())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             AbResponseHandler.sendJspTagRedirect(this.pageContext, e)

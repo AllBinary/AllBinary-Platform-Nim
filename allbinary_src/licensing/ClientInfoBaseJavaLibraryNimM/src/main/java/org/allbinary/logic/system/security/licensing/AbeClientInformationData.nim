@@ -86,7 +86,7 @@ proc initAbeClientInformationData*(this: AbeClientInformationData) =
         discard
 
 proc newAbeClientInformationData*(): AbeClientInformationData =
-    result = AbeClientInformationData()
+    result = jnewNamed(AbeClientInformationData(), "org.allbinary.logic.system.security.licensing.AbeClientInformationData")
     initAbeClientInformationData(result)
 
 when defined(jStaticCheck):

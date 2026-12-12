@@ -44,12 +44,12 @@ proc initCreateUserFactory*(this: CreateUserFactory) =
         discard
 
 proc newCreateUserFactory*(): CreateUserFactory =
-    result = CreateUserFactory()
+    result = jnewNamed(CreateUserFactory(), "org.allbinary.business.user.CreateUserFactory")
     initCreateUserFactory(result)
 
 proc getInstance*(t: typedesc[CreateUserFactory], hashMap: HashMap): UserInterface {.discardable.} =
         if (not jIsNil(hashMap)):
-            var roleString: string = jstr(hashMap.get(UserRoleData.NAME.toString()))
+            var roleString: string = jCastString(hashMap.get(UserRoleData.NAME.toString()))
             if (not StringValidationUtil.getInstance().isEmpty(roleString)):
                 var role: UserRole = UserRoleB.getRole(roleString)
                 return role.getUserFactory().getInstance(hashMap)

@@ -32,7 +32,7 @@ proc initDisplayChangeEvent*(this: DisplayChangeEvent, anyType: JObject) =
         initAllBinaryEventObject(this, anyType)
 
 proc newDisplayChangeEvent*(anyType: JObject): DisplayChangeEvent =
-    result = DisplayChangeEvent()
+    result = jnewNamed(DisplayChangeEvent(), "org.allbinary.graphics.displayable.event.DisplayChangeEvent")
     initDisplayChangeEvent(result, anyType)
 
 when declared(newDisplayChangeEventHook1):

@@ -46,7 +46,7 @@ proc initNewWorkAreaJDialog_Anon_initComponents_1*(this: NewWorkAreaJDialog_Anon
         this.jouter = jouter
 
 proc newNewWorkAreaJDialog_Anon_initComponents_1*(jouter: NewWorkAreaJDialog): NewWorkAreaJDialog_Anon_initComponents_1 =
-    result = NewWorkAreaJDialog_Anon_initComponents_1()
+    result = jnewNamed(NewWorkAreaJDialog_Anon_initComponents_1(), "org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog_Anon_initComponents_1")
     initNewWorkAreaJDialog_Anon_initComponents_1(result, jouter)
 
 method windowClosing*(this: NewWorkAreaJDialog_Anon_initComponents_1, evt: WindowEvent) =

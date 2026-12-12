@@ -40,7 +40,7 @@ proc initOpenGLOptions*(this: OpenGLOptions) =
     discard
 
 proc newOpenGLOptions*(): OpenGLOptions =
-    result = OpenGLOptions()
+    result = jnewNamed(OpenGLOptions(), "org.allbinary.graphics.opengles.OpenGLOptions")
     initOpenGLOptions(result)
 
 method init*(this: OpenGLOptions) {.base.} =

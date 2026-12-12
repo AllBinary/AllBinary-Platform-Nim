@@ -53,7 +53,7 @@ proc initGyroSensorFactory*(this: GyroSensorFactory) =
     discard
 
 proc newGyroSensorFactory*(): GyroSensorFactory =
-    result = GyroSensorFactory()
+    result = jnewNamed(GyroSensorFactory(), "org.allbinary.input.gyro.GyroSensorFactory")
     initGyroSensorFactory(result)
 
 proc init*(t: typedesc[GyroSensorFactory]) =

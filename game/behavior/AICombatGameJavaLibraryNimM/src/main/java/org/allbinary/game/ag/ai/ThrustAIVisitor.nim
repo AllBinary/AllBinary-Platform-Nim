@@ -55,7 +55,7 @@ proc initThrustAIVisitor*(this: ThrustAIVisitor) =
         discard
 
 proc newThrustAIVisitor*(): ThrustAIVisitor =
-    result = ThrustAIVisitor()
+    result = jnewNamed(ThrustAIVisitor(), "org.allbinary.game.ag.ai.ThrustAIVisitor")
     initThrustAIVisitor(result)
 
 method visit*(this: ThrustAIVisitor, anyType: JObject): JObject {.discardable.} =

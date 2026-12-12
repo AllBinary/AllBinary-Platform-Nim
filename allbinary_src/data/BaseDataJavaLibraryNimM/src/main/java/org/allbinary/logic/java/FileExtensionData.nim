@@ -58,7 +58,7 @@ proc initFileExtensionData*(this: FileExtensionData) =
         discard
 
 proc newFileExtensionData*(): FileExtensionData =
-    result = FileExtensionData()
+    result = jnewNamed(FileExtensionData(), "org.allbinary.logic.java.FileExtensionData")
     initFileExtensionData(result)
 
 when defined(jStaticCheck):

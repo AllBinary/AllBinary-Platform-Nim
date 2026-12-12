@@ -55,7 +55,7 @@ proc initThreadPoolStrings*(this: ThreadPoolStrings) =
     this.initFieldsThreadPoolStrings()
 
 proc newThreadPoolStrings*(): ThreadPoolStrings =
-    result = ThreadPoolStrings()
+    result = jnewNamed(ThreadPoolStrings(), "org.allbinary.thread.ThreadPoolStrings")
     initThreadPoolStrings(result)
 
 proc getInstance*(t: typedesc[ThreadPoolStrings]): ThreadPoolStrings {.discardable.} =

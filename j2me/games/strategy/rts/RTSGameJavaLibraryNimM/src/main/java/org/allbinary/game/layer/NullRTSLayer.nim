@@ -100,7 +100,7 @@ proc initNullRTSLayer*(this: NullRTSLayer) =
     initNullPathFindingLayer(this)
 
 proc newNullRTSLayer*(): NullRTSLayer =
-    result = NullRTSLayer()
+    result = jnewNamed(NullRTSLayer(), "org.allbinary.game.layer.NullRTSLayer")
     initNullRTSLayer(result)
 
 method getName*(this: NullRTSLayer): string {.discardable.} =

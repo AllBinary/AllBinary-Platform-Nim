@@ -41,7 +41,7 @@ proc initImageCacheable*(this: ImageCacheable, name: string, anyType: JObject) =
         discard
 
 proc newImageCacheable*(name: string, anyType: JObject): ImageCacheable =
-    result = ImageCacheable()
+    result = jnewNamed(ImageCacheable(), "org.allbinary.logic.util.cache.ImageCacheable")
     initImageCacheable(result, name, anyType)
 
 method getKey*(this: ImageCacheable): JObject {.base, discardable.} =

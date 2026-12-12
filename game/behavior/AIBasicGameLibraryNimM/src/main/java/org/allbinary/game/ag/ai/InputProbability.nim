@@ -79,7 +79,7 @@ proc initInputProbability*(this: InputProbability, likelyhoodIntegerArray: JArra
         this.timeDelayHelper = timeDelayHelper
 
 proc newInputProbability*(likelyhoodIntegerArray: JArray[JArray[int32]], repeatLikelyhoodIntegerArray: JArray[int32], max: int32, timeDelayHelper: TimeDelayHelper): InputProbability =
-    result = InputProbability()
+    result = jnewNamed(InputProbability(), "org.allbinary.game.ag.ai.InputProbability")
     initInputProbability(result, likelyhoodIntegerArray, repeatLikelyhoodIntegerArray, max, timeDelayHelper)
 
 method getLikelyhoodIntegerArray*(this: InputProbability): JArray[JArray[int32]] {.base, discardable.} =

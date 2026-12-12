@@ -74,7 +74,7 @@ proc initDropCellPositionHistory*(this: DropCellPositionHistory) =
     this.initFieldsDropCellPositionHistory()
 
 proc newDropCellPositionHistory*(): DropCellPositionHistory =
-    result = DropCellPositionHistory()
+    result = jnewNamed(DropCellPositionHistory(), "org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
     initDropCellPositionHistory(result)
 
 proc getInstance*(t: typedesc[DropCellPositionHistory]): DropCellPositionHistory {.discardable.} =

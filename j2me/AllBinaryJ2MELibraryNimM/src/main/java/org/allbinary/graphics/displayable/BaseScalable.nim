@@ -35,7 +35,7 @@ proc initBaseScalable*(this: BaseScalable) =
     discard
 
 proc newBaseScalable*(): BaseScalable =
-    result = BaseScalable()
+    result = jnewNamed(BaseScalable(), "org.allbinary.graphics.displayable.BaseScalable")
     initBaseScalable(result)
 
 method getRatio*(this: BaseScalable, ratio: float32): float32 {.discardable.} =

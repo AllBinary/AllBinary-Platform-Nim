@@ -138,7 +138,7 @@ proc initBasicViewData*(this: BasicViewData) =
         discard
 
 proc newBasicViewData*(): BasicViewData =
-    result = BasicViewData()
+    result = jnewNamed(BasicViewData(), "org.allbinary.logic.visual.transform.info.BasicViewData")
     initBasicViewData(result)
 
 when defined(jStaticCheck):

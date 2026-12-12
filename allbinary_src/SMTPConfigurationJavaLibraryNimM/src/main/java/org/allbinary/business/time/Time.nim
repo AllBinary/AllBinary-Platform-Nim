@@ -44,7 +44,7 @@ proc initTime*(this: Time, time: string) =
         this.timeLong = jParseLong(time)
 
 proc newTime*(time: string): Time =
-    result = Time()
+    result = jnewNamed(Time(), "org.allbinary.business.time.Time")
     initTime(result, time)
 
 proc initTime*(this: Time, time: int64) =
@@ -52,7 +52,7 @@ proc initTime*(this: Time, time: int64) =
         this.timeLong = time
 
 proc newTime*(time: int64): Time =
-    result = Time()
+    result = jnewNamed(Time(), "org.allbinary.business.time.Time")
     initTime(result, time)
 
 method getLong*(this: Time): int64 {.base, discardable.} =

@@ -46,7 +46,7 @@ proc initDestroyEventFactory*(this: DestroyEventFactory, combatGameCanvas: AllBi
         this.combatGameCanvas = combatGameCanvas
 
 proc newDestroyEventFactory*(combatGameCanvas: AllBinaryGameCanvas): DestroyEventFactory =
-    result = DestroyEventFactory()
+    result = jnewNamed(DestroyEventFactory(), "org.allbinary.game.combat.destroy.event.DestroyEventFactory")
     initDestroyEventFactory(result, combatGameCanvas)
 
 method getInstance*(this: DestroyEventFactory): AllBinaryEventObject {.discardable.} =

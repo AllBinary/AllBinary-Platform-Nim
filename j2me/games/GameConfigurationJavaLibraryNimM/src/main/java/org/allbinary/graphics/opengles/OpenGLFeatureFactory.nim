@@ -100,7 +100,7 @@ proc initOpenGLFeatureFactory*(this: OpenGLFeatureFactory) =
         discard
 
 proc newOpenGLFeatureFactory*(): OpenGLFeatureFactory =
-    result = OpenGLFeatureFactory()
+    result = jnewNamed(OpenGLFeatureFactory(), "org.allbinary.graphics.opengles.OpenGLFeatureFactory")
     initOpenGLFeatureFactory(result)
 
 when defined(jStaticCheck):

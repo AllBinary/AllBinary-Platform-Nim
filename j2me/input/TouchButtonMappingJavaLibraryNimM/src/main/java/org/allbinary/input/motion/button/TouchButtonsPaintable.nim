@@ -60,7 +60,7 @@ proc initTouchButtonsPaintable*(this: TouchButtonsPaintable, basicColor: BasicCo
         this.foregroundColor = basicColor.intValue()
 
 proc newTouchButtonsPaintable*(basicColor: BasicColor): TouchButtonsPaintable =
-    result = TouchButtonsPaintable()
+    result = jnewNamed(TouchButtonsPaintable(), "org.allbinary.input.motion.button.TouchButtonsPaintable")
     initTouchButtonsPaintable(result, basicColor)
 
 method paint*(this: TouchButtonsPaintable, graphics: Graphics) =

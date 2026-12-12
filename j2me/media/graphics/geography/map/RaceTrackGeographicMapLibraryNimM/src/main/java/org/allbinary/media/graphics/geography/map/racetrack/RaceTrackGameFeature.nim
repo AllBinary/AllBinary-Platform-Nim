@@ -62,7 +62,7 @@ proc initRaceTrackGameFeature*(this: RaceTrackGameFeature, name: string) =
         initGameFeature(this, name)
 
 proc newRaceTrackGameFeature*(name: string): RaceTrackGameFeature =
-    result = RaceTrackGameFeature()
+    result = jnewNamed(RaceTrackGameFeature(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGameFeature")
     initRaceTrackGameFeature(result, name)
 
 when defined(jStaticCheck):

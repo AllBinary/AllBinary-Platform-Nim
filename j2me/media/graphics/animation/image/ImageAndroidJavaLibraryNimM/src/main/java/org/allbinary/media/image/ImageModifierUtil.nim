@@ -52,7 +52,7 @@ proc initImageModifierUtil*(this: ImageModifierUtil) =
     this.initFieldsImageModifierUtil()
 
 proc newImageModifierUtil*(): ImageModifierUtil =
-    result = ImageModifierUtil()
+    result = jnewNamed(ImageModifierUtil(), "org.allbinary.media.image.ImageModifierUtil")
     initImageModifierUtil(result)
 
 proc getInstanceOrCreate*(t: typedesc[ImageModifierUtil]): ImageModifierUtil {.discardable.} =

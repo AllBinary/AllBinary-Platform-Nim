@@ -178,11 +178,11 @@ proc initAdvancedRTSGameLayer*(this: AdvancedRTSGameLayer, remoteInfo: RemoteInf
         this.setParentLayer(parentLayer)
 
 proc newAdvancedRTSGameLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, healthInterface: Health, rtsFormInput: RTSFormInput, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, x: int32, y: int32, viewPosition: ViewPositionBase): AdvancedRTSGameLayer =
-    result = AdvancedRTSGameLayer()
+    result = jnewNamed(AdvancedRTSGameLayer(), "org.allbinary.game.layer.AdvancedRTSGameLayer")
     initAdvancedRTSGameLayer(result, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition)
 
 method updateWaypointBehavior*(this: AdvancedRTSGameLayer, geographicMapInterface: BasicGeographicMap) =
-        jSuperStatement(procCall RTSLayer(this).updateWaypointBehavior(geographicMapInterface))
+        jSuperStatement(procCall(RTSLayer(this).updateWaypointBehavior(geographicMapInterface)))
         this.getWaypointBehavior().getWaypoint().setAllBinaryGameLayerManager(this.allBinaryGameLayerManagerP)
 
 method initVisibility*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) {.base.} =
@@ -194,12 +194,12 @@ method initVisibility*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSP
             this.setVisible(false)
 
 method construct*(this: AdvancedRTSGameLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
-        jSuperStatement(procCall RTSLayer(this).construct(rtsPlayerLayerInterface))
+        jSuperStatement(procCall(RTSLayer(this).construct(rtsPlayerLayerInterface)))
         this.initVisibility(rtsPlayerLayerInterface)
         BuildingEventHandler.getInstance().addListenerInterface(this.getWaypointBehavior().getWaypoint())
 
 method setDestroyed*(this: AdvancedRTSGameLayer, destroyed: bool) =
-        jSuperStatement(procCall RTSLayer(this).setDestroyed(destroyed))
+        jSuperStatement(procCall(RTSLayer(this).setDestroyed(destroyed)))
         if this.isDestroyed():
             BuildingEventHandler.getInstance().removeListener(this.getWaypointBehavior().getWaypoint())
             BuildingEventHandler.getInstance().removeListener(this)
@@ -304,7 +304,7 @@ method getSurroundingGeographicMapCellPositionList*(this: AdvancedRTSGameLayer):
         return this.geographicMapCellPositionAreaBase.getSurroundingGeographicMapCellPositionList()
 
 method setSelected*(this: AdvancedRTSGameLayer, selected: bool) =
-        jSuperStatement(procCall RTSLayer(this).setSelected(selected))
+        jSuperStatement(procCall(RTSLayer(this).setSelected(selected)))
         if this.debug:
             if selected:
                 this.waypointLogHelperP = WaypointSelectedLogHelper.getInstance()

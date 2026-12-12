@@ -62,7 +62,7 @@ proc initCollisionTypeFactory*(this: CollisionTypeFactory) =
     this.initFieldsCollisionTypeFactory()
 
 proc newCollisionTypeFactory*(): CollisionTypeFactory =
-    result = CollisionTypeFactory()
+    result = jnewNamed(CollisionTypeFactory(), "org.allbinary.game.collision.CollisionTypeFactory")
     initCollisionTypeFactory(result)
 
 proc getInstance*(t: typedesc[CollisionTypeFactory]): CollisionTypeFactory {.discardable.} =

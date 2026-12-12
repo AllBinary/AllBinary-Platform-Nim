@@ -57,7 +57,7 @@ proc initJavaHelpSetNotifier*(this: JavaHelpSetNotifier) =
         discard
 
 proc newJavaHelpSetNotifier*(): JavaHelpSetNotifier =
-    result = JavaHelpSetNotifier()
+    result = jnewNamed(JavaHelpSetNotifier(), "org.allbinary.logic.java.help.JavaHelpSetNotifier")
     initJavaHelpSetNotifier(result)
 
 proc get*(t: typedesc[JavaHelpSetNotifier]): BasicArrayList {.discardable.} =

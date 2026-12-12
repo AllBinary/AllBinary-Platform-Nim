@@ -46,7 +46,7 @@ proc initHtmlTags*(this: HtmlTags) =
         this.htmlTagVector = newBasicArrayListD()
 
 proc newHtmlTags*(): HtmlTags =
-    result = HtmlTags()
+    result = jnewNamed(HtmlTags(), "org.allbinary.logic.visual.dhtml.html.HtmlTags")
     initHtmlTags(result)
 
 method get*(this: HtmlTags, index: int32): HtmlTag {.base, discardable.} =

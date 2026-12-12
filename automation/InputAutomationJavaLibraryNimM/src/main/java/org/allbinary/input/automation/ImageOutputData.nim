@@ -52,7 +52,7 @@ proc initImageOutputData*(this: ImageOutputData) =
         discard
 
 proc newImageOutputData*(): ImageOutputData =
-    result = ImageOutputData()
+    result = jnewNamed(ImageOutputData(), "org.allbinary.input.automation.ImageOutputData")
     initImageOutputData(result)
 
 when defined(jStaticCheck):

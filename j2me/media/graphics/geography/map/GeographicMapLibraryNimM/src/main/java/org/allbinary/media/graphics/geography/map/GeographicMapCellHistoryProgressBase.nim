@@ -52,7 +52,7 @@ proc initGeographicMapCellHistoryProgressBase*(this: GeographicMapCellHistoryPro
         discard
 
 proc newGeographicMapCellHistoryProgressBase*(): GeographicMapCellHistoryProgressBase =
-    result = GeographicMapCellHistoryProgressBase()
+    result = jnewNamed(GeographicMapCellHistoryProgressBase(), "org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase")
     initGeographicMapCellHistoryProgressBase(result)
 
 method init*(this: GeographicMapCellHistoryProgressBase) {.base.} =

@@ -49,6 +49,6 @@ proc initInputAutomationModulesData*(this: InputAutomationModulesData) =
         discard
 
 proc newInputAutomationModulesData*(): InputAutomationModulesData =
-    result = InputAutomationModulesData()
+    result = jnewNamed(InputAutomationModulesData(), "org.allbinary.input.automation.module.InputAutomationModulesData")
     initInputAutomationModulesData(result)
 

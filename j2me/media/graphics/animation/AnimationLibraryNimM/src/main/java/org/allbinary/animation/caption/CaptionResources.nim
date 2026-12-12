@@ -44,6 +44,6 @@ proc initCaptionResources*(this: CaptionResources) =
     discard
 
 proc newCaptionResources*(): CaptionResources =
-    result = CaptionResources()
+    result = jnewNamed(CaptionResources(), "org.allbinary.animation.caption.CaptionResources")
     initCaptionResources(result)
 

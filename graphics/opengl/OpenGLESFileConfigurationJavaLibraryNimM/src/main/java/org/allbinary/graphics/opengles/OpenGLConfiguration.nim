@@ -144,7 +144,7 @@ proc initOpenGLConfiguration*(this: OpenGLConfiguration) =
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newOpenGLConfiguration*(): OpenGLConfiguration =
-    result = OpenGLConfiguration()
+    result = jnewNamed(OpenGLConfiguration(), "org.allbinary.graphics.opengles.OpenGLConfiguration")
     initOpenGLConfiguration(result)
 
 method read*(this: OpenGLConfiguration) {.base.} =

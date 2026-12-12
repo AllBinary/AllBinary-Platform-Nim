@@ -74,7 +74,7 @@ proc initDownloadableItemView*(this: DownloadableItemView, downloadableItem: Dow
         this.downloadableItem = downloadableItem
 
 proc newDownloadableItemView*(downloadableItem: DownloadableItem): DownloadableItemView =
-    result = DownloadableItemView()
+    result = jnewNamed(DownloadableItemView(), "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemView")
     initDownloadableItemView(result, downloadableItem)
 
 method toXmlNode*(this: DownloadableItemView, document: Document): Node {.discardable.} =
@@ -111,8 +111,8 @@ method toXmlNode*(this: DownloadableItemView, document: Document): Node {.discar
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var name: string = jstr(nameArray[index])
-                var value: string = jstr(hashMap.get(name))
+                var name: string = jCastString(nameArray[index])
+                var value: string = jCastString(hashMap.get(name))
                 value = stringUtil.getNonNull(value)
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         return node

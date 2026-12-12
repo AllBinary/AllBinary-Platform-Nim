@@ -93,7 +93,7 @@ proc initRaceTrackData*(this: RaceTrackData, id: int32, cellWidth: int32, cellHe
         this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
 
 proc newRaceTrackData*(id: int32, cellWidth: int32, cellHeight: int32, miniCellWidth: int32, miniCellHeight: int32, cellTypeIdToGeographicMapCellTypeArray: JArray[int32], mapArray: JArray[JArray[int32]]): RaceTrackData =
-    result = RaceTrackData()
+    result = jnewNamed(RaceTrackData(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData")
     initRaceTrackData(result, id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
 
 method setMapArray*(this: RaceTrackData, mapArray: JArray[JArray[int32]]) {.base.} =

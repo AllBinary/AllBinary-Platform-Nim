@@ -40,7 +40,7 @@ proc initBasicAdvertisementWebsite*(this: BasicAdvertisementWebsite, websiteId: 
         this.websiteId = websiteId
 
 proc newBasicAdvertisementWebsite*(websiteId: string): BasicAdvertisementWebsite =
-    result = BasicAdvertisementWebsite()
+    result = jnewNamed(BasicAdvertisementWebsite(), "org.allbinary.business.advertisement.search.website.BasicAdvertisementWebsite")
     initBasicAdvertisementWebsite(result, websiteId)
 
 method toString*(this: BasicAdvertisementWebsite): string {.discardable.} =

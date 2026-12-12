@@ -88,7 +88,7 @@ proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfigur
         discard
 
 proc newInputAutomationModuleConfiguration*(): InputAutomationModuleConfiguration =
-    result = InputAutomationModuleConfiguration()
+    result = jnewNamed(InputAutomationModuleConfiguration(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
     initInputAutomationModuleConfiguration(result)
 
 proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, node: Node) =
@@ -96,7 +96,7 @@ proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfigur
         this.init(abeClientInformation, node)
 
 proc newInputAutomationModuleConfiguration*(abeClientInformation: AbeClientInformationInterface, node: Node): InputAutomationModuleConfiguration =
-    result = InputAutomationModuleConfiguration()
+    result = jnewNamed(InputAutomationModuleConfiguration(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
     initInputAutomationModuleConfiguration(result, abeClientInformation, node)
 
 proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, name: string, className: string) =
@@ -106,7 +106,7 @@ proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfigur
         this.init(abeClientInformation)
 
 proc newInputAutomationModuleConfiguration*(abeClientInformation: AbeClientInformationInterface, name: string, className: string): InputAutomationModuleConfiguration =
-    result = InputAutomationModuleConfiguration()
+    result = jnewNamed(InputAutomationModuleConfiguration(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
     initInputAutomationModuleConfiguration(result, abeClientInformation, name, className)
 
 proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfiguration, inputAutomationModuleInterface: InputAutomationModuleFactoryInterface) =
@@ -115,7 +115,7 @@ proc initInputAutomationModuleConfiguration*(this: InputAutomationModuleConfigur
         this.setClassName(jClassName(this.inputAutomationModuleInterface))
 
 proc newInputAutomationModuleConfiguration*(inputAutomationModuleInterface: InputAutomationModuleFactoryInterface): InputAutomationModuleConfiguration =
-    result = InputAutomationModuleConfiguration()
+    result = jnewNamed(InputAutomationModuleConfiguration(), "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
     initInputAutomationModuleConfiguration(result, inputAutomationModuleInterface)
 
 method init*(this: InputAutomationModuleConfiguration, abeClientInformation: AbeClientInformationInterface, node: Node) {.base.} =

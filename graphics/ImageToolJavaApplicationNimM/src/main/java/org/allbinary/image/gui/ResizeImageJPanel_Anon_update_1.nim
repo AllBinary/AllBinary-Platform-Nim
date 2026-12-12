@@ -52,7 +52,7 @@ proc initResizeImageJPanel_Anon_update_1*(this: ResizeImageJPanel_Anon_update_1,
         this.jouter = jouter
 
 proc newResizeImageJPanel_Anon_update_1*(jouter: ResizeImageJPanel): ResizeImageJPanel_Anon_update_1 =
-    result = ResizeImageJPanel_Anon_update_1()
+    result = jnewNamed(ResizeImageJPanel_Anon_update_1(), "org.allbinary.image.gui.ResizeImageJPanel_Anon_update_1")
     initResizeImageJPanel_Anon_update_1(result, jouter)
 
 method run*(this: ResizeImageJPanel_Anon_update_1) =

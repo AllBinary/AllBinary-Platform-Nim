@@ -148,11 +148,11 @@ proc initBuildingRTSFormInput*(this: BuildingRTSFormInput, groupInterface: JArra
         this.mapEdgeGameNotificationEvent = newGameNotificationEvent(this, RTSGameStrings.getInstance().MAP_EDGE, smallIntegerSingletonFactory.getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
 
 proc newBuildingRTSFormInput*(groupInterface: JArray[Group], isUnitProducer: bool): BuildingRTSFormInput =
-    result = BuildingRTSFormInput()
+    result = jnewNamed(BuildingRTSFormInput(), "org.allbinary.game.input.form.BuildingRTSFormInput")
     initBuildingRTSFormInput(result, groupInterface, isUnitProducer)
 
 method setAllBinaryGameLayerManager*(this: BuildingRTSFormInput, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(RTSFormInput(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         this.buildOnPathGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
@@ -166,7 +166,7 @@ method setAllBinaryGameLayerManager*(this: BuildingRTSFormInput, allBinaryGameLa
         this.mapEdgeGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
 
 method processGameSpecific*(this: BuildingRTSFormInput, associatedRtsLayer: CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface, layerManager: AllBinaryLayerManager, item: ABCustomItem, itemIndex: int32) =
-        jSuperStatement(procCall RTSFormInput(this).process(layerManager))
+        jSuperStatement(procCall(RTSFormInput(this).process(layerManager)))
         this.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
 
 method isPositionBlocked*(this: BuildingRTSFormInput): bool {.base, discardable.} =

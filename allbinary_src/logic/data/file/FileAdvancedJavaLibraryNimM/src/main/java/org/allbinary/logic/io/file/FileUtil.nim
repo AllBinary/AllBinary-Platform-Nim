@@ -144,7 +144,7 @@ proc initFileUtil*(this: FileUtil) =
         discard
 
 proc newFileUtil*(): FileUtil =
-    result = FileUtil()
+    result = jnewNamed(FileUtil(), "org.allbinary.logic.io.file.FileUtil")
     initFileUtil(result)
 
 method write*(this: FileUtil, inputStream: InputStream, file: AbFile) {.base.} =

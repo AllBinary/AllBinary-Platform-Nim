@@ -112,11 +112,11 @@ proc initAbeClassLoader*(this: AbeClassLoader, parent: ClassLoader, key: string)
         AbeClassLoader.PATH = jstr(URLGLOBALS.getWebappPath()) & jstr("WEB-INF/classes/")
 
 proc newAbeClassLoader*(parent: ClassLoader, key: string): AbeClassLoader =
-    result = AbeClassLoader()
+    result = jnewNamed(AbeClassLoader(), "org.allbinary.logic.system.loader.AbeClassLoader")
     initAbeClassLoader(result, parent, key)
 
 method findLoadedClass1*(this: AbeClassLoader, name: string): string {.discardable.} =
-        return jstr(AbeClassLoader.classes.get(name))
+        return jCastString(AbeClassLoader.classes.get(name))
 
 method loadClass*(this: AbeClassLoader, name: string): string {.discardable.} =
         return this.loadClass(name, false)
@@ -129,7 +129,7 @@ method loadClass*(this: AbeClassLoader, name: string, resolve: bool): string {.d
             if (jIsNil(myClass)):
                 try:
                     loadedWith = "super.loadClass"
-                    var normalClass: string = procCall ClassLoader(this).loadClass(name, resolve)
+                    var normalClass: string = procCall(ClassLoader(this).loadClass(name, resolve))
                     if (not jIsNil(normalClass)):
                         return normalClass
                 except CatchableError as jcaught:
@@ -196,7 +196,7 @@ method oldLoadClass*(this: AbeClassLoader, name: string, resolve: bool): string 
             if (jIsNil(myClass)):
                 try:
                     loadedWith = "super.loadClass"
-                    var normalClass: string = procCall ClassLoader(this).loadClass(name, resolve)
+                    var normalClass: string = procCall(ClassLoader(this).loadClass(name, resolve))
                     if (not jIsNil(normalClass)):
                         return normalClass
                 except CatchableError as jcaught:

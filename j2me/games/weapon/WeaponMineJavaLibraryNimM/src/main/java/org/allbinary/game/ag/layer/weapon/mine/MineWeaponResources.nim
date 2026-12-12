@@ -74,10 +74,10 @@ proc initMineWeaponResources*(this: MineWeaponResources) =
         let SIZE_FIVE: string = SMALL
         let SIZE_SIX: string = SMALL
         let SIZE: JArray[string] = newJArrayFrom[string]([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX])
-        jSuperStatement(procCall BasicGameResources(this).init(ROOT, SIZE))
+        jSuperStatement(procCall(BasicGameResources(this).init(ROOT, SIZE)))
 
 proc newMineWeaponResources*(): MineWeaponResources =
-    result = MineWeaponResources()
+    result = jnewNamed(MineWeaponResources(), "org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources")
     initMineWeaponResources(result)
 
 when defined(jStaticCheck):

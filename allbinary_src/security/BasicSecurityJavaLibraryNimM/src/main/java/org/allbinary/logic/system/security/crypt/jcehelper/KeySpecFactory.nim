@@ -73,7 +73,7 @@ proc initKeySpecFactory*(this: KeySpecFactory) =
         discard
 
 proc newKeySpecFactory*(): KeySpecFactory =
-    result = KeySpecFactory()
+    result = jnewNamed(KeySpecFactory(), "org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory")
     initKeySpecFactory(result)
 
 method getInstance*(this: KeySpecFactory, algorithm: string, keyData: JArray[int8]): KeySpec {.base, discardable.} =

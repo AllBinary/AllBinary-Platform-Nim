@@ -96,7 +96,7 @@ proc initWeblisketFinder*(this: WeblisketFinder) =
         discard
 
 proc newWeblisketFinder*(): WeblisketFinder =
-    result = WeblisketFinder()
+    result = jnewNamed(WeblisketFinder(), "org.allbinary.business.init.WeblisketFinder")
     initWeblisketFinder(result)
 
 method findAll*(this: WeblisketFinder, path: string): BasicArrayList {.base, discardable.} =

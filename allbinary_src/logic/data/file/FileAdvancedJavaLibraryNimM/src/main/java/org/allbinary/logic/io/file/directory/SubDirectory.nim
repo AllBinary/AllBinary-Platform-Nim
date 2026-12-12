@@ -73,7 +73,7 @@ proc initSubDirectory*(this: SubDirectory) =
         discard
 
 proc newSubDirectory*(): SubDirectory =
-    result = SubDirectory()
+    result = jnewNamed(SubDirectory(), "org.allbinary.logic.io.file.directory.SubDirectory")
     initSubDirectory(result)
 
 method search*(this: SubDirectory, fileFilter: FileFilter, file: AbFile): BasicArrayList {.base, discardable.} =

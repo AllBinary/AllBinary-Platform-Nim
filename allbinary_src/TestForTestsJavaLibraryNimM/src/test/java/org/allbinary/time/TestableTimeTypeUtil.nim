@@ -27,7 +27,7 @@ proc initTestableTimeTypeUtil*(this: TestableTimeTypeUtil, hour: int32) =
         this.hour = hour
 
 proc newTestableTimeTypeUtil*(hour: int32): TestableTimeTypeUtil =
-    result = TestableTimeTypeUtil()
+    result = jnewNamed(TestableTimeTypeUtil(), "org.allbinary.time.TestableTimeTypeUtil")
     initTestableTimeTypeUtil(result, hour)
 
 method getHourOfDay*(this: TestableTimeTypeUtil): int32 {.discardable.} =

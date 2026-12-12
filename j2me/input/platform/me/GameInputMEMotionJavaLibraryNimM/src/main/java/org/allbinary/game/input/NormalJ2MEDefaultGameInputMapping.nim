@@ -63,7 +63,7 @@ proc initNormalJ2MEDefaultGameInputMapping*(this: NormalJ2MEDefaultGameInputMapp
         inputToGameKeyMapping.add(gameKeyFactory.KEY_NUM1, gameKeyFactory.FIRE)
 
 proc newNormalJ2MEDefaultGameInputMapping*(): NormalJ2MEDefaultGameInputMapping =
-    result = NormalJ2MEDefaultGameInputMapping()
+    result = jnewNamed(NormalJ2MEDefaultGameInputMapping(), "org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping")
     initNormalJ2MEDefaultGameInputMapping(result)
 
 when declared(newNormalJ2MEDefaultGameInputMappingHook0):

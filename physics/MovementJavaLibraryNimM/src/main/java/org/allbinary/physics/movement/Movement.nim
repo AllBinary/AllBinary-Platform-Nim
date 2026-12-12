@@ -40,7 +40,7 @@ proc initMovement*(this: Movement) =
         discard
 
 proc newMovement*(): Movement =
-    result = Movement()
+    result = jnewNamed(Movement(), "org.allbinary.physics.movement.Movement")
     initMovement(result)
 
 method init*(this: Movement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32) =

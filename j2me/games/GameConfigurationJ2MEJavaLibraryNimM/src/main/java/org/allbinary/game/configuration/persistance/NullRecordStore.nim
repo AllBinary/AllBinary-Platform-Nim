@@ -49,7 +49,7 @@ proc initNullRecordStore*(this: NullRecordStore) =
     initRecordStore(this)
 
 proc newNullRecordStore*(): NullRecordStore =
-    result = NullRecordStore()
+    result = jnewNamed(NullRecordStore(), "org.allbinary.game.configuration.persistance.NullRecordStore")
     initNullRecordStore(result)
 
 when defined(jStaticCheck):

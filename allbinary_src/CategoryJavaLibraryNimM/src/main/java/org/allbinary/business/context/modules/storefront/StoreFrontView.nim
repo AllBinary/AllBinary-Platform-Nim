@@ -67,7 +67,7 @@ proc initStoreFrontView*(this: StoreFrontView, storeFrontInterface: StoreFrontIn
         this.storeFrontInterface = storeFrontInterface
 
 proc newStoreFrontView*(storeFrontInterface: StoreFrontInterface): StoreFrontView =
-    result = StoreFrontView()
+    result = jnewNamed(StoreFrontView(), "org.allbinary.business.context.modules.storefront.StoreFrontView")
     initStoreFrontView(result, storeFrontInterface)
 
 method toXmlNode*(this: StoreFrontView, document: Document): Node {.discardable.} =

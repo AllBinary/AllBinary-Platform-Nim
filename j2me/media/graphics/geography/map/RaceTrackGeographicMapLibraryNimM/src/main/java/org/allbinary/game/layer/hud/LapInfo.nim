@@ -65,7 +65,7 @@ proc initLapInfo*(this: LapInfo, totalLaps: int32) =
         this.numberOfLaps = 1
 
 proc newLapInfo*(totalLaps: int32): LapInfo =
-    result = LapInfo()
+    result = jnewNamed(LapInfo(), "org.allbinary.game.layer.hud.LapInfo")
     initLapInfo(result, totalLaps)
 
 method add*(this: LapInfo) {.base.} =

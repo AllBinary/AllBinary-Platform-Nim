@@ -47,7 +47,7 @@ proc initRequestWorkFlowFactory*(this: RequestWorkFlowFactory) =
         discard
 
 proc newRequestWorkFlowFactory*(): RequestWorkFlowFactory =
-    result = RequestWorkFlowFactory()
+    result = jnewNamed(RequestWorkFlowFactory(), "org.allbinary.logic.control.workflow.RequestWorkFlowFactory")
     initRequestWorkFlowFactory(result)
 
 proc getInstance*(t: typedesc[RequestWorkFlowFactory], request: ServletRequest, response: ServletResponse, servletConfig: ServletConfig, servletContext: ServletContext): WorkFlowInterface {.discardable.} =
@@ -59,7 +59,7 @@ proc getInstance*(t: typedesc[RequestWorkFlowFactory], request: ServletRequest, 
         return WorkFlowEntityFactory.getInstance().create2().get(requestName, storeName)
 
 proc getInstance*(t: typedesc[RequestWorkFlowFactory], hashMap: HashMap, pageContext: PageContext): WorkFlowInterface {.discardable.} =
-        var workFlowName: string = jstr(pageContext.getRequest().getParameter(WorkFlowData.getInstance().NAME))
+        var workFlowName: string = jCastString(pageContext.getRequest().getParameter(WorkFlowData.getInstance().NAME))
         var weblisketSession: WeblisketSession = newWeblisketSession(hashMap, pageContext)
         var storeName: string = weblisketSession.getStoreName()
         return WorkFlowEntityFactory.getInstance().create2().get(workFlowName, storeName)

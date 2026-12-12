@@ -70,11 +70,11 @@ proc initAndroidGameStatistics*(this: AndroidGameStatistics) =
                 this.ANDROID_STRING_ARRAY[index] = stringUtil.EMPTY_STRING
 
 proc newAndroidGameStatistics*(): AndroidGameStatistics =
-    result = AndroidGameStatistics()
+    result = jnewNamed(AndroidGameStatistics(), "org.allbinary.canvas.AndroidGameStatistics")
     initAndroidGameStatistics(result)
 
 method initView*(this: AndroidGameStatistics, view: View) {.base.} =
-        jSuperStatement(procCall BaseGameStatistics(this).init())
+        jSuperStatement(procCall(BaseGameStatistics(this).init()))
         this.view = newViewWrapper(view)
         this.totalOnDraws = 0'i64
 
@@ -85,7 +85,7 @@ method nextOnDraw*(this: AndroidGameStatistics) {.base.} =
         this.totalOnDraws = this.totalOnDraws +% 1
 
 method toStringArray*(this: AndroidGameStatistics): JArray[string] {.discardable.} =
-        let stringArray: JArray[string] = procCall BaseGameStatistics(this).toStringArray()
+        let stringArray: JArray[string] = procCall(BaseGameStatistics(this).toStringArray())
         block:
             var index: int32 = 0
             while index < stringArray.length:
@@ -104,7 +104,7 @@ method toString*(this: AndroidGameStatistics): string {.discardable.} =
         totalTime = (totalTime div 1000'i64)
         if totalTime > 0'i64:
             let stringBuffer: StringMaker = newStringMaker()
-            stringBuffer.append(procCall BaseGameStatistics(this).toStringAt(totalTime))
+            stringBuffer.append(procCall(BaseGameStatistics(this).toStringAt(totalTime)))
             if this.totalOnDraws > 0'i64:
                 stringBuffer.append(this.TOTAL_ONDRAWS)
                 stringBuffer.append(jstr(this.totalOnDraws))

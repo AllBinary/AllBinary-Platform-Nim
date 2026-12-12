@@ -49,7 +49,7 @@ proc initNoOperatingSystem*(this: NoOperatingSystem) =
         discard
 
 proc newNoOperatingSystem*(): NoOperatingSystem =
-    result = NoOperatingSystem()
+    result = jnewNamed(NoOperatingSystem(), "org.allbinary.logic.system.os.NoOperatingSystem")
     initNoOperatingSystem(result)
 
 when defined(jStaticCheck):

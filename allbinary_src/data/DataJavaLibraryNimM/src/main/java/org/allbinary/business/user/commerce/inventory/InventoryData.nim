@@ -44,6 +44,6 @@ proc initInventoryData*(this: InventoryData) =
     discard
 
 proc newInventoryData*(): InventoryData =
-    result = InventoryData()
+    result = jnewNamed(InventoryData(), "org.allbinary.business.user.commerce.inventory.InventoryData")
     initInventoryData(result)
 

@@ -60,7 +60,7 @@ proc initInventoryHelper*(this: InventoryHelper, hashMap: HashMap, pageContext: 
         this.portion = newPortion(hashMap)
 
 proc newInventoryHelper*(hashMap: HashMap, pageContext: PageContext): InventoryHelper =
-    result = InventoryHelper()
+    result = jnewNamed(InventoryHelper(), "admin.taghelpers.InventoryHelper")
     initInventoryHelper(result, hashMap, pageContext)
 
 method drop*(this: InventoryHelper): string {.discardable.} =

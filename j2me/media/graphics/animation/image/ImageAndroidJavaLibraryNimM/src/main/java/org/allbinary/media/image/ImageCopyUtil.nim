@@ -73,7 +73,7 @@ proc initImageCopyUtil*(this: ImageCopyUtil) =
         discard
 
 proc newImageCopyUtil*(): ImageCopyUtil =
-    result = ImageCopyUtil()
+    result = jnewNamed(ImageCopyUtil(), "org.allbinary.media.image.ImageCopyUtil")
     initImageCopyUtil(result)
 
 method createImageForRotation*(this: ImageCopyUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

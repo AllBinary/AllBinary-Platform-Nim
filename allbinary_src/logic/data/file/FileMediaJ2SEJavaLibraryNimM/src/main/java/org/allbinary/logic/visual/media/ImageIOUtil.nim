@@ -25,7 +25,7 @@ proc initImageIOUtil*(this: ImageIOUtil) =
     discard
 
 proc newImageIOUtil*(): ImageIOUtil =
-    result = ImageIOUtil()
+    result = jnewNamed(ImageIOUtil(), "org.allbinary.logic.visual.media.ImageIOUtil")
     initImageIOUtil(result)
 
 proc read*(t: typedesc[ImageIOUtil], file: AbFile): BufferedImage {.discardable.} =

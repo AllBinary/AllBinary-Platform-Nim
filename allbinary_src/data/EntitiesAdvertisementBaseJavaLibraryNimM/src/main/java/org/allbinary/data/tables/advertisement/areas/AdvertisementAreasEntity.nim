@@ -84,12 +84,12 @@ proc initAdvertisementAreasEntity*(this: AdvertisementAreasEntity) =
         this.setTableName(this.tableNameOfAdvertisementAreasEntity)
 
 proc newAdvertisementAreasEntity*(): AdvertisementAreasEntity =
-    result = AdvertisementAreasEntity()
+    result = jnewNamed(AdvertisementAreasEntity(), "org.allbinary.data.tables.advertisement.areas.AdvertisementAreasEntity")
     initAdvertisementAreasEntity(result)
 
 method delete*(this: AdvertisementAreasEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(EntryData.getInstance().ID, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(EntryData.getInstance().ID, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfAdvertisementAreasEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -100,7 +100,7 @@ method delete*(this: AdvertisementAreasEntity, value: string) {.base.} =
 method get*(this: AdvertisementAreasEntity, storeName: string): BasicArrayList {.base, discardable.} =
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
-        var hashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var hashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         var vector: BasicArrayList = newBasicArrayListD()
         let size: int32 = hashMapVector.size()
         block:
@@ -116,7 +116,7 @@ method get*(this: AdvertisementAreasEntity, storeName: string, advertisementArea
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
         keysAndValues.put(AdvertisementAreaData.getInstance().NAME, advertisementAreaName)
-        var hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        var hashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
         if (not jIsNil(hashMap)):
             return AdvertisementAreaInterface(JObject(newAdvertisementArea(hashMap)))
         else:
@@ -132,17 +132,17 @@ method createTableStatement*(this: AdvertisementAreasEntity): string {.base, dis
         return stringBuffer.toString()
 
 method createTable*(this: AdvertisementAreasEntity): string {.base, discardable.} =
-        var returnStr: string = procCall AbSqlBean(this).createTable(this.createTableStatement())
+        var returnStr: string = procCall(AbSqlBean(this).createTable(this.createTableStatement()))
         return returnStr
 
 method update*(this: AdvertisementAreasEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(AdvertisementAreaData.getInstance().NAME, jstr(updatedValues.get(AdvertisementAreaData.getInstance().NAME)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(AdvertisementAreaData.getInstance().NAME, jCastString(updatedValues.get(AdvertisementAreaData.getInstance().NAME)), updatedValues)))
 
 method dropTable*(this: AdvertisementAreasEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method insert*(this: AdvertisementAreasEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 when declared(newAdvertisementAreasEntityHook0):
     newAdvertisementAreasEntityHook0 = proc (): AbSqlBean = newAdvertisementAreasEntity()

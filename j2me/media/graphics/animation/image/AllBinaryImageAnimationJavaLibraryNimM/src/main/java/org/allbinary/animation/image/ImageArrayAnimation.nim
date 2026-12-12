@@ -72,7 +72,7 @@ proc initImageArrayAnimation*(this: ImageArrayAnimation, imageArray: JArray[JQ_j
         this.setImageArray(imageArray)
 
 proc newImageArrayAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], animationBehavior: AnimationBehavior): ImageArrayAnimation =
-    result = ImageArrayAnimation()
+    result = jnewNamed(ImageArrayAnimation(), "org.allbinary.animation.image.ImageArrayAnimation")
     initImageArrayAnimation(result, imageArray, animationBehavior)
 
 method getAnimationSize*(this: ImageArrayAnimation): int32 {.discardable.} =

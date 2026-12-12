@@ -67,7 +67,7 @@ proc initEditMetaValidationView*(this: EditMetaValidationView, transformInfoInte
         this.initFieldsEditMetaValidationView()
 
 proc newEditMetaValidationView*(transformInfoInterface: TransformInfoInterface): EditMetaValidationView =
-    result = EditMetaValidationView()
+    result = jnewNamed(EditMetaValidationView(), "views.business.context.modules.storefront.customizer.includes.meta.EditMetaValidationView")
     initEditMetaValidationView(result, transformInfoInterface)
 
 method isValid*(this: EditMetaValidationView): bool {.base, discardable.} =
@@ -97,7 +97,7 @@ method toValidationInfoNode*(this: EditMetaValidationView, document: Document): 
         return nil
 
 method getTransformInfoInterface*(this: EditMetaValidationView): TransformInfoInterface {.discardable.} =
-        return procCall MetaView(this).getTransformInfoInterface()
+        return procCall(MetaView(this).getTransformInfoInterface())
 
 when declared(newEditMetaValidationViewHook1):
     newEditMetaValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): MetaView = newEditMetaValidationView(transformInfoInterface)

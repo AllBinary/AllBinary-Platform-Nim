@@ -58,7 +58,7 @@ proc initMediaPlayerUtil*(this: MediaPlayerUtil) =
     this.initFieldsMediaPlayerUtil()
 
 proc newMediaPlayerUtil*(): MediaPlayerUtil =
-    result = MediaPlayerUtil()
+    result = jnewNamed(MediaPlayerUtil(), "org.allbinary.media.audio.MediaPlayerUtil")
     initMediaPlayerUtil(result)
 
 proc getInstance*(t: typedesc[MediaPlayerUtil]): MediaPlayerUtil {.discardable.} =

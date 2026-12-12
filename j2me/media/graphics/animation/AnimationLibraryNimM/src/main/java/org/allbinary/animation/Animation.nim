@@ -81,7 +81,7 @@ proc initAnimation*(this: Animation) =
         discard
 
 proc newAnimation*(): Animation =
-    result = Animation()
+    result = jnewNamed(Animation(), "org.allbinary.animation.Animation")
     initAnimation(result)
 
 method setAlpha*(this: Animation, alpha: int32) {.base.} =

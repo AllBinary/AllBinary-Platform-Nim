@@ -95,7 +95,7 @@ proc initImageComparisonWorker*(this: ImageComparisonWorker, imageComparatorCons
         this.imageComparator = newImageComparator(imageComparatorConstraintsInterface)
 
 proc newImageComparisonWorker*(imageComparatorConstraintsInterface: ImageComparatorConstraintsInterface): ImageComparisonWorker =
-    result = ImageComparisonWorker()
+    result = jnewNamed(ImageComparisonWorker(), "org.allbinary.media.image.comparison.ImageComparisonWorker")
     initImageComparisonWorker(result, imageComparatorConstraintsInterface)
 
 method isRunning*(this: ImageComparisonWorker): bool {.base, discardable.} =

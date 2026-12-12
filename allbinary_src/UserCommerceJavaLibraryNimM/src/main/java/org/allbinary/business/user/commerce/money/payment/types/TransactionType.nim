@@ -39,7 +39,7 @@ proc initTransactionType*(this: TransactionType, name: string) =
         this.name = name
 
 proc newTransactionType*(name: string): TransactionType =
-    result = TransactionType()
+    result = jnewNamed(TransactionType(), "org.allbinary.business.user.commerce.money.payment.types.TransactionType")
     initTransactionType(result, name)
 
 method isEqual*(this: TransactionType, transactionType: TransactionType): bool {.base, discardable.} =

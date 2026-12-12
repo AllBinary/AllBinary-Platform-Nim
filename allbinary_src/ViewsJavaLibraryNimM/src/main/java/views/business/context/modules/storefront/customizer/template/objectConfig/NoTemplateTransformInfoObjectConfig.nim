@@ -72,7 +72,7 @@ proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjec
         this.initFieldsNoTemplateTransformInfoObjectConfig()
 
 proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): NoTemplateTransformInfoObjectConfig =
-    result = NoTemplateTransformInfoObjectConfig()
+    result = jnewNamed(NoTemplateTransformInfoObjectConfig(), "views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig")
     initNoTemplateTransformInfoObjectConfig(result, transformInfoInterface)
 
 proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document) =
@@ -81,7 +81,7 @@ proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjec
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): NoTemplateTransformInfoObjectConfig =
-    result = NoTemplateTransformInfoObjectConfig()
+    result = jnewNamed(NoTemplateTransformInfoObjectConfig(), "views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig")
     initNoTemplateTransformInfoObjectConfig(result, transformInfoInterface, document)
 
 proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
@@ -90,7 +90,7 @@ proc initNoTemplateTransformInfoObjectConfig*(this: NoTemplateTransformInfoObjec
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newNoTemplateTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): NoTemplateTransformInfoObjectConfig =
-    result = NoTemplateTransformInfoObjectConfig()
+    result = jnewNamed(NoTemplateTransformInfoObjectConfig(), "views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig")
     initNoTemplateTransformInfoObjectConfig(result, transformInfoInterface, name, `type`)
 
 method generate*(this: NoTemplateTransformInfoObjectConfig, objectConfigDocument: Document): Document {.base, discardable.} =

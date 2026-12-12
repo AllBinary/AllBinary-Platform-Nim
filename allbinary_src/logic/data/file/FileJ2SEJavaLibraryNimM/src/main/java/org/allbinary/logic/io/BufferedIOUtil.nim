@@ -44,7 +44,7 @@ proc initBufferedIOUtil*(this: BufferedIOUtil) =
     discard
 
 proc newBufferedIOUtil*(): BufferedIOUtil =
-    result = BufferedIOUtil()
+    result = jnewNamed(BufferedIOUtil(), "org.allbinary.logic.io.BufferedIOUtil")
     initBufferedIOUtil(result)
 
 proc copy*(t: typedesc[BufferedIOUtil], backupFile: AbFile, backupFileBak: AbFile) =

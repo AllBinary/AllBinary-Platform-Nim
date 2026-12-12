@@ -52,7 +52,7 @@ proc initAdjustCustomTextAnimation*(this: AdjustCustomTextAnimation, text: strin
         this.dy = dy
 
 proc newAdjustCustomTextAnimation*(text: string, fontSize: int32, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AdjustCustomTextAnimation =
-    result = AdjustCustomTextAnimation()
+    result = jnewNamed(AdjustCustomTextAnimation(), "org.allbinary.animation.text.AdjustCustomTextAnimation")
     initAdjustCustomTextAnimation(result, text, fontSize, dx, dy, animationBehavior)
 
 method getDx*(this: AdjustCustomTextAnimation): int32 {.discardable.} =
@@ -68,7 +68,7 @@ method setDy*(this: AdjustCustomTextAnimation, dy: int32) =
         this.dy = dy
 
 method paintXY*(this: AdjustCustomTextAnimation, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall CustomTextAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+        jSuperStatement(procCall(CustomTextAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy)))
 
 when declared(newAdjustCustomTextAnimationHook5):
     newAdjustCustomTextAnimationHook5 = proc (text: string, fontSize: int32, dx: int32, dy: int32, animationBehavior: AnimationBehavior): CustomTextAnimation = newAdjustCustomTextAnimation(text, fontSize, dx, dy, animationBehavior)

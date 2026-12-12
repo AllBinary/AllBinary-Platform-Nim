@@ -457,11 +457,11 @@ proc initUnitLayer*(this: UnitLayer, remoteInfo: RemoteInfo, parentLayer: PathFi
         this.initPathAnimation = newPathAnimation(this, LinePathRelativeAnimation.getInstance())
 
 proc newUnitLayer*(remoteInfo: RemoteInfo, parentLayer: PathFindingLayerInterface, advancedRTSProperties: AdvancedRTSProperties, groupInterface: JArray[Group], rootName: string, name: string, vehicleProperties: VehicleProperties, healthInterface: Health, maxResourceLoad: int32, moveSoundInterface: Sound, waypointLayerInterfaceFactoryInterface: LayerInterfaceFactoryInterface, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface, rectangle: Rectangle, direction: Direction, x: int32, y: int32, z: int32, viewPosition: ViewPositionBase): UnitLayer =
-    result = UnitLayer()
+    result = jnewNamed(UnitLayer(), "org.allbinary.game.layer.unit.UnitLayer")
     initUnitLayer(result, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, vehicleProperties, healthInterface, maxResourceLoad, moveSoundInterface, waypointLayerInterfaceFactoryInterface, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, direction, x, y, z, viewPosition)
 
 method setAllBinaryGameLayerManager*(this: UnitLayer, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         this.initPathAnimation.setAllBinaryGameLayerManager(allBinaryGameLayerManager)
 
 method updateWaypointBehavior*(this: UnitLayer, geographicMapInterface: BasicGeographicMap) =
@@ -473,11 +473,11 @@ method updateWaypointBehavior*(this: UnitLayer, geographicMapInterface: BasicGeo
         let features: Features = Features.getInstance()
         let waypoint: WaypointBase = (if J2MEUtil.isHTML(): newMultipassNoCacheWaypoint(this, AttackSound.getInstance()) else: newNoCacheWaypoint(this, AttackSound.getInstance()))
         this.getWaypointBehavior().setWaypoint(waypoint)
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).updateWaypointBehavior(geographicMapInterface))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).updateWaypointBehavior(geographicMapInterface)))
         this.initRangeHack()
 
 method construct*(this: UnitLayer, rtsPlayerLayerInterface: RTSPlayerLayerInterface) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).construct(rtsPlayerLayerInterface))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).construct(rtsPlayerLayerInterface)))
         TrackingEventHandler.getInstance().addListenerInterface(this)
         WaypointEventHandlerFactory.getInstance(this.getGroupInterface()[0]).addListenerInterface(this.getUnitWaypointBehavior())
         BuildingEventHandler.getInstance().addListenerInterface(this)
@@ -527,14 +527,14 @@ method getSensorGeographicMapCellPositionList*(this: UnitLayer): BasicArrayList 
 
 method select*(this: UnitLayer) =
         this.pathAnimation = this.initPathAnimation
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).select())
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).select()))
 
 method deselect*(this: UnitLayer) =
         this.pathAnimation = NullAnimationFactory.getFactoryInstance().getInstance(0)
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).deselect())
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).deselect()))
 
 method setSelected*(this: UnitLayer, selected: bool) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).setSelected(selected))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).setSelected(selected)))
         if selected:
             if this.debug:
                 this.rtsLogHelper = RTSLayerSelectedLogHelper.getInstance()
@@ -610,7 +610,7 @@ method processBuiltTick*(this: UnitLayer, allBinaryLayerManager: AllBinaryLayerM
                 this.vibration.vibrate(this.duration, 0, 0)
                 this.setReadyForExplosion(true)
         else:
-            jSuperStatement(procCall AdvancedRTSGameLayer(this).processBuiltTick(allBinaryLayerManager))
+            jSuperStatement(procCall(AdvancedRTSGameLayer(this).processBuiltTick(allBinaryLayerManager)))
         this.captionAnimationHelper.tick()
         this.getUnitWaypointBehavior().processTick(allBinaryLayerManager)
 
@@ -661,7 +661,7 @@ method initInputProcessors*(this: UnitLayer) =
         this.inputProcessorArray[Canvas.KEY_POUND] = this.inputProcessorArray[Canvas.KEY_NUM0]
         this.inputProcessorArray[Canvas.DOWN] = newSpecialDownGameInputProcessor(this)
         this.inputProcessorArray[Canvas.UP] = newSpecialUpGameInputProcessor(this)
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).initInputProcessors())
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).initInputProcessors()))
 
 method processInput*(this: UnitLayer, layerManager: AllBinaryLayerManager) =
         let list: BasicArrayList = this.getGameKeyEventList()
@@ -689,10 +689,10 @@ method fireAll*(this: UnitLayer, layerManager: AllBinaryLayerManager) {.base.} =
 
 method downgrade*(this: UnitLayer) =
         if this.getLevel() > 1:
-            jSuperStatement(procCall AdvancedRTSGameLayer(this).downgrade())
+            jSuperStatement(procCall(AdvancedRTSGameLayer(this).downgrade()))
 
 method upgrade*(this: UnitLayer) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).upgrade())
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).upgrade()))
         this.initRangeHack()
 
 method groundFriction*(this: UnitLayer) {.base.} =
@@ -870,7 +870,7 @@ method allStop*(this: UnitLayer) =
 
 method paint*(this: UnitLayer, graphics: Graphics) =
         if this.isVisible():
-            jSuperStatement(procCall AdvancedRTSGameLayer(this).paint(graphics))
+            jSuperStatement(procCall(AdvancedRTSGameLayer(this).paint(graphics)))
             let viewPosition: ViewPositionBase = this.getViewPosition()
             var viewX: int32 = viewPosition.getX()
             var viewY: int32 = viewPosition.getY()
@@ -891,7 +891,7 @@ method getVehicleProperties*(this: UnitLayer): VehicleProperties {.base, discard
         return this.vehicleProperties
 
 method damage*(this: UnitLayer, damage: int32, damageType: int32) =
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).damage(damage, damageType))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).damage(damage, damageType)))
         this.damageFloaters.add(damage)
         if damage > 0:
             this.getHealthInterface().damage(damage)
@@ -901,7 +901,7 @@ method getDamage*(this: UnitLayer, damageType: int32): int32 {.discardable.} =
 
 method setDestroyed*(this: UnitLayer, destroyed: bool) =
         this.logUtil.putF(this.commonStrings.START, this, "setDestroyed")
-        jSuperStatement(procCall AdvancedRTSGameLayer(this).setDestroyed(destroyed))
+        jSuperStatement(procCall(AdvancedRTSGameLayer(this).setDestroyed(destroyed)))
         if this.isDestroyed():
             WaypointEventHandlerFactory.getInstance(this.getGroupInterface()[0]).removeListener(this.getUnitWaypointBehavior())
             TrackingEventHandler.getInstance().removeListener(this)

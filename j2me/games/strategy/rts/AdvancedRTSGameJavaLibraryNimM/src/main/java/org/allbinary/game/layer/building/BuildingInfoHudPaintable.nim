@@ -127,7 +127,7 @@ proc initBuildingInfoHudPaintable*(this: BuildingInfoHudPaintable) =
         this.maxHealthHud = maxHealthHud
 
 proc newBuildingInfoHudPaintable*(): BuildingInfoHudPaintable =
-    result = BuildingInfoHudPaintable()
+    result = jnewNamed(BuildingInfoHudPaintable(), "org.allbinary.game.layer.building.BuildingInfoHudPaintable")
     initBuildingInfoHudPaintable(result)
 
 method updateMeasurement*(this: BuildingInfoHudPaintable, graphics: Graphics) =
@@ -137,14 +137,14 @@ method updateMeasurement*(this: BuildingInfoHudPaintable, graphics: Graphics) =
         this.myFontProcessor = MyFontProcessor.getInstance()
 
 method setBasicColorP*(this: BuildingInfoHudPaintable, basicColor: BasicColor) =
-        jSuperStatement(procCall SelectionHudPaintable(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(SelectionHudPaintable(this).setBasicColorP(basicColor)))
         this.productivityHud.setBasicColorP(basicColor)
         this.efficiencyHud.setBasicColorP(basicColor)
         this.healthHud.setBasicColorP(basicColor)
         this.maxHealthHud.setBasicColorP(basicColor)
 
 method paint*(this: BuildingInfoHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).paint(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).paint(graphics)))
         this.myFontProcessor.process(graphics)
         this.productivityHud.paint(graphics)
         this.efficiencyHud.paint(graphics)

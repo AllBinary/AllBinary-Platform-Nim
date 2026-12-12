@@ -42,7 +42,7 @@ proc initPaymentGatewayEntityFactory*(this: PaymentGatewayEntityFactory) =
         discard
 
 proc newPaymentGatewayEntityFactory*(): PaymentGatewayEntityFactory =
-    result = PaymentGatewayEntityFactory()
+    result = jnewNamed(PaymentGatewayEntityFactory(), "org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory")
     initPaymentGatewayEntityFactory(result)
 
 proc getInstance*(t: typedesc[PaymentGatewayEntityFactory]): PaymentGatewayEntity {.discardable.} =

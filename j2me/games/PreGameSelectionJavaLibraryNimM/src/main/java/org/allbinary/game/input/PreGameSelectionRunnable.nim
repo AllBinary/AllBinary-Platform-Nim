@@ -57,7 +57,7 @@ proc initPreGameSelectionRunnable*(this: PreGameSelectionRunnable, jouter: PreGa
         this.inputProcessor = inputProcessor
 
 proc newPreGameSelectionRunnable*(jouter: PreGameSelectionGameInputProcessor, inputProcessor: PreGameSelectionGameInputProcessor): PreGameSelectionRunnable =
-    result = PreGameSelectionRunnable()
+    result = jnewNamed(PreGameSelectionRunnable(), "org.allbinary.game.input.PreGameSelectionRunnable")
     initPreGameSelectionRunnable(result, jouter, inputProcessor)
 
 method run*(this: PreGameSelectionRunnable) =

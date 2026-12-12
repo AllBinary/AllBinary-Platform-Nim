@@ -85,7 +85,7 @@ proc initBufferedGameCanvasPaintHelper*(this: BufferedGameCanvasPaintHelper, gam
         raise newJException("Exception", "No Longer Used")
 
 proc newBufferedGameCanvasPaintHelper*(gameCanvas: AllBinaryGameCanvas): BufferedGameCanvasPaintHelper =
-    result = BufferedGameCanvasPaintHelper()
+    result = jnewNamed(BufferedGameCanvasPaintHelper(), "org.allbinary.game.displayable.canvas.BufferedGameCanvasPaintHelper")
     initBufferedGameCanvasPaintHelper(result, gameCanvas)
 
 method process*(this: BufferedGameCanvasPaintHelper) =

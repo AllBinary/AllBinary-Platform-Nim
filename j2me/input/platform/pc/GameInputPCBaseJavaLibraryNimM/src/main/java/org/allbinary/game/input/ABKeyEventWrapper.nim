@@ -429,7 +429,7 @@ proc initABKeyEventWrapper*(this: ABKeyEventWrapper) =
     this.initFieldsABKeyEventWrapper()
 
 proc newABKeyEventWrapper*(): ABKeyEventWrapper =
-    result = ABKeyEventWrapper()
+    result = jnewNamed(ABKeyEventWrapper(), "org.allbinary.game.input.ABKeyEventWrapper")
     initABKeyEventWrapper(result)
 
 proc getInstance*(t: typedesc[ABKeyEventWrapper]): ABKeyEventWrapper {.discardable.} =

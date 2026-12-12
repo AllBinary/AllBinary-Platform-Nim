@@ -45,14 +45,14 @@ proc initFillAnimation*(this: FillAnimation, pixelBuffer: JArray[int32], width: 
         this.pixelBuffer = pixelBuffer
 
 proc newFillAnimation*(pixelBuffer: JArray[int32], width: int32, height: int32, animationBehavior: AnimationBehavior): FillAnimation =
-    result = FillAnimation()
+    result = jnewNamed(FillAnimation(), "org.allbinary.animation.FillAnimation")
     initFillAnimation(result, pixelBuffer, width, height, animationBehavior)
 
 method setBasicColorP*(this: FillAnimation, basicColor: BasicColor) =
         var changed: bool = false
         if (jIsNil(this.getBasicColorP())) or this.getBasicColorP().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall IndexedAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(IndexedAnimation(this).setBasicColorP(basicColor)))
         if changed:
             this.updateModifiers()
 
@@ -60,7 +60,7 @@ method changeBasicColor*(this: FillAnimation, basicColor: BasicColor) =
         var changed: bool = false
         if (jIsNil(this.getChangeBasicColor())) or this.getChangeBasicColor().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall IndexedAnimation(this).changeBasicColor(basicColor))
+        jSuperStatement(procCall(IndexedAnimation(this).changeBasicColor(basicColor)))
         if changed:
             this.updateModifiers()
 
@@ -68,7 +68,7 @@ method setAlpha*(this: FillAnimation, alpha: int32) =
         var changed: bool = false
         if this.alphaP != alpha:
             changed = true
-        jSuperStatement(procCall IndexedAnimation(this).setAlpha(alpha))
+        jSuperStatement(procCall(IndexedAnimation(this).setAlpha(alpha)))
         if changed:
             this.updateModifiers()
 

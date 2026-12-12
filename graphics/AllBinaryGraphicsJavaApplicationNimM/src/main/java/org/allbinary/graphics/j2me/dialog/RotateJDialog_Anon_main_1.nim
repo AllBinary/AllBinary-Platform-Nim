@@ -44,7 +44,7 @@ proc initRotateJDialog_Anon_main_1*(this: RotateJDialog_Anon_main_1) =
         initARunnable(this)
 
 proc newRotateJDialog_Anon_main_1*(): RotateJDialog_Anon_main_1 =
-    result = RotateJDialog_Anon_main_1()
+    result = jnewNamed(RotateJDialog_Anon_main_1(), "org.allbinary.graphics.j2me.dialog.RotateJDialog_Anon_main_1")
     initRotateJDialog_Anon_main_1(result)
 
 method run*(this: RotateJDialog_Anon_main_1) =

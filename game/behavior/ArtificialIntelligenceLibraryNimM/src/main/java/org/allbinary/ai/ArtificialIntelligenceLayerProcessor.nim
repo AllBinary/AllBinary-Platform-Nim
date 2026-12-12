@@ -42,7 +42,7 @@ proc initArtificialIntelligenceLayerProcessor*(this: ArtificialIntelligenceLayer
         initLayerProcessor(this, newArtificialIntelligenceLayerManager())
 
 proc newArtificialIntelligenceLayerProcessor*(): ArtificialIntelligenceLayerProcessor =
-    result = ArtificialIntelligenceLayerProcessor()
+    result = jnewNamed(ArtificialIntelligenceLayerProcessor(), "org.allbinary.ai.ArtificialIntelligenceLayerProcessor")
     initArtificialIntelligenceLayerProcessor(result)
 
 method processAt*(this: ArtificialIntelligenceLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

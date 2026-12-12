@@ -48,7 +48,7 @@ proc initBasicRandomAIFactory*(this: BasicRandomAIFactory) =
     discard
 
 proc newBasicRandomAIFactory*(): BasicRandomAIFactory =
-    result = BasicRandomAIFactory()
+    result = jnewNamed(BasicRandomAIFactory(), "org.allbinary.game.ag.ai.tactical.BasicRandomAIFactory")
     initBasicRandomAIFactory(result)
 
 method getInstance*(this: BasicRandomAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

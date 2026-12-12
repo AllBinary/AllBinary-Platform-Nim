@@ -59,7 +59,7 @@ proc initReverseVelocityBoundsVisitor*(this: ReverseVelocityBoundsVisitor, layer
         this.velocityInterface = VelocityInterface(JObject(velocityInterfaceCompositeInterface.getVelocityProperties()))
 
 proc newReverseVelocityBoundsVisitor*(layerInterface: LayerInterface): ReverseVelocityBoundsVisitor =
-    result = ReverseVelocityBoundsVisitor()
+    result = jnewNamed(ReverseVelocityBoundsVisitor(), "org.allbinary.game.ag.ai.ReverseVelocityBoundsVisitor")
     initReverseVelocityBoundsVisitor(result, layerInterface)
 
 method getX*(this: ReverseVelocityBoundsVisitor): int32 {.discardable.} =

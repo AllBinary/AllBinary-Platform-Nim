@@ -72,7 +72,7 @@ proc initCustomGPoint*(this: CustomGPoint, x: int32, y: int32, z: int32) =
         this.initFieldsCustomGPoint()
 
 proc newCustomGPoint*(x: int32, y: int32, z: int32): CustomGPoint =
-    result = CustomGPoint()
+    result = jnewNamed(CustomGPoint(), "org.allbinary.graphics.CustomGPoint")
     initCustomGPoint(result, x, y, z)
 
 method setX*(this: CustomGPoint, x: int32) {.base.} =

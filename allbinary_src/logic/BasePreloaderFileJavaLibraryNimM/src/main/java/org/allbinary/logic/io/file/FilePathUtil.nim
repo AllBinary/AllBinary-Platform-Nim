@@ -39,7 +39,7 @@ proc initFilePathUtil*(this: FilePathUtil) =
         discard
 
 proc newFilePathUtil*(): FilePathUtil =
-    result = FilePathUtil()
+    result = jnewNamed(FilePathUtil(), "org.allbinary.logic.io.file.FilePathUtil")
     initFilePathUtil(result)
 
 proc adjust*(t: typedesc[FilePathUtil], path: string): string {.discardable.} =

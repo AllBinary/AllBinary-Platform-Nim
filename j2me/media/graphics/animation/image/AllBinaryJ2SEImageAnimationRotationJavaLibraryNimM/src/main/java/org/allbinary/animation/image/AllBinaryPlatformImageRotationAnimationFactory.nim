@@ -36,7 +36,7 @@ proc initAllBinaryPlatformImageRotationAnimationFactory*(this: AllBinaryPlatform
         initAllBinaryJ2SEImageRotationAnimationFactory(this, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 
 proc newAllBinaryPlatformImageRotationAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, width: int32, height: int32, angleIncrement: int16, animationBehaviorFactory: AnimationBehaviorFactory, resizeCanvasForRotation: bool): AllBinaryPlatformImageRotationAnimationFactory =
-    result = AllBinaryPlatformImageRotationAnimationFactory()
+    result = jnewNamed(AllBinaryPlatformImageRotationAnimationFactory(), "org.allbinary.animation.image.AllBinaryPlatformImageRotationAnimationFactory")
     initAllBinaryPlatformImageRotationAnimationFactory(result, image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
 
 when declared(newAllBinaryPlatformImageRotationAnimationFactoryHook6):

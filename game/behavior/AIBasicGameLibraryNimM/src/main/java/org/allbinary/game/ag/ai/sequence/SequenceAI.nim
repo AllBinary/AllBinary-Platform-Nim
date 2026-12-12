@@ -77,7 +77,7 @@ proc initSequenceAI*(this: SequenceAI, artificialIntelligenceInterfaceArray: JAr
         this.initFieldsSequenceAI()
 
 proc newSequenceAI*(artificialIntelligenceInterfaceArray: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): SequenceAI =
-    result = SequenceAI()
+    result = jnewNamed(SequenceAI(), "org.allbinary.game.ag.ai.sequence.SequenceAI")
     initSequenceAI(result, artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput)
 
 method processAI*(this: SequenceAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -104,7 +104,7 @@ method getName*(this: SequenceAI): string {.discardable.} =
 
 method toString*(this: SequenceAI): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall ArrayAI(this).toString())
+        stringBuffer.append(procCall(ArrayAI(this).toString()))
         stringBuffer.append(" Selected AI: ")
         stringBuffer.append(StringUtil.getInstance().toString(this.getSelectedArtificialIntelligenceInterface()))
         return stringBuffer.toString()

@@ -58,7 +58,7 @@ proc initDeleteCloud*(this: DeleteCloud) =
         discard
 
 proc newDeleteCloud*(): DeleteCloud =
-    result = DeleteCloud()
+    result = jnewNamed(DeleteCloud(), "org.allbinary.business.installer.DeleteCloud")
     initDeleteCloud(result)
 
 method delete*(this: DeleteCloud, prePath: string, current: int32, total: int32): bool {.base, discardable.} =

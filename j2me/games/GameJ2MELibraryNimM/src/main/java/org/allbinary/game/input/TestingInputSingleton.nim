@@ -111,7 +111,7 @@ proc initTestingInputSingleton*(this: TestingInputSingleton) =
         GameInputProcessorUtil.init(this.inputProcessorArray)
 
 proc newTestingInputSingleton*(): TestingInputSingleton =
-    result = TestingInputSingleton()
+    result = jnewNamed(TestingInputSingleton(), "org.allbinary.game.input.TestingInputSingleton")
     initTestingInputSingleton(result)
 
 method initInputProcessors*(this: TestingInputSingleton) =

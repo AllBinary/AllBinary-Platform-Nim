@@ -51,7 +51,7 @@ proc initTouchButtonUpgradeResource*(this: TouchButtonUpgradeResource) =
         initTouchButtonResource(this, "/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png")
 
 proc newTouchButtonUpgradeResource*(): TouchButtonUpgradeResource =
-    result = TouchButtonUpgradeResource()
+    result = jnewNamed(TouchButtonUpgradeResource(), "org.allbinary.game.input.resource.TouchButtonUpgradeResource")
     initTouchButtonUpgradeResource(result)
 
 when defined(jStaticCheck):

@@ -51,7 +51,7 @@ proc initNullXmlRpcHandler*(this: NullXmlRpcHandler) =
     discard
 
 proc newNullXmlRpcHandler*(): NullXmlRpcHandler =
-    result = NullXmlRpcHandler()
+    result = jnewNamed(NullXmlRpcHandler(), "org.apache.xmlrpc.NullXmlRpcHandler")
     initNullXmlRpcHandler(result)
 
 method execute*(this: NullXmlRpcHandler, `method`: string, params: BasicArrayList): JObject {.discardable.} =

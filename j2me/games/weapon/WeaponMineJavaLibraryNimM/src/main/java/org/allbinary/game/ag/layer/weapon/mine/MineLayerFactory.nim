@@ -46,7 +46,7 @@ proc initMineLayerFactory*(this: MineLayerFactory, viewPositionFactoryInterface:
         this.viewPositionFactoryInterface = viewPositionFactoryInterface
 
 proc newMineLayerFactory*(viewPositionFactoryInterface: ViewPositionFactoryInterface): MineLayerFactory =
-    result = MineLayerFactory()
+    result = jnewNamed(MineLayerFactory(), "org.allbinary.game.ag.layer.weapon.mine.MineLayerFactory")
     initMineLayerFactory(result, viewPositionFactoryInterface)
 
 method getInstance*(this: MineLayerFactory): AllBinaryLayer {.discardable.} =

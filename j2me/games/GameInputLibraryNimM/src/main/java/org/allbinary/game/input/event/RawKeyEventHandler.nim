@@ -112,7 +112,7 @@ proc initRawKeyEventHandler*(this: RawKeyEventHandler) =
         this.eventListenerInterfaceList = newBasicArrayListD()
 
 proc newRawKeyEventHandler*(): RawKeyEventHandler =
-    result = RawKeyEventHandler()
+    result = jnewNamed(RawKeyEventHandler(), "org.allbinary.game.input.event.RawKeyEventHandler")
     initRawKeyEventHandler(result)
 
 method removeAllListeners*(this: RawKeyEventHandler) {.base.} =

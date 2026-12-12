@@ -69,7 +69,7 @@ proc initImageCompleteUtil*(this: ImageCompleteUtil) =
     this.initFieldsImageCompleteUtil()
 
 proc newImageCompleteUtil*(): ImageCompleteUtil =
-    result = ImageCompleteUtil()
+    result = jnewNamed(ImageCompleteUtil(), "org.allbinary.media.image.ImageCompleteUtil")
     initImageCompleteUtil(result)
 
 proc getInstance*(t: typedesc[ImageCompleteUtil]): ImageCompleteUtil {.discardable.} =

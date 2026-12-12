@@ -139,7 +139,7 @@ proc initGenericConfigData*(this: GenericConfigData) =
         discard
 
 proc newGenericConfigData*(): GenericConfigData =
-    result = GenericConfigData()
+    result = jnewNamed(GenericConfigData(), "org.allbinary.input.automation.module.generic.GenericConfigData")
     initGenericConfigData(result)
 
 when defined(jStaticCheck):

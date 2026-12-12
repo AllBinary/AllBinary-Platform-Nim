@@ -52,7 +52,7 @@ proc initAlphaProcessor*(this: AlphaProcessor) =
     initAlphaBaseProcessor(this)
 
 proc newAlphaProcessor*(): AlphaProcessor =
-    result = AlphaProcessor()
+    result = jnewNamed(AlphaProcessor(), "org.allbinary.animation.image.AlphaProcessor")
     initAlphaProcessor(result)
 
 proc getInstance*(t: typedesc[AlphaProcessor]): AlphaProcessor {.discardable.} =

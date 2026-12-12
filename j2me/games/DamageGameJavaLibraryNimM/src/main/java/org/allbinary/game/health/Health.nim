@@ -125,7 +125,7 @@ proc initHealth*(this: Health, maxHealth: int32) =
         this.setHealth(maxHealth)
 
 proc newHealth*(maxHealth: int32): Health =
-    result = Health()
+    result = jnewNamed(Health(), "org.allbinary.game.health.Health")
     initHealth(result, maxHealth)
 
 method heal*(this: Health, ahealth: int32) =

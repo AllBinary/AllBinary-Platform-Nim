@@ -44,7 +44,7 @@ proc initTopViewCharacterBehavior*(this: TopViewCharacterBehavior) =
     discard
 
 proc newTopViewCharacterBehavior*(): TopViewCharacterBehavior =
-    result = TopViewCharacterBehavior()
+    result = jnewNamed(TopViewCharacterBehavior(), "org.allbinary.game.behavior.topview.TopViewCharacterBehavior")
     initTopViewCharacterBehavior(result)
 
 method terrainEvent*(this: TopViewCharacterBehavior, layer: AllBinaryLayer, direction: Direction, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellPosition: GeographicMapCellPosition) {.base.} =

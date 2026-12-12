@@ -78,7 +78,7 @@ proc initBufferedWriterUtil*(this: BufferedWriterUtil) =
     this.initFieldsBufferedWriterUtil()
 
 proc newBufferedWriterUtil*(): BufferedWriterUtil =
-    result = BufferedWriterUtil()
+    result = jnewNamed(BufferedWriterUtil(), "org.allbinary.logic.io.BufferedWriterUtil")
     initBufferedWriterUtil(result)
 
 proc getInstance*(t: typedesc[BufferedWriterUtil]): BufferedWriterUtil {.discardable.} =

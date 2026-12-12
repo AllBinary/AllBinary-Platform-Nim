@@ -34,7 +34,7 @@ proc initAbDataInputStream*(this: AbDataInputStream, `out`: InputStream) =
         initDataInputStream(this, `out`)
 
 proc newAbDataInputStream*(`out`: InputStream): AbDataInputStream =
-    result = AbDataInputStream()
+    result = jnewNamed(AbDataInputStream(), "org.allbinary.logic.io.AbDataInputStream")
     initAbDataInputStream(result, `out`)
 
 when declared(newAbDataInputStreamHook1):

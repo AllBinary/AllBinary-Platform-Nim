@@ -44,7 +44,7 @@ proc initMathUtil*(this: MathUtil) =
     this.initFieldsMathUtil()
 
 proc newMathUtil*(): MathUtil =
-    result = MathUtil()
+    result = jnewNamed(MathUtil(), "org.allbinary.logic.math.MathUtil")
     initMathUtil(result)
 
 proc getInstance*(t: typedesc[MathUtil]): MathUtil {.discardable.} =

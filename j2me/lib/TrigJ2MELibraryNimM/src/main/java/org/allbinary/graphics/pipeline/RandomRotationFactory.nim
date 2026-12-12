@@ -63,7 +63,7 @@ proc initRandomRotationFactory*(this: RandomRotationFactory) =
     this.initFieldsRandomRotationFactory()
 
 proc newRandomRotationFactory*(): RandomRotationFactory =
-    result = RandomRotationFactory()
+    result = jnewNamed(RandomRotationFactory(), "org.allbinary.graphics.pipeline.RandomRotationFactory")
     initRandomRotationFactory(result)
 
 proc getInstance*(t: typedesc[RandomRotationFactory]): RandomRotationFactory {.discardable.} =

@@ -41,7 +41,7 @@ proc initInputAutomationRobotChangeEvent*(this: InputAutomationRobotChangeEvent,
         this.setInputAutomationRobotInterfaceWrapper(inputAutomationRobotInterfaceWrapper)
 
 proc newInputAutomationRobotChangeEvent*(inputAutomationRobotInterfaceWrapper: InputAutomationRobotInterfaceWrapper): InputAutomationRobotChangeEvent =
-    result = InputAutomationRobotChangeEvent()
+    result = jnewNamed(InputAutomationRobotChangeEvent(), "org.allbinary.input.automation.robot.osgi.InputAutomationRobotChangeEvent")
     initInputAutomationRobotChangeEvent(result, inputAutomationRobotInterfaceWrapper)
 
 method getInputAutomationRobotInterfaceWrapper*(this: InputAutomationRobotChangeEvent): InputAutomationRobotInterfaceWrapper {.base, discardable.} =

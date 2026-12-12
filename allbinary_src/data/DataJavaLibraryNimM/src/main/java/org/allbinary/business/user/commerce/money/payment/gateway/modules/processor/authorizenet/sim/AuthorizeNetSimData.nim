@@ -271,6 +271,6 @@ proc initAuthorizeNetSimData*(this: AuthorizeNetSimData) =
         discard
 
 proc newAuthorizeNetSimData*(): AuthorizeNetSimData =
-    result = AuthorizeNetSimData()
+    result = jnewNamed(AuthorizeNetSimData(), "org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.sim.AuthorizeNetSimData")
     initAuthorizeNetSimData(result)
 

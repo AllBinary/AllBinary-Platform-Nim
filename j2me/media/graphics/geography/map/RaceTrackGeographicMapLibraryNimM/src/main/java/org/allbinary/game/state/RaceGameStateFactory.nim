@@ -64,7 +64,7 @@ proc initRaceGameStateFactory*(this: RaceGameStateFactory) =
     this.initFieldsRaceGameStateFactory()
 
 proc newRaceGameStateFactory*(): RaceGameStateFactory =
-    result = RaceGameStateFactory()
+    result = jnewNamed(RaceGameStateFactory(), "org.allbinary.game.state.RaceGameStateFactory")
     initRaceGameStateFactory(result)
 
 proc getInstance*(t: typedesc[RaceGameStateFactory]): RaceGameStateFactory {.discardable.} =

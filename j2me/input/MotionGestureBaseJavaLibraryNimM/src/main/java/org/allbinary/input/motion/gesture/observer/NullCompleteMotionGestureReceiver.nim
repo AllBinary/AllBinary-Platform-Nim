@@ -47,7 +47,7 @@ proc initNullCompleteMotionGestureReceiver*(this: NullCompleteMotionGestureRecei
         this.logUtil.putF("Null Gesture Reciever", this, commonStrings.CONSTRUCTOR)
 
 proc newNullCompleteMotionGestureReceiver*(): NullCompleteMotionGestureReceiver =
-    result = NullCompleteMotionGestureReceiver()
+    result = jnewNamed(NullCompleteMotionGestureReceiver(), "org.allbinary.input.motion.gesture.observer.NullCompleteMotionGestureReceiver")
     initNullCompleteMotionGestureReceiver(result)
 
 method onMotionGestureCompleted*(this: NullCompleteMotionGestureReceiver, list: BasicArrayList) =

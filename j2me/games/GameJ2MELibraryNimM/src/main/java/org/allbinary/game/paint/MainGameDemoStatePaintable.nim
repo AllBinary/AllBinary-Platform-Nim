@@ -48,7 +48,7 @@ proc initMainGameDemoStatePaintable*(this: MainGameDemoStatePaintable, ownership
         this.menuPaintableInterface = menuPaintableInterface
 
 proc newMainGameDemoStatePaintable*(ownershipPaintableInterface: Paintable, menuPaintableInterface: Paintable): MainGameDemoStatePaintable =
-    result = MainGameDemoStatePaintable()
+    result = jnewNamed(MainGameDemoStatePaintable(), "org.allbinary.game.paint.MainGameDemoStatePaintable")
     initMainGameDemoStatePaintable(result, ownershipPaintableInterface, menuPaintableInterface)
 
 method paint*(this: MainGameDemoStatePaintable, graphics: Graphics) =

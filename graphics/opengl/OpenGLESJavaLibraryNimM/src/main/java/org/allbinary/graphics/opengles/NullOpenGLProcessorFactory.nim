@@ -33,7 +33,7 @@ proc initNullOpenGLProcessorFactory*(this: NullOpenGLProcessorFactory) =
     discard
 
 proc newNullOpenGLProcessorFactory*(): NullOpenGLProcessorFactory =
-    result = NullOpenGLProcessorFactory()
+    result = jnewNamed(NullOpenGLProcessorFactory(), "org.allbinary.graphics.opengles.NullOpenGLProcessorFactory")
     initNullOpenGLProcessorFactory(result)
 
 proc getInstance*(t: typedesc[NullOpenGLProcessorFactory]): OpenGLProcessor {.discardable.} =

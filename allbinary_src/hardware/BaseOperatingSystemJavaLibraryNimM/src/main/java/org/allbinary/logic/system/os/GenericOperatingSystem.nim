@@ -86,7 +86,7 @@ proc initGenericOperatingSystem*(this: GenericOperatingSystem) =
             this.osVersion = systemProperties.getVersion()
 
 proc newGenericOperatingSystem*(): GenericOperatingSystem =
-    result = GenericOperatingSystem()
+    result = jnewNamed(GenericOperatingSystem(), "org.allbinary.logic.system.os.GenericOperatingSystem")
     initGenericOperatingSystem(result)
 
 method getName*(this: GenericOperatingSystem): string {.discardable.} =

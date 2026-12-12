@@ -135,7 +135,7 @@ proc initBasePatrolAI*(this: BasePatrolAI, hashtable: ABHashtable, ownerLayerInt
         this.currentDistance = this.maxDistance.intValue()
 
 proc newBasePatrolAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): BasePatrolAI =
-    result = BasePatrolAI()
+    result = jnewNamed(BasePatrolAI(), "org.allbinary.game.ag.ai.scroller.BasePatrolAI")
     initBasePatrolAI(result, hashtable, ownerLayerInterface, gameInput)
 
 method update*(this: BasePatrolAI) {.base.} =

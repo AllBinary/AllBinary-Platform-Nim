@@ -55,7 +55,7 @@ proc initAnimationFactoryInitializationVisitor*(this: AnimationFactoryInitializa
     this.initFieldsAnimationFactoryInitializationVisitor()
 
 proc newAnimationFactoryInitializationVisitor*(): AnimationFactoryInitializationVisitor =
-    result = AnimationFactoryInitializationVisitor()
+    result = jnewNamed(AnimationFactoryInitializationVisitor(), "org.allbinary.animation.image.AnimationFactoryInitializationVisitor")
     initAnimationFactoryInitializationVisitor(result)
 
 method visit*(this: AnimationFactoryInitializationVisitor) {.base.} =

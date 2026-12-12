@@ -66,7 +66,7 @@ proc initInApplicationPurchaseFactory*(this: InApplicationPurchaseFactory) =
         discard
 
 proc newInApplicationPurchaseFactory*(): InApplicationPurchaseFactory =
-    result = InApplicationPurchaseFactory()
+    result = jnewNamed(InApplicationPurchaseFactory(), "org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory")
     initInApplicationPurchaseFactory(result)
 
 method init*(this: InApplicationPurchaseFactory, anyType: JObject, stateObject: JObject) {.base.} =

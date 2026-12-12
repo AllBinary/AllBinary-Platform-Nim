@@ -67,7 +67,7 @@ proc initWorkFlowEntityFactory*(this: WorkFlowEntityFactory) =
         discard
 
 proc newWorkFlowEntityFactory*(): WorkFlowEntityFactory =
-    result = WorkFlowEntityFactory()
+    result = jnewNamed(WorkFlowEntityFactory(), "org.allbinary.data.tables.workflow.WorkFlowEntityFactory")
     initWorkFlowEntityFactory(result)
 
 method create2*(this: WorkFlowEntityFactory): WorkFlowEntity {.base, discardable.} =

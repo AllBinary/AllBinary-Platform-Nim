@@ -40,7 +40,7 @@ proc initGraphicItemBuilder*(this: GraphicItemBuilder) =
         discard
 
 proc newGraphicItemBuilder*(): GraphicItemBuilder =
-    result = GraphicItemBuilder()
+    result = jnewNamed(GraphicItemBuilder(), "org.allbinary.graphics.j2me.workarea.tools.GraphicItemBuilder")
     initGraphicItemBuilder(result)
 
 proc getInstance*(t: typedesc[GraphicItemBuilder], node: Node): GraphicItemInterface {.discardable.} =

@@ -62,7 +62,7 @@ proc initScrolledMotionGesturesHandler*(this: ScrolledMotionGesturesHandler) =
         discard
 
 proc newScrolledMotionGesturesHandler*(): ScrolledMotionGesturesHandler =
-    result = ScrolledMotionGesturesHandler()
+    result = jnewNamed(ScrolledMotionGesturesHandler(), "org.allbinary.input.motion.gesture.observer.ScrolledMotionGesturesHandler")
     initScrolledMotionGesturesHandler(result)
 
 method process*(this: ScrolledMotionGesturesHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =

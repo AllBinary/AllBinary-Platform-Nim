@@ -49,7 +49,7 @@ proc initSingletonAnimationInterfaceFactory*(this: SingletonAnimationInterfaceFa
         this.animationInterface = animationInterface
 
 proc newSingletonAnimationInterfaceFactory*(animationInterface: Animation): SingletonAnimationInterfaceFactory =
-    result = SingletonAnimationInterfaceFactory()
+    result = jnewNamed(SingletonAnimationInterfaceFactory(), "org.allbinary.animation.SingletonAnimationInterfaceFactory")
     initSingletonAnimationInterfaceFactory(result, animationInterface)
 
 method getInstance*(this: SingletonAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.} =

@@ -55,7 +55,7 @@ proc initLurchAI*(this: LurchAI, ownerLayerInterface: AllBinaryLayer, gameInput:
         this.initFieldsLurchAI()
 
 proc newLurchAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): LurchAI =
-    result = LurchAI()
+    result = jnewNamed(LurchAI(), "org.allbinary.game.ag.ai.tactical.LurchAI")
     initLurchAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: LurchAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -80,10 +80,10 @@ method processAI*(this: LurchAI, allBinaryLayerManager: AllBinaryLayerManager) =
             x = x -% this.currentSpeed
         ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP())
         if this.currentRelativeAngle == 0:
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM0))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_NUM0)))
             discard
         elif this.currentRelativeAngle == 180:
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_POUND))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_POUND)))
 
 method reverse*(this: LurchAI) {.base.} =
         if this.currentRelativeAngle == 180:

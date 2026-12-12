@@ -56,7 +56,7 @@ proc initSimultaneousCompoundIndexAnimationInterfaceFactory*(this: SimultaneousC
         this.animationBehaviorFactory = animationBehaviorFactory
 
 proc newSimultaneousCompoundIndexAnimationInterfaceFactory*(basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface], animationBehaviorFactory: AnimationBehaviorFactory): SimultaneousCompoundIndexAnimationInterfaceFactory =
-    result = SimultaneousCompoundIndexAnimationInterfaceFactory()
+    result = jnewNamed(SimultaneousCompoundIndexAnimationInterfaceFactory(), "org.allbinary.animation.compound.SimultaneousCompoundIndexAnimationInterfaceFactory")
     initSimultaneousCompoundIndexAnimationInterfaceFactory(result, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
 
 method getInstance*(this: SimultaneousCompoundIndexAnimationInterfaceFactory, instanceId: int32): Animation {.discardable.} =

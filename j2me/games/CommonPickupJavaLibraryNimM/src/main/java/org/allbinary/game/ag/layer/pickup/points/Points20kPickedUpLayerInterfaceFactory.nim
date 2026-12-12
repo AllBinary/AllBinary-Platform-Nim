@@ -87,7 +87,7 @@ proc initPoints20kPickedUpLayerInterfaceFactory*(this: Points20kPickedUpLayerInt
         this.initFieldsPoints20kPickedUpLayerInterfaceFactory()
 
 proc newPoints20kPickedUpLayerInterfaceFactory*(): Points20kPickedUpLayerInterfaceFactory =
-    result = Points20kPickedUpLayerInterfaceFactory()
+    result = jnewNamed(Points20kPickedUpLayerInterfaceFactory(), "org.allbinary.game.ag.layer.pickup.points.Points20kPickedUpLayerInterfaceFactory")
     initPoints20kPickedUpLayerInterfaceFactory(result)
 
 method getTotal*(this: Points20kPickedUpLayerInterfaceFactory): int32 {.base, discardable.} =

@@ -54,7 +54,7 @@ proc initGroup*(this: Group, teamName: string, teamId: int16) =
         this.setName(teamName)
 
 proc newGroup*(teamName: string, teamId: int16): Group =
-    result = Group()
+    result = jnewNamed(Group(), "org.allbinary.game.identification.Group")
     initGroup(result, teamName, teamId)
 
 method getGroupName*(this: Group): string {.discardable.} =

@@ -87,7 +87,7 @@ proc initUniqueIdGenerator*(this: UniqueIdGenerator) =
         discard
 
 proc newUniqueIdGenerator*(): UniqueIdGenerator =
-    result = UniqueIdGenerator()
+    result = jnewNamed(UniqueIdGenerator(), "org.allbinary.data.generator.UniqueIdGenerator")
     initUniqueIdGenerator(result)
 
 method initialize*(this: UniqueIdGenerator, value: int32) {.base.} =

@@ -73,7 +73,7 @@ proc initHtmlForm*(this: HtmlForm, action: string) =
         this.inputs = newBasicArrayListD()
 
 proc newHtmlForm*(action: string): HtmlForm =
-    result = HtmlForm()
+    result = jnewNamed(HtmlForm(), "org.allbinary.logic.visual.dhtml.html.HtmlForm")
     initHtmlForm(result, action)
 
 method setPost*(this: HtmlForm) {.base.} =

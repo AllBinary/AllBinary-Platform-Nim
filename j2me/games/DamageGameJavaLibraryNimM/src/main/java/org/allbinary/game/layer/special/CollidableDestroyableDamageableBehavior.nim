@@ -53,12 +53,12 @@ proc initCollidableDestroyableDamageableBehavior*(this: CollidableDestroyableDam
         this.initFieldsCollidableDestroyableDamageableBehavior()
 
 proc newCollidableDestroyableDamageableBehavior*(collidable: bool): CollidableDestroyableDamageableBehavior =
-    result = CollidableDestroyableDamageableBehavior()
+    result = jnewNamed(CollidableDestroyableDamageableBehavior(), "org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior")
     initCollidableDestroyableDamageableBehavior(result, collidable)
 
 method isCollision*(this: CollidableDestroyableDamageableBehavior, ownerLayer: CollidableCompositeLayer, collisionLayer: CollidableCompositeLayer): bool {.discardable.} =
         if ownerLayer.getGroupInterface()[0] != collisionLayer.getGroupInterface()[0]:
-            return procCall CollidableBaseBehavior(this).isCollision(ownerLayer, collisionLayer)
+            return procCall(CollidableBaseBehavior(this).isCollision(ownerLayer, collisionLayer))
         return false
 
 method collide*(this: CollidableDestroyableDamageableBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =

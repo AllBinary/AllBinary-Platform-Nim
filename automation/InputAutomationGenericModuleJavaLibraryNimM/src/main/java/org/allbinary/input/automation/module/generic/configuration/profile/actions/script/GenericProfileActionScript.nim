@@ -113,7 +113,7 @@ proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericPr
             raise newJException("Exception", "Profile Action Script Node Null")
 
 proc newGenericProfileActionScript*(genericProfileActionJPanel: GenericProfileActionJPanel, node: Node): GenericProfileActionScript =
-    result = GenericProfileActionScript()
+    result = jnewNamed(GenericProfileActionScript(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript")
     initGenericProfileActionScript(result, genericProfileActionJPanel, node)
 
 proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericProfileActionJPanel: GenericProfileActionJPanel) =
@@ -123,7 +123,7 @@ proc initGenericProfileActionScript*(this: GenericProfileActionScript, genericPr
         this.setProfileActionConditionInterfaceVector(newBasicArrayListD())
 
 proc newGenericProfileActionScript*(genericProfileActionJPanel: GenericProfileActionJPanel): GenericProfileActionScript =
-    result = GenericProfileActionScript()
+    result = jnewNamed(GenericProfileActionScript(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript")
     initGenericProfileActionScript(result, genericProfileActionJPanel)
 
 method addCondition*(this: GenericProfileActionScript, profileActionScriptNodeInterface: ProfileActionScriptNodeInterface) =

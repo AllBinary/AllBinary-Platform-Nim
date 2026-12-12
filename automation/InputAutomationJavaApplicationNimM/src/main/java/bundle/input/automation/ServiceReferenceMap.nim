@@ -60,7 +60,7 @@ proc initServiceReferenceMap*(this: ServiceReferenceMap, serviceReference: Servi
         this.serviceReference = serviceReference
 
 proc newServiceReferenceMap*(serviceReference: ServiceReference): ServiceReferenceMap =
-    result = ServiceReferenceMap()
+    result = jnewNamed(ServiceReferenceMap(), "bundle.input.automation.ServiceReferenceMap")
     initServiceReferenceMap(result, serviceReference)
 
 method size*(this: ServiceReferenceMap): int32 {.discardable.} =
@@ -76,7 +76,7 @@ method containsValue*(this: ServiceReferenceMap, value: JObject): bool {.discard
         return false
 
 method get*(this: ServiceReferenceMap, key: JObject): JObject {.discardable.} =
-        return this.serviceReference.getProperty(jstr(key))
+        return this.serviceReference.getProperty(jCastString(key))
 
 method put*(this: ServiceReferenceMap, key: JObject, value: JObject): JObject {.discardable.} =
         return nil

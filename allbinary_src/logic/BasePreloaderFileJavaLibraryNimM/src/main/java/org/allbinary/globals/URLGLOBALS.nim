@@ -56,7 +56,7 @@ proc initURLGLOBALS*(this: URLGLOBALS) =
     discard
 
 proc newURLGLOBALS*(): URLGLOBALS =
-    result = URLGLOBALS()
+    result = jnewNamed(URLGLOBALS(), "org.allbinary.globals.URLGLOBALS")
     initURLGLOBALS(result)
 
 proc init*(t: typedesc[URLGLOBALS], urlGlobalsInterface: UrlGlobalsInterface) =

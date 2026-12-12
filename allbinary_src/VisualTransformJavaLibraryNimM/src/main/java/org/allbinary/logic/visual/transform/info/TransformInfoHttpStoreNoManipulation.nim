@@ -38,7 +38,7 @@ proc initTransformInfoHttpStoreNoManipulation*(this: TransformInfoHttpStoreNoMan
         initTransformInfoHttpStore(this, propertiesHashMap, pageContext)
 
 proc newTransformInfoHttpStoreNoManipulation*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttpStoreNoManipulation =
-    result = TransformInfoHttpStoreNoManipulation()
+    result = jnewNamed(TransformInfoHttpStoreNoManipulation(), "org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreNoManipulation")
     initTransformInfoHttpStoreNoManipulation(result, propertiesHashMap, pageContext)
 
 method setObjectConfigFile*(this: TransformInfoHttpStoreNoManipulation, value: string) =

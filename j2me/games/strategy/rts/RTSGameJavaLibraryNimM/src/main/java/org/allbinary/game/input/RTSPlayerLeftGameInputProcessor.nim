@@ -39,7 +39,7 @@ proc initRTSPlayerLeftGameInputProcessor*(this: RTSPlayerLeftGameInputProcessor,
         initRTSPlayerGameInputProcessor(this, rtsPlayerGameInput)
 
 proc newRTSPlayerLeftGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerLeftGameInputProcessor =
-    result = RTSPlayerLeftGameInputProcessor()
+    result = jnewNamed(RTSPlayerLeftGameInputProcessor(), "org.allbinary.game.input.RTSPlayerLeftGameInputProcessor")
     initRTSPlayerLeftGameInputProcessor(result, rtsPlayerGameInput)
 
 method processEvent*(this: RTSPlayerLeftGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

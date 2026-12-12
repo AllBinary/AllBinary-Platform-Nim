@@ -57,7 +57,7 @@ proc initAbeClientInformation*(this: AbeClientInformation, name: string, version
         this.initFieldsAbeClientInformation()
 
 proc newAbeClientInformation*(name: string, version: string, specialName: string, shortName: string): AbeClientInformation =
-    result = AbeClientInformation()
+    result = jnewNamed(AbeClientInformation(), "org.allbinary.logic.system.security.licensing.AbeClientInformation")
     initAbeClientInformation(result, name, version, specialName, shortName)
 
 method init*(this: AbeClientInformation) =

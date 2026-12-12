@@ -69,7 +69,7 @@ proc initBillingAddressesEntityFactory*(this: BillingAddressesEntityFactory) =
         discard
 
 proc newBillingAddressesEntityFactory*(): BillingAddressesEntityFactory =
-    result = BillingAddressesEntityFactory()
+    result = jnewNamed(BillingAddressesEntityFactory(), "org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory")
     initBillingAddressesEntityFactory(result)
 
 method getInstance*(this: BillingAddressesEntityFactory, userName: string): StreetAddressesEntity {.base, discardable.} =

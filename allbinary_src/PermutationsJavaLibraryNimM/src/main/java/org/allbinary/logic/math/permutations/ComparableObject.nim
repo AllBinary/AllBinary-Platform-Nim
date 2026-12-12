@@ -32,7 +32,7 @@ proc initComparableObject*(this: ComparableObject) =
     discard
 
 proc newComparableObject*(): ComparableObject =
-    result = ComparableObject()
+    result = jnewNamed(ComparableObject(), "org.allbinary.logic.math.permutations.ComparableObject")
     initComparableObject(result)
 
 method compareTo*(this: ComparableObject, anyType: JObject): int32 {.discardable.} =

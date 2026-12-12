@@ -39,7 +39,7 @@ proc initSpecialStrafeLeftGameInputProcessor*(this: SpecialStrafeLeftGameInputPr
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 
 proc newSpecialStrafeLeftGameInputProcessor*(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer): SpecialStrafeLeftGameInputProcessor =
-    result = SpecialStrafeLeftGameInputProcessor()
+    result = jnewNamed(SpecialStrafeLeftGameInputProcessor(), "org.allbinary.game.layer.special.SpecialStrafeLeftGameInputProcessor")
     initSpecialStrafeLeftGameInputProcessor(result, collidableDestroyableDamageableLayer)
 
 method processEvent*(this: SpecialStrafeLeftGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

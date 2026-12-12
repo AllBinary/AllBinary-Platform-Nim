@@ -59,7 +59,7 @@ proc initDestroyedEvent*(this: DestroyedEvent, combatGameCanvas: AllBinaryGameCa
         this.setAllBinaryGameCanvas(combatGameCanvas)
 
 proc newDestroyedEvent*(combatGameCanvas: AllBinaryGameCanvas): DestroyedEvent =
-    result = DestroyedEvent()
+    result = jnewNamed(DestroyedEvent(), "org.allbinary.game.combat.destroy.event.DestroyedEvent")
     initDestroyedEvent(result, combatGameCanvas)
 
 method getAllBinaryGameCanvas*(this: DestroyedEvent): AllBinaryGameCanvas {.base, discardable.} =

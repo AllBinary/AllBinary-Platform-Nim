@@ -59,7 +59,7 @@ proc initSimultaneousCompoundIndexedAnimation*(this: SimultaneousCompoundIndexed
         this.animationInterfaceArray = animationInterfaceArray
 
 proc newSimultaneousCompoundIndexedAnimation*(animationInterfaceArray: JArray[Animation], animationBehavior: AnimationBehavior): SimultaneousCompoundIndexedAnimation =
-    result = SimultaneousCompoundIndexedAnimation()
+    result = jnewNamed(SimultaneousCompoundIndexedAnimation(), "org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation")
     initSimultaneousCompoundIndexedAnimation(result, animationInterfaceArray, animationBehavior)
 
 method setFrame*(this: SimultaneousCompoundIndexedAnimation, frameIndex: int32) =

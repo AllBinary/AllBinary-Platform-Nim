@@ -70,7 +70,7 @@ proc initAllBinaryJ2METiledLayer*(this: AllBinaryJ2METiledLayer, dataId: int32, 
         this.setCells(mapTwoDArray)
 
 proc newAllBinaryJ2METiledLayer*(dataId: int32, tiledLayer: TiledLayer, mapTwoDArray: JArray[JArray[int32]], debugColor: int32): AllBinaryJ2METiledLayer =
-    result = AllBinaryJ2METiledLayer()
+    result = jnewNamed(AllBinaryJ2METiledLayer(), "org.allbinary.game.layer.AllBinaryJ2METiledLayer")
     initAllBinaryJ2METiledLayer(result, dataId, tiledLayer, mapTwoDArray, debugColor)
 
 method paint*(this: AllBinaryJ2METiledLayer, graphics: Graphics) =
@@ -117,11 +117,11 @@ method paintDebug*(this: AllBinaryJ2METiledLayer, graphics: Graphics) {.base.} =
 
 method moveDXY*(this: AllBinaryJ2METiledLayer, dx: int32, dy: int32) =
         this.tiledLayerP.move(dx, dy)
-        jSuperStatement(procCall AllBinaryTiledLayer(this).moveDXY(-dx, -dy))
+        jSuperStatement(procCall(AllBinaryTiledLayer(this).moveDXY(-dx, -dy)))
 
 method setPosition*(this: AllBinaryJ2METiledLayer, x: int32, y: int32, z: int32) =
         this.tiledLayerP.setPosition(x, y)
-        jSuperStatement(procCall AllBinaryTiledLayer(this).setPosition(-x, -y, z))
+        jSuperStatement(procCall(AllBinaryTiledLayer(this).setPosition(-x, -y, z)))
 
 method getTiledLayer*(this: AllBinaryJ2METiledLayer): TiledLayer {.base, discardable.} =
         return this.tiledLayerP

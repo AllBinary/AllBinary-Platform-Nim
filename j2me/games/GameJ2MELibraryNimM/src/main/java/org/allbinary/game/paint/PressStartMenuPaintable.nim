@@ -94,7 +94,7 @@ proc initPressStartMenuPaintable*(this: PressStartMenuPaintable) =
             this.startString = this.MENU_START
 
 proc newPressStartMenuPaintable*(): PressStartMenuPaintable =
-    result = PressStartMenuPaintable()
+    result = jnewNamed(PressStartMenuPaintable(), "org.allbinary.game.paint.PressStartMenuPaintable")
     initPressStartMenuPaintable(result)
 
 method updateMeasurement*(this: PressStartMenuPaintable, graphics: Graphics) =

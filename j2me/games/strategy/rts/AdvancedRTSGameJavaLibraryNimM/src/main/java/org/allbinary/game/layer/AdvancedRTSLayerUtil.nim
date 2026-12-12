@@ -55,7 +55,7 @@ proc initAdvancedRTSLayerUtil*(this: AdvancedRTSLayerUtil) =
     discard
 
 proc newAdvancedRTSLayerUtil*(): AdvancedRTSLayerUtil =
-    result = AdvancedRTSLayerUtil()
+    result = jnewNamed(AdvancedRTSLayerUtil(), "org.allbinary.game.layer.AdvancedRTSLayerUtil")
     initAdvancedRTSLayerUtil(result)
 
 proc getInstance*(t: typedesc[AdvancedRTSLayerUtil]): AdvancedRTSLayerUtil {.discardable.} =

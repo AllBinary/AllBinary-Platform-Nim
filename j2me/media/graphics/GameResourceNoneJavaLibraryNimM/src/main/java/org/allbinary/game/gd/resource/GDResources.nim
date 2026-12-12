@@ -53,7 +53,7 @@ proc initGDResources*(this: GDResources) =
     this.initFieldsGDResources()
 
 proc newGDResources*(): GDResources =
-    result = GDResources()
+    result = jnewNamed(GDResources(), "org.allbinary.game.gd.resource.GDResources")
     initGDResources(result)
 
 proc getInstance*(t: typedesc[GDResources]): GDResources {.discardable.} =

@@ -83,7 +83,7 @@ proc initHelpPaintable*(this: HelpPaintable, title: string, backgroundBasicColor
         this.basicColor = basicColor
 
 proc newHelpPaintable*(title: string, backgroundBasicColor: BasicColor, basicColor: BasicColor): HelpPaintable =
-    result = HelpPaintable()
+    result = jnewNamed(HelpPaintable(), "org.allbinary.game.paint.help.HelpPaintable")
     initHelpPaintable(result, title, backgroundBasicColor, basicColor)
 
 method updateMeasurement*(this: HelpPaintable, graphics: Graphics) =

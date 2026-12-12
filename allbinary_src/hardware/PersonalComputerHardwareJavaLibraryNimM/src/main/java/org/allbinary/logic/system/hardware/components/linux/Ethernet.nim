@@ -44,7 +44,7 @@ proc initEthernet*(this: Ethernet, data: string) =
         this.data = data
 
 proc newEthernet*(data: string): Ethernet =
-    result = Ethernet()
+    result = jnewNamed(Ethernet(), "org.allbinary.logic.system.hardware.components.linux.Ethernet")
     initEthernet(result, data)
 
 method compareTo*(this: Ethernet, componentInterface: HardwareComponentInterface): bool {.discardable.} =

@@ -109,11 +109,11 @@ proc initWaypoint*(this: Waypoint, ownerLayer: PathFindingLayerInterface, sound:
         this.ownerLayer = ownerLayer
 
 proc newWaypoint*(ownerLayer: PathFindingLayerInterface, sound: Sound): Waypoint =
-    result = Waypoint()
+    result = jnewNamed(Waypoint(), "org.allbinary.game.layer.waypoint.Waypoint")
     initWaypoint(result, ownerLayer, sound)
 
 method setAllBinaryGameLayerManager*(this: Waypoint, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall WaypointBase(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(WaypointBase(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
         let geographicMapCompositeInterface: GeographicMapCompositeInterface = GeographicMapCompositeInterface(JObject(allBinaryGameLayerManager))
         let geographicMapInterface: BasicGeographicMap = geographicMapCompositeInterface.getGeographicMapInterface()[0]
         let tiledLayer: AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()

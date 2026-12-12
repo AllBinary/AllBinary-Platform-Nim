@@ -59,7 +59,7 @@ proc initAdvertisementCampaignInternalEntityFactory*(this: AdvertisementCampaign
         discard
 
 proc newAdvertisementCampaignInternalEntityFactory*(): AdvertisementCampaignInternalEntityFactory =
-    result = AdvertisementCampaignInternalEntityFactory()
+    result = jnewNamed(AdvertisementCampaignInternalEntityFactory(), "org.allbinary.data.tables.advertisement.campaign.internal.AdvertisementCampaignInternalEntityFactory")
     initAdvertisementCampaignInternalEntityFactory(result)
 
 proc getInstance*(t: typedesc[AdvertisementCampaignInternalEntityFactory]): AdvertisementCampaignInternalEntityInterface {.discardable.} =

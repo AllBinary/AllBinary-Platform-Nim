@@ -34,7 +34,7 @@ proc initPGUtil*(this: PGUtil) =
     discard
 
 proc newPGUtil*(): PGUtil =
-    result = PGUtil()
+    result = jnewNamed(PGUtil(), "org.allbinary.animation.PGUtil")
     initPGUtil(result)
 
 proc getInstance*(t: typedesc[PGUtil]): PGUtil {.discardable.} =

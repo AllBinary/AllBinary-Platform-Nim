@@ -83,7 +83,7 @@ proc initImageComparisonSearchWorker*(this: ImageComparisonSearchWorker, imageSe
         this.imageSearchConstraintsInterface = imageSearchConstraintsInterface
 
 proc newImageComparisonSearchWorker*(imageSearchConstraintsInterface: ImageComparisonSearchConstraintsInterface): ImageComparisonSearchWorker =
-    result = ImageComparisonSearchWorker()
+    result = jnewNamed(ImageComparisonSearchWorker(), "org.allbinary.media.image.search.ImageComparisonSearchWorker")
     initImageComparisonSearchWorker(result, imageSearchConstraintsInterface)
 
 method onImageComparisonResultsEvent*(this: ImageComparisonSearchWorker, imageComparisonResultsEvent: ImageComparisonResultsEvent) {.base.} =

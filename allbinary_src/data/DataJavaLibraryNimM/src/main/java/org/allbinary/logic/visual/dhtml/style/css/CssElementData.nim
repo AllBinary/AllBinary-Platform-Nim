@@ -56,7 +56,7 @@ proc initCssElementData*(this: CssElementData) =
         discard
 
 proc newCssElementData*(): CssElementData =
-    result = CssElementData()
+    result = jnewNamed(CssElementData(), "org.allbinary.logic.visual.dhtml.style.css.CssElementData")
     initCssElementData(result)
 
 when defined(jStaticCheck):

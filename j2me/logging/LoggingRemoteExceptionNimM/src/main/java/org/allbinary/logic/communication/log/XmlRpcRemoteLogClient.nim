@@ -64,7 +64,7 @@ proc initXmlRpcRemoteLogClient*(this: XmlRpcRemoteLogClient, clientInfo: AbeClie
         this.initFieldsXmlRpcRemoteLogClient()
 
 proc newXmlRpcRemoteLogClient*(clientInfo: AbeClientInformationInterface): XmlRpcRemoteLogClient =
-    result = XmlRpcRemoteLogClient()
+    result = jnewNamed(XmlRpcRemoteLogClient(), "org.allbinary.logic.communication.log.XmlRpcRemoteLogClient")
     initXmlRpcRemoteLogClient(result, clientInfo)
 
 method get*(this: XmlRpcRemoteLogClient, anyType: JObject): JObject {.discardable.} =

@@ -48,7 +48,7 @@ proc initPreLoadPlatformImage*(this: PreLoadPlatformImage) =
     initPlatformImage(this)
 
 proc newPreLoadPlatformImage*(): PreLoadPlatformImage =
-    result = PreLoadPlatformImage()
+    result = jnewNamed(PreLoadPlatformImage(), "javax.microedition.lcdui.PreLoadPlatformImage")
     initPreLoadPlatformImage(result)
 
 proc getInstance*(t: typedesc[PreLoadPlatformImage]): PreLoadPlatformImage {.discardable.} =

@@ -45,7 +45,7 @@ proc initInputAutomationTypeJPanel*(this: InputAutomationTypeJPanel) =
         this.initComponents()
 
 proc newInputAutomationTypeJPanel*(): InputAutomationTypeJPanel =
-    result = InputAutomationTypeJPanel()
+    result = jnewNamed(InputAutomationTypeJPanel(), "org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeJPanel")
     initInputAutomationTypeJPanel(result)
 
 method getInputAutomationTypeJComboBox*(this: InputAutomationTypeJPanel): JComboBox {.discardable.} =

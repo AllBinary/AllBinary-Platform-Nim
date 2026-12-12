@@ -41,7 +41,7 @@ proc initStoreTransformer*(this: StoreTransformer, abeClientInformation: AbeClie
         this.setURIResolver(URIResolver(JObject(newStoreUriResolver(this.getTransformInfoInterface(), BasicUriResolver(JObject(this.getURIResolver()))))))
 
 proc newStoreTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): StoreTransformer =
-    result = StoreTransformer()
+    result = jnewNamed(StoreTransformer(), "org.allbinary.logic.visual.transform.StoreTransformer")
     initStoreTransformer(result, abeClientInformation, transformInfoInterface)
 
 when declared(newStoreTransformerHook2):

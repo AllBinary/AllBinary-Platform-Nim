@@ -34,7 +34,7 @@ proc initBaseServiceReference*(this: BaseServiceReference) =
     discard
 
 proc newBaseServiceReference*(): BaseServiceReference =
-    result = BaseServiceReference()
+    result = jnewNamed(BaseServiceReference(), "org.osgi.framework.BaseServiceReference")
     initBaseServiceReference(result)
 
 method getProperty*(this: BaseServiceReference, key: string): JObject {.discardable.} =

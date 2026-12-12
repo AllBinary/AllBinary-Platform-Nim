@@ -82,7 +82,7 @@ proc initAdvancedPlayerOwnedRTSLayers*(this: AdvancedPlayerOwnedRTSLayers) =
     this.initFieldsAdvancedPlayerOwnedRTSLayers()
 
 proc newAdvancedPlayerOwnedRTSLayers*(): AdvancedPlayerOwnedRTSLayers =
-    result = AdvancedPlayerOwnedRTSLayers()
+    result = jnewNamed(AdvancedPlayerOwnedRTSLayers(), "org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers")
     initAdvancedPlayerOwnedRTSLayers(result)
 
 method addUnit*(this: AdvancedPlayerOwnedRTSLayers, rtsLayer: RTSLayer) {.base.} =
@@ -169,7 +169,7 @@ method removeBuilding*(this: AdvancedPlayerOwnedRTSLayers, layerInterface: AllBi
 
 method toString*(this: AdvancedPlayerOwnedRTSLayers): string {.discardable.} =
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall PlayerOwnedRTSLayers(this).toString())
+        stringBuffer.append(procCall(PlayerOwnedRTSLayers(this).toString()))
         stringBuffer.append(" Bases: ")
         stringBuffer.appendint(this.getBaseList().size())
         stringBuffer.append(" Factory: ")

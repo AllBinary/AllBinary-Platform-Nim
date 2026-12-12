@@ -70,7 +70,7 @@ proc initStoreFrontHelperFactory*(this: StoreFrontHelperFactory) =
         discard
 
 proc newStoreFrontHelperFactory*(): StoreFrontHelperFactory =
-    result = StoreFrontHelperFactory()
+    result = jnewNamed(StoreFrontHelperFactory(), "admin.taghelpers.StoreFrontHelperFactory")
     initStoreFrontHelperFactory(result)
 
 method getInstance*(this: StoreFrontHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

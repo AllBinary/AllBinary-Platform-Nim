@@ -37,7 +37,7 @@ proc initSuperCrypt*(this: SuperCrypt, key: int32) =
         discard
 
 proc newSuperCrypt*(key: int32): SuperCrypt =
-    result = SuperCrypt()
+    result = jnewNamed(SuperCrypt(), "org.allbinary.logic.control.crypt.SuperCrypt")
     initSuperCrypt(result, key)
 
 method encrypt*(this: SuperCrypt, value: string): string {.base, discardable.} =

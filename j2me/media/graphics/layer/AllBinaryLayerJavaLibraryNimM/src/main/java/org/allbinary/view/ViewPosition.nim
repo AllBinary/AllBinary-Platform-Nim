@@ -52,7 +52,7 @@ proc initViewPosition*(this: ViewPosition, x: int32, y: int32, z: int32) =
         this.initFieldsViewPosition()
 
 proc newViewPosition*(x: int32, y: int32, z: int32): ViewPosition =
-    result = ViewPosition()
+    result = jnewNamed(ViewPosition(), "org.allbinary.view.ViewPosition")
     initViewPosition(result, x, y, z)
 
 method getX*(this: ViewPosition): int32 {.discardable.} =

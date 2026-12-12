@@ -69,7 +69,7 @@ proc initNumberTextFieldItemValidator*(this: NumberTextFieldItemValidator, textF
         this.maxChars = maxChars
 
 proc newNumberTextFieldItemValidator*(textFieldItem: ABTextFieldItem, maxChars: int32, min: int32, max: int32): NumberTextFieldItemValidator =
-    result = NumberTextFieldItemValidator()
+    result = jnewNamed(NumberTextFieldItemValidator(), "org.allbinary.graphics.form.item.validation.NumberTextFieldItemValidator")
     initNumberTextFieldItemValidator(result, textFieldItem, maxChars, min, max)
 
 method isNumberValid*(this: NumberTextFieldItemValidator, value: int32): bool {.base, discardable.} =

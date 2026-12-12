@@ -39,6 +39,6 @@ proc initMultipassState*(this: MultipassState) =
     this.initFieldsMultipassState()
 
 proc newMultipassState*(): MultipassState =
-    result = MultipassState()
+    result = jnewNamed(MultipassState(), "org.allbinary.media.graphics.geography.pathfinding.MultipassState")
     initMultipassState(result)
 

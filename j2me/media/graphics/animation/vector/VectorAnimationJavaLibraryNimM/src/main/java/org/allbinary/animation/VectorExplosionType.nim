@@ -29,6 +29,6 @@ proc initVectorExplosionType*(this: VectorExplosionType) =
     discard
 
 proc newVectorExplosionType*(): VectorExplosionType =
-    result = VectorExplosionType()
+    result = jnewNamed(VectorExplosionType(), "org.allbinary.animation.VectorExplosionType")
     initVectorExplosionType(result)
 

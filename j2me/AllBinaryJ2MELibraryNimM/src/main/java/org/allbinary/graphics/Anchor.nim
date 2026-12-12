@@ -49,7 +49,7 @@ proc initAnchor*(this: Anchor) =
     discard
 
 proc newAnchor*(): Anchor =
-    result = Anchor()
+    result = jnewNamed(Anchor(), "org.allbinary.graphics.Anchor")
     initAnchor(result)
 
 when defined(jStaticCheck):

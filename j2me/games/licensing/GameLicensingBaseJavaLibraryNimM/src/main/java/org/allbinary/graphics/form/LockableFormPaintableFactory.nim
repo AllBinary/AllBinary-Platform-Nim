@@ -47,7 +47,7 @@ proc initLockableFormPaintableFactory*(this: LockableFormPaintableFactory, locke
         this.lockedIndex = lockedIndex
 
 proc newLockableFormPaintableFactory*(lockedIndex: int32): LockableFormPaintableFactory =
-    result = LockableFormPaintableFactory()
+    result = jnewNamed(LockableFormPaintableFactory(), "org.allbinary.graphics.form.LockableFormPaintableFactory")
     initLockableFormPaintableFactory(result, lockedIndex)
 
 method getInstanceItemPaintable*(this: LockableFormPaintableFactory, paintableForm: PaintableForm): ItemPaintable {.discardable.} =

@@ -38,7 +38,7 @@ proc initMiddleRelativeLayerRelationship*(this: MiddleRelativeLayerRelationship,
         initRelativeLayerRelationship(this, layer, PointFactory.getInstance().createXY(layer.getHalfWidth(), layer.getHalfHeight()), BasicArrayListUtil.getInstance().getImmutableInstance())
 
 proc newMiddleRelativeLayerRelationship*(layer: AllBinaryLayer): MiddleRelativeLayerRelationship =
-    result = MiddleRelativeLayerRelationship()
+    result = jnewNamed(MiddleRelativeLayerRelationship(), "org.allbinary.layer.relationship.MiddleRelativeLayerRelationship")
     initMiddleRelativeLayerRelationship(result, layer)
 
 when declared(newMiddleRelativeLayerRelationshipHook1):

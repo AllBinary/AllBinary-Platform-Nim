@@ -44,7 +44,7 @@ proc initABRunnable*(this: ABRunnable) =
     this.initFieldsABRunnable()
 
 proc newABRunnable*(): ABRunnable =
-    result = ABRunnable()
+    result = jnewNamed(ABRunnable(), "org.allbinary.thread.ABRunnable")
     initABRunnable(result)
 
 method setThread*(this: ABRunnable, thread: JThread) =

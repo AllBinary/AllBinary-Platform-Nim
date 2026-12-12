@@ -58,7 +58,7 @@ proc initExceptionUtil*(this: ExceptionUtil) =
         discard
 
 proc newExceptionUtil*(): ExceptionUtil =
-    result = ExceptionUtil()
+    result = jnewNamed(ExceptionUtil(), "org.allbinary.logic.java.exception.ExceptionUtil")
     initExceptionUtil(result)
 
 method getStackTrace*(this: ExceptionUtil, e: JException): string {.base, discardable.} =

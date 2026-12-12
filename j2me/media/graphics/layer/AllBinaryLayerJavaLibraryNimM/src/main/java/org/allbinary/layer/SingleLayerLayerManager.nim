@@ -34,7 +34,7 @@ proc initSingleLayerLayerManager*(this: SingleLayerLayerManager) =
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newSingleLayerLayerManager*(): SingleLayerLayerManager =
-    result = SingleLayerLayerManager()
+    result = jnewNamed(SingleLayerLayerManager(), "org.allbinary.layer.SingleLayerLayerManager")
     initSingleLayerLayerManager(result)
 
 when declared(newSingleLayerLayerManagerHook0):

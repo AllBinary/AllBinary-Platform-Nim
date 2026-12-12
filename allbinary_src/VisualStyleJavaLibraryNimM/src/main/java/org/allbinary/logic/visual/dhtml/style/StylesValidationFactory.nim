@@ -92,7 +92,7 @@ proc initStylesValidationFactory*(this: StylesValidationFactory) =
         discard
 
 proc newStylesValidationFactory*(): StylesValidationFactory =
-    result = StylesValidationFactory()
+    result = jnewNamed(StylesValidationFactory(), "org.allbinary.logic.visual.dhtml.style.StylesValidationFactory")
     initStylesValidationFactory(result)
 
 method getInstance*(this: StylesValidationFactory, document: Document): BasicArrayList {.base, discardable.} =

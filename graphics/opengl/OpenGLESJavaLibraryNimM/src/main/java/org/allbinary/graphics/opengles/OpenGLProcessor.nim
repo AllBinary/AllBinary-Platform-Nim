@@ -30,7 +30,7 @@ proc initOpenGLProcessor*(this: OpenGLProcessor) =
     this.initFieldsOpenGLProcessor()
 
 proc newOpenGLProcessor*(): OpenGLProcessor =
-    result = OpenGLProcessor()
+    result = jnewNamed(OpenGLProcessor(), "org.allbinary.graphics.opengles.OpenGLProcessor")
     initOpenGLProcessor(result)
 
 method process*(this: OpenGLProcessor, gl: GL10) {.base.} =

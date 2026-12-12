@@ -55,7 +55,7 @@ proc initSpeedTechnology*(this: SpeedTechnology, maxLevel: int32) =
         this.maxLevel = maxLevel
 
 proc newSpeedTechnology*(maxLevel: int32): SpeedTechnology =
-    result = SpeedTechnology()
+    result = jnewNamed(SpeedTechnology(), "org.allbinary.game.rts.technology.SpeedTechnology")
     initSpeedTechnology(result, maxLevel)
 
 method isCompleted*(this: SpeedTechnology): bool {.discardable.} =

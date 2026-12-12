@@ -60,7 +60,7 @@ proc initDownloadItemsHelper*(this: DownloadItemsHelper, hashMap: HashMap, pageC
         this.portion = newPortion(hashMap)
 
 proc newDownloadItemsHelper*(hashMap: HashMap, pageContext: PageContext): DownloadItemsHelper =
-    result = DownloadItemsHelper()
+    result = jnewNamed(DownloadItemsHelper(), "admin.taghelpers.DownloadItemsHelper")
     initDownloadItemsHelper(result, hashMap, pageContext)
 
 method create*(this: DownloadItemsHelper): string {.discardable.} =

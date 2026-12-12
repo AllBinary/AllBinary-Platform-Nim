@@ -39,7 +39,7 @@ proc initConstructorUtil*(this: ConstructorUtil) =
         discard
 
 proc newConstructorUtil*(): ConstructorUtil =
-    result = ConstructorUtil()
+    result = jnewNamed(ConstructorUtil(), "org.allbinary.logic.java.anyType.ConstructorUtil")
     initConstructorUtil(result)
 
 proc viewAll*(t: typedesc[ConstructorUtil], myClass: string, lineBreak: string): string {.discardable.} =

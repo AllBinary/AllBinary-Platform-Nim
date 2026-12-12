@@ -66,7 +66,7 @@ proc initWorkFlowHelper*(this: WorkFlowHelper, hashMap: HashMap, pageContext: Pa
         this.portion = newPortion(hashMap)
 
 proc newWorkFlowHelper*(hashMap: HashMap, pageContext: PageContext): WorkFlowHelper =
-    result = WorkFlowHelper()
+    result = jnewNamed(WorkFlowHelper(), "admin.taghelpers.WorkFlowHelper")
     initWorkFlowHelper(result, hashMap, pageContext)
 
 method drop*(this: WorkFlowHelper): string {.discardable.} =

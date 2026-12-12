@@ -94,7 +94,7 @@ proc initMineCountedPickedUpLayerInterfaceFactory*(this: MineCountedPickedUpLaye
         this.initFieldsMineCountedPickedUpLayerInterfaceFactory()
 
 proc newMineCountedPickedUpLayerInterfaceFactory*(): MineCountedPickedUpLayerInterfaceFactory =
-    result = MineCountedPickedUpLayerInterfaceFactory()
+    result = jnewNamed(MineCountedPickedUpLayerInterfaceFactory(), "org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory")
     initMineCountedPickedUpLayerInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[MineCountedPickedUpLayerInterfaceFactory]): PickedUpLayerInterfaceFactoryInterface {.discardable.} =

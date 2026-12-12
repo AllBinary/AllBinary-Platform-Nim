@@ -41,7 +41,7 @@ proc initMultiPlayerGameFeatureFactory*(this: MultiPlayerGameFeatureFactory) =
         discard
 
 proc newMultiPlayerGameFeatureFactory*(): MultiPlayerGameFeatureFactory =
-    result = MultiPlayerGameFeatureFactory()
+    result = jnewNamed(MultiPlayerGameFeatureFactory(), "org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory")
     initMultiPlayerGameFeatureFactory(result)
 
 method addCommands*(this: MultiPlayerGameFeatureFactory, anyType: JObject) {.base.} =

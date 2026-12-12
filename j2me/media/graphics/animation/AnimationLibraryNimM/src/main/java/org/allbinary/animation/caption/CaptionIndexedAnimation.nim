@@ -97,7 +97,7 @@ proc initCaptionIndexedAnimation*(this: CaptionIndexedAnimation, animationInterf
         this.player.start()
 
 proc newCaptionIndexedAnimation*(animationInterface: Animation, movieIndexedAnimationInterface: IndexedAnimation, player: Player, captionDx: int32, captionDy: int32, dx: int32, dy: int32, time: int32, animationBehavior: AnimationBehavior): CaptionIndexedAnimation =
-    result = CaptionIndexedAnimation()
+    result = jnewNamed(CaptionIndexedAnimation(), "org.allbinary.animation.caption.CaptionIndexedAnimation")
     initCaptionIndexedAnimation(result, animationInterface, movieIndexedAnimationInterface, player, captionDx, captionDy, dx, dy, time, animationBehavior)
 
 method nextFrame*(this: CaptionIndexedAnimation) =

@@ -49,7 +49,7 @@ proc initVectorUtil*(this: VectorUtil) =
     discard
 
 proc newVectorUtil*(): VectorUtil =
-    result = VectorUtil()
+    result = jnewNamed(VectorUtil(), "org.allbinary.logic.VectorUtil")
     initVectorUtil(result)
 
 proc getInstance*(t: typedesc[VectorUtil]): VectorUtil {.discardable.} =

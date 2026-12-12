@@ -40,7 +40,7 @@ proc initNamedAngle*(this: NamedAngle, angle: int16, name: string) =
         this.name = name
 
 proc newNamedAngle*(angle: int16, name: string): NamedAngle =
-    result = NamedAngle()
+    result = jnewNamed(NamedAngle(), "org.allbinary.math.NamedAngle")
     initNamedAngle(result, angle, name)
 
 when declared(newNamedAngleHook2):

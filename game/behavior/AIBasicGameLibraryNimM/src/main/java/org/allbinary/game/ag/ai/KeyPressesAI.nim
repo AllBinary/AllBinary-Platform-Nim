@@ -67,7 +67,7 @@ proc initKeyPressesAI*(this: KeyPressesAI, hashtable: ABHashtable, ownerLayerInt
                 this.keys[index] = jUnboxInteger(hashtable.get(JObject(JObject(objectArray[index]))))
 
 proc newKeyPressesAI*(hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): KeyPressesAI =
-    result = KeyPressesAI()
+    result = jnewNamed(KeyPressesAI(), "org.allbinary.game.ag.ai.KeyPressesAI")
     initKeyPressesAI(result, hashtable, ownerLayerInterface, gameInput)
 
 method processAI*(this: KeyPressesAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -76,7 +76,7 @@ method processAI*(this: KeyPressesAI, allBinaryLayerManager: AllBinaryLayerManag
                 var index: int32 = 0
                 while index < this.keys.length:
                     defer: index = index +% 1
-                    jSuperStatement(procCall BasicAI(this).processKeyAI(this.keys[index].intValue()))
+                    jSuperStatement(procCall(BasicAI(this).processKeyAI(this.keys[index].intValue())))
 
 method toggle*(this: KeyPressesAI) {.base.} =
         if this.isOn():

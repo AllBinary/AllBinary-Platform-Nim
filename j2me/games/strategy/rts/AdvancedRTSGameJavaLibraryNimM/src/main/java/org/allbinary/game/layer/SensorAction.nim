@@ -37,6 +37,6 @@ proc initSensorAction*(this: SensorAction, name: string) =
         this.name = name
 
 proc newSensorAction*(name: string): SensorAction =
-    result = SensorAction()
+    result = jnewNamed(SensorAction(), "org.allbinary.game.layer.SensorAction")
     initSensorAction(result, name)
 

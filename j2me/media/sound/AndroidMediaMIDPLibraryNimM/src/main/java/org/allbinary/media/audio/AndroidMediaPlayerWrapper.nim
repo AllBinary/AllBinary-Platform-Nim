@@ -110,11 +110,11 @@ proc initAndroidMediaPlayerWrapper*(this: AndroidMediaPlayerWrapper, resource: s
             raise e
 
 proc newAndroidMediaPlayerWrapper*(resource: string): AndroidMediaPlayerWrapper =
-    result = AndroidMediaPlayerWrapper()
+    result = jnewNamed(AndroidMediaPlayerWrapper(), "org.allbinary.media.audio.AndroidMediaPlayerWrapper")
     initAndroidMediaPlayerWrapper(result, resource)
 
 method setLoopCount*(this: AndroidMediaPlayerWrapper, count: int32) =
-        jSuperStatement(procCall BasicPlayer(this).setLoopCount(count))
+        jSuperStatement(procCall(BasicPlayer(this).setLoopCount(count)))
         if (not jSame(this.mediaPlayer, NullAndroidCanvas.NULL_MEDIA_PLAYER)) and (not jIsNil(this.mediaPlayer)):
             if count == 0:
                 this.mediaPlayer.setLooping(false)
@@ -123,10 +123,10 @@ method setLoopCount*(this: AndroidMediaPlayerWrapper, count: int32) =
                 discard
 
 method addPlayerListener*(this: AndroidMediaPlayerWrapper, playerListener: PlayerListener) =
-        jSuperStatement(procCall BasicPlayer(this).addPlayerListener(playerListener))
+        jSuperStatement(procCall(BasicPlayer(this).addPlayerListener(playerListener)))
 
 method removePlayerListener*(this: AndroidMediaPlayerWrapper, playerListener: PlayerListener) =
-        jSuperStatement(procCall BasicPlayer(this).removePlayerListener(playerListener))
+        jSuperStatement(procCall(BasicPlayer(this).removePlayerListener(playerListener)))
 
 method getState*(this: AndroidMediaPlayerWrapper): int32 {.discardable.} =
         if this.mediaPlayer.isPlaying():
@@ -148,7 +148,7 @@ method start*(this: AndroidMediaPlayerWrapper) =
                 this.mediaPlayer.pause()
                 this.mediaPlayer.seekTo(0)
             this.mediaPlayer.start()
-            jSuperStatement(procCall BasicPlayer(this).start())
+            jSuperStatement(procCall(BasicPlayer(this).start()))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.START_METHOD_NAME, e)
@@ -157,7 +157,7 @@ method stop*(this: AndroidMediaPlayerWrapper) =
         try:
             this.mediaPlayer.stop()
             this.mediaPlayer.prepare()
-            jSuperStatement(procCall BasicPlayer(this).stop())
+            jSuperStatement(procCall(BasicPlayer(this).stop()))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "stop", e)

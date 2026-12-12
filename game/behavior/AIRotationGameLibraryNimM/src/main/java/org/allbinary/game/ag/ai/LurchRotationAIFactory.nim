@@ -42,7 +42,7 @@ proc initLurchRotationAIFactory*(this: LurchRotationAIFactory) =
     discard
 
 proc newLurchRotationAIFactory*(): LurchRotationAIFactory =
-    result = LurchRotationAIFactory()
+    result = jnewNamed(LurchRotationAIFactory(), "org.allbinary.game.ag.ai.LurchRotationAIFactory")
     initLurchRotationAIFactory(result)
 
 method getInstance*(this: LurchRotationAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

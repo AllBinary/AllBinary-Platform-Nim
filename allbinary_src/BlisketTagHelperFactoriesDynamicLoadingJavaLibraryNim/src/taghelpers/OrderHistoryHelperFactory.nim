@@ -68,7 +68,7 @@ proc initOrderHistoryHelperFactory*(this: OrderHistoryHelperFactory) =
         discard
 
 proc newOrderHistoryHelperFactory*(): OrderHistoryHelperFactory =
-    result = OrderHistoryHelperFactory()
+    result = jnewNamed(OrderHistoryHelperFactory(), "taghelpers.OrderHistoryHelperFactory")
     initOrderHistoryHelperFactory(result)
 
 proc getInstance*(t: typedesc[OrderHistoryHelperFactory], hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -63,7 +63,7 @@ proc initBasicProjectileWeaponPart*(this: BasicProjectileWeaponPart, animationIn
         this.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool
 
 proc newBasicProjectileWeaponPart*(animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): BasicProjectileWeaponPart =
-    result = BasicProjectileWeaponPart()
+    result = jnewNamed(BasicProjectileWeaponPart(), "org.allbinary.game.part.weapon.BasicProjectileWeaponPart")
     initBasicProjectileWeaponPart(result, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, weaponProperties, scoreableInterface, relativeRelationship)
 
 method processScore*(this: BasicProjectileWeaponPart, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface) =

@@ -54,7 +54,7 @@ proc initUserEmailEventsConfigurationMapping*(this: UserEmailEventsConfiguration
         this.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
 
 proc newUserEmailEventsConfigurationMapping*(userEmailEventsConfigurationInterface: UserEmailEventsConfigurationInterface): UserEmailEventsConfigurationMapping =
-    result = UserEmailEventsConfigurationMapping()
+    result = jnewNamed(UserEmailEventsConfigurationMapping(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationMapping")
     initUserEmailEventsConfigurationMapping(result, userEmailEventsConfigurationInterface)
 
 method toHashMap*(this: UserEmailEventsConfigurationMapping): HashMap {.discardable.} =

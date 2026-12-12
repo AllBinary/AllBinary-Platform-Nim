@@ -45,7 +45,7 @@ proc initPlayerType*(this: PlayerType, name: string, value: int32) =
         this.id = value
 
 proc newPlayerType*(name: string, value: int32): PlayerType =
-    result = PlayerType()
+    result = jnewNamed(PlayerType(), "org.allbinary.game.PlayerType")
     initPlayerType(result, name, value)
 
 method getId*(this: PlayerType): int32 {.base, discardable.} =

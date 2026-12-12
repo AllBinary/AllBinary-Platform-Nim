@@ -97,7 +97,7 @@ proc initGameSkill*(this: GameSkill, gameSkillType: GameSkillType, extra: string
         GameSkill.hashMap.put(newStringMaker().append(this.getGameSkillType().getName()).append(CommonSeps.getInstance().SPACE).append(extra).toString(), this)
 
 proc newGameSkill*(gameSkillType: GameSkillType, extra: string, time: int32): GameSkill =
-    result = GameSkill()
+    result = jnewNamed(GameSkill(), "org.allbinary.input.automation.module.game.skill.GameSkill")
     initGameSkill(result, gameSkillType, extra, time)
 
 method getGameSkillType*(this: GameSkill): GameSkillType {.base, discardable.} =

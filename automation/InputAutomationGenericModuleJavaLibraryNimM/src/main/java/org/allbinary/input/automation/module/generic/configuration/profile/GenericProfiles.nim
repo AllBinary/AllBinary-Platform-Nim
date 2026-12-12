@@ -160,7 +160,7 @@ proc initGenericProfiles*(this: GenericProfiles, fileName: string) =
         this.getDefaultListModelHelper().initDefaultModelList()
 
 proc newGenericProfiles*(fileName: string): GenericProfiles =
-    result = GenericProfiles()
+    result = jnewNamed(GenericProfiles(), "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles")
     initGenericProfiles(result, fileName)
 
 method initProfiles*(this: GenericProfiles, node: Node) {.base.} =
@@ -206,7 +206,7 @@ method toXmlNode*(this: GenericProfiles, document: Document): Node {.discardable
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var genericProfile: GenericProfile = GenericProfile(JObject(this.hashMap.get(jstr(nameArray[index]))))
+                var genericProfile: GenericProfile = GenericProfile(JObject(this.hashMap.get(jCastString(nameArray[index]))))
                 node.appendChild(genericProfile.toXmlNode(document))
         return node
 

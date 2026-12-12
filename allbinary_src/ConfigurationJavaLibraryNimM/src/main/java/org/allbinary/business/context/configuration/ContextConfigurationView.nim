@@ -67,7 +67,7 @@ proc initContextConfigurationView*(this: ContextConfigurationView, node: Node) =
         this.contextConfigurationInterface.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(JObject(emailServerConfigurationView.getEmailConfigurationInterface())))
 
 proc newContextConfigurationView*(node: Node): ContextConfigurationView =
-    result = ContextConfigurationView()
+    result = jnewNamed(ContextConfigurationView(), "org.allbinary.business.context.configuration.ContextConfigurationView")
     initContextConfigurationView(result, node)
 
 proc initContextConfigurationView*(this: ContextConfigurationView, contextConfigurationInterface: ContextConfigurationInterface) =
@@ -75,7 +75,7 @@ proc initContextConfigurationView*(this: ContextConfigurationView, contextConfig
         this.contextConfigurationInterface = contextConfigurationInterface
 
 proc newContextConfigurationView*(contextConfigurationInterface: ContextConfigurationInterface): ContextConfigurationView =
-    result = ContextConfigurationView()
+    result = jnewNamed(ContextConfigurationView(), "org.allbinary.business.context.configuration.ContextConfigurationView")
     initContextConfigurationView(result, contextConfigurationInterface)
 
 method getContextConfigurationInterface*(this: ContextConfigurationView): ContextConfigurationInterface {.base, discardable.} =

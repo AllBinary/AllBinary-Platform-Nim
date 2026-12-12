@@ -54,7 +54,7 @@ proc initImageCacheRunnable*(this: ImageCacheRunnable, jouter: ConcurrentImageLo
         this.imageCache = imageCache
 
 proc newImageCacheRunnable*(jouter: ConcurrentImageLoadingProcessor, imageCache: ImageCache): ImageCacheRunnable =
-    result = ImageCacheRunnable()
+    result = jnewNamed(ImageCacheRunnable(), "org.allbinary.thread.ImageCacheRunnable")
     initImageCacheRunnable(result, jouter, imageCache)
 
 method run*(this: ImageCacheRunnable) =

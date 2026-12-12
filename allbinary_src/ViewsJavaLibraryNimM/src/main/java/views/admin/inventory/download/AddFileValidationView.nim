@@ -141,12 +141,12 @@ proc initAddFileValidationView*(this: AddFileValidationView, transformInfoInterf
         this.initFieldsAddFileValidationView()
 
 proc newAddFileValidationView*(transformInfoInterface: TransformInfoInterface): AddFileValidationView =
-    result = AddFileValidationView()
+    result = jnewNamed(AddFileValidationView(), "views.admin.inventory.download.AddFileValidationView")
     initAddFileValidationView(result, transformInfoInterface)
 
 method isValid*(this: AddFileValidationView): bool {.base, discardable.} =
         try:
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if StringValidationUtil.getInstance().isEmpty(command) or (jCompareTo(command, AddFileValidationView.ADDPRODUCT) != 0 and jCompareTo(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0):
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                     this.logUtilOfAddFileValidationView.putF(jstr("Invalid AdminCommand=") & jstr(command), this, this.commonStrings.IS_VALID)
@@ -251,7 +251,7 @@ method toValidationInfoNode*(this: AddFileValidationView, document: Document): N
 method validationInfo*(this: AddFileValidationView): string {.base, discardable.} =
         try:
             var stringBuffer: StringMaker = newStringMaker()
-            var command: string = jstr(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
+            var command: string = jCastString(this.getRequestHashMap().get(GLOBALS2.ADMINCOMMAND))
             if StringValidationUtil.getInstance().isEmpty(command) or (jCompareTo(command, AddFileValidationView.ADDPRODUCT) != 0 and jCompareTo(command, AddFileValidationView.ADDANOTHERDOWNLOADABLE) != 0):
                 return StringUtil.getInstance().EMPTY_STRING
             if (jIsNil(this.itemInterface)):
@@ -372,7 +372,7 @@ method validationInfo*(this: AddFileValidationView, stringBuffer: StringMaker, f
                 stringBuffer.append("<br/>")
 
 method getTransformInfoInterface*(this: AddFileValidationView): TransformInfoInterface {.discardable.} =
-        return procCall DownloadableInventoryItemView(this).getTransformInfoInterface()
+        return procCall(DownloadableInventoryItemView(this).getTransformInfoInterface())
 
 when declared(newAddFileValidationViewHook1):
     newAddFileValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView = newAddFileValidationView(transformInfoInterface)

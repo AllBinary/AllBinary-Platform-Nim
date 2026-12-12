@@ -131,7 +131,7 @@ proc initThreadPool*(this: ThreadPool, poolName: string, numThreads: int32, prio
         this.numThreads = numThreads
 
 proc newThreadPool*(poolName: string, numThreads: int32, priority: int32): ThreadPool =
-    result = ThreadPool()
+    result = jnewNamed(ThreadPool(), "org.allbinary.thread.ThreadPool")
     initThreadPool(result, poolName, numThreads, priority)
 
 method init*(this: ThreadPool) {.base.} =

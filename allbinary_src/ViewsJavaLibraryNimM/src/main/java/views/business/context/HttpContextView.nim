@@ -61,7 +61,7 @@ proc initHttpContextView*(this: HttpContextView, transformInfoInterface: Transfo
         this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
 
 proc newHttpContextView*(transformInfoInterface: TransformInfoInterface): HttpContextView =
-    result = HttpContextView()
+    result = jnewNamed(HttpContextView(), "views.business.context.HttpContextView")
     initHttpContextView(result, transformInfoInterface)
 
 method view*(this: HttpContextView): string {.discardable.} =

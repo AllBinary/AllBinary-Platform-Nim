@@ -34,7 +34,7 @@ proc initTracking*(this: Tracking) =
         discard
 
 proc newTracking*(): Tracking =
-    result = Tracking()
+    result = jnewNamed(Tracking(), "org.allbinary.game.tracking.Tracking")
     initTracking(result)
 
 method paint*(this: Tracking, graphics: Graphics) {.base.} =

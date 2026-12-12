@@ -43,7 +43,7 @@ proc initNullRotationAnimation2*(this: NullRotationAnimation2) =
         initNullRotationAnimation(this, AngleInfo.getInstance(AngleFactory.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), newIndexedAnimationBehavior(1, 250))
 
 proc newNullRotationAnimation2*(): NullRotationAnimation2 =
-    result = NullRotationAnimation2()
+    result = jnewNamed(NullRotationAnimation2(), "org.allbinary.animation.NullRotationAnimation2")
     initNullRotationAnimation2(result)
 
 method paintXY*(this: NullRotationAnimation2, graphics: Graphics, x: int32, y: int32) =

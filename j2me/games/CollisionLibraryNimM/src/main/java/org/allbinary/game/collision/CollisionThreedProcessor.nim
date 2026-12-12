@@ -20,7 +20,7 @@ proc initCollisionThreedProcessor*(this: CollisionThreedProcessor) =
     initCollisionProcessor(this)
 
 proc newCollisionThreedProcessor*(): CollisionThreedProcessor =
-    result = CollisionThreedProcessor()
+    result = jnewNamed(CollisionThreedProcessor(), "org.allbinary.game.collision.CollisionThreedProcessor")
     initCollisionThreedProcessor(result)
 
 method isCollision*(this: CollisionThreedProcessor, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.discardable.} =

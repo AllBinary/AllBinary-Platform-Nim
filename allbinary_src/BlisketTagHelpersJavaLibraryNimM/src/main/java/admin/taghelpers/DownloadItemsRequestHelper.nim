@@ -72,7 +72,7 @@ proc initDownloadItemsRequestHelper*(this: DownloadItemsRequestHelper, hashMap: 
         this.downloadableItem = downloadableInventoryItemView.getDownloadableItem()
 
 proc newDownloadItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): DownloadItemsRequestHelper =
-    result = DownloadItemsRequestHelper()
+    result = jnewNamed(DownloadItemsRequestHelper(), "admin.taghelpers.DownloadItemsRequestHelper")
     initDownloadItemsRequestHelper(result, hashMap, pageContext)
 
 method insert*(this: DownloadItemsRequestHelper): string {.discardable.} =

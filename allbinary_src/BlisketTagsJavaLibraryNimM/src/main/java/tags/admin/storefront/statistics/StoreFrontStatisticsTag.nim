@@ -41,7 +41,7 @@ proc initStoreFrontStatisticsTag*(this: StoreFrontStatisticsTag) =
         discard
 
 proc newStoreFrontStatisticsTag*(): StoreFrontStatisticsTag =
-    result = StoreFrontStatisticsTag()
+    result = jnewNamed(StoreFrontStatisticsTag(), "tags.admin.storefront.statistics.StoreFrontStatisticsTag")
     initStoreFrontStatisticsTag(result)
 
 method doStartTag*(this: StoreFrontStatisticsTag): int32 {.discardable.} =
@@ -53,7 +53,7 @@ method doStartTag*(this: StoreFrontStatisticsTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

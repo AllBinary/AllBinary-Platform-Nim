@@ -36,7 +36,7 @@ proc initInitTag*(this: InitTag) =
         this.setTagRequestHelperFactory(newInitHelperFactory())
 
 proc newInitTag*(): InitTag =
-    result = InitTag()
+    result = jnewNamed(InitTag(), "admin.tags.InitTag")
     initInitTag(result)
 
 when declared(newInitTagHook0):

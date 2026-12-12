@@ -60,7 +60,7 @@ proc initGameCanvasRunnable*(this: GameCanvasRunnable, allBinaryGameCanvas: AllB
         this.allBinaryGameCanvas = allBinaryGameCanvas
 
 proc newGameCanvasRunnable*(allBinaryGameCanvas: AllBinaryGameCanvas): GameCanvasRunnable =
-    result = GameCanvasRunnable()
+    result = jnewNamed(GameCanvasRunnable(), "org.allbinary.game.displayable.canvas.GameCanvasRunnable")
     initGameCanvasRunnable(result, allBinaryGameCanvas)
 
 method run*(this: GameCanvasRunnable) =

@@ -90,7 +90,7 @@ proc initFormInputProcessor*(this: FormInputProcessor, allBinaryGameCanvas: AllB
         this.allBinaryGameCanvas = allBinaryGameCanvas
 
 proc newFormInputProcessor*(allBinaryGameCanvas: AllBinaryGameCanvas): FormInputProcessor =
-    result = FormInputProcessor()
+    result = jnewNamed(FormInputProcessor(), "org.allbinary.game.displayable.canvas.FormInputProcessor")
     initFormInputProcessor(result, allBinaryGameCanvas)
 
 method keyPressedByDevice*(this: FormInputProcessor, keyCode: int32, deviceId: int32) =

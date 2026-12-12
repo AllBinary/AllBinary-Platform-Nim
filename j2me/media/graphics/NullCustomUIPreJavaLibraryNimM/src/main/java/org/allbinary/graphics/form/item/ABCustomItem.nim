@@ -66,7 +66,7 @@ proc initABCustomItem*(this: ABCustomItem, label: string, backgroundBasicColor: 
         discard
 
 proc newABCustomItem*(label: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ABCustomItem =
-    result = ABCustomItem()
+    result = jnewNamed(ABCustomItem(), "org.allbinary.graphics.form.item.ABCustomItem")
     initABCustomItem(result, label, backgroundBasicColor, foregroundBasicColor)
 
 method setOwner*(this: ABCustomItem, owner: Screen) {.base.} =

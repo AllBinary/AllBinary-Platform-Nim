@@ -38,7 +38,7 @@ proc initGameState*(this: GameState, name: string, state: int32) =
         this.name = name
 
 proc newGameState*(name: string, state: int32): GameState =
-    result = GameState()
+    result = jnewNamed(GameState(), "org.allbinary.game.state.GameState")
     initGameState(result, name, state)
 
 method toString*(this: GameState): string {.discardable.} =

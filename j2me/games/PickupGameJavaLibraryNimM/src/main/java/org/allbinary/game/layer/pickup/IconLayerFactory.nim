@@ -34,7 +34,7 @@ proc initIconLayerFactory*(this: IconLayerFactory) =
     discard
 
 proc newIconLayerFactory*(): IconLayerFactory =
-    result = IconLayerFactory()
+    result = jnewNamed(IconLayerFactory(), "org.allbinary.game.layer.pickup.IconLayerFactory")
     initIconLayerFactory(result)
 
 proc getInstance*(t: typedesc[IconLayerFactory], animationInterface: Animation, width: int32, height: int32): IconLayer {.discardable.} =

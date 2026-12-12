@@ -42,7 +42,7 @@ proc initAccelerometerSensorUpdateProcessor*(this: AccelerometerSensorUpdateProc
     initProcessor(this)
 
 proc newAccelerometerSensorUpdateProcessor*(): AccelerometerSensorUpdateProcessor =
-    result = AccelerometerSensorUpdateProcessor()
+    result = jnewNamed(AccelerometerSensorUpdateProcessor(), "org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor")
     initAccelerometerSensorUpdateProcessor(result)
 
 method process*(this: AccelerometerSensorUpdateProcessor) =

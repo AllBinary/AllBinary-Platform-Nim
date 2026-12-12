@@ -62,7 +62,7 @@ proc initRTSLayerTextAnimation*(this: RTSLayerTextAnimation, text: string, image
         this.image = image
 
 proc newRTSLayerTextAnimation*(text: string, image: JQ_javax_microedition_lcdui_ImageModule.Image): RTSLayerTextAnimation =
-    result = RTSLayerTextAnimation()
+    result = jnewNamed(RTSLayerTextAnimation(), "org.allbinary.game.layer.item.RTSLayerTextAnimation")
     initRTSLayerTextAnimation(result, text, image)
 
 method updateMeasurement*(this: RTSLayerTextAnimation, graphics: Graphics) =
@@ -72,7 +72,7 @@ method updateMeasurement*(this: RTSLayerTextAnimation, graphics: Graphics) =
 
 method paintXY*(this: RTSLayerTextAnimation, graphics: Graphics, x: int32, y: int32) =
         this.myFontProcessor.process(graphics)
-        jSuperStatement(procCall Animation(this).paintXY(graphics, x, y))
+        jSuperStatement(procCall(Animation(this).paintXY(graphics, x, y)))
         let adjustedCostY: int32 = this.image.getHeight() -% this.fontHeight
         graphics.drawString(this.text, x, y +% adjustedCostY, 0)
 

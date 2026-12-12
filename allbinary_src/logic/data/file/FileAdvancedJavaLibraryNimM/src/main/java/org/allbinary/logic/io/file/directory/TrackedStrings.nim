@@ -71,7 +71,7 @@ proc initTrackedStrings*(this: TrackedStrings) =
     this.initFieldsTrackedStrings()
 
 proc newTrackedStrings*(): TrackedStrings =
-    result = TrackedStrings()
+    result = jnewNamed(TrackedStrings(), "org.allbinary.logic.io.file.directory.TrackedStrings")
     initTrackedStrings(result)
 
 proc getInstance*(t: typedesc[TrackedStrings]): TrackedStrings {.discardable.} =

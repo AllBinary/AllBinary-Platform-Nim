@@ -49,7 +49,7 @@ proc initAllBinaryRenderer*(this: AllBinaryRenderer) =
     discard
 
 proc newAllBinaryRenderer*(): AllBinaryRenderer =
-    result = AllBinaryRenderer()
+    result = jnewNamed(AllBinaryRenderer(), "org.allbinary.android.view.AllBinaryRenderer")
     initAllBinaryRenderer(result)
 
 proc getInstance*(t: typedesc[AllBinaryRenderer]): AllBinaryRenderer {.discardable.} =

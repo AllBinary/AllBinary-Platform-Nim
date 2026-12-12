@@ -137,7 +137,7 @@ proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryP
         this.log()
 
 proc newCategory*(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): Category =
-    result = Category()
+    result = jnewNamed(Category(), "org.allbinary.business.category.Category")
     initCategory(result, categoryPropertiesFactoryInterface)
 
 proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32) =
@@ -147,7 +147,7 @@ proc initCategory*(this: Category, categoryPropertiesFactoryInterface: CategoryP
         this.log()
 
 proc newCategory*(categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32): Category =
-    result = Category()
+    result = jnewNamed(Category(), "org.allbinary.business.category.Category")
     initCategory(result, categoryPropertiesFactoryInterface, level)
 
 proc initCategory*(this: Category, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) =
@@ -157,7 +157,7 @@ proc initCategory*(this: Category, rootCategoryInterface: CategoryInterface, par
         this.log()
 
 proc newCategory*(rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): Category =
-    result = Category()
+    result = jnewNamed(Category(), "org.allbinary.business.category.Category")
     initCategory(result, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
 
 method getKey*(this: Category): JObject {.discardable.} =

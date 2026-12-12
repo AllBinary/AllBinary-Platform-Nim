@@ -75,7 +75,7 @@ proc initSolarisOperatingSystemFactory*(this: SolarisOperatingSystemFactory) =
         discard
 
 proc newSolarisOperatingSystemFactory*(): SolarisOperatingSystemFactory =
-    result = SolarisOperatingSystemFactory()
+    result = jnewNamed(SolarisOperatingSystemFactory(), "org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory")
     initSolarisOperatingSystemFactory(result)
 
 method getOperatingSystemInstance*(this: SolarisOperatingSystemFactory): GenericOperatingSystem {.base, discardable.} =

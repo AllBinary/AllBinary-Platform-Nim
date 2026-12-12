@@ -71,7 +71,7 @@ proc initArtificialIntelligenceInterfaceFactoryInterfaceFactory*(this: Artificia
     this.initFieldsArtificialIntelligenceInterfaceFactoryInterfaceFactory()
 
 proc newArtificialIntelligenceInterfaceFactoryInterfaceFactory*(): ArtificialIntelligenceInterfaceFactoryInterfaceFactory =
-    result = ArtificialIntelligenceInterfaceFactoryInterfaceFactory()
+    result = jnewNamed(ArtificialIntelligenceInterfaceFactoryInterfaceFactory(), "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory")
     initArtificialIntelligenceInterfaceFactoryInterfaceFactory(result)
 
 method clear*(this: ArtificialIntelligenceInterfaceFactoryInterfaceFactory) {.base.} =

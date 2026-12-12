@@ -36,7 +36,7 @@ proc initIntArrayUtil*(this: IntArrayUtil) =
         discard
 
 proc newIntArrayUtil*(): IntArrayUtil =
-    result = IntArrayUtil()
+    result = jnewNamed(IntArrayUtil(), "org.allbinary.logic.java.array.IntArrayUtil")
     initIntArrayUtil(result)
 
 proc toString*(t: typedesc[IntArrayUtil], array: JArray[int32]): string {.discardable.} =

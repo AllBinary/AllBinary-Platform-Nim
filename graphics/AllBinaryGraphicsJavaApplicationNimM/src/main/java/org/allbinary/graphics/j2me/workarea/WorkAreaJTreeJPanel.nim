@@ -127,7 +127,7 @@ proc initWorkAreaJTreeJPanel*(this: WorkAreaJTreeJPanel, workAreaName: string) =
         this.highlightedBasicArrayList = newBasicArrayListD()
 
 proc newWorkAreaJTreeJPanel*(workAreaName: string): WorkAreaJTreeJPanel =
-    result = WorkAreaJTreeJPanel()
+    result = jnewNamed(WorkAreaJTreeJPanel(), "org.allbinary.graphics.j2me.workarea.WorkAreaJTreeJPanel")
     initWorkAreaJTreeJPanel(result, workAreaName)
 
 method add*(this: WorkAreaJTreeJPanel, treeNode: MutableTreeNode) =

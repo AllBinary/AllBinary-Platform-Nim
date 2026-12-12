@@ -63,7 +63,7 @@ proc initAnimationFactoryImageScaleUtil*(this: AnimationFactoryImageScaleUtil) =
     this.initFieldsAnimationFactoryImageScaleUtil()
 
 proc newAnimationFactoryImageScaleUtil*(): AnimationFactoryImageScaleUtil =
-    result = AnimationFactoryImageScaleUtil()
+    result = jnewNamed(AnimationFactoryImageScaleUtil(), "org.allbinary.image.AnimationFactoryImageScaleUtil")
     initAnimationFactoryImageScaleUtil(result)
 
 proc getInstance*(t: typedesc[AnimationFactoryImageScaleUtil]): AnimationFactoryImageScaleUtil {.discardable.} =

@@ -60,7 +60,7 @@ proc initXmlOptionItemsHelper*(this: XmlOptionItemsHelper, hashMap: HashMap, pag
         this.portion = newPortion(hashMap)
 
 proc newXmlOptionItemsHelper*(hashMap: HashMap, pageContext: PageContext): XmlOptionItemsHelper =
-    result = XmlOptionItemsHelper()
+    result = jnewNamed(XmlOptionItemsHelper(), "admin.taghelpers.XmlOptionItemsHelper")
     initXmlOptionItemsHelper(result, hashMap, pageContext)
 
 method create*(this: XmlOptionItemsHelper): string {.discardable.} =

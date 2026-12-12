@@ -55,7 +55,7 @@ proc initSimpleWeaponLayer*(this: SimpleWeaponLayer, name: string, remoteInfo: R
         this.setCollidableInferface(newCollidableWeaponBehavior(true))
 
 proc newSimpleWeaponLayer*(name: string, remoteInfo: RemoteInfo, multiPlayerType: int32, movement: Movement, animationInterface: Animation, destroyedAnimationInterface: Animation, rectangle: Rectangle, viewPosition: ViewPositionBase): SimpleWeaponLayer =
-    result = SimpleWeaponLayer()
+    result = jnewNamed(SimpleWeaponLayer(), "org.allbinary.game.layer.weapon.SimpleWeaponLayer")
     initSimpleWeaponLayer(result, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition)
 
 when defined(jStaticCheck):

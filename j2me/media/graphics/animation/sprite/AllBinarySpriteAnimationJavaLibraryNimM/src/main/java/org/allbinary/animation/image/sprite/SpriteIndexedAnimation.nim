@@ -87,7 +87,7 @@ proc initSpriteIndexedAnimation*(this: SpriteIndexedAnimation, sprite: Sprite, i
             raise newJException("Exception", newStringMaker().append(CommonLabels.getInstance().TOTAL_LABEL).appendint(this.getSize()).append("!=").appendint(this.basicColorArray.length).toString())
 
 proc newSpriteIndexedAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], animationBehavior: AnimationBehavior): SpriteIndexedAnimation =
-    result = SpriteIndexedAnimation()
+    result = jnewNamed(SpriteIndexedAnimation(), "org.allbinary.animation.image.sprite.SpriteIndexedAnimation")
     initSpriteIndexedAnimation(result, sprite, image, basicColorArray, animationBehavior)
 
 method getAnimationSize*(this: SpriteIndexedAnimation): int32 {.discardable.} =

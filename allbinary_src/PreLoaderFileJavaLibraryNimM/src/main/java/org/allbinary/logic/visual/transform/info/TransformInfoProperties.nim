@@ -63,7 +63,7 @@ proc initTransformInfoProperties*(this: TransformInfoProperties, name: string, l
         this.objectConfigFileName = objectConfigFileName
 
 proc newTransformInfoProperties*(name: string, label: string, description: string, objectFileName: string, objectConfigFileName: string, templateFileName: string): TransformInfoProperties =
-    result = TransformInfoProperties()
+    result = jnewNamed(TransformInfoProperties(), "org.allbinary.logic.visual.transform.info.TransformInfoProperties")
     initTransformInfoProperties(result, name, label, description, objectFileName, objectConfigFileName, templateFileName)
 
 method setName*(this: TransformInfoProperties, value: string) {.base.} =

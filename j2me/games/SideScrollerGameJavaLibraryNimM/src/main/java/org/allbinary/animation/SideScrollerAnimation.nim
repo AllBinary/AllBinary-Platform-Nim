@@ -35,7 +35,7 @@ proc initSideScrollerAnimation*(this: SideScrollerAnimation) =
         discard
 
 proc newSideScrollerAnimation*(): SideScrollerAnimation =
-    result = SideScrollerAnimation()
+    result = jnewNamed(SideScrollerAnimation(), "org.allbinary.animation.SideScrollerAnimation")
     initSideScrollerAnimation(result)
 
 method jump*(this: SideScrollerAnimation) {.base.} =

@@ -40,7 +40,7 @@ proc initGenericValidator*(this: GenericValidator) =
         discard
 
 proc newGenericValidator*(): GenericValidator =
-    result = GenericValidator()
+    result = jnewNamed(GenericValidator(), "org.allbinary.logic.control.validate.GenericValidator")
     initGenericValidator(result)
 
 method toValidationInfoDoc*(this: GenericValidator): Document {.base, discardable.} =

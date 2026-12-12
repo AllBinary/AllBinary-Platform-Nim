@@ -64,7 +64,7 @@ proc initTouchFeatureFactory*(this: TouchFeatureFactory) =
         discard
 
 proc newTouchFeatureFactory*(): TouchFeatureFactory =
-    result = TouchFeatureFactory()
+    result = jnewNamed(TouchFeatureFactory(), "org.allbinary.game.configuration.feature.TouchFeatureFactory")
     initTouchFeatureFactory(result)
 
 when defined(jStaticCheck):

@@ -70,7 +70,7 @@ proc initNullShaderComposite*(this: NullShaderComposite, requiresOpenGLVersion: 
         this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
 
 proc newNullShaderComposite*(requiresOpenGLVersion: string, shaderArray: JArray[Shader], compositeShaderUpdater: CompositeShaderUpdater, shaderInitializer: ShaderInitializer, modelViewProjection: ModelViewProjection, colorOpenGLProcessor: OpenGLProcessor, vertexOpenGLProcessor: OpenGLProcessor, disableProgramShaderOpenGLProcessor: OpenGLProcessor): NullShaderComposite =
-    result = NullShaderComposite()
+    result = jnewNamed(NullShaderComposite(), "org.allbinary.graphics.opengles.shader.NullShaderComposite")
     initNullShaderComposite(result, requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
 
 when defined(jStaticCheck):

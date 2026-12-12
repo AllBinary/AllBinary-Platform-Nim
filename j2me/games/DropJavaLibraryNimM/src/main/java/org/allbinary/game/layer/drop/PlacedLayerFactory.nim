@@ -53,7 +53,7 @@ proc initPlacedLayerFactory*(this: PlacedLayerFactory) =
         discard
 
 proc newPlacedLayerFactory*(): PlacedLayerFactory =
-    result = PlacedLayerFactory()
+    result = jnewNamed(PlacedLayerFactory(), "org.allbinary.game.layer.drop.PlacedLayerFactory")
     initPlacedLayerFactory(result)
 
 method clear*(this: PlacedLayerFactory) {.base.} =

@@ -71,7 +71,7 @@ proc initWaypointPathRunnableBase*(this: WaypointPathRunnableBase) =
     this.initFieldsWaypointPathRunnableBase()
 
 proc newWaypointPathRunnableBase*(): WaypointPathRunnableBase =
-    result = WaypointPathRunnableBase()
+    result = jnewNamed(WaypointPathRunnableBase(), "org.allbinary.game.layer.WaypointPathRunnableBase")
     initWaypointPathRunnableBase(result)
 
 method isRunning*(this: WaypointPathRunnableBase): bool {.discardable.} =

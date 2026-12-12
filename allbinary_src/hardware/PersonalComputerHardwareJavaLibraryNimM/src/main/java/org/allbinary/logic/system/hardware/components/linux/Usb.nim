@@ -44,7 +44,7 @@ proc initUsb*(this: Usb, data: string) =
         this.data = data
 
 proc newUsb*(data: string): Usb =
-    result = Usb()
+    result = jnewNamed(Usb(), "org.allbinary.logic.system.hardware.components.linux.Usb")
     initUsb(result, data)
 
 method compareTo*(this: Usb, componentInterface: HardwareComponentInterface): bool {.discardable.} =

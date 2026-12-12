@@ -40,7 +40,7 @@ proc initMachineAccessControlAddress*(this: MachineAccessControlAddress) =
         discard
 
 proc newMachineAccessControlAddress*(): MachineAccessControlAddress =
-    result = MachineAccessControlAddress()
+    result = jnewNamed(MachineAccessControlAddress(), "org.allbinary.logic.system.hardware.components.linux.MachineAccessControlAddress")
     initMachineAccessControlAddress(result)
 
 method compareTo*(this: MachineAccessControlAddress, componentInterface: HardwareComponentInterface): bool {.discardable.} =

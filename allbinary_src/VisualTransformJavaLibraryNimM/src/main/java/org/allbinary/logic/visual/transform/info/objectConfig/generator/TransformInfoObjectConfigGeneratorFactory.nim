@@ -77,11 +77,11 @@ proc initTransformInfoObjectConfigGeneratorFactory*(this: TransformInfoObjectCon
         discard
 
 proc newTransformInfoObjectConfigGeneratorFactory*(): TransformInfoObjectConfigGeneratorFactory =
-    result = TransformInfoObjectConfigGeneratorFactory()
+    result = jnewNamed(TransformInfoObjectConfigGeneratorFactory(), "org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory")
     initTransformInfoObjectConfigGeneratorFactory(result)
 
 method getInstance*(this: TransformInfoObjectConfigGeneratorFactory, transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfigGenerator {.discardable.} =
-        var `type`: string = jstr(transformInfoInterface.getObjectConfigInterface().getOutputTypeName())
+        var `type`: string = jCastString(transformInfoInterface.getObjectConfigInterface().getOutputTypeName())
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(jstr("Generating Instance for type: ") & jstr(`type`), this, commonStrings.GET_INSTANCE)

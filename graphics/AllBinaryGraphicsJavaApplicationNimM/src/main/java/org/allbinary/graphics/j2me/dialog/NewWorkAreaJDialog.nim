@@ -107,7 +107,7 @@ proc initNewWorkAreaJDialog*(this: NewWorkAreaJDialog, parent: MyFrame, modal: b
             raise e
 
 proc newNewWorkAreaJDialog*(parent: MyFrame, modal: bool, dimension: Dimension, newName: string): NewWorkAreaJDialog =
-    result = NewWorkAreaJDialog()
+    result = jnewNamed(NewWorkAreaJDialog(), "org.allbinary.graphics.j2me.dialog.NewWorkAreaJDialog")
     initNewWorkAreaJDialog(result, parent, modal, dimension, newName)
 
 method disposeNewDialog*(this: NewWorkAreaJDialog) =

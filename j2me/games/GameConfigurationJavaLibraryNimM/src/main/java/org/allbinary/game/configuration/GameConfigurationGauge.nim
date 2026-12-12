@@ -34,7 +34,7 @@ proc initGameConfigurationGauge*(this: GameConfigurationGauge, gameConfiguration
         initGauge(this, gameConfiguration.getName(), gameConfiguration.isModifiable().booleanValue(), gameConfiguration.getMaxValue().intValue() - gameConfiguration.getMinValue().intValue(), gameConfiguration.getValue().intValue() - gameConfiguration.getMinValue().intValue())
 
 proc newGameConfigurationGauge*(gameConfiguration: GameConfiguration): GameConfigurationGauge =
-    result = GameConfigurationGauge()
+    result = jnewNamed(GameConfigurationGauge(), "org.allbinary.game.configuration.GameConfigurationGauge")
     initGameConfigurationGauge(result, gameConfiguration)
 
 when declared(newGameConfigurationGaugeHook1):

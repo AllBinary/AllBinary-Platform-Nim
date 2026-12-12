@@ -54,7 +54,7 @@ proc initImageFactory*(this: ImageFactory) =
     discard
 
 proc newImageFactory*(): ImageFactory =
-    result = ImageFactory()
+    result = jnewNamed(ImageFactory(), "org.allbinary.image.ImageFactory")
     initImageFactory(result)
 
 proc getInstance*(t: typedesc[ImageFactory]): ImageFactory {.discardable.} =

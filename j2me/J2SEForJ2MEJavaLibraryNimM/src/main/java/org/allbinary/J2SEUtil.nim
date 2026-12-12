@@ -55,7 +55,7 @@ proc initJ2SEUtil*(this: J2SEUtil) =
     discard
 
 proc newJ2SEUtil*(): J2SEUtil =
-    result = J2SEUtil()
+    result = jnewNamed(J2SEUtil(), "org.allbinary.J2SEUtil")
     initJ2SEUtil(result)
 
 proc getInstance*(t: typedesc[J2SEUtil]): J2SEUtil {.discardable.} =

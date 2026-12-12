@@ -53,7 +53,7 @@ proc initNullServiceReferenceFactory*(this: NullServiceReferenceFactory) =
     this.initFieldsNullServiceReferenceFactory()
 
 proc newNullServiceReferenceFactory*(): NullServiceReferenceFactory =
-    result = NullServiceReferenceFactory()
+    result = jnewNamed(NullServiceReferenceFactory(), "org.osgi.framework.NullServiceReferenceFactory")
     initNullServiceReferenceFactory(result)
 
 proc getInstance*(t: typedesc[NullServiceReferenceFactory]): NullServiceReferenceFactory {.discardable.} =

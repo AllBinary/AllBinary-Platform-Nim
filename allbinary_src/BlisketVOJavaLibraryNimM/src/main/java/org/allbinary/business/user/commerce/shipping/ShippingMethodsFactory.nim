@@ -174,7 +174,7 @@ proc initShippingMethodsFactory*(this: ShippingMethodsFactory, abeClientInformat
             this.shippingVector.add(newNoShippingModuleView())
 
 proc newShippingMethodsFactory*(abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): ShippingMethodsFactory =
-    result = ShippingMethodsFactory()
+    result = jnewNamed(ShippingMethodsFactory(), "org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory")
     initShippingMethodsFactory(result, abeClientInformation, storeFrontInterface)
 
 method getInstance*(this: ShippingMethodsFactory): BasicArrayList {.base, discardable.} =

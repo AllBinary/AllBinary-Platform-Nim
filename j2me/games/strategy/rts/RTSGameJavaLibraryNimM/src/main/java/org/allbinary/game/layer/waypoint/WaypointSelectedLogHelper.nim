@@ -89,7 +89,7 @@ proc initWaypointSelectedLogHelper*(this: WaypointSelectedLogHelper) =
     this.initFieldsWaypointSelectedLogHelper()
 
 proc newWaypointSelectedLogHelper*(): WaypointSelectedLogHelper =
-    result = WaypointSelectedLogHelper()
+    result = jnewNamed(WaypointSelectedLogHelper(), "org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper")
     initWaypointSelectedLogHelper(result)
 
 proc getInstance*(t: typedesc[WaypointSelectedLogHelper]): WaypointSelectedLogHelper {.discardable.} =

@@ -83,7 +83,7 @@ proc initChoiceGroupImageFactory*(this: ChoiceGroupImageFactory) =
     this.initFieldsChoiceGroupImageFactory()
 
 proc newChoiceGroupImageFactory*(): ChoiceGroupImageFactory =
-    result = ChoiceGroupImageFactory()
+    result = jnewNamed(ChoiceGroupImageFactory(), "javax.microedition.lcdui.ChoiceGroupImageFactory")
     initChoiceGroupImageFactory(result)
 
 proc getInstance*(t: typedesc[ChoiceGroupImageFactory]): ChoiceGroupImageFactory {.discardable.} =

@@ -45,7 +45,7 @@ proc initSensorGameUpdateProcessor*(this: SensorGameUpdateProcessor) =
     this.initFieldsSensorGameUpdateProcessor()
 
 proc newSensorGameUpdateProcessor*(): SensorGameUpdateProcessor =
-    result = SensorGameUpdateProcessor()
+    result = jnewNamed(SensorGameUpdateProcessor(), "org.allbinary.input.gyro.SensorGameUpdateProcessor")
     initSensorGameUpdateProcessor(result)
 
 method setInputSensor*(this: SensorGameUpdateProcessor, inputSensor: AllBinarySensor) {.base.} =

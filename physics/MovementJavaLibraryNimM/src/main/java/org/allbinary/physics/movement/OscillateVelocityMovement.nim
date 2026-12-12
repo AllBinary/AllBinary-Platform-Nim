@@ -54,11 +54,11 @@ proc initOscillateVelocityMovement*(this: OscillateVelocityMovement, speedBasicD
         this.oscillateMax = oscillateMax
 
 proc newOscillateVelocityMovement*(speedBasicDecimal: BasicDecimal, oscillateMin: int32, oscillateMax: int32): OscillateVelocityMovement =
-    result = OscillateVelocityMovement()
+    result = jnewNamed(OscillateVelocityMovement(), "org.allbinary.physics.movement.OscillateVelocityMovement")
     initOscillateVelocityMovement(result, speedBasicDecimal, oscillateMin, oscillateMax)
 
 method process*(this: OscillateVelocityMovement, layer: AllBinaryGameLayer) =
-        jSuperStatement(procCall BasicConstantVelocityMovement(this).process(layer))
+        jSuperStatement(procCall(BasicConstantVelocityMovement(this).process(layer)))
         if this.oscillate < this.oscillateMin:
             this.oscillatePositive = true
             discard

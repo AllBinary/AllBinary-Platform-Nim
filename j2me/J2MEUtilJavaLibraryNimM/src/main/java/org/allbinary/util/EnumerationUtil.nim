@@ -55,7 +55,7 @@ proc initEnumerationUtil*(this: EnumerationUtil) =
     discard
 
 proc newEnumerationUtil*(): EnumerationUtil =
-    result = EnumerationUtil()
+    result = jnewNamed(EnumerationUtil(), "org.allbinary.util.EnumerationUtil")
     initEnumerationUtil(result)
 
 proc getInstance*(t: typedesc[EnumerationUtil]): EnumerationUtil {.discardable.} =

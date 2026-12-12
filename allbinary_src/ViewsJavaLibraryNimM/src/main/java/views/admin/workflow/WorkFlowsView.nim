@@ -70,7 +70,7 @@ proc initWorkFlowsView*(this: WorkFlowsView, transformInfoInterface: TransformIn
         this.workFlowsVector = WorkFlowEntityFactory.getInstance().create2().get(this.getWeblisketSession().getStoreName())
 
 proc newWorkFlowsView*(transformInfoInterface: TransformInfoInterface): WorkFlowsView =
-    result = WorkFlowsView()
+    result = jnewNamed(WorkFlowsView(), "views.admin.workflow.WorkFlowsView")
     initWorkFlowsView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: WorkFlowsView) {.base.} =
@@ -79,7 +79,7 @@ method addDomNodeInterfaces*(this: WorkFlowsView) {.base.} =
 method view*(this: WorkFlowsView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

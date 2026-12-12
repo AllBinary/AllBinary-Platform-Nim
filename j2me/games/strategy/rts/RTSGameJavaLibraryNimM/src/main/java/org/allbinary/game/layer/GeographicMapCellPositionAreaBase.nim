@@ -56,7 +56,7 @@ proc initGeographicMapCellPositionAreaBase*(this: GeographicMapCellPositionAreaB
     discard
 
 proc newGeographicMapCellPositionAreaBase*(): GeographicMapCellPositionAreaBase =
-    result = GeographicMapCellPositionAreaBase()
+    result = jnewNamed(GeographicMapCellPositionAreaBase(), "org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
     initGeographicMapCellPositionAreaBase(result)
 
 method getNextSurroundingGeographicMapCellPosition*(this: GeographicMapCellPositionAreaBase): GeographicMapCellPosition {.discardable.} =

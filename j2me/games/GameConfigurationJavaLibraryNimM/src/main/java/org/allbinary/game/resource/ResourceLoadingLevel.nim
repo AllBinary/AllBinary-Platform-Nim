@@ -42,7 +42,7 @@ proc initResourceLoadingLevel*(this: ResourceLoadingLevel, name: string, level: 
         this.level = level
 
 proc newResourceLoadingLevel*(name: string, level: int32): ResourceLoadingLevel =
-    result = ResourceLoadingLevel()
+    result = jnewNamed(ResourceLoadingLevel(), "org.allbinary.game.resource.ResourceLoadingLevel")
     initResourceLoadingLevel(result, name, level)
 
 method getLevel*(this: ResourceLoadingLevel): int32 {.base, discardable.} =

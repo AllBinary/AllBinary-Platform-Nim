@@ -90,7 +90,7 @@ proc initCustomizersView*(this: CustomizersView, transformInfoInterface: Transfo
         this.customizersVector = TransformInfoEntityBuilder.getInstance().getNames(this.getWeblisketSession().getStoreName())
 
 proc newCustomizersView*(transformInfoInterface: TransformInfoInterface): CustomizersView =
-    result = CustomizersView()
+    result = jnewNamed(CustomizersView(), "views.admin.customizers.CustomizersView")
     initCustomizersView(result, transformInfoInterface)
 
 method toXmlNode*(this: CustomizersView, document: Document): Node {.base, discardable.} =
@@ -102,7 +102,7 @@ method toXmlNode*(this: CustomizersView, document: Document): Node {.base, disca
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    let viewName: string = jstr(this.customizersVector.get(index))
+                    let viewName: string = jCastString(this.customizersVector.get(index))
                     if jIndexOf(viewName, CustomizerTransformInfoData.NAME) > 0 and jIndexOf(viewName, GLOBALS2.EDIT) > 0 and jIndexOf(viewName, BodyData.getInstance().VIEWNAMEKEY) > 0 and jIndexOf(viewName, TitleData.getInstance().VIEWNAMEKEY) > 0:
                         unsortedCustomizerViewVector.add(viewName)
             let objectArray: JArray[JObject] = cast[JArray[JObject]](unsortedCustomizerViewVector.toArray())
@@ -111,7 +111,7 @@ method toXmlNode*(this: CustomizersView, document: Document): Node {.base, disca
                 var index: int32 = 0
                 while index < objectArray.length:
                     defer: index = index +% 1
-                    let viewName: string = jstr(objectArray[index])
+                    let viewName: string = jCastString(objectArray[index])
                     let viewNameNode: Node = ModDomHelper.createNameValueNodes(document, TransformTemplateCustomizerData.NAME, viewName, TransformTemplateCustomizerUtil.getInstance().getPageNameHack(viewName, this.getWeblisketSession().getStoreName()))
                     node.appendChild(viewNameNode)
             return node
@@ -127,7 +127,7 @@ method addDomNodeInterfaces*(this: CustomizersView) {.base.} =
 method view*(this: CustomizersView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

@@ -46,7 +46,7 @@ proc initDomDocumentHelper*(this: DomDocumentHelper) =
         discard
 
 proc newDomDocumentHelper*(): DomDocumentHelper =
-    result = DomDocumentHelper()
+    result = jnewNamed(DomDocumentHelper(), "org.allbinary.data.tree.dom.document.DomDocumentHelper")
     initDomDocumentHelper(result)
 
 proc init*(t: typedesc[DomDocumentHelper]) =

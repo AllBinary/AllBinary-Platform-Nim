@@ -48,7 +48,7 @@ proc initGameInputMapping*(this: GameInputMapping, name: string, gameKey: GameKe
         this.setGameKey(gameKey)
 
 proc newGameInputMapping*(name: string, gameKey: GameKey): GameInputMapping =
-    result = GameInputMapping()
+    result = jnewNamed(GameInputMapping(), "org.allbinary.game.input.mapping.GameInputMapping")
     initGameInputMapping(result, name, gameKey)
 
 method setGameKey*(this: GameInputMapping, gameKey: GameKey) {.base.} =

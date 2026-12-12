@@ -38,7 +38,7 @@ proc initLayerManagerLoggingBase*(this: LayerManagerLoggingBase) =
     discard
 
 proc newLayerManagerLoggingBase*(): LayerManagerLoggingBase =
-    result = LayerManagerLoggingBase()
+    result = jnewNamed(LayerManagerLoggingBase(), "org.allbinary.layer.LayerManagerLoggingBase")
     initLayerManagerLoggingBase(result)
 
 method append*(this: LayerManagerLoggingBase, layerInterface: AllBinaryLayer) {.base.} =

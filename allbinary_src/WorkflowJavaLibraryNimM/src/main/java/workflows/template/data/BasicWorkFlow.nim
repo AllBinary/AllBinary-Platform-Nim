@@ -79,11 +79,11 @@ proc initBasicWorkFlow*(this: BasicWorkFlow, propertiesHashMap: HashMap, pageCon
         this.validationDomNodeInterface = ValidationComponentInterface(JObject(TransformFactory.getInstance().getInstance(this.abeClientInformation, propertiesHashMap, pageContext)))
 
 proc newBasicWorkFlow*(propertiesHashMap: HashMap, pageContext: PageContext): BasicWorkFlow =
-    result = BasicWorkFlow()
+    result = jnewNamed(BasicWorkFlow(), "workflows.template.data.BasicWorkFlow")
     initBasicWorkFlow(result, propertiesHashMap, pageContext)
 
 method getName*(this: BasicWorkFlow): string {.discardable.} =
-        return jstr(this.getPropertiesHashMap().get(WorkFlowData.getInstance().NAME))
+        return jCastString(this.getPropertiesHashMap().get(WorkFlowData.getInstance().NAME))
 
 method getPropertiesHashMap*(this: BasicWorkFlow): HashMap {.base, discardable.} =
         return this.propertiesHashMap

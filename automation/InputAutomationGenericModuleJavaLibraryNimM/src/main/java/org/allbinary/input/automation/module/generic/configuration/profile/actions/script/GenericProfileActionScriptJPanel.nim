@@ -82,7 +82,7 @@ proc initGenericProfileActionScriptJPanel*(this: GenericProfileActionScriptJPane
         this.initComponents()
 
 proc newGenericProfileActionScriptJPanel*(): GenericProfileActionScriptJPanel =
-    result = GenericProfileActionScriptJPanel()
+    result = jnewNamed(GenericProfileActionScriptJPanel(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel")
     initGenericProfileActionScriptJPanel(result)
 
 method updateJTree*(this: GenericProfileActionScriptJPanel) =

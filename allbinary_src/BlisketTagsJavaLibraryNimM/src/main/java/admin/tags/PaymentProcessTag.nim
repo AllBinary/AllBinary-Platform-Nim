@@ -58,7 +58,7 @@ proc initPaymentProcessTag*(this: PaymentProcessTag) =
         discard
 
 proc newPaymentProcessTag*(): PaymentProcessTag =
-    result = PaymentProcessTag()
+    result = jnewNamed(PaymentProcessTag(), "admin.tags.PaymentProcessTag")
     initPaymentProcessTag(result)
 
 method process*(this: PaymentProcessTag): string {.discardable.} =
@@ -66,7 +66,7 @@ method process*(this: PaymentProcessTag): string {.discardable.} =
             var anyType: JObject = newPaymentProcessHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod(this.commonStrings.PROCESS, nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

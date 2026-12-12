@@ -20,7 +20,7 @@ proc initMediaPlayerOnErrorListener*(this: MediaPlayerOnErrorListener, jouter: A
     this.jouter = jouter
 
 proc newMediaPlayerOnErrorListener*(jouter: AndroidMediaPlayerWrapperListener): MediaPlayerOnErrorListener =
-    result = MediaPlayerOnErrorListener()
+    result = jnewNamed(MediaPlayerOnErrorListener(), "org.allbinary.media.audio.MediaPlayerOnErrorListener")
     initMediaPlayerOnErrorListener(result, jouter)
 
 method onError*(this: MediaPlayerOnErrorListener, mp: MediaPlayer, what: int32, extra: int32): bool {.discardable.} =

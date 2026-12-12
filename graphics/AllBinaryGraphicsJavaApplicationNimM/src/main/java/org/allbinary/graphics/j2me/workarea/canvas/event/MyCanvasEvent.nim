@@ -39,14 +39,14 @@ proc initMyCanvasEvent*(this: MyCanvasEvent, source: JObject) =
         initEventObject(this, source)
 
 proc newMyCanvasEvent*(source: JObject): MyCanvasEvent =
-    result = MyCanvasEvent()
+    result = jnewNamed(MyCanvasEvent(), "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEvent")
     initMyCanvasEvent(result, source)
 
 method getSource*(this: MyCanvasEvent): JObject {.discardable.} =
-        return procCall EventObject(this).getSource()
+        return procCall(EventObject(this).getSource())
 
 method toString*(this: MyCanvasEvent): string {.discardable.} =
-        return procCall EventObject(this).toString()
+        return procCall(EventObject(this).toString())
 
 method getCommand*(this: MyCanvasEvent): string {.discardable.} =
         var myEventSource: MyCanvasEventSource = MyCanvasEventSource(JObject(this.getSource()))

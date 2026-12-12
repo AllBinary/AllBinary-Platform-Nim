@@ -34,7 +34,7 @@ proc initOptimizedAllBinaryCollisionLayerManager*(this: OptimizedAllBinaryCollis
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newOptimizedAllBinaryCollisionLayerManager*(): OptimizedAllBinaryCollisionLayerManager =
-    result = OptimizedAllBinaryCollisionLayerManager()
+    result = jnewNamed(OptimizedAllBinaryCollisionLayerManager(), "org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerManager")
     initOptimizedAllBinaryCollisionLayerManager(result)
 
 when declared(newOptimizedAllBinaryCollisionLayerManagerHook0):

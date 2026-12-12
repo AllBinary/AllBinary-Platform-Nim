@@ -63,7 +63,7 @@ proc initBasicColorUtil*(this: BasicColorUtil) =
     this.initFieldsBasicColorUtil()
 
 proc newBasicColorUtil*(): BasicColorUtil =
-    result = BasicColorUtil()
+    result = jnewNamed(BasicColorUtil(), "org.allbinary.graphics.color.BasicColorUtil")
     initBasicColorUtil(result)
 
 proc getInstance*(t: typedesc[BasicColorUtil]): BasicColorUtil {.discardable.} =

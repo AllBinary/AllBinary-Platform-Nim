@@ -44,11 +44,11 @@ proc initHtmlRadioInput*(this: HtmlRadioInput, before: string, name: string, val
         this.initFieldsHtmlRadioInput()
 
 proc newHtmlRadioInput*(before: string, name: string, value: string, after: string): HtmlRadioInput =
-    result = HtmlRadioInput()
+    result = jnewNamed(HtmlRadioInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlRadioInput")
     initHtmlRadioInput(result, before, name, value, after)
 
 method setSelected*(this: HtmlRadioInput) {.base.} =
-        jSuperStatement(procCall HtmlValueInput(this).addAttribute(this.CHECKED, BooleanFactory.getInstance().TRUE_STRING))
+        jSuperStatement(procCall(HtmlValueInput(this).addAttribute(this.CHECKED, BooleanFactory.getInstance().TRUE_STRING)))
 
 when declared(newHtmlRadioInputHook4):
     newHtmlRadioInputHook4 = proc (before: string, name: string, value: string, after: string): HtmlValueInput = newHtmlRadioInput(before, name, value, after)

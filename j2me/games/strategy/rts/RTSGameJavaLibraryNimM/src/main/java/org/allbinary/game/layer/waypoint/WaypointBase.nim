@@ -96,7 +96,7 @@ proc initWaypointBase*(this: WaypointBase, sound: Sound) =
         this.sound = sound
 
 proc newWaypointBase*(sound: Sound): WaypointBase =
-    result = WaypointBase()
+    result = jnewNamed(WaypointBase(), "org.allbinary.game.layer.waypoint.WaypointBase")
     initWaypointBase(result, sound)
 
 method getSound*(this: WaypointBase): Sound {.base, discardable.} =

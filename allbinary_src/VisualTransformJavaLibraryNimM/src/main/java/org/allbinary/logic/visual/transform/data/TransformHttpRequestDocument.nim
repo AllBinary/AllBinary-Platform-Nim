@@ -120,7 +120,7 @@ proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, pageC
             raise e
 
 proc newTransformHttpRequestDocument*(pageContext: PageContext, weblisketSession: WeblisketSession): TransformHttpRequestDocument =
-    result = TransformHttpRequestDocument()
+    result = jnewNamed(TransformHttpRequestDocument(), "org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument")
     initTransformHttpRequestDocument(result, pageContext, weblisketSession)
 
 proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, searchRequest: SearchRequest) =
@@ -142,7 +142,7 @@ proc initTransformHttpRequestDocument*(this: TransformHttpRequestDocument, searc
             raise e
 
 proc newTransformHttpRequestDocument*(searchRequest: SearchRequest): TransformHttpRequestDocument =
-    result = TransformHttpRequestDocument()
+    result = jnewNamed(TransformHttpRequestDocument(), "org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument")
     initTransformHttpRequestDocument(result, searchRequest)
 
 method getBaseNode*(this: TransformHttpRequestDocument): Node {.discardable.} =

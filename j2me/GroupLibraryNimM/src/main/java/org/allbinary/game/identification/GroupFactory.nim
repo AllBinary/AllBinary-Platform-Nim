@@ -72,7 +72,7 @@ proc initGroupFactory*(this: GroupFactory) =
     this.initFieldsGroupFactory()
 
 proc newGroupFactory*(): GroupFactory =
-    result = GroupFactory()
+    result = jnewNamed(GroupFactory(), "org.allbinary.game.identification.GroupFactory")
     initGroupFactory(result)
 
 proc getInstance*(t: typedesc[GroupFactory]): GroupFactory {.discardable.} =

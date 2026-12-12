@@ -81,7 +81,7 @@ proc initStoreFrontUsersStatistics*(this: StoreFrontUsersStatistics, storeFrontI
                 this.totalUsersByRoleHashMap.put(nextUserRole, currentNumberOfUsersForRole)
 
 proc newStoreFrontUsersStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontUsersStatistics =
-    result = StoreFrontUsersStatistics()
+    result = jnewNamed(StoreFrontUsersStatistics(), "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics")
     initStoreFrontUsersStatistics(result, storeFrontInterface)
 
 method getNewTotal*(this: StoreFrontUsersStatistics, userRole: UserRole): int64 {.base, discardable.} =

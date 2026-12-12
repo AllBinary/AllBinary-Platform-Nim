@@ -54,7 +54,7 @@ proc initStoreFrontViewFactory*(this: StoreFrontViewFactory) =
         discard
 
 proc newStoreFrontViewFactory*(): StoreFrontViewFactory =
-    result = StoreFrontViewFactory()
+    result = jnewNamed(StoreFrontViewFactory(), "org.allbinary.business.context.modules.storefront.StoreFrontViewFactory")
     initStoreFrontViewFactory(result)
 
 proc getInstance*(t: typedesc[StoreFrontViewFactory], storeName: string): DomNodeInterface {.discardable.} =

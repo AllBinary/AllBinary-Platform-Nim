@@ -45,7 +45,7 @@ proc initImageUnifierJPanel_Anon_initComponents_6*(this: ImageUnifierJPanel_Anon
         this.jouter = jouter
 
 proc newImageUnifierJPanel_Anon_initComponents_6*(jouter: ImageUnifierJPanel): ImageUnifierJPanel_Anon_initComponents_6 =
-    result = ImageUnifierJPanel_Anon_initComponents_6()
+    result = jnewNamed(ImageUnifierJPanel_Anon_initComponents_6(), "org.allbinary.image.gui.ImageUnifierJPanel_Anon_initComponents_6")
     initImageUnifierJPanel_Anon_initComponents_6(result, jouter)
 
 method propertyChange*(this: ImageUnifierJPanel_Anon_initComponents_6, evt: PropertyChangeEvent) =

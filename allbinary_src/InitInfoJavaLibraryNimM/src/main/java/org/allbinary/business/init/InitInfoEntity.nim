@@ -101,7 +101,7 @@ proc initInitInfoEntity*(this: InitInfoEntity) =
         this.setTable(this.tableNameOfInitInfoEntity)
 
 proc newInitInfoEntity*(): InitInfoEntity =
-    result = InitInfoEntity()
+    result = jnewNamed(InitInfoEntity(), "org.allbinary.business.init.InitInfoEntity")
     initInitInfoEntity(result)
 
 method get*(this: InitInfoEntity): bool {.base, discardable.} =
@@ -156,7 +156,7 @@ method add*(this: InitInfoEntity) {.base.} =
                 PreLogUtil.putOE(this.commonStrings.EXCEPTION, this.NAME, this.METHOD_ADD, e)
 
 method createTable*(this: InitInfoEntity): string {.base, discardable.} =
-        if procCall InitSql(this).createTable(this.tableData):
+        if procCall(InitSql(this).createTable(this.tableData)):
             return jstr(this.tableNameOfInitInfoEntity) & jstr(this.CREATED_SUCCESS)
         else:
             var stringBuffer: StringMaker = newStringMaker()

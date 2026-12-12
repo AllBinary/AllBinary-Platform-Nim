@@ -58,7 +58,7 @@ proc initPositionWidget*(this: PositionWidget, position: int32, location: int32,
         this.updateMaxWidth = 40
 
 proc newPositionWidget*(position: int32, location: int32, direction: int32, basicColor: BasicColor): PositionWidget =
-    result = PositionWidget()
+    result = jnewNamed(PositionWidget(), "org.allbinary.game.layer.hud.basic.PositionWidget")
     initPositionWidget(result, position, location, direction, basicColor)
 
 method get*(this: PositionWidget): int32 {.base, discardable.} =
@@ -69,7 +69,7 @@ method set*(this: PositionWidget, position: int32) {.base.} =
         this.positionString = PositionWidget.toString(this.get())
 
 method paint*(this: PositionWidget, graphics: Graphics) {.base.} =
-        jSuperStatement(procCall BasicHud(this).paintString(graphics, this.positionString))
+        jSuperStatement(procCall(BasicHud(this).paintString(graphics, this.positionString)))
 
 proc toString*(t: typedesc[PositionWidget], position: int32): string {.discardable.} =
         var stringBuffer: StringMaker = newStringMaker()

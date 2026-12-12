@@ -19,7 +19,7 @@ proc initAppTest*(this: AppTest) =
     discard
 
 proc newAppTest*(): AppTest =
-    result = AppTest()
+    result = jnewNamed(AppTest(), "AppTest")
     initAppTest(result)
 
 method testAddition*(this: AppTest) {.base.} =

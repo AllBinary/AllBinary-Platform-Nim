@@ -61,19 +61,19 @@ proc initRightToLeftImageAnimation*(this: RightToLeftImageAnimation, image: JQ_j
         this.setFrame(this.getSize() -% 1)
 
 proc newRightToLeftImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehavior: AnimationBehavior): RightToLeftImageAnimation =
-    result = RightToLeftImageAnimation()
+    result = jnewNamed(RightToLeftImageAnimation(), "org.allbinary.animation.image.RightToLeftImageAnimation")
     initRightToLeftImageAnimation(result, image, animationBehavior)
 
 method nextFrame*(this: RightToLeftImageAnimation) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+        jSuperStatement(procCall(ImageSegmentAnimation(this).previousFrame()))
         this.update()
 
 method previousFrame*(this: RightToLeftImageAnimation) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+        jSuperStatement(procCall(ImageSegmentAnimation(this).nextFrame()))
         this.update()
 
 method setFrame*(this: RightToLeftImageAnimation, index: int32) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).setFrame(index))
+        jSuperStatement(procCall(ImageSegmentAnimation(this).setFrame(index)))
         this.update()
 
 method update*(this: RightToLeftImageAnimation) {.base.} =

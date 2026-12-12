@@ -55,7 +55,7 @@ proc initOrientationData*(this: OrientationData) =
         discard
 
 proc newOrientationData*(): OrientationData =
-    result = OrientationData()
+    result = jnewNamed(OrientationData(), "org.allbinary.input.gyro.OrientationData")
     initOrientationData(result)
 
 proc getInstance*(t: typedesc[OrientationData]): OrientationData {.discardable.} =

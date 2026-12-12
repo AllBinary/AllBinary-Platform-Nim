@@ -94,7 +94,7 @@ proc initAllBinaryPreloaderActivator*(this: AllBinaryPreloaderActivator) =
         discard
 
 proc newAllBinaryPreloaderActivator*(): AllBinaryPreloaderActivator =
-    result = AllBinaryPreloaderActivator()
+    result = jnewNamed(AllBinaryPreloaderActivator(), "org.allbinary.bundle.logic.preloader.AllBinaryPreloaderActivator")
     initAllBinaryPreloaderActivator(result)
 
 proc getBundleContext*(t: typedesc[AllBinaryPreloaderActivator]): BundleContext {.discardable.} =

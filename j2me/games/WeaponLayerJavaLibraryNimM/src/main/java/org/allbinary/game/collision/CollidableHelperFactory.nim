@@ -40,7 +40,7 @@ proc initCollidableHelperFactory*(this: CollidableHelperFactory) =
     discard
 
 proc newCollidableHelperFactory*(): CollidableHelperFactory =
-    result = CollidableHelperFactory()
+    result = jnewNamed(CollidableHelperFactory(), "org.allbinary.game.collision.CollidableHelperFactory")
     initCollidableHelperFactory(result)
 
 proc getInstance*(t: typedesc[CollidableHelperFactory]): CollisionHelper {.discardable.} =

@@ -60,7 +60,7 @@ proc initPreGameSelectorPaintable*(this: PreGameSelectorPaintable, title: string
         this.preGameScrollSelectionForm = preGameScrollSelectionForm
 
 proc newPreGameSelectorPaintable*(title: string, preGameScrollSelectionForm: PreGameScrollSelectionForm): PreGameSelectorPaintable =
-    result = PreGameSelectorPaintable()
+    result = jnewNamed(PreGameSelectorPaintable(), "org.allbinary.game.displayable.canvas.PreGameSelectorPaintable")
     initPreGameSelectorPaintable(result, title, preGameScrollSelectionForm)
 
 method update*(this: PreGameSelectorPaintable) =

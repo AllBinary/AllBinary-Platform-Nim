@@ -72,7 +72,7 @@ proc initUserEmailEventConfigurationView*(this: UserEmailEventConfigurationView,
         this.setUserEmailEventConfigurationInterface(UserEmailEventConfigurationInterface(JObject(newUserEmailEventConfiguration(hashMap))))
 
 proc newUserEmailEventConfigurationView*(node: Node): UserEmailEventConfigurationView =
-    result = UserEmailEventConfigurationView()
+    result = jnewNamed(UserEmailEventConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationView")
     initUserEmailEventConfigurationView(result, node)
 
 proc initUserEmailEventConfigurationView*(this: UserEmailEventConfigurationView, userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface) =
@@ -80,7 +80,7 @@ proc initUserEmailEventConfigurationView*(this: UserEmailEventConfigurationView,
         this.setUserEmailEventConfigurationInterface(userEmailEventConfigurationInterface)
 
 proc newUserEmailEventConfigurationView*(userEmailEventConfigurationInterface: UserEmailEventConfigurationInterface): UserEmailEventConfigurationView =
-    result = UserEmailEventConfigurationView()
+    result = jnewNamed(UserEmailEventConfigurationView(), "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationView")
     initUserEmailEventConfigurationView(result, userEmailEventConfigurationInterface)
 
 method toXmlNode*(this: UserEmailEventConfigurationView, document: Document): Node {.discardable.} =

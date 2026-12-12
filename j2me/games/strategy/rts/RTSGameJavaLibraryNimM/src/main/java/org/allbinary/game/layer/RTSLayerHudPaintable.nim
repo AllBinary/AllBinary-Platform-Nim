@@ -89,11 +89,11 @@ proc initRTSLayerHudPaintable*(this: RTSLayerHudPaintable) =
         discard
 
 proc newRTSLayerHudPaintable*(): RTSLayerHudPaintable =
-    result = RTSLayerHudPaintable()
+    result = jnewNamed(RTSLayerHudPaintable(), "org.allbinary.game.layer.RTSLayerHudPaintable")
     initRTSLayerHudPaintable(result)
 
 method updateMeasurement*(this: RTSLayerHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).updateMeasurement(graphics)))
         let font: Font = graphics.getFont()
         this.fontHeight = font.getHeight()
         this.costY1 = (this.y +% ((this.weaponProperties.length +% 1) *% this.fontHeight))
@@ -110,7 +110,7 @@ method updateSelectionInfo*(this: RTSLayerHudPaintable) =
         this.myFontProcessor = this.updateMyFontProcessor
 
 method paint*(this: RTSLayerHudPaintable, graphics: Graphics) =
-        jSuperStatement(procCall SelectionHudPaintable(this).paint(graphics))
+        jSuperStatement(procCall(SelectionHudPaintable(this).paint(graphics)))
         let size: int32 = this.weaponProperties.length
         block:
             var index: int32 = 0

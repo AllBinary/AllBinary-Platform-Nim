@@ -94,14 +94,14 @@ proc initOrderHistoryHelper*(this: OrderHistoryHelper, propertiesHashMap: HashMa
         this.propertiesHashMap = propertiesHashMap
         this.pageContext = pageContext
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
-        var storeName: string = jstr(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
-        this.newStatus = jstr(propertiesHashMap.get(OrderHistoryData.STATUS))
+        var storeName: string = jCastString(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        this.newStatus = jCastString(propertiesHashMap.get(OrderHistoryData.STATUS))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
         this.getFormData()
 
 proc newOrderHistoryHelper*(propertiesHashMap: HashMap, pageContext: PageContext): OrderHistoryHelper =
-    result = OrderHistoryHelper()
+    result = jnewNamed(OrderHistoryHelper(), "taghelpers.OrderHistoryHelper")
     initOrderHistoryHelper(result, propertiesHashMap, pageContext)
 
 method getFormData*(this: OrderHistoryHelper) {.base.} =

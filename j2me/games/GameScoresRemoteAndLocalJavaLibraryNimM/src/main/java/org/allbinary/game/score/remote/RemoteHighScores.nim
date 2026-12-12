@@ -114,7 +114,7 @@ proc initRemoteHighScores*(this: RemoteHighScores, abeClientInformation: AbeClie
             RemoteHighScoresProcessorFactory.getInstance().process(this, this.abeClientInformation, gameInfo)
 
 proc newRemoteHighScores*(abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation, gameInfo: GameInfo, heading: string, columnTwoHeading: string, ascending: bool, preload: bool): RemoteHighScores =
-    result = RemoteHighScores()
+    result = jnewNamed(RemoteHighScores(), "org.allbinary.game.score.remote.RemoteHighScores")
     initRemoteHighScores(result, abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, ascending, preload)
 
 proc getInstance*(t: typedesc[RemoteHighScores], abeClientInformation: AbeClientInformationInterface, softwareInformation: SoftwareInformation, gameInfo: GameInfo, heading: string, columnTwoHeading: string, isAscending: bool): HighScores {.discardable.} =
@@ -147,8 +147,8 @@ method update*(this: RemoteHighScores, hashtable: ABHashtable) {.base.} =
                 while index < size:
                     defer: index = index +% 1
                     let highScoreVector: BasicArrayList = BasicArrayList(JObject(vector.get(index)))
-                    let displayName: string = jstr(highScoreVector.get(0))
-                    let score: string = jstr(highScoreVector.get(1))
+                    let displayName: string = jCastString(highScoreVector.get(0))
+                    let score: string = jCastString(highScoreVector.get(1))
                     let longScore: int64 = jParseLong(score)
                     let highScore: HighScore = newHighScore(-1, displayName, nil, longScore)
                     this.getList().add(highScore)

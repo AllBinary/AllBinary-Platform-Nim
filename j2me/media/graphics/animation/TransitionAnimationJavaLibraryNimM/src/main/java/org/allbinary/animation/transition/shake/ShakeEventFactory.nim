@@ -60,7 +60,7 @@ proc initShakeEventFactory*(this: ShakeEventFactory) =
     this.initFieldsShakeEventFactory()
 
 proc newShakeEventFactory*(): ShakeEventFactory =
-    result = ShakeEventFactory()
+    result = jnewNamed(ShakeEventFactory(), "org.allbinary.animation.transition.shake.ShakeEventFactory")
     initShakeEventFactory(result)
 
 proc getInstance*(t: typedesc[ShakeEventFactory]): ShakeEventFactory {.discardable.} =

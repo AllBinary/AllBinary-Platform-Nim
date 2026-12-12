@@ -78,7 +78,7 @@ proc initInputAutomationRobotBundleActivator*(this: InputAutomationRobotBundleAc
         this.init()
 
 proc newInputAutomationRobotBundleActivator*(): InputAutomationRobotBundleActivator =
-    result = InputAutomationRobotBundleActivator()
+    result = jnewNamed(InputAutomationRobotBundleActivator(), "org.allbinary.input.automation.robot.osgi.InputAutomationRobotBundleActivator")
     initInputAutomationRobotBundleActivator(result)
 
 method init*(this: InputAutomationRobotBundleActivator) {.base.} =

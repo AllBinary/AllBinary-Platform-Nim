@@ -64,7 +64,7 @@ proc initTransformInfoObjectConfigData*(this: TransformInfoObjectConfigData) =
         discard
 
 proc newTransformInfoObjectConfigData*(): TransformInfoObjectConfigData =
-    result = TransformInfoObjectConfigData()
+    result = jnewNamed(TransformInfoObjectConfigData(), "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData")
     initTransformInfoObjectConfigData(result)
 
 when defined(jStaticCheck):

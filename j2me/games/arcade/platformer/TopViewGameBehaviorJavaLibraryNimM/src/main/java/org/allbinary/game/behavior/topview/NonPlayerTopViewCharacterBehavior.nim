@@ -70,7 +70,7 @@ proc initNonPlayerTopViewCharacterBehavior*(this: NonPlayerTopViewCharacterBehav
     this.initFieldsNonPlayerTopViewCharacterBehavior()
 
 proc newNonPlayerTopViewCharacterBehavior*(): NonPlayerTopViewCharacterBehavior =
-    result = NonPlayerTopViewCharacterBehavior()
+    result = jnewNamed(NonPlayerTopViewCharacterBehavior(), "org.allbinary.game.behavior.topview.NonPlayerTopViewCharacterBehavior")
     initNonPlayerTopViewCharacterBehavior(result)
 
 method terrainEvent*(this: NonPlayerTopViewCharacterBehavior, layer: AllBinaryLayer, direction: Direction, x: int32, y: int32, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition) {.base.} =

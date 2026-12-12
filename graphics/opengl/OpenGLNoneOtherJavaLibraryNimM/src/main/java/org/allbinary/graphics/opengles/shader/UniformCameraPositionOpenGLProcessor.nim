@@ -39,7 +39,7 @@ proc initUniformCameraPositionOpenGLProcessor*(this: UniformCameraPositionOpenGL
         discard
 
 proc newUniformCameraPositionOpenGLProcessor*(shaderComposite: ShaderComposite, handleIndex: int32): UniformCameraPositionOpenGLProcessor =
-    result = UniformCameraPositionOpenGLProcessor()
+    result = jnewNamed(UniformCameraPositionOpenGLProcessor(), "org.allbinary.graphics.opengles.shader.UniformCameraPositionOpenGLProcessor")
     initUniformCameraPositionOpenGLProcessor(result, shaderComposite, handleIndex)
 
 method process*(this: UniformCameraPositionOpenGLProcessor, gl: GL10, anyType: JObject) =

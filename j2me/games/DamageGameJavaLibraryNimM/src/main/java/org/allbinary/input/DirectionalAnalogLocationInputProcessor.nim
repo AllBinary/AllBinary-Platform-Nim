@@ -90,7 +90,7 @@ proc initDirectionalAnalogLocationInputProcessor*(this: DirectionalAnalogLocatio
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
 proc newDirectionalAnalogLocationInputProcessor*(inputProcessorArray: JArray[GameInputProcessor]): DirectionalAnalogLocationInputProcessor =
-    result = DirectionalAnalogLocationInputProcessor()
+    result = jnewNamed(DirectionalAnalogLocationInputProcessor(), "org.allbinary.input.DirectionalAnalogLocationInputProcessor")
     initDirectionalAnalogLocationInputProcessor(result, inputProcessorArray)
 
 method process*(this: DirectionalAnalogLocationInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInput: AnalogLocationInput) =

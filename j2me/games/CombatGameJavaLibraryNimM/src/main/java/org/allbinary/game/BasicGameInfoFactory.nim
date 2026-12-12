@@ -49,7 +49,7 @@ proc initBasicGameInfoFactory*(this: BasicGameInfoFactory) =
         discard
 
 proc newBasicGameInfoFactory*(): BasicGameInfoFactory =
-    result = BasicGameInfoFactory()
+    result = jnewNamed(BasicGameInfoFactory(), "org.allbinary.game.BasicGameInfoFactory")
     initBasicGameInfoFactory(result)
 
 method init*(this: BasicGameInfoFactory, total: int32) {.base.} =

@@ -39,7 +39,7 @@ proc initRectangleCollisionPointUtil*(this: RectangleCollisionPointUtil) =
         discard
 
 proc newRectangleCollisionPointUtil*(): RectangleCollisionPointUtil =
-    result = RectangleCollisionPointUtil()
+    result = jnewNamed(RectangleCollisionPointUtil(), "org.allbinary.math.RectangleCollisionPointUtil")
     initRectangleCollisionPointUtil(result)
 
 proc allPointsInside*(t: typedesc[RectangleCollisionPointUtil], rectX1: int32, rectY1: int32, rectX2: int32, rectY2: int32, list: BasicArrayList): bool {.discardable.} =

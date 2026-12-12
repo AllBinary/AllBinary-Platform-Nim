@@ -42,7 +42,7 @@ proc initUnknown*(this: Unknown, data: string) =
         this.data = data
 
 proc newUnknown*(data: string): Unknown =
-    result = Unknown()
+    result = jnewNamed(Unknown(), "org.allbinary.logic.system.hardware.components.linux.Unknown")
     initUnknown(result, data)
 
 method compareTo*(this: Unknown, componentInterface: HardwareComponentInterface): bool {.discardable.} =

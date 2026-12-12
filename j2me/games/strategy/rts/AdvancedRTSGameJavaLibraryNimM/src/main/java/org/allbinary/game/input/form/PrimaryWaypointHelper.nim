@@ -64,7 +64,7 @@ proc initPrimaryWaypointHelper*(this: PrimaryWaypointHelper) =
         discard
 
 proc newPrimaryWaypointHelper*(): PrimaryWaypointHelper =
-    result = PrimaryWaypointHelper()
+    result = jnewNamed(PrimaryWaypointHelper(), "org.allbinary.game.input.form.PrimaryWaypointHelper")
     initPrimaryWaypointHelper(result)
 
 method getWaypointLayer*(this: PrimaryWaypointHelper): PathFindingLayerInterface {.base, discardable.} =

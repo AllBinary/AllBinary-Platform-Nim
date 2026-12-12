@@ -48,7 +48,7 @@ proc initSecondRunnable*(this: SecondRunnable, jouter: MultipassWaypointPathRunn
         this.multipassWaypointPathRunnable = multipassWaypointPathRunnable
 
 proc newSecondRunnable*(jouter: MultipassWaypointPathRunnable, multipassWaypointPathRunnable: MultipassWaypointPathRunnable): SecondRunnable =
-    result = SecondRunnable()
+    result = jnewNamed(SecondRunnable(), "org.allbinary.game.layer.SecondRunnable")
     initSecondRunnable(result, jouter, multipassWaypointPathRunnable)
 
 method run*(this: SecondRunnable) =

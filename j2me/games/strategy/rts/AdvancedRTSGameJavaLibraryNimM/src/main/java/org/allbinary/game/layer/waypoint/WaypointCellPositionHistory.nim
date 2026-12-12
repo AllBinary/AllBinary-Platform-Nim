@@ -69,7 +69,7 @@ proc initWaypointCellPositionHistory*(this: WaypointCellPositionHistory) =
     this.initFieldsWaypointCellPositionHistory()
 
 proc newWaypointCellPositionHistory*(): WaypointCellPositionHistory =
-    result = WaypointCellPositionHistory()
+    result = jnewNamed(WaypointCellPositionHistory(), "org.allbinary.game.layer.waypoint.WaypointCellPositionHistory")
     initWaypointCellPositionHistory(result)
 
 proc getInstance*(t: typedesc[WaypointCellPositionHistory]): WaypointCellPositionHistory {.discardable.} =

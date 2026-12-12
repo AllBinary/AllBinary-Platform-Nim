@@ -89,7 +89,7 @@ proc initGenericBodyValidation*(this: GenericBodyValidation) =
         this.body = StringUtil.getInstance().EMPTY_STRING
 
 proc newGenericBodyValidation*(): GenericBodyValidation =
-    result = GenericBodyValidation()
+    result = jnewNamed(GenericBodyValidation(), "org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation")
     initGenericBodyValidation(result)
 
 proc initGenericBodyValidation*(this: GenericBodyValidation, document: Document) =
@@ -105,7 +105,7 @@ proc initGenericBodyValidation*(this: GenericBodyValidation, document: Document)
                 this.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
 
 proc newGenericBodyValidation*(document: Document): GenericBodyValidation =
-    result = GenericBodyValidation()
+    result = jnewNamed(GenericBodyValidation(), "org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation")
     initGenericBodyValidation(result, document)
 
 proc initGenericBodyValidation*(this: GenericBodyValidation, hashMap: HashMap) =
@@ -114,11 +114,11 @@ proc initGenericBodyValidation*(this: GenericBodyValidation, hashMap: HashMap) =
         this.getFormData(hashMap)
 
 proc newGenericBodyValidation*(hashMap: HashMap): GenericBodyValidation =
-    result = GenericBodyValidation()
+    result = jnewNamed(GenericBodyValidation(), "org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation")
     initGenericBodyValidation(result, hashMap)
 
 method getFormData*(this: GenericBodyValidation, hashMap: HashMap) {.base.} =
-        this.body = jstr(hashMap.get(BodyData.getInstance().NAME))
+        this.body = jCastString(hashMap.get(BodyData.getInstance().NAME))
 
 method isValid*(this: GenericBodyValidation): bool {.discardable.} =
         try:

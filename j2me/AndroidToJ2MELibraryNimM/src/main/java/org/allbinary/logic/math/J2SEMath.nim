@@ -48,7 +48,7 @@ proc initJ2SEMath*(this: J2SEMath) =
     discard
 
 proc newJ2SEMath*(): J2SEMath =
-    result = J2SEMath()
+    result = jnewNamed(J2SEMath(), "org.allbinary.logic.math.J2SEMath")
     initJ2SEMath(result)
 
 proc getInstance*(t: typedesc[J2SEMath]): J2SEMath {.discardable.} =

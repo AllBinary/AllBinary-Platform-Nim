@@ -39,14 +39,14 @@ proc initMyGraphicItemEvent*(this: MyGraphicItemEvent, source: JObject) =
         initEventObject(this, source)
 
 proc newMyGraphicItemEvent*(source: JObject): MyGraphicItemEvent =
-    result = MyGraphicItemEvent()
+    result = jnewNamed(MyGraphicItemEvent(), "org.allbinary.graphics.j2me.workarea.tools.event.MyGraphicItemEvent")
     initMyGraphicItemEvent(result, source)
 
 method getSource*(this: MyGraphicItemEvent): JObject {.discardable.} =
-        return procCall EventObject(this).getSource()
+        return procCall(EventObject(this).getSource())
 
 method toString*(this: MyGraphicItemEvent): string {.discardable.} =
-        return procCall EventObject(this).toString()
+        return procCall(EventObject(this).toString())
 
 method getCommand*(this: MyGraphicItemEvent): string {.discardable.} =
         var myEventSource: MyGraphicItemEventSource = MyGraphicItemEventSource(JObject(this.getSource()))

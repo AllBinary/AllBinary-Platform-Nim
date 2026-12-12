@@ -48,7 +48,7 @@ proc initPaymentGatewayEncryptedMapping*(this: PaymentGatewayEncryptedMapping, p
         this.paymentGatewayInterface = paymentGatewayInterface
 
 proc newPaymentGatewayEncryptedMapping*(paymentGatewayInterface: PaymentGatewayInterface): PaymentGatewayEncryptedMapping =
-    result = PaymentGatewayEncryptedMapping()
+    result = jnewNamed(PaymentGatewayEncryptedMapping(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayEncryptedMapping")
     initPaymentGatewayEncryptedMapping(result, paymentGatewayInterface)
 
 method toHashMap*(this: PaymentGatewayEncryptedMapping): HashMap {.discardable.} =

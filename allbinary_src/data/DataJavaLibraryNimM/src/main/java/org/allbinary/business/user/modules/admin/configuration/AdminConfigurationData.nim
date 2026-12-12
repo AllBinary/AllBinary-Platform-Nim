@@ -44,6 +44,6 @@ proc initAdminConfigurationData*(this: AdminConfigurationData) =
     discard
 
 proc newAdminConfigurationData*(): AdminConfigurationData =
-    result = AdminConfigurationData()
+    result = jnewNamed(AdminConfigurationData(), "org.allbinary.business.user.modules.admin.configuration.AdminConfigurationData")
     initAdminConfigurationData(result)
 

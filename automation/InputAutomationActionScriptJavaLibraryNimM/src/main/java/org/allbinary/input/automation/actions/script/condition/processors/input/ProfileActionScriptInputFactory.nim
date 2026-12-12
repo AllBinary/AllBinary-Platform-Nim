@@ -46,7 +46,7 @@ proc initProfileActionScriptInputFactory*(this: ProfileActionScriptInputFactory)
         discard
 
 proc newProfileActionScriptInputFactory*(): ProfileActionScriptInputFactory =
-    result = ProfileActionScriptInputFactory()
+    result = jnewNamed(ProfileActionScriptInputFactory(), "org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory")
     initProfileActionScriptInputFactory(result)
 
 proc getInstance*(t: typedesc[ProfileActionScriptInputFactory], node: Node): ProfileActionScriptInputInterface {.discardable.} =

@@ -1004,6 +1004,6 @@ proc initGLOBALS2*(this: GLOBALS2) =
     discard
 
 proc newGLOBALS2*(): GLOBALS2 =
-    result = GLOBALS2()
+    result = jnewNamed(GLOBALS2(), "org.allbinary.globals.GLOBALS2")
     initGLOBALS2(result)
 

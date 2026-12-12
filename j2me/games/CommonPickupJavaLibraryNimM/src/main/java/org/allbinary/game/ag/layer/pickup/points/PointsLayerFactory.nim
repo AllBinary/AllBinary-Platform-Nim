@@ -44,7 +44,7 @@ proc initPointsLayerFactory*(this: PointsLayerFactory, points: int32) =
         this.points = points
 
 proc newPointsLayerFactory*(points: int32): PointsLayerFactory =
-    result = PointsLayerFactory()
+    result = jnewNamed(PointsLayerFactory(), "org.allbinary.game.ag.layer.pickup.points.PointsLayerFactory")
     initPointsLayerFactory(result, points)
 
 method getInstance*(this: PointsLayerFactory): AllBinaryLayer {.discardable.} =

@@ -138,7 +138,7 @@ proc initWindowsHardware*(this: WindowsHardware) =
             raise e
 
 proc newWindowsHardware*(): WindowsHardware =
-    result = WindowsHardware()
+    result = jnewNamed(WindowsHardware(), "org.allbinary.logic.system.hardware.windows.WindowsHardware")
     initWindowsHardware(result)
 
 method getComponentType*(this: WindowsHardware, component: string): string {.base, discardable.} =

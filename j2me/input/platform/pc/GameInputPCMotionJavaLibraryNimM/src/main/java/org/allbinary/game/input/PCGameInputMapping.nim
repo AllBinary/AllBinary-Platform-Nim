@@ -49,7 +49,7 @@ proc initPCGameInputMapping*(this: PCGameInputMapping) =
         initPersistentInputMapping(this, GamePersistanceStrings.getInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
 
 proc newPCGameInputMapping*(): PCGameInputMapping =
-    result = PCGameInputMapping()
+    result = jnewNamed(PCGameInputMapping(), "org.allbinary.game.input.PCGameInputMapping")
     initPCGameInputMapping(result)
 
 method init*(this: PCGameInputMapping, abeClientInformation: AbeClientInformationInterface) =
@@ -58,7 +58,7 @@ method init*(this: PCGameInputMapping, abeClientInformation: AbeClientInformatio
         TouchMotionGestureFactory.getInstance()
         TrackballMotionGestureFactory.getInstance()
         BasicTouchInputFactory.getInstance()
-        jSuperStatement(procCall PersistentInputMapping(this).init(abeClientInformation))
+        jSuperStatement(procCall(PersistentInputMapping(this).init(abeClientInformation)))
         if this.getTotalMapped() == 0 or this.isDefaultNew():
             this.getInputMapping().addMapping(this.getDefault())
             this.save(abeClientInformation)

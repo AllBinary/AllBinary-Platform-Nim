@@ -88,12 +88,12 @@ proc initAdvertisementCampaignInternalEntity*(this: AdvertisementCampaignInterna
         this.setTableName(this.tableNameOfAdvertisementCampaignInternalEntity)
 
 proc newAdvertisementCampaignInternalEntity*(): AdvertisementCampaignInternalEntity =
-    result = AdvertisementCampaignInternalEntity()
+    result = jnewNamed(AdvertisementCampaignInternalEntity(), "org.allbinary.data.tables.advertisement.campaign.internal.AdvertisementCampaignInternalEntity")
     initAdvertisementCampaignInternalEntity(result)
 
 method delete*(this: AdvertisementCampaignInternalEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfAdvertisementCampaignInternalEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -104,7 +104,7 @@ method delete*(this: AdvertisementCampaignInternalEntity, value: string) {.base.
 method getCampaignsInStore*(this: AdvertisementCampaignInternalEntity, storeName: string): AdvertisementCampaignsInterface {.base, discardable.} =
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
-        var hashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var hashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         var vector: BasicArrayList = newBasicArrayListD()
         let size: int32 = hashMapVector.size()
         block:
@@ -120,14 +120,14 @@ method get*(this: AdvertisementCampaignInternalEntity, storeName: string, name: 
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
         keysAndValues.put(AdvertisementCampaignData.getInstance().NAME, name)
-        var hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        var hashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
         if (not jIsNil(hashMap)):
             return AdvertisementCampaignInterface(JObject(newAdvertisementCampaign(hashMap)))
         else:
             return nil
 
 method update*(this: AdvertisementCampaignInternalEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(EntryData.getInstance().getInstance().ID, jstr(updatedValues.get(EntryData.getInstance().getInstance().ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(EntryData.getInstance().getInstance().ID, jCastString(updatedValues.get(EntryData.getInstance().getInstance().ID)), updatedValues)))
 
 method createTableStatement*(this: AdvertisementCampaignInternalEntity): string {.base, discardable.} =
         var entryData: EntryData = EntryData.getInstance().getInstance()
@@ -140,14 +140,14 @@ method createTableStatement*(this: AdvertisementCampaignInternalEntity): string 
         return stringBuffer.toString()
 
 method createTable*(this: AdvertisementCampaignInternalEntity): string {.base, discardable.} =
-        var returnStr: string = procCall AbSqlBean(this).createTable(this.createTableStatement())
+        var returnStr: string = procCall(AbSqlBean(this).createTable(this.createTableStatement()))
         return returnStr
 
 method dropTable*(this: AdvertisementCampaignInternalEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method insert*(this: AdvertisementCampaignInternalEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 when declared(newAdvertisementCampaignInternalEntityHook0):
     newAdvertisementCampaignInternalEntityHook0 = proc (): AbSqlBean = newAdvertisementCampaignInternalEntity()

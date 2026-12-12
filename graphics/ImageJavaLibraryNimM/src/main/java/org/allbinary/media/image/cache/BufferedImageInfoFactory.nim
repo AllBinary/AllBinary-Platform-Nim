@@ -58,7 +58,7 @@ proc initBufferedImageInfoFactory*(this: BufferedImageInfoFactory) =
         discard
 
 proc newBufferedImageInfoFactory*(): BufferedImageInfoFactory =
-    result = BufferedImageInfoFactory()
+    result = jnewNamed(BufferedImageInfoFactory(), "org.allbinary.media.image.cache.BufferedImageInfoFactory")
     initBufferedImageInfoFactory(result)
 
 proc getInstance*(t: typedesc[BufferedImageInfoFactory], width: int32, height: int32, `type`: int32): BufferedImageInfo {.discardable.} =

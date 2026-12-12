@@ -100,7 +100,7 @@ proc initPtsDamageFloaters*(this: PtsDamageFloaters, layerInterface: AllBinaryLa
                 this.lastDamageString[index] = CHAR_ARRAY
 
 proc newPtsDamageFloaters*(layerInterface: AllBinaryLayer): PtsDamageFloaters =
-    result = PtsDamageFloaters()
+    result = jnewNamed(PtsDamageFloaters(), "org.allbinary.game.combat.damage.PtsDamageFloaters")
     initPtsDamageFloaters(result, layerInterface)
 
 method add*(this: PtsDamageFloaters, damage: int32) =

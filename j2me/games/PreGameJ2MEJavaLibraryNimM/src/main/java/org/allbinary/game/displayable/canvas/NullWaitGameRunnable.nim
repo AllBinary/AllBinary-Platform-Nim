@@ -47,7 +47,7 @@ proc initNullWaitGameRunnable*(this: NullWaitGameRunnable) =
     initGameRunnable(this)
 
 proc newNullWaitGameRunnable*(): NullWaitGameRunnable =
-    result = NullWaitGameRunnable()
+    result = jnewNamed(NullWaitGameRunnable(), "org.allbinary.game.displayable.canvas.NullWaitGameRunnable")
     initNullWaitGameRunnable(result)
 
 proc getInstance*(t: typedesc[NullWaitGameRunnable]): GameRunnable {.discardable.} =

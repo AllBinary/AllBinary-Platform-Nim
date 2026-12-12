@@ -104,7 +104,7 @@ proc initSqlConnectionPool*(this: SqlConnectionPool) =
         discard
 
 proc newSqlConnectionPool*(): SqlConnectionPool =
-    result = SqlConnectionPool()
+    result = jnewNamed(SqlConnectionPool(), "org.allbinary.logic.communication.sql.connection.pool.SqlConnectionPool")
     initSqlConnectionPool(result)
 
 method get*(this: SqlConnectionPool, url: string): Connection {.base, discardable.} =

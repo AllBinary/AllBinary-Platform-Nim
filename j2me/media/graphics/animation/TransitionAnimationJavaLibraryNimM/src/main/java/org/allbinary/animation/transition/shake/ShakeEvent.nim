@@ -31,6 +31,6 @@ proc initShakeEvent*(this: ShakeEvent) =
         discard
 
 proc newShakeEvent*(): ShakeEvent =
-    result = ShakeEvent()
+    result = jnewNamed(ShakeEvent(), "org.allbinary.animation.transition.shake.ShakeEvent")
     initShakeEvent(result)
 

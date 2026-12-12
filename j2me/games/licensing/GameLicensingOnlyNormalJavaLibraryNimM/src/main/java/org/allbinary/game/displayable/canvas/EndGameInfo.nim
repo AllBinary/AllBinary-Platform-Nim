@@ -54,7 +54,7 @@ proc initEndGameInfo*(this: EndGameInfo) =
         discard
 
 proc newEndGameInfo*(): EndGameInfo =
-    result = EndGameInfo()
+    result = jnewNamed(EndGameInfo(), "org.allbinary.game.displayable.canvas.EndGameInfo")
     initEndGameInfo(result)
 
 method update*(this: EndGameInfo, gameInfo: GameInfo, myCanvas: MyCanvas) {.base.} =

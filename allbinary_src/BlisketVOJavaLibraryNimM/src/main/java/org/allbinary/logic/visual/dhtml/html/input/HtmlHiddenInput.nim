@@ -31,6 +31,6 @@ proc initHtmlHiddenInput*(this: HtmlHiddenInput) =
         discard
 
 proc newHtmlHiddenInput*(): HtmlHiddenInput =
-    result = HtmlHiddenInput()
+    result = jnewNamed(HtmlHiddenInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlHiddenInput")
     initHtmlHiddenInput(result)
 

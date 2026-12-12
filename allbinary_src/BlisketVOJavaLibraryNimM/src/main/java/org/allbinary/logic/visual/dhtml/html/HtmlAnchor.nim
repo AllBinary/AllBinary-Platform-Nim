@@ -31,6 +31,6 @@ proc initHtmlAnchor*(this: HtmlAnchor) =
         discard
 
 proc newHtmlAnchor*(): HtmlAnchor =
-    result = HtmlAnchor()
+    result = jnewNamed(HtmlAnchor(), "org.allbinary.logic.visual.dhtml.html.HtmlAnchor")
     initHtmlAnchor(result)
 

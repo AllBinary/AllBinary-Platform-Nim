@@ -40,7 +40,7 @@ proc initCollidableNeverCollideBehavior*(this: CollidableNeverCollideBehavior, i
         initCollidableBaseBehavior(this, isCollidable)
 
 proc newCollidableNeverCollideBehavior*(isCollidable: bool): CollidableNeverCollideBehavior =
-    result = CollidableNeverCollideBehavior()
+    result = jnewNamed(CollidableNeverCollideBehavior(), "org.allbinary.game.collision.CollidableNeverCollideBehavior")
     initCollidableNeverCollideBehavior(result, isCollidable)
 
 method isCollision*(this: CollidableNeverCollideBehavior, ownerLayer: CollidableCompositeLayer, allbinaryCollidableLayer: CollidableCompositeLayer): bool {.discardable.} =

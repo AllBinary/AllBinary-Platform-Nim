@@ -101,11 +101,11 @@ proc initMultipassNoCacheWaypoint*(this: MultipassNoCacheWaypoint, ownerLayer: P
         this.ownerLayer = ownerLayer
 
 proc newMultipassNoCacheWaypoint*(ownerLayer: PathFindingLayerInterface, sound: Sound): MultipassNoCacheWaypoint =
-    result = MultipassNoCacheWaypoint()
+    result = jnewNamed(MultipassNoCacheWaypoint(), "org.allbinary.game.layer.waypoint.MultipassNoCacheWaypoint")
     initMultipassNoCacheWaypoint(result, ownerLayer, sound)
 
 method setAllBinaryGameLayerManager*(this: MultipassNoCacheWaypoint, allBinaryGameLayerManager: AllBinaryGameLayerManager) =
-        jSuperStatement(procCall WaypointBase(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager))
+        jSuperStatement(procCall(WaypointBase(this).setAllBinaryGameLayerManager(allBinaryGameLayerManager)))
 
 method releaseCachedPaths*(this: MultipassNoCacheWaypoint) {.base.} =
         discard

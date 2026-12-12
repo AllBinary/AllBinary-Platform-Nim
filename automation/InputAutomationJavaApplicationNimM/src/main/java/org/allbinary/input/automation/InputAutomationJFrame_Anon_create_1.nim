@@ -52,7 +52,7 @@ proc initInputAutomationJFrame_Anon_create_1*(this: InputAutomationJFrame_Anon_c
         this.inputAutomationBundleActivatorListenerInterface = inputAutomationBundleActivatorListenerInterface
 
 proc newInputAutomationJFrame_Anon_create_1*(inputAutomationBundleActivatorListenerInterface: InputAutomationBundleActivatorListenerInterface): InputAutomationJFrame_Anon_create_1 =
-    result = InputAutomationJFrame_Anon_create_1()
+    result = jnewNamed(InputAutomationJFrame_Anon_create_1(), "org.allbinary.input.automation.InputAutomationJFrame_Anon_create_1")
     initInputAutomationJFrame_Anon_create_1(result, inputAutomationBundleActivatorListenerInterface)
 
 method run*(this: InputAutomationJFrame_Anon_create_1) =

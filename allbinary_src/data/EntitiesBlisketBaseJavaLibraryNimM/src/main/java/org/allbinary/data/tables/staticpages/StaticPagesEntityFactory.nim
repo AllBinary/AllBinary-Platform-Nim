@@ -67,7 +67,7 @@ proc initStaticPagesEntityFactory*(this: StaticPagesEntityFactory) =
         discard
 
 proc newStaticPagesEntityFactory*(): StaticPagesEntityFactory =
-    result = StaticPagesEntityFactory()
+    result = jnewNamed(StaticPagesEntityFactory(), "org.allbinary.data.tables.staticpages.StaticPagesEntityFactory")
     initStaticPagesEntityFactory(result)
 
 method getStaticPagesEntityInstance*(this: StaticPagesEntityFactory): StaticPagesEntity {.base, discardable.} =

@@ -34,7 +34,7 @@ proc initAnalogLocationInputProcessor*(this: AnalogLocationInputProcessor) =
     discard
 
 proc newAnalogLocationInputProcessor*(): AnalogLocationInputProcessor =
-    result = AnalogLocationInputProcessor()
+    result = jnewNamed(AnalogLocationInputProcessor(), "org.allbinary.android.input.motion.AnalogLocationInputProcessor")
     initAnalogLocationInputProcessor(result)
 
 method process*(this: AnalogLocationInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, analogLocationInput: AnalogLocationInput) {.base.} =

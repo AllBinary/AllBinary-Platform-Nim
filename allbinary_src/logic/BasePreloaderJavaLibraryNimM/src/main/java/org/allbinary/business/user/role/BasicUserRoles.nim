@@ -59,7 +59,7 @@ proc initBasicUserRoles*(this: BasicUserRoles) =
     this.initFieldsBasicUserRoles()
 
 proc newBasicUserRoles*(): BasicUserRoles =
-    result = BasicUserRoles()
+    result = jnewNamed(BasicUserRoles(), "org.allbinary.business.user.role.BasicUserRoles")
     initBasicUserRoles(result)
 
 proc getInstance*(t: typedesc[BasicUserRoles]): BasicUserRoles {.discardable.} =

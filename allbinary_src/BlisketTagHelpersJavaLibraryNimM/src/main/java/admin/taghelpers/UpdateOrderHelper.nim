@@ -149,7 +149,7 @@ proc initUpdateOrderHelper*(this: UpdateOrderHelper, hashMap: HashMap, pageConte
         this.getFormData()
 
 proc newUpdateOrderHelper*(hashMap: HashMap, pageContext: PageContext): UpdateOrderHelper =
-    result = UpdateOrderHelper()
+    result = jnewNamed(UpdateOrderHelper(), "admin.taghelpers.UpdateOrderHelper")
     initUpdateOrderHelper(result, hashMap, pageContext)
 
 method getFormData*(this: UpdateOrderHelper) {.base.} =

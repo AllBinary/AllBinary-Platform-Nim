@@ -60,7 +60,7 @@ proc initStaticPagesHelper*(this: StaticPagesHelper, hashMap: HashMap, pageConte
         this.portion = newPortion(hashMap)
 
 proc newStaticPagesHelper*(hashMap: HashMap, pageContext: PageContext): StaticPagesHelper =
-    result = StaticPagesHelper()
+    result = jnewNamed(StaticPagesHelper(), "admin.taghelpers.StaticPagesHelper")
     initStaticPagesHelper(result, hashMap, pageContext)
 
 method drop*(this: StaticPagesHelper): string {.discardable.} =

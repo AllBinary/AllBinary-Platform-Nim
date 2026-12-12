@@ -51,7 +51,7 @@ proc initTouchButtonFireResource*(this: TouchButtonFireResource) =
         initTouchButtonResource(this, "/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png")
 
 proc newTouchButtonFireResource*(): TouchButtonFireResource =
-    result = TouchButtonFireResource()
+    result = jnewNamed(TouchButtonFireResource(), "org.allbinary.input.motion.button.TouchButtonFireResource")
     initTouchButtonFireResource(result)
 
 when defined(jStaticCheck):

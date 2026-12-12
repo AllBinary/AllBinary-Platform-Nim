@@ -62,7 +62,7 @@ proc initAbeLicenseClient*(this: AbeLicenseClient) =
         discard
 
 proc newAbeLicenseClient*(): AbeLicenseClient =
-    result = AbeLicenseClient()
+    result = jnewNamed(AbeLicenseClient(), "org.allbinary.logic.system.security.licensing.client.AbeLicenseClient")
     initAbeLicenseClient(result)
 
 method get*(this: AbeLicenseClient, abeClientInformation: AbeClientInformationInterface): AbeLicenseInterface {.base, discardable.} =

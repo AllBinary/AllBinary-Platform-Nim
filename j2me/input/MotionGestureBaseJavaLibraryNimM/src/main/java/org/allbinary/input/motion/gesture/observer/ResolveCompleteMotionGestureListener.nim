@@ -60,7 +60,7 @@ proc initResolveCompleteMotionGestureListener*(this: ResolveCompleteMotionGestur
         CompleteMotionGestureInputEventHandler.getInstance().addListener(newGameKeyFromMotionGestureEventListener())
 
 proc newResolveCompleteMotionGestureListener*(): ResolveCompleteMotionGestureListener =
-    result = ResolveCompleteMotionGestureListener()
+    result = jnewNamed(ResolveCompleteMotionGestureListener(), "org.allbinary.input.motion.gesture.observer.ResolveCompleteMotionGestureListener")
     initResolveCompleteMotionGestureListener(result)
 
 method onMotionGestureCompleted*(this: ResolveCompleteMotionGestureListener, list: BasicArrayList) =

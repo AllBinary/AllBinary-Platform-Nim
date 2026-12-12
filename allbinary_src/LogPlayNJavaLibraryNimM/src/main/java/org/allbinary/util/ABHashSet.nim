@@ -31,7 +31,7 @@ proc initABHashSet*(this: ABHashSet) =
     when declared(initHashSet): initHashSet(this)
 
 proc newABHashSet*(): ABHashSet =
-    result = ABHashSet()
+    result = jnewNamed(ABHashSet(), "org.allbinary.util.ABHashSet")
     initABHashSet(result)
 
 when declared(newABHashSetHook0):

@@ -41,7 +41,7 @@ proc initInputAutomationRobotInterfaceWrapper*(this: InputAutomationRobotInterfa
         this.setInputRobotInterface(inputRobotInterface)
 
 proc newInputAutomationRobotInterfaceWrapper*(inputRobotInterface: InputRobotInterface): InputAutomationRobotInterfaceWrapper =
-    result = InputAutomationRobotInterfaceWrapper()
+    result = jnewNamed(InputAutomationRobotInterfaceWrapper(), "org.allbinary.input.automation.robot.osgi.InputAutomationRobotInterfaceWrapper")
     initInputAutomationRobotInterfaceWrapper(result, inputRobotInterface)
 
 method getInputRobotInterface*(this: InputAutomationRobotInterfaceWrapper): InputRobotInterface {.base, discardable.} =

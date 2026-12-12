@@ -70,7 +70,7 @@ proc initPaymentTransactionHelperFactory*(this: PaymentTransactionHelperFactory)
         discard
 
 proc newPaymentTransactionHelperFactory*(): PaymentTransactionHelperFactory =
-    result = PaymentTransactionHelperFactory()
+    result = jnewNamed(PaymentTransactionHelperFactory(), "admin.taghelpers.PaymentTransactionHelperFactory")
     initPaymentTransactionHelperFactory(result)
 
 method getInstance*(this: PaymentTransactionHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

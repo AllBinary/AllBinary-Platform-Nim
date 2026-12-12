@@ -39,6 +39,6 @@ proc initTagHelper*(this: TagHelper) =
     this.initFieldsTagHelper()
 
 proc newTagHelper*(): TagHelper =
-    result = TagHelper()
+    result = jnewNamed(TagHelper(), "admin.taghelpers.TagHelper")
     initTagHelper(result)
 

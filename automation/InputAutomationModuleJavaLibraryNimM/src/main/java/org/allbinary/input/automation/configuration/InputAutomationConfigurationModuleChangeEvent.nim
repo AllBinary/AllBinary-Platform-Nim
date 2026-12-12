@@ -41,7 +41,7 @@ proc initInputAutomationConfigurationModuleChangeEvent*(this: InputAutomationCon
         this.setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
 
 proc newInputAutomationConfigurationModuleChangeEvent*(inputAutomationModuleConfiguration: InputAutomationModuleConfiguration): InputAutomationConfigurationModuleChangeEvent =
-    result = InputAutomationConfigurationModuleChangeEvent()
+    result = jnewNamed(InputAutomationConfigurationModuleChangeEvent(), "org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent")
     initInputAutomationConfigurationModuleChangeEvent(result, inputAutomationModuleConfiguration)
 
 method getInputAutomationModuleConfiguration*(this: InputAutomationConfigurationModuleChangeEvent): InputAutomationModuleConfiguration {.base, discardable.} =

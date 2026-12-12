@@ -59,7 +59,7 @@ proc initScreenRepaintProcessorFactory*(this: ScreenRepaintProcessorFactory) =
         discard
 
 proc newScreenRepaintProcessorFactory*(): ScreenRepaintProcessorFactory =
-    result = ScreenRepaintProcessorFactory()
+    result = jnewNamed(ScreenRepaintProcessorFactory(), "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory")
     initScreenRepaintProcessorFactory(result)
 
 method create*(this: ScreenRepaintProcessorFactory, displayable: Displayable): Processor {.base, discardable.} =

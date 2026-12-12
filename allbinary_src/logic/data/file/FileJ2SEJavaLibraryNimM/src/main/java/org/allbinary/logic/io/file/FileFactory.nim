@@ -50,7 +50,7 @@ proc initFileFactory*(this: FileFactory) =
     discard
 
 proc newFileFactory*(): FileFactory =
-    result = FileFactory()
+    result = jnewNamed(FileFactory(), "org.allbinary.logic.io.file.FileFactory")
     initFileFactory(result)
 
 proc getInstance*(t: typedesc[FileFactory]): FileFactory {.discardable.} =

@@ -263,7 +263,7 @@ proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPa
                 this.guiLog.put("Constructor Error", this, "contructor", e)
 
 proc newCanvasJPanel*(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, x: int32, y: int32): CanvasJPanel =
-    result = CanvasJPanel()
+    result = jnewNamed(CanvasJPanel(), "org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel")
     initCanvasJPanel(result, workAreaJTreeJPanel, dimension, x, y)
 
 proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom) =
@@ -296,7 +296,7 @@ proc initCanvasJPanel*(this: CanvasJPanel, workAreaJTreeJPanel: WorkAreaJTreeJPa
                 this.guiLog.put("Constructor Error", this, "contructor", e)
 
 proc newCanvasJPanel*(workAreaJTreeJPanel: WorkAreaJTreeJPanel, dimension: Dimension, canvasDom: CanvasDom): CanvasJPanel =
-    result = CanvasJPanel()
+    result = jnewNamed(CanvasJPanel(), "org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel")
     initCanvasJPanel(result, workAreaJTreeJPanel, dimension, canvasDom)
 
 method initMyComponents*(this: CanvasJPanel) =
@@ -524,7 +524,7 @@ method paint*(this: CanvasJPanel, graphics: Graphics) =
 method repaint*(this: CanvasJPanel) =
         if (not jIsNil(this.grid)):
             this.grid.isChanged = true
-        jSuperStatement(procCall JPanel(this).repaint())
+        jSuperStatement(procCall(JPanel(this).repaint()))
 
 method toDom*(this: CanvasJPanel): Node {.discardable.} =
         return newCanvasDom(this).toDom()

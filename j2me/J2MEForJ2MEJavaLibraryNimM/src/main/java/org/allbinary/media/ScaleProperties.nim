@@ -63,7 +63,7 @@ proc initScaleProperties*(this: ScaleProperties) =
     this.initFieldsScaleProperties()
 
 proc newScaleProperties*(): ScaleProperties =
-    result = ScaleProperties()
+    result = jnewNamed(ScaleProperties(), "org.allbinary.media.ScaleProperties")
     initScaleProperties(result)
 
 method toString*(this: ScaleProperties): string {.discardable.} =

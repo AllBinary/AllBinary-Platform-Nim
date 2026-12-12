@@ -93,7 +93,7 @@ proc initBasicUserRoleFactory*(this: BasicUserRoleFactory) =
     this.initFieldsBasicUserRoleFactory()
 
 proc newBasicUserRoleFactory*(): BasicUserRoleFactory =
-    result = BasicUserRoleFactory()
+    result = jnewNamed(BasicUserRoleFactory(), "org.allbinary.business.user.role.BasicUserRoleFactory")
     initBasicUserRoleFactory(result)
 
 proc getInstance*(t: typedesc[BasicUserRoleFactory]): BasicUserRoleFactory {.discardable.} =

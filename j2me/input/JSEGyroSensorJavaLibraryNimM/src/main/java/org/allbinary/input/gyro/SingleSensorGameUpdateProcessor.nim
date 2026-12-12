@@ -48,7 +48,7 @@ proc initSingleSensorGameUpdateProcessor*(this: SingleSensorGameUpdateProcessor)
     this.initFieldsSingleSensorGameUpdateProcessor()
 
 proc newSingleSensorGameUpdateProcessor*(): SingleSensorGameUpdateProcessor =
-    result = SingleSensorGameUpdateProcessor()
+    result = jnewNamed(SingleSensorGameUpdateProcessor(), "org.allbinary.input.gyro.SingleSensorGameUpdateProcessor")
     initSingleSensorGameUpdateProcessor(result)
 
 method process*(this: SingleSensorGameUpdateProcessor, anyType: JObject) =

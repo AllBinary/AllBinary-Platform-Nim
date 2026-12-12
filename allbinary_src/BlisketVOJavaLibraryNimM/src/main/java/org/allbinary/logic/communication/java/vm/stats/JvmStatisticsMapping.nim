@@ -48,7 +48,7 @@ proc initJvmStatisticsMapping*(this: JvmStatisticsMapping) =
         initJvmStatistics(this)
 
 proc newJvmStatisticsMapping*(): JvmStatisticsMapping =
-    result = JvmStatisticsMapping()
+    result = jnewNamed(JvmStatisticsMapping(), "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping")
     initJvmStatisticsMapping(result)
 
 method toHashMap*(this: JvmStatisticsMapping): HashMap {.base, discardable.} =

@@ -30,7 +30,7 @@ proc initInitialJumpBehavior*(this: InitialJumpBehavior) =
     discard
 
 proc newInitialJumpBehavior*(): InitialJumpBehavior =
-    result = InitialJumpBehavior()
+    result = jnewNamed(InitialJumpBehavior(), "org.allbinary.game.behavior.topview.InitialJumpBehavior")
     initInitialJumpBehavior(result)
 
 method process*(this: InitialJumpBehavior) {.base.} =

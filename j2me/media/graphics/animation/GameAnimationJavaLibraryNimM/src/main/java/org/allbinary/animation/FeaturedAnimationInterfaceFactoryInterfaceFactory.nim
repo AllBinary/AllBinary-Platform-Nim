@@ -86,7 +86,7 @@ proc initFeaturedAnimationInterfaceFactoryInterfaceFactory*(this: FeaturedAnimat
         discard
 
 proc newFeaturedAnimationInterfaceFactoryInterfaceFactory*(): FeaturedAnimationInterfaceFactoryInterfaceFactory =
-    result = FeaturedAnimationInterfaceFactoryInterfaceFactory()
+    result = jnewNamed(FeaturedAnimationInterfaceFactoryInterfaceFactory(), "org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory")
     initFeaturedAnimationInterfaceFactoryInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[FeaturedAnimationInterfaceFactoryInterfaceFactory]): FeaturedAnimationInterfaceFactoryInterfaceFactory {.discardable.} =

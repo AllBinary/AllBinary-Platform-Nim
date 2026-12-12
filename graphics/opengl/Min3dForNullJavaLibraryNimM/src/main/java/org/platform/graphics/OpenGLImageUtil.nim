@@ -33,7 +33,7 @@ proc initOpenGLImageUtil*(this: OpenGLImageUtil) =
     initOpenGLImageUtilBase(this)
 
 proc newOpenGLImageUtil*(): OpenGLImageUtil =
-    result = OpenGLImageUtil()
+    result = jnewNamed(OpenGLImageUtil(), "org.platform.graphics.OpenGLImageUtil")
     initOpenGLImageUtil(result)
 
 proc getInstance*(t: typedesc[OpenGLImageUtil]): OpenGLImageUtil {.discardable.} =

@@ -116,7 +116,7 @@ proc initTimeIntervalActionScriptCondition*(this: TimeIntervalActionScriptCondit
         this.init()
 
 proc newTimeIntervalActionScriptCondition*(node: Node): TimeIntervalActionScriptCondition =
-    result = TimeIntervalActionScriptCondition()
+    result = jnewNamed(TimeIntervalActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition")
     initTimeIntervalActionScriptCondition(result, node)
 
 proc initTimeIntervalActionScriptCondition*(this: TimeIntervalActionScriptCondition) =
@@ -126,7 +126,7 @@ proc initTimeIntervalActionScriptCondition*(this: TimeIntervalActionScriptCondit
         this.init()
 
 proc newTimeIntervalActionScriptCondition*(): TimeIntervalActionScriptCondition =
-    result = TimeIntervalActionScriptCondition()
+    result = jnewNamed(TimeIntervalActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition")
     initTimeIntervalActionScriptCondition(result)
 
 method init*(this: TimeIntervalActionScriptCondition) =
@@ -142,7 +142,7 @@ method toHashMap*(this: TimeIntervalActionScriptCondition): HashMap {.discardabl
         return hashMap
 
 method toXmlNode*(this: TimeIntervalActionScriptCondition, document: Document): Node {.discardable.} =
-        var node: Node = procCall BasicProfileActionScriptCondition(this).toXmlNode(document)
+        var node: Node = procCall(BasicProfileActionScriptCondition(this).toXmlNode(document))
         node.appendChild(ModDomHelper.createNodeWithValueNodes(document, TimeIntervalActionScriptConditionData.NAME, this.toHashMap()))
         return node
 
@@ -159,7 +159,7 @@ method shouldProcess*(this: TimeIntervalActionScriptCondition, frame: int64): bo
         let timeHelper: TimeDelayHelper = this.getTimeDelayHelper()
         if timeHelper.isTimeTNT():
             timeHelper.setStartTimeTNT()
-            return procCall BasicProfileActionScriptCondition(this).shouldProcess(frame)
+            return procCall(BasicProfileActionScriptCondition(this).shouldProcess(frame))
         return false
 
 when declared(newTimeIntervalActionScriptConditionHook1):

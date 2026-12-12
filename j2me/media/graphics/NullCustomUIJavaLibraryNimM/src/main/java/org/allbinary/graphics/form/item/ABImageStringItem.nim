@@ -15,6 +15,6 @@ proc initABImageStringItem*(this: ABImageStringItem) =
     discard
 
 proc newABImageStringItem*(): ABImageStringItem =
-    result = ABImageStringItem()
+    result = jnewNamed(ABImageStringItem(), "org.allbinary.graphics.form.item.ABImageStringItem")
     initABImageStringItem(result)
 

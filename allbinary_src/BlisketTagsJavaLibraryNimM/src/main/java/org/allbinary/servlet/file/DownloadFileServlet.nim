@@ -84,7 +84,7 @@ proc initDownloadFileServlet*(this: DownloadFileServlet) =
     this.initFieldsDownloadFileServlet()
 
 proc newDownloadFileServlet*(): DownloadFileServlet =
-    result = DownloadFileServlet()
+    result = jnewNamed(DownloadFileServlet(), "org.allbinary.servlet.file.DownloadFileServlet")
     initDownloadFileServlet(result)
 
 method processRequest*(this: DownloadFileServlet, request: HttpServletRequest, response: HttpServletResponse) =

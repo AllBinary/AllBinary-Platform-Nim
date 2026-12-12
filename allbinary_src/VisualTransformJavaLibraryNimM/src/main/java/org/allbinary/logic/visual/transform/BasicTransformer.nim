@@ -86,7 +86,7 @@ proc initBasicTransformer*(this: BasicTransformer, abeClientInformation: AbeClie
         this.setTemplateAsInputStream()
 
 proc newBasicTransformer*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): BasicTransformer =
-    result = BasicTransformer()
+    result = jnewNamed(BasicTransformer(), "org.allbinary.logic.visual.transform.BasicTransformer")
     initBasicTransformer(result, abeClientInformation, transformInfoInterface)
 
 method setEncryptedTemplateFileAsInputStream*(this: BasicTransformer, file: AbFile) {.base.} =

@@ -34,7 +34,7 @@ proc initAbSqlTablePresentation*(this: AbSqlTablePresentation, databaseConnectio
         initAbSqlBasic(this, databaseConnectionInfoInterface)
 
 proc newAbSqlTablePresentation*(databaseConnectionInfoInterface: DbConnectionInfo): AbSqlTablePresentation =
-    result = AbSqlTablePresentation()
+    result = jnewNamed(AbSqlTablePresentation(), "org.allbinary.logic.communication.sql.AbSqlTablePresentation")
     initAbSqlTablePresentation(result, databaseConnectionInfoInterface)
 
 when declared(newAbSqlTablePresentationHook1):

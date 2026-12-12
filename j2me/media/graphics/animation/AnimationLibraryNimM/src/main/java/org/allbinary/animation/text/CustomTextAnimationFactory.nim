@@ -89,7 +89,7 @@ proc initCustomTextAnimationFactory*(this: CustomTextAnimationFactory, text: str
         this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.initScaleHeight)
 
 proc newCustomTextAnimationFactory*(text: string, fontSize: int32, animationBehaviorFactory: AnimationBehaviorFactory): CustomTextAnimationFactory =
-    result = CustomTextAnimationFactory()
+    result = jnewNamed(CustomTextAnimationFactory(), "org.allbinary.animation.text.CustomTextAnimationFactory")
     initCustomTextAnimationFactory(result, text, fontSize, animationBehaviorFactory)
 
 method getInstance*(this: CustomTextAnimationFactory, instanceId: int32): Animation {.discardable.} =

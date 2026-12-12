@@ -51,7 +51,7 @@ proc initNullOutputStream*(this: NullOutputStream) =
     when declared(initOutputStream): initOutputStream(this)
 
 proc newNullOutputStream*(): NullOutputStream =
-    result = NullOutputStream()
+    result = jnewNamed(NullOutputStream(), "org.allbinary.logic.io.NullOutputStream")
     initNullOutputStream(result)
 
 method write*(this: NullOutputStream, b: int32) =

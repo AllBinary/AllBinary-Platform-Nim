@@ -66,7 +66,7 @@ proc initBasicGeographicMapUtil*(this: BasicGeographicMapUtil) =
     this.initFieldsBasicGeographicMapUtil()
 
 proc newBasicGeographicMapUtil*(): BasicGeographicMapUtil =
-    result = BasicGeographicMapUtil()
+    result = jnewNamed(BasicGeographicMapUtil(), "org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil")
     initBasicGeographicMapUtil(result)
 
 proc getInstance*(t: typedesc[BasicGeographicMapUtil]): BasicGeographicMapUtil {.discardable.} =

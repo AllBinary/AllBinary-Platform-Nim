@@ -80,7 +80,7 @@ proc initRaceTrackInfo*(this: RaceTrackInfo, id: int32, name: string, raceTrackF
         this.totalLaps = totalLaps
 
 proc newRaceTrackInfo*(id: int32, name: string, raceTrackFrictionProperties: RaceTrackFrictionProperties, foregroundBasicColor: BasicColor, backgroundBasicColor: BasicColor, qualifyTime: int32, worstContinuePosition: int32, totalLaps: int32): RaceTrackInfo =
-    result = RaceTrackInfo()
+    result = jnewNamed(RaceTrackInfo(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo")
     initRaceTrackInfo(result, id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps)
 
 method getId*(this: RaceTrackInfo): int32 {.base, discardable.} =

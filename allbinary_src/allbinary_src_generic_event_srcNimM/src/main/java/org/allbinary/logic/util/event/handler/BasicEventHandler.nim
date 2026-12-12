@@ -83,7 +83,7 @@ proc initBasicEventHandler*(this: BasicEventHandler) =
         this.eventListenerInterfaceList = newBasicArrayListD()
 
 proc newBasicEventHandler*(): BasicEventHandler =
-    result = BasicEventHandler()
+    result = jnewNamed(BasicEventHandler(), "org.allbinary.logic.util.event.handler.BasicEventHandler")
     initBasicEventHandler(result)
 
 method toString*(this: BasicEventHandler): string {.discardable.} =

@@ -42,7 +42,7 @@ proc initUserEntityFactory*(this: UserEntityFactory) =
         discard
 
 proc newUserEntityFactory*(): UserEntityFactory =
-    result = UserEntityFactory()
+    result = jnewNamed(UserEntityFactory(), "org.allbinary.data.tables.user.UserEntityFactory")
     initUserEntityFactory(result)
 
 proc getInstance*(t: typedesc[UserEntityFactory]): UserEntity {.discardable.} =

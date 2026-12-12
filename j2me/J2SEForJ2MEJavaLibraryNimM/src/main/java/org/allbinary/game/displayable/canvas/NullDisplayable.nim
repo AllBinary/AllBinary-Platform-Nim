@@ -53,7 +53,7 @@ proc initNullDisplayable*(this: NullDisplayable) =
         discard
 
 proc newNullDisplayable*(): NullDisplayable =
-    result = NullDisplayable()
+    result = jnewNamed(NullDisplayable(), "org.allbinary.game.displayable.canvas.NullDisplayable")
     initNullDisplayable(result)
 
 method paint*(this: NullDisplayable, graphics: Graphics) =

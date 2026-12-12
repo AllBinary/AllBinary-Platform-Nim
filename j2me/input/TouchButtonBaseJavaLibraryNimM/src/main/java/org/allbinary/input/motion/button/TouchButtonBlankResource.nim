@@ -51,7 +51,7 @@ proc initTouchButtonBlankResource*(this: TouchButtonBlankResource) =
         initTouchButtonResource(this, "/touch_button_64_by_64.png", "/touch_button_hint_64_by_64.png")
 
 proc newTouchButtonBlankResource*(): TouchButtonBlankResource =
-    result = TouchButtonBlankResource()
+    result = jnewNamed(TouchButtonBlankResource(), "org.allbinary.input.motion.button.TouchButtonBlankResource")
     initTouchButtonBlankResource(result)
 
 when defined(jStaticCheck):

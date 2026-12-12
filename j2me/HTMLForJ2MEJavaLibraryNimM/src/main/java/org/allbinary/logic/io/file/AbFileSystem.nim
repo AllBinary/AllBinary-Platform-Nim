@@ -68,7 +68,7 @@ proc initAbFileSystem*(this: AbFileSystem) =
     this.initFieldsAbFileSystem()
 
 proc newAbFileSystem*(): AbFileSystem =
-    result = AbFileSystem()
+    result = jnewNamed(AbFileSystem(), "org.allbinary.logic.io.file.AbFileSystem")
     initAbFileSystem(result)
 
 proc getInstance*(t: typedesc[AbFileSystem]): AbFileSystem {.discardable.} =

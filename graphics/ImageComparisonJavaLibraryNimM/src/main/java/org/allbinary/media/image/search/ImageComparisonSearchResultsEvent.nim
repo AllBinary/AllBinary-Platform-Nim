@@ -44,7 +44,7 @@ proc initImageComparisonSearchResultsEvent*(this: ImageComparisonSearchResultsEv
         this.setImageComparisonSearch(imageComparisonSearch)
 
 proc newImageComparisonSearchResultsEvent*(anyType: JObject, imageComparisonSearch: ImageComparisonSearch): ImageComparisonSearchResultsEvent =
-    result = ImageComparisonSearchResultsEvent()
+    result = jnewNamed(ImageComparisonSearchResultsEvent(), "org.allbinary.media.image.search.ImageComparisonSearchResultsEvent")
     initImageComparisonSearchResultsEvent(result, anyType, imageComparisonSearch)
 
 method getImageComparisonSearch*(this: ImageComparisonSearchResultsEvent): ImageComparisonSearch {.base, discardable.} =

@@ -45,7 +45,7 @@ proc initNoButtonsBuilder*(this: NoButtonsBuilder) =
     this.initFieldsNoButtonsBuilder()
 
 proc newNoButtonsBuilder*(): NoButtonsBuilder =
-    result = NoButtonsBuilder()
+    result = jnewNamed(NoButtonsBuilder(), "org.allbinary.input.motion.button.NoButtonsBuilder")
     initNoButtonsBuilder(result)
 
 method getList*(this: NoButtonsBuilder): BasicArrayList {.discardable.} =

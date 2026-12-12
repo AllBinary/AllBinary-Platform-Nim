@@ -62,7 +62,7 @@ proc initRotationSpriteImageJPanel_Anon_process_1*(this: RotationSpriteImageJPan
         this.jouter = jouter
 
 proc newRotationSpriteImageJPanel_Anon_process_1*(jouter: RotationSpriteImageJPanel): RotationSpriteImageJPanel_Anon_process_1 =
-    result = RotationSpriteImageJPanel_Anon_process_1()
+    result = jnewNamed(RotationSpriteImageJPanel_Anon_process_1(), "org.allbinary.image.gui.RotationSpriteImageJPanel_Anon_process_1")
     initRotationSpriteImageJPanel_Anon_process_1(result, jouter)
 
 method run*(this: RotationSpriteImageJPanel_Anon_process_1) =
@@ -75,8 +75,8 @@ method run*(this: RotationSpriteImageJPanel_Anon_process_1) =
                 var index: int32 = 0
                 while index < bufferedImageArray.length:
                     defer: index = index +% 1
-                    var totalFrames: int32 = jUnboxInteger(jValueOfInt(jstr(this.jouter.totalFramesJComboBox.getSelectedItem())))
-                    var totalAngle: int32 = jUnboxInteger(jValueOfInt(jstr(this.jouter.totalAngleJComboBox.getSelectedItem())))
+                    var totalFrames: int32 = jUnboxInteger(jValueOfInt(jCastString(this.jouter.totalFramesJComboBox.getSelectedItem())))
+                    var totalAngle: int32 = jUnboxInteger(jValueOfInt(jCastString(this.jouter.totalAngleJComboBox.getSelectedItem())))
                     generatedBufferedImageArray = ImageJ2SERotationUtil.getInstance().getRotatedImages(bufferedImageArray[index], totalFrames, totalAngle)
                     this.jouter.jresult = ImageJ2SERotationUtil.getInstance().createSpriteImage(generatedBufferedImageArray)
                     this.jouter.getParent().repaint()

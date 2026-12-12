@@ -34,7 +34,7 @@ proc initGameKeyEventUtil*(this: GameKeyEventUtil) =
         discard
 
 proc newGameKeyEventUtil*(): GameKeyEventUtil =
-    result = GameKeyEventUtil()
+    result = jnewNamed(GameKeyEventUtil(), "org.allbinary.game.input.event.GameKeyEventUtil")
     initGameKeyEventUtil(result)
 
 proc getKey*(t: typedesc[GameKeyEventUtil], anyType: JObject): int32 {.discardable.} =

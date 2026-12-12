@@ -34,7 +34,7 @@ proc initAllAnimationsEverywhereTileMapPlacementVisitor*(this: AllAnimationsEver
     initTileMapPlacementVisitor(this)
 
 proc newAllAnimationsEverywhereTileMapPlacementVisitor*(): AllAnimationsEverywhereTileMapPlacementVisitor =
-    result = AllAnimationsEverywhereTileMapPlacementVisitor()
+    result = jnewNamed(AllAnimationsEverywhereTileMapPlacementVisitor(), "org.allbinary.game.behavior.topview.placement.AllAnimationsEverywhereTileMapPlacementVisitor")
     initAllAnimationsEverywhereTileMapPlacementVisitor(result)
 
 method visit*(this: AllAnimationsEverywhereTileMapPlacementVisitor, lastMap: TiledMap, mapData: JArray[JArray[int32]]) =

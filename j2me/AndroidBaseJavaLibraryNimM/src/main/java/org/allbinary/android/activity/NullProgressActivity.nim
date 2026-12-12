@@ -52,7 +52,7 @@ proc initNullProgressActivity*(this: NullProgressActivity) =
     discard
 
 proc newNullProgressActivity*(): NullProgressActivity =
-    result = NullProgressActivity()
+    result = jnewNamed(NullProgressActivity(), "org.allbinary.android.activity.NullProgressActivity")
     initNullProgressActivity(result)
 
 method runOnUiThread*(this: NullProgressActivity, action: Runnable) =

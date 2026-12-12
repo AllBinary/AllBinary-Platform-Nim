@@ -33,7 +33,7 @@ proc initOnDemandResourcesFactory*(this: OnDemandResourcesFactory) =
     discard
 
 proc newOnDemandResourcesFactory*(): OnDemandResourcesFactory =
-    result = OnDemandResourcesFactory()
+    result = jnewNamed(OnDemandResourcesFactory(), "org.allbinary.game.layer.resources.OnDemandResourcesFactory")
     initOnDemandResourcesFactory(result)
 
 method size*(this: OnDemandResourcesFactory): int32 {.base, discardable.} =

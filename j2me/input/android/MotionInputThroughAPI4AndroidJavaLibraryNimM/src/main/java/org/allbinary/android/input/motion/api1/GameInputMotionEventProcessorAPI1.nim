@@ -77,7 +77,7 @@ proc initGameInputMotionEventProcessorAPI1*(this: GameInputMotionEventProcessorA
         discard
 
 proc newGameInputMotionEventProcessorAPI1*(): GameInputMotionEventProcessorAPI1 =
-    result = GameInputMotionEventProcessorAPI1()
+    result = jnewNamed(GameInputMotionEventProcessorAPI1(), "org.allbinary.android.input.motion.api1.GameInputMotionEventProcessorAPI1")
     initGameInputMotionEventProcessorAPI1(result)
 
 method process*(this: GameInputMotionEventProcessorAPI1, motionEvent: MotionEvent) =

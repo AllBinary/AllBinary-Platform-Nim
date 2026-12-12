@@ -59,7 +59,7 @@ proc initCollidableAlwaysPickupNeverCollideBehaviorFactory*(this: CollidableAlwa
     this.initFieldsCollidableAlwaysPickupNeverCollideBehaviorFactory()
 
 proc newCollidableAlwaysPickupNeverCollideBehaviorFactory*(): CollidableAlwaysPickupNeverCollideBehaviorFactory =
-    result = CollidableAlwaysPickupNeverCollideBehaviorFactory()
+    result = jnewNamed(CollidableAlwaysPickupNeverCollideBehaviorFactory(), "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory")
     initCollidableAlwaysPickupNeverCollideBehaviorFactory(result)
 
 proc getInstance*(t: typedesc[CollidableAlwaysPickupNeverCollideBehaviorFactory]): CollidableAlwaysPickupNeverCollideBehaviorFactory {.discardable.} =

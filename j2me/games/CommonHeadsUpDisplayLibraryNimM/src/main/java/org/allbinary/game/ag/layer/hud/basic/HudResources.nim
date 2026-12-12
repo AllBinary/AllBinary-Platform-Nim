@@ -58,7 +58,7 @@ proc initHudResources*(this: HudResources) =
         discard
 
 proc newHudResources*(): HudResources =
-    result = HudResources()
+    result = jnewNamed(HudResources(), "org.allbinary.game.ag.layer.hud.basic.HudResources")
     initHudResources(result)
 
 when defined(jStaticCheck):

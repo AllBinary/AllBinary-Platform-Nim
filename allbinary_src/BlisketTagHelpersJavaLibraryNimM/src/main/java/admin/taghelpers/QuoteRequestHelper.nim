@@ -76,12 +76,12 @@ proc initQuoteRequestHelper*(this: QuoteRequestHelper, hashMap: HashMap, pageCon
         var request: HttpServletRequest = HttpServletRequest(JObject(pageContext.getRequest()))
         this.weblisketSession = newWeblisketSession(hashMap, pageContext)
         this.quoteRequest = newQuoteRequest(this.weblisketSession.getUserName(), request)
-        var storeName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
 
 proc newQuoteRequestHelper*(hashMap: HashMap, pageContext: PageContext): QuoteRequestHelper =
-    result = QuoteRequestHelper()
+    result = jnewNamed(QuoteRequestHelper(), "admin.taghelpers.QuoteRequestHelper")
     initQuoteRequestHelper(result, hashMap, pageContext)
 
 method isValid*(this: QuoteRequestHelper): bool {.base, discardable.} =

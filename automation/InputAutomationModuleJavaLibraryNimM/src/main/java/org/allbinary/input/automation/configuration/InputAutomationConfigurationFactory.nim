@@ -75,7 +75,7 @@ proc initInputAutomationConfigurationFactory*(this: InputAutomationConfiguration
         discard
 
 proc newInputAutomationConfigurationFactory*(): InputAutomationConfigurationFactory =
-    result = InputAutomationConfigurationFactory()
+    result = jnewNamed(InputAutomationConfigurationFactory(), "org.allbinary.input.automation.configuration.InputAutomationConfigurationFactory")
     initInputAutomationConfigurationFactory(result)
 
 method init*(this: InputAutomationConfigurationFactory, abeClientInformation: AbeClientInformationInterface) {.base.} =

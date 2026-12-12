@@ -66,7 +66,7 @@ proc initPickUpShippingModuleView*(this: PickUpShippingModuleView) =
         discard
 
 proc newPickUpShippingModuleView*(): PickUpShippingModuleView =
-    result = PickUpShippingModuleView()
+    result = jnewNamed(PickUpShippingModuleView(), "org.allbinary.business.user.commerce.shipping.modules.PickUpShippingModuleView")
     initPickUpShippingModuleView(result)
 
 method isValid*(this: PickUpShippingModuleView): bool {.base, discardable.} =

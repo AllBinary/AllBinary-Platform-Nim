@@ -50,7 +50,7 @@ proc initColorChangeEventHandler*(this: ColorChangeEventHandler) =
         discard
 
 proc newColorChangeEventHandler*(): ColorChangeEventHandler =
-    result = ColorChangeEventHandler()
+    result = jnewNamed(ColorChangeEventHandler(), "org.allbinary.graphics.color.ColorChangeEventHandler")
     initColorChangeEventHandler(result)
 
 proc getInstance*(t: typedesc[ColorChangeEventHandler]): ColorChangeEventHandler {.discardable.} =

@@ -19,7 +19,7 @@ proc initKotlinUtil*(this: KotlinUtil) =
     discard
 
 proc newKotlinUtil*(): KotlinUtil =
-    result = KotlinUtil()
+    result = jnewNamed(KotlinUtil(), "org.allbinary.KotlinUtil")
     initKotlinUtil(result)
 
 proc isKotlin*(t: typedesc[KotlinUtil]): bool {.discardable.} =

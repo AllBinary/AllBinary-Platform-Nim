@@ -55,7 +55,7 @@ proc initAnimationFrameToImageUtil*(this: AnimationFrameToImageUtil) =
     discard
 
 proc newAnimationFrameToImageUtil*(): AnimationFrameToImageUtil =
-    result = AnimationFrameToImageUtil()
+    result = jnewNamed(AnimationFrameToImageUtil(), "org.allbinary.image.AnimationFrameToImageUtil")
     initAnimationFrameToImageUtil(result)
 
 proc getInstance*(t: typedesc[AnimationFrameToImageUtil]): AnimationFrameToImageUtil {.discardable.} =

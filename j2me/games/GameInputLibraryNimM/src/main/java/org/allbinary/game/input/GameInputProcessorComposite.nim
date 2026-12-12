@@ -55,7 +55,7 @@ proc initGameInputProcessorComposite*(this: GameInputProcessorComposite, name: s
         this.gameInputProcessorInterface = gameInputProcessorInterface
 
 proc newGameInputProcessorComposite*(name: string, gameInputProcessorInterface: GameInputProcessorInterface): GameInputProcessorComposite =
-    result = GameInputProcessorComposite()
+    result = jnewNamed(GameInputProcessorComposite(), "org.allbinary.game.input.GameInputProcessorComposite")
     initGameInputProcessorComposite(result, name, gameInputProcessorInterface)
 
 method update*(this: GameInputProcessorComposite) =
@@ -67,7 +67,7 @@ method update*(this: GameInputProcessorComposite) =
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e)
 
 method toString*(this: GameInputProcessorComposite): string {.discardable.} =
-        return newStringMaker().append(procCall PlayerGameInput(this).toString()).append(this.NAME_LABEL).append(this.name).toString()
+        return newStringMaker().append(procCall(PlayerGameInput(this).toString())).append(this.NAME_LABEL).append(this.name).toString()
 
 when declared(newGameInputProcessorCompositeHook2):
     newGameInputProcessorCompositeHook2 = proc (name: string, gameInputProcessorInterface: GameInputProcessorInterface): PlayerGameInput = newGameInputProcessorComposite(name, gameInputProcessorInterface)

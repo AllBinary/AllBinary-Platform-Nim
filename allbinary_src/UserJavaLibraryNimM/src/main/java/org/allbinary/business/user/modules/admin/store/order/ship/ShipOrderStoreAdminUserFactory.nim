@@ -41,7 +41,7 @@ proc initShipOrderStoreAdminUserFactory*(this: ShipOrderStoreAdminUserFactory) =
         discard
 
 proc newShipOrderStoreAdminUserFactory*(): ShipOrderStoreAdminUserFactory =
-    result = ShipOrderStoreAdminUserFactory()
+    result = jnewNamed(ShipOrderStoreAdminUserFactory(), "org.allbinary.business.user.modules.admin.store.order.ship.ShipOrderStoreAdminUserFactory")
     initShipOrderStoreAdminUserFactory(result)
 
 method getInstance*(this: ShipOrderStoreAdminUserFactory): UserInterface {.discardable.} =

@@ -65,7 +65,7 @@ proc initMirrorMotionGestureEventUtil*(this: MirrorMotionGestureEventUtil) =
         this.motionEventCircularPool = MotionEventCircularPool.createPool(Integer.MAX_VALUE)
 
 proc newMirrorMotionGestureEventUtil*(): MirrorMotionGestureEventUtil =
-    result = MirrorMotionGestureEventUtil()
+    result = jnewNamed(MirrorMotionGestureEventUtil(), "org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil")
     initMirrorMotionGestureEventUtil(result)
 
 method mirrorVerticle*(this: MirrorMotionGestureEventUtil, motionGestureEvent: MotionGestureEvent, halfWidth: int32): MotionGestureEvent {.base, discardable.} =

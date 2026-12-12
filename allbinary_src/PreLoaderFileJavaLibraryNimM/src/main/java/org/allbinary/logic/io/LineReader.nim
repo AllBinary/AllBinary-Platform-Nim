@@ -71,7 +71,7 @@ proc initLineReader*(this: LineReader, fileName: string) =
                 discard
 
 proc newLineReader*(fileName: string): LineReader =
-    result = LineReader()
+    result = jnewNamed(LineReader(), "org.allbinary.logic.io.LineReader")
     initLineReader(result, fileName)
 
 method hasNext*(this: LineReader): bool {.base, discardable.} =

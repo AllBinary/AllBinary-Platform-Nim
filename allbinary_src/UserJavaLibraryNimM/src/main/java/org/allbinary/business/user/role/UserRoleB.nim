@@ -65,7 +65,7 @@ proc initUserRoleB*(this: UserRoleB, aBasicUserRole: BasicUserRole, aUserFactory
         UserRoleB.roleVector.add(this)
 
 proc newUserRoleB*(aBasicUserRole: BasicUserRole, aUserFactoryInterface: UserFactoryInterface): UserRoleB =
-    result = UserRoleB()
+    result = jnewNamed(UserRoleB(), "org.allbinary.business.user.role.UserRoleB")
     initUserRoleB(result, aBasicUserRole, aUserFactoryInterface)
 
 proc getRole*(t: typedesc[UserRoleB], role: string): UserRole {.discardable.} =

@@ -64,7 +64,7 @@ proc initColorFromEventUtil*(this: ColorFromEventUtil) =
     this.initFieldsColorFromEventUtil()
 
 proc newColorFromEventUtil*(): ColorFromEventUtil =
-    result = ColorFromEventUtil()
+    result = jnewNamed(ColorFromEventUtil(), "org.allbinary.media.graphics.geography.map.ColorFromEventUtil")
     initColorFromEventUtil(result)
 
 proc getInstance*(t: typedesc[ColorFromEventUtil]): ColorFromEventUtil {.discardable.} =

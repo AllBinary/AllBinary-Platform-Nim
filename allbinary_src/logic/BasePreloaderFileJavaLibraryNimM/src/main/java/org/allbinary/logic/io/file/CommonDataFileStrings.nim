@@ -427,7 +427,7 @@ proc initCommonDataFileStrings*(this: CommonDataFileStrings) =
     this.initFieldsCommonDataFileStrings()
 
 proc newCommonDataFileStrings*(): CommonDataFileStrings =
-    result = CommonDataFileStrings()
+    result = jnewNamed(CommonDataFileStrings(), "org.allbinary.logic.io.file.CommonDataFileStrings")
     initCommonDataFileStrings(result)
 
 proc getInstance*(t: typedesc[CommonDataFileStrings]): CommonDataFileStrings {.discardable.} =

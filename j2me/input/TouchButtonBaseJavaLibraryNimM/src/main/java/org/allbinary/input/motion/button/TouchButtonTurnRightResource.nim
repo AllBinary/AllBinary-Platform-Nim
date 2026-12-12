@@ -51,7 +51,7 @@ proc initTouchButtonTurnRightResource*(this: TouchButtonTurnRightResource) =
         initTouchButtonResource(this, "/touch_button_turn_right_arrow_64_by_64.png", "/touch_button_turn_right_arrow_hint_64_by_64.png")
 
 proc newTouchButtonTurnRightResource*(): TouchButtonTurnRightResource =
-    result = TouchButtonTurnRightResource()
+    result = jnewNamed(TouchButtonTurnRightResource(), "org.allbinary.input.motion.button.TouchButtonTurnRightResource")
     initTouchButtonTurnRightResource(result)
 
 when defined(jStaticCheck):

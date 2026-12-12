@@ -54,7 +54,7 @@ proc initBasicGeographicMapExtractedPathCacheFactory*(this: BasicGeographicMapEx
         discard
 
 proc newBasicGeographicMapExtractedPathCacheFactory*(): BasicGeographicMapExtractedPathCacheFactory =
-    result = BasicGeographicMapExtractedPathCacheFactory()
+    result = jnewNamed(BasicGeographicMapExtractedPathCacheFactory(), "org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathCacheFactory")
     initBasicGeographicMapExtractedPathCacheFactory(result)
 
 method init*(this: BasicGeographicMapExtractedPathCacheFactory, maxConcurrentPaths: int32, maxPaths: int32) {.base.} =

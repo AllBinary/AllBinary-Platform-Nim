@@ -70,7 +70,7 @@ proc initValidationOnlyTempUtil*(this: ValidationOnlyTempUtil) =
         discard
 
 proc newValidationOnlyTempUtil*(): ValidationOnlyTempUtil =
-    result = ValidationOnlyTempUtil()
+    result = jnewNamed(ValidationOnlyTempUtil(), "views.ValidationOnlyTempUtil")
     initValidationOnlyTempUtil(result)
 
 method view*(this: ValidationOnlyTempUtil, validationComponentInterface: ValidationComponentInterface): string {.base, discardable.} =

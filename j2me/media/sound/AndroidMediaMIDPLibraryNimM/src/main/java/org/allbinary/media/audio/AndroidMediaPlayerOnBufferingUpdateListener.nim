@@ -42,7 +42,7 @@ proc initAndroidMediaPlayerOnBufferingUpdateListener*(this: AndroidMediaPlayerOn
         this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
 
 proc newAndroidMediaPlayerOnBufferingUpdateListener*(jouter: AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener): AndroidMediaPlayerOnBufferingUpdateListener =
-    result = AndroidMediaPlayerOnBufferingUpdateListener()
+    result = jnewNamed(AndroidMediaPlayerOnBufferingUpdateListener(), "org.allbinary.media.audio.AndroidMediaPlayerOnBufferingUpdateListener")
     initAndroidMediaPlayerOnBufferingUpdateListener(result, jouter, androidMediaPlayerWrapperListener)
 
 method onBufferingUpdate*(this: AndroidMediaPlayerOnBufferingUpdateListener, mediaPlayer: MediaPlayer, i: int32) =

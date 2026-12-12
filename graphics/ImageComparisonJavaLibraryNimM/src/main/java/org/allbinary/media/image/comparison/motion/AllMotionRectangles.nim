@@ -63,7 +63,7 @@ proc initAllMotionRectangles*(this: AllMotionRectangles, imageComparisonResult: 
         this.createMotionRectangles(imageComparisonResult)
 
 proc newAllMotionRectangles*(imageComparisonResult: ImageComparisonResult): AllMotionRectangles =
-    result = AllMotionRectangles()
+    result = jnewNamed(AllMotionRectangles(), "org.allbinary.media.image.comparison.motion.AllMotionRectangles")
     initAllMotionRectangles(result, imageComparisonResult)
 
 method createMotionRectangles*(this: AllMotionRectangles, imageComparisonInfo: ImageComparisonResult) {.base.} =

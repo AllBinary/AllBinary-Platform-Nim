@@ -71,7 +71,7 @@ proc initXslHelper*(this: XslHelper) =
         discard
 
 proc newXslHelper*(): XslHelper =
-    result = XslHelper()
+    result = jnewNamed(XslHelper(), "org.allbinary.data.tree.dom.XslHelper")
     initXslHelper(result)
 
 method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.} =

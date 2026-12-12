@@ -128,7 +128,7 @@ proc initAdminRoleFactory*(this: AdminRoleFactory) =
         this.webManagementRoles.add(basicUserRoleFactory.VIEWEDITOR)
 
 proc newAdminRoleFactory*(): AdminRoleFactory =
-    result = AdminRoleFactory()
+    result = jnewNamed(AdminRoleFactory(), "org.allbinary.business.user.role.AdminRoleFactory")
     initAdminRoleFactory(result)
 
 method getProductManagementRoles*(this: AdminRoleFactory): BasicArrayList {.base, discardable.} =

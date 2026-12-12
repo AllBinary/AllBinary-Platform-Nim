@@ -76,7 +76,7 @@ proc initRequestParams*(this: RequestParams) =
         this.logUtil.putF("New RequestParams Size: 0", this, this.commonStrings.CONSTRUCTOR)
 
 proc newRequestParams*(): RequestParams =
-    result = RequestParams()
+    result = jnewNamed(RequestParams(), "org.allbinary.logic.communication.http.request.RequestParams")
     initRequestParams(result)
 
 proc initRequestParams*(this: RequestParams, request: HttpServletRequest) =
@@ -85,7 +85,7 @@ proc initRequestParams*(this: RequestParams, request: HttpServletRequest) =
         this.logUtil.putF(jstr("RequestParams Size: ") & jstr(this.getMap().keySet().size()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newRequestParams*(request: HttpServletRequest): RequestParams =
-    result = RequestParams()
+    result = jnewNamed(RequestParams(), "org.allbinary.logic.communication.http.request.RequestParams")
     initRequestParams(result, request)
 
 proc initRequestParams*(this: RequestParams, pageContext: PageContext) =
@@ -94,7 +94,7 @@ proc initRequestParams*(this: RequestParams, pageContext: PageContext) =
         this.logUtil.putF(jstr("Request Params Size: ") & jstr(this.getMap().keySet().size()), this, this.commonStrings.CONSTRUCTOR)
 
 proc newRequestParams*(pageContext: PageContext): RequestParams =
-    result = RequestParams()
+    result = jnewNamed(RequestParams(), "org.allbinary.logic.communication.http.request.RequestParams")
     initRequestParams(result, pageContext)
 
 method setMap*(this: RequestParams, map: Map) {.base.} =
@@ -114,7 +114,7 @@ method toXmlNode*(this: RequestParams, document: Document): Node {.base, discard
                 var i: int32 = 0
                 while i < size:
                     defer: i = i +% 1
-                    var key: string = jstr(keyArray[i])
+                    var key: string = jCastString(keyArray[i])
                     var values: JArray[string] = jObjectsToStrings(this.map.get(key))
                     stringBuffer.delete(0, stringBuffer.length())
                     stringBuffer.append(this.KEY)
@@ -139,7 +139,7 @@ method toHashMap*(this: RequestParams): HashMap {.base, discardable.} =
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var key: string = jstr(keyArray[i])
+                var key: string = jCastString(keyArray[i])
                 var values: JArray[string] = jObjectsToStrings(this.map.get(key))
                 hashMap.put(jNewString(key), jNewString(values[0]))
         stringBuffer.delete(0, stringBuffer.length())

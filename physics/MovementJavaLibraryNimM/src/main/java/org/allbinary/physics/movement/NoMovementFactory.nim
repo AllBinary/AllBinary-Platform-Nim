@@ -54,7 +54,7 @@ proc initNoMovementFactory*(this: NoMovementFactory) =
     this.initFieldsNoMovementFactory()
 
 proc newNoMovementFactory*(): NoMovementFactory =
-    result = NoMovementFactory()
+    result = jnewNamed(NoMovementFactory(), "org.allbinary.physics.movement.NoMovementFactory")
     initNoMovementFactory(result)
 
 proc getInstance*(t: typedesc[NoMovementFactory]): NoMovementFactory {.discardable.} =

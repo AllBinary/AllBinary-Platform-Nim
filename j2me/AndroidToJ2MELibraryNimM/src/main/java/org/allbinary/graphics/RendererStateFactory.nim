@@ -57,7 +57,7 @@ proc initRendererStateFactory*(this: RendererStateFactory) =
     this.initFieldsRendererStateFactory()
 
 proc newRendererStateFactory*(): RendererStateFactory =
-    result = RendererStateFactory()
+    result = jnewNamed(RendererStateFactory(), "org.allbinary.graphics.RendererStateFactory")
     initRendererStateFactory(result)
 
 proc getInstance*(t: typedesc[RendererStateFactory]): RendererStateFactory {.discardable.} =

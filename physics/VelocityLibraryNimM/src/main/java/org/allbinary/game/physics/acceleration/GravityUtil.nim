@@ -56,7 +56,7 @@ proc initGravityUtil*(this: GravityUtil) =
     this.initFieldsGravityUtil()
 
 proc newGravityUtil*(): GravityUtil =
-    result = GravityUtil()
+    result = jnewNamed(GravityUtil(), "org.allbinary.game.physics.acceleration.GravityUtil")
     initGravityUtil(result)
 
 proc getInstance*(t: typedesc[GravityUtil]): GravityUtil {.discardable.} =

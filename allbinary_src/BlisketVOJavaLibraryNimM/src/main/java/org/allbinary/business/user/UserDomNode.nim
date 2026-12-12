@@ -58,7 +58,7 @@ proc initUserDomNode*(this: UserDomNode, dataMappingInterface: TableMappingInter
         this.dataMappingInterface = dataMappingInterface
 
 proc newUserDomNode*(dataMappingInterface: TableMappingInterface): UserDomNode =
-    result = UserDomNode()
+    result = jnewNamed(UserDomNode(), "org.allbinary.business.user.UserDomNode")
     initUserDomNode(result, dataMappingInterface)
 
 method toXmlNode*(this: UserDomNode, document: Document): Node {.discardable.} =

@@ -85,7 +85,7 @@ proc initHealPickedUpLayerInterfaceFactory*(this: HealPickedUpLayerInterfaceFact
         this.initFieldsHealPickedUpLayerInterfaceFactory()
 
 proc newHealPickedUpLayerInterfaceFactory*(): HealPickedUpLayerInterfaceFactory =
-    result = HealPickedUpLayerInterfaceFactory()
+    result = jnewNamed(HealPickedUpLayerInterfaceFactory(), "org.allbinary.game.ag.layer.pickup.health.HealPickedUpLayerInterfaceFactory")
     initHealPickedUpLayerInterfaceFactory(result)
 
 method getTotal*(this: HealPickedUpLayerInterfaceFactory): int32 {.base, discardable.} =

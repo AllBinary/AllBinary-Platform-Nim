@@ -48,7 +48,7 @@ proc initShaderManagerFactory*(this: ShaderManagerFactory) =
     discard
 
 proc newShaderManagerFactory*(): ShaderManagerFactory =
-    result = ShaderManagerFactory()
+    result = jnewNamed(ShaderManagerFactory(), "org.allbinary.graphics.opengles.shader.ShaderManagerFactory")
     initShaderManagerFactory(result)
 
 proc getInstance*(t: typedesc[ShaderManagerFactory]): ShaderManagerFactory {.discardable.} =

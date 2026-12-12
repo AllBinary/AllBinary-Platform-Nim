@@ -49,7 +49,7 @@ proc initGeographicMapCellHistoryProgress*(this: GeographicMapCellHistoryProgres
         this.init()
 
 proc newGeographicMapCellHistoryProgress*(geographicMapCellHistoryArray: JArray[GeographicMapCellHistory]): GeographicMapCellHistoryProgress =
-    result = GeographicMapCellHistoryProgress()
+    result = jnewNamed(GeographicMapCellHistoryProgress(), "org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgress")
     initGeographicMapCellHistoryProgress(result, geographicMapCellHistoryArray)
 
 method init*(this: GeographicMapCellHistoryProgress) =

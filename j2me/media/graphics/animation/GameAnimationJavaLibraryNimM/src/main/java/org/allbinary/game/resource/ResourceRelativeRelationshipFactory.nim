@@ -60,7 +60,7 @@ proc initResourceRelativeRelationshipFactory*(this: ResourceRelativeRelationship
     this.initFieldsResourceRelativeRelationshipFactory()
 
 proc newResourceRelativeRelationshipFactory*(): ResourceRelativeRelationshipFactory =
-    result = ResourceRelativeRelationshipFactory()
+    result = jnewNamed(ResourceRelativeRelationshipFactory(), "org.allbinary.game.resource.ResourceRelativeRelationshipFactory")
     initResourceRelativeRelationshipFactory(result)
 
 method init*(this: ResourceRelativeRelationshipFactory, level: int32) =

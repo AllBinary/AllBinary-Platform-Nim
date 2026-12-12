@@ -49,14 +49,14 @@ proc initNumberLayersSequenceAI*(this: NumberLayersSequenceAI, numberOfEnemiesLe
         this.numberOfLayersLeft = numberOfEnemiesLeft
 
 proc newNumberLayersSequenceAI*(numberOfEnemiesLeft: int32, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): NumberLayersSequenceAI =
-    result = NumberLayersSequenceAI()
+    result = jnewNamed(NumberLayersSequenceAI(), "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAI")
     initNumberLayersSequenceAI(result, numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 
 method processAI*(this: NumberLayersSequenceAI, allBinaryLayerManager: AllBinaryLayerManager) =
         if this.getIndex() == 0:
             if allBinaryLayerManager.getSize() < this.numberOfLayersLeft:
                 this.setIndex(1)
-        jSuperStatement(procCall SequenceAI(this).processAI(allBinaryLayerManager))
+        jSuperStatement(procCall(SequenceAI(this).processAI(allBinaryLayerManager)))
 
 when declared(newNumberLayersSequenceAIHook4):
     newNumberLayersSequenceAIHook4 = proc (numberOfEnemiesLeft: int32, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): SequenceAI = newNumberLayersSequenceAI(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput)

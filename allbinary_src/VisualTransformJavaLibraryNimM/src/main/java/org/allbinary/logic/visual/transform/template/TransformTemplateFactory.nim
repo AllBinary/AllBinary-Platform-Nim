@@ -77,7 +77,7 @@ proc initTransformTemplateFactory*(this: TransformTemplateFactory) =
         discard
 
 proc newTransformTemplateFactory*(): TransformTemplateFactory =
-    result = TransformTemplateFactory()
+    result = jnewNamed(TransformTemplateFactory(), "org.allbinary.logic.visual.transform.template.TransformTemplateFactory")
     initTransformTemplateFactory(result)
 
 method getInstance*(this: TransformTemplateFactory, abeClientInformation: AbeClientInformationInterface, templateName: string, propertiesHashMap: HashMap, pageContext: PageContext): TransformTemplateInterface {.base, discardable.} =

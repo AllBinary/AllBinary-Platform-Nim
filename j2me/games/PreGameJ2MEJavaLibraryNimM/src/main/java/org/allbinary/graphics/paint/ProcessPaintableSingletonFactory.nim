@@ -49,7 +49,7 @@ proc initProcessPaintableSingletonFactory*(this: ProcessPaintableSingletonFactor
         discard
 
 proc newProcessPaintableSingletonFactory*(): ProcessPaintableSingletonFactory =
-    result = ProcessPaintableSingletonFactory()
+    result = jnewNamed(ProcessPaintableSingletonFactory(), "org.allbinary.graphics.paint.ProcessPaintableSingletonFactory")
     initProcessPaintableSingletonFactory(result)
 
 proc getInstance*(t: typedesc[ProcessPaintableSingletonFactory]): ProcessPaintable {.discardable.} =

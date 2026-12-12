@@ -67,7 +67,7 @@ proc initShippingMethods*(this: ShippingMethods, abeClientInformation: AbeClient
         this.shippingVector = newShippingMethodsFactory(abeClientInformation, storeFrontInterface).getInstance()
 
 proc newShippingMethods*(abeClientInformation: AbeClientInformationInterface, storeFrontInterface: StoreFrontInterface): ShippingMethods =
-    result = ShippingMethods()
+    result = jnewNamed(ShippingMethods(), "org.allbinary.business.user.commerce.shipping.ShippingMethods")
     initShippingMethods(result, abeClientInformation, storeFrontInterface)
 
 method get*(this: ShippingMethods): BasicArrayList {.discardable.} =

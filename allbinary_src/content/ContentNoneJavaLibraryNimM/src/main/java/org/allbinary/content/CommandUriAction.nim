@@ -57,7 +57,7 @@ proc initCommandUriAction*(this: CommandUriAction) =
     this.initFieldsCommandUriAction()
 
 proc newCommandUriAction*(): CommandUriAction =
-    result = CommandUriAction()
+    result = jnewNamed(CommandUriAction(), "org.allbinary.content.CommandUriAction")
     initCommandUriAction(result)
 
 proc getInstance*(t: typedesc[CommandUriAction]): CommandUriAction {.discardable.} =

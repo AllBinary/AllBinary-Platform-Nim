@@ -67,7 +67,7 @@ proc initMultipartRequestParams*(this: MultipartRequestParams, request: HttpServ
         this.processMultipartRequest(request)
 
 proc newMultipartRequestParams*(request: HttpServletRequest): MultipartRequestParams =
-    result = MultipartRequestParams()
+    result = jnewNamed(MultipartRequestParams(), "org.allbinary.logic.communication.http.request.MultipartRequestParams")
     initMultipartRequestParams(result, request)
 
 proc initMultipartRequestParams*(this: MultipartRequestParams, pageContext: PageContext) =
@@ -76,7 +76,7 @@ proc initMultipartRequestParams*(this: MultipartRequestParams, pageContext: Page
         this.processMultipartRequest(HttpServletRequest(JObject(pageContext.getRequest())))
 
 proc newMultipartRequestParams*(pageContext: PageContext): MultipartRequestParams =
-    result = MultipartRequestParams()
+    result = jnewNamed(MultipartRequestParams(), "org.allbinary.logic.communication.http.request.MultipartRequestParams")
     initMultipartRequestParams(result, pageContext)
 
 method setSpecial*(this: MultipartRequestParams) {.base.} =
@@ -112,18 +112,18 @@ method processMultipartRequest*(this: MultipartRequestParams, request: HttpServl
                 let e = jexception
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUEST):
                     this.logUtilOfMultipartRequestParams.putF("Using Normal RequestParams", this, "processMultipartRequest()")
-                jSuperStatement(procCall RequestParams(this).setMap(request.getParameterMap()))
+                jSuperStatement(procCall(RequestParams(this).setMap(request.getParameterMap())))
             else:
                 let e = jexception
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().HTTPREQUESTERROR):
                     this.logUtilOfMultipartRequestParams.putF("Should Not Occur", this, "processMultipartRequest()")
-                jSuperStatement(procCall RequestParams(this).setMap(request.getParameterMap()))
+                jSuperStatement(procCall(RequestParams(this).setMap(request.getParameterMap())))
 
 method toHashMap*(this: MultipartRequestParams): HashMap {.discardable.} =
         if this.special:
             return HashMap(JObject(this.getMap()))
         else:
-            return procCall RequestParams(this).toHashMap()
+            return procCall(RequestParams(this).toHashMap())
 
 when declared(newMultipartRequestParamsHook1):
     newMultipartRequestParamsHook1 = proc (request: HttpServletRequest): RequestParams = newMultipartRequestParams(request)

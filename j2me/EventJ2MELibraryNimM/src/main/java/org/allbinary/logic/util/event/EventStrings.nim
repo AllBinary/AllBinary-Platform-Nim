@@ -57,7 +57,7 @@ proc initEventStrings*(this: EventStrings) =
     this.initFieldsEventStrings()
 
 proc newEventStrings*(): EventStrings =
-    result = EventStrings()
+    result = jnewNamed(EventStrings(), "org.allbinary.logic.util.event.EventStrings")
     initEventStrings(result)
 
 proc getInstance*(t: typedesc[EventStrings]): EventStrings {.discardable.} =

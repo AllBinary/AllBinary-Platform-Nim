@@ -51,7 +51,7 @@ proc initDelayedConstantVelocityMovement*(this: DelayedConstantVelocityMovement,
         this.initFieldsDelayedConstantVelocityMovement()
 
 proc newDelayedConstantVelocityMovement*(basicDecimal: BasicDecimal, velocityProperties: BasicVelocityProperties): DelayedConstantVelocityMovement =
-    result = DelayedConstantVelocityMovement()
+    result = jnewNamed(DelayedConstantVelocityMovement(), "org.allbinary.physics.movement.DelayedConstantVelocityMovement")
     initDelayedConstantVelocityMovement(result, basicDecimal, velocityProperties)
 
 method init*(this: DelayedConstantVelocityMovement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32) =
@@ -59,7 +59,7 @@ method init*(this: DelayedConstantVelocityMovement, speedBasicDecimal: BasicDeci
 
 method process*(this: DelayedConstantVelocityMovement, layer: AllBinaryGameLayer) =
         if this.timeDelayHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
-            jSuperStatement(procCall BasicConstantVelocityMovement(this).process(layer))
+            jSuperStatement(procCall(BasicConstantVelocityMovement(this).process(layer)))
 
 when declared(newDelayedConstantVelocityMovementHook2):
     newDelayedConstantVelocityMovementHook2 = proc (basicDecimal: BasicDecimal, velocityProperties: BasicVelocityProperties): BasicConstantVelocityMovement = newDelayedConstantVelocityMovement(basicDecimal, velocityProperties)

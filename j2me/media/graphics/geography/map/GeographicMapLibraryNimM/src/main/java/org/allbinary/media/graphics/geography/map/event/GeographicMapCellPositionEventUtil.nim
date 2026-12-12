@@ -49,7 +49,7 @@ proc initGeographicMapCellPositionEventUtil*(this: GeographicMapCellPositionEven
         this.geographicMapCellPositionEvent = newGeographicMapCellPositionEvent(anyType, CellPositionFactory.getInstance().NONE)
 
 proc newGeographicMapCellPositionEventUtil*(anyType: JObject): GeographicMapCellPositionEventUtil =
-    result = GeographicMapCellPositionEventUtil()
+    result = jnewNamed(GeographicMapCellPositionEventUtil(), "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil")
     initGeographicMapCellPositionEventUtil(result, anyType)
 
 method update*(this: GeographicMapCellPositionEventUtil, geographicMapCellPositionTracking: GeographicMapCellPositionTracking) {.base.} =

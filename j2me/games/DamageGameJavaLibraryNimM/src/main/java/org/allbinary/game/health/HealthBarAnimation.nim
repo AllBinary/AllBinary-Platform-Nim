@@ -68,7 +68,7 @@ proc initHealthBarAnimation*(this: HealthBarAnimation, layerInterface: AllBinary
             this.thickness = 1
 
 proc newHealthBarAnimation*(layerInterface: AllBinaryLayer, location: int32): HealthBarAnimation =
-    result = HealthBarAnimation()
+    result = jnewNamed(HealthBarAnimation(), "org.allbinary.game.health.HealthBarAnimation")
     initHealthBarAnimation(result, layerInterface, location)
 
 method onHealthChange*(this: HealthBarAnimation, newX2: int32) {.base.} =

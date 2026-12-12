@@ -54,7 +54,7 @@ proc initLinePathRelativeAnimation*(this: LinePathRelativeAnimation) =
     initLinePathAnimation(this)
 
 proc newLinePathRelativeAnimation*(): LinePathRelativeAnimation =
-    result = LinePathRelativeAnimation()
+    result = jnewNamed(LinePathRelativeAnimation(), "org.allbinary.game.layer.LinePathRelativeAnimation")
     initLinePathRelativeAnimation(result)
 
 proc getInstance*(t: typedesc[LinePathRelativeAnimation]): LinePathAnimation {.discardable.} =

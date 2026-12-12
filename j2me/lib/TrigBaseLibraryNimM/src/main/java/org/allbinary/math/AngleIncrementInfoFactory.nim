@@ -56,7 +56,7 @@ proc initAngleIncrementInfoFactory*(this: AngleIncrementInfoFactory) =
     this.initFieldsAngleIncrementInfoFactory()
 
 proc newAngleIncrementInfoFactory*(): AngleIncrementInfoFactory =
-    result = AngleIncrementInfoFactory()
+    result = jnewNamed(AngleIncrementInfoFactory(), "org.allbinary.math.AngleIncrementInfoFactory")
     initAngleIncrementInfoFactory(result)
 
 proc getInstance*(t: typedesc[AngleIncrementInfoFactory]): AngleIncrementInfoFactory {.discardable.} =

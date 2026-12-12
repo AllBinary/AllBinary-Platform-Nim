@@ -41,7 +41,7 @@ proc initDownloadItemTag*(this: DownloadItemTag) =
         discard
 
 proc newDownloadItemTag*(): DownloadItemTag =
-    result = DownloadItemTag()
+    result = jnewNamed(DownloadItemTag(), "tags.admin.inventory.DownloadItemTag")
     initDownloadItemTag(result)
 
 method doStartTag*(this: DownloadItemTag): int32 {.discardable.} =
@@ -71,7 +71,7 @@ method doStartTag*(this: DownloadItemTag): int32 {.discardable.} =
                     discard
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
-                return procCall StoreValidationTransformTag(this).doStartTag()
+                return procCall(StoreValidationTransformTag(this).doStartTag())
             raise newJException("Exception", "Command Null")
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

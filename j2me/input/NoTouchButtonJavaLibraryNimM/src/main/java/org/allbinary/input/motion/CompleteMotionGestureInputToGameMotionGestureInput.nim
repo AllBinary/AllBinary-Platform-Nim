@@ -56,7 +56,7 @@ proc initCompleteMotionGestureInputToGameMotionGestureInput*(this: CompleteMotio
     this.initFieldsCompleteMotionGestureInputToGameMotionGestureInput()
 
 proc newCompleteMotionGestureInputToGameMotionGestureInput*(): CompleteMotionGestureInputToGameMotionGestureInput =
-    result = CompleteMotionGestureInputToGameMotionGestureInput()
+    result = jnewNamed(CompleteMotionGestureInputToGameMotionGestureInput(), "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput")
     initCompleteMotionGestureInputToGameMotionGestureInput(result)
 
 proc getInstance*(t: typedesc[CompleteMotionGestureInputToGameMotionGestureInput]): CompleteMotionGestureInputToGameMotionGestureInput {.discardable.} =

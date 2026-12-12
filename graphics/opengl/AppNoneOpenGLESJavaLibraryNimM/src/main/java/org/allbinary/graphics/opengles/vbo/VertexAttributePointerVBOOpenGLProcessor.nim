@@ -56,7 +56,7 @@ proc initVertexAttributePointerVBOOpenGLProcessor*(this: VertexAttributePointerV
         discard
 
 proc newVertexAttributePointerVBOOpenGLProcessor*(): VertexAttributePointerVBOOpenGLProcessor =
-    result = VertexAttributePointerVBOOpenGLProcessor()
+    result = jnewNamed(VertexAttributePointerVBOOpenGLProcessor(), "org.allbinary.graphics.opengles.vbo.VertexAttributePointerVBOOpenGLProcessor")
     initVertexAttributePointerVBOOpenGLProcessor(result)
 
 method process*(this: VertexAttributePointerVBOOpenGLProcessor, gl: GL10, anyType: JObject) =

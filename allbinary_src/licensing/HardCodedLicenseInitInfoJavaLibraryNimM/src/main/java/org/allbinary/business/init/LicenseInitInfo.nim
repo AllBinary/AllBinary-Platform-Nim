@@ -58,14 +58,14 @@ proc initLicenseInitInfo*(this: LicenseInitInfo) =
         discard
 
 proc newLicenseInitInfo*(): LicenseInitInfo =
-    result = LicenseInitInfo()
+    result = jnewNamed(LicenseInitInfo(), "org.allbinary.business.init.LicenseInitInfo")
     initLicenseInitInfo(result)
 
 method getLicenseId*(this: LicenseInitInfo): string {.base, discardable.} =
         return this.id
 
 method getServer*(this: LicenseInitInfo, index: int32): string {.base, discardable.} =
-        return jstr(this.serverList.get(index))
+        return jCastString(this.serverList.get(index))
 
 method getNumberOfServers*(this: LicenseInitInfo): int32 {.base, discardable.} =
         return this.serverList.size()

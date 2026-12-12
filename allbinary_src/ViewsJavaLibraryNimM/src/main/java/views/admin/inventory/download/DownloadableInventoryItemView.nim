@@ -132,7 +132,7 @@ proc initDownloadableInventoryItemView*(this: DownloadableInventoryItemView, tra
         this.getFormData()
 
 proc newDownloadableInventoryItemView*(transformInfoInterface: TransformInfoInterface): DownloadableInventoryItemView =
-    result = DownloadableInventoryItemView()
+    result = jnewNamed(DownloadableInventoryItemView(), "views.admin.inventory.download.DownloadableInventoryItemView")
     initDownloadableInventoryItemView(result, transformInfoInterface)
 
 proc initDownloadableInventoryItemView*(this: DownloadableInventoryItemView, transformInfoInterface: TransformInfoInterface, empty: string) =
@@ -141,7 +141,7 @@ proc initDownloadableInventoryItemView*(this: DownloadableInventoryItemView, tra
         this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
 
 proc newDownloadableInventoryItemView*(transformInfoInterface: TransformInfoInterface, empty: string): DownloadableInventoryItemView =
-    result = DownloadableInventoryItemView()
+    result = jnewNamed(DownloadableInventoryItemView(), "views.admin.inventory.download.DownloadableInventoryItemView")
     initDownloadableInventoryItemView(result, transformInfoInterface, empty)
 
 method getTypeId*(this: DownloadableInventoryItemView): int32 {.discardable.} =
@@ -149,7 +149,7 @@ method getTypeId*(this: DownloadableInventoryItemView): int32 {.discardable.} =
 
 method getFormData*(this: DownloadableInventoryItemView) {.base.} =
         this.setRequestHashMap(newMultipartRequestParams(this.request).toHashMap())
-        this.id = jstr(this.getRequestHashMap().get(this.basicItemData.ID))
+        this.id = jCastString(this.getRequestHashMap().get(this.basicItemData.ID))
 
 method addDomNodeInterfaces*(this: DownloadableInventoryItemView) {.base.} =
         var vector: BasicArrayList = newBasicArrayListD()
@@ -160,7 +160,7 @@ method addDomNodeInterfaces*(this: DownloadableInventoryItemView) {.base.} =
 method view*(this: DownloadableInventoryItemView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEWERROR):

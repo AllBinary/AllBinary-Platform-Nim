@@ -60,7 +60,7 @@ proc initLastFetchHighScoresFactory*(this: LastFetchHighScoresFactory) =
     this.initFieldsLastFetchHighScoresFactory()
 
 proc newLastFetchHighScoresFactory*(): LastFetchHighScoresFactory =
-    result = LastFetchHighScoresFactory()
+    result = jnewNamed(LastFetchHighScoresFactory(), "org.allbinary.game.score.LastFetchHighScoresFactory")
     initLastFetchHighScoresFactory(result)
 
 proc getInstance*(t: typedesc[LastFetchHighScoresFactory]): LastFetchHighScoresFactory {.discardable.} =

@@ -78,7 +78,7 @@ proc initGeographicMapCellPositionArea*(this: GeographicMapCellPositionArea, lay
         this.layerInterface = layerInterface
 
 proc newGeographicMapCellPositionArea*(layerInterface: AllBinaryLayer): GeographicMapCellPositionArea =
-    result = GeographicMapCellPositionArea()
+    result = jnewNamed(GeographicMapCellPositionArea(), "org.allbinary.game.layer.GeographicMapCellPositionArea")
     initGeographicMapCellPositionArea(result, layerInterface)
 
 method update*(this: GeographicMapCellPositionArea, geographicMapInterface: BasicGeographicMap) =

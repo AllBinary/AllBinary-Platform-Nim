@@ -109,7 +109,7 @@ proc initGenericProfileActionsJPanel*(this: GenericProfileActionsJPanel) =
         this.initComponents()
 
 proc newGenericProfileActionsJPanel*(): GenericProfileActionsJPanel =
-    result = GenericProfileActionsJPanel()
+    result = jnewNamed(GenericProfileActionsJPanel(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsJPanel")
     initGenericProfileActionsJPanel(result)
 
 method initComponents*(this: GenericProfileActionsJPanel) =
@@ -182,7 +182,7 @@ method updateProfileActionUI*(this: GenericProfileActionsJPanel, profileActionNa
 
 method genericProfileActionsJListValueChanged*(this: GenericProfileActionsJPanel, evt: ListSelectionEvent) =
         try:
-            var profileActionNameString: string = jstr(this.genericProfileActionsJList.getSelectedValue())
+            var profileActionNameString: string = jCastString(this.genericProfileActionsJList.getSelectedValue())
             this.updateProfileActionUI(profileActionNameString)
         except CatchableError as jcaught:
             let e = jToException(jcaught)
@@ -207,7 +207,7 @@ method deleteActionJButtonActionPerformed*(this: GenericProfileActionsJPanel, ev
                 var index: int32 = 0
                 while index < anyType.length:
                     defer: index = index +% 1
-                    var nextSelectedValueString: string = jstr(anyType[index])
+                    var nextSelectedValueString: string = jCastString(anyType[index])
                     this.getGenericProfileActions().remove(nextSelectedValueString)
             this.selectFirstElement()
         except CatchableError as jcaught:
@@ -218,7 +218,7 @@ method selectFirstElement*(this: GenericProfileActionsJPanel) =
         this.setModel()
         if this.genericProfileActionsJList.getModel().getSize() > 0:
             this.genericProfileActionsJList.setSelectedValue(this.genericProfileActionsJList.getModel().getElementAt(0), true)
-            this.updateProfileActionUI(jstr(this.genericProfileActionsJList.getModel().getElementAt(0)))
+            this.updateProfileActionUI(jCastString(this.genericProfileActionsJList.getModel().getElementAt(0)))
             discard
         else:
             this.blankGenericProfileActionJPanel.removeAll()

@@ -48,10 +48,10 @@ proc initProductIdGenerator*(this: ProductIdGenerator) =
         stringBuffer.append(PATH_GLOBALS.getInstance().INIT_PATH)
         stringBuffer.append(this.IDFILE)
         stringBuffer.append(UniqueIdGenerator.EXT)
-        jSuperStatement(procCall UniqueIdGenerator(this).setFile(stringBuffer.toString(), this.IDFILE))
+        jSuperStatement(procCall(UniqueIdGenerator(this).setFile(stringBuffer.toString(), this.IDFILE)))
 
 proc newProductIdGenerator*(): ProductIdGenerator =
-    result = ProductIdGenerator()
+    result = jnewNamed(ProductIdGenerator(), "org.allbinary.data.generator.ProductIdGenerator")
     initProductIdGenerator(result)
 
 when declared(newProductIdGeneratorHook0):

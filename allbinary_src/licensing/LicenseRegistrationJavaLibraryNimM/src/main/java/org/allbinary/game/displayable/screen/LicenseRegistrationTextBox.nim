@@ -106,7 +106,7 @@ proc initLicenseRegistrationTextBox*(this: LicenseRegistrationTextBox, cmdListen
         this.initFieldsLicenseRegistrationTextBox()
 
 proc newLicenseRegistrationTextBox*(cmdListener: CommandListener, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): LicenseRegistrationTextBox =
-    result = LicenseRegistrationTextBox()
+    result = jnewNamed(LicenseRegistrationTextBox(), "org.allbinary.game.displayable.screen.LicenseRegistrationTextBox")
     initLicenseRegistrationTextBox(result, cmdListener, backgrounBasicColor, foregroundBasicColor)
 
 method initCommands*(this: LicenseRegistrationTextBox, cmdListener: CommandListener) =
@@ -123,7 +123,7 @@ method open*(this: LicenseRegistrationTextBox) =
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtilOfLicenseRegistrationTextBox.put(this.commonStrings.EXCEPTION, this, "open", e)
-        jSuperStatement(procCall CustomTextBox(this).open())
+        jSuperStatement(procCall(CustomTextBox(this).open()))
         this.paintable = NullPaintable.getInstance()
         this.repaint()
 
@@ -136,10 +136,10 @@ method close*(this: LicenseRegistrationTextBox) =
             this.logUtilOfLicenseRegistrationTextBox.put(this.commonStrings.EXCEPTION, this, "open", e)
         this.paintable = this.pleaseWaitPaintable
         this.repaint()
-        jSuperStatement(procCall CustomTextBox(this).close())
+        jSuperStatement(procCall(CustomTextBox(this).close()))
 
 method paint*(this: LicenseRegistrationTextBox, graphics: Graphics) =
-        jSuperStatement(procCall CustomTextBox(this).paint(graphics))
+        jSuperStatement(procCall(CustomTextBox(this).paint(graphics)))
         this.paintable.paint(graphics)
 
 method submit*(this: LicenseRegistrationTextBox) =

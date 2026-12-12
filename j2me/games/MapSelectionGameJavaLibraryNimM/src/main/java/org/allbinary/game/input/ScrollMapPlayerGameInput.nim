@@ -116,7 +116,7 @@ proc initScrollMapPlayerGameInput*(this: ScrollMapPlayerGameInput, geographicMap
         this.init()
 
 proc newScrollMapPlayerGameInput*(geographicMapInterface: BasicGeographicMap, list: BasicArrayList, playerInputId: int32): ScrollMapPlayerGameInput =
-    result = ScrollMapPlayerGameInput()
+    result = jnewNamed(ScrollMapPlayerGameInput(), "org.allbinary.game.input.ScrollMapPlayerGameInput")
     initScrollMapPlayerGameInput(result, geographicMapInterface, list, playerInputId)
 
 method move*(this: ScrollMapPlayerGameInput, dx: int32, dy: int32) {.base.} =

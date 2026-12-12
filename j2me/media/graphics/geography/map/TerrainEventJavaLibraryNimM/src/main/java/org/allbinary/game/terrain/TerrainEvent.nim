@@ -48,7 +48,7 @@ proc initTerrainEvent*(this: TerrainEvent, basicTerrainInfo: JObject) =
         this.setBasicTerrainInfo(this.basicTerrainInfo)
 
 proc newTerrainEvent*(basicTerrainInfo: JObject): TerrainEvent =
-    result = TerrainEvent()
+    result = jnewNamed(TerrainEvent(), "org.allbinary.game.terrain.TerrainEvent")
     initTerrainEvent(result, basicTerrainInfo)
 
 method toString*(this: TerrainEvent): string {.discardable.} =

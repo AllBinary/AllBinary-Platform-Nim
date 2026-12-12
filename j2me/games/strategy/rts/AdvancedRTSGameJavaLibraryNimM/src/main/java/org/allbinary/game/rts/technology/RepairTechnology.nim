@@ -55,7 +55,7 @@ proc initRepairTechnology*(this: RepairTechnology, maxLevel: int32) =
         this.maxLevel = maxLevel
 
 proc newRepairTechnology*(maxLevel: int32): RepairTechnology =
-    result = RepairTechnology()
+    result = jnewNamed(RepairTechnology(), "org.allbinary.game.rts.technology.RepairTechnology")
     initRepairTechnology(result, maxLevel)
 
 method isCompleted*(this: RepairTechnology): bool {.discardable.} =

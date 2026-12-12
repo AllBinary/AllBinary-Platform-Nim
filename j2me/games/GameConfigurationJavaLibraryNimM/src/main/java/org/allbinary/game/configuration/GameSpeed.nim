@@ -51,7 +51,7 @@ proc initGameSpeed*(this: GameSpeed) =
     discard
 
 proc newGameSpeed*(): GameSpeed =
-    result = GameSpeed()
+    result = jnewNamed(GameSpeed(), "org.allbinary.game.configuration.GameSpeed")
     initGameSpeed(result)
 
 method getSpeed*(this: GameSpeed): int32 {.base, discardable.} =

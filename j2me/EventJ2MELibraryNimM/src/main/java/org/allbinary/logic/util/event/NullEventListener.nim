@@ -49,7 +49,7 @@ proc initNullEventListener*(this: NullEventListener) =
     discard
 
 proc newNullEventListener*(): NullEventListener =
-    result = NullEventListener()
+    result = jnewNamed(NullEventListener(), "org.allbinary.logic.util.event.NullEventListener")
     initNullEventListener(result)
 
 method onEvent*(this: NullEventListener, eventObject: AllBinaryEventObject) =

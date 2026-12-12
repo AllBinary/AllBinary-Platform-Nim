@@ -32,7 +32,7 @@ proc initItemPaintable*(this: ItemPaintable) =
     discard
 
 proc newItemPaintable*(): ItemPaintable =
-    result = ItemPaintable()
+    result = jnewNamed(ItemPaintable(), "org.allbinary.graphics.form.ItemPaintable")
     initItemPaintable(result)
 
 method paint*(this: ItemPaintable, graphics: Graphics, currentIndex: int32, x: int32, y: int32) {.base.} =

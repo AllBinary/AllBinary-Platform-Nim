@@ -69,7 +69,7 @@ proc initDeleteValidationView*(this: DeleteValidationView, transformInfoInterfac
         this.value = httpTransformInfoInterface.getPageContext().getRequest().getParameter(StreetAddressData.ID)
 
 proc newDeleteValidationView*(transformInfoInterface: TransformInfoInterface): DeleteValidationView =
-    result = DeleteValidationView()
+    result = jnewNamed(DeleteValidationView(), "views.generic.address.shipping.DeleteValidationView")
     initDeleteValidationView(result, transformInfoInterface)
 
 method isValid*(this: DeleteValidationView): bool {.base, discardable.} =
@@ -91,7 +91,7 @@ method toValidationInfoNode*(this: DeleteValidationView, document: Document): No
         return nil
 
 method getTransformInfoInterface*(this: DeleteValidationView): TransformInfoInterface {.discardable.} =
-        return procCall ShippingAddressView(this).getTransformInfoInterface()
+        return procCall(ShippingAddressView(this).getTransformInfoInterface())
 
 when declared(newDeleteValidationViewHook1):
     newDeleteValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): ShippingAddressView = newDeleteValidationView(transformInfoInterface)

@@ -44,7 +44,7 @@ proc initViewWrapper*(this: ViewWrapper, view: View) =
         this.view = view
 
 proc newViewWrapper*(view: View): ViewWrapper =
-    result = ViewWrapper()
+    result = jnewNamed(ViewWrapper(), "org.allbinary.android.view.ViewWrapper")
     initViewWrapper(result, view)
 
 method invalidate*(this: ViewWrapper) =

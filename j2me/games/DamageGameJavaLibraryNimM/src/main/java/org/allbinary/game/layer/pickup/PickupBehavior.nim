@@ -107,7 +107,7 @@ proc initPickupBehavior*(this: PickupBehavior, ownerLayerInterface: CollidableCo
         this.countedIndex = countedIndex
 
 proc newPickupBehavior*(ownerLayerInterface: CollidableCompositeLayer, countedIndex: int32): PickupBehavior =
-    result = PickupBehavior()
+    result = jnewNamed(PickupBehavior(), "org.allbinary.game.layer.pickup.PickupBehavior")
     initPickupBehavior(result, ownerLayerInterface, countedIndex)
 
 method doPickup*(this: PickupBehavior, pickupProcessorInterface: PickupProcessorInterface) =

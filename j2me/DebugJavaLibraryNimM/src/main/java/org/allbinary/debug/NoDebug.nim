@@ -55,7 +55,7 @@ proc initNoDebug*(this: NoDebug) =
     discard
 
 proc newNoDebug*(): NoDebug =
-    result = NoDebug()
+    result = jnewNamed(NoDebug(), "org.allbinary.debug.NoDebug")
     initNoDebug(result)
 
 proc getInstance*(t: typedesc[NoDebug]): DebugInterface {.discardable.} =

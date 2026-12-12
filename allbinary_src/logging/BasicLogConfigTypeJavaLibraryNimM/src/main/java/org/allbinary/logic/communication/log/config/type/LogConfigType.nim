@@ -44,7 +44,7 @@ proc initLogConfigType*(this: LogConfigType, name: string, description: string) 
         this.description = description
 
 proc newLogConfigType*(name: string, description: string): LogConfigType =
-    result = LogConfigType()
+    result = jnewNamed(LogConfigType(), "org.allbinary.logic.communication.log.config.type.LogConfigType")
     initLogConfigType(result, name, description)
 
 method getName*(this: LogConfigType): string {.base, discardable.} =

@@ -31,6 +31,6 @@ proc initHtmlResetInput*(this: HtmlResetInput) =
         discard
 
 proc newHtmlResetInput*(): HtmlResetInput =
-    result = HtmlResetInput()
+    result = jnewNamed(HtmlResetInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlResetInput")
     initHtmlResetInput(result)
 

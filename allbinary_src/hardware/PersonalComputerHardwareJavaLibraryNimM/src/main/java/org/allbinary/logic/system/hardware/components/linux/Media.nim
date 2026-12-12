@@ -44,7 +44,7 @@ proc initMedia*(this: Media, data: string) =
         this.data = data
 
 proc newMedia*(data: string): Media =
-    result = Media()
+    result = jnewNamed(Media(), "org.allbinary.logic.system.hardware.components.linux.Media")
     initMedia(result, data)
 
 method compareTo*(this: Media, componentInterface: HardwareComponentInterface): bool {.discardable.} =

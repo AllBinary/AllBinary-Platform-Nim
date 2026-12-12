@@ -62,7 +62,7 @@ proc initHtmlMetaAttributeDataFactory*(this: HtmlMetaAttributeDataFactory) =
         discard
 
 proc newHtmlMetaAttributeDataFactory*(): HtmlMetaAttributeDataFactory =
-    result = HtmlMetaAttributeDataFactory()
+    result = jnewNamed(HtmlMetaAttributeDataFactory(), "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory")
     initHtmlMetaAttributeDataFactory(result)
 
 when defined(jStaticCheck):

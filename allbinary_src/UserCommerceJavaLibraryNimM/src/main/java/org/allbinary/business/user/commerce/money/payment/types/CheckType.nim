@@ -37,6 +37,6 @@ proc initCheckType*(this: CheckType) =
         discard
 
 proc newCheckType*(): CheckType =
-    result = CheckType()
+    result = jnewNamed(CheckType(), "org.allbinary.business.user.commerce.money.payment.types.CheckType")
     initCheckType(result)
 

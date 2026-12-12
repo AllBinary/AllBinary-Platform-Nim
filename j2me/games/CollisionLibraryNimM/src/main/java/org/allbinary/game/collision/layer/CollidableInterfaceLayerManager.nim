@@ -34,7 +34,7 @@ proc initCollidableInterfaceLayerManager*(this: CollidableInterfaceLayerManager)
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newCollidableInterfaceLayerManager*(): CollidableInterfaceLayerManager =
-    result = CollidableInterfaceLayerManager()
+    result = jnewNamed(CollidableInterfaceLayerManager(), "org.allbinary.game.collision.layer.CollidableInterfaceLayerManager")
     initCollidableInterfaceLayerManager(result)
 
 when declared(newCollidableInterfaceLayerManagerHook0):

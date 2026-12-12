@@ -69,7 +69,7 @@ proc initValidationViewHelper*(this: ValidationViewHelper, hashMap: HashMap, pag
             this.logUtilOfValidationViewHelper.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR)
 
 proc newValidationViewHelper*(hashMap: HashMap, pageContext: PageContext): ValidationViewHelper =
-    result = ValidationViewHelper()
+    result = jnewNamed(ValidationViewHelper(), "taghelpers.ValidationViewHelper")
     initValidationViewHelper(result, hashMap, pageContext)
 
 method isValid*(this: ValidationViewHelper): bool {.base, discardable.} =

@@ -159,7 +159,7 @@ proc initWeaponProperties*(this: WeaponProperties, reloadTime: int64, targetingT
             this.setRange(jToInt32((value *% 9'i64)) div 10)
 
 proc newWeaponProperties*(reloadTime: int64, targetingTime: int64, speed: int64, damage: int32, dissipation: int16): WeaponProperties =
-    result = WeaponProperties()
+    result = jnewNamed(WeaponProperties(), "org.allbinary.game.combat.weapon.WeaponProperties")
     initWeaponProperties(result, reloadTime, targetingTime, speed, damage, dissipation)
 
 method setReloadTime*(this: WeaponProperties, reloadTime: int64) {.base.} =

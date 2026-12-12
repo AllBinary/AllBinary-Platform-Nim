@@ -56,7 +56,7 @@ proc initNormalRaceTrackGeographicMapCellTypeFactory*(this: NormalRaceTrackGeogr
         this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE
 
 proc newNormalRaceTrackGeographicMapCellTypeFactory*(): NormalRaceTrackGeographicMapCellTypeFactory =
-    result = NormalRaceTrackGeographicMapCellTypeFactory()
+    result = jnewNamed(NormalRaceTrackGeographicMapCellTypeFactory(), "org.allbinary.media.graphics.geography.map.racetrack.NormalRaceTrackGeographicMapCellTypeFactory")
     initNormalRaceTrackGeographicMapCellTypeFactory(result)
 
 when defined(jStaticCheck):

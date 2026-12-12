@@ -54,7 +54,7 @@ proc initCaptionAnimationHelperBase*(this: CaptionAnimationHelperBase) =
     initAnimation(this)
 
 proc newCaptionAnimationHelperBase*(): CaptionAnimationHelperBase =
-    result = CaptionAnimationHelperBase()
+    result = jnewNamed(CaptionAnimationHelperBase(), "org.allbinary.animation.caption.CaptionAnimationHelperBase")
     initCaptionAnimationHelperBase(result)
 
 method isShowing*(this: CaptionAnimationHelperBase): bool {.base, discardable.} =

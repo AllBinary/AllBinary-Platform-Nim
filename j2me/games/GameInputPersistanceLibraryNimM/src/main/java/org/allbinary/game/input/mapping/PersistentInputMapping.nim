@@ -120,7 +120,7 @@ proc initPersistentInputMapping*(this: PersistentInputMapping, name: string) =
         this.inputPersistance = newInputPersistance(name)
 
 proc newPersistentInputMapping*(name: string): PersistentInputMapping =
-    result = PersistentInputMapping()
+    result = jnewNamed(PersistentInputMapping(), "org.allbinary.game.input.mapping.PersistentInputMapping")
     initPersistentInputMapping(result, name)
 
 method getTotalMapped*(this: PersistentInputMapping): int32 {.base, discardable.} =

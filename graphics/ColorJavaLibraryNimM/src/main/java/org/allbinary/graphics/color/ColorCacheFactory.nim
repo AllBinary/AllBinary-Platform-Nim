@@ -83,7 +83,7 @@ proc initColorCacheFactory*(this: ColorCacheFactory) =
         discard
 
 proc newColorCacheFactory*(): ColorCacheFactory =
-    result = ColorCacheFactory()
+    result = jnewNamed(ColorCacheFactory(), "org.allbinary.graphics.color.ColorCacheFactory")
     initColorCacheFactory(result)
 
 proc getInstance*(t: typedesc[ColorCacheFactory]): AutomaticCacheInterface {.discardable.} =

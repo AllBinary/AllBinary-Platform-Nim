@@ -43,7 +43,7 @@ proc initCachingGeographicMapCellPositionFactory*(this: CachingGeographicMapCell
         initBasicGeographicMapCellPositionFactory(this, geographicMapInterface)
 
 proc newCachingGeographicMapCellPositionFactory*(geographicMapInterface: BasicGeographicMap): CachingGeographicMapCellPositionFactory =
-    result = CachingGeographicMapCellPositionFactory()
+    result = jnewNamed(CachingGeographicMapCellPositionFactory(), "org.allbinary.media.graphics.geography.map.CachingGeographicMapCellPositionFactory")
     initCachingGeographicMapCellPositionFactory(result, geographicMapInterface)
 
 method createInstance*(this: CachingGeographicMapCellPositionFactory, i_column: int32, i_row: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.} =

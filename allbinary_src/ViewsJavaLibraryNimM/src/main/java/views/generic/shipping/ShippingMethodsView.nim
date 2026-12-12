@@ -95,7 +95,7 @@ proc initShippingMethodsView*(this: ShippingMethodsView, transformInfoInterface:
         this.shippingMethods = newShippingMethods(this.abeClientInformation, this.storeFrontInterface)
 
 proc newShippingMethodsView*(transformInfoInterface: TransformInfoInterface): ShippingMethodsView =
-    result = ShippingMethodsView()
+    result = jnewNamed(ShippingMethodsView(), "views.generic.shipping.ShippingMethodsView")
     initShippingMethodsView(result, transformInfoInterface)
 
 method toXmlNode*(this: ShippingMethodsView, document: Document): Node {.base, discardable.} =
@@ -145,7 +145,7 @@ method addDomNodeInterfaces*(this: ShippingMethodsView) {.base.} =
 method view*(this: ShippingMethodsView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             var error: string = "Failed to view ShippingMethods"

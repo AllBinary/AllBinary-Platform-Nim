@@ -90,7 +90,7 @@ proc initTransformInfoObjectConfigAndManipulatorFactory*(this: TransformInfoObje
         discard
 
 proc newTransformInfoObjectConfigAndManipulatorFactory*(): TransformInfoObjectConfigAndManipulatorFactory =
-    result = TransformInfoObjectConfigAndManipulatorFactory()
+    result = jnewNamed(TransformInfoObjectConfigAndManipulatorFactory(), "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory")
     initTransformInfoObjectConfigAndManipulatorFactory(result)
 
 method getInstance*(this: TransformInfoObjectConfigAndManipulatorFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface {.discardable.} =

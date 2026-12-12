@@ -54,7 +54,7 @@ proc initGameYouLoseSound*(this: GameYouLoseSound) =
         initCompositeSound(this, "resource:/wav/youlose.wav")
 
 proc newGameYouLoseSound*(): GameYouLoseSound =
-    result = GameYouLoseSound()
+    result = jnewNamed(GameYouLoseSound(), "org.allbinary.media.audio.GameYouLoseSound")
     initGameYouLoseSound(result)
 
 proc getInstance*(t: typedesc[GameYouLoseSound]): Sound {.discardable.} =

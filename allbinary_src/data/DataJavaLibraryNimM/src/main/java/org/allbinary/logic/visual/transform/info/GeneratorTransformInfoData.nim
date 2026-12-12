@@ -46,6 +46,6 @@ proc initGeneratorTransformInfoData*(this: GeneratorTransformInfoData) =
         discard
 
 proc newGeneratorTransformInfoData*(): GeneratorTransformInfoData =
-    result = GeneratorTransformInfoData()
+    result = jnewNamed(GeneratorTransformInfoData(), "org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData")
     initGeneratorTransformInfoData(result)
 

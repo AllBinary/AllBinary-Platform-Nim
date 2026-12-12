@@ -61,7 +61,7 @@ proc initBoundBounceAI*(this: BoundBounceAI, ownerLayerInterface: AllBinaryLayer
         this.boundsVisitorInterface = boundsVisitorInterface
 
 proc newBoundBounceAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput, layerBounds: LayerBounds, boundsVisitorInterface: BoundsVisitorInterface): BoundBounceAI =
-    result = BoundBounceAI()
+    result = jnewNamed(BoundBounceAI(), "org.allbinary.game.ag.ai.BoundBounceAI")
     initBoundBounceAI(result, ownerLayerInterface, gameInput, layerBounds, boundsVisitorInterface)
 
 method paint*(this: BoundBounceAI, graphics: Graphics) {.base.} =

@@ -67,7 +67,7 @@ proc initPartnerIdentifierFileUtil*(this: PartnerIdentifierFileUtil) =
     this.initFieldsPartnerIdentifierFileUtil()
 
 proc newPartnerIdentifierFileUtil*(): PartnerIdentifierFileUtil =
-    result = PartnerIdentifierFileUtil()
+    result = jnewNamed(PartnerIdentifierFileUtil(), "org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil")
     initPartnerIdentifierFileUtil(result)
 
 proc getInstance*(t: typedesc[PartnerIdentifierFileUtil]): PartnerIdentifierFileUtil {.discardable.} =

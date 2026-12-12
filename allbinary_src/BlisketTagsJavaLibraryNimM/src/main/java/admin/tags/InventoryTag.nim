@@ -57,7 +57,7 @@ proc initInventoryTag*(this: InventoryTag) =
         this.setTagRequestHelperFactory(newInventoryRequestHelperFactory())
 
 proc newInventoryTag*(): InventoryTag =
-    result = InventoryTag()
+    result = jnewNamed(InventoryTag(), "admin.tags.InventoryTag")
     initInventoryTag(result)
 
 method setStoreName*(this: InventoryTag, value: string) =
@@ -72,7 +72,7 @@ method doStartTag*(this: InventoryTag): int32 {.discardable.} =
                         ParentInventoryTagHelper.getInstance().isValid(this, parentTag)
                         this.getPropertiesHashMap().put(AbTagData.PARENT, parentTag)
                         this.getPropertiesHashMap().put(StoreFrontData.getInstance().NAME, this.storeName)
-                    return procCall TableTag(this).doStartTag()
+                    return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let e = jToException(jcaught)

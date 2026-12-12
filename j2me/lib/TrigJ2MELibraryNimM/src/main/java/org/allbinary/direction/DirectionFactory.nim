@@ -98,7 +98,7 @@ proc initDirectionFactory*(this: DirectionFactory) =
         this.DOWN_RIGHT = newDirection("DOWN RIGHT", stringBuffer.append(this.DOWN.getOtherName()).append(commonSeps.SPACE).append(this.RIGHT.getOtherName()).toString(), 7, 0)
 
 proc newDirectionFactory*(): DirectionFactory =
-    result = DirectionFactory()
+    result = jnewNamed(DirectionFactory(), "org.allbinary.direction.DirectionFactory")
     initDirectionFactory(result)
 
 when defined(jStaticCheck):

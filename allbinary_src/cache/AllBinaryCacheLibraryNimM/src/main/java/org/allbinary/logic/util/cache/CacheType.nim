@@ -45,7 +45,7 @@ proc initCacheType*(this: CacheType, vendor: string, `type`: string) =
         this.`type` = `type`
 
 proc newCacheType*(vendor: string, `type`: string): CacheType =
-    result = CacheType()
+    result = jnewNamed(CacheType(), "org.allbinary.logic.util.cache.CacheType")
     initCacheType(result, vendor, `type`)
 
 method getVendor*(this: CacheType): string {.base, discardable.} =

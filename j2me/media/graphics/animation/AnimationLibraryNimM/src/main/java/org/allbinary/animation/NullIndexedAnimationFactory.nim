@@ -87,7 +87,7 @@ proc initNullIndexedAnimationFactory*(this: NullIndexedAnimationFactory) =
         discard
 
 proc newNullIndexedAnimationFactory*(): NullIndexedAnimationFactory =
-    result = NullIndexedAnimationFactory()
+    result = jnewNamed(NullIndexedAnimationFactory(), "org.allbinary.animation.NullIndexedAnimationFactory")
     initNullIndexedAnimationFactory(result)
 
 proc getFactoryInstance*(t: typedesc[NullIndexedAnimationFactory]): NullIndexedAnimationFactory {.discardable.} =

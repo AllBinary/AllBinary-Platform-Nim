@@ -76,7 +76,7 @@ proc initInputOutputTypeData*(this: InputOutputTypeData) =
         discard
 
 proc newInputOutputTypeData*(): InputOutputTypeData =
-    result = InputOutputTypeData()
+    result = jnewNamed(InputOutputTypeData(), "org.allbinary.logic.io.InputOutputTypeData")
     initInputOutputTypeData(result)
 
 when defined(jStaticCheck):

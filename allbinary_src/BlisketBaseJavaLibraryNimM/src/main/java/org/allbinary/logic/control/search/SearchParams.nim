@@ -99,7 +99,7 @@ proc initSearchParams*(this: SearchParams, request: HttpServletRequest) =
             columnValue = request.getParameter(jstr(jstr(jstr(SearchData.COLUMNVALUE) & jstr("[")) & jstr(index)) & jstr("]"))
 
 proc newSearchParams*(request: HttpServletRequest): SearchParams =
-    result = SearchParams()
+    result = jnewNamed(SearchParams(), "org.allbinary.logic.control.search.SearchParams")
     initSearchParams(result, request)
 
 method add*(this: SearchParams, column: string, value: string) {.base.} =
@@ -173,8 +173,8 @@ method getFieldsNode*(this: SearchParams, document: Document): Node {.base, disc
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var key: string = jstr(searchValueArray[index])
-                var searchValue: string = jstr(this.columnsAndSearchValues.get(key))
+                var key: string = jCastString(searchValueArray[index])
+                var searchValue: string = jCastString(this.columnsAndSearchValues.get(key))
                 fieldsNode.appendChild(ModDomHelper.createNameValueNodes(document, SearchData.FIELD, key, ToDomHelper.convertNull(searchValue)))
         return fieldsNode
 

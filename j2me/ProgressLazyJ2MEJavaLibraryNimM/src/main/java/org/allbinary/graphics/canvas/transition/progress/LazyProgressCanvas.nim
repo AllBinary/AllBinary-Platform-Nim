@@ -45,11 +45,11 @@ proc initLazyProgressCanvas*(this: LazyProgressCanvas, title: string, background
         initProgressCanvas(this, title, backgroundBasicColor, foregroundBasicColor)
 
 proc newLazyProgressCanvas*(title: string, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): LazyProgressCanvas =
-    result = LazyProgressCanvas()
+    result = jnewNamed(LazyProgressCanvas(), "org.allbinary.graphics.canvas.transition.progress.LazyProgressCanvas")
     initLazyProgressCanvas(result, title, backgroundBasicColor, foregroundBasicColor)
 
 method start*(this: LazyProgressCanvas) =
-        jSuperStatement(procCall ProgressCanvas(this).start())
+        jSuperStatement(procCall(ProgressCanvas(this).start()))
         this.hasPainted = false
 
 method `end`*(this: LazyProgressCanvas) =
@@ -67,7 +67,7 @@ method inGame*(this: LazyProgressCanvas) =
         this.inGameProcessor = Processor.getInstance()
 
 method endFromInitialLazyLoadingComplete*(this: LazyProgressCanvas) =
-        jSuperStatement(procCall ProgressCanvas(this).endFromInitialLazyLoadingComplete())
+        jSuperStatement(procCall(ProgressCanvas(this).endFromInitialLazyLoadingComplete()))
         this.paintable = NullPaintable.getInstance()
 
 method endIfPaintedSinceStart*(this: LazyProgressCanvas) =

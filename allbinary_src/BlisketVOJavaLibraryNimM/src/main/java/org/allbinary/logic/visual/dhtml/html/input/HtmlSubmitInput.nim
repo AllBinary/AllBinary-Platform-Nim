@@ -34,7 +34,7 @@ proc initHtmlSubmitInput*(this: HtmlSubmitInput, before: string, name: string, v
         initHtmlValueInput(this, before, HtmlInputData.getInstance().SUBMIT, name, value, after)
 
 proc newHtmlSubmitInput*(before: string, name: string, value: string, after: string): HtmlSubmitInput =
-    result = HtmlSubmitInput()
+    result = jnewNamed(HtmlSubmitInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlSubmitInput")
     initHtmlSubmitInput(result, before, name, value, after)
 
 when declared(newHtmlSubmitInputHook4):

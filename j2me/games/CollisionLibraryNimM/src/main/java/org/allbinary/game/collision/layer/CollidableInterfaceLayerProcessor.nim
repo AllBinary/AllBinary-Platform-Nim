@@ -46,7 +46,7 @@ proc initCollidableInterfaceLayerProcessor*(this: CollidableInterfaceLayerProces
         initLayerProcessor(this, newCollidableInterfaceLayerManager())
 
 proc newCollidableInterfaceLayerProcessor*(): CollidableInterfaceLayerProcessor =
-    result = CollidableInterfaceLayerProcessor()
+    result = jnewNamed(CollidableInterfaceLayerProcessor(), "org.allbinary.game.collision.layer.CollidableInterfaceLayerProcessor")
     initCollidableInterfaceLayerProcessor(result)
 
 method processAt*(this: CollidableInterfaceLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

@@ -70,7 +70,7 @@ proc initStringValidationUtil*(this: StringValidationUtil) =
         discard
 
 proc newStringValidationUtil*(): StringValidationUtil =
-    result = StringValidationUtil()
+    result = jnewNamed(StringValidationUtil(), "org.allbinary.logic.string.StringValidationUtil")
     initStringValidationUtil(result)
 
 method containsSpaces*(this: StringValidationUtil, value: string): bool {.base, discardable.} =

@@ -100,7 +100,7 @@ proc initAllBinaryHTMLImageRotationAnimation*(this: AllBinaryHTMLImageRotationAn
         this.canvasSurfaceArray[1] = this.getCanvasSurface(this.twoImages[1])
 
 proc newAllBinaryHTMLImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation =
-    result = AllBinaryHTMLImageRotationAnimation()
+    result = jnewNamed(AllBinaryHTMLImageRotationAnimation(), "org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation")
     initAllBinaryHTMLImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
 
 method getCanvasSurface*(this: AllBinaryHTMLImageRotationAnimation, image: JQ_javax_microedition_lcdui_ImageModule.Image): Canvas {.base, discardable.} =
@@ -116,7 +116,7 @@ method setBasicColorP*(this: AllBinaryHTMLImageRotationAnimation, basicColor: Ba
         var changed: bool = false
         if (jIsNil(this.getBasicColorP())) or this.getBasicColorP().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setBasicColorP(basicColor)))
         if changed:
             this.updateImage()
 
@@ -124,17 +124,17 @@ method setAlpha*(this: AllBinaryHTMLImageRotationAnimation, alpha: int32) =
         var changed: bool = false
         if this.alphaP != alpha:
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setAlpha(alpha))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setAlpha(alpha)))
         if changed:
             this.alphaProcessor = AlphaProcessor.getInstance()
             this.updateImage()
 
 method nextRotation*(this: AllBinaryHTMLImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).nextRotation())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).nextRotation()))
         this.updateImage()
 
 method previousRotation*(this: AllBinaryHTMLImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).previousRotation())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).previousRotation()))
         this.updateImage()
 
 method updateImage*(this: AllBinaryHTMLImageRotationAnimation) {.base.} =
@@ -147,7 +147,7 @@ method updateImage*(this: AllBinaryHTMLImageRotationAnimation) {.base.} =
         this.swap()
 
 method setFrame*(this: AllBinaryHTMLImageRotationAnimation, index: int32) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setFrame(index))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setFrame(index)))
         this.updateImage()
 
 method swap*(this: AllBinaryHTMLImageRotationAnimation) {.base.} =

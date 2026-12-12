@@ -72,7 +72,7 @@ proc initShapeTypeFactory*(this: ShapeTypeFactory) =
         this.RECTANGLE = newShapeType(this.KEY_RECTANGLE)
 
 proc newShapeTypeFactory*(): ShapeTypeFactory =
-    result = ShapeTypeFactory()
+    result = jnewNamed(ShapeTypeFactory(), "org.allbinary.animation.ShapeTypeFactory")
     initShapeTypeFactory(result)
 
 when defined(jStaticCheck):

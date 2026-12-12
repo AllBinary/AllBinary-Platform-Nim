@@ -49,7 +49,7 @@ proc initTouchButtonsBuilderFactory*(this: TouchButtonsBuilderFactory) =
     discard
 
 proc newTouchButtonsBuilderFactory*(): TouchButtonsBuilderFactory =
-    result = TouchButtonsBuilderFactory()
+    result = jnewNamed(TouchButtonsBuilderFactory(), "org.allbinary.input.motion.button.TouchButtonsBuilderFactory")
     initTouchButtonsBuilderFactory(result)
 
 method getInstance*(this: TouchButtonsBuilderFactory): BaseTouchInput {.base, discardable.} =

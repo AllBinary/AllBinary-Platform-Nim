@@ -45,7 +45,7 @@ proc initMirrorImageJPanel_Anon_initComponents_2*(this: MirrorImageJPanel_Anon_i
         this.jouter = jouter
 
 proc newMirrorImageJPanel_Anon_initComponents_2*(jouter: MirrorImageJPanel): MirrorImageJPanel_Anon_initComponents_2 =
-    result = MirrorImageJPanel_Anon_initComponents_2()
+    result = jnewNamed(MirrorImageJPanel_Anon_initComponents_2(), "org.allbinary.image.gui.MirrorImageJPanel_Anon_initComponents_2")
     initMirrorImageJPanel_Anon_initComponents_2(result, jouter)
 
 method actionPerformed*(this: MirrorImageJPanel_Anon_initComponents_2, evt: ActionEvent) =

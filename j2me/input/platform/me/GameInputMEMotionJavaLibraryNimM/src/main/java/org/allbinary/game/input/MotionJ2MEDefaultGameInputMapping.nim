@@ -82,7 +82,7 @@ proc initMotionJ2MEDefaultGameInputMapping*(this: MotionJ2MEDefaultGameInputMapp
         inputToGameKeyMapping.add(gameKeyFactory.KEY_NUM2, basicTouchInputFactory.SPECIAL_BUTTON_SIX)
 
 proc newMotionJ2MEDefaultGameInputMapping*(): MotionJ2MEDefaultGameInputMapping =
-    result = MotionJ2MEDefaultGameInputMapping()
+    result = jnewNamed(MotionJ2MEDefaultGameInputMapping(), "org.allbinary.game.input.MotionJ2MEDefaultGameInputMapping")
     initMotionJ2MEDefaultGameInputMapping(result)
 
 when declared(newMotionJ2MEDefaultGameInputMappingHook0):

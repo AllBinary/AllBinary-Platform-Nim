@@ -74,7 +74,7 @@ proc initAndroidServicesUtil*(this: AndroidServicesUtil) =
     this.initFieldsAndroidServicesUtil()
 
 proc newAndroidServicesUtil*(): AndroidServicesUtil =
-    result = AndroidServicesUtil()
+    result = jnewNamed(AndroidServicesUtil(), "org.allbinary.android.AndroidServicesUtil")
     initAndroidServicesUtil(result)
 
 proc getInstance*(t: typedesc[AndroidServicesUtil]): AndroidServicesUtil {.discardable.} =

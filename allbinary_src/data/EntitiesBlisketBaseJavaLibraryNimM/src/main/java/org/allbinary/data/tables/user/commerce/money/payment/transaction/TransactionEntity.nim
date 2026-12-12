@@ -83,15 +83,15 @@ proc initTransactionEntity*(this: TransactionEntity) =
         this.setTableName(this.tableNameOfTransactionEntity)
 
 proc newTransactionEntity*(): TransactionEntity =
-    result = TransactionEntity()
+    result = jnewNamed(TransactionEntity(), "org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntity")
     initTransactionEntity(result)
 
 method remove*(this: TransactionEntity, userName: string, orderNumber: string) {.base.} =
         try:
             var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
-            whereHashMap.put(OrderData.ID, jstr(orderNumber))
+            whereHashMap.put(OrderData.ID, jCastString(orderNumber))
             whereHashMap.put(UserData.USERNAME, userName)
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(whereHashMap)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfTransactionEntity.putF(this.commonStrings.SUCCESS, this, "remove")
         except CatchableError as jcaught:
@@ -109,7 +109,7 @@ method add*(this: TransactionEntity, userName: string, orderNumber: string, paym
             var time: string = jNewString(calendar.getTimeInMillis().toString())
             values.add(time)
             values.add(time)
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfTransactionEntity.putF(this.commonStrings.SUCCESS, this, "add")
         except CatchableError as jcaught:
@@ -127,10 +127,10 @@ method createTableStatement*(this: TransactionEntity): string {.base, discardabl
         return stringBuffer.toString()
 
 method createTable*(this: TransactionEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: TransactionEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newTransactionEntityHook0):
     newTransactionEntityHook0 = proc (): AbSqlBean = newTransactionEntity()

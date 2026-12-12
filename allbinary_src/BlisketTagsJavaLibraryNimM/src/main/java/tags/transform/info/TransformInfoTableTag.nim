@@ -35,7 +35,7 @@ proc initTransformInfoTableTag*(this: TransformInfoTableTag) =
         this.setTagHelperFactory(newTransformInfoHelperFactory())
 
 proc newTransformInfoTableTag*(): TransformInfoTableTag =
-    result = TransformInfoTableTag()
+    result = jnewNamed(TransformInfoTableTag(), "tags.transform.info.TransformInfoTableTag")
     initTransformInfoTableTag(result)
 
 when declared(newTransformInfoTableTagHook0):

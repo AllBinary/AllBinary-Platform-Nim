@@ -48,7 +48,7 @@ proc initCollidableCharacterBehavior*(this: CollidableCharacterBehavior, collida
         initCollidableDestroyableDamageableBehavior(this, collidable)
 
 proc newCollidableCharacterBehavior*(collidable: bool): CollidableCharacterBehavior =
-    result = CollidableCharacterBehavior()
+    result = jnewNamed(CollidableCharacterBehavior(), "org.allbinary.game.layer.special.CollidableCharacterBehavior")
     initCollidableCharacterBehavior(result, collidable)
 
 method collide*(this: CollidableCharacterBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableCompositeLayer) =
@@ -59,7 +59,7 @@ method collide*(this: CollidableCharacterBehavior, ownerLayer: CollidableComposi
             collidableDestroyableDamageableLayer.getPickupBehavior().doPickupLayer(PickedUpLayerInterface(JObject(collidableInterfaceCompositeInterface)))
             discard
         else:
-            jSuperStatement(procCall CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface))
+            jSuperStatement(procCall(CollidableDestroyableDamageableBehavior(this).collide(ownerLayer, collidableInterfaceCompositeInterface)))
 
 method collideInterface*(this: CollidableCharacterBehavior, ownerLayer: CollidableCompositeLayer, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface) =
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this)

@@ -115,7 +115,7 @@ proc initCommandForm*(this: CommandForm, commandListener: CommandListener, formT
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e)
 
 proc newCommandForm*(commandListener: CommandListener, formTitle: string, backgrounBasicColor: BasicColor, foregroundBasicColor: BasicColor): CommandForm =
-    result = CommandForm()
+    result = jnewNamed(CommandForm(), "org.allbinary.graphics.displayable.screen.CommandForm")
     initCommandForm(result, commandListener, formTitle, backgrounBasicColor, foregroundBasicColor)
 
 method initCommands*(this: CommandForm, cmdListener: CommandListener) {.base.} =
@@ -135,7 +135,7 @@ method getSourceId*(this: CommandForm): int32 {.discardable.} =
 
 method addCommand*(this: CommandForm, command: Command) =
         this.commandStack.push(command)
-        jSuperStatement(procCall Form(this).addCommand(command))
+        jSuperStatement(procCall(Form(this).addCommand(command)))
 
 method removeAllCommands*(this: CommandForm) =
         let size: int32 = this.commandStack.size()
@@ -143,7 +143,7 @@ method removeAllCommands*(this: CommandForm) =
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                jSuperStatement(procCall Form(this).removeCommand(Command(JObject(this.commandStack.pop()))))
+                jSuperStatement(procCall(Form(this).removeCommand(Command(JObject(this.commandStack.pop())))))
 
 when defined(jStaticCheck):
     proc jStaticCheckCommandForm() {.used.} =

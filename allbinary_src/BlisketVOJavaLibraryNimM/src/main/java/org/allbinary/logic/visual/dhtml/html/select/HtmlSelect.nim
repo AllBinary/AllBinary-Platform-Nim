@@ -89,7 +89,7 @@ proc initHtmlSelect*(this: HtmlSelect, before: string, size: string, name: strin
         this.options = newBasicArrayListD()
 
 proc newHtmlSelect*(before: string, size: string, name: string, after: string): HtmlSelect =
-    result = HtmlSelect()
+    result = jnewNamed(HtmlSelect(), "org.allbinary.logic.visual.dhtml.html.select.HtmlSelect")
     initHtmlSelect(result, before, size, name, after)
 
 method addOption*(this: HtmlSelect, key: string) {.base.} =
@@ -123,7 +123,7 @@ method getOptions*(this: HtmlSelect): string {.base, discardable.} =
             var i: int32 = 0
             while i < optionsSize:
                 defer: i = i +% 1
-                var value: string = jstr(optionsArray[i])
+                var value: string = jCastString(optionsArray[i])
                 if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
                     jresult = jresult & jstr(this.STARTOPTION)
                     jresult = jresult & jstr(this.END)
@@ -148,8 +148,8 @@ method toString*(this: HtmlSelect): string {.discardable.} =
             var i: int32 = 0
             while i < attributeSize:
                 defer: i = i +% 1
-                var key: string = jstr(attributeKeys[i])
-                var value: string = jstr(this.otherAttributes.get(key))
+                var key: string = jCastString(attributeKeys[i])
+                var value: string = jCastString(this.otherAttributes.get(key))
                 if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
                     jresult = jresult & jstr(key)
                     jresult = jresult & jstr("=\"")

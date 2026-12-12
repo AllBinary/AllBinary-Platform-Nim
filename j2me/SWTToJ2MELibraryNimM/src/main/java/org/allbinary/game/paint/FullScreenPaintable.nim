@@ -72,7 +72,7 @@ proc initFullScreenPaintable*(this: FullScreenPaintable) =
         discard
 
 proc newFullScreenPaintable*(): FullScreenPaintable =
-    result = FullScreenPaintable()
+    result = jnewNamed(FullScreenPaintable(), "org.allbinary.game.paint.FullScreenPaintable")
     initFullScreenPaintable(result)
 
 method updateMeasurement*(this: FullScreenPaintable, graphics: Graphics) =

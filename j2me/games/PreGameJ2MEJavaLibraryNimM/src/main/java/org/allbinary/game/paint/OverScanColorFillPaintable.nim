@@ -37,7 +37,7 @@ proc initOverScanColorFillPaintable*(this: OverScanColorFillPaintable, basicColo
         initColorFillPaintable(this, basicColor)
 
 proc newOverScanColorFillPaintable*(basicColor: BasicColor): OverScanColorFillPaintable =
-    result = OverScanColorFillPaintable()
+    result = jnewNamed(OverScanColorFillPaintable(), "org.allbinary.game.paint.OverScanColorFillPaintable")
     initOverScanColorFillPaintable(result, basicColor)
 
 method paint*(this: OverScanColorFillPaintable, graphics: Graphics) =

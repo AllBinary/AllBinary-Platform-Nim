@@ -34,7 +34,7 @@ proc initStringValidationJSEUtil*(this: StringValidationJSEUtil) =
         discard
 
 proc newStringValidationJSEUtil*(): StringValidationJSEUtil =
-    result = StringValidationJSEUtil()
+    result = jnewNamed(StringValidationJSEUtil(), "org.allbinary.logic.string.StringValidationJSEUtil")
     initStringValidationJSEUtil(result)
 
 proc isBlank*(t: typedesc[StringValidationJSEUtil], string: string): bool {.discardable.} =

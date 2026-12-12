@@ -60,7 +60,7 @@ proc initAllBinaryCollisionManager*(this: AllBinaryCollisionManager) =
         discard
 
 proc newAllBinaryCollisionManager*(): AllBinaryCollisionManager =
-    result = AllBinaryCollisionManager()
+    result = jnewNamed(AllBinaryCollisionManager(), "org.allbinary.game.collision.layer.AllBinaryCollisionManager")
     initAllBinaryCollisionManager(result)
 
 proc getInstance*(t: typedesc[AllBinaryCollisionManager]): AllBinaryCollisionManager {.discardable.} =

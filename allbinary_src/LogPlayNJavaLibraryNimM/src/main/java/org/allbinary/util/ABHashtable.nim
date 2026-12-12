@@ -34,14 +34,14 @@ proc initABHashtable*(this: ABHashtable, initialCapacity: int32) =
         initHashtable(this, initialCapacity)
 
 proc newABHashtable*(initialCapacity: int32): ABHashtable =
-    result = ABHashtable()
+    result = jnewNamed(ABHashtable(), "org.allbinary.util.ABHashtable")
     initABHashtable(result, initialCapacity)
 
 proc initABHashtable*(this: ABHashtable) =
         when declared(initHashtable): initHashtable(this)
 
 proc newABHashtable*(): ABHashtable =
-    result = ABHashtable()
+    result = jnewNamed(ABHashtable(), "org.allbinary.util.ABHashtable")
     initABHashtable(result)
 
 when declared(newABHashtableHook1):

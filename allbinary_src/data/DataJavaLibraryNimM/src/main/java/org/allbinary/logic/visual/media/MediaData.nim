@@ -78,7 +78,7 @@ proc initMediaData*(this: MediaData, a_Name: string) =
         MediaData.hashMap.put(a_Name, this)
 
 proc newMediaData*(a_Name: string): MediaData =
-    result = MediaData()
+    result = jnewNamed(MediaData(), "org.allbinary.logic.visual.media.MediaData")
     initMediaData(result, a_Name)
 
 method getName*(this: MediaData): string {.base, discardable.} =

@@ -61,7 +61,7 @@ proc initAllMotionRecognizer*(this: AllMotionRecognizer) =
         this.id = jPostIncrement(AllMotionRecognizer.index)
 
 proc newAllMotionRecognizer*(): AllMotionRecognizer =
-    result = AllMotionRecognizer()
+    result = jnewNamed(AllMotionRecognizer(), "org.allbinary.input.motion.AllMotionRecognizer")
     initAllMotionRecognizer(result)
 
 method processStartMotionEvent*(this: AllMotionRecognizer, x: int32, y: int32, deviceId: int32, modifiers: int32) {.base.} =

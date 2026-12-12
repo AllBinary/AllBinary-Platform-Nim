@@ -75,7 +75,7 @@ proc initAbeNoLicense*(this: AbeNoLicense) =
         discard
 
 proc newAbeNoLicense*(): AbeNoLicense =
-    result = AbeNoLicense()
+    result = jnewNamed(AbeNoLicense(), "org.allbinary.logic.system.security.licensing.AbeNoLicense")
     initAbeNoLicense(result)
 
 proc getInstance*(t: typedesc[AbeNoLicense]): AbeNoLicense {.discardable.} =

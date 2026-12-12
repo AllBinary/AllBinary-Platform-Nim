@@ -74,7 +74,7 @@ proc initBaseChangedGameFeatureListener*(this: BaseChangedGameFeatureListener) =
     this.initFieldsBaseChangedGameFeatureListener()
 
 proc newBaseChangedGameFeatureListener*(): BaseChangedGameFeatureListener =
-    result = BaseChangedGameFeatureListener()
+    result = jnewNamed(BaseChangedGameFeatureListener(), "org.allbinary.game.configuration.event.BaseChangedGameFeatureListener")
     initBaseChangedGameFeatureListener(result)
 
 method onEvent*(this: BaseChangedGameFeatureListener, eventObject: AllBinaryEventObject) =

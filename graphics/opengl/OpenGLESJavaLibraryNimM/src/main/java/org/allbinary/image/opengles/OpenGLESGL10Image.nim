@@ -78,7 +78,7 @@ proc initOpenGLESGL10Image*(this: OpenGLESGL10Image, image: JQ_javax_microeditio
         this.initVertices()
 
 proc newOpenGLESGL10Image*(image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): OpenGLESGL10Image =
-    result = OpenGLESGL10Image()
+    result = jnewNamed(OpenGLESGL10Image(), "org.allbinary.image.opengles.OpenGLESGL10Image")
     initOpenGLESGL10Image(result, image, bitmapFactory, textureFactory)
 
 method initVertices*(this: OpenGLESGL10Image) {.base.} =
@@ -94,7 +94,7 @@ method initVertices*(this: OpenGLESGL10Image) {.base.} =
 
 method set*(this: OpenGLESGL10Image, gl: GL) =
         let gl10: GL10 = GL10(JObject(gl))
-        if procCall OpenGLESImage(this).initTexture(gl10):
+        if procCall(OpenGLESImage(this).initTexture(gl10)):
             this.textureFactory.load(gl10, GL10.GL_TEXTURE_2D, 0, this, 0, true)
             gl10.glDisable(GL10.GL_TEXTURE_2D)
             this.openGLESImageDraw = this.realOpenGLESImageDraw

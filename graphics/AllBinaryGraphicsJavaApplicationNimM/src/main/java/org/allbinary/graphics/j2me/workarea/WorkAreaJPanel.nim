@@ -193,7 +193,7 @@ proc initWorkAreaJPanel*(this: WorkAreaJPanel, name: string, dimension: Dimensio
             raise e
 
 proc newWorkAreaJPanel*(name: string, dimension: Dimension, x: int32, y: int32): WorkAreaJPanel =
-    result = WorkAreaJPanel()
+    result = jnewNamed(WorkAreaJPanel(), "org.allbinary.graphics.j2me.workarea.WorkAreaJPanel")
     initWorkAreaJPanel(result, name, dimension, x, y)
 
 proc initWorkAreaJPanel*(this: WorkAreaJPanel, workAreaDom: WorkAreaDom, dimension: Dimension) =
@@ -222,7 +222,7 @@ proc initWorkAreaJPanel*(this: WorkAreaJPanel, workAreaDom: WorkAreaDom, dimensi
             raise e
 
 proc newWorkAreaJPanel*(workAreaDom: WorkAreaDom, dimension: Dimension): WorkAreaJPanel =
-    result = WorkAreaJPanel()
+    result = jnewNamed(WorkAreaJPanel(), "org.allbinary.graphics.j2me.workarea.WorkAreaJPanel")
     initWorkAreaJPanel(result, workAreaDom, dimension)
 
 method initMyComponents*(this: WorkAreaJPanel, dimension: Dimension) =
@@ -298,10 +298,10 @@ method enableCanvas*(this: WorkAreaJPanel) =
         this.canvasHolderJPanel.add(Component(JObject(this.getCurrentFrame())))
 
 method deselect*(this: WorkAreaJPanel) =
-        jSuperStatement(procCall JPanel(this).setVisible(false))
+        jSuperStatement(procCall(JPanel(this).setVisible(false)))
 
 method select*(this: WorkAreaJPanel) =
-        jSuperStatement(procCall JPanel(this).setVisible(true))
+        jSuperStatement(procCall(JPanel(this).setVisible(true)))
         if this.canvasHolderJPanel.getComponentCount() == 1:
             let component: Component = this.canvasHolderJPanel.getComponent(0)
             if (not jIsNil(component)):

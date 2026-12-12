@@ -70,7 +70,7 @@ proc initPathGenerator*(this: PathGenerator) =
         discard
 
 proc newPathGenerator*(): PathGenerator =
-    result = PathGenerator()
+    result = jnewNamed(PathGenerator(), "org.allbinary.media.graphics.geography.pathfinding.PathGenerator")
     initPathGenerator(result)
 
 method init*(this: PathGenerator, geographicMapInterface: JObject, totalPaths: int32) {.base.} =

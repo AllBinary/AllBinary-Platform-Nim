@@ -79,7 +79,7 @@ proc initImageSegmentAnimation*(this: ImageSegmentAnimation, image: JQ_javax_mic
         this.sequenceArray = sequenceArray
 
 proc newImageSegmentAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): ImageSegmentAnimation =
-    result = ImageSegmentAnimation()
+    result = jnewNamed(ImageSegmentAnimation(), "org.allbinary.animation.image.ImageSegmentAnimation")
     initImageSegmentAnimation(result, image, sequenceArray, animationBehavior)
 
 method nextFrame*(this: ImageSegmentAnimation) =

@@ -46,7 +46,7 @@ proc initPortion*(this: Portion, hashMap: HashMap) =
         this.total = jUnboxInteger(hashMap.get("total"))
 
 proc newPortion*(hashMap: HashMap): Portion =
-    result = Portion()
+    result = jnewNamed(Portion(), "org.allbinary.business.installer.Portion")
     initPortion(result, hashMap)
 
 method getCurrent*(this: Portion): int32 {.base, discardable.} =

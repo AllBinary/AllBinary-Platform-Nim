@@ -55,7 +55,7 @@ proc initLayerUtil*(this: LayerUtil) =
     discard
 
 proc newLayerUtil*(): LayerUtil =
-    result = LayerUtil()
+    result = jnewNamed(LayerUtil(), "org.allbinary.game.layer.LayerUtil")
     initLayerUtil(result)
 
 proc toString*(t: typedesc[LayerUtil], hashtable: ABHashtable, x: int32, y: int32, z: int32): string {.discardable.} =

@@ -115,7 +115,7 @@ proc initBasicAI*(this: BasicAI, ownerLayerInterface: AllBinaryLayer, gameInput:
         this.gameInput = gameInput
 
 proc newBasicAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): BasicAI =
-    result = BasicAI()
+    result = jnewNamed(BasicAI(), "org.allbinary.game.ai.BasicAI")
     initBasicAI(result, ownerLayerInterface, gameInput)
 
 method processAI*(this: BasicAI, allBinaryLayerManager: AllBinaryLayerManager) =

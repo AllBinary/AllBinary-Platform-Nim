@@ -66,7 +66,7 @@ proc initBasicUriResolver*(this: BasicUriResolver, extension: string) =
         this.extension = extension
 
 proc newBasicUriResolver*(extension: string): BasicUriResolver =
-    result = BasicUriResolver()
+    result = jnewNamed(BasicUriResolver(), "org.allbinary.data.tree.dom.BasicUriResolver")
     initBasicUriResolver(result, extension)
 
 method getExtension*(this: BasicUriResolver): string {.discardable.} =

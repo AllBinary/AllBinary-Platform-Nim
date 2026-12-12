@@ -66,7 +66,7 @@ proc initNoShippingModuleView*(this: NoShippingModuleView) =
         discard
 
 proc newNoShippingModuleView*(): NoShippingModuleView =
-    result = NoShippingModuleView()
+    result = jnewNamed(NoShippingModuleView(), "org.allbinary.business.user.commerce.shipping.modules.NoShippingModuleView")
     initNoShippingModuleView(result)
 
 method isValid*(this: NoShippingModuleView): bool {.base, discardable.} =

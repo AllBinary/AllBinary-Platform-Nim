@@ -36,7 +36,7 @@ proc initLicenseCheckRunnableFactory*(this: LicenseCheckRunnableFactory) =
     discard
 
 proc newLicenseCheckRunnableFactory*(): LicenseCheckRunnableFactory =
-    result = LicenseCheckRunnableFactory()
+    result = jnewNamed(LicenseCheckRunnableFactory(), "org.allbinary.game.midlet.LicenseCheckRunnableFactory")
     initLicenseCheckRunnableFactory(result)
 
 method getInstance*(this: LicenseCheckRunnableFactory, specialDemoGameMidlet: SpecialDemoGameMidlet): ABRunnable {.base, discardable.} =

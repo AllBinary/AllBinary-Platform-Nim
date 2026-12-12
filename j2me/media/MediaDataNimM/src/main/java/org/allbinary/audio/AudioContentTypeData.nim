@@ -38,7 +38,7 @@ proc initAudioContentTypeData*(this: AudioContentTypeData, name: string) =
         this.name = name
 
 proc newAudioContentTypeData*(name: string): AudioContentTypeData =
-    result = AudioContentTypeData()
+    result = jnewNamed(AudioContentTypeData(), "org.allbinary.audio.AudioContentTypeData")
     initAudioContentTypeData(result, name)
 
 method getName*(this: AudioContentTypeData): string {.base, discardable.} =

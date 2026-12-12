@@ -53,7 +53,7 @@ proc initSpecialItemsHelperFactory*(this: SpecialItemsHelperFactory) =
         discard
 
 proc newSpecialItemsHelperFactory*(): SpecialItemsHelperFactory =
-    result = SpecialItemsHelperFactory()
+    result = jnewNamed(SpecialItemsHelperFactory(), "admin.taghelpers.SpecialItemsHelperFactory")
     initSpecialItemsHelperFactory(result)
 
 method getInstance*(this: SpecialItemsHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

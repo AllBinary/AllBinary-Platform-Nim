@@ -34,7 +34,7 @@ proc initTransformInfoFactory*(this: TransformInfoFactory) =
         discard
 
 proc newTransformInfoFactory*(): TransformInfoFactory =
-    result = TransformInfoFactory()
+    result = jnewNamed(TransformInfoFactory(), "org.allbinary.logic.visual.transform.info.TransformInfoFactory")
     initTransformInfoFactory(result)
 
 method getInstance*(this: TransformInfoFactory): TransformInfoInterface {.base, discardable.} =

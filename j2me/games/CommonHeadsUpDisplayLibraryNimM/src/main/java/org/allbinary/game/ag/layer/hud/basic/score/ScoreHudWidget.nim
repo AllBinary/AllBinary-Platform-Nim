@@ -46,13 +46,13 @@ proc initScoreHudWidget*(this: ScoreHudWidget, maxscore: int32, location: int32,
         this.updateMaxHeight = 14
 
 proc newScoreHudWidget*(maxscore: int32, location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor): ScoreHudWidget =
-    result = ScoreHudWidget()
+    result = jnewNamed(ScoreHudWidget(), "org.allbinary.game.ag.layer.hud.basic.score.ScoreHudWidget")
     initScoreHudWidget(result, maxscore, location, direction, bufferZone, basicColor)
 
 method updateMeasurement*(this: ScoreHudWidget, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.updateMaxWidth = font.getSize() *% 5
-        jSuperStatement(procCall NumberStringHud(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(NumberStringHud(this).updateMeasurement(graphics)))
 
 when defined(jStaticCheck):
     proc jStaticCheckScoreHudWidget() {.used.} =

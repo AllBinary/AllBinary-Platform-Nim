@@ -45,7 +45,7 @@ proc initDomNodeHelper*(this: DomNodeHelper) =
         discard
 
 proc newDomNodeHelper*(): DomNodeHelper =
-    result = DomNodeHelper()
+    result = jnewNamed(DomNodeHelper(), "org.allbinary.data.tree.dom.DomNodeHelper")
     initDomNodeHelper(result)
 
 proc getFirstChildElement*(t: typedesc[DomNodeHelper], parentNode: Node): Node {.discardable.} =

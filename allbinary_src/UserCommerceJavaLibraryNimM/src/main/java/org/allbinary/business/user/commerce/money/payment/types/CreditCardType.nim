@@ -53,7 +53,7 @@ proc initCreditCardType*(this: CreditCardType, cardType: string) =
         this.name = cardType
 
 proc newCreditCardType*(cardType: string): CreditCardType =
-    result = CreditCardType()
+    result = jnewNamed(CreditCardType(), "org.allbinary.business.user.commerce.money.payment.types.CreditCardType")
     initCreditCardType(result, cardType)
 
 method toString*(this: CreditCardType): string {.discardable.} =

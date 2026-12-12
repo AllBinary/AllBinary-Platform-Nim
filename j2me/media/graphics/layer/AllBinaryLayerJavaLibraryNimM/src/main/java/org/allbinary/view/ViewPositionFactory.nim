@@ -36,7 +36,7 @@ proc initViewPositionFactory*(this: ViewPositionFactory) =
     discard
 
 proc newViewPositionFactory*(): ViewPositionFactory =
-    result = ViewPositionFactory()
+    result = jnewNamed(ViewPositionFactory(), "org.allbinary.view.ViewPositionFactory")
     initViewPositionFactory(result)
 
 method getInstance*(this: ViewPositionFactory): ViewPositionBase {.discardable.} =

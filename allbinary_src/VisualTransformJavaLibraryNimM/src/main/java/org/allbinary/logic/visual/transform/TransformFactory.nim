@@ -91,7 +91,7 @@ proc initTransformFactory*(this: TransformFactory) =
         discard
 
 proc newTransformFactory*(): TransformFactory =
-    result = TransformFactory()
+    result = jnewNamed(TransformFactory(), "org.allbinary.logic.visual.transform.TransformFactory")
     initTransformFactory(result)
 
 method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInformationInterface, viewName: string, ownerTransformInfoInterface: TransformInfoInterface): TransformInterface {.base, discardable.} =
@@ -120,7 +120,7 @@ method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInfor
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
                 this.logUtil.putF(jstr("Creating Transform: ") & jstr(propertiesHashMap.get(transformInfoData.NAME)), this, this.commonStrings.GET_INSTANCE)
             let transformInfoEntity: TransformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            var transformInfoInterface: TransformInfoInterface = transformInfoEntity.get(jstr(propertiesHashMap.get(transformInfoData.NAME)), propertiesHashMap, pageContext)
+            var transformInfoInterface: TransformInfoInterface = transformInfoEntity.get(jCastString(propertiesHashMap.get(transformInfoData.NAME)), propertiesHashMap, pageContext)
             if (not jIsNil(transformInfoInterface)):
                 transformInfoInterface.override(propertiesHashMap)
                 discard
@@ -135,7 +135,7 @@ method getInstance*(this: TransformFactory, abeClientInformation: AbeClientInfor
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORYERROR):
                 var stringBuffer: StringMaker = newStringMaker()
                 stringBuffer.append("Failed To Get Instance: ")
-                stringBuffer.append(jstr(propertiesHashMap.get(TransformInfoData.getInstance().NAME)))
+                stringBuffer.append(jCastString(propertiesHashMap.get(TransformInfoData.getInstance().NAME)))
                 stringBuffer.append("->TransformFactory")
                 this.logUtil.put(stringBuffer.toString(), this, this.commonStrings.GET_INSTANCE, e)
             raise e

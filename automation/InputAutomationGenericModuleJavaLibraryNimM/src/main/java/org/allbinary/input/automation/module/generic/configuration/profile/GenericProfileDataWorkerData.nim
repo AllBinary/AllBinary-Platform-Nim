@@ -49,6 +49,6 @@ proc initGenericProfileDataWorkerData*(this: GenericProfileDataWorkerData) =
         discard
 
 proc newGenericProfileDataWorkerData*(): GenericProfileDataWorkerData =
-    result = GenericProfileDataWorkerData()
+    result = jnewNamed(GenericProfileDataWorkerData(), "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerData")
     initGenericProfileDataWorkerData(result)
 

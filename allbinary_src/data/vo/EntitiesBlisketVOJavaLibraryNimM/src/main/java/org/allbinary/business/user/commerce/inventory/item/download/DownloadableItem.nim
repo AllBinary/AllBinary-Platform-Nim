@@ -115,44 +115,44 @@ proc initDownloadableItem*(this: DownloadableItem, id: string) =
         this.retries = EMPTY_STRING
 
 proc newDownloadableItem*(id: string): DownloadableItem =
-    result = DownloadableItem()
+    result = jnewNamed(DownloadableItem(), "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem")
     initDownloadableItem(result, id)
 
 proc initDownloadableItem*(this: DownloadableItem, hashMap: HashMap) =
         this.initFieldsDownloadableItem()
-        this.id = jstr(hashMap.get(DownloadItemData.ID))
-        this.basicItemId = jstr(hashMap.get(BasicItemData.getInstance().ID))
-        this.enabled = jstr(hashMap.get(EntryData.getInstance().ENABLE))
-        this.system = jstr(hashMap.get(DownloadItemData.SYSTEM))
-        this.platform = jstr(hashMap.get(DownloadItemData.PLATFORM))
-        this.specialName = jstr(hashMap.get(DownloadItemData.SPECIAL_NAME))
-        this.version = jstr(hashMap.get(DownloadItemData.VERSION))
-        this.changes = jstr(hashMap.get(DownloadItemData.CHANGES))
-        this.licenseFile = jstr(hashMap.get(DownloadItemData.LICENSE_FILE))
-        this.file = jstr(hashMap.get(DownloadItemData.FILE))
-        var value: string = jstr(hashMap.get(DownloadItemData.SIZE))
+        this.id = jCastString(hashMap.get(DownloadItemData.ID))
+        this.basicItemId = jCastString(hashMap.get(BasicItemData.getInstance().ID))
+        this.enabled = jCastString(hashMap.get(EntryData.getInstance().ENABLE))
+        this.system = jCastString(hashMap.get(DownloadItemData.SYSTEM))
+        this.platform = jCastString(hashMap.get(DownloadItemData.PLATFORM))
+        this.specialName = jCastString(hashMap.get(DownloadItemData.SPECIAL_NAME))
+        this.version = jCastString(hashMap.get(DownloadItemData.VERSION))
+        this.changes = jCastString(hashMap.get(DownloadItemData.CHANGES))
+        this.licenseFile = jCastString(hashMap.get(DownloadItemData.LICENSE_FILE))
+        this.file = jCastString(hashMap.get(DownloadItemData.FILE))
+        var value: string = jCastString(hashMap.get(DownloadItemData.SIZE))
         if (not StringValidationUtil.getInstance().isEmpty(value)):
             this.size = jValueOfLong(value)
             discard
         else:
             this.size = 0
-        var validTime: string = jstr(hashMap.get(DownloadItemData.VALID_TIME))
+        var validTime: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME))
         if (not StringValidationUtil.getInstance().isEmpty(validTime)):
             this.validTime = jValueOfLong(validTime)
             discard
         else:
-            var totalYears: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_YEARS))
-            var totalMonths: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_MONTHS))
-            var totalDays: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_DAYS))
-            var totalHours: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_HOURS))
-            var totalMinutes: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_MINUTES))
-            var totalSeconds: string = jstr(hashMap.get(DownloadItemData.VALID_TIME_SECONDS))
+            var totalYears: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME_YEARS))
+            var totalMonths: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME_MONTHS))
+            var totalDays: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME_DAYS))
+            var totalHours: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME_HOURS))
+            var totalMinutes: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME_MINUTES))
+            var totalSeconds: string = jCastString(hashMap.get(DownloadItemData.VALID_TIME_SECONDS))
             var totalTime: int64 = TimeUtil.getInstance().getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)
             this.validTime = totalTime
-        this.retries = jstr(hashMap.get(DownloadItemData.RETRIES))
+        this.retries = jCastString(hashMap.get(DownloadItemData.RETRIES))
 
 proc newDownloadableItem*(hashMap: HashMap): DownloadableItem =
-    result = DownloadableItem()
+    result = jnewNamed(DownloadableItem(), "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem")
     initDownloadableItem(result, hashMap)
 
 method toVector*(this: DownloadableItem): BasicArrayList {.base, discardable.} =

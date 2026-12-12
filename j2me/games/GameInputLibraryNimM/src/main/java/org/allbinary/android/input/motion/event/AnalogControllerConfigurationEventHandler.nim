@@ -78,7 +78,7 @@ proc initAnalogControllerConfigurationEventHandler*(this: AnalogControllerConfig
         discard
 
 proc newAnalogControllerConfigurationEventHandler*(): AnalogControllerConfigurationEventHandler =
-    result = AnalogControllerConfigurationEventHandler()
+    result = jnewNamed(AnalogControllerConfigurationEventHandler(), "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler")
     initAnalogControllerConfigurationEventHandler(result)
 
 method addListener*(this: AnalogControllerConfigurationEventHandler, analogControllerConfigurationEventListenerInterface: AnalogControllerConfigurationEventListenerInterface) {.base.} =
@@ -87,11 +87,11 @@ method addListener*(this: AnalogControllerConfigurationEventHandler, analogContr
 
 method removeAllListeners*(this: AnalogControllerConfigurationEventHandler) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListener*(this: AnalogControllerConfigurationEventHandler, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEvent*(this: AnalogControllerConfigurationEventHandler, eventObject: AllBinaryEventObject) =
         block:
@@ -103,7 +103,7 @@ method fireEvent*(this: AnalogControllerConfigurationEventHandler, eventObject: 
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
-        jSuperStatement(procCall BasicEventHandler(this).fireEvent(eventObject))
+        jSuperStatement(procCall(BasicEventHandler(this).fireEvent(eventObject)))
 
 method process*(this: AnalogControllerConfigurationEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let analogControllerConfigurationEventListenerInterface: AnalogControllerConfigurationEventListenerInterface = (AnalogControllerConfigurationEventListenerInterface(JObject(eventListenerInterface)))

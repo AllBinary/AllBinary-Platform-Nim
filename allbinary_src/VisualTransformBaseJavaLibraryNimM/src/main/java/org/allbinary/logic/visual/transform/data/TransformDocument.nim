@@ -77,7 +77,7 @@ proc initTransformDocument*(this: TransformDocument) =
             raise e
 
 proc newTransformDocument*(): TransformDocument =
-    result = TransformDocument()
+    result = jnewNamed(TransformDocument(), "org.allbinary.logic.visual.transform.data.TransformDocument")
     initTransformDocument(result)
 
 method getBaseNode*(this: TransformDocument): Node {.discardable.} =

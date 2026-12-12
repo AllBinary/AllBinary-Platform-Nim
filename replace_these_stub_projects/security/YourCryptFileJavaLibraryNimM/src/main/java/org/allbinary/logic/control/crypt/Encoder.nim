@@ -19,7 +19,7 @@ proc initEncoder*(this: Encoder) =
         discard
 
 proc newEncoder*(): Encoder =
-    result = Encoder()
+    result = jnewNamed(Encoder(), "org.allbinary.logic.control.crypt.Encoder")
     initEncoder(result)
 
 proc encode*(t: typedesc[Encoder], value: JArray[int8]): string {.discardable.} =

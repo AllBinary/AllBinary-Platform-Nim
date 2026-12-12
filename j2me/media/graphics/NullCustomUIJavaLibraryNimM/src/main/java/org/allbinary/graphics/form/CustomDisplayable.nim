@@ -16,7 +16,7 @@ proc initCustomDisplayable*(this: CustomDisplayable) =
     discard
 
 proc newCustomDisplayable*(): CustomDisplayable =
-    result = CustomDisplayable()
+    result = jnewNamed(CustomDisplayable(), "org.allbinary.graphics.form.CustomDisplayable")
     initCustomDisplayable(result)
 
 method setTitle*(this: CustomDisplayable, title: string) {.base.} =

@@ -50,7 +50,7 @@ proc initWaypointEventHandlerFactory*(this: WaypointEventHandlerFactory) =
     discard
 
 proc newWaypointEventHandlerFactory*(): WaypointEventHandlerFactory =
-    result = WaypointEventHandlerFactory()
+    result = jnewNamed(WaypointEventHandlerFactory(), "org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory")
     initWaypointEventHandlerFactory(result)
 
 proc getInstance*(t: typedesc[WaypointEventHandlerFactory], groupInterface: Group): WaypointEventHandler {.discardable.} =

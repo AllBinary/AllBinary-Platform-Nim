@@ -90,7 +90,7 @@ proc initBasketRequestHelper*(this: BasketRequestHelper, propertiesHashMap: Hash
         this.propertiesHashMap = propertiesHashMap
         this.pageContext = pageContext
         this.request = HttpServletRequest(JObject(pageContext.getRequest()))
-        var storeName: string = jstr(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(propertiesHashMap.get(StoreFrontData.getInstance().NAME))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
             discard
@@ -100,7 +100,7 @@ proc initBasketRequestHelper*(this: BasketRequestHelper, propertiesHashMap: Hash
         this.getFormData()
 
 proc newBasketRequestHelper*(propertiesHashMap: HashMap, pageContext: PageContext): BasketRequestHelper =
-    result = BasketRequestHelper()
+    result = jnewNamed(BasketRequestHelper(), "admin.taghelpers.BasketRequestHelper")
     initBasketRequestHelper(result, propertiesHashMap, pageContext)
 
 method getFormData*(this: BasketRequestHelper) {.base.} =

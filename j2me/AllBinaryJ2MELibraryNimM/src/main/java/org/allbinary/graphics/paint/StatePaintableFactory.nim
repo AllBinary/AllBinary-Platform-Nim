@@ -47,7 +47,7 @@ proc initStatePaintableFactory*(this: StatePaintableFactory) =
     discard
 
 proc newStatePaintableFactory*(): StatePaintableFactory =
-    result = StatePaintableFactory()
+    result = jnewNamed(StatePaintableFactory(), "org.allbinary.graphics.paint.StatePaintableFactory")
     initStatePaintableFactory(result)
 
 proc getInstance*(t: typedesc[StatePaintableFactory]): StatePaintable {.discardable.} =

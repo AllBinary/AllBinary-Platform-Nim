@@ -121,14 +121,14 @@ proc initAllBinaryJ2SEImageRotationAnimation*(this: AllBinaryJ2SEImageRotationAn
         this.twoImages[1] = ImageCopyUtil.getInstance().createImageForRotation(image)
 
 proc newAllBinaryJ2SEImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, animationBehavior: AnimationBehavior): AllBinaryJ2SEImageRotationAnimation =
-    result = AllBinaryJ2SEImageRotationAnimation()
+    result = jnewNamed(AllBinaryJ2SEImageRotationAnimation(), "org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimation")
     initAllBinaryJ2SEImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, animationBehavior)
 
 method setBasicColorP*(this: AllBinaryJ2SEImageRotationAnimation, basicColor: BasicColor) =
         var changed: bool = false
         if (jIsNil(this.getBasicColorP())) or this.getBasicColorP().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setBasicColorP(basicColor)))
         if changed:
             this.setColorProcessor = SetColorProcessor.getInstance()
             this.updateImage()
@@ -137,7 +137,7 @@ method changeBasicColor*(this: AllBinaryJ2SEImageRotationAnimation, basicColor: 
         var changed: bool = false
         if (jIsNil(this.getChangeBasicColor())) or this.getChangeBasicColor().intValue() != basicColor.intValue():
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).changeBasicColor(basicColor))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).changeBasicColor(basicColor)))
         if changed:
             this.changeColorProcessor = ChangeColorProcessor.getInstance()
             this.updateImage()
@@ -146,7 +146,7 @@ method setAlpha*(this: AllBinaryJ2SEImageRotationAnimation, alpha: int32) =
         var changed: bool = false
         if this.alphaP != alpha:
             changed = true
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setAlpha(alpha))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setAlpha(alpha)))
         if changed:
             this.alphaProcessor = AlphaProcessor.getInstance()
             this.updateImage()
@@ -167,11 +167,11 @@ method setMaxScale*(this: AllBinaryJ2SEImageRotationAnimation, maxScaleX: float3
         this.updateImage()
 
 method nextRotation*(this: AllBinaryJ2SEImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).nextRotation())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).nextRotation()))
         this.updateImage()
 
 method previousRotation*(this: AllBinaryJ2SEImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).previousRotation())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).previousRotation()))
         this.updateImage()
 
 method updateImage*(this: AllBinaryJ2SEImageRotationAnimation) {.base.} =
@@ -182,7 +182,7 @@ method updateImage*(this: AllBinaryJ2SEImageRotationAnimation) {.base.} =
         this.swap()
 
 method setFrame*(this: AllBinaryJ2SEImageRotationAnimation, index: int32) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).setFrame(index))
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).setFrame(index)))
         this.updateImage()
 
 method swap*(this: AllBinaryJ2SEImageRotationAnimation) {.base.} =
@@ -197,7 +197,7 @@ method paintXY*(this: AllBinaryJ2SEImageRotationAnimation, graphics: Graphics, x
         graphics.drawImage(this.imageToShow, x, y, this.anchor)
 
 method close*(this: AllBinaryJ2SEImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).close())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).close()))
         let disposalUtil: DisposalUtil = DisposalUtil.getInstance()
         let size2: int32 = this.twoImages.length
         block:
@@ -215,7 +215,7 @@ method close*(this: AllBinaryJ2SEImageRotationAnimation) =
         disposalUtil.disposeImage(this.imageToShow)
 
 method finalize*(this: AllBinaryJ2SEImageRotationAnimation) =
-        jSuperStatement(procCall ImageBaseRotationAnimation(this).finalize())
+        jSuperStatement(procCall(ImageBaseRotationAnimation(this).finalize()))
         let disposalUtil: DisposalUtil = DisposalUtil.getInstance()
         let size2: int32 = this.twoImages.length
         block:

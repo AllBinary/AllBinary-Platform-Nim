@@ -40,7 +40,7 @@ proc initBillingAddressesEntity*(this: BillingAddressesEntity, userName: string)
         this.setTableName(this.TABLENAME)
 
 proc newBillingAddressesEntity*(userName: string): BillingAddressesEntity =
-    result = BillingAddressesEntity()
+    result = jnewNamed(BillingAddressesEntity(), "org.allbinary.data.tables.user.address.billing.BillingAddressesEntity")
     initBillingAddressesEntity(result, userName)
 
 when declared(newBillingAddressesEntityHook1):

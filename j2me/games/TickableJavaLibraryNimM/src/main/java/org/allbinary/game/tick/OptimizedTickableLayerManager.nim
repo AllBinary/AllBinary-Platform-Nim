@@ -34,7 +34,7 @@ proc initOptimizedTickableLayerManager*(this: OptimizedTickableLayerManager) =
         initLayerManager(this, LayerManagerNoDebug.getInstance())
 
 proc newOptimizedTickableLayerManager*(): OptimizedTickableLayerManager =
-    result = OptimizedTickableLayerManager()
+    result = jnewNamed(OptimizedTickableLayerManager(), "org.allbinary.game.tick.OptimizedTickableLayerManager")
     initOptimizedTickableLayerManager(result)
 
 when declared(newOptimizedTickableLayerManagerHook0):

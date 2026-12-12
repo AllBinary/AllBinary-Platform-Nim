@@ -57,7 +57,7 @@ proc initGeographicMapCellPathHistoryInfo*(this: GeographicMapCellPathHistoryInf
     this.initFieldsGeographicMapCellPathHistoryInfo()
 
 proc newGeographicMapCellPathHistoryInfo*(): GeographicMapCellPathHistoryInfo =
-    result = GeographicMapCellPathHistoryInfo()
+    result = jnewNamed(GeographicMapCellPathHistoryInfo(), "org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo")
     initGeographicMapCellPathHistoryInfo(result)
 
 method getPreviousGeographicMapCellPosition*(this: GeographicMapCellPathHistoryInfo): GeographicMapCellPosition {.base, discardable.} =

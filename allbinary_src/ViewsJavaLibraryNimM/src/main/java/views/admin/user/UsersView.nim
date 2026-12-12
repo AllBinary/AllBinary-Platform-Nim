@@ -67,7 +67,7 @@ proc initUsersView*(this: UsersView, transformInfoInterface: TransformInfoInterf
         this.initFieldsUsersView()
 
 proc newUsersView*(transformInfoInterface: TransformInfoInterface): UsersView =
-    result = UsersView()
+    result = jnewNamed(UsersView(), "views.admin.user.UsersView")
     initUsersView(result, transformInfoInterface)
 
 method toXmlNode*(this: UsersView, document: Document): Node {.base, discardable.} =
@@ -98,7 +98,7 @@ method addDomNodeInterfaces*(this: UsersView) {.base.} =
 method view*(this: UsersView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpContextView(this).view()
+            return procCall(HttpContextView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

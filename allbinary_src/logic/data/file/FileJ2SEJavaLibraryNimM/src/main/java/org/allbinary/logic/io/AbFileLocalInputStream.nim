@@ -38,7 +38,7 @@ proc initAbFileLocalInputStream*(this: AbFileLocalInputStream, file: AbFile) =
         initAbFileInputStream(this, AbFileNativeUtil.get(file).getPath())
 
 proc newAbFileLocalInputStream*(file: AbFile): AbFileLocalInputStream =
-    result = AbFileLocalInputStream()
+    result = jnewNamed(AbFileLocalInputStream(), "org.allbinary.logic.io.AbFileLocalInputStream")
     initAbFileLocalInputStream(result, file)
 
 when declared(newAbFileLocalInputStreamHook1):

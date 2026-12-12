@@ -44,7 +44,7 @@ proc initBufferedImageUtil2*(this: BufferedImageUtil2) =
     this.initFieldsBufferedImageUtil2()
 
 proc newBufferedImageUtil2*(): BufferedImageUtil2 =
-    result = BufferedImageUtil2()
+    result = jnewNamed(BufferedImageUtil2(), "org.allbinary.media.image.BufferedImageUtil2")
     initBufferedImageUtil2(result)
 
 proc getInstance*(t: typedesc[BufferedImageUtil2]): BufferedImageUtil2 {.discardable.} =

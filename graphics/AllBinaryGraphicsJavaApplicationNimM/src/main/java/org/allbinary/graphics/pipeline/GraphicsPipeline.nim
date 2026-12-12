@@ -41,7 +41,7 @@ proc initGraphicsPipeline*(this: GraphicsPipeline, points: BasicArrayList) =
         initBasicGraphicsPipeline(this, points)
 
 proc newGraphicsPipeline*(points: BasicArrayList): GraphicsPipeline =
-    result = GraphicsPipeline()
+    result = jnewNamed(GraphicsPipeline(), "org.allbinary.graphics.pipeline.GraphicsPipeline")
     initGraphicsPipeline(result, points)
 
 method rotateTheta*(this: GraphicsPipeline, aTheta: float64) {.base.} =

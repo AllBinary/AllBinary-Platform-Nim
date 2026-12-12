@@ -89,7 +89,7 @@ proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: T
         this.themeVector = newBasicArrayListD()
 
 proc newStoreThemeCategory*(transformInfoInterface: TransformInfoInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32): StoreThemeCategory =
-    result = StoreThemeCategory()
+    result = jnewNamed(StoreThemeCategory(), "org.allbinary.business.category.store.theme.StoreThemeCategory")
     initStoreThemeCategory(result, transformInfoInterface, categoryPropertiesFactoryInterface, level)
 
 proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: TransformInfoInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) =
@@ -99,7 +99,7 @@ proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: T
         this.themeVector = newBasicArrayListD()
 
 proc newStoreThemeCategory*(transformInfoInterface: TransformInfoInterface, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): StoreThemeCategory =
-    result = StoreThemeCategory()
+    result = jnewNamed(StoreThemeCategory(), "org.allbinary.business.category.store.theme.StoreThemeCategory")
     initStoreThemeCategory(result, transformInfoInterface, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
 
 proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: TransformInfoInterface, node: Node, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32) =
@@ -110,7 +110,7 @@ proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: T
         this.addThemes(node)
 
 proc newStoreThemeCategory*(transformInfoInterface: TransformInfoInterface, node: Node, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface, level: int32): StoreThemeCategory =
-    result = StoreThemeCategory()
+    result = jnewNamed(StoreThemeCategory(), "org.allbinary.business.category.store.theme.StoreThemeCategory")
     initStoreThemeCategory(result, transformInfoInterface, node, categoryPropertiesFactoryInterface, level)
 
 proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: TransformInfoInterface, node: Node, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface) =
@@ -121,7 +121,7 @@ proc initStoreThemeCategory*(this: StoreThemeCategory, transformInfoInterface: T
         this.addThemes(node)
 
 proc newStoreThemeCategory*(transformInfoInterface: TransformInfoInterface, node: Node, rootCategoryInterface: CategoryInterface, parentCategoryInterface: CategoryInterface, categoryPropertiesFactoryInterface: CategoryPropertiesFactoryInterface): StoreThemeCategory =
-    result = StoreThemeCategory()
+    result = jnewNamed(StoreThemeCategory(), "org.allbinary.business.category.store.theme.StoreThemeCategory")
     initStoreThemeCategory(result, transformInfoInterface, node, rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
 
 method getTransformInfoInterface*(this: StoreThemeCategory): TransformInfoInterface {.base, discardable.} =
@@ -145,17 +145,17 @@ method getThemes*(this: StoreThemeCategory): BasicArrayList {.base, discardable.
         return this.themeVector
 
 method isValid*(this: StoreThemeCategory): bool {.discardable.} =
-        if (not procCall Category(this).isValid().booleanValue()):
+        if (not procCall(Category(this).isValid()).booleanValue()):
             return false
         return true
 
 method toHashMap*(this: StoreThemeCategory): HashMap {.discardable.} =
-        var categoryHashMap: HashMap = procCall Category(this).toHashMap()
+        var categoryHashMap: HashMap = procCall(Category(this).toHashMap())
         categoryHashMap.put(ThemesData.getInstance().NAME, this.themeVector)
         return categoryHashMap
 
 method toVector*(this: StoreThemeCategory): BasicArrayList {.discardable.} =
-        var categoryVector: BasicArrayList = procCall Category(this).toVector()
+        var categoryVector: BasicArrayList = procCall(Category(this).toVector())
         return categoryVector
 
 when declared(newStoreThemeCategoryHook3):

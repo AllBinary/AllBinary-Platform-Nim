@@ -96,7 +96,7 @@ proc initHttpComponentView*(this: HttpComponentView, transformInfoInterface: Tra
         this.setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(this.getPageContext(), this.getWeblisketSession()))
 
 proc newHttpComponentView*(transformInfoInterface: TransformInfoInterface): HttpComponentView =
-    result = HttpComponentView()
+    result = jnewNamed(HttpComponentView(), "views.HttpComponentView")
     initHttpComponentView(result, transformInfoInterface)
 
 method getTypeId*(this: HttpComponentView): int32 {.base, discardable.} =
@@ -149,7 +149,7 @@ method view*(this: HttpComponentView): string {.base, discardable.} =
             raise e
 
 method getTransformInfoInterface*(this: HttpComponentView): TransformInfoInterface {.discardable.} =
-        return procCall TransformInfoHttpComposite(this).getTransformInfoInterface()
+        return procCall(TransformInfoHttpComposite(this).getTransformInfoInterface())
 
 when declared(newHttpComponentViewHook1):
     newHttpComponentViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TransformInfoHttpComposite = newHttpComponentView(transformInfoInterface)

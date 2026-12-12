@@ -57,7 +57,7 @@ proc initImageMiniMapLayer*(this: ImageMiniMapLayer, geographicMapInterface: Bas
         this.initFieldsImageMiniMapLayer()
 
 proc newImageMiniMapLayer*(geographicMapInterface: BasicGeographicMap, viewPosition: ViewPositionBase): ImageMiniMapLayer =
-    result = ImageMiniMapLayer()
+    result = jnewNamed(ImageMiniMapLayer(), "org.allbinary.game.layer.geographic.map.ImageMiniMapLayer")
     initImageMiniMapLayer(result, geographicMapInterface, viewPosition)
 
 method init*(this: ImageMiniMapLayer) =

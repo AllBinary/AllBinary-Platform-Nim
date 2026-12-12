@@ -78,7 +78,7 @@ proc initBasicGeographicMapCellPositionFactory*(this: BasicGeographicMapCellPosi
         this.init()
 
 proc newBasicGeographicMapCellPositionFactory*(geographicMapInterface: BasicGeographicMap): BasicGeographicMapCellPositionFactory =
-    result = BasicGeographicMapCellPositionFactory()
+    result = jnewNamed(BasicGeographicMapCellPositionFactory(), "org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
     initBasicGeographicMapCellPositionFactory(result, geographicMapInterface)
 
 method init*(this: BasicGeographicMapCellPositionFactory) {.base.} =

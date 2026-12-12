@@ -75,7 +75,7 @@ proc initHtmlTableData*(this: HtmlTableData) =
     this.initFieldsHtmlTableData()
 
 proc newHtmlTableData*(): HtmlTableData =
-    result = HtmlTableData()
+    result = jnewNamed(HtmlTableData(), "org.allbinary.logic.visual.dhtml.html.table.HtmlTableData")
     initHtmlTableData(result)
 
 proc getInstance*(t: typedesc[HtmlTableData]): HtmlTableData {.discardable.} =

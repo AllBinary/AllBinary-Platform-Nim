@@ -75,7 +75,7 @@ proc initInsertCssValidationView*(this: InsertCssValidationView, transformInfoIn
         this.initFieldsInsertCssValidationView()
 
 proc newInsertCssValidationView*(transformInfoInterface: TransformInfoInterface): InsertCssValidationView =
-    result = InsertCssValidationView()
+    result = jnewNamed(InsertCssValidationView(), "views.business.context.modules.storefront.customizer.includes.style.css.InsertCssValidationView")
     initInsertCssValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: InsertCssValidationView): Document {.discardable.} =
@@ -121,7 +121,7 @@ method view*(this: InsertCssValidationView): string {.discardable.} =
             raise e
 
 method getTransformInfoInterface*(this: InsertCssValidationView): TransformInfoInterface {.discardable.} =
-        return procCall CssCustomizerView(this).getTransformInfoInterface()
+        return procCall(CssCustomizerView(this).getTransformInfoInterface())
 
 when declared(newInsertCssValidationViewHook1):
     newInsertCssValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): CssCustomizerView = newInsertCssValidationView(transformInfoInterface)

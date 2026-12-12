@@ -42,7 +42,7 @@ proc initPlayerOwnedRTSLayers*(this: PlayerOwnedRTSLayers) =
     this.initFieldsPlayerOwnedRTSLayers()
 
 proc newPlayerOwnedRTSLayers*(): PlayerOwnedRTSLayers =
-    result = PlayerOwnedRTSLayers()
+    result = jnewNamed(PlayerOwnedRTSLayers(), "org.allbinary.game.layer.PlayerOwnedRTSLayers")
     initPlayerOwnedRTSLayers(result)
 
 method toString*(this: PlayerOwnedRTSLayers): string {.discardable.} =

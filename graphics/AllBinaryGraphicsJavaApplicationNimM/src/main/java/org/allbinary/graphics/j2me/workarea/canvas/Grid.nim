@@ -55,7 +55,7 @@ proc initGrid*(this: Grid) =
         discard
 
 proc newGrid*(): Grid =
-    result = Grid()
+    result = jnewNamed(Grid(), "org.allbinary.graphics.j2me.workarea.canvas.Grid")
     initGrid(result)
 
 proc initGrid*(this: Grid, grid: Grid) =
@@ -66,7 +66,7 @@ proc initGrid*(this: Grid, grid: Grid) =
         this.setZoom(grid.getZoom())
 
 proc newGrid*(grid: Grid): Grid =
-    result = Grid()
+    result = jnewNamed(Grid(), "org.allbinary.graphics.j2me.workarea.canvas.Grid")
     initGrid(result, grid)
 
 method isGridOn*(this: Grid): bool {.base, discardable.} =

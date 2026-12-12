@@ -68,7 +68,7 @@ proc initImagePersistanceUtil*(this: ImagePersistanceUtil) =
     this.initFieldsImagePersistanceUtil()
 
 proc newImagePersistanceUtil*(): ImagePersistanceUtil =
-    result = ImagePersistanceUtil()
+    result = jnewNamed(ImagePersistanceUtil(), "org.allbinary.media.image.ImagePersistanceUtil")
     initImagePersistanceUtil(result)
 
 proc getInstance*(t: typedesc[ImagePersistanceUtil]): ImagePersistanceUtil {.discardable.} =

@@ -64,7 +64,7 @@ proc initRaceTrackGeographicMap*(this: RaceTrackGeographicMap, raceTrackInfo: Ra
         this.customMapGenerator = customMapGeneratorBaseFactory.create(this)
 
 proc newRaceTrackGeographicMap*(raceTrackInfo: RaceTrackInfo, raceTrackData: RaceTrackData, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory: GeographicMapCellPositionBaseFactory, geographicMapCellTypeFactory: GeographicMapCellTypeFactory, customMapGeneratorBaseFactory: CustomMapGeneratorBaseFactory): RaceTrackGeographicMap =
-    result = RaceTrackGeographicMap()
+    result = jnewNamed(RaceTrackGeographicMap(), "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap")
     initRaceTrackGeographicMap(result, raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
 
 method getCustomMapGenerator*(this: RaceTrackGeographicMap): CustomMapGeneratorBase {.base, discardable.} =

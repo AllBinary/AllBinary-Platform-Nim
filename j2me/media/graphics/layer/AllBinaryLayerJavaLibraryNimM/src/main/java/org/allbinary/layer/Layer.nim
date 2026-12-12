@@ -94,7 +94,7 @@ proc initLayer*(this: Layer, width: int32, height: int32) =
         this.setLayerHeight(height)
 
 proc newLayer*(width: int32, height: int32): Layer =
-    result = Layer()
+    result = jnewNamed(Layer(), "org.allbinary.layer.Layer")
     initLayer(result, width, height)
 
 method setPosition*(this: Layer, x: int32, y: int32, z: int32) {.base.} =

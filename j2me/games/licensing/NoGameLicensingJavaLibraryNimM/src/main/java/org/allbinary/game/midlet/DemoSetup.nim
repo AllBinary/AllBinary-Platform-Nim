@@ -32,7 +32,7 @@ proc initDemoSetup*(this: DemoSetup) =
     discard
 
 proc newDemoSetup*(): DemoSetup =
-    result = DemoSetup()
+    result = jnewNamed(DemoSetup(), "org.allbinary.game.midlet.DemoSetup")
     initDemoSetup(result)
 
 method init*(this: DemoSetup, gameMidlet: GameMidlet) {.base.} =

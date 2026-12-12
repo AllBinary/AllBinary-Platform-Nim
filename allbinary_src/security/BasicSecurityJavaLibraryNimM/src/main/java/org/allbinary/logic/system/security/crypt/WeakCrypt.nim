@@ -96,7 +96,7 @@ proc initWeakCrypt*(this: WeakCrypt, key: int32) =
             PreLogUtil.putOE(commonStrings.EXCEPTION, this, "SuperCrypt(key)", e)
 
 proc newWeakCrypt*(key: int32): WeakCrypt =
-    result = WeakCrypt()
+    result = jnewNamed(WeakCrypt(), "org.allbinary.logic.system.security.crypt.WeakCrypt")
     initWeakCrypt(result, key)
 
 method encrypt*(this: WeakCrypt, value: string): string {.base, discardable.} =

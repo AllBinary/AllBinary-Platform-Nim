@@ -64,7 +64,7 @@ proc initAllBinaryLayerManager*(this: AllBinaryLayerManager) =
         this.initFieldsAllBinaryLayerManager()
 
 proc newAllBinaryLayerManager*(): AllBinaryLayerManager =
-    result = AllBinaryLayerManager()
+    result = jnewNamed(AllBinaryLayerManager(), "org.allbinary.layer.AllBinaryLayerManager")
     initAllBinaryLayerManager(result)
 
 method getLayerProcessorArray*(this: AllBinaryLayerManager): JArray[LayerProcessor] {.base, discardable.} =
@@ -84,12 +84,12 @@ method log*(this: AllBinaryLayerManager) {.base.} =
 method append*(this: AllBinaryLayerManager, layerInterface: AllBinaryLayer) =
         if (not this.contains(layerInterface)):
             this.appendProcessors(layerInterface)
-            jSuperStatement(procCall LayerManager(this).append(layerInterface))
+            jSuperStatement(procCall(LayerManager(this).append(layerInterface)))
 
 method appendAt*(this: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =
         if (not this.contains(layerInterface)):
             this.appendProcessors(layerInterface)
-            jSuperStatement(procCall LayerManager(this).appendAt(layerInterface, index))
+            jSuperStatement(procCall(LayerManager(this).appendAt(layerInterface, index)))
 
 method appendProcessors*(this: AllBinaryLayerManager, layerInterface: AllBinaryLayer) {.base.} =
         this.createLayerManagerEvent.setLayerInterface(layerInterface)
@@ -111,7 +111,7 @@ method remove*(this: AllBinaryLayerManager, layerInterface: AllBinaryLayer) =
             while jPreDecrement(index) >= 0:
                 layerProcessorInterface = this.basicLayerProcessorArray[index]
                 layerProcessorInterface.getLayerManager().remove(layerInterface)
-        jSuperStatement(procCall LayerManager(this).remove(layerInterface))
+        jSuperStatement(procCall(LayerManager(this).remove(layerInterface)))
 
 method process*(this: AllBinaryLayerManager) {.base.} =
         var layerProcessorInterface: LayerProcessor = nil
@@ -132,7 +132,7 @@ method cleanup*(this: AllBinaryLayerManager) =
                 defer: index = index +% 1
                 layerProcessorInterface = this.basicLayerProcessorArray[index]
                 layerProcessorInterface.getLayerManager().cleanup()
-        jSuperStatement(procCall LayerManager(this).cleanup())
+        jSuperStatement(procCall(LayerManager(this).cleanup()))
 
 when declared(newAllBinaryLayerManagerHook0):
     newAllBinaryLayerManagerHook0 = proc (): LayerManager = newAllBinaryLayerManager()

@@ -42,7 +42,7 @@ proc initInputImageIOInterfaceFactory*(this: InputImageIOInterfaceFactory) =
         discard
 
 proc newInputImageIOInterfaceFactory*(): InputImageIOInterfaceFactory =
-    result = InputImageIOInterfaceFactory()
+    result = jnewNamed(InputImageIOInterfaceFactory(), "org.allbinary.input.media.image.InputImageIOInterfaceFactory")
     initInputImageIOInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[InputImageIOInterfaceFactory], imageType: InputImageType): ImageIOInterface {.discardable.} =

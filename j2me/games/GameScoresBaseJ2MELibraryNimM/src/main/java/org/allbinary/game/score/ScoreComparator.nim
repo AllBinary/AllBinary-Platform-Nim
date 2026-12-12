@@ -59,7 +59,7 @@ proc initScoreComparator*(this: ScoreComparator, isHighestBest: bool) =
         this.isHighestBest = isHighestBest
 
 proc newScoreComparator*(isHighestBest: bool): ScoreComparator =
-    result = ScoreComparator()
+    result = jnewNamed(ScoreComparator(), "org.allbinary.game.score.ScoreComparator")
     initScoreComparator(result, isHighestBest)
 
 method getBestScore*(this: ScoreComparator): int64 {.base, discardable.} =

@@ -54,7 +54,7 @@ proc initDistanceUtil*(this: DistanceUtil) =
     this.initFieldsDistanceUtil()
 
 proc newDistanceUtil*(): DistanceUtil =
-    result = DistanceUtil()
+    result = jnewNamed(DistanceUtil(), "org.allbinary.math.DistanceUtil")
     initDistanceUtil(result)
 
 proc getInstance*(t: typedesc[DistanceUtil]): DistanceUtil {.discardable.} =

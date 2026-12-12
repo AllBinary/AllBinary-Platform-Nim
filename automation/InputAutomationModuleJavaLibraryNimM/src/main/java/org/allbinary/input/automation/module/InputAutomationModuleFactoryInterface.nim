@@ -37,7 +37,7 @@ proc initInputAutomationModuleFactoryInterface*(this: InputAutomationModuleFacto
     discard
 
 proc newInputAutomationModuleFactoryInterface*(): InputAutomationModuleFactoryInterface =
-    result = InputAutomationModuleFactoryInterface()
+    result = jnewNamed(InputAutomationModuleFactoryInterface(), "org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface")
     initInputAutomationModuleFactoryInterface(result)
 
 method getName*(this: InputAutomationModuleFactoryInterface): string {.base, discardable.} =

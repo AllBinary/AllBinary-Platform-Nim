@@ -55,7 +55,7 @@ proc initDataOutputStreamFactory*(this: DataOutputStreamFactory) =
     discard
 
 proc newDataOutputStreamFactory*(): DataOutputStreamFactory =
-    result = DataOutputStreamFactory()
+    result = jnewNamed(DataOutputStreamFactory(), "org.allbinary.logic.io.DataOutputStreamFactory")
     initDataOutputStreamFactory(result)
 
 proc getInstance*(t: typedesc[DataOutputStreamFactory]): DataOutputStreamFactory {.discardable.} =

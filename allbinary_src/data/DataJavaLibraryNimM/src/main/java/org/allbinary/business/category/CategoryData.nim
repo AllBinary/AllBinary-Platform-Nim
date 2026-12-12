@@ -76,7 +76,7 @@ proc initCategoryData*(this: CategoryData) =
         discard
 
 proc newCategoryData*(): CategoryData =
-    result = CategoryData()
+    result = jnewNamed(CategoryData(), "org.allbinary.business.category.CategoryData")
     initCategoryData(result)
 
 when defined(jStaticCheck):

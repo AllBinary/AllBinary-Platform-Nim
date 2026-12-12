@@ -167,7 +167,7 @@ proc initInputAutomationNewBundleRunnable*(this: InputAutomationNewBundleRunnabl
         this.fileBasicArrayList = newBasicArrayListD()
 
 proc newInputAutomationNewBundleRunnable*(inputAutomationBundleActivator: InputAutomationBundleActivator): InputAutomationNewBundleRunnable =
-    result = InputAutomationNewBundleRunnable()
+    result = jnewNamed(InputAutomationNewBundleRunnable(), "org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable")
     initInputAutomationNewBundleRunnable(result, inputAutomationBundleActivator)
 
 method setThread*(this: InputAutomationNewBundleRunnable, thread: JThread) =
@@ -252,7 +252,7 @@ method isInstalled*(this: InputAutomationNewBundleRunnable, symbolicName: string
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                nextSymbolicName = jstr(list.get(index))
+                nextSymbolicName = jCastString(list.get(index))
                 if jCompareTo(nextSymbolicName, symbolicName) == 0:
                     return true
         return false
@@ -269,7 +269,7 @@ method findNewModules*(this: InputAutomationNewBundleRunnable): BasicArrayList {
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var symbolicName: string = jstr(symbolicNameArray[index])
+                var symbolicName: string = jCastString(symbolicNameArray[index])
                 if (not this.isInstalled(symbolicName)):
                     vector.add(hashMap.get(symbolicName))
         return vector

@@ -86,7 +86,7 @@ proc initCustomUriTransformView*(this: CustomUriTransformView, transformInfoInte
         this.setTransformDocumentInterface(TransformDocumentFactory.getInstance())
 
 proc newCustomUriTransformView*(transformInfoInterface: TransformInfoInterface): CustomUriTransformView =
-    result = CustomUriTransformView()
+    result = jnewNamed(CustomUriTransformView(), "views.CustomUriTransformView")
     initCustomUriTransformView(result, transformInfoInterface)
 
 method getTypeId*(this: CustomUriTransformView): int32 {.discardable.} =

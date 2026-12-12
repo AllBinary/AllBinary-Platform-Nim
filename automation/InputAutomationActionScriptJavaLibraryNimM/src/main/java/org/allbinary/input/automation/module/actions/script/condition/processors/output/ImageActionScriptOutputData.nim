@@ -121,6 +121,6 @@ proc initImageActionScriptOutputData*(this: ImageActionScriptOutputData) =
         discard
 
 proc newImageActionScriptOutputData*(): ImageActionScriptOutputData =
-    result = ImageActionScriptOutputData()
+    result = jnewNamed(ImageActionScriptOutputData(), "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputData")
     initImageActionScriptOutputData(result)
 

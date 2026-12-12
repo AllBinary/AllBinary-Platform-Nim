@@ -95,7 +95,7 @@ proc initTransformInfoHttp*(this: TransformInfoHttp, propertiesHashMap: HashMap,
         this.override(propertiesHashMap)
 
 proc newTransformInfoHttp*(propertiesHashMap: HashMap, pageContext: PageContext, crud: bool): TransformInfoHttp =
-    result = TransformInfoHttp()
+    result = jnewNamed(TransformInfoHttp(), "org.allbinary.logic.visual.transform.info.TransformInfoHttp")
     initTransformInfoHttp(result, propertiesHashMap, pageContext, crud)
 
 proc initTransformInfoHttp*(this: TransformInfoHttp, request: HttpServletRequest, propertiesHashMap: HashMap, pageContext: PageContext) =
@@ -108,7 +108,7 @@ proc initTransformInfoHttp*(this: TransformInfoHttp, request: HttpServletRequest
         this.override(propertiesHashMap)
 
 proc newTransformInfoHttp*(request: HttpServletRequest, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp =
-    result = TransformInfoHttp()
+    result = jnewNamed(TransformInfoHttp(), "org.allbinary.logic.visual.transform.info.TransformInfoHttp")
     initTransformInfoHttp(result, request, propertiesHashMap, pageContext)
 
 proc initTransformInfoHttp*(this: TransformInfoHttp, databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext) =
@@ -120,7 +120,7 @@ proc initTransformInfoHttp*(this: TransformInfoHttp, databaseHashMap: HashMap, p
         this.set(databaseHashMap)
 
 proc newTransformInfoHttp*(databaseHashMap: HashMap, propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp =
-    result = TransformInfoHttp()
+    result = jnewNamed(TransformInfoHttp(), "org.allbinary.logic.visual.transform.info.TransformInfoHttp")
     initTransformInfoHttp(result, databaseHashMap, propertiesHashMap, pageContext)
 
 proc initTransformInfoHttp*(this: TransformInfoHttp, propertiesHashMap: HashMap, pageContext: PageContext) =
@@ -132,7 +132,7 @@ proc initTransformInfoHttp*(this: TransformInfoHttp, propertiesHashMap: HashMap,
         this.set(propertiesHashMap)
 
 proc newTransformInfoHttp*(propertiesHashMap: HashMap, pageContext: PageContext): TransformInfoHttp =
-    result = TransformInfoHttp()
+    result = jnewNamed(TransformInfoHttp(), "org.allbinary.logic.visual.transform.info.TransformInfoHttp")
     initTransformInfoHttp(result, propertiesHashMap, pageContext)
 
 proc initTransformInfoHttp*(this: TransformInfoHttp, parentViewOfThisTransformInfoInterface: TransformInfoHttp) =
@@ -141,30 +141,30 @@ proc initTransformInfoHttp*(this: TransformInfoHttp, parentViewOfThisTransformIn
         this.abContext = newAbContext(parentViewOfThisTransformInfoInterface.getPropertiesHashMap(), parentViewOfThisTransformInfoInterface.getPageContext())
 
 proc newTransformInfoHttp*(parentViewOfThisTransformInfoInterface: TransformInfoHttp): TransformInfoHttp =
-    result = TransformInfoHttp()
+    result = jnewNamed(TransformInfoHttp(), "org.allbinary.logic.visual.transform.info.TransformInfoHttp")
     initTransformInfoHttp(result, parentViewOfThisTransformInfoInterface)
 
 method set*(this: TransformInfoHttp, hashMap: HashMap) {.base.} =
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
             this.logUtilOfTransformInfoHttp.putF(jstr("Properties HashMap: ") & jstr(hashMap.toString()), this, "set()")
         var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
-        this.setName(jstr(hashMap.get(transformInfoData.NAME)))
-        this.setStoreName(jstr(hashMap.get(StoreFrontData.getInstance().NAME)))
-        this.setObjectFile(jstr(hashMap.get(transformInfoData.OBJECTFILENAME)))
-        this.setObject(jstr(hashMap.get(transformInfoData.OBJECT)))
+        this.setName(jCastString(hashMap.get(transformInfoData.NAME)))
+        this.setStoreName(jCastString(hashMap.get(StoreFrontData.getInstance().NAME)))
+        this.setObjectFile(jCastString(hashMap.get(transformInfoData.OBJECTFILENAME)))
+        this.setObject(jCastString(hashMap.get(transformInfoData.OBJECT)))
         var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        var objectConfigString: string = jstr(hashMap.get(transformInfoData.OBJECTCONFIG))
+        var objectConfigString: string = jCastString(hashMap.get(transformInfoData.OBJECTCONFIG))
         if stringValidationUtil.isValidRequired(objectConfigString, 10, AbSqlData.MAXBLOB):
             this.setObjectConfig(objectConfigString)
             discard
         else:
             this.setObjectConfig(newTransformInfoObjectConfig(this).toString())
-        if (not stringValidationUtil.isEmpty(jstr(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)))):
-            this.setObjectConfigFile(jstr(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)))
-        this.setTemplateFile(jstr(hashMap.get(transformInfoData.TEMPLATEFILENAME)))
-        this.setTemplate(jstr(hashMap.get(transformInfoData.TEMPLATE)))
-        this.setDataFile(jstr(hashMap.get(transformInfoData.DATAFILENAME)))
-        this.setData(jstr(hashMap.get(transformInfoData.DATA)))
+        if (not stringValidationUtil.isEmpty(jCastString(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)))):
+            this.setObjectConfigFile(jCastString(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME)))
+        this.setTemplateFile(jCastString(hashMap.get(transformInfoData.TEMPLATEFILENAME)))
+        this.setTemplate(jCastString(hashMap.get(transformInfoData.TEMPLATE)))
+        this.setDataFile(jCastString(hashMap.get(transformInfoData.DATAFILENAME)))
+        this.setData(jCastString(hashMap.get(transformInfoData.DATA)))
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERFACTORY):
             this.logUtilOfTransformInfoHttp.putF(this.log(), this, "set()")
 

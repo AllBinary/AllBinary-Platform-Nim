@@ -37,7 +37,7 @@ proc initNullAI*(this: NullAI) =
         discard
 
 proc newNullAI*(): NullAI =
-    result = NullAI()
+    result = jnewNamed(NullAI(), "org.allbinary.game.ag.ai.NullAI")
     initNullAI(result)
 
 method processAI*(this: NullAI, allBinaryLayerManager: AllBinaryLayerManager) =

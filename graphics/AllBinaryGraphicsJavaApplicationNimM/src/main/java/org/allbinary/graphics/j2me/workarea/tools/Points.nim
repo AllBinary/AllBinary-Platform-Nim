@@ -48,7 +48,7 @@ proc initPoints*(this: Points) =
         this.pointVector = newBasicArrayListD()
 
 proc newPoints*(): Points =
-    result = Points()
+    result = jnewNamed(Points(), "org.allbinary.graphics.j2me.workarea.tools.Points")
     initPoints(result)
 
 method init*(this: Points) {.base.} =

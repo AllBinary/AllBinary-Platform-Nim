@@ -46,7 +46,7 @@ proc initFormPaintable*(this: FormPaintable, form: PaintableForm) =
         this.form = form
 
 proc newFormPaintable*(form: PaintableForm): FormPaintable =
-    result = FormPaintable()
+    result = jnewNamed(FormPaintable(), "org.allbinary.graphics.form.FormPaintable")
     initFormPaintable(result, form)
 
 method paint*(this: FormPaintable, graphics: Graphics) =

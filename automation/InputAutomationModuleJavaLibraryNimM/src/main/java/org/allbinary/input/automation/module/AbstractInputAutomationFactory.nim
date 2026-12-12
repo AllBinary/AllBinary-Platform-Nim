@@ -57,7 +57,7 @@ proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, n
         this.helpSet = helpSet
 
 proc newAbstractInputAutomationFactory*(name: string, jPanel: JPanel, helpSet: HelpSet): AbstractInputAutomationFactory =
-    result = AbstractInputAutomationFactory()
+    result = jnewNamed(AbstractInputAutomationFactory(), "org.allbinary.input.automation.module.AbstractInputAutomationFactory")
     initAbstractInputAutomationFactory(result, name, jPanel, helpSet)
 
 proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, name: string, jPanel: JPanel) =
@@ -69,7 +69,7 @@ proc initAbstractInputAutomationFactory*(this: AbstractInputAutomationFactory, n
         this.helpSet = JavaHelpUtil.getInstance().getHelpSet(url)
 
 proc newAbstractInputAutomationFactory*(name: string, jPanel: JPanel): AbstractInputAutomationFactory =
-    result = AbstractInputAutomationFactory()
+    result = jnewNamed(AbstractInputAutomationFactory(), "org.allbinary.input.automation.module.AbstractInputAutomationFactory")
     initAbstractInputAutomationFactory(result, name, jPanel)
 
 method getName*(this: AbstractInputAutomationFactory): string {.discardable.} =

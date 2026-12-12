@@ -40,7 +40,7 @@ proc initNativeLibraryHelper*(this: NativeLibraryHelper, library: string) =
         this.library = library
 
 proc newNativeLibraryHelper*(library: string): NativeLibraryHelper =
-    result = NativeLibraryHelper()
+    result = jnewNamed(NativeLibraryHelper(), "dynamic.NativeLibraryHelper")
     initNativeLibraryHelper(result, library)
 
 method load*(this: NativeLibraryHelper) {.base.} =

@@ -53,7 +53,7 @@ proc initDropWeaponSound*(this: DropWeaponSound) =
         initCompositeSound(this, "resource:/wav/mine.wav")
 
 proc newDropWeaponSound*(): DropWeaponSound =
-    result = DropWeaponSound()
+    result = jnewNamed(DropWeaponSound(), "org.allbinary.ag.weapon.media.audio.DropWeaponSound")
     initDropWeaponSound(result)
 
 proc getInstance*(t: typedesc[DropWeaponSound]): Sound {.discardable.} =

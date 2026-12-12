@@ -94,7 +94,7 @@ proc initHorizontaRotationManeuverAI*(this: HorizontaRotationManeuverAI, ownerLa
         rotationAnimationInterfaceCompositeInterface.setFrame(angleIncrementInfo.RIGHT_FRAME.intValue())
 
 proc newHorizontaRotationManeuverAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): HorizontaRotationManeuverAI =
-    result = HorizontaRotationManeuverAI()
+    result = jnewNamed(HorizontaRotationManeuverAI(), "org.allbinary.game.ag.ai.HorizontaRotationManeuverAI")
     initHorizontaRotationManeuverAI(result, ownerLayerInterface, gameInput)
 
 method transition*(this: HorizontaRotationManeuverAI) =
@@ -120,14 +120,14 @@ method processAI*(this: HorizontaRotationManeuverAI, allBinaryLayerManager: AllB
             this.drop()
         let index: int32 = this.circularIndexUtil.getIndex()
         if index mod this.currentSpeedDivisor == 0 and index mod 2 == 0:
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.UP))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.UP)))
             this.velocityInterface.limitMaxXYVelocity(this.velocityInterface.getMaxForwardVelocity() div this.currentSpeedDivisor)
         this.circularIndexUtil.next()
         if frame == angleIncrementInfo.LEFT_FRAME.intValue():
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_NUM0))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_NUM0)))
             discard
         elif frame == angleIncrementInfo.RIGHT_FRAME.intValue():
-            jSuperStatement(procCall BasicAI(this).processKeyAI(Canvas.KEY_POUND))
+            jSuperStatement(procCall(BasicAI(this).processKeyAI(Canvas.KEY_POUND)))
 
 method reverse*(this: HorizontaRotationManeuverAI) {.base.} =
         let rotationAnimationInterface: RotationAnimationInterface = RotationAnimationInterface(JObject(this.rotationAnimationInterface))

@@ -76,7 +76,7 @@ proc initAssignWaypointsUtil*(this: AssignWaypointsUtil) =
     this.initFieldsAssignWaypointsUtil()
 
 proc newAssignWaypointsUtil*(): AssignWaypointsUtil =
-    result = AssignWaypointsUtil()
+    result = jnewNamed(AssignWaypointsUtil(), "org.allbinary.game.input.form.AssignWaypointsUtil")
     initAssignWaypointsUtil(result)
 
 proc getInstance*(t: typedesc[AssignWaypointsUtil]): AssignWaypointsUtil {.discardable.} =

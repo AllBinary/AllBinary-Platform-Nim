@@ -43,7 +43,7 @@ proc initFormPlayerGameInputProcessor*(this: FormPlayerGameInputProcessor, playe
         this.playerGameInputCompositeInterface = playerGameInputCompositeInterface
 
 proc newFormPlayerGameInputProcessor*(playerGameInputCompositeInterface: PlayerGameInputCompositeInterface): FormPlayerGameInputProcessor =
-    result = FormPlayerGameInputProcessor()
+    result = jnewNamed(FormPlayerGameInputProcessor(), "org.allbinary.graphics.form.FormPlayerGameInputProcessor")
     initFormPlayerGameInputProcessor(result, playerGameInputCompositeInterface)
 
 method process*(this: FormPlayerGameInputProcessor) =

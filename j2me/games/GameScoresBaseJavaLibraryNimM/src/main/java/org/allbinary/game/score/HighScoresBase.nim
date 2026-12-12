@@ -50,7 +50,7 @@ proc initHighScoresBase*(this: HighScoresBase) =
         discard
 
 proc newHighScoresBase*(): HighScoresBase =
-    result = HighScoresBase()
+    result = jnewNamed(HighScoresBase(), "org.allbinary.game.score.HighScoresBase")
     initHighScoresBase(result)
 
 method fetchHighScores*(this: HighScoresBase, gameInfo: GameInfo, highScoresResultsListener: HighScoresResultsListener) =

@@ -62,7 +62,7 @@ proc initBuildingEventHandler*(this: BuildingEventHandler) =
         discard
 
 proc newBuildingEventHandler*(): BuildingEventHandler =
-    result = BuildingEventHandler()
+    result = jnewNamed(BuildingEventHandler(), "org.allbinary.game.layer.building.event.BuildingEventHandler")
     initBuildingEventHandler(result)
 
 proc getInstance*(t: typedesc[BuildingEventHandler]): BuildingEventHandler {.discardable.} =

@@ -70,7 +70,7 @@ proc initBasketRequestHelperFactory*(this: BasketRequestHelperFactory) =
         discard
 
 proc newBasketRequestHelperFactory*(): BasketRequestHelperFactory =
-    result = BasketRequestHelperFactory()
+    result = jnewNamed(BasketRequestHelperFactory(), "admin.taghelpers.BasketRequestHelperFactory")
     initBasketRequestHelperFactory(result)
 
 method getInstance*(this: BasketRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

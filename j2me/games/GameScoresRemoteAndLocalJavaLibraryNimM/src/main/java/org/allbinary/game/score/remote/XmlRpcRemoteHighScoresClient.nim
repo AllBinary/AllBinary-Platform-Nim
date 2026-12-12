@@ -68,7 +68,7 @@ proc initXmlRpcRemoteHighScoresClient*(this: XmlRpcRemoteHighScoresClient, clien
         this.setServer(0)
 
 proc newXmlRpcRemoteHighScoresClient*(clientInfo: AbeClientInformationInterface, page: string, remoteMethod: string): XmlRpcRemoteHighScoresClient =
-    result = XmlRpcRemoteHighScoresClient()
+    result = jnewNamed(XmlRpcRemoteHighScoresClient(), "org.allbinary.game.score.remote.XmlRpcRemoteHighScoresClient")
     initXmlRpcRemoteHighScoresClient(result, clientInfo, page, remoteMethod)
 
 method get*(this: XmlRpcRemoteHighScoresClient, anyType: JObject, cryptInterface: CryptInterface): JObject {.base, discardable.} =

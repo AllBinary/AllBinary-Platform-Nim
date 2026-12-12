@@ -43,7 +43,7 @@ proc initXmlRpcClient*(this: XmlRpcClient, url: string) =
         this.url = newURL(url)
 
 proc newXmlRpcClient*(url: string): XmlRpcClient =
-    result = XmlRpcClient()
+    result = jnewNamed(XmlRpcClient(), "org.apache.xmlrpc.XmlRpcClient")
     initXmlRpcClient(result, url)
 
 method getURL*(this: XmlRpcClient): URL {.base, discardable.} =

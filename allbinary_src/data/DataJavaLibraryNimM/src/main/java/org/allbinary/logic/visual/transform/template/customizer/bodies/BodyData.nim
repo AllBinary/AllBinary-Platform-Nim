@@ -57,7 +57,7 @@ proc initBodyData*(this: BodyData) =
         discard
 
 proc newBodyData*(): BodyData =
-    result = BodyData()
+    result = jnewNamed(BodyData(), "org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData")
     initBodyData(result)
 
 proc getInstance*(t: typedesc[BodyData]): BodyData {.discardable.} =

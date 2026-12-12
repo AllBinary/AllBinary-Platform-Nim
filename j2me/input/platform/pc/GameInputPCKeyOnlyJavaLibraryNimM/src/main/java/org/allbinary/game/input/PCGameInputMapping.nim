@@ -43,13 +43,13 @@ proc initPCGameInputMapping*(this: PCGameInputMapping) =
         initPersistentInputMapping(this, GamePersistanceStrings.getInstance().SAVED_INPUT_CONFIGURATION_RECORD_ID)
 
 proc newPCGameInputMapping*(): PCGameInputMapping =
-    result = PCGameInputMapping()
+    result = jnewNamed(PCGameInputMapping(), "org.allbinary.game.input.PCGameInputMapping")
     initPCGameInputMapping(result)
 
 method init*(this: PCGameInputMapping, abeClientInformation: AbeClientInformationInterface) =
         this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT)
         PCKeyFactory.getInstance()
-        jSuperStatement(procCall PersistentInputMapping(this).init(abeClientInformation))
+        jSuperStatement(procCall(PersistentInputMapping(this).init(abeClientInformation)))
         if this.getTotalMapped() == 0 or this.isDefaultNew():
             this.getInputMapping().addMapping(this.getDefault())
             this.save(abeClientInformation)

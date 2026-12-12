@@ -45,7 +45,7 @@ proc initProgressCanvas_Anon_IN_GAME_PROCESSOR_1*(this: ProgressCanvas_Anon_IN_G
         this.pathFindingThreadPool = PathFindingThreadPool.getInstance()
 
 proc newProgressCanvas_Anon_IN_GAME_PROCESSOR_1*(): ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 =
-    result = ProgressCanvas_Anon_IN_GAME_PROCESSOR_1()
+    result = jnewNamed(ProgressCanvas_Anon_IN_GAME_PROCESSOR_1(), "org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Anon_IN_GAME_PROCESSOR_1")
     initProgressCanvas_Anon_IN_GAME_PROCESSOR_1(result)
 
 method process*(this: ProgressCanvas_Anon_IN_GAME_PROCESSOR_1) =

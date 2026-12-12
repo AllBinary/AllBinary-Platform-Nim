@@ -45,7 +45,7 @@ proc initRotateJDialog_Anon_initComponents_1*(this: RotateJDialog_Anon_initCompo
         this.jouter = jouter
 
 proc newRotateJDialog_Anon_initComponents_1*(jouter: RotateJDialog): RotateJDialog_Anon_initComponents_1 =
-    result = RotateJDialog_Anon_initComponents_1()
+    result = jnewNamed(RotateJDialog_Anon_initComponents_1(), "org.allbinary.graphics.j2me.dialog.RotateJDialog_Anon_initComponents_1")
     initRotateJDialog_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: RotateJDialog_Anon_initComponents_1, evt: ActionEvent) =

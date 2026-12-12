@@ -39,11 +39,11 @@ proc initDbInitInfo*(this: DbInitInfo, initFileName: string, read: bool) =
         initDbConnectionInfo(this)
 
 proc newDbInitInfo*(initFileName: string, read: bool): DbInitInfo =
-    result = DbInitInfo()
+    result = jnewNamed(DbInitInfo(), "org.allbinary.business.init.db.DbInitInfo")
     initDbInitInfo(result, initFileName, read)
 
 method getUrl*(this: DbInitInfo): string {.discardable.} =
-        var url: string = procCall DbConnectionInfo(this).getUrl()
+        var url: string = procCall(DbConnectionInfo(this).getUrl())
         PreLogUtil.put(jstr("Url: ") & jstr(url), this, "getUrl")
         return url
 

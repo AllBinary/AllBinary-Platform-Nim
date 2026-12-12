@@ -63,7 +63,7 @@ proc initTextFieldItemValidator*(this: TextFieldItemValidator, textFieldItem: AB
         this.allowOnEmpty = allowOnEmpty
 
 proc newTextFieldItemValidator*(textFieldItem: ABTextFieldItem, min: int32, max: int32, allowOnEmpty: bool): TextFieldItemValidator =
-    result = TextFieldItemValidator()
+    result = jnewNamed(TextFieldItemValidator(), "org.allbinary.graphics.form.item.validation.TextFieldItemValidator")
     initTextFieldItemValidator(result, textFieldItem, min, max, allowOnEmpty)
 
 method isValid*(this: TextFieldItemValidator): bool {.discardable.} =

@@ -39,7 +39,7 @@ proc initBasicArrayListS*(this: BasicArrayListS, size: int32) =
         this.objectArray = newJArray[JObject](size, default(JObject))
 
 proc newBasicArrayListS*(size: int32): BasicArrayListS =
-    result = BasicArrayListS()
+    result = jnewNamed(BasicArrayListS(), "org.allbinary.util.BasicArrayListS")
     initBasicArrayListS(result, size)
 
 when declared(newBasicArrayListSHook1):

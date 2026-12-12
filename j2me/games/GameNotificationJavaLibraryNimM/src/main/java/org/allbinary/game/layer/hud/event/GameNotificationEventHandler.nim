@@ -70,7 +70,7 @@ proc initGameNotificationEventHandler*(this: GameNotificationEventHandler) =
         discard
 
 proc newGameNotificationEventHandler*(): GameNotificationEventHandler =
-    result = GameNotificationEventHandler()
+    result = jnewNamed(GameNotificationEventHandler(), "org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
     initGameNotificationEventHandler(result)
 
 method removeAllListeners*(this: GameNotificationEventHandler) =
@@ -78,7 +78,7 @@ method removeAllListeners*(this: GameNotificationEventHandler) =
         var list: BasicArrayList = this.eventListenerInterfaceList
         if list.size() > 0:
             eventListenerInterface = EventListenerInterface(JObject(list.objectArray[0]))
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
         if (not jSame(eventListenerInterface, NullEventListener.NULL_EVENT_LISTENERStatic)):
             this.addListenerInterface(eventListenerInterface)
 

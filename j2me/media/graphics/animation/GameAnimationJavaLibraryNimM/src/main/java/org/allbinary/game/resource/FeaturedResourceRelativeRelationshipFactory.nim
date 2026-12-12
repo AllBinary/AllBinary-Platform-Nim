@@ -79,7 +79,7 @@ proc initFeaturedResourceRelativeRelationshipFactory*(this: FeaturedResourceRela
         discard
 
 proc newFeaturedResourceRelativeRelationshipFactory*(): FeaturedResourceRelativeRelationshipFactory =
-    result = FeaturedResourceRelativeRelationshipFactory()
+    result = jnewNamed(FeaturedResourceRelativeRelationshipFactory(), "org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory")
     initFeaturedResourceRelativeRelationshipFactory(result)
 
 proc getInstance*(t: typedesc[FeaturedResourceRelativeRelationshipFactory]): FeaturedResourceRelativeRelationshipFactory {.discardable.} =

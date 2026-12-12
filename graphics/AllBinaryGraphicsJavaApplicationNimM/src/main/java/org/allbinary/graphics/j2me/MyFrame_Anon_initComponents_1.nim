@@ -46,7 +46,7 @@ proc initMyFrame_Anon_initComponents_1*(this: MyFrame_Anon_initComponents_1, jou
         this.jouter = jouter
 
 proc newMyFrame_Anon_initComponents_1*(jouter: MyFrame): MyFrame_Anon_initComponents_1 =
-    result = MyFrame_Anon_initComponents_1()
+    result = jnewNamed(MyFrame_Anon_initComponents_1(), "org.allbinary.graphics.j2me.MyFrame_Anon_initComponents_1")
     initMyFrame_Anon_initComponents_1(result, jouter)
 
 method windowClosing*(this: MyFrame_Anon_initComponents_1, evt: WindowEvent) =

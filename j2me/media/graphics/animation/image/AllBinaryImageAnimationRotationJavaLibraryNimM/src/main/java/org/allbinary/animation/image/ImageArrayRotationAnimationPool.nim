@@ -64,14 +64,14 @@ proc initImageArrayRotationAnimationPool*(this: ImageArrayRotationAnimationPool,
         initBasicArrayListResetablePool(this, cacheableInterfaceFactoryInterface)
 
 proc newImageArrayRotationAnimationPool*(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface): ImageArrayRotationAnimationPool =
-    result = ImageArrayRotationAnimationPool()
+    result = jnewNamed(ImageArrayRotationAnimationPool(), "org.allbinary.animation.image.ImageArrayRotationAnimationPool")
     initImageArrayRotationAnimationPool(result, cacheableInterfaceFactoryInterface)
 
 proc getInstance*(t: typedesc[ImageArrayRotationAnimationPool]): PoolInterface {.discardable.} =
         return ImageArrayRotationAnimationPool.IMAGE_ROTATION_ANIMATION_POOL
 
 method remove*(this: ImageArrayRotationAnimationPool, key: JObject): CacheableInterface {.discardable.} =
-        let cacheableInterface: CacheableInterface = procCall BasicArrayListResetablePool(this).remove(key)
+        let cacheableInterface: CacheableInterface = procCall(BasicArrayListResetablePool(this).remove(key))
         let allBinaryImageRotationAnimationInfo: ImageArrayRotationAnimationInfo = ImageArrayRotationAnimationInfo(JObject(key))
         let imageArrayRotationAnimationCacheable: ImageArrayRotationAnimationCacheable = (ImageArrayRotationAnimationCacheable(JObject(cacheableInterface)))
         imageArrayRotationAnimationCacheable.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())

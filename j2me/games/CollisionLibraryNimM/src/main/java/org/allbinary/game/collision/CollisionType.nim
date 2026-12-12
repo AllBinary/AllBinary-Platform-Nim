@@ -38,7 +38,7 @@ proc initCollisionType*(this: CollisionType, name: string) =
         this.name = name
 
 proc newCollisionType*(name: string): CollisionType =
-    result = CollisionType()
+    result = jnewNamed(CollisionType(), "org.allbinary.game.collision.CollisionType")
     initCollisionType(result, name)
 
 method toString*(this: CollisionType): string {.discardable.} =

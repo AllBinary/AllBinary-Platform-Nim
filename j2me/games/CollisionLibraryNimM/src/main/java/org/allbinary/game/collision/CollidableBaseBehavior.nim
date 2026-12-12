@@ -77,7 +77,7 @@ proc initCollidableBaseBehavior*(this: CollidableBaseBehavior, collidable: bool)
         this.collidable = collidable
 
 proc newCollidableBaseBehavior*(collidable: bool): CollidableBaseBehavior =
-    result = CollidableBaseBehavior()
+    result = jnewNamed(CollidableBaseBehavior(), "org.allbinary.game.collision.CollidableBaseBehavior")
     initCollidableBaseBehavior(result, collidable)
 
 method update*(this: CollidableBaseBehavior) {.base.} =

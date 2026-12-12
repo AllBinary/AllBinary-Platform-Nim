@@ -64,7 +64,7 @@ proc initStatesView*(this: StatesView) =
         discard
 
 proc newStatesView*(): StatesView =
-    result = StatesView()
+    result = jnewNamed(StatesView(), "views.generic.address.StatesView")
     initStatesView(result)
 
 method toXmlNode*(this: StatesView, document: Document): Node {.discardable.} =

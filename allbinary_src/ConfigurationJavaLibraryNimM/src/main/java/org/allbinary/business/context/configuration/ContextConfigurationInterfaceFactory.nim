@@ -72,7 +72,7 @@ proc initContextConfigurationInterfaceFactory*(this: ContextConfigurationInterfa
         discard
 
 proc newContextConfigurationInterfaceFactory*(): ContextConfigurationInterfaceFactory =
-    result = ContextConfigurationInterfaceFactory()
+    result = jnewNamed(ContextConfigurationInterfaceFactory(), "org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory")
     initContextConfigurationInterfaceFactory(result)
 
 method getInstance*(this: ContextConfigurationInterfaceFactory, document: Document): ContextConfigurationInterface {.base, discardable.} =

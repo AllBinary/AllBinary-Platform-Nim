@@ -59,7 +59,7 @@ proc initSelectAdvancedRTSLayerVisitorFactory*(this: SelectAdvancedRTSLayerVisit
         discard
 
 proc newSelectAdvancedRTSLayerVisitorFactory*(): SelectAdvancedRTSLayerVisitorFactory =
-    result = SelectAdvancedRTSLayerVisitorFactory()
+    result = jnewNamed(SelectAdvancedRTSLayerVisitorFactory(), "org.allbinary.game.input.SelectAdvancedRTSLayerVisitorFactory")
     initSelectAdvancedRTSLayerVisitorFactory(result)
 
 method create*(this: SelectAdvancedRTSLayerVisitorFactory, selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): Visitor {.discardable.} =

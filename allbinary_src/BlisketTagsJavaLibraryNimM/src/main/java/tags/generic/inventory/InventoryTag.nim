@@ -58,7 +58,7 @@ proc initInventoryTag*(this: InventoryTag) =
         this.initFieldsInventoryTag()
 
 proc newInventoryTag*(): InventoryTag =
-    result = InventoryTag()
+    result = jnewNamed(InventoryTag(), "tags.generic.inventory.InventoryTag")
     initInventoryTag(result)
 
 method search*(this: InventoryTag) =
@@ -66,7 +66,7 @@ method search*(this: InventoryTag) =
             var anyType: JObject = newInventoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("search", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             this.pageContext.getOut().print(jresult)
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -91,7 +91,7 @@ method viewSummary*(this: InventoryTag) =
             var anyType: JObject = newInventoryHelperFactory().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var helperClass: string = jClassName(anyType)
             var `method`: Method = helperClass.getMethod("viewSummary", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             this.pageContext.getOut().print(jresult)
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -127,7 +127,7 @@ method doStartTag*(this: InventoryTag): int32 {.discardable.} =
                 elif this.getCommand().compareTo(GLOBALS2.VIEW) == 0:
                     this.setName("Basic Inventory View")
                     this.setObjectFile("views.generic.inventory.AutoValidationInventoryView")
-                    return procCall StoreValidationTransformTag(this).doStartTag()
+                    return procCall(StoreValidationTransformTag(this).doStartTag())
                 else:
                     raise newJException("Exception", jstr("No Such View Command: ") & jstr(this.getCommand()))
             raise newJException("Exception", "Command Null")

@@ -60,7 +60,7 @@ proc initPermissionItemsHelper*(this: PermissionItemsHelper, hashMap: HashMap, p
         this.portion = newPortion(hashMap)
 
 proc newPermissionItemsHelper*(hashMap: HashMap, pageContext: PageContext): PermissionItemsHelper =
-    result = PermissionItemsHelper()
+    result = jnewNamed(PermissionItemsHelper(), "admin.taghelpers.PermissionItemsHelper")
     initPermissionItemsHelper(result, hashMap, pageContext)
 
 method create*(this: PermissionItemsHelper): string {.discardable.} =

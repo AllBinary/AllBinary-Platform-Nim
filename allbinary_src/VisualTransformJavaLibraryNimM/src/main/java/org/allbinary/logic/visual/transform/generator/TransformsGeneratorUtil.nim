@@ -78,7 +78,7 @@ proc initTransformsGeneratorUtil*(this: TransformsGeneratorUtil) =
         discard
 
 proc newTransformsGeneratorUtil*(): TransformsGeneratorUtil =
-    result = TransformsGeneratorUtil()
+    result = jnewNamed(TransformsGeneratorUtil(), "org.allbinary.logic.visual.transform.generator.TransformsGeneratorUtil")
     initTransformsGeneratorUtil(result)
 
 method generateComponentsFromObjectConfig*(this: TransformsGeneratorUtil, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, group: string): string {.base, discardable.} =

@@ -112,7 +112,7 @@ proc initUserNameOrderHistoryView*(this: UserNameOrderHistoryView, transformInfo
         this.cancelled = this.request.getParameter(OrderHistoryData.CANCELLEDNAME)
 
 proc newUserNameOrderHistoryView*(transformInfoInterface: TransformInfoInterface): UserNameOrderHistoryView =
-    result = UserNameOrderHistoryView()
+    result = jnewNamed(UserNameOrderHistoryView(), "views.admin.orderhistory.UserNameOrderHistoryView")
     initUserNameOrderHistoryView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: UserNameOrderHistoryView) {.base.} =
@@ -121,7 +121,7 @@ method addDomNodeInterfaces*(this: UserNameOrderHistoryView) {.base.} =
 method view*(this: UserNameOrderHistoryView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):
@@ -178,7 +178,7 @@ method validationInfo*(this: UserNameOrderHistoryView): string {.base, discardab
         return "Unknown Error<br />"
 
 method getTransformInfoInterface*(this: UserNameOrderHistoryView): TransformInfoInterface {.discardable.} =
-        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
+        return procCall(HttpStoreComponentView(this).getTransformInfoInterface())
 
 when declared(newUserNameOrderHistoryViewHook1):
     newUserNameOrderHistoryViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newUserNameOrderHistoryView(transformInfoInterface)

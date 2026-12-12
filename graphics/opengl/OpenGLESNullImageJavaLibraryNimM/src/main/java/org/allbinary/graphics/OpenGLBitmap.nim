@@ -29,7 +29,7 @@ proc initOpenGLBitmap*(this: OpenGLBitmap, bitmap: JObject) =
         this.bitmap = bitmap
 
 proc newOpenGLBitmap*(bitmap: JObject): OpenGLBitmap =
-    result = OpenGLBitmap()
+    result = jnewNamed(OpenGLBitmap(), "org.allbinary.graphics.OpenGLBitmap")
     initOpenGLBitmap(result, bitmap)
 
 method getPixels*(this: OpenGLBitmap, pixels: JArray[int32], offset: int32, stride: int32, x: int32, y: int32, width: int32, height: int32) {.base.} =

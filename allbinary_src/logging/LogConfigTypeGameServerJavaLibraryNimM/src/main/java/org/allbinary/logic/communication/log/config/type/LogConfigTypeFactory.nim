@@ -72,7 +72,7 @@ proc initLogConfigTypeFactory*(this: LogConfigTypeFactory) =
         LogConfigTypes.LOGGING.add(this.INIT_SERVER)
 
 proc newLogConfigTypeFactory*(): LogConfigTypeFactory =
-    result = LogConfigTypeFactory()
+    result = jnewNamed(LogConfigTypeFactory(), "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
     initLogConfigTypeFactory(result)
 
 when defined(jStaticCheck):

@@ -44,11 +44,11 @@ proc initJ2MEGameKey*(this: J2MEGameKey, key: int32, keyName: string) =
             inputFactory.add(id, this)
 
 proc newJ2MEGameKey*(key: int32, keyName: string): J2MEGameKey =
-    result = J2MEGameKey()
+    result = jnewNamed(J2MEGameKey(), "org.allbinary.game.input.J2MEGameKey")
     initJ2MEGameKey(result, key, keyName)
 
 method toString*(this: J2MEGameKey): string {.discardable.} =
-        return newStringMaker().append("J2MEGameKey: ").append(procCall Input(this).toString()).toString()
+        return newStringMaker().append("J2MEGameKey: ").append(procCall(Input(this).toString())).toString()
 
 proc getString*(t: typedesc[J2MEGameKey], keyCode: int32): string {.discardable.} =
         var input: Input = InputFactory.getInstance().getInstanceById(keyCode)

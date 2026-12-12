@@ -52,7 +52,7 @@ proc initStoreFrontUsersStatisticsView*(this: StoreFrontUsersStatisticsView, sto
         this.storeFrontUsersStatisticsInterface = storeFrontUsersStatisticsInterface
 
 proc newStoreFrontUsersStatisticsView*(storeFrontUsersStatisticsInterface: StoreFrontUsersStatisticsInterface): StoreFrontUsersStatisticsView =
-    result = StoreFrontUsersStatisticsView()
+    result = jnewNamed(StoreFrontUsersStatisticsView(), "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsView")
     initStoreFrontUsersStatisticsView(result, storeFrontUsersStatisticsInterface)
 
 method toXmlNode*(this: StoreFrontUsersStatisticsView, document: Document): Node {.discardable.} =

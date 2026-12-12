@@ -56,7 +56,7 @@ proc initBackgroundColorData*(this: BackgroundColorData) =
         discard
 
 proc newBackgroundColorData*(): BackgroundColorData =
-    result = BackgroundColorData()
+    result = jnewNamed(BackgroundColorData(), "org.allbinary.logic.visual.dhtml.style.css.property.color.background.BackgroundColorData")
     initBackgroundColorData(result)
 
 when defined(jStaticCheck):

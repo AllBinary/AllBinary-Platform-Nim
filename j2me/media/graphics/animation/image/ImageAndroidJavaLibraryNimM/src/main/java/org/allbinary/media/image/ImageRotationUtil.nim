@@ -73,7 +73,7 @@ proc initImageRotationUtil*(this: ImageRotationUtil) =
         discard
 
 proc newImageRotationUtil*(): ImageRotationUtil =
-    result = ImageRotationUtil()
+    result = jnewNamed(ImageRotationUtil(), "org.allbinary.media.image.ImageRotationUtil")
     initImageRotationUtil(result)
 
 method createRotatedImage*(this: ImageRotationUtil, originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, rotationInDegrees: int32): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

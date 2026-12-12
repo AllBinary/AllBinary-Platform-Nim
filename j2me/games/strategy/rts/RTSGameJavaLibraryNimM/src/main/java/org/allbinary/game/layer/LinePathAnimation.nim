@@ -52,7 +52,7 @@ proc initLinePathAnimation*(this: LinePathAnimation) =
     discard
 
 proc newLinePathAnimation*(): LinePathAnimation =
-    result = LinePathAnimation()
+    result = jnewNamed(LinePathAnimation(), "org.allbinary.game.layer.LinePathAnimation")
     initLinePathAnimation(result)
 
 proc getInstance*(t: typedesc[LinePathAnimation]): LinePathAnimation {.discardable.} =

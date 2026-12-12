@@ -54,7 +54,7 @@ proc initEarlySoundsFactory*(this: EarlySoundsFactory) =
     initBaseSoundsFactory(this)
 
 proc newEarlySoundsFactory*(): EarlySoundsFactory =
-    result = EarlySoundsFactory()
+    result = jnewNamed(EarlySoundsFactory(), "org.allbinary.media.audio.EarlySoundsFactory")
     initEarlySoundsFactory(result)
 
 method getSoundInterfaceArray*(this: EarlySoundsFactory): JArray[Sound] {.discardable.} =

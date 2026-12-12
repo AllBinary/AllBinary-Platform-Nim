@@ -67,7 +67,7 @@ proc initFeature*(this: Feature, name: string) =
         ChangedGameFeatureListener.getInstance().add(this)
 
 proc newFeature*(name: string): Feature =
-    result = Feature()
+    result = jnewNamed(Feature(), "org.allbinary.game.configuration.feature.Feature")
     initFeature(result, name)
 
 proc getInstance*(t: typedesc[Feature], name: string): Feature {.discardable.} =

@@ -31,7 +31,7 @@ proc initABStack*(this: ABStack) =
     when declared(initStack): initStack(this)
 
 proc newABStack*(): ABStack =
-    result = ABStack()
+    result = jnewNamed(ABStack(), "org.allbinary.util.ABStack")
     initABStack(result)
 
 when declared(newABStackHook0):

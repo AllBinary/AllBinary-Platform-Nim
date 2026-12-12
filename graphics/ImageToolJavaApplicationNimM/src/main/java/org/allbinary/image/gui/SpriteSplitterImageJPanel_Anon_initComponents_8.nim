@@ -45,7 +45,7 @@ proc initSpriteSplitterImageJPanel_Anon_initComponents_8*(this: SpriteSplitterIm
         this.jouter = jouter
 
 proc newSpriteSplitterImageJPanel_Anon_initComponents_8*(jouter: SpriteSplitterImageJPanel): SpriteSplitterImageJPanel_Anon_initComponents_8 =
-    result = SpriteSplitterImageJPanel_Anon_initComponents_8()
+    result = jnewNamed(SpriteSplitterImageJPanel_Anon_initComponents_8(), "org.allbinary.image.gui.SpriteSplitterImageJPanel_Anon_initComponents_8")
     initSpriteSplitterImageJPanel_Anon_initComponents_8(result, jouter)
 
 method actionPerformed*(this: SpriteSplitterImageJPanel_Anon_initComponents_8, evt: ActionEvent) =

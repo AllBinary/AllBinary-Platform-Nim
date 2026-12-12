@@ -174,7 +174,7 @@ proc initTransformInfo*(this: TransformInfo) =
         discard
 
 proc newTransformInfo*(): TransformInfo =
-    result = TransformInfo()
+    result = jnewNamed(TransformInfo(), "org.allbinary.logic.visual.transform.info.TransformInfo")
     initTransformInfo(result)
 
 proc initTransformInfo*(this: TransformInfo, name: string) =
@@ -182,7 +182,7 @@ proc initTransformInfo*(this: TransformInfo, name: string) =
         this.setName(name)
 
 proc newTransformInfo*(name: string): TransformInfo =
-    result = TransformInfo()
+    result = jnewNamed(TransformInfo(), "org.allbinary.logic.visual.transform.info.TransformInfo")
     initTransformInfo(result, name)
 
 proc initTransformInfo*(this: TransformInfo, name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string) =
@@ -194,13 +194,13 @@ proc initTransformInfo*(this: TransformInfo, name: string, objectFileName: strin
         this.setDataFile(dataFileName)
 
 proc newTransformInfo*(name: string, objectFileName: string, objectConfigFileName: string, templateFileName: string, dataFileName: string): TransformInfo =
-    result = TransformInfo()
+    result = jnewNamed(TransformInfo(), "org.allbinary.logic.visual.transform.info.TransformInfo")
     initTransformInfo(result, name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
 
 method override*(this: TransformInfo, hashMap: HashMap) =
         var transformInfoData: TransformInfoData = TransformInfoData.getInstance()
         var stringValidationUtil: StringValidationUtil = StringValidationUtil.getInstance()
-        var aName: string = jstr(hashMap.get(transformInfoData.NAME))
+        var aName: string = jCastString(hashMap.get(transformInfoData.NAME))
         if (not stringValidationUtil.isEmpty(aName)):
             this.name = aName
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
@@ -210,10 +210,10 @@ method override*(this: TransformInfo, hashMap: HashMap) =
             stringBuffer.append("\n properties: ")
             stringBuffer.append(hashMap.toString())
             this.logUtil.putF(stringBuffer.toString(), this, "override(HashMap hashMap)")
-        var aStoreName: string = jstr(hashMap.get(StoreFrontData.getInstance().NAME))
+        var aStoreName: string = jCastString(hashMap.get(StoreFrontData.getInstance().NAME))
         if (not stringValidationUtil.isEmpty(aStoreName)):
             this.storeName = aStoreName
-        var aObjectFileName: string = jstr(hashMap.get(transformInfoData.OBJECTFILENAME))
+        var aObjectFileName: string = jCastString(hashMap.get(transformInfoData.OBJECTFILENAME))
         if (not stringValidationUtil.isEmpty(aObjectFileName)):
             this.objectFileName = aObjectFileName
         var stringBuffer: StringMaker = newStringMaker()
@@ -222,41 +222,41 @@ method override*(this: TransformInfo, hashMap: HashMap) =
         stringBuffer.append(this.storeName)
         stringBuffer.append(AbPathData.getInstance().SEPARATOR)
         var fileAbPath: AbPath = newAbPath(stringBuffer.toString(), StringUtil.getInstance().EMPTY_STRING)
-        var aObject: string = jstr(hashMap.get(transformInfoData.OBJECT))
+        var aObject: string = jCastString(hashMap.get(transformInfoData.OBJECT))
         if (not stringValidationUtil.isEmpty(aObject)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 this.logUtil.putF(jstr("TransformInfo override view Object for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
             var fileDataString: string = newCryptFileReader(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION).get(newAbPath(fileAbPath.toString(), aObject))
             if (not jIsNil(fileDataString)):
                 this.anyType = fileDataString
-        if (not stringValidationUtil.isEmpty(jstr(hashMap.get(transformInfoData.OBJECTCONFIG)))):
+        if (not stringValidationUtil.isEmpty(jCastString(hashMap.get(transformInfoData.OBJECTCONFIG)))):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 this.logUtil.putF(jstr("TransformInfo override ObjectConfig for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
-            this.setObjectConfig(jstr(hashMap.get(transformInfoData.OBJECTCONFIG)))
-        var objectConfigFileName: string = jstr(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME))
+            this.setObjectConfig(jCastString(hashMap.get(transformInfoData.OBJECTCONFIG)))
+        var objectConfigFileName: string = jCastString(hashMap.get(transformInfoData.OBJECTCONFIGFILENAME))
         if (not stringValidationUtil.isEmpty(objectConfigFileName)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 this.logUtil.putF(jstr("TransformInfo override ObjectConfig File for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
             this.setObjectConfigFile(objectConfigFileName)
-        var `type`: string = jstr(hashMap.get(OutputTypeData.getInstance().NAME))
+        var `type`: string = jCastString(hashMap.get(OutputTypeData.getInstance().NAME))
         if (not stringValidationUtil.isEmpty(`type`)):
             if (jIsNil(this.getObjectConfigInterface())):
                 this.setObjectConfigInterface(newTransformInfoObjectConfig(this))
             this.getObjectConfigInterface().setOutputTypeName(`type`)
-        var aTemplateFileName: string = jstr(hashMap.get(transformInfoData.TEMPLATEFILENAME))
+        var aTemplateFileName: string = jCastString(hashMap.get(transformInfoData.TEMPLATEFILENAME))
         if (not stringValidationUtil.isEmpty(aTemplateFileName)):
             this.templateFileName = aTemplateFileName
-        var aTemplate: string = jstr(hashMap.get(transformInfoData.TEMPLATE))
+        var aTemplate: string = jCastString(hashMap.get(transformInfoData.TEMPLATE))
         if (not stringValidationUtil.isEmpty(aTemplate)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 this.logUtil.putF(jstr("TransformInfo override Template for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")
             var fileDataString: string = newCryptFileReader(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION).get(newAbPath(fileAbPath.toString(), aTemplate))
             if (not stringValidationUtil.isEmpty(fileDataString)):
                 this.`template` = fileDataString
-        var aDataFileName: string = jstr(hashMap.get(transformInfoData.DATAFILENAME))
+        var aDataFileName: string = jCastString(hashMap.get(transformInfoData.DATAFILENAME))
         if (not stringValidationUtil.isEmpty(aDataFileName)):
             this.dataFileName = aDataFileName
-        var aData: string = jstr(hashMap.get(transformInfoData.DATA))
+        var aData: string = jCastString(hashMap.get(transformInfoData.DATA))
         if (not stringValidationUtil.isEmpty(aData)):
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().VIEW):
                 this.logUtil.putF(jstr("TransformInfo override Data for: ") & jstr(this.getName()), this, "override(HashMap hashMap)")

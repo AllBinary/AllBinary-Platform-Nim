@@ -34,7 +34,7 @@ proc initAffiliateSales*(this: AffiliateSales) =
         discard
 
 proc newAffiliateSales*(): AffiliateSales =
-    result = AffiliateSales()
+    result = jnewNamed(AffiliateSales(), "org.allbinary.business.advertisement.affiliate.sales.AffiliateSales")
     initAffiliateSales(result)
 
 method isValid*(this: AffiliateSales): bool {.base, discardable.} =

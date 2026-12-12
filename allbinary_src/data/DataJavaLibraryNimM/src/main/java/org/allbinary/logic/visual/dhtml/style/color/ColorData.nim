@@ -56,7 +56,7 @@ proc initColorData*(this: ColorData) =
         discard
 
 proc newColorData*(): ColorData =
-    result = ColorData()
+    result = jnewNamed(ColorData(), "org.allbinary.logic.visual.dhtml.style.color.ColorData")
     initColorData(result)
 
 when defined(jStaticCheck):

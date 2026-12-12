@@ -90,7 +90,7 @@ proc initPathAnimation*(this: PathAnimation, pathFindingLayer: PathFindingLayerI
         this.linePathAnimation = linePathAnimation
 
 proc newPathAnimation*(pathFindingLayer: PathFindingLayerInterface, linePathAnimation: LinePathAnimation): PathAnimation =
-    result = PathAnimation()
+    result = jnewNamed(PathAnimation(), "org.allbinary.game.layer.PathAnimation")
     initPathAnimation(result, pathFindingLayer, linePathAnimation)
 
 method setAllBinaryGameLayerManager*(this: PathAnimation, allBinaryGameLayerManager: AllBinaryGameLayerManager) {.base.} =

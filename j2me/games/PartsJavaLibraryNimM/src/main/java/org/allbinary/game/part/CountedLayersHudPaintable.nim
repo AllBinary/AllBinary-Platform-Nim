@@ -99,7 +99,7 @@ proc initCountedLayersHudPaintable*(this: CountedLayersHudPaintable, partInterfa
         this.dropSize = dropSize
 
 proc newCountedLayersHudPaintable*(partInterfaceArray: JArray[PartInterface], dropSize: int32, startIndex: int32, countedTotalStringColor: int32, countedPartsBorder: int32): CountedLayersHudPaintable =
-    result = CountedLayersHudPaintable()
+    result = jnewNamed(CountedLayersHudPaintable(), "org.allbinary.game.part.CountedLayersHudPaintable")
     initCountedLayersHudPaintable(result, partInterfaceArray, dropSize, startIndex, countedTotalStringColor, countedPartsBorder)
 
 method updateMeasurement*(this: CountedLayersHudPaintable, graphics: Graphics) =

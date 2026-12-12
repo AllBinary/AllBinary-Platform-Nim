@@ -55,7 +55,7 @@ proc initMusicStrings*(this: MusicStrings) =
     this.initFieldsMusicStrings()
 
 proc newMusicStrings*(): MusicStrings =
-    result = MusicStrings()
+    result = jnewNamed(MusicStrings(), "org.allbinary.media.audio.music.MusicStrings")
     initMusicStrings(result)
 
 proc getInstance*(t: typedesc[MusicStrings]): MusicStrings {.discardable.} =

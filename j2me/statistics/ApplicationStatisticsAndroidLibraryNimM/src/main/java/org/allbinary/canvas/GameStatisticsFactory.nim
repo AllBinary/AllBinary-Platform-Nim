@@ -59,7 +59,7 @@ proc initGameStatisticsFactory*(this: GameStatisticsFactory) =
     this.initFieldsGameStatisticsFactory()
 
 proc newGameStatisticsFactory*(): GameStatisticsFactory =
-    result = GameStatisticsFactory()
+    result = jnewNamed(GameStatisticsFactory(), "org.allbinary.canvas.GameStatisticsFactory")
     initGameStatisticsFactory(result)
 
 proc getInstance*(t: typedesc[GameStatisticsFactory]): AndroidGameStatistics {.discardable.} =
@@ -72,7 +72,7 @@ method add*(this: GameStatisticsFactory, string: string) =
         this.stringBuffer.append(string)
 
 method toString*(this: GameStatisticsFactory): string {.discardable.} =
-        return newStringMaker().append(procCall AndroidGameStatistics(this).toString()).append(this.stringBuffer.toString()).toString()
+        return newStringMaker().append(procCall(AndroidGameStatistics(this).toString())).append(this.stringBuffer.toString()).toString()
 
 when defined(jStaticCheck):
     proc jStaticCheckGameStatisticsFactory() {.used.} =

@@ -51,6 +51,6 @@ proc initUpdateMyFontProperties*(this: UpdateMyFontProperties) =
     this.initFieldsUpdateMyFontProperties()
 
 proc newUpdateMyFontProperties*(): UpdateMyFontProperties =
-    result = UpdateMyFontProperties()
+    result = jnewNamed(UpdateMyFontProperties(), "org.allbinary.game.paint.help.UpdateMyFontProperties")
     initUpdateMyFontProperties(result)
 

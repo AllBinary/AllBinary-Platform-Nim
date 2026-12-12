@@ -60,7 +60,7 @@ proc initCircleAnimation*(this: CircleAnimation, width: int32, height: int32, ba
         this.setBasicColorP(basicColor)
 
 proc newCircleAnimation*(width: int32, height: int32, basicColor: BasicColor): CircleAnimation =
-    result = CircleAnimation()
+    result = jnewNamed(CircleAnimation(), "org.allbinary.animation.vector.CircleAnimation")
     initCircleAnimation(result, width, height, basicColor)
 
 method nextFrame*(this: CircleAnimation) =
@@ -71,10 +71,10 @@ method paintXY*(this: CircleAnimation, graphics: Graphics, x: int32, y: int32) =
         graphics.drawArc(x, y, this.width, this.height, 0, this.TOTAL_ANGLE)
 
 method getBasicColorP*(this: CircleAnimation): BasicColor {.discardable.} =
-        return procCall Animation(this).getBasicColorP()
+        return procCall(Animation(this).getBasicColorP())
 
 method setBasicColorP*(this: CircleAnimation, basicColor: BasicColor) =
-        jSuperStatement(procCall Animation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(Animation(this).setBasicColorP(basicColor)))
 
 when declared(newCircleAnimationHook3):
     newCircleAnimationHook3 = proc (width: int32, height: int32, basicColor: BasicColor): Animation = newCircleAnimation(width, height, basicColor)

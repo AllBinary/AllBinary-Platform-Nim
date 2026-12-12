@@ -32,7 +32,7 @@ proc initBasicArrayListD*(this: BasicArrayListD) =
         initBasicArrayListS(this, 7)
 
 proc newBasicArrayListD*(): BasicArrayListD =
-    result = BasicArrayListD()
+    result = jnewNamed(BasicArrayListD(), "org.allbinary.util.BasicArrayListD")
     initBasicArrayListD(result)
 
 when declared(newBasicArrayListDHook0):

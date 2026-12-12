@@ -65,7 +65,7 @@ proc initURIResolverStrings*(this: URIResolverStrings) =
     this.initFieldsURIResolverStrings()
 
 proc newURIResolverStrings*(): URIResolverStrings =
-    result = URIResolverStrings()
+    result = jnewNamed(URIResolverStrings(), "org.allbinary.data.tree.dom.URIResolverStrings")
     initURIResolverStrings(result)
 
 proc getInstance*(t: typedesc[URIResolverStrings]): URIResolverStrings {.discardable.} =

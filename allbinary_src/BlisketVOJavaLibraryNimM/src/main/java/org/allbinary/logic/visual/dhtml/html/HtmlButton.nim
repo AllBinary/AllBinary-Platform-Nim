@@ -31,6 +31,6 @@ proc initHtmlButton*(this: HtmlButton) =
         discard
 
 proc newHtmlButton*(): HtmlButton =
-    result = HtmlButton()
+    result = jnewNamed(HtmlButton(), "org.allbinary.logic.visual.dhtml.html.HtmlButton")
     initHtmlButton(result)
 

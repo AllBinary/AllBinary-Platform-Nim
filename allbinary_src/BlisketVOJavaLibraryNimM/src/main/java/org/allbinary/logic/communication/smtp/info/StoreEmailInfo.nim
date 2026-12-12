@@ -61,7 +61,7 @@ proc initStoreEmailInfo*(this: StoreEmailInfo, storeFrontInterface: StoreFrontIn
         this.init()
 
 proc newStoreEmailInfo*(storeFrontInterface: StoreFrontInterface, subject: string, textBody: string): StoreEmailInfo =
-    result = StoreEmailInfo()
+    result = jnewNamed(StoreEmailInfo(), "org.allbinary.logic.communication.smtp.info.StoreEmailInfo")
     initStoreEmailInfo(result, storeFrontInterface, subject, textBody)
 
 method init*(this: StoreEmailInfo) =

@@ -74,7 +74,7 @@ proc initColorRange*(this: ColorRange) =
         this.maxBlue = 0
 
 proc newColorRange*(): ColorRange =
-    result = ColorRange()
+    result = jnewNamed(ColorRange(), "org.allbinary.media.image.analysis.ColorRange")
     initColorRange(result)
 
 method getMinRed*(this: ColorRange): int32 {.discardable.} =

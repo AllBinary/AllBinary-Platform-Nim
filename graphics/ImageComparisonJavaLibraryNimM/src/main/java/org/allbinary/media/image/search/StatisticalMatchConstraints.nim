@@ -31,6 +31,6 @@ proc initStatisticalMatchConstraints*(this: StatisticalMatchConstraints) =
         discard
 
 proc newStatisticalMatchConstraints*(): StatisticalMatchConstraints =
-    result = StatisticalMatchConstraints()
+    result = jnewNamed(StatisticalMatchConstraints(), "org.allbinary.media.image.search.StatisticalMatchConstraints")
     initStatisticalMatchConstraints(result)
 

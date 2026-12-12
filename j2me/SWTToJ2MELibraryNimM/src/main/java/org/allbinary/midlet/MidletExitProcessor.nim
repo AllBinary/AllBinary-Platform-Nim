@@ -45,7 +45,7 @@ proc initMidletExitProcessor*(this: MidletExitProcessor, midlet: MIDlet) =
         this.midlet = midlet
 
 proc newMidletExitProcessor*(midlet: MIDlet): MidletExitProcessor =
-    result = MidletExitProcessor()
+    result = jnewNamed(MidletExitProcessor(), "org.allbinary.midlet.MidletExitProcessor")
     initMidletExitProcessor(result, midlet)
 
 method process*(this: MidletExitProcessor) =

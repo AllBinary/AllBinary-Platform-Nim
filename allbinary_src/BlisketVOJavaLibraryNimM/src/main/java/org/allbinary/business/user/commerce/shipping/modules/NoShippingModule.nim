@@ -52,7 +52,7 @@ proc initNoShippingModule*(this: NoShippingModule) =
         discard
 
 proc newNoShippingModule*(): NoShippingModule =
-    result = NoShippingModule()
+    result = jnewNamed(NoShippingModule(), "org.allbinary.business.user.commerce.shipping.modules.NoShippingModule")
     initNoShippingModule(result)
 
 method getCost*(this: NoShippingModule, order: OrderInterface): Money {.discardable.} =

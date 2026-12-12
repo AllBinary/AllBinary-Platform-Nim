@@ -67,7 +67,7 @@ proc initAbCryptUtil*(this: AbCryptUtil) =
         discard
 
 proc newAbCryptUtil*(): AbCryptUtil =
-    result = AbCryptUtil()
+    result = jnewNamed(AbCryptUtil(), "org.allbinary.logic.system.security.AbCryptUtil")
     initAbCryptUtil(result)
 
 method decrypt*(this: AbCryptUtil, inputStream: InputStream, key: string): JArray[int8] {.base, discardable.} =

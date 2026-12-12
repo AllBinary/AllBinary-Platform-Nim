@@ -60,7 +60,7 @@ proc initPickupLayerCircularStaticPool*(this: PickupLayerCircularStaticPool) =
         discard
 
 proc newPickupLayerCircularStaticPool*(): PickupLayerCircularStaticPool =
-    result = PickupLayerCircularStaticPool()
+    result = jnewNamed(PickupLayerCircularStaticPool(), "org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool")
     initPickupLayerCircularStaticPool(result)
 
 proc getInstance*(t: typedesc[PickupLayerCircularStaticPool]): PickupLayerCircularStaticPool {.discardable.} =

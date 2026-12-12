@@ -138,31 +138,31 @@ proc initFieldsPayment(this: Payment) =
 
 proc initPayment*(this: Payment, payment: HashMap) =
         this.initFieldsPayment()
-        this.name = jstr(payment.get(PaymentData.NAME))
-        this.`type` = jstr(payment.get(PaymentData.TYPE))
-        this.expiration = jstr(payment.get(PaymentData.EXPIRATION))
-        this.encryption = jstr(payment.get(EntryData.getInstance().ENCRYPTION))
-        this.number = jstr(newSuperCrypt(this.encryption.intValue()).decrypt(jstr(payment.get(PaymentData.NUMBERStatic))))
-        this.id = jstr(payment.get(PaymentData.ID))
-        var def: string = jstr(payment.get(EntryData.getInstance().DEFAULT))
+        this.name = jCastString(payment.get(PaymentData.NAME))
+        this.`type` = jCastString(payment.get(PaymentData.TYPE))
+        this.expiration = jCastString(payment.get(PaymentData.EXPIRATION))
+        this.encryption = jCastString(payment.get(EntryData.getInstance().ENCRYPTION))
+        this.number = jCastString(newSuperCrypt(this.encryption.intValue()).decrypt(jCastString(payment.get(PaymentData.NUMBERStatic))))
+        this.id = jCastString(payment.get(PaymentData.ID))
+        var def: string = jCastString(payment.get(EntryData.getInstance().DEFAULT))
         if (not jIsNil(def)) and jCompareTo(def, EntryData.getInstance().DEFAULT) == 0:
             this.isDefault = true
             discard
         else:
             this.isDefault = false
-        this.tenderType = jstr(payment.get(PaymentData.TENDERTYPE))
-        this.transactionType = jstr(payment.get(PaymentData.TRANSACTIONTYPE))
-        this.aba = jstr(payment.get(PaymentData.ABA))
-        this.account = jstr(payment.get(PaymentData.ACCOUNT))
-        this.accountType = jstr(payment.get(PaymentData.ACCOUNTTYPE))
-        this.authorizationCode = jstr(payment.get(PaymentData.AUTHORIZATIONCODE))
-        this.checkNumber = jstr(payment.get(PaymentData.CHECKNUMBER))
-        this.checkType = jstr(payment.get(PaymentData.CHECKTYPE))
-        this.driversLicense = jstr(payment.get(PaymentData.DRIVERSLICENSE))
-        this.magneticInkCheckReader = jstr(payment.get(PaymentData.MAGNETICINKCHECKREADER))
+        this.tenderType = jCastString(payment.get(PaymentData.TENDERTYPE))
+        this.transactionType = jCastString(payment.get(PaymentData.TRANSACTIONTYPE))
+        this.aba = jCastString(payment.get(PaymentData.ABA))
+        this.account = jCastString(payment.get(PaymentData.ACCOUNT))
+        this.accountType = jCastString(payment.get(PaymentData.ACCOUNTTYPE))
+        this.authorizationCode = jCastString(payment.get(PaymentData.AUTHORIZATIONCODE))
+        this.checkNumber = jCastString(payment.get(PaymentData.CHECKNUMBER))
+        this.checkType = jCastString(payment.get(PaymentData.CHECKTYPE))
+        this.driversLicense = jCastString(payment.get(PaymentData.DRIVERSLICENSE))
+        this.magneticInkCheckReader = jCastString(payment.get(PaymentData.MAGNETICINKCHECKREADER))
 
 proc newPayment*(payment: HashMap): Payment =
-    result = Payment()
+    result = jnewNamed(Payment(), "org.allbinary.business.user.commerce.money.payment.Payment")
     initPayment(result, payment)
 
 proc initPayment*(this: Payment, request: ServletRequest) =
@@ -183,7 +183,7 @@ proc initPayment*(this: Payment, request: ServletRequest) =
         this.magneticInkCheckReader = request.getParameter(PaymentData.MAGNETICINKCHECKREADER)
 
 proc newPayment*(request: ServletRequest): Payment =
-    result = Payment()
+    result = jnewNamed(Payment(), "org.allbinary.business.user.commerce.money.payment.Payment")
     initPayment(result, request)
 
 proc initPayment*(this: Payment) =
@@ -191,7 +191,7 @@ proc initPayment*(this: Payment) =
         discard
 
 proc newPayment*(): Payment =
-    result = Payment()
+    result = jnewNamed(Payment(), "org.allbinary.business.user.commerce.money.payment.Payment")
     initPayment(result)
 
 method isValid*(this: Payment): bool {.base, discardable.} =

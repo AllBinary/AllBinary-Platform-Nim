@@ -74,12 +74,12 @@ proc initAffiliateSalesEntity*(this: AffiliateSalesEntity) =
         this.setTableName(this.tableNameOfAffiliateSalesEntity)
 
 proc newAffiliateSalesEntity*(): AffiliateSalesEntity =
-    result = AffiliateSalesEntity()
+    result = jnewNamed(AffiliateSalesEntity(), "org.allbinary.data.tables.advertisement.sales.AffiliateSalesEntity")
     initAffiliateSalesEntity(result)
 
 method delete*(this: AffiliateSalesEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(StoreFrontData.getInstance().NAME, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfAffiliateSalesEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -97,17 +97,17 @@ method createTableStatement*(this: AffiliateSalesEntity): string {.base, discard
         return stringBuffer.toString()
 
 method createTable*(this: AffiliateSalesEntity): string {.base, discardable.} =
-        var returnStr: string = procCall AbSqlBean(this).createTable(this.createTableStatement())
+        var returnStr: string = procCall(AbSqlBean(this).createTable(this.createTableStatement()))
         return returnStr
 
 method update*(this: AffiliateSalesEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(EntryData.getInstance().ID, jstr(updatedValues.get(EntryData.getInstance().ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(EntryData.getInstance().ID, jCastString(updatedValues.get(EntryData.getInstance().ID)), updatedValues)))
 
 method dropTable*(this: AffiliateSalesEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method insert*(this: AffiliateSalesEntity, values: BasicArrayList) =
-        jSuperStatement(procCall AbSqlBean(this).insert(values))
+        jSuperStatement(procCall(AbSqlBean(this).insert(values)))
 
 when declared(newAffiliateSalesEntityHook0):
     newAffiliateSalesEntityHook0 = proc (): AbSqlBean = newAffiliateSalesEntity()

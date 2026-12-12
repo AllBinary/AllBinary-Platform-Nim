@@ -23,7 +23,7 @@ proc initContextConfigurationPathUtil*(this: ContextConfigurationPathUtil) =
     discard
 
 proc newContextConfigurationPathUtil*(): ContextConfigurationPathUtil =
-    result = ContextConfigurationPathUtil()
+    result = jnewNamed(ContextConfigurationPathUtil(), "org.allbinary.business.context.configuration.ContextConfigurationPathUtil")
     initContextConfigurationPathUtil(result)
 
 proc getAbFile*(t: typedesc[ContextConfigurationPathUtil], contextName: string): AbFile {.discardable.} =

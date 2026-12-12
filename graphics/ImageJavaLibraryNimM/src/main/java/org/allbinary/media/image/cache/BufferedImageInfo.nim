@@ -54,7 +54,7 @@ proc initBufferedImageInfo*(this: BufferedImageInfo, width: int32, height: int32
         this.`type` = `type`
 
 proc newBufferedImageInfo*(width: int32, height: int32, `type`: int32): BufferedImageInfo =
-    result = BufferedImageInfo()
+    result = jnewNamed(BufferedImageInfo(), "org.allbinary.media.image.cache.BufferedImageInfo")
     initBufferedImageInfo(result, width, height, `type`)
 
 method getWidth*(this: BufferedImageInfo): int32 {.base, discardable.} =

@@ -88,7 +88,7 @@ proc initEmailEventHandlerUtil*(this: EmailEventHandlerUtil) =
         discard
 
 proc newEmailEventHandlerUtil*(): EmailEventHandlerUtil =
-    result = EmailEventHandlerUtil()
+    result = jnewNamed(EmailEventHandlerUtil(), "org.allbinary.logic.communication.smtp.event.handler.EmailEventHandlerUtil")
     initEmailEventHandlerUtil(result)
 
 method getEventHandler*(this: EmailEventHandlerUtil, abeClientInformation: AbeClientInformationInterface, userEmailEventNameData: UserEmailEventNameData, userVector: BasicArrayList): UserEmailEventHandler {.base, discardable.} =

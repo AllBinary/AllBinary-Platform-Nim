@@ -57,7 +57,7 @@ proc initOrthogonalLightingOpenGLProcessorFactory*(this: OrthogonalLightingOpenG
     this.initFieldsOrthogonalLightingOpenGLProcessorFactory()
 
 proc newOrthogonalLightingOpenGLProcessorFactory*(): OrthogonalLightingOpenGLProcessorFactory =
-    result = OrthogonalLightingOpenGLProcessorFactory()
+    result = jnewNamed(OrthogonalLightingOpenGLProcessorFactory(), "org.allbinary.graphics.opengles.OrthogonalLightingOpenGLProcessorFactory")
     initOrthogonalLightingOpenGLProcessorFactory(result)
 
 proc getInstance*(t: typedesc[OrthogonalLightingOpenGLProcessorFactory]): OrthogonalLightingOpenGLProcessorFactory {.discardable.} =

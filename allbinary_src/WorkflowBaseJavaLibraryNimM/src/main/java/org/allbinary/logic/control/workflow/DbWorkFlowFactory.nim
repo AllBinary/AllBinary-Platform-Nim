@@ -79,12 +79,12 @@ proc initDbWorkFlowFactory*(this: DbWorkFlowFactory) =
         discard
 
 proc newDbWorkFlowFactory*(): DbWorkFlowFactory =
-    result = DbWorkFlowFactory()
+    result = jnewNamed(DbWorkFlowFactory(), "org.allbinary.logic.control.workflow.DbWorkFlowFactory")
     initDbWorkFlowFactory(result)
 
 method getInstance*(this: DbWorkFlowFactory, abeClientInformation: AbeClientInformationInterface, hashMap: HashMap): WorkFlowInterface {.base, discardable.} =
         try:
-            let className: string = jstr(hashMap.get(DynamicObjectData.NAME))
+            let className: string = jCastString(hashMap.get(DynamicObjectData.NAME))
             let params: JArray[JObject] = newJArray[JObject](1, default(JObject))
             let classes: JArray[string] = newJArray[system.string](1, "")
             classes[0] = jClassName(hashMap)

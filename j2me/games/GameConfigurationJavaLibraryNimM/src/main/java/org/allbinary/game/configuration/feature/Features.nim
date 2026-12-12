@@ -113,7 +113,7 @@ proc initFeatures*(this: Features) =
         this.init()
 
 proc newFeatures*(): Features =
-    result = Features()
+    result = jnewNamed(Features(), "org.allbinary.game.configuration.feature.Features")
     initFeatures(result)
 
 method addDefault*(this: Features, gameFeature: Feature) {.base.} =

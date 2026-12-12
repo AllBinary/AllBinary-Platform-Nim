@@ -52,7 +52,7 @@ proc initImageAnalysisResults*(this: ImageAnalysisResults) =
         this.imageColorResults = newImageColorResults()
 
 proc newImageAnalysisResults*(): ImageAnalysisResults =
-    result = ImageAnalysisResults()
+    result = jnewNamed(ImageAnalysisResults(), "org.allbinary.media.image.analysis.ImageAnalysisResults")
     initImageAnalysisResults(result)
 
 method getImageColorRangeResults*(this: ImageAnalysisResults): ImageColorRangeResults {.base, discardable.} =

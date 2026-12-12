@@ -50,7 +50,7 @@ proc initFontDebugFactory*(this: FontDebugFactory) =
     discard
 
 proc newFontDebugFactory*(): FontDebugFactory =
-    result = FontDebugFactory()
+    result = jnewNamed(FontDebugFactory(), "org.allbinary.graphics.font.FontDebugFactory")
     initFontDebugFactory(result)
 
 proc getInstance*(t: typedesc[FontDebugFactory]): FontDebugFactory {.discardable.} =

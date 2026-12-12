@@ -38,7 +38,7 @@ proc initNumberLayersSequenceAIFactory*(this: NumberLayersSequenceAIFactory) =
     discard
 
 proc newNumberLayersSequenceAIFactory*(): NumberLayersSequenceAIFactory =
-    result = NumberLayersSequenceAIFactory()
+    result = jnewNamed(NumberLayersSequenceAIFactory(), "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAIFactory")
     initNumberLayersSequenceAIFactory(result)
 
 method getInstance*(this: NumberLayersSequenceAIFactory, numberOfEnemiesLeft: int32, artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.base, discardable.} =

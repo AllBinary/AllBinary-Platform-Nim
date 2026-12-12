@@ -43,7 +43,7 @@ proc initBottomToTopImageAnimationFactory*(this: BottomToTopImageAnimationFactor
         initBaseImageAnimationFactory(this, image, PrimitiveIntUtil.getArrayInstance(), image.getWidth(), image.getHeight(), 0, 0, animationBehaviorFactory)
 
 proc newBottomToTopImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, animationBehaviorFactory: AnimationBehaviorFactory): BottomToTopImageAnimationFactory =
-    result = BottomToTopImageAnimationFactory()
+    result = jnewNamed(BottomToTopImageAnimationFactory(), "org.allbinary.animation.image.BottomToTopImageAnimationFactory")
     initBottomToTopImageAnimationFactory(result, image, animationBehaviorFactory)
 
 method getInstance*(this: BottomToTopImageAnimationFactory, instanceId: int32): Animation {.discardable.} =

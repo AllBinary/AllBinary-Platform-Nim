@@ -57,7 +57,7 @@ proc initSimpleTransform*(this: SimpleTransform, xsltFilePath: AbPath, dataFileP
         this.dataFilePath = dataFilePath
 
 proc newSimpleTransform*(xsltFilePath: AbPath, dataFilePath: AbPath): SimpleTransform =
-    result = SimpleTransform()
+    result = jnewNamed(SimpleTransform(), "org.allbinary.data.tree.dom.SimpleTransform")
     initSimpleTransform(result, xsltFilePath, dataFilePath)
 
 method transform*(this: SimpleTransform): string {.base, discardable.} =

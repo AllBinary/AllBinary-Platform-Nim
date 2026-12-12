@@ -40,7 +40,7 @@ proc initPoolInterfaceFactory*(this: PoolInterfaceFactory) =
         discard
 
 proc newPoolInterfaceFactory*(): PoolInterfaceFactory =
-    result = PoolInterfaceFactory()
+    result = jnewNamed(PoolInterfaceFactory(), "org.allbinary.logic.util.cache.PoolInterfaceFactory")
     initPoolInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[PoolInterfaceFactory], cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface, poolType: PoolType, cachePolicy: CachePolicy): PoolInterface {.discardable.} =

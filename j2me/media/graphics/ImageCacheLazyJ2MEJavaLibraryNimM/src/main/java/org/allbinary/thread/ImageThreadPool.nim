@@ -66,11 +66,11 @@ proc initImageThreadPool*(this: ImageThreadPool, poolName: string, numThreads: i
         this.initFieldsImageThreadPool()
 
 proc newImageThreadPool*(poolName: string, numThreads: int32, priority: int32): ImageThreadPool =
-    result = ImageThreadPool()
+    result = jnewNamed(ImageThreadPool(), "org.allbinary.thread.ImageThreadPool")
     initImageThreadPool(result, poolName, numThreads, priority)
 
 method runTask*(this: ImageThreadPool, task: Runnable) =
-        jSuperStatement(procCall ThreadPool(this).runTask(task))
+        jSuperStatement(procCall(ThreadPool(this).runTask(task)))
 
 method startTask*(this: ImageThreadPool, task: Runnable) =
         discard

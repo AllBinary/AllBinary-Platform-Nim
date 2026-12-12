@@ -49,17 +49,17 @@ proc initRelativeLayerRelationship*(this: RelativeLayerRelationship, layer: AllB
         this.layer = layer
 
 proc newRelativeLayerRelationship*(layer: AllBinaryLayer, point: GPoint, typesAllowedList: BasicArrayList): RelativeLayerRelationship =
-    result = RelativeLayerRelationship()
+    result = jnewNamed(RelativeLayerRelationship(), "org.allbinary.layer.relationship.RelativeLayerRelationship")
     initRelativeLayerRelationship(result, layer, point, typesAllowedList)
 
 method getX*(this: RelativeLayerRelationship): int32 {.discardable.} =
-        return this.layer.getXP() +% procCall RelativeRelationship(this).getX()
+        return this.layer.getXP() +% procCall(RelativeRelationship(this).getX())
 
 method getY*(this: RelativeLayerRelationship): int32 {.discardable.} =
-        return this.layer.getYP() +% procCall RelativeRelationship(this).getY()
+        return this.layer.getYP() +% procCall(RelativeRelationship(this).getY())
 
 method getZ*(this: RelativeLayerRelationship): int32 {.discardable.} =
-        return this.layer.getZP() +% procCall RelativeRelationship(this).getZ()
+        return this.layer.getZP() +% procCall(RelativeRelationship(this).getZ())
 
 when declared(newRelativeLayerRelationshipHook3):
     newRelativeLayerRelationshipHook3 = proc (layer: AllBinaryLayer, point: GPoint, typesAllowedList: BasicArrayList): RelativeRelationship = newRelativeLayerRelationship(layer, point, typesAllowedList)

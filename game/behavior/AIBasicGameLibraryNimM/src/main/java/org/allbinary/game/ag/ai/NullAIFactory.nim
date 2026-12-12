@@ -61,7 +61,7 @@ proc initNullAIFactory*(this: NullAIFactory) =
     discard
 
 proc newNullAIFactory*(): NullAIFactory =
-    result = NullAIFactory()
+    result = jnewNamed(NullAIFactory(), "org.allbinary.game.ag.ai.NullAIFactory")
     initNullAIFactory(result)
 
 method getInstance*(this: NullAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

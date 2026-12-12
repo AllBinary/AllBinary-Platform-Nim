@@ -84,13 +84,13 @@ proc initVelocityWidget*(this: VelocityWidget, powerOfTenVelocity: int32, locati
         this.updateMaxHeight = 14
 
 proc newVelocityWidget*(powerOfTenVelocity: int32, location: int32, direction: int32, basicColor: BasicColor): VelocityWidget =
-    result = VelocityWidget()
+    result = jnewNamed(VelocityWidget(), "org.allbinary.game.layer.hud.basic.VelocityWidget")
     initVelocityWidget(result, powerOfTenVelocity, location, direction, basicColor)
 
 method updateMeasurement*(this: VelocityWidget, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.updateMaxWidth = font.getSize() *% (5 +% MathUtil.getInstance().getTotalDigits(this.powerOfTenVelocity) +% 1)
-        jSuperStatement(procCall BasicHud(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(BasicHud(this).updateMeasurement(graphics)))
         this.offset = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil.getMaxDigits()) +% MyFontProcessor.defaultStringWidth(font, 2)
         this.offset2 = this.offset -% MyFontProcessor.defaultStringWidth(font, this.totalDigits) -% MyFontProcessor.defaultStringWidth(font, 2)
 
@@ -118,7 +118,7 @@ method reduce*(this: VelocityWidget, value: int32) {.base.} =
         this.set(this.velocity -% value)
 
 method paint*(this: VelocityWidget, graphics: Graphics) {.base.} =
-        jSuperStatement(procCall BasicHud(this).paintDXY(graphics, this.string, 0, this.totalDigits, this.KILOMETERS_PER_HOUR_STR, 0, this.totalChars, this.offset2, this.offset))
+        jSuperStatement(procCall(BasicHud(this).paintDXY(graphics, this.string, 0, this.totalDigits, this.KILOMETERS_PER_HOUR_STR, 0, this.totalChars, this.offset2, this.offset)))
 
 when declared(newVelocityWidgetHook4):
     newVelocityWidgetHook4 = proc (powerOfTenVelocity: int32, location: int32, direction: int32, basicColor: BasicColor): BasicHud = newVelocityWidget(powerOfTenVelocity, location, direction, basicColor)

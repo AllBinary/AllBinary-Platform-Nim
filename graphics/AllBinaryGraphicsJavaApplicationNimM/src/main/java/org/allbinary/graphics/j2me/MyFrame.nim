@@ -407,7 +407,7 @@ proc initMyFrame*(this: MyFrame) =
         this.rotateJDialog = newRotateJDialog(this, false)
 
 proc newMyFrame*(): MyFrame =
-    result = MyFrame()
+    result = jnewNamed(MyFrame(), "org.allbinary.graphics.j2me.MyFrame")
     initMyFrame(result)
 
 method initComponents*(this: MyFrame) =

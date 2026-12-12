@@ -180,7 +180,7 @@ proc initImageCache*(this: ImageCache) =
         discard
 
 proc newImageCache*(): ImageCache =
-    result = ImageCache()
+    result = jnewNamed(ImageCache(), "org.allbinary.image.ImageCache")
     initImageCache(result)
 
 method firstProcess*(this: ImageCache) {.base.} =
@@ -373,12 +373,12 @@ method createImageFromInputStream*(this: ImageCache, key: JObject, inputStream: 
             while index < size:
                 defer: index = index +% 1
                 if key == resourceStringArray[index]:
-                    return this.creatImage(jstr(key))
+                    return this.creatImage(jCastString(key))
         this.runTask()
         let index: int32 = this.getIndex(key)
         let width: int32 = gdLazyResources.imageResourceWidthArray[index]
         let height: int32 = gdLazyResources.imageResourceHeightArray[index]
-        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.createImageLater(jstr(key), width, height)
+        let image: JQ_javax_microedition_lcdui_ImageModule.Image = this.createImageLater(jCastString(key), width, height)
         block:
             this.loadList.add(image)
         return image

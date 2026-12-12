@@ -69,7 +69,7 @@ proc initLayerPlacer*(this: LayerPlacer, layerInterfaceVisitor: LayerInterfaceVi
         this.dimension = dimension
 
 proc newLayerPlacer*(layerInterfaceVisitor: LayerInterfaceVisitor, dimension: GPoint): LayerPlacer =
-    result = LayerPlacer()
+    result = jnewNamed(LayerPlacer(), "org.allbinary.game.layer.LayerPlacer")
     initLayerPlacer(result, layerInterfaceVisitor, dimension)
 
 method processList*(this: LayerPlacer, list: BasicArrayList) {.base.} =

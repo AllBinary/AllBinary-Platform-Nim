@@ -34,7 +34,7 @@ proc initDiveAndDirectionalTrackingAICompositeVisitorFactory*(this: DiveAndDirec
     discard
 
 proc newDiveAndDirectionalTrackingAICompositeVisitorFactory*(): DiveAndDirectionalTrackingAICompositeVisitorFactory =
-    result = DiveAndDirectionalTrackingAICompositeVisitorFactory()
+    result = jnewNamed(DiveAndDirectionalTrackingAICompositeVisitorFactory(), "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAICompositeVisitorFactory")
     initDiveAndDirectionalTrackingAICompositeVisitorFactory(result)
 
 method getInstance*(this: DiveAndDirectionalTrackingAICompositeVisitorFactory, diveBombAI: DiveAndDirectionalTrackingAI): Visitor {.base, discardable.} =

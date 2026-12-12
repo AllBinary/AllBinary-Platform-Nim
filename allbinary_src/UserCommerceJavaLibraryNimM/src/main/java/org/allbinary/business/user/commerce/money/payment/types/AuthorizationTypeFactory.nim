@@ -65,7 +65,7 @@ proc initAuthorizationTypeFactory*(this: AuthorizationTypeFactory) =
     this.initFieldsAuthorizationTypeFactory()
 
 proc newAuthorizationTypeFactory*(): AuthorizationTypeFactory =
-    result = AuthorizationTypeFactory()
+    result = jnewNamed(AuthorizationTypeFactory(), "org.allbinary.business.user.commerce.money.payment.types.AuthorizationTypeFactory")
     initAuthorizationTypeFactory(result)
 
 proc getInstance*(t: typedesc[AuthorizationTypeFactory]): AuthorizationTypeFactory {.discardable.} =

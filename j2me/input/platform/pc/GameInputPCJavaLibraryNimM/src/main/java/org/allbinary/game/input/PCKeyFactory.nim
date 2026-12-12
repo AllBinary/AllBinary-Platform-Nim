@@ -233,7 +233,7 @@ proc initPCKeyFactory*(this: PCKeyFactory) =
     this.initFieldsPCKeyFactory()
 
 proc newPCKeyFactory*(): PCKeyFactory =
-    result = PCKeyFactory()
+    result = jnewNamed(PCKeyFactory(), "org.allbinary.game.input.PCKeyFactory")
     initPCKeyFactory(result)
 
 proc getInstance*(t: typedesc[PCKeyFactory]): PCKeyFactory {.discardable.} =

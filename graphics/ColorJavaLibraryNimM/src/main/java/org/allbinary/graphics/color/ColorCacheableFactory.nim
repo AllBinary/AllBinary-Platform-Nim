@@ -38,7 +38,7 @@ proc initColorCacheableFactory*(this: ColorCacheableFactory) =
         discard
 
 proc newColorCacheableFactory*(): ColorCacheableFactory =
-    result = ColorCacheableFactory()
+    result = jnewNamed(ColorCacheableFactory(), "org.allbinary.graphics.color.ColorCacheableFactory")
     initColorCacheableFactory(result)
 
 method getInstance*(this: ColorCacheableFactory, key: JObject): CacheableInterface {.discardable.} =

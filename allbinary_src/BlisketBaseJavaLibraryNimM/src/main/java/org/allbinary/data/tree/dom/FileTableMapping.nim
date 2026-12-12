@@ -60,7 +60,7 @@ proc initFileTableMapping*(this: FileTableMapping, file: AbFile) =
         this.file = file
 
 proc newFileTableMapping*(file: AbFile): FileTableMapping =
-    result = FileTableMapping()
+    result = jnewNamed(FileTableMapping(), "org.allbinary.data.tree.dom.FileTableMapping")
     initFileTableMapping(result, file)
 
 method getKey*(this: FileTableMapping): JObject {.discardable.} =

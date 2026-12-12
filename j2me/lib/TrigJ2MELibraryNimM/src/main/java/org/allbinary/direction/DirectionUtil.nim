@@ -77,7 +77,7 @@ proc initDirectionUtil*(this: DirectionUtil) =
         this.directionArray2[directionFactory.DOWN.getValue()] = angleFactory.DOWN
 
 proc newDirectionUtil*(): DirectionUtil =
-    result = DirectionUtil()
+    result = jnewNamed(DirectionUtil(), "org.allbinary.direction.DirectionUtil")
     initDirectionUtil(result)
 
 method getAngle*(this: DirectionUtil, direction: Direction): Angle {.base, discardable.} =

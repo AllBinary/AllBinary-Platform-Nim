@@ -34,7 +34,7 @@ proc initForcedLogUtil*(this: ForcedLogUtil) =
     discard
 
 proc newForcedLogUtil*(): ForcedLogUtil =
-    result = ForcedLogUtil()
+    result = jnewNamed(ForcedLogUtil(), "org.allbinary.logic.communication.log.ForcedLogUtil")
     initForcedLogUtil(result)
 
 proc log*(t: typedesc[ForcedLogUtil], message: string, anyType: JObject) =

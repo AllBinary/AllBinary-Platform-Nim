@@ -94,7 +94,7 @@ proc initPATH_GLOBALS*(this: PATH_GLOBALS) =
         this.VIEWS_PATH = stringBuffer.toString()
 
 proc newPATH_GLOBALS*(): PATH_GLOBALS =
-    result = PATH_GLOBALS()
+    result = jnewNamed(PATH_GLOBALS(), "org.allbinary.globals.PATH_GLOBALS")
     initPATH_GLOBALS(result)
 
 when defined(jStaticCheck):

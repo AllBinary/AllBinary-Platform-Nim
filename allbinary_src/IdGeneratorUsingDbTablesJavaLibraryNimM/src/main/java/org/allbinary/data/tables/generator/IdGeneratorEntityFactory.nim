@@ -40,7 +40,7 @@ proc initIdGeneratorEntityFactory*(this: IdGeneratorEntityFactory) =
         discard
 
 proc newIdGeneratorEntityFactory*(): IdGeneratorEntityFactory =
-    result = IdGeneratorEntityFactory()
+    result = jnewNamed(IdGeneratorEntityFactory(), "org.allbinary.data.tables.generator.IdGeneratorEntityFactory")
     initIdGeneratorEntityFactory(result)
 
 proc getInstance*(t: typedesc[IdGeneratorEntityFactory]): IdGeneratorEntityInterface {.discardable.} =

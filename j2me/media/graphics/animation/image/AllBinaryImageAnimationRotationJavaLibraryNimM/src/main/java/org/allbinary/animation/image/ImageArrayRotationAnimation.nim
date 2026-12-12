@@ -55,7 +55,7 @@ proc initImageArrayRotationAnimation*(this: ImageArrayRotationAnimation, imageAr
         this.initImageArray(imageArray, angleInfo, totalAngle)
 
 proc newImageArrayRotationAnimation*(imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, totalAngle: int32, animationBehavior: AnimationBehavior): ImageArrayRotationAnimation =
-    result = ImageArrayRotationAnimation()
+    result = jnewNamed(ImageArrayRotationAnimation(), "org.allbinary.animation.image.ImageArrayRotationAnimation")
     initImageArrayRotationAnimation(result, imageArray, angleInfo, totalAngle, animationBehavior)
 
 method initImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image], angleInfo: AngleInfo, totalAngle: int32) {.base.} =
@@ -65,7 +65,7 @@ method initImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[JQ_
             raise newJException("Exception", "Wrong Number of Frames")
 
 method setImageArray*(this: ImageArrayRotationAnimation, imageArray: JArray[JQ_javax_microedition_lcdui_ImageModule.Image]) =
-        jSuperStatement(procCall ImageArrayBaseRotationAnimation(this).setImageArray(imageArray))
+        jSuperStatement(procCall(ImageArrayBaseRotationAnimation(this).setImageArray(imageArray)))
         this.angleInfo.adjustAngle(0)
 
 when defined(jStaticCheck):

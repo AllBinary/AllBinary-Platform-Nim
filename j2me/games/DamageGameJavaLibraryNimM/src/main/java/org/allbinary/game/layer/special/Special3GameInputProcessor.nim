@@ -39,7 +39,7 @@ proc initSpecial3GameInputProcessor*(this: Special3GameInputProcessor, collidabl
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 
 proc newSpecial3GameInputProcessor*(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer): Special3GameInputProcessor =
-    result = Special3GameInputProcessor()
+    result = jnewNamed(Special3GameInputProcessor(), "org.allbinary.game.layer.special.Special3GameInputProcessor")
     initSpecial3GameInputProcessor(result, collidableDestroyableDamageableLayer)
 
 method processEvent*(this: Special3GameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent) =

@@ -44,7 +44,7 @@ proc initDynamicInitDb*(this: DynamicInitDb, abeClientInformation: AbeClientInfo
         this.setHelper(InitDbHelperFactory.getInstance(abeClientInformation))
 
 proc newDynamicInitDb*(abeClientInformation: AbeClientInformationInterface): DynamicInitDb =
-    result = DynamicInitDb()
+    result = jnewNamed(DynamicInitDb(), "org.allbinary.business.installer.DynamicInitDb")
     initDynamicInitDb(result, abeClientInformation)
 
 proc initDynamicInitDb*(this: DynamicInitDb, abeClientInformation: AbeClientInformationInterface, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface) =
@@ -52,7 +52,7 @@ proc initDynamicInitDb*(this: DynamicInitDb, abeClientInformation: AbeClientInfo
         this.setHelper(InitDbHelperFactory.getInstance(abeClientInformation, databaseConnectionInfoInterface))
 
 proc newDynamicInitDb*(abeClientInformation: AbeClientInformationInterface, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): DynamicInitDb =
-    result = DynamicInitDb()
+    result = jnewNamed(DynamicInitDb(), "org.allbinary.business.installer.DynamicInitDb")
     initDynamicInitDb(result, abeClientInformation, databaseConnectionInfoInterface)
 
 when declared(newDynamicInitDbHook1):

@@ -90,11 +90,11 @@ proc initDownGameKeyEventHandler*(this: DownGameKeyEventHandler) =
         discard
 
 proc newDownGameKeyEventHandler*(): DownGameKeyEventHandler =
-    result = DownGameKeyEventHandler()
+    result = jnewNamed(DownGameKeyEventHandler(), "org.allbinary.game.input.event.DownGameKeyEventHandler")
     initDownGameKeyEventHandler(result)
 
 method removeAllListeners*(this: DownGameKeyEventHandler) =
-        jSuperStatement(procCall DownGameKeyEventHandlerBase(this).removeAllListeners())
+        jSuperStatement(procCall(DownGameKeyEventHandlerBase(this).removeAllListeners()))
         block:
             var index: int32 = DownGameKeyEventHandler.instanceArray.length -% 1
             while index >= 0:
@@ -102,7 +102,7 @@ method removeAllListeners*(this: DownGameKeyEventHandler) =
                 DownGameKeyEventHandler.instanceArray[index].removeAllListeners()
 
 method removeListenerSingleThreaded*(this: DownGameKeyEventHandler, eventListenerInterface: EventListenerInterface) =
-        jSuperStatement(procCall DownGameKeyEventHandlerBase(this).removeListenerSingleThreaded(eventListenerInterface))
+        jSuperStatement(procCall(DownGameKeyEventHandlerBase(this).removeListenerSingleThreaded(eventListenerInterface)))
         block:
             var index: int32 = DownGameKeyEventHandler.instanceArray.length -% 1
             while index >= 0:
@@ -110,7 +110,7 @@ method removeListenerSingleThreaded*(this: DownGameKeyEventHandler, eventListene
                 DownGameKeyEventHandler.instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
 
 method removeListener*(this: DownGameKeyEventHandler, eventListenerInterface: EventListenerInterface) =
-        jSuperStatement(procCall DownGameKeyEventHandlerBase(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(DownGameKeyEventHandlerBase(this).removeListener(eventListenerInterface)))
         block:
             var index: int32 = DownGameKeyEventHandler.instanceArray.length -% 1
             while index >= 0:

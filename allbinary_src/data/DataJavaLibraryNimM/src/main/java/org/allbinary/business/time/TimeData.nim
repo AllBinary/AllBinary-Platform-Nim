@@ -60,7 +60,7 @@ proc initTimeData*(this: TimeData) =
         discard
 
 proc newTimeData*(): TimeData =
-    result = TimeData()
+    result = jnewNamed(TimeData(), "org.allbinary.business.time.TimeData")
     initTimeData(result)
 
 when defined(jStaticCheck):

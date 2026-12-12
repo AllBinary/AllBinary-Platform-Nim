@@ -58,7 +58,7 @@ proc initXslData*(this: XslData) =
         discard
 
 proc newXslData*(): XslData =
-    result = XslData()
+    result = jnewNamed(XslData(), "org.allbinary.logic.visual.transform.template.XslData")
     initXslData(result)
 
 when defined(jStaticCheck):

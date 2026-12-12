@@ -69,7 +69,7 @@ proc initXmlRpcRemoteLicenseRegistrationClient*(this: XmlRpcRemoteLicenseRegistr
         this.setServer(0)
 
 proc newXmlRpcRemoteLicenseRegistrationClient*(clientInfo: AbeClientInformationInterface): XmlRpcRemoteLicenseRegistrationClient =
-    result = XmlRpcRemoteLicenseRegistrationClient()
+    result = jnewNamed(XmlRpcRemoteLicenseRegistrationClient(), "org.allbinary.logic.system.security.licensing.registration.XmlRpcRemoteLicenseRegistrationClient")
     initXmlRpcRemoteLicenseRegistrationClient(result, clientInfo)
 
 method get*(this: XmlRpcRemoteLicenseRegistrationClient, anyType: JObject, cryptInterface: CryptInterface): JObject {.base, discardable.} =

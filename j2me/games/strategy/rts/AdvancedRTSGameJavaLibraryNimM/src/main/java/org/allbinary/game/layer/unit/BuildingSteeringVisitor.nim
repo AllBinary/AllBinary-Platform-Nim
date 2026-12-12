@@ -59,7 +59,7 @@ proc initBuildingSteeringVisitor*(this: BuildingSteeringVisitor, jouter: UnitWay
     this.initFieldsBuildingSteeringVisitor()
 
 proc newBuildingSteeringVisitor*(jouter: UnitWaypointBehavior2): BuildingSteeringVisitor =
-    result = BuildingSteeringVisitor()
+    result = jnewNamed(BuildingSteeringVisitor(), "org.allbinary.game.layer.unit.BuildingSteeringVisitor")
     initBuildingSteeringVisitor(result, jouter)
 
 method visit*(this: BuildingSteeringVisitor, anyType: JObject): JObject {.discardable.} =

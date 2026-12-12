@@ -41,7 +41,7 @@ proc initAffiliateUserFactory*(this: AffiliateUserFactory) =
         discard
 
 proc newAffiliateUserFactory*(): AffiliateUserFactory =
-    result = AffiliateUserFactory()
+    result = jnewNamed(AffiliateUserFactory(), "org.allbinary.business.user.modules.customer.affiliate.AffiliateUserFactory")
     initAffiliateUserFactory(result)
 
 method getInstance*(this: AffiliateUserFactory): UserInterface {.discardable.} =

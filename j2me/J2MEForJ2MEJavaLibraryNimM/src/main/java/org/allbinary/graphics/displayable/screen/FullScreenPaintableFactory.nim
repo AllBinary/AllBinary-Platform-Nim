@@ -55,7 +55,7 @@ proc initFullScreenPaintableFactory*(this: FullScreenPaintableFactory) =
     this.initFieldsFullScreenPaintableFactory()
 
 proc newFullScreenPaintableFactory*(): FullScreenPaintableFactory =
-    result = FullScreenPaintableFactory()
+    result = jnewNamed(FullScreenPaintableFactory(), "org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory")
     initFullScreenPaintableFactory(result)
 
 proc getInstance*(t: typedesc[FullScreenPaintableFactory]): FullScreenPaintableFactory {.discardable.} =

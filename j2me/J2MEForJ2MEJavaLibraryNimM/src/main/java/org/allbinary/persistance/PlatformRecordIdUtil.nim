@@ -58,7 +58,7 @@ proc initPlatformRecordIdUtil*(this: PlatformRecordIdUtil) =
     this.initFieldsPlatformRecordIdUtil()
 
 proc newPlatformRecordIdUtil*(): PlatformRecordIdUtil =
-    result = PlatformRecordIdUtil()
+    result = jnewNamed(PlatformRecordIdUtil(), "org.allbinary.persistance.PlatformRecordIdUtil")
     initPlatformRecordIdUtil(result)
 
 proc getInstance*(t: typedesc[PlatformRecordIdUtil]): PlatformRecordIdUtil {.discardable.} =

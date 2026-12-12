@@ -59,27 +59,27 @@ proc initTopToBottomImageAnimation*(this: TopToBottomImageAnimation, image: JQ_j
             this.setFrame(this.getSize() -% 1)
 
 proc newTopToBottomImageAnimation*(image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], animationBehavior: AnimationBehavior): TopToBottomImageAnimation =
-    result = TopToBottomImageAnimation()
+    result = jnewNamed(TopToBottomImageAnimation(), "org.allbinary.animation.image.TopToBottomImageAnimation")
     initTopToBottomImageAnimation(result, image, sequenceArray, animationBehavior)
 
 method nextFrame*(this: TopToBottomImageAnimation) =
         if this.getSequence()[0] == -1:
-            jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).previousFrame()))
             discard
         else:
-            jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).nextFrame()))
         this.update()
 
 method previousFrame*(this: TopToBottomImageAnimation) =
         if this.getSequence()[0] == -1:
-            jSuperStatement(procCall ImageSegmentAnimation(this).nextFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).nextFrame()))
             discard
         else:
-            jSuperStatement(procCall ImageSegmentAnimation(this).previousFrame())
+            jSuperStatement(procCall(ImageSegmentAnimation(this).previousFrame()))
         this.update()
 
 method setFrame*(this: TopToBottomImageAnimation, index: int32) =
-        jSuperStatement(procCall ImageSegmentAnimation(this).setFrame(index))
+        jSuperStatement(procCall(ImageSegmentAnimation(this).setFrame(index)))
         this.update()
 
 method update*(this: TopToBottomImageAnimation) {.base.} =

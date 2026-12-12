@@ -73,7 +73,7 @@ proc initFtpConfigurationView*(this: FtpConfigurationView, node: Node) =
         this.getFtpConfigurationInterface().setPath(path)
 
 proc newFtpConfigurationView*(node: Node): FtpConfigurationView =
-    result = FtpConfigurationView()
+    result = jnewNamed(FtpConfigurationView(), "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationView")
     initFtpConfigurationView(result, node)
 
 proc initFtpConfigurationView*(this: FtpConfigurationView, ftpConfigurationInterface: FtpConfigurationInterface) =
@@ -81,7 +81,7 @@ proc initFtpConfigurationView*(this: FtpConfigurationView, ftpConfigurationInter
         this.setFtpConfigurationInterface(ftpConfigurationInterface)
 
 proc newFtpConfigurationView*(ftpConfigurationInterface: FtpConfigurationInterface): FtpConfigurationView =
-    result = FtpConfigurationView()
+    result = jnewNamed(FtpConfigurationView(), "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationView")
     initFtpConfigurationView(result, ftpConfigurationInterface)
 
 method toXmlNode*(this: FtpConfigurationView, document: Document): Node {.discardable.} =

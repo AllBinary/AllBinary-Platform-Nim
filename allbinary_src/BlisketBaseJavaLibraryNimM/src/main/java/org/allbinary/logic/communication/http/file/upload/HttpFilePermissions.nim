@@ -71,7 +71,7 @@ proc initHttpFilePermissions*(this: HttpFilePermissions, fullPath: AbPath) =
             this.logUtil.putF(jstr("User Roles: ") & jstr(this.userRoles), this, this.commonStrings.CONSTRUCTOR)
 
 proc newHttpFilePermissions*(fullPath: AbPath): HttpFilePermissions =
-    result = HttpFilePermissions()
+    result = jnewNamed(HttpFilePermissions(), "org.allbinary.logic.communication.http.file.upload.HttpFilePermissions")
     initHttpFilePermissions(result, fullPath)
 
 method isFile*(this: HttpFilePermissions): bool {.base, discardable.} =

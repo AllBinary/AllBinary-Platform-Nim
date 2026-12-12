@@ -48,12 +48,12 @@ proc initSimpleGravityVelocityMovement*(this: SimpleGravityVelocityMovement, spe
         this.initFieldsSimpleGravityVelocityMovement()
 
 proc newSimpleGravityVelocityMovement*(speedBasicDecimal: BasicDecimal): SimpleGravityVelocityMovement =
-    result = SimpleGravityVelocityMovement()
+    result = jnewNamed(SimpleGravityVelocityMovement(), "org.allbinary.physics.movement.SimpleGravityVelocityMovement")
     initSimpleGravityVelocityMovement(result, speedBasicDecimal)
 
 method process*(this: SimpleGravityVelocityMovement, layer: AllBinaryGameLayer) =
         this.gravityUtil.process(this.getVelocityProperties(), this.gravityUtil.GAME_GRAVITY_VELOCITY)
-        jSuperStatement(procCall BasicConstantVelocityMovement(this).process(layer))
+        jSuperStatement(procCall(BasicConstantVelocityMovement(this).process(layer)))
 
 when declared(newSimpleGravityVelocityMovementHook1):
     newSimpleGravityVelocityMovementHook1 = proc (speedBasicDecimal: BasicDecimal): BasicConstantVelocityMovement = newSimpleGravityVelocityMovement(speedBasicDecimal)

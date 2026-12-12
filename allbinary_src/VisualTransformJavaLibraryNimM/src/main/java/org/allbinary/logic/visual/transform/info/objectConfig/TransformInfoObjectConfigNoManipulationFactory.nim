@@ -79,7 +79,7 @@ proc initTransformInfoObjectConfigNoManipulationFactory*(this: TransformInfoObje
         discard
 
 proc newTransformInfoObjectConfigNoManipulationFactory*(): TransformInfoObjectConfigNoManipulationFactory =
-    result = TransformInfoObjectConfigNoManipulationFactory()
+    result = jnewNamed(TransformInfoObjectConfigNoManipulationFactory(), "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory")
     initTransformInfoObjectConfigNoManipulationFactory(result)
 
 method getInstance*(this: TransformInfoObjectConfigNoManipulationFactory, transformInfoInterface: TransformInfoInterface, objectConfigFileAbPath: AbPath): TransformInfoObjectConfigInterface {.base, discardable.} =

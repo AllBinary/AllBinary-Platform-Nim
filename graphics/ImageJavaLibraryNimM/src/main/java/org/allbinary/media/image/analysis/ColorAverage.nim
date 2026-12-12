@@ -54,7 +54,7 @@ proc initColorAverage*(this: ColorAverage) =
         this.setAvgBlue(0)
 
 proc newColorAverage*(): ColorAverage =
-    result = ColorAverage()
+    result = jnewNamed(ColorAverage(), "org.allbinary.media.image.analysis.ColorAverage")
     initColorAverage(result)
 
 method toString*(this: ColorAverage): string {.discardable.} =

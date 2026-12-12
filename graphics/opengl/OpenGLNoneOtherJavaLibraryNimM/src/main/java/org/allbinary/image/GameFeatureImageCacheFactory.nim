@@ -36,7 +36,7 @@ proc initGameFeatureImageCacheFactory*(this: GameFeatureImageCacheFactory) =
     discard
 
 proc newGameFeatureImageCacheFactory*(): GameFeatureImageCacheFactory =
-    result = GameFeatureImageCacheFactory()
+    result = jnewNamed(GameFeatureImageCacheFactory(), "org.allbinary.image.GameFeatureImageCacheFactory")
     initGameFeatureImageCacheFactory(result)
 
 proc getInstance*(t: typedesc[GameFeatureImageCacheFactory]): ImageCache {.discardable.} =

@@ -213,7 +213,7 @@ proc initPaymentTransactionKeysFactory*(this: PaymentTransactionKeysFactory) =
     this.initFieldsPaymentTransactionKeysFactory()
 
 proc newPaymentTransactionKeysFactory*(): PaymentTransactionKeysFactory =
-    result = PaymentTransactionKeysFactory()
+    result = jnewNamed(PaymentTransactionKeysFactory(), "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory")
     initPaymentTransactionKeysFactory(result)
 
 proc getInstance*(t: typedesc[PaymentTransactionKeysFactory]): PaymentTransactionKeysFactory {.discardable.} =

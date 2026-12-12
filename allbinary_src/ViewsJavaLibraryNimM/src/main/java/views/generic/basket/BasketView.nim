@@ -84,7 +84,7 @@ proc initBasketView*(this: BasketView, transformInfoInterface: TransformInfoInte
         this.request = HttpServletRequest(JObject(this.getPageContext().getRequest()))
 
 proc newBasketView*(transformInfoInterface: TransformInfoInterface): BasketView =
-    result = BasketView()
+    result = jnewNamed(BasketView(), "views.generic.basket.BasketView")
     initBasketView(result, transformInfoInterface)
 
 method toXmlNode*(this: BasketView, document: Document): Node {.base, discardable.} =
@@ -101,7 +101,7 @@ method toXmlNode*(this: BasketView, document: Document): Node {.base, discardabl
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var product: string = jNewString(jstr(productArray[index]))
+                    var product: string = jNewString(jCastString(productArray[index]))
                     var itemInterface: ItemInterface = inventoryEntity.getItem(product)
                     if (not jIsNil(itemInterface)):
                         var basicItemView: BasicItemView = newBasicItemView(itemInterface, newBasicArrayListD())
@@ -142,7 +142,7 @@ method addDomNodeInterfaces*(this: BasketView) {.base.} =
 method view*(this: BasketView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

@@ -42,7 +42,7 @@ proc initHtmlTag*(this: HtmlTag) =
         this.otherAttributes = StdUtil.getInstance().createHashMap()
 
 proc newHtmlTag*(): HtmlTag =
-    result = HtmlTag()
+    result = jnewNamed(HtmlTag(), "org.allbinary.logic.visual.dhtml.html.HtmlTag")
     initHtmlTag(result)
 
 method addAttribute*(this: HtmlTag, key: string, value: string) {.base.} =

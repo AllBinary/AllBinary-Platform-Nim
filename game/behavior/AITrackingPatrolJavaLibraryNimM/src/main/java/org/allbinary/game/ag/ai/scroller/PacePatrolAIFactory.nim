@@ -46,7 +46,7 @@ proc initPacePatrolAIFactory*(this: PacePatrolAIFactory) =
     discard
 
 proc newPacePatrolAIFactory*(): PacePatrolAIFactory =
-    result = PacePatrolAIFactory()
+    result = jnewNamed(PacePatrolAIFactory(), "org.allbinary.game.ag.ai.scroller.PacePatrolAIFactory")
     initPacePatrolAIFactory(result)
 
 method getInstance*(this: PacePatrolAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

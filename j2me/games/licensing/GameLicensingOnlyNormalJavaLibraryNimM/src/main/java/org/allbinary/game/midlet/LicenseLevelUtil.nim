@@ -46,7 +46,7 @@ proc initLicenseLevelUtil*(this: LicenseLevelUtil) =
     discard
 
 proc newLicenseLevelUtil*(): LicenseLevelUtil =
-    result = LicenseLevelUtil()
+    result = jnewNamed(LicenseLevelUtil(), "org.allbinary.game.midlet.LicenseLevelUtil")
     initLicenseLevelUtil(result)
 
 proc getInstance*(t: typedesc[LicenseLevelUtil]): LicenseLevelUtil {.discardable.} =

@@ -56,7 +56,7 @@ proc initMotionEventCircularPool*(this: MotionEventCircularPool, id: int32) =
         this.eventPool.initAllBinaryEventCircularPool(newMotionEventFactory(this.eventPool, id))
 
 proc newMotionEventCircularPool*(id: int32): MotionEventCircularPool =
-    result = MotionEventCircularPool()
+    result = jnewNamed(MotionEventCircularPool(), "org.allbinary.input.motion.gesture.observer.MotionEventCircularPool")
     initMotionEventCircularPool(result, id)
 
 method getInstance*(this: MotionEventCircularPool, motionGestureInput: MotionGestureInput): MotionGestureEvent {.base, discardable.} =

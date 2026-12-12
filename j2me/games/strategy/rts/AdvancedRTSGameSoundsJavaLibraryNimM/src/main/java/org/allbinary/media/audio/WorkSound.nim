@@ -52,7 +52,7 @@ proc initWorkSound*(this: WorkSound) =
         initCompositeSound(this, "resource:/wav/work.wav")
 
 proc newWorkSound*(): WorkSound =
-    result = WorkSound()
+    result = jnewNamed(WorkSound(), "org.allbinary.media.audio.WorkSound")
     initWorkSound(result)
 
 proc getInstance*(t: typedesc[WorkSound]): Sound {.discardable.} =

@@ -76,7 +76,7 @@ proc initNewPasswordEmail*(this: NewPasswordEmail, abeClientInformation: AbeClie
         this.newPassword = newPassword
 
 proc newNewPasswordEmail*(abeClientInformation: AbeClientInformationInterface, userInterface: UserInterface, newPassword: string): NewPasswordEmail =
-    result = NewPasswordEmail()
+    result = jnewNamed(NewPasswordEmail(), "org.allbinary.logic.communication.smtp.email.NewPasswordEmail")
     initNewPasswordEmail(result, abeClientInformation, userInterface, newPassword)
 
 method process*(this: NewPasswordEmail) {.base.} =

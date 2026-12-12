@@ -51,7 +51,7 @@ proc initLockedUtil*(this: LockedUtil) =
     discard
 
 proc newLockedUtil*(): LockedUtil =
-    result = LockedUtil()
+    result = jnewNamed(LockedUtil(), "org.allbinary.logic.system.security.licensing.LockedUtil")
     initLockedUtil(result)
 
 proc getInstance*(t: typedesc[LockedUtil]): LockedUtil {.discardable.} =

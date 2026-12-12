@@ -56,7 +56,7 @@ proc initBasicColorSetUtil*(this: BasicColorSetUtil) =
         discard
 
 proc newBasicColorSetUtil*(): BasicColorSetUtil =
-    result = BasicColorSetUtil()
+    result = jnewNamed(BasicColorSetUtil(), "org.allbinary.graphics.color.BasicColorSetUtil")
     initBasicColorSetUtil(result)
 
 method setBasicColorP*(this: BasicColorSetUtil, graphics: Graphics, basicColor: BasicColor) {.base.} =

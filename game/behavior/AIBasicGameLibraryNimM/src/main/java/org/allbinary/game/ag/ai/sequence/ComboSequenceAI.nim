@@ -41,7 +41,7 @@ proc initComboSequenceAI*(this: ComboSequenceAI, artificialIntelligenceInterface
         initSequenceAI(this, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 
 proc newComboSequenceAI*(artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ComboSequenceAI =
-    result = ComboSequenceAI()
+    result = jnewNamed(ComboSequenceAI(), "org.allbinary.game.ag.ai.sequence.ComboSequenceAI")
     initComboSequenceAI(result, artificialIntelligenceInterface, ownerLayerInterface, gameInput)
 
 method processAI*(this: ComboSequenceAI, allBinaryLayerManager: AllBinaryLayerManager) =
@@ -52,7 +52,7 @@ method processAI*(this: ComboSequenceAI, allBinaryLayerManager: AllBinaryLayerMa
             while index < size:
                 defer: index = index +% 1
                 this.setIndex(index)
-                jSuperStatement(procCall SequenceAI(this).processAI(allBinaryLayerManager))
+                jSuperStatement(procCall(SequenceAI(this).processAI(allBinaryLayerManager)))
 
 when declared(newComboSequenceAIHook3):
     newComboSequenceAIHook3 = proc (artificialIntelligenceInterface: JArray[ArtificialIntelligenceInterface], ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): SequenceAI = newComboSequenceAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput)

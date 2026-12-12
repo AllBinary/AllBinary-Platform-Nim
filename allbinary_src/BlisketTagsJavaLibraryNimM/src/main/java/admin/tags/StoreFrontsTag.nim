@@ -63,14 +63,14 @@ proc initStoreFrontsTag*(this: StoreFrontsTag) =
         this.setTagRequestHelperFactory(newStoreFrontsRequestHelperFactory())
 
 proc newStoreFrontsTag*(): StoreFrontsTag =
-    result = StoreFrontsTag()
+    result = jnewNamed(StoreFrontsTag(), "admin.tags.StoreFrontsTag")
     initStoreFrontsTag(result)
 
 method generateSelect*(this: StoreFrontsTag): string {.discardable.} =
         try:
             var anyType: JObject = this.getTagHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var `method`: Method = jClassName(anyType).getMethod("generateSelect", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -88,7 +88,7 @@ method install*(this: StoreFrontsTag): string {.discardable.} =
         try:
             var anyType: JObject = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var `method`: Method = jClassName(anyType).getMethod("install", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -106,7 +106,7 @@ method sendStoreCreatedEmails*(this: StoreFrontsTag): string {.discardable.} =
         try:
             var anyType: JObject = this.getTagRequestHelperFactoryInterface().getInstance(this.getPropertiesHashMap(), this.pageContext)
             var `method`: Method = jClassName(anyType).getMethod("sendStoreCreatedEmails", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -139,7 +139,7 @@ method doStartTag*(this: StoreFrontsTag): int32 {.discardable.} =
                         this.sendStoreCreatedEmails()
                         discard
                     else:
-                        return procCall TableTag(this).doStartTag()
+                        return procCall(TableTag(this).doStartTag())
             return TableTag.SKIP_BODY
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

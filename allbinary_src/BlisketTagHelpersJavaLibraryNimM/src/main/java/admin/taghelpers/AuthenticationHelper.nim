@@ -105,7 +105,7 @@ proc initAuthenticationHelper*(this: AuthenticationHelper, hashMap: HashMap, pag
         initAuthenticationHelper(this, hashMap, HttpServletRequest(JObject(pageContext.getRequest())))
 
 proc newAuthenticationHelper*(hashMap: HashMap, pageContext: PageContext): AuthenticationHelper =
-    result = AuthenticationHelper()
+    result = jnewNamed(AuthenticationHelper(), "admin.taghelpers.AuthenticationHelper")
     initAuthenticationHelper(result, hashMap, pageContext)
 
 proc initAuthenticationHelper*(this: AuthenticationHelper, hashMap: HashMap, httpServletRequest: HttpServletRequest) =
@@ -117,7 +117,7 @@ proc initAuthenticationHelper*(this: AuthenticationHelper, hashMap: HashMap, htt
             this.logUtil.putF(this.outputSessionInfo(), this, this.commonStrings.CONSTRUCTOR)
 
 proc newAuthenticationHelper*(hashMap: HashMap, httpServletRequest: HttpServletRequest): AuthenticationHelper =
-    result = AuthenticationHelper()
+    result = jnewNamed(AuthenticationHelper(), "admin.taghelpers.AuthenticationHelper")
     initAuthenticationHelper(result, hashMap, httpServletRequest)
 
 method getFormData*(this: AuthenticationHelper) {.base.} =

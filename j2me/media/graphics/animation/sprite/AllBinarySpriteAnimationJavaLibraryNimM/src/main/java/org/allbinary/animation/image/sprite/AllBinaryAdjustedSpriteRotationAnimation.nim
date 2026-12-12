@@ -52,7 +52,7 @@ proc initAllBinaryAdjustedSpriteRotationAnimation*(this: AllBinaryAdjustedSprite
         this.dy = dy
 
 proc newAllBinaryAdjustedSpriteRotationAnimation*(sprite: Sprite, image: JQ_javax_microedition_lcdui_ImageModule.Image, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedSpriteRotationAnimation =
-    result = AllBinaryAdjustedSpriteRotationAnimation()
+    result = jnewNamed(AllBinaryAdjustedSpriteRotationAnimation(), "org.allbinary.animation.image.sprite.AllBinaryAdjustedSpriteRotationAnimation")
     initAllBinaryAdjustedSpriteRotationAnimation(result, sprite, image, dx, dy, animationBehavior)
 
 method paintXY*(this: AllBinaryAdjustedSpriteRotationAnimation, g: Graphics, x: int32, y: int32) =

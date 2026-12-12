@@ -43,7 +43,7 @@ proc initItemFactoryUnused*(this: ItemFactoryUnused) =
         discard
 
 proc newItemFactoryUnused*(): ItemFactoryUnused =
-    result = ItemFactoryUnused()
+    result = jnewNamed(ItemFactoryUnused(), "org.allbinary.business.user.commerce.inventory.item.ItemFactoryUnused")
     initItemFactoryUnused(result)
 
 proc getInstance*(t: typedesc[ItemFactoryUnused], hashMap: HashMap): TableMappingInterface {.discardable.} =

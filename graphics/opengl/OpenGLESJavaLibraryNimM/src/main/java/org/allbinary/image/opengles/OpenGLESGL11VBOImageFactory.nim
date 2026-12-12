@@ -40,7 +40,7 @@ proc initOpenGLESGL11VBOImageFactory*(this: OpenGLESGL11VBOImageFactory) =
     initOpenGLImageFactory(this)
 
 proc newOpenGLESGL11VBOImageFactory*(): OpenGLESGL11VBOImageFactory =
-    result = OpenGLESGL11VBOImageFactory()
+    result = jnewNamed(OpenGLESGL11VBOImageFactory(), "org.allbinary.image.opengles.OpenGLESGL11VBOImageFactory")
     initOpenGLESGL11VBOImageFactory(result)
 
 method getInstance*(this: OpenGLESGL11VBOImageFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, bitmapFactory: PlatformBitmapBaseFactory, textureFactory: PlatformTextureBaseFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =

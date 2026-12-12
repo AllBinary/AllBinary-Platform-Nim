@@ -51,7 +51,7 @@ proc initSimpleGeographicMapCellPositionFactory*(this: SimpleGeographicMapCellPo
     discard
 
 proc newSimpleGeographicMapCellPositionFactory*(): SimpleGeographicMapCellPositionFactory =
-    result = SimpleGeographicMapCellPositionFactory()
+    result = jnewNamed(SimpleGeographicMapCellPositionFactory(), "org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
     initSimpleGeographicMapCellPositionFactory(result)
 
 method getInstance*(this: SimpleGeographicMapCellPositionFactory, geographicMapInterface: BasicGeographicMap, i_column: int32, i_row: int32, columns: int32, rows: int32, width: int32, height: int32): GeographicMapCellPosition {.discardable.} =

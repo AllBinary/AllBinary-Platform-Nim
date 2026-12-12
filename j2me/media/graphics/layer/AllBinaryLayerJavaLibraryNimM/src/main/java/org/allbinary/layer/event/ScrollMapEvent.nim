@@ -46,7 +46,7 @@ proc initScrollMapEvent*(this: ScrollMapEvent, anyType: JObject) =
         this.initFieldsScrollMapEvent()
 
 proc newScrollMapEvent*(anyType: JObject): ScrollMapEvent =
-    result = ScrollMapEvent()
+    result = jnewNamed(ScrollMapEvent(), "org.allbinary.layer.event.ScrollMapEvent")
     initScrollMapEvent(result, anyType)
 
 method setDx*(this: ScrollMapEvent, dx: int32) {.base.} =

@@ -79,7 +79,7 @@ proc initPathFindingInfo*(this: PathFindingInfo, pathFindingNodeCostInfoFactoryI
         this.endPathFindingNodeList = endPathFindingNodeList
 
 proc newPathFindingInfo*(pathFindingNodeCostInfoFactoryInterface: PathFindingNodeCostInfoFactoryBase, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList): PathFindingInfo =
-    result = PathFindingInfo()
+    result = jnewNamed(PathFindingInfo(), "org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
     initPathFindingInfo(result, pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList)
 
 method getStartPathFindingNodeList*(this: PathFindingInfo): BasicArrayList {.discardable.} =

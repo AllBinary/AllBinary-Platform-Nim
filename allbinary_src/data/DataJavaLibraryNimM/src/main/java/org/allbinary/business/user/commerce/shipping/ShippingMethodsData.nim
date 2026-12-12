@@ -164,6 +164,6 @@ proc initShippingMethodsData*(this: ShippingMethodsData) =
     discard
 
 proc newShippingMethodsData*(): ShippingMethodsData =
-    result = ShippingMethodsData()
+    result = jnewNamed(ShippingMethodsData(), "org.allbinary.business.user.commerce.shipping.ShippingMethodsData")
     initShippingMethodsData(result)
 

@@ -50,7 +50,7 @@ proc initAbResponseHandler*(this: AbResponseHandler) =
         discard
 
 proc newAbResponseHandler*(): AbResponseHandler =
-    result = AbResponseHandler()
+    result = jnewNamed(AbResponseHandler(), "org.allbinary.logic.communication.http.request.AbResponseHandler")
     initAbResponseHandler(result)
 
 proc sendJspTagRedirect*(t: typedesc[AbResponseHandler], pageContext: PageContext, e: JException) =

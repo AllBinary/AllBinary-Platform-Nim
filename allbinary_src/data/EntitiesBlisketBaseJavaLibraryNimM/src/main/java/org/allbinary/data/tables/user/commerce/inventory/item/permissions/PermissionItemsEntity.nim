@@ -74,12 +74,12 @@ proc initPermissionItemsEntity*(this: PermissionItemsEntity) =
         this.setTableName(this.tableNameOfPermissionItemsEntity)
 
 proc newPermissionItemsEntity*(): PermissionItemsEntity =
-    result = PermissionItemsEntity()
+    result = jnewNamed(PermissionItemsEntity(), "org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntity")
     initPermissionItemsEntity(result)
 
 method insert*(this: PermissionItemsEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPermissionItemsEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -89,7 +89,7 @@ method insert*(this: PermissionItemsEntity, values: BasicArrayList) =
 
 method delete*(this: PermissionItemsEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.ID, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(this.basicItemData.ID, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPermissionItemsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -104,13 +104,13 @@ method createTableStatement*(this: PermissionItemsEntity): string {.base, discar
         return stringBuffer.toString()
 
 method createTable*(this: PermissionItemsEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method update*(this: PermissionItemsEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.ID, jstr(updatedValues.get(this.basicItemData.ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(this.basicItemData.ID, jCastString(updatedValues.get(this.basicItemData.ID)), updatedValues)))
 
 method dropTable*(this: PermissionItemsEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newPermissionItemsEntityHook0):
     newPermissionItemsEntityHook0 = proc (): AbSqlBean = newPermissionItemsEntity()

@@ -52,7 +52,7 @@ proc initBufferedImageCacheable*(this: BufferedImageCacheable, key: BufferedImag
         this.setBufferedImage(newBufferedImage(key.getWidth(), key.getHeight(), key.getType()))
 
 proc newBufferedImageCacheable*(key: BufferedImageInfo): BufferedImageCacheable =
-    result = BufferedImageCacheable()
+    result = jnewNamed(BufferedImageCacheable(), "org.allbinary.media.image.cache.BufferedImageCacheable")
     initBufferedImageCacheable(result, key)
 
 method getKey*(this: BufferedImageCacheable): JObject {.discardable.} =

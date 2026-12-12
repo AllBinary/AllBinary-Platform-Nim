@@ -83,7 +83,7 @@ proc initVelocityProperties*(this: VelocityProperties, maxForwardVelocity: int32
         this.setMaxReverseVelocity(maxReverseVelocity)
 
 proc newVelocityProperties*(maxForwardVelocity: int32, maxReverseVelocity: int32): VelocityProperties =
-    result = VelocityProperties()
+    result = jnewNamed(VelocityProperties(), "org.allbinary.game.physics.velocity.VelocityProperties")
     initVelocityProperties(result, maxForwardVelocity, maxReverseVelocity)
 
 method getMaxForwardVelocity*(this: VelocityProperties): int32 {.discardable.} =
@@ -160,11 +160,11 @@ method isOverXYMaxVelocity*(this: VelocityProperties, maxVelocity: int32): bool 
         return false
 
 method setVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, otherAngle: int32) =
-        jSuperStatement(procCall BasicVelocityProperties(this).setVelocityi(magnitude, angle, otherAngle))
+        jSuperStatement(procCall(BasicVelocityProperties(this).setVelocityi(magnitude, angle, otherAngle)))
         this.limitXYToForwardAndReverseMaxVelocity()
 
 method addVelocityi*(this: VelocityProperties, magnitude: int64, angle: int32, otherAngle: int32) =
-        jSuperStatement(procCall BasicVelocityProperties(this).addVelocityi(magnitude, angle, otherAngle))
+        jSuperStatement(procCall(BasicVelocityProperties(this).addVelocityi(magnitude, angle, otherAngle)))
         this.limitXYToForwardAndReverseMaxVelocity()
 
 when defined(jStaticCheck):

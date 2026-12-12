@@ -67,7 +67,7 @@ proc initScaleProcessor*(this: ScaleProcessor) =
     this.initFieldsScaleProcessor()
 
 proc newScaleProcessor*(): ScaleProcessor =
-    result = ScaleProcessor()
+    result = jnewNamed(ScaleProcessor(), "org.allbinary.animation.image.ScaleProcessor")
     initScaleProcessor(result)
 
 proc getInstance*(t: typedesc[ScaleProcessor]): ScaleBaseProcessor {.discardable.} =

@@ -76,7 +76,7 @@ proc initVectorMirrorGenerator*(this: VectorMirrorGenerator) =
         discard
 
 proc newVectorMirrorGenerator*(): VectorMirrorGenerator =
-    result = VectorMirrorGenerator()
+    result = jnewNamed(VectorMirrorGenerator(), "org.allbinary.animation.VectorMirrorGenerator")
     initVectorMirrorGenerator(result)
 
 method getInstance*(this: VectorMirrorGenerator, points: JArray[JArray[JArray[int32]]], width: int32): JArray[JArray[JArray[int32]]] {.base, discardable.} =

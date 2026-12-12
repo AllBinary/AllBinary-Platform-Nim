@@ -56,7 +56,7 @@ proc initPreviewGeneratorStoreFrontContextView*(this: PreviewGeneratorStoreFront
         this.initFieldsPreviewGeneratorStoreFrontContextView()
 
 proc newPreviewGeneratorStoreFrontContextView*(transformInfoInterface: TransformInfoInterface): PreviewGeneratorStoreFrontContextView =
-    result = PreviewGeneratorStoreFrontContextView()
+    result = jnewNamed(PreviewGeneratorStoreFrontContextView(), "views.business.context.modules.storefront.generator.PreviewGeneratorStoreFrontContextView")
     initPreviewGeneratorStoreFrontContextView(result, transformInfoInterface)
 
 method view*(this: PreviewGeneratorStoreFrontContextView): string {.discardable.} =

@@ -74,7 +74,7 @@ proc initAbTransformer*(this: AbTransformer, transformInfoInterface: TransformIn
         this.transformInfoInterface = transformInfoInterface
 
 proc newAbTransformer*(transformInfoInterface: TransformInfoInterface): AbTransformer =
-    result = AbTransformer()
+    result = jnewNamed(AbTransformer(), "org.allbinary.logic.visual.transform.AbTransformer")
     initAbTransformer(result, transformInfoInterface)
 
 method getTransformInfoInterface*(this: AbTransformer): TransformInfoInterface {.discardable.} =

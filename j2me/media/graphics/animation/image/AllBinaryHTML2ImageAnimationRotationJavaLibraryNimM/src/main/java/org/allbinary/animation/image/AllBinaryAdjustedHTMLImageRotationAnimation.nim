@@ -56,7 +56,7 @@ proc initAllBinaryAdjustedHTMLImageRotationAnimation*(this: AllBinaryAdjustedHTM
         this.init(dx, dy)
 
 proc newAllBinaryAdjustedHTMLImageRotationAnimation*(originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryAdjustedHTMLImageRotationAnimation =
-    result = AllBinaryAdjustedHTMLImageRotationAnimation()
+    result = jnewNamed(AllBinaryAdjustedHTMLImageRotationAnimation(), "org.allbinary.animation.image.AllBinaryAdjustedHTMLImageRotationAnimation")
     initAllBinaryAdjustedHTMLImageRotationAnimation(result, originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)
 
 method init*(this: AllBinaryAdjustedHTMLImageRotationAnimation, dx: int32, dy: int32) {.base.} =
@@ -76,7 +76,7 @@ method getDy*(this: AllBinaryAdjustedHTMLImageRotationAnimation): int32 {.discar
         return this.dy
 
 method paintXY*(this: AllBinaryAdjustedHTMLImageRotationAnimation, graphics: Graphics, x: int32, y: int32) =
-        jSuperStatement(procCall AllBinaryHTMLImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy))
+        jSuperStatement(procCall(AllBinaryHTMLImageRotationAnimation(this).paintXY(graphics, x +% this.dx, y +% this.dy)))
 
 when declared(newAllBinaryAdjustedHTMLImageRotationAnimationHook7):
     newAllBinaryAdjustedHTMLImageRotationAnimationHook7 = proc (originalImage: JQ_javax_microedition_lcdui_ImageModule.Image, image: JQ_javax_microedition_lcdui_ImageModule.Image, angleInfo: AngleInfo, totalAngle: int16, dx: int32, dy: int32, animationBehavior: AnimationBehavior): AllBinaryHTMLImageRotationAnimation = newAllBinaryAdjustedHTMLImageRotationAnimation(originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)

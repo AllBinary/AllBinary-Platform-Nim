@@ -48,7 +48,7 @@ proc initAnimationInterfaceFactoryInterfaceComposite*(this: AnimationInterfaceFa
         this.animationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray
 
 proc newAnimationInterfaceFactoryInterfaceComposite*(basicAnimationInterfaceFactoryInterfaceArray: JArray[AnimationInterfaceFactoryInterface]): AnimationInterfaceFactoryInterfaceComposite =
-    result = AnimationInterfaceFactoryInterfaceComposite()
+    result = jnewNamed(AnimationInterfaceFactoryInterfaceComposite(), "org.allbinary.animation.AnimationInterfaceFactoryInterfaceComposite")
     initAnimationInterfaceFactoryInterfaceComposite(result, basicAnimationInterfaceFactoryInterfaceArray)
 
 method getInstance*(this: AnimationInterfaceFactoryInterfaceComposite, instanceId: int32): Animation {.discardable.} =

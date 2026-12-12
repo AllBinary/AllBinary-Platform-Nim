@@ -37,7 +37,7 @@ proc initAllCommandsVisitor*(this: AllCommandsVisitor) =
         discard
 
 proc newAllCommandsVisitor*(): AllCommandsVisitor =
-    result = AllCommandsVisitor()
+    result = jnewNamed(AllCommandsVisitor(), "org.allbinary.graphics.form.item.validation.AllCommandsVisitor")
     initAllCommandsVisitor(result)
 
 method visit*(this: AllCommandsVisitor, anyType: JObject): JObject {.discardable.} =

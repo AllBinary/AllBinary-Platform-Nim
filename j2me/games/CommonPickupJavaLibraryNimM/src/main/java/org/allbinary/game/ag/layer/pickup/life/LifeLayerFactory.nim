@@ -36,7 +36,7 @@ proc initLifeLayerFactory*(this: LifeLayerFactory) =
     discard
 
 proc newLifeLayerFactory*(): LifeLayerFactory =
-    result = LifeLayerFactory()
+    result = jnewNamed(LifeLayerFactory(), "org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory")
     initLifeLayerFactory(result)
 
 method getInstance*(this: LifeLayerFactory): AllBinaryLayer {.discardable.} =

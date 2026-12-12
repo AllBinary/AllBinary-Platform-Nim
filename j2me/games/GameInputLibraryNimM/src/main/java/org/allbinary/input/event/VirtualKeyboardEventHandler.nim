@@ -73,7 +73,7 @@ proc initVirtualKeyboardEventHandler*(this: VirtualKeyboardEventHandler) =
         discard
 
 proc newVirtualKeyboardEventHandler*(): VirtualKeyboardEventHandler =
-    result = VirtualKeyboardEventHandler()
+    result = jnewNamed(VirtualKeyboardEventHandler(), "org.allbinary.input.event.VirtualKeyboardEventHandler")
     initVirtualKeyboardEventHandler(result)
 
 proc getInstance*(t: typedesc[VirtualKeyboardEventHandler]): VirtualKeyboardEventHandler {.discardable.} =

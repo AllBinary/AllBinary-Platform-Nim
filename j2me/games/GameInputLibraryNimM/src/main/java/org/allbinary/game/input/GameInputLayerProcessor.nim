@@ -42,7 +42,7 @@ proc initGameInputLayerProcessor*(this: GameInputLayerProcessor) =
         initLayerProcessor(this, newGameInputLayerManager())
 
 proc newGameInputLayerProcessor*(): GameInputLayerProcessor =
-    result = GameInputLayerProcessor()
+    result = jnewNamed(GameInputLayerProcessor(), "org.allbinary.game.input.GameInputLayerProcessor")
     initGameInputLayerProcessor(result)
 
 method processAt*(this: GameInputLayerProcessor, allBinaryLayerManager: AllBinaryLayerManager, layerInterface: AllBinaryLayer, index: int32) =

@@ -51,7 +51,7 @@ proc initAnalogLocationInputFactory*(this: AnalogLocationInputFactory) =
         discard
 
 proc newAnalogLocationInputFactory*(): AnalogLocationInputFactory =
-    result = AnalogLocationInputFactory()
+    result = jnewNamed(AnalogLocationInputFactory(), "org.allbinary.game.input.analog.AnalogLocationInputFactory")
     initAnalogLocationInputFactory(result)
 
 method addPlayer*(this: AnalogLocationInputFactory, playerInputId: int32) {.base.} =

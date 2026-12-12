@@ -51,7 +51,7 @@ proc initPathData*(this: PathData) =
     this.initFieldsPathData()
 
 proc newPathData*(): PathData =
-    result = PathData()
+    result = jnewNamed(PathData(), "org.allbinary.media.graphics.geography.map.PathData")
     initPathData(result)
 
 proc getInstance*(t: typedesc[PathData]): PathData {.discardable.} =

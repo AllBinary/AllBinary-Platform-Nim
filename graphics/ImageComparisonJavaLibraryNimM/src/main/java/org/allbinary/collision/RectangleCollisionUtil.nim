@@ -38,7 +38,7 @@ proc initRectangleCollisionUtil*(this: RectangleCollisionUtil) =
         discard
 
 proc newRectangleCollisionUtil*(): RectangleCollisionUtil =
-    result = RectangleCollisionUtil()
+    result = jnewNamed(RectangleCollisionUtil(), "org.allbinary.collision.RectangleCollisionUtil")
     initRectangleCollisionUtil(result)
 
 proc isCollision*(t: typedesc[RectangleCollisionUtil], rectangle: Rectangle, point: GPoint): bool {.discardable.} =

@@ -48,12 +48,12 @@ proc initTimedVectorAnimation*(this: TimedVectorAnimation, currentPoints: JArray
         this.initFieldsTimedVectorAnimation()
 
 proc newTimedVectorAnimation*(currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): TimedVectorAnimation =
-    result = TimedVectorAnimation()
+    result = jnewNamed(TimedVectorAnimation(), "org.allbinary.animation.TimedVectorAnimation")
     initTimedVectorAnimation(result, currentPoints, basicColor, animationBehavior)
 
 method nextFrame*(this: TimedVectorAnimation) =
         if this.timeElapsedHelper.isTime(GameTickTimeDelayHelperFactory.getInstance().startTime):
-            jSuperStatement(procCall VectorAnimation(this).nextFrame())
+            jSuperStatement(procCall(VectorAnimation(this).nextFrame()))
 
 when declared(newTimedVectorAnimationHook3):
     newTimedVectorAnimationHook3 = proc (currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): VectorAnimation = newTimedVectorAnimation(currentPoints, basicColor, animationBehavior)

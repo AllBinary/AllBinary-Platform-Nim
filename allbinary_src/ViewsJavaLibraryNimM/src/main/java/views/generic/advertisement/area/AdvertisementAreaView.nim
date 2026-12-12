@@ -65,10 +65,10 @@ proc initFieldsAdvertisementAreaView(this: AdvertisementAreaView) =
 proc initAdvertisementAreaView*(this: AdvertisementAreaView, transformInfoInterface: TransformInfoInterface) =
         initHttpStoreComponentView(this, transformInfoInterface)
         this.initFieldsAdvertisementAreaView()
-        this.advertisementAreaName = jstr(this.getPropertiesHashMap().get(AdvertisementAreaData.getInstance().NAME))
+        this.advertisementAreaName = jCastString(this.getPropertiesHashMap().get(AdvertisementAreaData.getInstance().NAME))
 
 proc newAdvertisementAreaView*(transformInfoInterface: TransformInfoInterface): AdvertisementAreaView =
-    result = AdvertisementAreaView()
+    result = jnewNamed(AdvertisementAreaView(), "views.generic.advertisement.area.AdvertisementAreaView")
     initAdvertisementAreaView(result, transformInfoInterface)
 
 method toXmlNode*(this: AdvertisementAreaView, document: Document): Node {.base, discardable.} =
@@ -88,7 +88,7 @@ method addDomNodeInterfaces*(this: AdvertisementAreaView) {.base.} =
 method view*(this: AdvertisementAreaView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

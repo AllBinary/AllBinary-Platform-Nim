@@ -57,7 +57,7 @@ proc initGameMidletEventHandler*(this: GameMidletEventHandler) =
         discard
 
 proc newGameMidletEventHandler*(): GameMidletEventHandler =
-    result = GameMidletEventHandler()
+    result = jnewNamed(GameMidletEventHandler(), "org.allbinary.game.midlet.GameMidletEventHandler")
     initGameMidletEventHandler(result)
 
 proc getInstance*(t: typedesc[GameMidletEventHandler]): GameMidletEventHandler {.discardable.} =

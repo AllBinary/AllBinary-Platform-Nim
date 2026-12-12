@@ -51,7 +51,7 @@ proc initViewPositionBase*(this: ViewPositionBase, x: int32, y: int32, z: int32)
         initGPoint(this, x, y, z)
 
 proc newViewPositionBase*(x: int32, y: int32, z: int32): ViewPositionBase =
-    result = ViewPositionBase()
+    result = jnewNamed(ViewPositionBase(), "org.allbinary.view.ViewPositionBase")
     initViewPositionBase(result, x, y, z)
 
 method getX2*(this: ViewPositionBase): int32 {.base, discardable.} =

@@ -47,7 +47,7 @@ proc initImageProcessorInput*(this: ImageProcessorInput, files: JArray[JFile], b
         this.files = files
 
 proc newImageProcessorInput*(files: JArray[JFile], bufferedImageArray: JArray[BufferedImage]): ImageProcessorInput =
-    result = ImageProcessorInput()
+    result = jnewNamed(ImageProcessorInput(), "org.allbinary.media.image.ImageProcessorInput")
     initImageProcessorInput(result, files, bufferedImageArray)
 
 method getBufferedImageArray*(this: ImageProcessorInput): JArray[BufferedImage] {.base, discardable.} =

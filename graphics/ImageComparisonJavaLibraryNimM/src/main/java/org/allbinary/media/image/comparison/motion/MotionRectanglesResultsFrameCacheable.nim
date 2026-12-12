@@ -52,7 +52,7 @@ proc initMotionRectanglesResultsFrameCacheable*(this: MotionRectanglesResultsFra
         this.setMotionRectangles(motionRectangles)
 
 proc newMotionRectanglesResultsFrameCacheable*(motionRectangles: MotionRectangles, frame: int64): MotionRectanglesResultsFrameCacheable =
-    result = MotionRectanglesResultsFrameCacheable()
+    result = jnewNamed(MotionRectanglesResultsFrameCacheable(), "org.allbinary.media.image.comparison.motion.MotionRectanglesResultsFrameCacheable")
     initMotionRectanglesResultsFrameCacheable(result, motionRectangles, frame)
 
 method getKey*(this: MotionRectanglesResultsFrameCacheable): JObject {.discardable.} =

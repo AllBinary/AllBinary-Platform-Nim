@@ -76,7 +76,7 @@ proc initGPoint*(this: GPoint, x: int32, y: int32, z: int32) =
         this.z = z
 
 proc newGPoint*(x: int32, y: int32, z: int32): GPoint =
-    result = GPoint()
+    result = jnewNamed(GPoint(), "org.allbinary.graphics.GPoint")
     initGPoint(result, x, y, z)
 
 method getX*(this: GPoint): int32 {.base, discardable.} =

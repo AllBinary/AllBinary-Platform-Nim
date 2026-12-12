@@ -46,14 +46,14 @@ proc initScoreableAddOnlyForHud*(this: ScoreableAddOnlyForHud, scoreVectorGraphi
         this.getScoreHudWidget().set(0)
 
 proc newScoreableAddOnlyForHud*(scoreVectorGraphic: ScoreHudWidget): ScoreableAddOnlyForHud =
-    result = ScoreableAddOnlyForHud()
+    result = jnewNamed(ScoreableAddOnlyForHud(), "org.allbinary.game.ag.layer.hud.basic.score.ScoreableAddOnlyForHud")
     initScoreableAddOnlyForHud(result, scoreVectorGraphic)
 
 method removePoints*(this: ScoreableAddOnlyForHud, points: int32) =
         discard
 
 method addPoints*(this: ScoreableAddOnlyForHud, points: int32) =
-        jSuperStatement(procCall Scoreable(this).addPoints(points))
+        jSuperStatement(procCall(Scoreable(this).addPoints(points)))
         this.getScoreHudWidget().add(points)
 
 method getScoreHudWidget*(this: ScoreableAddOnlyForHud): ScoreHudWidget {.base, discardable.} =

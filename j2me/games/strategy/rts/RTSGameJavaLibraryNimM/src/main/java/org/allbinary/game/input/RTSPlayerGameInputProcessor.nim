@@ -42,7 +42,7 @@ proc initRTSPlayerGameInputProcessor*(this: RTSPlayerGameInputProcessor, rtsPlay
         this.rtsPlayerGameInput = rtsPlayerGameInput
 
 proc newRTSPlayerGameInputProcessor*(rtsPlayerGameInput: RTSPlayerGameInput): RTSPlayerGameInputProcessor =
-    result = RTSPlayerGameInputProcessor()
+    result = jnewNamed(RTSPlayerGameInputProcessor(), "org.allbinary.game.input.RTSPlayerGameInputProcessor")
     initRTSPlayerGameInputProcessor(result, rtsPlayerGameInput)
 
 when declared(newRTSPlayerGameInputProcessorHook1):

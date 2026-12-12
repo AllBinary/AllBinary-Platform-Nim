@@ -100,7 +100,7 @@ proc initCollidableCompositeLayer*(this: CollidableCompositeLayer, name: string,
             this.setCollidableInferface(collidableBaseBehaviorFactory.createBehavior())
 
 proc newCollidableCompositeLayer*(name: string, layerInfo: Rectangle, viewPosition: ViewPositionBase, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory): CollidableCompositeLayer =
-    result = CollidableCompositeLayer()
+    result = jnewNamed(CollidableCompositeLayer(), "org.allbinary.game.layer.CollidableCompositeLayer")
     initCollidableCompositeLayer(result, name, layerInfo, viewPosition, collidableBaseBehaviorFactory)
 
 method getArtificialIntelligenceInterface*(this: CollidableCompositeLayer): ArtificialIntelligenceInterface {.base, discardable.} =
@@ -118,7 +118,7 @@ method implmentsCollidableInterface*(this: CollidableCompositeLayer): bool {.dis
 
 method toStringAppend*(this: CollidableCompositeLayer, stringBuffer: StringMaker) =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
-        jSuperStatement(procCall AllBinaryGameLayer(this).toStringAppend(stringBuffer))
+        jSuperStatement(procCall(AllBinaryGameLayer(this).toStringAppend(stringBuffer)))
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(this.getCollidableInferface().toString())
 

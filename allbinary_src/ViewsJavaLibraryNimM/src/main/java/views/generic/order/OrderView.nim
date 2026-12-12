@@ -78,7 +78,7 @@ proc initOrderView*(this: OrderView, transformInfoInterface: TransformInfoInterf
         this.getFormData()
 
 proc newOrderView*(transformInfoInterface: TransformInfoInterface): OrderView =
-    result = OrderView()
+    result = jnewNamed(OrderView(), "views.generic.order.OrderView")
     initOrderView(result, transformInfoInterface)
 
 method getFormData*(this: OrderView) {.base.} =
@@ -107,7 +107,7 @@ method addDomNodeInterfaces*(this: OrderView) {.base.} =
 method view*(this: OrderView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

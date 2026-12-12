@@ -66,7 +66,7 @@ proc initQuoteRequestData*(this: QuoteRequestData) =
         discard
 
 proc newQuoteRequestData*(): QuoteRequestData =
-    result = QuoteRequestData()
+    result = jnewNamed(QuoteRequestData(), "org.allbinary.business.quoterequest.QuoteRequestData")
     initQuoteRequestData(result)
 
 when defined(jStaticCheck):

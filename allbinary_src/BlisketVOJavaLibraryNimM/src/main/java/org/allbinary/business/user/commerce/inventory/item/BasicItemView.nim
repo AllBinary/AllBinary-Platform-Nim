@@ -77,7 +77,7 @@ proc initBasicItemView*(this: BasicItemView, itemInterface: ItemInterface, vecto
         this.vector = vector
 
 proc newBasicItemView*(itemInterface: ItemInterface, vector: BasicArrayList): BasicItemView =
-    result = BasicItemView()
+    result = jnewNamed(BasicItemView(), "org.allbinary.business.user.commerce.inventory.item.BasicItemView")
     initBasicItemView(result, itemInterface, vector)
 
 method toXmlNode*(this: BasicItemView, document: Document): Node {.discardable.} =
@@ -95,8 +95,8 @@ method toXmlNode*(this: BasicItemView, document: Document): Node {.discardable.}
             var index: int32 = 0
             while index < size2:
                 defer: index = index +% 1
-                var name: string = jstr(nameArray[index])
-                var value: string = jstr(hashMap.get(name))
+                var name: string = jCastString(nameArray[index])
+                var value: string = jCastString(hashMap.get(name))
                 value = stringUtil.getNonNull(value)
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         var totalNode: Node = ModDomHelper.createNameValueNodes(document, this.basicItemData.TOTAL, this.itemInterface.getTotal().toString())

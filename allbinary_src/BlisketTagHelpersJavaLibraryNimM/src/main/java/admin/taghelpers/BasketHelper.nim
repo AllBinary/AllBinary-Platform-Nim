@@ -70,13 +70,13 @@ proc initBasketHelper*(this: BasketHelper, hashMap: HashMap, pageContext: PageCo
         this.initFieldsBasketHelper()
         this.propertiesHashMap = hashMap
         this.pageContext = pageContext
-        var storeName: string = jstr(this.propertiesHashMap.get(StoreFrontData.getInstance().NAME))
+        var storeName: string = jCastString(this.propertiesHashMap.get(StoreFrontData.getInstance().NAME))
         if (not jIsNil(storeName)):
             this.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
         this.weblisketSession = newWeblisketSession(hashMap, pageContext)
 
 proc newBasketHelper*(hashMap: HashMap, pageContext: PageContext): BasketHelper =
-    result = BasketHelper()
+    result = jnewNamed(BasketHelper(), "admin.taghelpers.BasketHelper")
     initBasketHelper(result, hashMap, pageContext)
 
 method isBasketEmpty*(this: BasketHelper): bool {.base, discardable.} =

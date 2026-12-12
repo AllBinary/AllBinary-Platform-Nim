@@ -91,7 +91,7 @@ proc initMediaDataFactory*(this: MediaDataFactory) =
     this.initFieldsMediaDataFactory()
 
 proc newMediaDataFactory*(): MediaDataFactory =
-    result = MediaDataFactory()
+    result = jnewNamed(MediaDataFactory(), "org.allbinary.logic.visual.media.MediaDataFactory")
     initMediaDataFactory(result)
 
 proc getInstance*(t: typedesc[MediaDataFactory]): MediaDataFactory {.discardable.} =

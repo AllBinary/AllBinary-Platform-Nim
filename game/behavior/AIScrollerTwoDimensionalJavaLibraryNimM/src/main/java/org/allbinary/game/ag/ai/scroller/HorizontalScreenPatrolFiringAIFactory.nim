@@ -42,7 +42,7 @@ proc initHorizontalScreenPatrolFiringAIFactory*(this: HorizontalScreenPatrolFiri
     discard
 
 proc newHorizontalScreenPatrolFiringAIFactory*(): HorizontalScreenPatrolFiringAIFactory =
-    result = HorizontalScreenPatrolFiringAIFactory()
+    result = jnewNamed(HorizontalScreenPatrolFiringAIFactory(), "org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolFiringAIFactory")
     initHorizontalScreenPatrolFiringAIFactory(result)
 
 method getInstance*(this: HorizontalScreenPatrolFiringAIFactory, hashtable: ABHashtable, ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): ArtificialIntelligenceInterface {.discardable.} =

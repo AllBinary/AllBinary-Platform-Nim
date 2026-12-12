@@ -34,7 +34,7 @@ proc initGameEventHandlerUtil*(this: GameEventHandlerUtil) =
     discard
 
 proc newGameEventHandlerUtil*(): GameEventHandlerUtil =
-    result = GameEventHandlerUtil()
+    result = jnewNamed(GameEventHandlerUtil(), "org.allbinary.game.displayable.canvas.GameEventHandlerUtil")
     initGameEventHandlerUtil(result)
 
 proc removeAllListeners*(t: typedesc[GameEventHandlerUtil]) =

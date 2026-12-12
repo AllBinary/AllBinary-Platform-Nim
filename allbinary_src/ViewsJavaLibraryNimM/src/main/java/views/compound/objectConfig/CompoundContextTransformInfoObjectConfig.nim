@@ -85,7 +85,7 @@ proc initCompoundContextTransformInfoObjectConfig*(this: CompoundContextTransfor
         this.initFieldsCompoundContextTransformInfoObjectConfig()
 
 proc newCompoundContextTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): CompoundContextTransformInfoObjectConfig =
-    result = CompoundContextTransformInfoObjectConfig()
+    result = jnewNamed(CompoundContextTransformInfoObjectConfig(), "views.compound.objectConfig.CompoundContextTransformInfoObjectConfig")
     initCompoundContextTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface)
 
 proc initCompoundContextTransformInfoObjectConfig*(this: CompoundContextTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document) =
@@ -94,7 +94,7 @@ proc initCompoundContextTransformInfoObjectConfig*(this: CompoundContextTransfor
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newCompoundContextTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, document: Document): CompoundContextTransformInfoObjectConfig =
-    result = CompoundContextTransformInfoObjectConfig()
+    result = jnewNamed(CompoundContextTransformInfoObjectConfig(), "views.compound.objectConfig.CompoundContextTransformInfoObjectConfig")
     initCompoundContextTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, document)
 
 proc initCompoundContextTransformInfoObjectConfig*(this: CompoundContextTransformInfoObjectConfig, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
@@ -103,13 +103,13 @@ proc initCompoundContextTransformInfoObjectConfig*(this: CompoundContextTransfor
         this.setDocument(this.generate(this.toXmlDoc()))
 
 proc newCompoundContextTransformInfoObjectConfig*(abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface, name: string, `type`: string): CompoundContextTransformInfoObjectConfig =
-    result = CompoundContextTransformInfoObjectConfig()
+    result = jnewNamed(CompoundContextTransformInfoObjectConfig(), "views.compound.objectConfig.CompoundContextTransformInfoObjectConfig")
     initCompoundContextTransformInfoObjectConfig(result, abeClientInformation, transformInfoInterface, name, `type`)
 
 method get*(this: CompoundContextTransformInfoObjectConfig): string {.base, discardable.} =
         var storeName: string = this.getTransformInfoInterface().getStoreName()
         var httpTransformInfoInterface: TransformInfoHttpInterface = TransformInfoHttpInterface(JObject(this.getTransformInfoInterface()))
-        var templateNameOverride: string = StringUtil.getInstance().getNonNull(jstr(httpTransformInfoInterface.getPropertiesHashMap().get(TransformInfoData.getInstance().PARTIAL)))
+        var templateNameOverride: string = StringUtil.getInstance().getNonNull(jCastString(httpTransformInfoInterface.getPropertiesHashMap().get(TransformInfoData.getInstance().PARTIAL)))
         var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(storeName)
         stringBuffer.append(templateNameOverride)

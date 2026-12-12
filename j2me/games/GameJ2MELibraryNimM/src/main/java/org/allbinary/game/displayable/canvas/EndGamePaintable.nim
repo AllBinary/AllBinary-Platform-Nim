@@ -45,7 +45,7 @@ proc initEndGamePaintable*(this: EndGamePaintable, gameCanvas: AllBinaryGameCanv
         this.gameCanvas = gameCanvas
 
 proc newEndGamePaintable*(gameCanvas: AllBinaryGameCanvas): EndGamePaintable =
-    result = EndGamePaintable()
+    result = jnewNamed(EndGamePaintable(), "org.allbinary.game.displayable.canvas.EndGamePaintable")
     initEndGamePaintable(result, gameCanvas)
 
 method paint*(this: EndGamePaintable, graphics: Graphics) =

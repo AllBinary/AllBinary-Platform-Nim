@@ -56,7 +56,7 @@ proc initCloseLoopRaceTrackGeographicMapCellTypeFactory*(this: CloseLoopRaceTrac
         this.FINISH_LINE_ROAD_CELL_TYPE = this.START_LINE_ROAD_CELL_TYPE
 
 proc newCloseLoopRaceTrackGeographicMapCellTypeFactory*(): CloseLoopRaceTrackGeographicMapCellTypeFactory =
-    result = CloseLoopRaceTrackGeographicMapCellTypeFactory()
+    result = jnewNamed(CloseLoopRaceTrackGeographicMapCellTypeFactory(), "org.allbinary.media.graphics.geography.map.racetrack.CloseLoopRaceTrackGeographicMapCellTypeFactory")
     initCloseLoopRaceTrackGeographicMapCellTypeFactory(result)
 
 when defined(jStaticCheck):

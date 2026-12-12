@@ -38,7 +38,7 @@ proc initCustomMapGeneratorFactory*(this: CustomMapGeneratorFactory) =
     initCustomMapGeneratorBaseFactory(this)
 
 proc newCustomMapGeneratorFactory*(): CustomMapGeneratorFactory =
-    result = CustomMapGeneratorFactory()
+    result = jnewNamed(CustomMapGeneratorFactory(), "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorFactory")
     initCustomMapGeneratorFactory(result)
 
 method create*(this: CustomMapGeneratorFactory, raceTrackGeographicMap: RaceTrackGeographicMap): CustomMapGeneratorBase {.discardable.} =

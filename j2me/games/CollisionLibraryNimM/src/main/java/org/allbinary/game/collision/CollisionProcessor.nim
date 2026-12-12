@@ -18,7 +18,7 @@ proc initCollisionProcessor*(this: CollisionProcessor) =
     discard
 
 proc newCollisionProcessor*(): CollisionProcessor =
-    result = CollisionProcessor()
+    result = jnewNamed(CollisionProcessor(), "org.allbinary.game.collision.CollisionProcessor")
     initCollisionProcessor(result)
 
 method isCollision*(this: CollisionProcessor, myLayer: AllBinaryLayer, myLayer2: AllBinaryLayer): bool {.base, discardable.} =

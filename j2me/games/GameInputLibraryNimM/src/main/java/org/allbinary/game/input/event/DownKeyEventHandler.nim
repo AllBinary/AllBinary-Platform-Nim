@@ -90,11 +90,11 @@ proc initDownKeyEventHandler*(this: DownKeyEventHandler) =
         discard
 
 proc newDownKeyEventHandler*(): DownKeyEventHandler =
-    result = DownKeyEventHandler()
+    result = jnewNamed(DownKeyEventHandler(), "org.allbinary.game.input.event.DownKeyEventHandler")
     initDownKeyEventHandler(result)
 
 method removeAllListeners*(this: DownKeyEventHandler) =
-        jSuperStatement(procCall DownKeyEventHandlerBase(this).removeAllListeners())
+        jSuperStatement(procCall(DownKeyEventHandlerBase(this).removeAllListeners()))
         block:
             var index: int32 = DownKeyEventHandler.instanceArray.length -% 1
             while index >= 0:
@@ -102,7 +102,7 @@ method removeAllListeners*(this: DownKeyEventHandler) =
                 DownKeyEventHandler.instanceArray[index].removeAllListeners()
 
 method removeListenerSingleThreaded*(this: DownKeyEventHandler, eventListenerInterface: EventListenerInterface) =
-        jSuperStatement(procCall DownKeyEventHandlerBase(this).removeListenerSingleThreaded(eventListenerInterface))
+        jSuperStatement(procCall(DownKeyEventHandlerBase(this).removeListenerSingleThreaded(eventListenerInterface)))
         block:
             var index: int32 = DownKeyEventHandler.instanceArray.length -% 1
             while index >= 0:
@@ -110,7 +110,7 @@ method removeListenerSingleThreaded*(this: DownKeyEventHandler, eventListenerInt
                 DownKeyEventHandler.instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
 
 method removeListener*(this: DownKeyEventHandler, eventListenerInterface: EventListenerInterface) =
-        jSuperStatement(procCall DownKeyEventHandlerBase(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(DownKeyEventHandlerBase(this).removeListener(eventListenerInterface)))
         block:
             var index: int32 = DownKeyEventHandler.instanceArray.length -% 1
             while index >= 0:

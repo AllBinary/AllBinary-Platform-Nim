@@ -47,7 +47,7 @@ proc initTestInputExample*(this: TestInputExample) =
     this.initFieldsTestInputExample()
 
 proc newTestInputExample*(): TestInputExample =
-    result = TestInputExample()
+    result = jnewNamed(TestInputExample(), "org.allbinary.game.input.TestInputExample")
     initTestInputExample(result)
 
 method up*(this: TestInputExample) =

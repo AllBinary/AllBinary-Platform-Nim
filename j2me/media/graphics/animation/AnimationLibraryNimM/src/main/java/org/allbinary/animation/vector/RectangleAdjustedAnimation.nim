@@ -66,7 +66,7 @@ proc initRectangleAdjustedAnimation*(this: RectangleAdjustedAnimation, width: in
         this.setBasicColorP(basicColor)
 
 proc newRectangleAdjustedAnimation*(width: int32, height: int32, offsetX: int32, offsetY: int32, basicColor: BasicColor): RectangleAdjustedAnimation =
-    result = RectangleAdjustedAnimation()
+    result = jnewNamed(RectangleAdjustedAnimation(), "org.allbinary.animation.vector.RectangleAdjustedAnimation")
     initRectangleAdjustedAnimation(result, width, height, offsetX, offsetY, basicColor)
 
 method nextFrame*(this: RectangleAdjustedAnimation) =
@@ -89,10 +89,10 @@ method setOffsetY*(this: RectangleAdjustedAnimation, offsetY: int32) {.base.} =
         this.offsetY = offsetY
 
 method getBasicColorP*(this: RectangleAdjustedAnimation): BasicColor {.discardable.} =
-        return procCall Animation(this).getBasicColorP()
+        return procCall(Animation(this).getBasicColorP())
 
 method setBasicColorP*(this: RectangleAdjustedAnimation, basicColor: BasicColor) =
-        jSuperStatement(procCall Animation(this).setBasicColorP(basicColor))
+        jSuperStatement(procCall(Animation(this).setBasicColorP(basicColor)))
 
 when declared(newRectangleAdjustedAnimationHook5):
     newRectangleAdjustedAnimationHook5 = proc (width: int32, height: int32, offsetX: int32, offsetY: int32, basicColor: BasicColor): Animation = newRectangleAdjustedAnimation(width, height, offsetX, offsetY, basicColor)

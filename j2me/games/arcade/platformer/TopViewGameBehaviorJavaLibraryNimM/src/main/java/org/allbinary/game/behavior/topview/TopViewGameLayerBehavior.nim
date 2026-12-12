@@ -59,7 +59,7 @@ proc initTopViewGameLayerBehavior*(this: TopViewGameLayerBehavior, maxGravityAct
         this.maxGravityActionIndex = maxGravityActionIndex
 
 proc newTopViewGameLayerBehavior*(maxGravityActionIndex: int32): TopViewGameLayerBehavior =
-    result = TopViewGameLayerBehavior()
+    result = jnewNamed(TopViewGameLayerBehavior(), "org.allbinary.game.behavior.topview.TopViewGameLayerBehavior")
     initTopViewGameLayerBehavior(result, maxGravityActionIndex)
 
 method gravity*(this: TopViewGameLayerBehavior) {.base.} =

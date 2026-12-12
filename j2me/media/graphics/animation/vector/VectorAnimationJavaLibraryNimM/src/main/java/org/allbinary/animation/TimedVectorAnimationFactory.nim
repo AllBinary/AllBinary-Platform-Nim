@@ -40,7 +40,7 @@ proc initTimedVectorAnimationFactory*(this: TimedVectorAnimationFactory) =
     discard
 
 proc newTimedVectorAnimationFactory*(): TimedVectorAnimationFactory =
-    result = TimedVectorAnimationFactory()
+    result = jnewNamed(TimedVectorAnimationFactory(), "org.allbinary.animation.TimedVectorAnimationFactory")
     initTimedVectorAnimationFactory(result)
 
 method getInstance*(this: TimedVectorAnimationFactory, points: JArray[JArray[JArray[int32]]], basicColor: BasicColor): VectorAnimation {.discardable.} =

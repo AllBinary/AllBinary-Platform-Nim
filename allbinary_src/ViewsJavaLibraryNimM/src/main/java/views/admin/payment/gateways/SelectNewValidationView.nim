@@ -57,7 +57,7 @@ proc initSelectNewValidationView*(this: SelectNewValidationView, transformInfoIn
         initHttpStoreComponentView(this, transformInfoInterface)
 
 proc newSelectNewValidationView*(transformInfoInterface: TransformInfoInterface): SelectNewValidationView =
-    result = SelectNewValidationView()
+    result = jnewNamed(SelectNewValidationView(), "views.admin.payment.gateways.SelectNewValidationView")
     initSelectNewValidationView(result, transformInfoInterface)
 
 method isValid*(this: SelectNewValidationView): bool {.base, discardable.} =
@@ -82,7 +82,7 @@ method view*(this: SelectNewValidationView): string {.discardable.} =
         return newSelectNewView(this.getTransformInfoInterface()).view()
 
 method getTransformInfoInterface*(this: SelectNewValidationView): TransformInfoInterface {.discardable.} =
-        return procCall HttpStoreComponentView(this).getTransformInfoInterface()
+        return procCall(HttpStoreComponentView(this).getTransformInfoInterface())
 
 when declared(newSelectNewValidationViewHook1):
     newSelectNewValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): HttpStoreComponentView = newSelectNewValidationView(transformInfoInterface)

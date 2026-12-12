@@ -118,7 +118,7 @@ proc initBaseGameInitialization*(this: BaseGameInitialization, resourceInitializ
         this.portion = portion
 
 proc newBaseGameInitialization*(resourceInitializationArray: JArray[ResourceInitialization], portion: int32): BaseGameInitialization =
-    result = BaseGameInitialization()
+    result = jnewNamed(BaseGameInitialization(), "org.allbinary.game.init.BaseGameInitialization")
     initBaseGameInitialization(result, resourceInitializationArray, portion)
 
 method initKey*(this: BaseGameInitialization, portion: int32) {.base.} =

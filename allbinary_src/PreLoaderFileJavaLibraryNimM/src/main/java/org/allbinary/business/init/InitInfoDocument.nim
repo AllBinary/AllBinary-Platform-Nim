@@ -39,6 +39,6 @@ proc initInitInfoDocument*(this: InitInfoDocument) =
         discard
 
 proc newInitInfoDocument*(): InitInfoDocument =
-    result = InitInfoDocument()
+    result = jnewNamed(InitInfoDocument(), "org.allbinary.business.init.InitInfoDocument")
     initInitInfoDocument(result)
 

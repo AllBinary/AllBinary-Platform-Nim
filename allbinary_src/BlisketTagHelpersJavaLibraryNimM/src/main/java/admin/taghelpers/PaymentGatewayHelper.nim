@@ -85,7 +85,7 @@ proc initPaymentGatewayHelper*(this: PaymentGatewayHelper, hashMap: HashMap, pag
             raise e
 
 proc newPaymentGatewayHelper*(hashMap: HashMap, pageContext: PageContext): PaymentGatewayHelper =
-    result = PaymentGatewayHelper()
+    result = jnewNamed(PaymentGatewayHelper(), "admin.taghelpers.PaymentGatewayHelper")
     initPaymentGatewayHelper(result, hashMap, pageContext)
 
 method insert*(this: PaymentGatewayHelper): string {.base, discardable.} =

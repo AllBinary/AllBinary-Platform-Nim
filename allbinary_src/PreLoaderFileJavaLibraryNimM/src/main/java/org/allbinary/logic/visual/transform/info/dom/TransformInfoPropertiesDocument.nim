@@ -75,7 +75,7 @@ proc initTransformInfoPropertiesDocument*(this: TransformInfoPropertiesDocument,
         this.document = DomDocumentFileHelper.createDocument(xmlFile)
 
 proc newTransformInfoPropertiesDocument*(filePath: string): TransformInfoPropertiesDocument =
-    result = TransformInfoPropertiesDocument()
+    result = jnewNamed(TransformInfoPropertiesDocument(), "org.allbinary.logic.visual.transform.info.dom.TransformInfoPropertiesDocument")
     initTransformInfoPropertiesDocument(result, filePath)
 
 method toTransformInfoPropertiesHashMap*(this: TransformInfoPropertiesDocument): HashMap {.base, discardable.} =

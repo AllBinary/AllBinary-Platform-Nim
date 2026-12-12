@@ -53,7 +53,7 @@ proc initHealthResources*(this: HealthResources) =
         discard
 
 proc newHealthResources*(): HealthResources =
-    result = HealthResources()
+    result = jnewNamed(HealthResources(), "org.allbinary.game.ag.layer.pickup.health.HealthResources")
     initHealthResources(result)
 
 proc getInstance*(t: typedesc[HealthResources]): HealthResources {.discardable.} =

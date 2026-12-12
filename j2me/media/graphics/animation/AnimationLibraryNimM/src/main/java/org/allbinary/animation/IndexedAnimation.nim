@@ -72,7 +72,7 @@ proc initIndexedAnimation*(this: IndexedAnimation, animationBehavior: AnimationB
         this.animationBehaviorP = animationBehavior
 
 proc newIndexedAnimation*(animationBehavior: AnimationBehavior): IndexedAnimation =
-    result = IndexedAnimation()
+    result = jnewNamed(IndexedAnimation(), "org.allbinary.animation.IndexedAnimation")
     initIndexedAnimation(result, animationBehavior)
 
 method getAnimationBehavior*(this: IndexedAnimation): AnimationBehavior {.base, discardable.} =

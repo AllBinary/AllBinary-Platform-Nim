@@ -193,6 +193,6 @@ proc initColorAtActionScriptConditionData*(this: ColorAtActionScriptConditionDat
         discard
 
 proc newColorAtActionScriptConditionData*(): ColorAtActionScriptConditionData =
-    result = ColorAtActionScriptConditionData()
+    result = jnewNamed(ColorAtActionScriptConditionData(), "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionData")
     initColorAtActionScriptConditionData(result)
 

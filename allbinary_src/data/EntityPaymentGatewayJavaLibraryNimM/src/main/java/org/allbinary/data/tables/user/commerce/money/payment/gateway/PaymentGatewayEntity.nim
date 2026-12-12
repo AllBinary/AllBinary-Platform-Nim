@@ -102,7 +102,7 @@ proc initPaymentGatewayEntity*(this: PaymentGatewayEntity) =
             this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.CONSTRUCTOR, this, this.commonStrings.CONSTRUCTOR)
 
 proc newPaymentGatewayEntity*(): PaymentGatewayEntity =
-    result = PaymentGatewayEntity()
+    result = jnewNamed(PaymentGatewayEntity(), "org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntity")
     initPaymentGatewayEntity(result)
 
 method add*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatewayInterface) {.base.} =
@@ -116,7 +116,7 @@ method add*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatewayI
             var time: string = jNewString(calendar.getTimeInMillis().toString())
             vector.add(time)
             vector.add(time)
-            jSuperStatement(procCall AbSqlBean(this).insert(vector))
+            jSuperStatement(procCall(AbSqlBean(this).insert(vector)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.END, this, "add")
         except CatchableError as jcaught:
@@ -135,7 +135,7 @@ method update*(this: PaymentGatewayEntity, paymentGatewayInterface: PaymentGatew
             if (not jIsNil(whereKeyValuePairs.get(EntryData.getInstance().TIMECREATED))):
                 raise newJException("Exception", "Don't update TimeCreated for update")
             var updateHashMap: HashMap = newPaymentGatewayEncryptedMapping(paymentGatewayInterface).toHashMap()
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(whereKeyValuePairs, updateHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(whereKeyValuePairs, updateHashMap)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "update")
         except CatchableError as jcaught:
@@ -149,19 +149,19 @@ method getPaymentGatewayInterface*(this: PaymentGatewayEntity, storeName: string
             var whereKeyAndValue: HashMap = StdUtil.getInstance().createHashMap()
             whereKeyAndValue.put(StoreFrontData.getInstance().NAME.toString(), storeName)
             whereKeyAndValue.put(PaymentGatewayData.NAME.toString(), paymentType.getName())
-            paymentGatewayHashMap = procCall AbSqlBean(this).getRow(whereKeyAndValue)
+            paymentGatewayHashMap = procCall(AbSqlBean(this).getRow(whereKeyAndValue))
             if (not jIsNil(paymentGatewayHashMap)):
-                var userName: string = jstr(paymentGatewayHashMap.get(UserData.USERNAME.toString()))
-                var password: string = jstr(paymentGatewayHashMap.get(UserData.PASSWORD.toString()))
-                var special1: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL1.toString()))
-                var special2: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL2.toString()))
-                var special3: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL3.toString()))
-                var special4: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL4.toString()))
-                var special5: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL5.toString()))
-                var special6: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL6.toString()))
-                var special7: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL7.toString()))
-                var special8: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL8.toString()))
-                var special9: string = jstr(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL9.toString()))
+                var userName: string = jCastString(paymentGatewayHashMap.get(UserData.USERNAME.toString()))
+                var password: string = jCastString(paymentGatewayHashMap.get(UserData.PASSWORD.toString()))
+                var special1: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL1.toString()))
+                var special2: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL2.toString()))
+                var special3: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL3.toString()))
+                var special4: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL4.toString()))
+                var special5: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL5.toString()))
+                var special6: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL6.toString()))
+                var special7: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL7.toString()))
+                var special8: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL8.toString()))
+                var special9: string = jCastString(paymentGatewayHashMap.get(PaymentGatewayData.SPECIAL9.toString()))
                 var superCrypt: SuperCrypt = newSuperCrypt(PaymentGatewayData.CRYPTNUM)
                 paymentGatewayHashMap.put(UserData.USERNAME.toString(), superCrypt.decrypt(userName))
                 paymentGatewayHashMap.put(UserData.PASSWORD.toString(), superCrypt.decrypt(password))
@@ -189,7 +189,7 @@ method getPaymentGatewayInterface*(this: PaymentGatewayEntity, storeName: string
 method findPaymentTypeVectorByStore*(this: PaymentGatewayEntity, storeName: string): BasicArrayList {.base, discardable.} =
         try:
             var paymentGatewayNameVector: BasicArrayList = newBasicArrayListD()
-            paymentGatewayNameVector = procCall AbSqlBean(this).getColumnWhere(PaymentGatewayData.NAME.toString(), StoreFrontData.getInstance().NAME.toString(), storeName)
+            paymentGatewayNameVector = procCall(AbSqlBean(this).getColumnWhere(PaymentGatewayData.NAME.toString(), StoreFrontData.getInstance().NAME.toString(), storeName))
             if (not jIsNil(paymentGatewayNameVector)):
                 var paymentGatewayVector: BasicArrayList = newBasicArrayListD()
                 var size: int32 = paymentGatewayNameVector.size()
@@ -197,7 +197,7 @@ method findPaymentTypeVectorByStore*(this: PaymentGatewayEntity, storeName: stri
                     var i: int32 = 0
                     while i < size:
                         defer: i = i +% 1
-                        var paymentTypeString: string = jstr(paymentGatewayNameVector.get(i))
+                        var paymentTypeString: string = jCastString(paymentGatewayNameVector.get(i))
                         var paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(paymentTypeString)
                         paymentGatewayVector.add(paymentType)
                 if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -216,7 +216,7 @@ method remove*(this: PaymentGatewayEntity, storeName: string, paymentType: Basic
             var whereHashMap: HashMap = StdUtil.getInstance().createHashMap()
             whereHashMap.put(StoreFrontData.getInstance().NAME.toString(), storeName)
             whereHashMap.put(PaymentGatewayData.NAME.toString(), paymentType.getName())
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(whereHashMap))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(whereHashMap)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfPaymentGatewayEntity.putF(this.commonStrings.SUCCESS, this, "remove")
         except CatchableError as jcaught:
@@ -305,10 +305,10 @@ method createTableStatement*(this: PaymentGatewayEntity): string {.base, discard
         return stringBuffer.toString()
 
 method createTable*(this: PaymentGatewayEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: PaymentGatewayEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newPaymentGatewayEntityHook0):
     newPaymentGatewayEntityHook0 = proc (): AbSqlBean = newPaymentGatewayEntity()

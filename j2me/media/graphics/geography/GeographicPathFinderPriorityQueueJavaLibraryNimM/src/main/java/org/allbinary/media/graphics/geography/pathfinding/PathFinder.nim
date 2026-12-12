@@ -98,7 +98,7 @@ proc initPathFinder*(this: PathFinder) =
     this.initFieldsPathFinder()
 
 proc newPathFinder*(): PathFinder =
-    result = PathFinder()
+    result = jnewNamed(PathFinder(), "org.allbinary.media.graphics.geography.pathfinding.PathFinder")
     initPathFinder(result)
 
 method init*(this: PathFinder, geographicMapInterface: BasicGeographicMap) {.base.} =

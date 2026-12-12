@@ -76,7 +76,7 @@ proc initPlayerQueue*(this: PlayerQueue, max: int32) =
         this.max = max
 
 proc newPlayerQueue*(max: int32): PlayerQueue =
-    result = PlayerQueue()
+    result = jnewNamed(PlayerQueue(), "org.allbinary.media.audio.PlayerQueue")
     initPlayerQueue(result, max)
 
 method add*(this: PlayerQueue, sound: Sound) {.base.} =

@@ -73,14 +73,14 @@ proc initTimeHudWidget*(this: TimeHudWidget, location: int32, direction: int32, 
         this.updateMaxHeight = 14
 
 proc newTimeHudWidget*(location: int32, direction: int32, bufferZone: int32, basicColor: BasicColor, timer: HudTimer): TimeHudWidget =
-    result = TimeHudWidget()
+    result = jnewNamed(TimeHudWidget(), "org.allbinary.game.ag.layer.hud.basic.time.TimeHudWidget")
     initTimeHudWidget(result, location, direction, bufferZone, basicColor, timer)
 
 method updateMeasurement*(this: TimeHudWidget, graphics: Graphics) =
         let font: Font = graphics.getFont()
         this.updateMaxWidth = font.getSize() *% 5
         this.offset = font.stringWidth(this.TIME_STRING) +% MyFontProcessor.defaultStringWidth(font, 3)
-        jSuperStatement(procCall BasicHud(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(BasicHud(this).updateMeasurement(graphics)))
 
 method update*(this: TimeHudWidget) {.base.} =
         this.timer.update()
@@ -94,7 +94,7 @@ method getTimer*(this: TimeHudWidget): HudTimer {.base, discardable.} =
         return this.timer
 
 method paint*(this: TimeHudWidget, graphics: Graphics) {.base.} =
-        jSuperStatement(procCall BasicHud(this).paintDX(graphics, this.TIME_CHAR_ARRAY, 0, this.TIME_CHAR_ARRAY.length, this.string, 0, this.totalDigits, this.offset))
+        jSuperStatement(procCall(BasicHud(this).paintDX(graphics, this.TIME_CHAR_ARRAY, 0, this.TIME_CHAR_ARRAY.length, this.string, 0, this.totalDigits, this.offset)))
 
 when defined(jStaticCheck):
     proc jStaticCheckTimeHudWidget() {.used.} =

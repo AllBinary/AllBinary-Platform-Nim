@@ -50,7 +50,7 @@ proc initVectorRotationAnimation*(this: VectorRotationAnimation, currentPoints: 
         this.angleInfo.adjustAngle(this.getFrame())
 
 proc newVectorRotationAnimation*(currentPoints: JArray[JArray[JArray[int32]]], basicColor: BasicColor, animationBehavior: AnimationBehavior): VectorRotationAnimation =
-    result = VectorRotationAnimation()
+    result = jnewNamed(VectorRotationAnimation(), "org.allbinary.animation.VectorRotationAnimation")
     initVectorRotationAnimation(result, currentPoints, basicColor, animationBehavior)
 
 method setFrameByDirection*(this: VectorRotationAnimation, direction: Direction) =
@@ -61,7 +61,7 @@ method setFrameToAngle*(this: VectorRotationAnimation, angle: Angle) =
         this.adjustFrameToAngle(angle)
 
 method setFrame*(this: VectorRotationAnimation, index: int32) =
-        jSuperStatement(procCall VectorBaseRotationAnimation(this).setFrame(index))
+        jSuperStatement(procCall(VectorBaseRotationAnimation(this).setFrame(index)))
         this.angleInfo.adjustAngle(this.getFrame())
 
 method adjustFrame*(this: VectorRotationAnimation, newAngle: int16) =

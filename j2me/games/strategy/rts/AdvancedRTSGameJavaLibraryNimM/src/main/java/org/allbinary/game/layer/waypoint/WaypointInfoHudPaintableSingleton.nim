@@ -47,7 +47,7 @@ proc initWaypointInfoHudPaintableSingleton*(this: WaypointInfoHudPaintableSingle
     discard
 
 proc newWaypointInfoHudPaintableSingleton*(): WaypointInfoHudPaintableSingleton =
-    result = WaypointInfoHudPaintableSingleton()
+    result = jnewNamed(WaypointInfoHudPaintableSingleton(), "org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton")
     initWaypointInfoHudPaintableSingleton(result)
 
 proc getInstance*(t: typedesc[WaypointInfoHudPaintableSingleton]): WaypointInfoHudPaintable {.discardable.} =

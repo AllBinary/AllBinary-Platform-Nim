@@ -70,7 +70,7 @@ proc initNullUtil*(this: NullUtil) =
     this.initFieldsNullUtil()
 
 proc newNullUtil*(): NullUtil =
-    result = NullUtil()
+    result = jnewNamed(NullUtil(), "org.allbinary.logic.NullUtil")
     initNullUtil(result)
 
 proc getInstance*(t: typedesc[NullUtil]): NullUtil {.discardable.} =

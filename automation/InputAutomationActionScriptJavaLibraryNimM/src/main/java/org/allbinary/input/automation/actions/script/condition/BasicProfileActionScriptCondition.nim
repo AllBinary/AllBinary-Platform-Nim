@@ -139,7 +139,7 @@ proc initBasicProfileActionScriptCondition*(this: BasicProfileActionScriptCondit
                         this.addProcessor(ProfileActionScriptOutputFactory.getInstance(actionItemNode))
 
 proc newBasicProfileActionScriptCondition*(label: string, node: Node): BasicProfileActionScriptCondition =
-    result = BasicProfileActionScriptCondition()
+    result = jnewNamed(BasicProfileActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition")
     initBasicProfileActionScriptCondition(result, label, node)
 
 method addProcessorNodes*(this: BasicProfileActionScriptCondition, node: Node) =
@@ -161,7 +161,7 @@ proc initBasicProfileActionScriptCondition*(this: BasicProfileActionScriptCondit
         this.init()
 
 proc newBasicProfileActionScriptCondition*(label: string): BasicProfileActionScriptCondition =
-    result = BasicProfileActionScriptCondition()
+    result = jnewNamed(BasicProfileActionScriptCondition(), "org.allbinary.input.automation.actions.script.condition.BasicProfileActionScriptCondition")
     initBasicProfileActionScriptCondition(result, label)
 
 method init*(this: BasicProfileActionScriptCondition) =
@@ -252,7 +252,7 @@ method setProfileActionConditionInterfaceVector*(this: BasicProfileActionScriptC
 
 method actionPerformed*(this: BasicProfileActionScriptCondition, actionEvent: ActionEvent) =
         try:
-            jSuperStatement(procCall ProfileActionScriptItem(this).actionPerformed(actionEvent))
+            jSuperStatement(procCall(ProfileActionScriptItem(this).actionPerformed(actionEvent)))
             if actionEvent.getActionCommand().compareTo(ProfileActionScriptItem.DELETE) == 0:
                 if (this.getParent() of ProfileActionScriptNodeInterface):
                     var profileActionScriptNodeInterface: ProfileActionScriptNodeInterface = ProfileActionScriptNodeInterface(JObject(this.getParent()))

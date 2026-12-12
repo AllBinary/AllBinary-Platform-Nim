@@ -34,11 +34,11 @@ proc initStringComparator*(this: StringComparator) =
         discard
 
 proc newStringComparator*(): StringComparator =
-    result = StringComparator()
+    result = jnewNamed(StringComparator(), "org.allbinary.logic.control.sort.StringComparator")
     initStringComparator(result)
 
 method compare*(this: StringComparator, anyType: JObject, object2: JObject): int32 {.discardable.} =
-        var string: string = jstr(anyType)
-        var string2: string = jstr(object2)
+        var string: string = jCastString(anyType)
+        var string2: string = jCastString(object2)
         return jCompareTo(string, string2)
 

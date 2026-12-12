@@ -51,7 +51,7 @@ proc initLockedResources*(this: LockedResources) =
     this.initFieldsLockedResources()
 
 proc newLockedResources*(): LockedResources =
-    result = LockedResources()
+    result = jnewNamed(LockedResources(), "org.allbinary.logic.system.security.licensing.LockedResources")
     initLockedResources(result)
 
 proc getInstance*(t: typedesc[LockedResources]): LockedResources {.discardable.} =

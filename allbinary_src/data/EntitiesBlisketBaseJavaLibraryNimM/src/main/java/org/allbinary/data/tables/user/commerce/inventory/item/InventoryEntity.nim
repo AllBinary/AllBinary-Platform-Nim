@@ -90,12 +90,12 @@ proc initInventoryEntity*(this: InventoryEntity) =
         this.setTableName(this.tableNameOfInventoryEntity)
 
 proc newInventoryEntity*(): InventoryEntity =
-    result = InventoryEntity()
+    result = jnewNamed(InventoryEntity(), "org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity")
     initInventoryEntity(result)
 
 method insert*(this: InventoryEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfInventoryEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -105,7 +105,7 @@ method insert*(this: InventoryEntity, values: BasicArrayList) =
 
 method delete*(this: InventoryEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(this.basicItemData.ID, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(this.basicItemData.ID, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfInventoryEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -118,7 +118,7 @@ method getItems*(this: InventoryEntity, storeFrontInterface: StoreFrontInterface
             this.logUtilOfInventoryEntity.putF(jstr("Getting Items For: ") & jstr(storeFrontInterface.getName()), this, "getItems")
         var itemVector: BasicArrayList = newBasicArrayListD()
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-        var itemHashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var itemHashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         var size: int32 = itemHashMapVector.size()
         block:
             var i: int32 = 0
@@ -126,7 +126,7 @@ method getItems*(this: InventoryEntity, storeFrontInterface: StoreFrontInterface
                 defer: i = i +% 1
                 var itemHashMap: HashMap = HashMap(JObject(itemHashMapVector.get(i)))
                 if (not jIsNil(itemHashMap)):
-                    var category: string = jstr(itemHashMap.get(this.basicItemData.CATEGORY))
+                    var category: string = jCastString(itemHashMap.get(this.basicItemData.CATEGORY))
                     if (not StringValidationUtil.getInstance().isEmpty(category)) and jStartsWith(category, storeFrontInterface.getCategoryPath()):
                         itemVector.add(newBasicItem(itemHashMap))
         return itemVector
@@ -134,14 +134,14 @@ method getItems*(this: InventoryEntity, storeFrontInterface: StoreFrontInterface
 method getItem*(this: InventoryEntity, id: string): ItemInterface {.base, discardable.} =
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(this.basicItemData.ID, id)
-        var itemHashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+        var itemHashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
         if (not jIsNil(itemHashMap)):
             return newBasicItem(itemHashMap)
         else:
             return nil
 
 method getWeight*(this: InventoryEntity, id: string): string {.base, discardable.} =
-        return procCall AbSqlBean(this).getField(this.basicItemData.ID, id, this.basicItemData.WEIGHT)
+        return procCall(AbSqlBean(this).getField(this.basicItemData.ID, id, this.basicItemData.WEIGHT))
 
 method createTableStatement*(this: InventoryEntity): string {.base, discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
@@ -212,16 +212,16 @@ method createTableStatement*(this: InventoryEntity): string {.base, discardable.
         return stringBuffer.toString()
 
 method createTable*(this: InventoryEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method update*(this: InventoryEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(this.basicItemData.ID, jstr(updatedValues.get(this.basicItemData.ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(this.basicItemData.ID, jCastString(updatedValues.get(this.basicItemData.ID)), updatedValues)))
 
 method dropTable*(this: InventoryEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 method deleteWhere*(this: InventoryEntity, key: string, value: string) =
-        jSuperStatement(procCall AbSqlBean(this).deleteWhere(key, value))
+        jSuperStatement(procCall(AbSqlBean(this).deleteWhere(key, value)))
 
 when declared(newInventoryEntityHook0):
     newInventoryEntityHook0 = proc (): AbSqlBean = newInventoryEntity()

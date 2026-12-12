@@ -96,12 +96,12 @@ proc initWorkFlowEntity*(this: WorkFlowEntity) =
         this.setTableName(this.tableNameOfWorkFlowEntity)
 
 proc newWorkFlowEntity*(): WorkFlowEntity =
-    result = WorkFlowEntity()
+    result = jnewNamed(WorkFlowEntity(), "org.allbinary.data.tables.workflow.WorkFlowEntity")
     initWorkFlowEntity(result)
 
 method insert*(this: WorkFlowEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfWorkFlowEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -114,7 +114,7 @@ method delete*(this: WorkFlowEntity, name: string, storeName: string) {.base.} =
             let keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
             keysAndValues.put(WorkFlowData.getInstance().NAME, name)
             keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(keysAndValues))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(keysAndValues)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfWorkFlowEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -127,7 +127,7 @@ method get*(this: WorkFlowEntity, name: string, storeName: string): WorkFlowInte
             let keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
             keysAndValues.put(WorkFlowData.getInstance().NAME, name)
             keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
-            let hashMap: HashMap = procCall AbSqlBean(this).getRow(keysAndValues)
+            let hashMap: HashMap = procCall(AbSqlBean(this).getRow(keysAndValues))
             return WorkFlowInterface(JObject(DbWorkFlowFactory.getInstance().getInstance(this.abeClientInformation, hashMap)))
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -147,7 +147,7 @@ method get*(this: WorkFlowEntity, storeName: string): BasicArrayList {.base, dis
             var workFlowsVector: BasicArrayList = newBasicArrayListD()
             var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
             keysAndValues.put(StoreFrontData.getInstance().NAME, storeName)
-            var hashMapVector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+            var hashMapVector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
             var size: int32 = hashMapVector.size()
             block:
                 var i: int32 = 0
@@ -166,9 +166,9 @@ method get*(this: WorkFlowEntity, storeName: string): BasicArrayList {.base, dis
 method update*(this: WorkFlowEntity, updatedValues: HashMap) {.base.} =
         try:
             var wherekeysAndValues: HashMap = StdUtil.getInstance().createHashMap()
-            wherekeysAndValues.put(WorkFlowData.getInstance().NAME, jstr(updatedValues.get(WorkFlowData.getInstance().NAME)))
-            wherekeysAndValues.put(StoreFrontData.getInstance().NAME, jstr(updatedValues.get(StoreFrontData.getInstance().NAME)))
-            jSuperStatement(procCall AbSqlBean(this).updateWhere(wherekeysAndValues, updatedValues))
+            wherekeysAndValues.put(WorkFlowData.getInstance().NAME, jCastString(updatedValues.get(WorkFlowData.getInstance().NAME)))
+            wherekeysAndValues.put(StoreFrontData.getInstance().NAME, jCastString(updatedValues.get(StoreFrontData.getInstance().NAME)))
+            jSuperStatement(procCall(AbSqlBean(this).updateWhere(wherekeysAndValues, updatedValues)))
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
@@ -181,10 +181,10 @@ method createTableStatement*(this: WorkFlowEntity): string {.base, discardable.}
         return stringBuffer.toString()
 
 method createTable*(this: WorkFlowEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: WorkFlowEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newWorkFlowEntityHook0):
     newWorkFlowEntityHook0 = proc (): AbSqlBean = newWorkFlowEntity()

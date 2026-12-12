@@ -88,7 +88,7 @@ proc initGameFeatureFormUtil*(this: GameFeatureFormUtil) =
     this.initFieldsGameFeatureFormUtil()
 
 proc newGameFeatureFormUtil*(): GameFeatureFormUtil =
-    result = GameFeatureFormUtil()
+    result = jnewNamed(GameFeatureFormUtil(), "org.allbinary.game.configuration.feature.GameFeatureFormUtil")
     initGameFeatureFormUtil(result)
 
 proc getInstance*(t: typedesc[GameFeatureFormUtil]): GameFeatureFormUtil {.discardable.} =
@@ -125,7 +125,7 @@ method addChoiceGroup*(this: GameFeatureFormUtil, form: CommandForm, hashtable: 
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                name = jstr(objectArray[index])
+                name = jCastString(objectArray[index])
                 stringMaker.delete(0, stringMaker.length())
                 this.logUtil.putF(stringMaker.append(ADDING_CHOICE_GROUP).append(name).toString(), this, ADD_CHOICE_GROUP)
                 this.meUtil.appendItem(form, this.getChoiceGroup(hashtable, name, option))

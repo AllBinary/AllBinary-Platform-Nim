@@ -82,12 +82,12 @@ proc initDownloadItemsEntity*(this: DownloadItemsEntity) =
         this.setTableName(this.tableNameOfDownloadItemsEntity)
 
 proc newDownloadItemsEntity*(): DownloadItemsEntity =
-    result = DownloadItemsEntity()
+    result = jnewNamed(DownloadItemsEntity(), "org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity")
     initDownloadItemsEntity(result)
 
 method insert*(this: DownloadItemsEntity, values: BasicArrayList) =
         try:
-            jSuperStatement(procCall AbSqlBean(this).insert(values))
+            jSuperStatement(procCall(AbSqlBean(this).insert(values)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfDownloadItemsEntity.putF(this.commonStrings.SUCCESS, this, this.INSERT)
         except CatchableError as jcaught:
@@ -97,7 +97,7 @@ method insert*(this: DownloadItemsEntity, values: BasicArrayList) =
 
 method delete*(this: DownloadItemsEntity, value: string) {.base.} =
         try:
-            jSuperStatement(procCall AbSqlBean(this).deleteWhere(DownloadItemData.ID, value))
+            jSuperStatement(procCall(AbSqlBean(this).deleteWhere(DownloadItemData.ID, value)))
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING):
                 this.logUtilOfDownloadItemsEntity.putF(this.commonStrings.SUCCESS, this, this.commonStrings.delete)
         except CatchableError as jcaught:
@@ -106,13 +106,13 @@ method delete*(this: DownloadItemsEntity, value: string) {.base.} =
                 this.logUtilOfDownloadItemsEntity.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e)
 
 method update*(this: DownloadItemsEntity, updatedValues: HashMap) {.base.} =
-        jSuperStatement(procCall AbSqlBean(this).updateWhere(DownloadItemData.ID, jstr(updatedValues.get(DownloadItemData.ID)), updatedValues))
+        jSuperStatement(procCall(AbSqlBean(this).updateWhere(DownloadItemData.ID, jCastString(updatedValues.get(DownloadItemData.ID)), updatedValues)))
 
 method getForItem*(this: DownloadItemsEntity, id: string): BasicArrayList {.base, discardable.} =
         var returnVector: BasicArrayList = newBasicArrayListD()
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(this.basicItemData.ID, id)
-        var vector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var vector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         let size: int32 = vector.size()
         block:
             var index: int32 = 0
@@ -129,7 +129,7 @@ method getForItem*(this: DownloadItemsEntity, id: string, downloadItemId: string
         var keysAndValues: HashMap = StdUtil.getInstance().createHashMap()
         keysAndValues.put(this.basicItemData.ID, id)
         keysAndValues.put(DownloadItemData.ID, downloadItemId)
-        var vector: BasicArrayList = procCall AbSqlBean(this).getRows(keysAndValues)
+        var vector: BasicArrayList = procCall(AbSqlBean(this).getRows(keysAndValues))
         let size: int32 = vector.size()
         block:
             var index: int32 = 0
@@ -148,10 +148,10 @@ method createTableStatement*(this: DownloadItemsEntity): string {.base, discarda
         return stringBuffer.toString()
 
 method createTable*(this: DownloadItemsEntity): string {.base, discardable.} =
-        return procCall AbSqlBean(this).createTable(this.createTableStatement())
+        return procCall(AbSqlBean(this).createTable(this.createTableStatement()))
 
 method dropTable*(this: DownloadItemsEntity): string {.discardable.} =
-        return procCall AbSqlBean(this).dropTable()
+        return procCall(AbSqlBean(this).dropTable())
 
 when declared(newDownloadItemsEntityHook0):
     newDownloadItemsEntityHook0 = proc (): AbSqlBean = newDownloadItemsEntity()

@@ -33,7 +33,7 @@ proc initScreenEmptyListener*(this: ScreenEmptyListener) =
     discard
 
 proc newScreenEmptyListener*(): ScreenEmptyListener =
-    result = ScreenEmptyListener()
+    result = jnewNamed(ScreenEmptyListener(), "org.allbinary.graphics.ScreenEmptyListener")
     initScreenEmptyListener(result)
 
 method onFullScreen*(this: ScreenEmptyListener, isFullScreen: bool) =

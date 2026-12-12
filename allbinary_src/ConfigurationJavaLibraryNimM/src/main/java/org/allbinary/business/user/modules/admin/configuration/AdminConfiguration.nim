@@ -76,7 +76,7 @@ proc initAdminConfiguration*(this: AdminConfiguration) =
         this.contextConfigurationInterface = ContextConfigurationInterfaceFactory.getInstance().getInstance(AdminConfigurationData.CONTEXTNAME)
 
 proc newAdminConfiguration*(): AdminConfiguration =
-    result = AdminConfiguration()
+    result = jnewNamed(AdminConfiguration(), "org.allbinary.business.user.modules.admin.configuration.AdminConfiguration")
     initAdminConfiguration(result)
 
 proc initAdminConfiguration*(this: AdminConfiguration, request: HttpServletRequest) =
@@ -85,7 +85,7 @@ proc initAdminConfiguration*(this: AdminConfiguration, request: HttpServletReque
         this.getFormData(newRequestParams(request).toHashMap())
 
 proc newAdminConfiguration*(request: HttpServletRequest): AdminConfiguration =
-    result = AdminConfiguration()
+    result = jnewNamed(AdminConfiguration(), "org.allbinary.business.user.modules.admin.configuration.AdminConfiguration")
     initAdminConfiguration(result, request)
 
 proc initAdminConfiguration*(this: AdminConfiguration, storeHashMap: HashMap) =
@@ -94,7 +94,7 @@ proc initAdminConfiguration*(this: AdminConfiguration, storeHashMap: HashMap) =
         this.getFormData(storeHashMap)
 
 proc newAdminConfiguration*(storeHashMap: HashMap): AdminConfiguration =
-    result = AdminConfiguration()
+    result = jnewNamed(AdminConfiguration(), "org.allbinary.business.user.modules.admin.configuration.AdminConfiguration")
     initAdminConfiguration(result, storeHashMap)
 
 method getFormData*(this: AdminConfiguration, storeHashMap: HashMap) {.base.} =

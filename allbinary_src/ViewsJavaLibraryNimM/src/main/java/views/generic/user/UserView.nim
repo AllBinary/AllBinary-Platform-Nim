@@ -57,7 +57,7 @@ proc initUserView*(this: UserView, transformInfoInterface: TransformInfoInterfac
         this.initFieldsUserView()
 
 proc newUserView*(transformInfoInterface: TransformInfoInterface): UserView =
-    result = UserView()
+    result = jnewNamed(UserView(), "views.generic.user.UserView")
     initUserView(result, transformInfoInterface)
 
 method addDomNodeInterfaces*(this: UserView) {.base.} =
@@ -66,7 +66,7 @@ method addDomNodeInterfaces*(this: UserView) {.base.} =
 method view*(this: UserView): string {.discardable.} =
         try:
             this.addDomNodeInterfaces()
-            return procCall HttpStoreComponentView(this).view()
+            return procCall(HttpStoreComponentView(this).view())
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().TAGHELPERERROR):

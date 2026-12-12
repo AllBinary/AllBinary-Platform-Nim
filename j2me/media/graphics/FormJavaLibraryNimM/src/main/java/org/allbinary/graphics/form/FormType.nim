@@ -38,7 +38,7 @@ proc initFormType*(this: FormType, name: string) =
         this.name = name
 
 proc newFormType*(name: string): FormType =
-    result = FormType()
+    result = jnewNamed(FormType(), "org.allbinary.graphics.form.FormType")
     initFormType(result, name)
 
 method toString*(this: FormType): string {.discardable.} =

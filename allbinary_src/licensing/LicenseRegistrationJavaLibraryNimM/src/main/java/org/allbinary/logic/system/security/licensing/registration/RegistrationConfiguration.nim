@@ -97,7 +97,7 @@ proc initRegistrationConfiguration*(this: RegistrationConfiguration) =
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e)
 
 proc newRegistrationConfiguration*(): RegistrationConfiguration =
-    result = RegistrationConfiguration()
+    result = jnewNamed(RegistrationConfiguration(), "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration")
     initRegistrationConfiguration(result)
 
 proc getInstance*(t: typedesc[RegistrationConfiguration]): RegistrationConfiguration {.discardable.} =

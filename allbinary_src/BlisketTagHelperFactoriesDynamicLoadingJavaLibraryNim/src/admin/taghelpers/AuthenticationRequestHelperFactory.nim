@@ -71,7 +71,7 @@ proc initAuthenticationRequestHelperFactory*(this: AuthenticationRequestHelperFa
         discard
 
 proc newAuthenticationRequestHelperFactory*(): AuthenticationRequestHelperFactory =
-    result = AuthenticationRequestHelperFactory()
+    result = jnewNamed(AuthenticationRequestHelperFactory(), "admin.taghelpers.AuthenticationRequestHelperFactory")
     initAuthenticationRequestHelperFactory(result)
 
 method getInstance*(this: AuthenticationRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

@@ -104,7 +104,7 @@ proc initAuthenticationTag*(this: AuthenticationTag) =
         this.password = stringUtil.EMPTY_STRING
 
 proc newAuthenticationTag*(): AuthenticationTag =
-    result = AuthenticationTag()
+    result = jnewNamed(AuthenticationTag(), "admin.tags.AuthenticationTag")
     initAuthenticationTag(result)
 
 method setCommand*(this: AuthenticationTag, command: string) =
@@ -219,7 +219,7 @@ method validRole*(this: AuthenticationTag): string {.discardable.} =
             var anyType: JObject = newAuthenticationHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("validRole", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)
@@ -238,7 +238,7 @@ method invalidRole*(this: AuthenticationTag): string {.discardable.} =
             var anyType: JObject = newAuthenticationHelperFactory().getInstance(this.propertiesHashMap, this.pageContext)
             var addressHelperClass: string = jClassName(anyType)
             var `method`: Method = addressHelperClass.getMethod("invalidRole", nil)
-            var jresult: string = jstr(`method`.invoke(anyType, nil))
+            var jresult: string = jCastString(`method`.invoke(anyType, nil))
             return jresult
         except CatchableError as jcaught:
             let jexception = jToException(jcaught)

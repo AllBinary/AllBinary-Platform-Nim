@@ -61,7 +61,7 @@ proc initAppUrlGlobals*(this: AppUrlGlobals) =
     this.initFieldsAppUrlGlobals()
 
 proc newAppUrlGlobals*(): AppUrlGlobals =
-    result = AppUrlGlobals()
+    result = jnewNamed(AppUrlGlobals(), "org.allbinary.globals.AppUrlGlobals")
     initAppUrlGlobals(result)
 
 method isTestingMode*(this: AppUrlGlobals): bool {.discardable.} =

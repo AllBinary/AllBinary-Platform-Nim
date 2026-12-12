@@ -52,7 +52,7 @@ proc initWaypointPathRunnable*(this: WaypointPathRunnable) =
         discard
 
 proc newWaypointPathRunnable*(): WaypointPathRunnable =
-    result = WaypointPathRunnable()
+    result = jnewNamed(WaypointPathRunnable(), "org.allbinary.game.layer.WaypointPathRunnable")
     initWaypointPathRunnable(result)
 
 method run*(this: WaypointPathRunnable) =

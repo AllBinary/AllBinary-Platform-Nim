@@ -44,7 +44,7 @@ proc initAndroidMediaPlayerOnErrorListener*(this: AndroidMediaPlayerOnErrorListe
         this.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
 
 proc newAndroidMediaPlayerOnErrorListener*(jouter: AndroidMediaPlayerWrapperListener, androidMediaPlayerWrapperListener: AndroidMediaPlayerWrapperListener): AndroidMediaPlayerOnErrorListener =
-    result = AndroidMediaPlayerOnErrorListener()
+    result = jnewNamed(AndroidMediaPlayerOnErrorListener(), "org.allbinary.media.audio.AndroidMediaPlayerOnErrorListener")
     initAndroidMediaPlayerOnErrorListener(result, jouter, androidMediaPlayerWrapperListener)
 
 method onError*(this: AndroidMediaPlayerOnErrorListener, mp: MediaPlayer, what: int32, extra: int32): bool {.discardable.} =

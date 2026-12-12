@@ -64,7 +64,7 @@ proc initPaymentGatewayInterfaceFactory*(this: PaymentGatewayInterfaceFactory) =
         discard
 
 proc newPaymentGatewayInterfaceFactory*(): PaymentGatewayInterfaceFactory =
-    result = PaymentGatewayInterfaceFactory()
+    result = jnewNamed(PaymentGatewayInterfaceFactory(), "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactory")
     initPaymentGatewayInterfaceFactory(result)
 
 method getInstance*(this: PaymentGatewayInterfaceFactory, httpServletRequest: HttpServletRequest): PaymentGatewayInterface {.discardable.} =
@@ -87,7 +87,7 @@ method getInstance*(this: PaymentGatewayInterfaceFactory, paymentType: BasicPaym
 method getInstance*(this: PaymentGatewayInterfaceFactory, hashMap: HashMap): PaymentGatewayInterface {.discardable.} =
         let commonStrings: CommonStrings = CommonStrings.getInstance()
         try:
-            var gatewayName: string = jstr(hashMap.get(PaymentGatewayData.NAME.toString()))
+            var gatewayName: string = jCastString(hashMap.get(PaymentGatewayData.NAME.toString()))
             var paymentType: BasicPaymentType = BasicPaymentTypeUtil.getInstance().get(gatewayName)
             if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().PAYMENT):
                 this.logUtil.putF(jstr(jstr(jstr("Getting PaymentGatewayInterface for PaymentType: ") & jstr(paymentType.getName())) & jstr(" with: ")) & jstr(hashMap), this, commonStrings.GET_INSTANCE)

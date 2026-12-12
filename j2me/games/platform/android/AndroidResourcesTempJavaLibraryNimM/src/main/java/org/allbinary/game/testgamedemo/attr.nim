@@ -22,6 +22,6 @@ proc initattr*(this: attr) =
     discard
 
 proc newattr*(): attr =
-    result = attr()
+    result = jnewNamed(attr(), "org.allbinary.game.testgamedemo.attr")
     initattr(result)
 

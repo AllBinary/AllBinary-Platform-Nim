@@ -52,7 +52,7 @@ proc initAboutCommandProcessor*(this: AboutCommandProcessor) =
     discard
 
 proc newAboutCommandProcessor*(): AboutCommandProcessor =
-    result = AboutCommandProcessor()
+    result = jnewNamed(AboutCommandProcessor(), "org.allbinary.graphics.displayable.screen.AboutCommandProcessor")
     initAboutCommandProcessor(result)
 
 proc getInstance*(t: typedesc[AboutCommandProcessor]): AboutCommandProcessor {.discardable.} =

@@ -52,14 +52,14 @@ proc initMagicGameObject*(this: MagicGameObject, bufferedImage: JArray[BufferedI
         this.initFieldsMagicGameObject()
 
 proc newMagicGameObject*(bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32): MagicGameObject =
-    result = MagicGameObject()
+    result = jnewNamed(MagicGameObject(), "org.allbinary.input.automation.module.game.MagicGameObject")
     initMagicGameObject(result, bufferedImage, minX, maxX, y)
 
 method toString*(this: MagicGameObject): string {.discardable.} =
         var stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(CommonSeps.getInstance().NEW_LINE)
         stringBuffer.append(this.MP_LABEL)
-        stringBuffer.append(procCall MeteredGameObject(this).toString())
+        stringBuffer.append(procCall(MeteredGameObject(this).toString()))
         return stringBuffer.toString()
 
 when declared(newMagicGameObjectHook4):

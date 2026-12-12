@@ -51,7 +51,7 @@ proc initMidletStrings*(this: MidletStrings) =
     this.initFieldsMidletStrings()
 
 proc newMidletStrings*(): MidletStrings =
-    result = MidletStrings()
+    result = jnewNamed(MidletStrings(), "org.allbinary.midlet.MidletStrings")
     initMidletStrings(result)
 
 proc getInstance*(t: typedesc[MidletStrings]): MidletStrings {.discardable.} =

@@ -87,7 +87,7 @@ proc initDbConnectionInfo*(this: DbConnectionInfo) =
         discard
 
 proc newDbConnectionInfo*(): DbConnectionInfo =
-    result = DbConnectionInfo()
+    result = jnewNamed(DbConnectionInfo(), "org.allbinary.business.init.db.DbConnectionInfo")
     initDbConnectionInfo(result)
 
 method updateUrl*(this: DbConnectionInfo) {.base.} =

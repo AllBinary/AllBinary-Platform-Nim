@@ -57,7 +57,7 @@ proc initPlatformTextureBaseFactory*(this: PlatformTextureBaseFactory) =
     this.initFieldsPlatformTextureBaseFactory()
 
 proc newPlatformTextureBaseFactory*(): PlatformTextureBaseFactory =
-    result = PlatformTextureBaseFactory()
+    result = jnewNamed(PlatformTextureBaseFactory(), "org.allbinary.platform.opengles.PlatformTextureBaseFactory")
     initPlatformTextureBaseFactory(result)
 
 method load*(this: PlatformTextureBaseFactory, gl: GL10, target: int32, level: int32, image: JQ_javax_microedition_lcdui_ImageModule.Image, border: int32, flip: bool) {.base.} =

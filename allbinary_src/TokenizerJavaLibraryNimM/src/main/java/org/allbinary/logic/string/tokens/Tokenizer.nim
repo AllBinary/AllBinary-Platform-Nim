@@ -58,7 +58,7 @@ proc initTokenizer*(this: Tokenizer, sep: string) =
         this.sep = sep
 
 proc newTokenizer*(sep: string): Tokenizer =
-    result = Tokenizer()
+    result = jnewNamed(Tokenizer(), "org.allbinary.logic.string.tokens.Tokenizer")
     initTokenizer(result, sep)
 
 method setSep*(this: Tokenizer, sep: string) {.base.} =
@@ -108,7 +108,7 @@ method getTokens*(this: Tokenizer, stringVector: BasicArrayList): ABHashtable {.
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                string = jstr(stringVector.objectArray[index])
+                string = jCastString(stringVector.objectArray[index])
                 `end` = jIndexOf(string, this.sep)
                 if `end` >= 0:
                     tokenHashtable.put(jSubstring(string, 0, `end`), jSubstring(string, `end` +% 1, jLength(string)))

@@ -75,7 +75,7 @@ proc initInputMapping*(this: InputMapping) =
         discard
 
 proc newInputMapping*(): InputMapping =
-    result = InputMapping()
+    result = jnewNamed(InputMapping(), "org.allbinary.game.input.mapping.InputMapping")
     initInputMapping(result)
 
 method getTotalMapped*(this: InputMapping): int32 {.base, discardable.} =

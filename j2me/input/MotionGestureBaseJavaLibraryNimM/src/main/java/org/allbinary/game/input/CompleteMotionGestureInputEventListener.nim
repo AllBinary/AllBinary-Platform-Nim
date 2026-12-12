@@ -23,7 +23,7 @@ proc initCompleteMotionGestureInputEventListener*(this: CompleteMotionGestureInp
     discard
 
 proc newCompleteMotionGestureInputEventListener*(): CompleteMotionGestureInputEventListener =
-    result = CompleteMotionGestureInputEventListener()
+    result = jnewNamed(CompleteMotionGestureInputEventListener(), "org.allbinary.game.input.CompleteMotionGestureInputEventListener")
     initCompleteMotionGestureInputEventListener(result)
 
 method onEvent*(this: CompleteMotionGestureInputEventListener, eventObject: AllBinaryEventObject) =

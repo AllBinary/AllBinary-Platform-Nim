@@ -38,7 +38,7 @@ proc initGeologicalGeographicMapCellPositionFactoryInitVisitor*(this: Geological
     discard
 
 proc newGeologicalGeographicMapCellPositionFactoryInitVisitor*(): GeologicalGeographicMapCellPositionFactoryInitVisitor =
-    result = GeologicalGeographicMapCellPositionFactoryInitVisitor()
+    result = jnewNamed(GeologicalGeographicMapCellPositionFactoryInitVisitor(), "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactoryInitVisitor")
     initGeologicalGeographicMapCellPositionFactoryInitVisitor(result)
 
 method visit*(this: GeologicalGeographicMapCellPositionFactoryInitVisitor, tiledLayer: AllBinaryTiledLayer, cellPosition: GeographicMapCellPosition) =

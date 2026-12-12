@@ -44,7 +44,7 @@ proc initAutoSearchValidationInventoryView*(this: AutoSearchValidationInventoryV
         initInventorySearch(this, searchRequest)
 
 proc newAutoSearchValidationInventoryView*(searchRequest: SearchRequest): AutoSearchValidationInventoryView =
-    result = AutoSearchValidationInventoryView()
+    result = jnewNamed(AutoSearchValidationInventoryView(), "views.generic.inventory.AutoSearchValidationInventoryView")
     initAutoSearchValidationInventoryView(result, searchRequest)
 
 method isValid*(this: AutoSearchValidationInventoryView): bool {.base, discardable.} =

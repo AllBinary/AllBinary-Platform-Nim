@@ -39,7 +39,7 @@ proc initSpecialAnalogDownGameInputProcessor*(this: SpecialAnalogDownGameInputPr
         initSpecialGameInputProcessor(this, collidableDestroyableDamageableLayer)
 
 proc newSpecialAnalogDownGameInputProcessor*(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer): SpecialAnalogDownGameInputProcessor =
-    result = SpecialAnalogDownGameInputProcessor()
+    result = jnewNamed(SpecialAnalogDownGameInputProcessor(), "org.allbinary.game.layer.special.SpecialAnalogDownGameInputProcessor")
     initSpecialAnalogDownGameInputProcessor(result, collidableDestroyableDamageableLayer)
 
 method processAnalog*(this: SpecialAnalogDownGameInputProcessor, allbinaryLayerManager: AllBinaryLayerManager, gameKeyEvent: GameKeyEvent, yAnalogValue: int32) =

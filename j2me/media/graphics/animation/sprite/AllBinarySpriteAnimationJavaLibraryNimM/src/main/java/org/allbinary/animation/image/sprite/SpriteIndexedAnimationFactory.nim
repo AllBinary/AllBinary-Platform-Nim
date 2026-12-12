@@ -85,7 +85,7 @@ proc initSpriteIndexedAnimationFactory*(this: SpriteIndexedAnimationFactory, ima
         this.basicColorArray = basicColorArray
 
 proc newSpriteIndexedAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModule.Image, basicColorArray: JArray[BasicColor], sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory): SpriteIndexedAnimationFactory =
-    result = SpriteIndexedAnimationFactory()
+    result = jnewNamed(SpriteIndexedAnimationFactory(), "org.allbinary.animation.image.sprite.SpriteIndexedAnimationFactory")
     initSpriteIndexedAnimationFactory(result, image, basicColorArray, sequenceArray, width, height, dx, dy, animationBehaviorFactory)
 
 method initHWH*(this: SpriteIndexedAnimationFactory) {.base.} =

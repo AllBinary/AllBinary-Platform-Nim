@@ -70,7 +70,7 @@ proc initValidatorBase*(this: ValidatorBase) =
         discard
 
 proc newValidatorBase*(): ValidatorBase =
-    result = ValidatorBase()
+    result = jnewNamed(ValidatorBase(), "org.allbinary.logic.control.validate.ValidatorBase")
     initValidatorBase(result)
 
 method isValid*(this: ValidatorBase): bool {.discardable.} =

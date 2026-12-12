@@ -159,7 +159,7 @@ proc initSpriteSplitterImageJPanel*(this: SpriteSplitterImageJPanel, imageProces
         this.imageProcessorInput = imageProcessorInput
 
 proc newSpriteSplitterImageJPanel*(imageProcessorInput: ImageProcessorInput): SpriteSplitterImageJPanel =
-    result = SpriteSplitterImageJPanel()
+    result = jnewNamed(SpriteSplitterImageJPanel(), "org.allbinary.image.gui.SpriteSplitterImageJPanel")
     initSpriteSplitterImageJPanel(result, imageProcessorInput)
 
 method process*(this: SpriteSplitterImageJPanel) =

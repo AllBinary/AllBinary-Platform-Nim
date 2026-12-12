@@ -65,7 +65,7 @@ proc initBasePathFinderGraphVisitor*(this: BasePathFinderGraphVisitor, geographi
         this.maxPathWeight = maxPathWeight
 
 proc newBasePathFinderGraphVisitor*(geographicMapInterface: BasicGeographicMap, edgeMinimum: int32, minPathWeight: int32, maxPathWeight: int32): BasePathFinderGraphVisitor =
-    result = BasePathFinderGraphVisitor()
+    result = jnewNamed(BasePathFinderGraphVisitor(), "org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor")
     initBasePathFinderGraphVisitor(result, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
 
 method visit*(this: BasePathFinderGraphVisitor, graph: SimpleWeightedGraph, startPathFindingNodeList: BasicArrayList, endPathFindingNodeList: BasicArrayList) =

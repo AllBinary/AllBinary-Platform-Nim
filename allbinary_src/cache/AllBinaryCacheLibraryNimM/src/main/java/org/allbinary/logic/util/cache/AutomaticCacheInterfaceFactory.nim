@@ -40,7 +40,7 @@ proc initAutomaticCacheInterfaceFactory*(this: AutomaticCacheInterfaceFactory) =
         discard
 
 proc newAutomaticCacheInterfaceFactory*(): AutomaticCacheInterfaceFactory =
-    result = AutomaticCacheInterfaceFactory()
+    result = jnewNamed(AutomaticCacheInterfaceFactory(), "org.allbinary.logic.util.cache.AutomaticCacheInterfaceFactory")
     initAutomaticCacheInterfaceFactory(result)
 
 proc getInstance*(t: typedesc[AutomaticCacheInterfaceFactory], cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface, cacheType: CacheType, cachePolicy: CachePolicy): AutomaticCacheInterface {.discardable.} =

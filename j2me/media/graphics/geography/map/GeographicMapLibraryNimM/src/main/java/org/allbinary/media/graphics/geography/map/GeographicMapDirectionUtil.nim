@@ -74,7 +74,7 @@ proc initGeographicMapDirectionUtil*(this: GeographicMapDirectionUtil) =
         discard
 
 proc newGeographicMapDirectionUtil*(): GeographicMapDirectionUtil =
-    result = GeographicMapDirectionUtil()
+    result = jnewNamed(GeographicMapDirectionUtil(), "org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil")
     initGeographicMapDirectionUtil(result)
 
 method getDirectionFromCellPositionToAdjacentCellPosition*(this: GeographicMapDirectionUtil, fromGeographicMapCellPosition: GeographicMapCellPosition, toGeographicMapCellPosition: GeographicMapCellPosition): Direction {.base, discardable.} =

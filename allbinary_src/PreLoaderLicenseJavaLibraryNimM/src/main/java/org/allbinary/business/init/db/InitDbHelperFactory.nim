@@ -56,7 +56,7 @@ proc initInitDbHelperFactory*(this: InitDbHelperFactory) =
         discard
 
 proc newInitDbHelperFactory*(): InitDbHelperFactory =
-    result = InitDbHelperFactory()
+    result = jnewNamed(InitDbHelperFactory(), "org.allbinary.business.init.db.InitDbHelperFactory")
     initInitDbHelperFactory(result)
 
 proc getInstance*(t: typedesc[InitDbHelperFactory], abeClientInformation: AbeClientInformationInterface, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface): JObject {.discardable.} =

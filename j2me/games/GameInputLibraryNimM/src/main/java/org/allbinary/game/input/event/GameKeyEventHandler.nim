@@ -75,7 +75,7 @@ proc initGameKeyEventHandler*(this: GameKeyEventHandler) =
     this.initFieldsGameKeyEventHandler()
 
 proc newGameKeyEventHandler*(): GameKeyEventHandler =
-    result = GameKeyEventHandler()
+    result = jnewNamed(GameKeyEventHandler(), "org.allbinary.game.input.event.GameKeyEventHandler")
     initGameKeyEventHandler(result)
 
 proc getInstance*(t: typedesc[GameKeyEventHandler]): GameKeyEventHandler {.discardable.} =

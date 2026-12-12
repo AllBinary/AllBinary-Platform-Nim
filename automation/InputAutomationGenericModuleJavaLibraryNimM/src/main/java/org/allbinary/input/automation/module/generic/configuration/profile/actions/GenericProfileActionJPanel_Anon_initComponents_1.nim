@@ -45,7 +45,7 @@ proc initGenericProfileActionJPanel_Anon_initComponents_1*(this: GenericProfileA
         this.jouter = jouter
 
 proc newGenericProfileActionJPanel_Anon_initComponents_1*(jouter: GenericProfileActionJPanel): GenericProfileActionJPanel_Anon_initComponents_1 =
-    result = GenericProfileActionJPanel_Anon_initComponents_1()
+    result = jnewNamed(GenericProfileActionJPanel_Anon_initComponents_1(), "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel_Anon_initComponents_1")
     initGenericProfileActionJPanel_Anon_initComponents_1(result, jouter)
 
 method actionPerformed*(this: GenericProfileActionJPanel_Anon_initComponents_1, evt: ActionEvent) =

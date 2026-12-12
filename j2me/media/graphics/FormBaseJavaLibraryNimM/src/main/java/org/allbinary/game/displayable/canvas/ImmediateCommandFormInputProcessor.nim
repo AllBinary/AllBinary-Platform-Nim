@@ -58,12 +58,12 @@ proc initImmediateCommandFormInputProcessor*(this: ImmediateCommandFormInputProc
         this.gameCommandCanvas = gameCommandCanvas
 
 proc newImmediateCommandFormInputProcessor*(gameKeyEventList: BasicArrayList, playerInputId: int32, gameCommandCanvas: GameCommandCanvas, form: ScrollSelectionForm): ImmediateCommandFormInputProcessor =
-    result = ImmediateCommandFormInputProcessor()
+    result = jnewNamed(ImmediateCommandFormInputProcessor(), "org.allbinary.game.displayable.canvas.ImmediateCommandFormInputProcessor")
     initImmediateCommandFormInputProcessor(result, gameKeyEventList, playerInputId, gameCommandCanvas, form)
 
 method onPressGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEvent: GameKeyEvent) =
         try:
-            jSuperStatement(procCall CommandFormInputProcessor(this).onPressGameKeyEvent(gameKeyEvent))
+            jSuperStatement(procCall(CommandFormInputProcessor(this).onPressGameKeyEvent(gameKeyEvent)))
             if this.timeHelper.isTimeTNT():
                 this.processInputList()
                 this.gameCommandCanvas.repaintBehavior.onChangeRepaint(this.getCanvas())
@@ -73,7 +73,7 @@ method onPressGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEve
 
 method onDownGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEvent: GameKeyEvent) =
         try:
-            jSuperStatement(procCall CommandFormInputProcessor(this).onDownGameKeyEvent(gameKeyEvent))
+            jSuperStatement(procCall(CommandFormInputProcessor(this).onDownGameKeyEvent(gameKeyEvent)))
             if this.timeHelper.isTimeTNT():
                 this.processInputList()
                 this.gameCommandCanvas.repaintBehavior.onChangeRepaint(this.getCanvas())
@@ -83,7 +83,7 @@ method onDownGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEven
 
 method onUpGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEvent: GameKeyEvent) =
         try:
-            jSuperStatement(procCall CommandFormInputProcessor(this).onUpGameKeyEvent(gameKeyEvent))
+            jSuperStatement(procCall(CommandFormInputProcessor(this).onUpGameKeyEvent(gameKeyEvent)))
             if this.timeHelper.isTimeTNT():
                 this.processInputList()
                 this.gameCommandCanvas.repaintBehavior.onChangeRepaint(this.getCanvas())
@@ -93,7 +93,7 @@ method onUpGameKeyEvent*(this: ImmediateCommandFormInputProcessor, gameKeyEvent:
 
 method onMotionGestureEvent*(this: ImmediateCommandFormInputProcessor, motionGestureEvent: MotionGestureEvent) =
         try:
-            jSuperStatement(procCall CommandFormInputProcessor(this).onMotionGestureEvent(motionGestureEvent))
+            jSuperStatement(procCall(CommandFormInputProcessor(this).onMotionGestureEvent(motionGestureEvent)))
             if this.timeHelper.isTimeTNT():
                 this.processInputList()
                 this.gameCommandCanvas.repaintBehavior.onChangeRepaint(this.getCanvas())

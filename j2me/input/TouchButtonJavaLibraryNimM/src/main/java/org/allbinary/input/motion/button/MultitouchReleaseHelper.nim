@@ -41,7 +41,7 @@ proc initMultitouchReleaseHelper*(this: MultitouchReleaseHelper, touchButtonReco
         initReleaseHelper(this, touchButtonRecognizer)
 
 proc newMultitouchReleaseHelper*(touchButtonRecognizer: TouchButtonRecognizer): MultitouchReleaseHelper =
-    result = MultitouchReleaseHelper()
+    result = jnewNamed(MultitouchReleaseHelper(), "org.allbinary.input.motion.button.MultitouchReleaseHelper")
     initMultitouchReleaseHelper(result, touchButtonRecognizer)
 
 method release*(this: MultitouchReleaseHelper, touchButtonInput: TouchButtonInput, deviceId: int32) =

@@ -50,7 +50,7 @@ proc initHttpFilePermissionsUtil*(this: HttpFilePermissionsUtil) =
     discard
 
 proc newHttpFilePermissionsUtil*(): HttpFilePermissionsUtil =
-    result = HttpFilePermissionsUtil()
+    result = jnewNamed(HttpFilePermissionsUtil(), "org.allbinary.logic.communication.http.file.upload.HttpFilePermissionsUtil")
     initHttpFilePermissionsUtil(result)
 
 proc getInstance*(t: typedesc[HttpFilePermissionsUtil]): HttpFilePermissionsUtil {.discardable.} =

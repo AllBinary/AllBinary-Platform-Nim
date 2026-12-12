@@ -151,7 +151,7 @@ proc initXmlRpcAbeClient*(this: XmlRpcAbeClient, clientInfo: AbeClientInformatio
         this.logUtil.putF(stringBuffer.toString(), this, this.commonStrings.CONSTRUCTOR)
 
 proc newXmlRpcAbeClient*(clientInfo: AbeClientInformationInterface, remoteMethod: string): XmlRpcAbeClient =
-    result = XmlRpcAbeClient()
+    result = jnewNamed(XmlRpcAbeClient(), "org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient")
     initXmlRpcAbeClient(result, clientInfo, remoteMethod)
 
 method get*(this: XmlRpcAbeClient, anyType: JObject): JObject {.base, discardable.} =

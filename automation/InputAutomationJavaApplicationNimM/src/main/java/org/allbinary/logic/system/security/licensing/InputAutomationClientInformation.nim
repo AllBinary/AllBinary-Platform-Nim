@@ -32,7 +32,7 @@ proc initInputAutomationClientInformation*(this: InputAutomationClientInformatio
         initAbeClientInformation(this, "InputAutomationTool", "0.0.1", "InputAutomationTool 0.0.1", "IA")
 
 proc newInputAutomationClientInformation*(): InputAutomationClientInformation =
-    result = InputAutomationClientInformation()
+    result = jnewNamed(InputAutomationClientInformation(), "org.allbinary.logic.system.security.licensing.InputAutomationClientInformation")
     initInputAutomationClientInformation(result)
 
 when declared(newInputAutomationClientInformationHook0):

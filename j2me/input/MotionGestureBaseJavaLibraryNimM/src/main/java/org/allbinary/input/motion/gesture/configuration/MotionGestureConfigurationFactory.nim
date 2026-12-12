@@ -52,7 +52,7 @@ proc initMotionGestureConfigurationFactory*(this: MotionGestureConfigurationFact
         discard
 
 proc newMotionGestureConfigurationFactory*(): MotionGestureConfigurationFactory =
-    result = MotionGestureConfigurationFactory()
+    result = jnewNamed(MotionGestureConfigurationFactory(), "org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory")
     initMotionGestureConfigurationFactory(result)
 
 proc getInstance*(t: typedesc[MotionGestureConfigurationFactory]): MotionGestureConfiguration {.discardable.} =

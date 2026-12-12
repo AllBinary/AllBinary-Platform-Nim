@@ -118,11 +118,11 @@ proc initUnitGameResources*(this: UnitGameResources) =
         discard
 
 proc newUnitGameResources*(): UnitGameResources =
-    result = UnitGameResources()
+    result = jnewNamed(UnitGameResources(), "org.allbinary.game.layer.unit.UnitGameResources")
     initUnitGameResources(result)
 
 method append*(this: UnitGameResources, ROOT: string, sizeString: string) =
-        jSuperStatement(procCall BasicGameResources(this).append(ROOT, sizeString))
+        jSuperStatement(procCall(BasicGameResources(this).append(ROOT, sizeString)))
         var string: string = GameGraphicsResourceUtil.getInstance().getName()
         BasicGameResources.stringBuffer.delete(0, BasicGameResources.stringBuffer.length())
         BasicGameResources.stringBuffer.append(ROOT)
@@ -151,7 +151,7 @@ method getString*(this: UnitGameResources): string {.discardable.} =
         if AndroidUtil.isAndroid():
             return GameGraphicsResourceUtil.getInstance().getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
         else:
-            return procCall BasicGameResources(this).getString()
+            return procCall(BasicGameResources(this).getString())
 
 when defined(jStaticCheck):
     proc jStaticCheckUnitGameResources() {.used.} =

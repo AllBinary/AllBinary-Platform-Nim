@@ -34,7 +34,7 @@ proc initPlatformBitmapBase*(this: PlatformBitmapBase) =
     discard
 
 proc newPlatformBitmapBase*(): PlatformBitmapBase =
-    result = PlatformBitmapBase()
+    result = jnewNamed(PlatformBitmapBase(), "org.allbinary.platform.graphics.PlatformBitmapBase")
     initPlatformBitmapBase(result)
 
 method getImage*(this: PlatformBitmapBase): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =

@@ -45,7 +45,7 @@ proc initScrollSelectionFormTempHorizontalDx*(this: ScrollSelectionFormTempHoriz
         this.scrollSelectionForm = scrollSelectionForm
 
 proc newScrollSelectionFormTempHorizontalDx*(scrollSelectionForm: ScrollSelectionForm): ScrollSelectionFormTempHorizontalDx =
-    result = ScrollSelectionFormTempHorizontalDx()
+    result = jnewNamed(ScrollSelectionFormTempHorizontalDx(), "org.allbinary.graphics.form.ScrollSelectionFormTempHorizontalDx")
     initScrollSelectionFormTempHorizontalDx(result, scrollSelectionForm)
 
 method getDx*(this: ScrollSelectionFormTempHorizontalDx, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.} =

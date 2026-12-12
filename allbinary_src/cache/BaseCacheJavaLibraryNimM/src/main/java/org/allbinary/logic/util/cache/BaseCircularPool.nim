@@ -46,7 +46,7 @@ proc initBaseCircularPool*(this: BaseCircularPool) =
     this.initFieldsBaseCircularPool()
 
 proc newBaseCircularPool*(): BaseCircularPool =
-    result = BaseCircularPool()
+    result = jnewNamed(BaseCircularPool(), "org.allbinary.logic.util.cache.BaseCircularPool")
     initBaseCircularPool(result)
 
 method getNextInstance*(this: BaseCircularPool): JObject {.base, discardable.} =

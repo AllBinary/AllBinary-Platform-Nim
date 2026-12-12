@@ -103,7 +103,7 @@ proc initSavedCaptureImagesWorker*(this: SavedCaptureImagesWorker, savedCaptureG
         SavedCaptureImagesWorker.index = ProcessingFrameIndexFactory.next()
 
 proc newSavedCaptureImagesWorker*(savedCaptureGenericProfileDataWorkerType: SavedCaptureGenericProfileDataWorkerType): SavedCaptureImagesWorker =
-    result = SavedCaptureImagesWorker()
+    result = jnewNamed(SavedCaptureImagesWorker(), "org.allbinary.input.automation.module.generic.SavedCaptureImagesWorker")
     initSavedCaptureImagesWorker(result, savedCaptureGenericProfileDataWorkerType)
 
 method setThread*(this: SavedCaptureImagesWorker, thread: JThread) {.base.} =

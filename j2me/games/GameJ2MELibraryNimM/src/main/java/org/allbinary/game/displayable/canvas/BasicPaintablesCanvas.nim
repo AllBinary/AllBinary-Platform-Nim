@@ -56,7 +56,7 @@ proc initBasicPaintablesCanvas*(this: BasicPaintablesCanvas, cmdListener: Comman
         this.colorFillPaintable = ColorFillPaintableFactory.getInstance().getInstance(allBinaryGameLayerManager.getBackgroundBasicColor(), false)
 
 proc newBasicPaintablesCanvas*(cmdListener: CommandListener, name: string, allBinaryGameLayerManager: AllBinaryGameLayerManager, paintableArray: JArray[Paintable]): BasicPaintablesCanvas =
-    result = BasicPaintablesCanvas()
+    result = jnewNamed(BasicPaintablesCanvas(), "org.allbinary.game.displayable.canvas.BasicPaintablesCanvas")
     initBasicPaintablesCanvas(result, cmdListener, name, allBinaryGameLayerManager, paintableArray)
 
 method paint*(this: BasicPaintablesCanvas, graphics: Graphics) =
@@ -67,7 +67,7 @@ method paint*(this: BasicPaintablesCanvas, graphics: Graphics) =
             while index >= 0:
                 defer: index = index -% 1
                 this.paintableArray[index].paint(graphics)
-        jSuperStatement(procCall GameCommandCanvas(this).paint(graphics))
+        jSuperStatement(procCall(GameCommandCanvas(this).paint(graphics)))
 
 when declared(newBasicPaintablesCanvasHook4):
     newBasicPaintablesCanvasHook4 = proc (cmdListener: CommandListener, name: string, allBinaryGameLayerManager: AllBinaryGameLayerManager, paintableArray: JArray[Paintable]): GameCommandCanvas = newBasicPaintablesCanvas(cmdListener, name, allBinaryGameLayerManager, paintableArray)

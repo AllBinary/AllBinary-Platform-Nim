@@ -32,7 +32,7 @@ proc initPrimitiveFloatUtil*(this: PrimitiveFloatUtil) =
         discard
 
 proc newPrimitiveFloatUtil*(): PrimitiveFloatUtil =
-    result = PrimitiveFloatUtil()
+    result = jnewNamed(PrimitiveFloatUtil(), "org.allbinary.logic.math.PrimitiveFloatUtil")
     initPrimitiveFloatUtil(result)
 
 proc getArrayInstance*(t: typedesc[PrimitiveFloatUtil]): JArray[float32] {.discardable.} =

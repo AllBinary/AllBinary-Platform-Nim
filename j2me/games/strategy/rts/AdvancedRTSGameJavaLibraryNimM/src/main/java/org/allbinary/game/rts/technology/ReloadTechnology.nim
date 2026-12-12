@@ -55,7 +55,7 @@ proc initReloadTechnology*(this: ReloadTechnology, maxLevel: int32) =
         this.maxLevel = maxLevel
 
 proc newReloadTechnology*(maxLevel: int32): ReloadTechnology =
-    result = ReloadTechnology()
+    result = jnewNamed(ReloadTechnology(), "org.allbinary.game.rts.technology.ReloadTechnology")
     initReloadTechnology(result, maxLevel)
 
 method isCompleted*(this: ReloadTechnology): bool {.discardable.} =

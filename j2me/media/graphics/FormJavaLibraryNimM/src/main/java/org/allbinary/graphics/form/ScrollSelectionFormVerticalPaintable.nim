@@ -47,7 +47,7 @@ proc initScrollSelectionFormVerticalPaintable*(this: ScrollSelectionFormVertical
         this.scrollSelectionForm = scrollSelectionForm
 
 proc newScrollSelectionFormVerticalPaintable*(scrollSelectionForm: ScrollSelectionForm): ScrollSelectionFormVerticalPaintable =
-    result = ScrollSelectionFormVerticalPaintable()
+    result = jnewNamed(ScrollSelectionFormVerticalPaintable(), "org.allbinary.graphics.form.ScrollSelectionFormVerticalPaintable")
     initScrollSelectionFormVerticalPaintable(result, scrollSelectionForm)
 
 method paint*(this: ScrollSelectionFormVerticalPaintable, graphics: Graphics, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.} =

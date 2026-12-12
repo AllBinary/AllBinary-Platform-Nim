@@ -32,7 +32,7 @@ proc initAdvertisementProcessorInterface*(this: AdvertisementProcessorInterface)
     discard
 
 proc newAdvertisementProcessorInterface*(): AdvertisementProcessorInterface =
-    result = AdvertisementProcessorInterface()
+    result = jnewNamed(AdvertisementProcessorInterface(), "org.allbinary.business.advertisement.AdvertisementProcessorInterface")
     initAdvertisementProcessorInterface(result)
 
 method process*(this: AdvertisementProcessorInterface) {.base.} =

@@ -56,11 +56,11 @@ proc initLurchRotationAI*(this: LurchRotationAI, ownerLayerInterface: AllBinaryL
         this.update()
 
 proc newLurchRotationAI*(ownerLayerInterface: AllBinaryLayer, gameInput: GameInput): LurchRotationAI =
-    result = LurchRotationAI()
+    result = jnewNamed(LurchRotationAI(), "org.allbinary.game.ag.ai.LurchRotationAI")
     initLurchRotationAI(result, ownerLayerInterface, gameInput)
 
 method reverse*(this: LurchRotationAI) =
-        jSuperStatement(procCall LurchAI(this).reverse())
+        jSuperStatement(procCall(LurchAI(this).reverse()))
         this.update()
 
 method update*(this: LurchRotationAI) {.base.} =

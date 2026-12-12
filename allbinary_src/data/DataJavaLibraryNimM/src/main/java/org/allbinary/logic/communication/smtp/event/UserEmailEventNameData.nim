@@ -447,7 +447,7 @@ proc initUserEmailEventNameData*(this: UserEmailEventNameData, eventHandlerName:
         UserEmailEventNameData.userNameEvenNameHashMap.put(this.eventHandlerName, this)
 
 proc newUserEmailEventNameData*(eventHandlerName: string): UserEmailEventNameData =
-    result = UserEmailEventNameData()
+    result = jnewNamed(UserEmailEventNameData(), "org.allbinary.logic.communication.smtp.event.UserEmailEventNameData")
     initUserEmailEventNameData(result, eventHandlerName)
 
 method initNextId*(this: UserEmailEventNameData) {.base.} =

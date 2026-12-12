@@ -55,7 +55,7 @@ proc initVehicleFrictionProperties*(this: VehicleFrictionProperties, tireFrictio
         this.CRASH_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() -% crashFriction
 
 proc newVehicleFrictionProperties*(tireFriction: int32, brakeFriction: int32, airFriction: int32, crashFriction: int32): VehicleFrictionProperties =
-    result = VehicleFrictionProperties()
+    result = jnewNamed(VehicleFrictionProperties(), "org.allbinary.game.layer.VehicleFrictionProperties")
     initVehicleFrictionProperties(result, tireFriction, brakeFriction, airFriction, crashFriction)
 
 method getTireFrictionNominator*(this: VehicleFrictionProperties): int32 {.base, discardable.} =

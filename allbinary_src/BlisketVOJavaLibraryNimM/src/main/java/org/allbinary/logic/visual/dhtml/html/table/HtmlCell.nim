@@ -67,7 +67,7 @@ proc initHtmlCell*(this: HtmlCell, before: string, width: string, height: string
         this.addAttribute(this.WIDTH, this.width)
 
 proc newHtmlCell*(before: string, width: string, height: string, after: string): HtmlCell =
-    result = HtmlCell()
+    result = jnewNamed(HtmlCell(), "org.allbinary.logic.visual.dhtml.html.table.HtmlCell")
     initHtmlCell(result, before, width, height, after)
 
 method addText*(this: HtmlCell, body: string) {.base.} =
@@ -85,8 +85,8 @@ method toString*(this: HtmlCell): string {.discardable.} =
             var i: int32 = 0
             while i < attributeSize:
                 defer: i = i +% 1
-                var key: string = jstr(attributeKeys[i])
-                var value: string = jstr(this.otherAttributes.get(key))
+                var key: string = jCastString(attributeKeys[i])
+                var value: string = jCastString(this.otherAttributes.get(key))
                 if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
                     jresult = jresult & jstr(key)
                     jresult = jresult & jstr("=\"")

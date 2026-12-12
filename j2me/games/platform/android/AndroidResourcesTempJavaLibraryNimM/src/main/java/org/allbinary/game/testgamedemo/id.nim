@@ -97,6 +97,6 @@ proc initid*(this: id) =
     discard
 
 proc newid*(): id =
-    result = id()
+    result = jnewNamed(id(), "org.allbinary.game.testgamedemo.id")
     initid(result)
 

@@ -53,7 +53,7 @@ proc initNullReader*(this: NullReader) =
     when declared(initReader): initReader(this)
 
 proc newNullReader*(): NullReader =
-    result = NullReader()
+    result = jnewNamed(NullReader(), "org.allbinary.logic.io.NullReader")
     initNullReader(result)
 
 method read*(this: NullReader): int32 {.discardable.} =

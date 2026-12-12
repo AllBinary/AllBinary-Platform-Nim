@@ -135,7 +135,7 @@ proc initGeographicMapCellHistory*(this: GeographicMapCellHistory) =
         this.init()
 
 proc newGeographicMapCellHistory*(): GeographicMapCellHistory =
-    result = GeographicMapCellHistory()
+    result = jnewNamed(GeographicMapCellHistory(), "org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
     initGeographicMapCellHistory(result)
 
 method updateMeasurement*(this: GeographicMapCellHistory, graphics: Graphics) =

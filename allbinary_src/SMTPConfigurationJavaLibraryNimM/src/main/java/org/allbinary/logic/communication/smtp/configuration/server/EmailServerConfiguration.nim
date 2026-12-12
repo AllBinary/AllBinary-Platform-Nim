@@ -74,7 +74,7 @@ proc initEmailServerConfiguration*(this: EmailServerConfiguration) =
         this.setSmtpServer(StringUtil.getInstance().EMPTY_STRING)
 
 proc newEmailServerConfiguration*(): EmailServerConfiguration =
-    result = EmailServerConfiguration()
+    result = jnewNamed(EmailServerConfiguration(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration")
     initEmailServerConfiguration(result)
 
 proc initEmailServerConfiguration*(this: EmailServerConfiguration, hashMap: HashMap) =
@@ -82,13 +82,13 @@ proc initEmailServerConfiguration*(this: EmailServerConfiguration, hashMap: Hash
         if LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().EMAILLOGGING):
             let commonStrings: CommonStrings = CommonStrings.getInstance()
             this.logUtil.putF(commonStrings.START, this, "EmailServerConfiguration(HashMap)")
-        this.setAccountName(jstr(hashMap.get(EmailServerConfigurationData.ACCOUNT)))
-        this.setPassword(jstr(hashMap.get(EmailServerConfigurationData.PASSWORD)))
-        this.setSmtpServer(jstr(hashMap.get(EmailServerConfigurationData.SERVER)))
+        this.setAccountName(jCastString(hashMap.get(EmailServerConfigurationData.ACCOUNT)))
+        this.setPassword(jCastString(hashMap.get(EmailServerConfigurationData.PASSWORD)))
+        this.setSmtpServer(jCastString(hashMap.get(EmailServerConfigurationData.SERVER)))
         this.log()
 
 proc newEmailServerConfiguration*(hashMap: HashMap): EmailServerConfiguration =
-    result = EmailServerConfiguration()
+    result = jnewNamed(EmailServerConfiguration(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration")
     initEmailServerConfiguration(result, hashMap)
 
 proc initEmailServerConfiguration*(this: EmailServerConfiguration, account: string, password: string, server: string) =
@@ -102,7 +102,7 @@ proc initEmailServerConfiguration*(this: EmailServerConfiguration, account: stri
         this.log()
 
 proc newEmailServerConfiguration*(account: string, password: string, server: string): EmailServerConfiguration =
-    result = EmailServerConfiguration()
+    result = jnewNamed(EmailServerConfiguration(), "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration")
     initEmailServerConfiguration(result, account, password, server)
 
 method setSmtpServer*(this: EmailServerConfiguration, value: string) =

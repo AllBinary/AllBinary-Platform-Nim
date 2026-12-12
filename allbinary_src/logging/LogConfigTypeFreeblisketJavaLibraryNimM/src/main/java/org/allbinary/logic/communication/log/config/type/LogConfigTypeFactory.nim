@@ -198,7 +198,7 @@ proc initLogConfigTypeFactory*(this: LogConfigTypeFactory) =
         PreLogUtil.put("FreeBlisket", this, CommonStrings.getInstance().CONSTRUCTOR)
 
 proc newLogConfigTypeFactory*(): LogConfigTypeFactory =
-    result = LogConfigTypeFactory()
+    result = jnewNamed(LogConfigTypeFactory(), "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
     initLogConfigTypeFactory(result)
 
 when defined(jStaticCheck):

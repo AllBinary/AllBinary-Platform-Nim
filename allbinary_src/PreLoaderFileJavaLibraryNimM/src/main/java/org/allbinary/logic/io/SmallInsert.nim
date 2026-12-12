@@ -63,7 +63,7 @@ proc initSmallInsert*(this: SmallInsert, fileName: string) =
         this.string = AbFileSystem.getInstance().readAsString(fileName)
 
 proc newSmallInsert*(fileName: string): SmallInsert =
-    result = SmallInsert()
+    result = jnewNamed(SmallInsert(), "org.allbinary.logic.io.SmallInsert")
     initSmallInsert(result, fileName)
 
 method atBeginning*(this: SmallInsert, text: string): bool {.base, discardable.} =

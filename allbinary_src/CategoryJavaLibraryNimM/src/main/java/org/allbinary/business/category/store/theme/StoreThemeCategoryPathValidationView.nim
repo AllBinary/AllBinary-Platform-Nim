@@ -47,7 +47,7 @@ proc initStoreThemeCategoryPathValidationView*(this: StoreThemeCategoryPathValid
         initStoreThemeCategoryPathView(this, StoreThemeCategoryInterface(JObject(categoryInterface)))
 
 proc newStoreThemeCategoryPathValidationView*(categoryInterface: StoreThemeCategoryInterface): StoreThemeCategoryPathValidationView =
-    result = StoreThemeCategoryPathValidationView()
+    result = jnewNamed(StoreThemeCategoryPathValidationView(), "org.allbinary.business.category.store.theme.StoreThemeCategoryPathValidationView")
     initStoreThemeCategoryPathValidationView(result, categoryInterface)
 
 method isValid*(this: StoreThemeCategoryPathValidationView): bool {.base, discardable.} =

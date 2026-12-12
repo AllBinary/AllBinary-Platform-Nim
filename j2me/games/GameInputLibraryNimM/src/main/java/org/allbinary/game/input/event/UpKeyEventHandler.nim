@@ -90,11 +90,11 @@ proc initUpKeyEventHandler*(this: UpKeyEventHandler) =
         discard
 
 proc newUpKeyEventHandler*(): UpKeyEventHandler =
-    result = UpKeyEventHandler()
+    result = jnewNamed(UpKeyEventHandler(), "org.allbinary.game.input.event.UpKeyEventHandler")
     initUpKeyEventHandler(result)
 
 method removeAllListeners*(this: UpKeyEventHandler) =
-        jSuperStatement(procCall UpKeyEventHandlerBase(this).removeAllListeners())
+        jSuperStatement(procCall(UpKeyEventHandlerBase(this).removeAllListeners()))
         block:
             var index: int32 = UpKeyEventHandler.instanceArray.length -% 1
             while index >= 0:
@@ -102,7 +102,7 @@ method removeAllListeners*(this: UpKeyEventHandler) =
                 UpKeyEventHandler.instanceArray[index].removeAllListeners()
 
 method removeListenerSingleThreaded*(this: UpKeyEventHandler, eventListenerInterface: EventListenerInterface) =
-        jSuperStatement(procCall UpKeyEventHandlerBase(this).removeListenerSingleThreaded(eventListenerInterface))
+        jSuperStatement(procCall(UpKeyEventHandlerBase(this).removeListenerSingleThreaded(eventListenerInterface)))
         block:
             var index: int32 = UpKeyEventHandler.instanceArray.length -% 1
             while index >= 0:
@@ -110,7 +110,7 @@ method removeListenerSingleThreaded*(this: UpKeyEventHandler, eventListenerInter
                 UpKeyEventHandler.instanceArray[index].removeListenerSingleThreaded(eventListenerInterface)
 
 method removeListener*(this: UpKeyEventHandler, eventListenerInterface: EventListenerInterface) =
-        jSuperStatement(procCall UpKeyEventHandlerBase(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(UpKeyEventHandlerBase(this).removeListener(eventListenerInterface)))
         block:
             var index: int32 = UpKeyEventHandler.instanceArray.length -% 1
             while index >= 0:

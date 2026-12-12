@@ -59,7 +59,7 @@ proc initSelectAdvancedRTSLayerVisitor*(this: SelectAdvancedRTSLayerVisitor, sel
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput
 
 proc newSelectAdvancedRTSLayerVisitor*(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput): SelectAdvancedRTSLayerVisitor =
-    result = SelectAdvancedRTSLayerVisitor()
+    result = jnewNamed(SelectAdvancedRTSLayerVisitor(), "org.allbinary.game.input.SelectAdvancedRTSLayerVisitor")
     initSelectAdvancedRTSLayerVisitor(result, selectedRTSLayersPlayerGameInput)
 
 method visit*(this: SelectAdvancedRTSLayerVisitor, anyType: JObject): JObject {.discardable.} =

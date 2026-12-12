@@ -39,7 +39,7 @@ proc initIntPermutationVisitor*(this: IntPermutationVisitor, data: JArray[int32]
         this.data = data
 
 proc newIntPermutationVisitor*(data: JArray[int32]): IntPermutationVisitor =
-    result = IntPermutationVisitor()
+    result = jnewNamed(IntPermutationVisitor(), "org.allbinary.logic.math.permutations.IntPermutationVisitor")
     initIntPermutationVisitor(result, data)
 
 method visit*(this: IntPermutationVisitor, anyType: JObject): JObject {.discardable.} =

@@ -110,7 +110,7 @@ proc initHtmlTable*(this: HtmlTable, before: string, cellpadding: string, cellsp
         this.addAttribute(this.STYLE, this.BORDERCOLLAPSE)
 
 proc newHtmlTable*(before: string, cellpadding: string, cellspacing: string, after: string): HtmlTable =
-    result = HtmlTable()
+    result = jnewNamed(HtmlTable(), "org.allbinary.logic.visual.dhtml.html.table.HtmlTable")
     initHtmlTable(result, before, cellpadding, cellspacing, after)
 
 method addRow*(this: HtmlTable, htmlRow: HtmlRow) {.base.} =
@@ -129,8 +129,8 @@ method toString*(this: HtmlTable): string {.discardable.} =
             var i: int32 = 0
             while i < attributeKeys.length:
                 defer: i = i +% 1
-                var key: string = jstr(attributeKeys[i])
-                var value: string = jstr(this.otherAttributes.get(key))
+                var key: string = jCastString(attributeKeys[i])
+                var value: string = jCastString(this.otherAttributes.get(key))
                 if (not jIsNil(value)) and jCompareTo(value, stringUtil.EMPTY_STRING) != 0:
                     jresult = jresult & jstr(key)
                     jresult = jresult & jstr("=\"")

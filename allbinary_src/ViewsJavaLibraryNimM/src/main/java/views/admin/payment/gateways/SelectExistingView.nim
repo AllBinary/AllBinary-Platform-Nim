@@ -56,7 +56,7 @@ proc initSelectExistingView*(this: SelectExistingView, transformInfoInterface: T
         this.initFieldsSelectExistingView()
 
 proc newSelectExistingView*(transformInfoInterface: TransformInfoInterface): SelectExistingView =
-    result = SelectExistingView()
+    result = jnewNamed(SelectExistingView(), "views.admin.payment.gateways.SelectExistingView")
     initSelectExistingView(result, transformInfoInterface)
 
 method view*(this: SelectExistingView): string {.base, discardable.} =

@@ -50,7 +50,7 @@ proc initAnimationEventHandler*(this: AnimationEventHandler) =
         discard
 
 proc newAnimationEventHandler*(): AnimationEventHandler =
-    result = AnimationEventHandler()
+    result = jnewNamed(AnimationEventHandler(), "org.allbinary.animation.AnimationEventHandler")
     initAnimationEventHandler(result)
 
 proc getInstance*(t: typedesc[AnimationEventHandler]): AnimationEventHandler {.discardable.} =

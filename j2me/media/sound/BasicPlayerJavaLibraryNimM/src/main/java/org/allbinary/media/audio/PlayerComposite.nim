@@ -86,7 +86,7 @@ proc initPlayerComposite*(this: PlayerComposite, player: Player, repeatTime: int
         this.timeElapsedHelper.delay = repeatTime
 
 proc newPlayerComposite*(player: Player, repeatTime: int32): PlayerComposite =
-    result = PlayerComposite()
+    result = jnewNamed(PlayerComposite(), "org.allbinary.media.audio.PlayerComposite")
     initPlayerComposite(result, player, repeatTime)
 
 method addPlayerListener*(this: PlayerComposite, playerListener: PlayerListener) =

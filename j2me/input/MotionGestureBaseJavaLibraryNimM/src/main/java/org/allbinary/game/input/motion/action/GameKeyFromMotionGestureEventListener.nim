@@ -62,7 +62,7 @@ proc initGameKeyFromMotionGestureEventListener*(this: GameKeyFromMotionGestureEv
     this.initFieldsGameKeyFromMotionGestureEventListener()
 
 proc newGameKeyFromMotionGestureEventListener*(): GameKeyFromMotionGestureEventListener =
-    result = GameKeyFromMotionGestureEventListener()
+    result = jnewNamed(GameKeyFromMotionGestureEventListener(), "org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener")
     initGameKeyFromMotionGestureEventListener(result)
 
 method onEvent*(this: GameKeyFromMotionGestureEventListener, eventObject: AllBinaryEventObject) =

@@ -59,7 +59,7 @@ proc initDynamicRaceTracksPathPrinter*(this: DynamicRaceTracksPathPrinter) =
     this.initFieldsDynamicRaceTracksPathPrinter()
 
 proc newDynamicRaceTracksPathPrinter*(): DynamicRaceTracksPathPrinter =
-    result = DynamicRaceTracksPathPrinter()
+    result = jnewNamed(DynamicRaceTracksPathPrinter(), "org.allbinary.game.media.graphics.geography.map.racetrack.DynamicRaceTracksPathPrinter")
     initDynamicRaceTracksPathPrinter(result)
 
 method printAllPaths*(this: DynamicRaceTracksPathPrinter, raceTrackGeographicMapInterfaceFactoryInterface: RaceTrackGeographicMapInterfaceFactoryInterface, pathFindingInfo: PathFindingInfo, size: int32) {.base.} =

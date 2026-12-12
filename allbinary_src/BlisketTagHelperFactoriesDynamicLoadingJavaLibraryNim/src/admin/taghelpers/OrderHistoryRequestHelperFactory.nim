@@ -70,7 +70,7 @@ proc initOrderHistoryRequestHelperFactory*(this: OrderHistoryRequestHelperFactor
         discard
 
 proc newOrderHistoryRequestHelperFactory*(): OrderHistoryRequestHelperFactory =
-    result = OrderHistoryRequestHelperFactory()
+    result = jnewNamed(OrderHistoryRequestHelperFactory(), "admin.taghelpers.OrderHistoryRequestHelperFactory")
     initOrderHistoryRequestHelperFactory(result)
 
 method getInstance*(this: OrderHistoryRequestHelperFactory, hashMap: HashMap, pageContext: PageContext): JObject {.discardable.} =

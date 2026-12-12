@@ -80,7 +80,7 @@ proc initNewTitleBodyValidationView*(this: NewTitleBodyValidationView, transform
         this.titleBody = newTitleBodyValidation()
 
 proc newNewTitleBodyValidationView*(transformInfoInterface: TransformInfoInterface): NewTitleBodyValidationView =
-    result = NewTitleBodyValidationView()
+    result = jnewNamed(NewTitleBodyValidationView(), "views.business.context.modules.storefront.customizer.bodies.generic.title.NewTitleBodyValidationView")
     initNewTitleBodyValidationView(result, transformInfoInterface)
 
 method toXmlDoc*(this: NewTitleBodyValidationView): Document {.discardable.} =
@@ -120,7 +120,7 @@ method view*(this: NewTitleBodyValidationView): string {.discardable.} =
         return ValidationOnlyTempUtil.getInstance().view(this)
 
 method getTransformInfoInterface*(this: NewTitleBodyValidationView): TransformInfoInterface {.discardable.} =
-        return procCall TitleBodyCustomizerView(this).getTransformInfoInterface()
+        return procCall(TitleBodyCustomizerView(this).getTransformInfoInterface())
 
 when declared(newNewTitleBodyValidationViewHook1):
     newNewTitleBodyValidationViewHook1 = proc (transformInfoInterface: TransformInfoInterface): TitleBodyCustomizerView = newNewTitleBodyValidationView(transformInfoInterface)

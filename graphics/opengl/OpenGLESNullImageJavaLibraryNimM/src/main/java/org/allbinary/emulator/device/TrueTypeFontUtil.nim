@@ -72,7 +72,7 @@ proc initTrueTypeFontUtil*(this: TrueTypeFontUtil) =
         this.initFieldsTrueTypeFontUtil()
 
 proc newTrueTypeFontUtil*(): TrueTypeFontUtil =
-    result = TrueTypeFontUtil()
+    result = jnewNamed(TrueTypeFontUtil(), "org.allbinary.emulator.device.TrueTypeFontUtil")
     initTrueTypeFontUtil(result)
 
 method getAsTextureSize*(this: TrueTypeFontUtil, textureSize: int32): int32 {.discardable.} =

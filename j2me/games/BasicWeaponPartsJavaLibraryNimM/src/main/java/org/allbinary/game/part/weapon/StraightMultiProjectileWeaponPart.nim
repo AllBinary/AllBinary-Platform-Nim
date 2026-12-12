@@ -70,7 +70,7 @@ proc initStraightMultiProjectileWeaponPart*(this: StraightMultiProjectileWeaponP
         this.weaponLayerCircularStaticPool = weaponLayerCircularStaticPool
 
 proc newStraightMultiProjectileWeaponPart*(animationInterface: Animation, sourceLayerInterface: AllBinaryLayer, weaponLayerCircularStaticPool: WeaponLayerCircularPool, total: int32, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface, relativeRelationship: RelativeRelationship): StraightMultiProjectileWeaponPart =
-    result = StraightMultiProjectileWeaponPart()
+    result = jnewNamed(StraightMultiProjectileWeaponPart(), "org.allbinary.game.part.weapon.StraightMultiProjectileWeaponPart")
     initStraightMultiProjectileWeaponPart(result, animationInterface, sourceLayerInterface, weaponLayerCircularStaticPool, total, weaponProperties, scoreableInterface, relativeRelationship)
 
 method processScore*(this: StraightMultiProjectileWeaponPart, allbinaryLayerManager: AllBinaryLayerManager, angle: int16, otherAngle: int16, weaponProperties: WeaponProperties, scoreableInterface: ScoreableInterface) =

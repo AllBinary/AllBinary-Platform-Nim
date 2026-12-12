@@ -68,7 +68,7 @@ proc initPathFindingInfoFactory*(this: PathFindingInfoFactory) =
         discard
 
 proc newPathFindingInfoFactory*(): PathFindingInfoFactory =
-    result = PathFindingInfoFactory()
+    result = jnewNamed(PathFindingInfoFactory(), "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory")
     initPathFindingInfoFactory(result)
 
 method getInstancePathFindingInfo*(this: PathFindingInfoFactory, geographicMapInterface: BasicGeographicMap, graphArray: JArray[JArray[int32]]): PathFindingInfo {.discardable.} =

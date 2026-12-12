@@ -61,7 +61,7 @@ proc initConstantVelocityNotifyViewChangeMovement*(this: ConstantVelocityNotifyV
         this.basicVelocityProperties = newBasicVelocityProperties()
 
 proc newConstantVelocityNotifyViewChangeMovement*(): ConstantVelocityNotifyViewChangeMovement =
-    result = ConstantVelocityNotifyViewChangeMovement()
+    result = jnewNamed(ConstantVelocityNotifyViewChangeMovement(), "org.allbinary.physics.movement.ConstantVelocityNotifyViewChangeMovement")
     initConstantVelocityNotifyViewChangeMovement(result)
 
 method init*(this: ConstantVelocityNotifyViewChangeMovement, speedBasicDecimal: BasicDecimal, angle: int32, otherAngle: int32) =

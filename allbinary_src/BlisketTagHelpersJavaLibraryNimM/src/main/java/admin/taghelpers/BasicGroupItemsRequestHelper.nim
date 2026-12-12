@@ -106,7 +106,7 @@ proc initBasicGroupItemsRequestHelper*(this: BasicGroupItemsRequestHelper, hashM
         this.getFormData()
 
 proc newBasicGroupItemsRequestHelper*(hashMap: HashMap, pageContext: PageContext): BasicGroupItemsRequestHelper =
-    result = BasicGroupItemsRequestHelper()
+    result = jnewNamed(BasicGroupItemsRequestHelper(), "admin.taghelpers.BasicGroupItemsRequestHelper")
     initBasicGroupItemsRequestHelper(result, hashMap, pageContext)
 
 method getFormData*(this: BasicGroupItemsRequestHelper) {.base.} =

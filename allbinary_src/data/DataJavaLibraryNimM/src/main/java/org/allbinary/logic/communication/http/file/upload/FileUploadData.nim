@@ -55,7 +55,7 @@ proc initFileUploadData*(this: FileUploadData) =
     this.initFieldsFileUploadData()
 
 proc newFileUploadData*(): FileUploadData =
-    result = FileUploadData()
+    result = jnewNamed(FileUploadData(), "org.allbinary.logic.communication.http.file.upload.FileUploadData")
     initFileUploadData(result)
 
 proc getInstance*(t: typedesc[FileUploadData]): FileUploadData {.discardable.} =

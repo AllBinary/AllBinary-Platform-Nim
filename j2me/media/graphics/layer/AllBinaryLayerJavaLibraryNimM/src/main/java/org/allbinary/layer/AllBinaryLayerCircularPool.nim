@@ -39,7 +39,7 @@ proc initAllBinaryLayerCircularPool*(this: AllBinaryLayerCircularPool) =
         discard
 
 proc newAllBinaryLayerCircularPool*(): AllBinaryLayerCircularPool =
-    result = AllBinaryLayerCircularPool()
+    result = jnewNamed(AllBinaryLayerCircularPool(), "org.allbinary.layer.AllBinaryLayerCircularPool")
     initAllBinaryLayerCircularPool(result)
 
 method initAllBinaryLayerCircularPool*(this: AllBinaryLayerCircularPool, allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface, total: int32) {.base.} =

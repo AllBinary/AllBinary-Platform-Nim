@@ -64,7 +64,7 @@ proc initDemoGameMidlet*(this: DemoGameMidlet, clientInformationFactory: ClientI
         initGameMidlet(this, clientInformationFactory)
 
 proc newDemoGameMidlet*(clientInformationFactory: ClientInformationFactory): DemoGameMidlet =
-    result = DemoGameMidlet()
+    result = jnewNamed(DemoGameMidlet(), "org.allbinary.game.midlet.DemoGameMidlet")
     initDemoGameMidlet(result, clientInformationFactory)
 
 method isContinue*(this: DemoGameMidlet): bool {.base, discardable.} =

@@ -85,7 +85,7 @@ proc initCountedPickedUpLayerInterfaceFactory*(this: CountedPickedUpLayerInterfa
         list.add(this)
 
 proc newCountedPickedUpLayerInterfaceFactory*(pickeUpLayerType: PickedUpLayerType, iconLayer: IconLayer, animationInterface: Animation): CountedPickedUpLayerInterfaceFactory =
-    result = CountedPickedUpLayerInterfaceFactory()
+    result = jnewNamed(CountedPickedUpLayerInterfaceFactory(), "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory")
     initCountedPickedUpLayerInterfaceFactory(result, pickeUpLayerType, iconLayer, animationInterface)
 
 method getNextInstance*(this: CountedPickedUpLayerInterfaceFactory, hashtable: ABHashtable, x: int32, y: int32, z: int32): AllBinaryLayer {.discardable.} =

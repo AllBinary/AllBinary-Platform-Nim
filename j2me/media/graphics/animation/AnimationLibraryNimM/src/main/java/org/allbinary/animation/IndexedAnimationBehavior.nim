@@ -48,7 +48,7 @@ proc initIndexedAnimationBehavior*(this: IndexedAnimationBehavior, loopTotal: in
         this.frameDelayTime = frameDelayTime
 
 proc newIndexedAnimationBehavior*(loopTotal: int32, frameDelayTime: int64): IndexedAnimationBehavior =
-    result = IndexedAnimationBehavior()
+    result = jnewNamed(IndexedAnimationBehavior(), "org.allbinary.animation.IndexedAnimationBehavior")
     initIndexedAnimationBehavior(result, loopTotal, frameDelayTime)
 
 method reset*(this: IndexedAnimationBehavior) =

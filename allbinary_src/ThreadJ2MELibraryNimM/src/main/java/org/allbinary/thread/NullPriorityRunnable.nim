@@ -35,7 +35,7 @@ proc initNullPriorityRunnable*(this: NullPriorityRunnable) =
     discard
 
 proc newNullPriorityRunnable*(): NullPriorityRunnable =
-    result = NullPriorityRunnable()
+    result = jnewNamed(NullPriorityRunnable(), "org.allbinary.thread.NullPriorityRunnable")
     initNullPriorityRunnable(result)
 
 method getPriority*(this: NullPriorityRunnable): int32 {.discardable.} =

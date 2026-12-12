@@ -81,7 +81,7 @@ proc initStoreFrontInventoryStatistics*(this: StoreFrontInventoryStatistics, sto
                 this.totalInventorySaleValueMoney.add(itemPriceMoney.toString())
 
 proc newStoreFrontInventoryStatistics*(storeFrontInterface: StoreFrontInterface): StoreFrontInventoryStatistics =
-    result = StoreFrontInventoryStatistics()
+    result = jnewNamed(StoreFrontInventoryStatistics(), "org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatistics")
     initStoreFrontInventoryStatistics(result, storeFrontInterface)
 
 method getNumber*(this: StoreFrontInventoryStatistics): int64 {.discardable.} =

@@ -35,7 +35,7 @@ proc initNotHTMLProcessor*(this: NotHTMLProcessor, jouter: ImageCache) =
     initProcessor(this)
 
 proc newNotHTMLProcessor*(jouter: ImageCache): NotHTMLProcessor =
-    result = NotHTMLProcessor()
+    result = jnewNamed(NotHTMLProcessor(), "org.allbinary.image.NotHTMLProcessor")
     initNotHTMLProcessor(result, jouter)
 
 method process*(this: NotHTMLProcessor) =

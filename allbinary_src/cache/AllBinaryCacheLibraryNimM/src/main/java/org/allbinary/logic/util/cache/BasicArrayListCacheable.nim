@@ -37,7 +37,7 @@ proc initBasicArrayListCacheable*(this: BasicArrayListCacheable) =
     initBasicArrayListD(this)
 
 proc newBasicArrayListCacheable*(): BasicArrayListCacheable =
-    result = BasicArrayListCacheable()
+    result = jnewNamed(BasicArrayListCacheable(), "org.allbinary.logic.util.cache.BasicArrayListCacheable")
     initBasicArrayListCacheable(result)
 
 method getKey*(this: BasicArrayListCacheable): JObject {.discardable.} =

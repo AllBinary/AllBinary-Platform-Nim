@@ -103,11 +103,11 @@ proc initScrollCurrentSelectionForm*(this: ScrollCurrentSelectionForm, title: st
         this.moveForSmallScreen = moveForSmallScreen
 
 proc newScrollCurrentSelectionForm*(title: string, items: JArray[ABCustomItem], formPaintableFactory: ItemPaintableFactory, border: int32, adjustedExtraBorder: int32, moveForSmallScreen: bool, backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor): ScrollCurrentSelectionForm =
-    result = ScrollCurrentSelectionForm()
+    result = jnewNamed(ScrollCurrentSelectionForm(), "org.allbinary.graphics.form.ScrollCurrentSelectionForm")
     initScrollCurrentSelectionForm(result, title, items, formPaintableFactory, border, adjustedExtraBorder, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor)
 
 method init*(this: ScrollCurrentSelectionForm, rectangle: Rectangle, formType: FormType) =
-        jSuperStatement(procCall ScrollSelectionForm(this).init(rectangle, formType))
+        jSuperStatement(procCall(ScrollSelectionForm(this).init(rectangle, formType)))
         let formTypeFactory: FormTypeFactory = FormTypeFactory.getInstance()
         if (jSame(formType, formTypeFactory.TEMP_HORIZONTAL_FORM)):
             this.processor = newTempHorizontalFormProcessor(this)

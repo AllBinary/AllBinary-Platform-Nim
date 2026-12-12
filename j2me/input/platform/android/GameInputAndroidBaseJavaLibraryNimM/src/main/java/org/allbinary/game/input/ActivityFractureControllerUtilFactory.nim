@@ -26,7 +26,7 @@ proc initActivityFractureControllerUtilFactory*(this: ActivityFractureController
     discard
 
 proc newActivityFractureControllerUtilFactory*(): ActivityFractureControllerUtilFactory =
-    result = ActivityFractureControllerUtilFactory()
+    result = jnewNamed(ActivityFractureControllerUtilFactory(), "org.allbinary.game.input.ActivityFractureControllerUtilFactory")
     initActivityFractureControllerUtilFactory(result)
 
 proc getInstance*(t: typedesc[ActivityFractureControllerUtilFactory]): AndroidKeyFactory {.discardable.} =

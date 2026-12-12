@@ -50,7 +50,7 @@ proc initTransformInfoInterfaceView*(this: TransformInfoInterfaceView, transform
         this.transformInfoInterface = transformInfoInterface
 
 proc newTransformInfoInterfaceView*(transformInfoInterface: TransformInfoInterface): TransformInfoInterfaceView =
-    result = TransformInfoInterfaceView()
+    result = jnewNamed(TransformInfoInterfaceView(), "org.allbinary.logic.visual.transform.info.TransformInfoInterfaceView")
     initTransformInfoInterfaceView(result, transformInfoInterface)
 
 method toXmlNode*(this: TransformInfoInterfaceView, document: Document): Node {.discardable.} =

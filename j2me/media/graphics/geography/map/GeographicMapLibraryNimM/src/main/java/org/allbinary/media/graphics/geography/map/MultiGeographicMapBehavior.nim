@@ -36,7 +36,7 @@ proc initMultiGeographicMapBehavior*(this: MultiGeographicMapBehavior) =
     discard
 
 proc newMultiGeographicMapBehavior*(): MultiGeographicMapBehavior =
-    result = MultiGeographicMapBehavior()
+    result = jnewNamed(MultiGeographicMapBehavior(), "org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior")
     initMultiGeographicMapBehavior(result)
 
 method getCellTypeAt*(this: MultiGeographicMapBehavior, geographicMapInterfaceArray: JArray[BasicGeographicMap], geographicMapCellTypeArray: JArray[GeographicMapCellType], geographicMapCellPosition: GeographicMapCellPosition): JArray[GeographicMapCellType] {.base, discardable.} =

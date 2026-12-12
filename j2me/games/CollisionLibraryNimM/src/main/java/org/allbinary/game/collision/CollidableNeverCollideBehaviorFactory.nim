@@ -59,7 +59,7 @@ proc initCollidableNeverCollideBehaviorFactory*(this: CollidableNeverCollideBeha
     this.initFieldsCollidableNeverCollideBehaviorFactory()
 
 proc newCollidableNeverCollideBehaviorFactory*(): CollidableNeverCollideBehaviorFactory =
-    result = CollidableNeverCollideBehaviorFactory()
+    result = jnewNamed(CollidableNeverCollideBehaviorFactory(), "org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory")
     initCollidableNeverCollideBehaviorFactory(result)
 
 proc getInstance*(t: typedesc[CollidableNeverCollideBehaviorFactory]): CollidableNeverCollideBehaviorFactory {.discardable.} =

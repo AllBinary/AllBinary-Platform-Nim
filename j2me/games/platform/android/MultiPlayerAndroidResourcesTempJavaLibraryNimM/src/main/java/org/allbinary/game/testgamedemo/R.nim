@@ -34,6 +34,6 @@ proc initR*(this: R) =
     discard
 
 proc newR*(): R =
-    result = R()
+    result = jnewNamed(R(), "org.allbinary.game.testgamedemo.R")
     initR(result)
 

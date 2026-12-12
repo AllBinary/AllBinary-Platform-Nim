@@ -145,7 +145,7 @@ proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface) =
         this.initFieldsOrderHistory()
 
 proc newOrderHistory*(basketInterface: BasketInterface): OrderHistory =
-    result = OrderHistory()
+    result = jnewNamed(OrderHistory(), "org.allbinary.business.user.commerce.inventory.order.OrderHistory")
     initOrderHistory(result, basketInterface)
 
 proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, orderHistory: OrderHistory) =
@@ -164,38 +164,38 @@ proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, ord
         this.shippingCost = orderHistory.getShippingCost()
         this.taxes = orderHistory.getTaxes()
         this.total = orderHistory.getTotal()
-        jSuperStatement(procCall Order(this).setUserComments(jstr(orderHistory.getUserComments())))
-        jSuperStatement(procCall Order(this).setUserCancelComments(jstr(orderHistory.getUserCancelComments())))
-        jSuperStatement(procCall Order(this).setStoreComments(jstr(orderHistory.getStoreComments())))
-        jSuperStatement(procCall Order(this).setStoreCancelComments(jstr(orderHistory.getStoreCancelComments())))
+        jSuperStatement(procCall(Order(this).setUserComments(jCastString(orderHistory.getUserComments()))))
+        jSuperStatement(procCall(Order(this).setUserCancelComments(jCastString(orderHistory.getUserCancelComments()))))
+        jSuperStatement(procCall(Order(this).setStoreComments(jCastString(orderHistory.getStoreComments()))))
+        jSuperStatement(procCall(Order(this).setStoreCancelComments(jCastString(orderHistory.getStoreCancelComments()))))
 
 proc newOrderHistory*(basketInterface: BasketInterface, orderHistory: OrderHistory): OrderHistory =
-    result = OrderHistory()
+    result = jnewNamed(OrderHistory(), "org.allbinary.business.user.commerce.inventory.order.OrderHistory")
     initOrderHistory(result, basketInterface, orderHistory)
 
 proc initOrderHistory*(this: OrderHistory, basketInterface: BasketInterface, orderHistoryHashMap: HashMap) =
-        initOrder(this, jstr(orderHistoryHashMap.get(StoreFrontData.getInstance().NAME)), basketInterface, jstr(orderHistoryHashMap.get(OrderData.ID)), jstr(orderHistoryHashMap.get(ShippingMethodData.NAME)), jstr(orderHistoryHashMap.get(EntryData.getInstance().SPECIAL)), jstr(orderHistoryHashMap.get(PaymentData.METHOD)))
+        initOrder(this, jCastString(orderHistoryHashMap.get(StoreFrontData.getInstance().NAME)), basketInterface, jCastString(orderHistoryHashMap.get(OrderData.ID)), jCastString(orderHistoryHashMap.get(ShippingMethodData.NAME)), jCastString(orderHistoryHashMap.get(EntryData.getInstance().SPECIAL)), jCastString(orderHistoryHashMap.get(PaymentData.METHOD)))
         this.initFieldsOrderHistory()
-        this.shippingAddress = newStreetAddress(jstr(orderHistoryHashMap.get(ShippingAddressData.NAME)), jstr(orderHistoryHashMap.get(ShippingAddressData.STREET)), jstr(orderHistoryHashMap.get(ShippingAddressData.CITY)), jstr(orderHistoryHashMap.get(ShippingAddressData.STATE)), jstr(orderHistoryHashMap.get(ShippingAddressData.CODE)), jstr(orderHistoryHashMap.get(ShippingAddressData.COUNTRY)))
-        this.billingAddress = newStreetAddress(jstr(orderHistoryHashMap.get(BillingAddressData.NAME)), jstr(orderHistoryHashMap.get(BillingAddressData.STREET)), jstr(orderHistoryHashMap.get(BillingAddressData.CITY)), jstr(orderHistoryHashMap.get(BillingAddressData.STATE)), jstr(orderHistoryHashMap.get(BillingAddressData.CODE)), jstr(orderHistoryHashMap.get(BillingAddressData.COUNTRY)))
+        this.shippingAddress = newStreetAddress(jCastString(orderHistoryHashMap.get(ShippingAddressData.NAME)), jCastString(orderHistoryHashMap.get(ShippingAddressData.STREET)), jCastString(orderHistoryHashMap.get(ShippingAddressData.CITY)), jCastString(orderHistoryHashMap.get(ShippingAddressData.STATE)), jCastString(orderHistoryHashMap.get(ShippingAddressData.CODE)), jCastString(orderHistoryHashMap.get(ShippingAddressData.COUNTRY)))
+        this.billingAddress = newStreetAddress(jCastString(orderHistoryHashMap.get(BillingAddressData.NAME)), jCastString(orderHistoryHashMap.get(BillingAddressData.STREET)), jCastString(orderHistoryHashMap.get(BillingAddressData.CITY)), jCastString(orderHistoryHashMap.get(BillingAddressData.STATE)), jCastString(orderHistoryHashMap.get(BillingAddressData.CODE)), jCastString(orderHistoryHashMap.get(BillingAddressData.COUNTRY)))
         this.payment = newPayment(orderHistoryHashMap)
-        this.userName = jstr(orderHistoryHashMap.get(UserData.USERNAME))
-        this.orderDate = jstr(orderHistoryHashMap.get(OrderHistoryData.ORDERDATE))
-        this.shipDate = jstr(orderHistoryHashMap.get(OrderHistoryData.SHIPPEDDATE))
-        this.transDate = jstr(orderHistoryHashMap.get(OrderHistoryData.TRANSDATE))
-        this.cancelDate = jstr(orderHistoryHashMap.get(OrderHistoryData.CANCELDATE))
-        this.status = jstr(orderHistoryHashMap.get(OrderHistoryData.STATUS))
-        this.subTotal = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.SUBTOTAL)))
-        this.total = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.TOTAL)))
-        this.shippingCost = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.SHIPPINGCOST)))
-        this.taxes = newMoney(jstr(orderHistoryHashMap.get(OrderHistoryData.TAX)))
-        jSuperStatement(procCall Order(this).setUserComments(jstr(orderHistoryHashMap.get(OrderData.CUSTOMERCOMMENT))))
-        jSuperStatement(procCall Order(this).setUserCancelComments(jstr(orderHistoryHashMap.get(OrderData.CUSTOMERCANCELCOMMENT))))
-        jSuperStatement(procCall Order(this).setStoreComments(jstr(orderHistoryHashMap.get(OrderData.STORECOMMENT))))
-        jSuperStatement(procCall Order(this).setStoreCancelComments(jstr(orderHistoryHashMap.get(OrderData.STORECANCELCOMMENT))))
+        this.userName = jCastString(orderHistoryHashMap.get(UserData.USERNAME))
+        this.orderDate = jCastString(orderHistoryHashMap.get(OrderHistoryData.ORDERDATE))
+        this.shipDate = jCastString(orderHistoryHashMap.get(OrderHistoryData.SHIPPEDDATE))
+        this.transDate = jCastString(orderHistoryHashMap.get(OrderHistoryData.TRANSDATE))
+        this.cancelDate = jCastString(orderHistoryHashMap.get(OrderHistoryData.CANCELDATE))
+        this.status = jCastString(orderHistoryHashMap.get(OrderHistoryData.STATUS))
+        this.subTotal = newMoney(jCastString(orderHistoryHashMap.get(OrderHistoryData.SUBTOTAL)))
+        this.total = newMoney(jCastString(orderHistoryHashMap.get(OrderHistoryData.TOTAL)))
+        this.shippingCost = newMoney(jCastString(orderHistoryHashMap.get(OrderHistoryData.SHIPPINGCOST)))
+        this.taxes = newMoney(jCastString(orderHistoryHashMap.get(OrderHistoryData.TAX)))
+        jSuperStatement(procCall(Order(this).setUserComments(jCastString(orderHistoryHashMap.get(OrderData.CUSTOMERCOMMENT)))))
+        jSuperStatement(procCall(Order(this).setUserCancelComments(jCastString(orderHistoryHashMap.get(OrderData.CUSTOMERCANCELCOMMENT)))))
+        jSuperStatement(procCall(Order(this).setStoreComments(jCastString(orderHistoryHashMap.get(OrderData.STORECOMMENT)))))
+        jSuperStatement(procCall(Order(this).setStoreCancelComments(jCastString(orderHistoryHashMap.get(OrderData.STORECANCELCOMMENT)))))
 
 proc newOrderHistory*(basketInterface: BasketInterface, orderHistoryHashMap: HashMap): OrderHistory =
-    result = OrderHistory()
+    result = jnewNamed(OrderHistory(), "org.allbinary.business.user.commerce.inventory.order.OrderHistory")
     initOrderHistory(result, basketInterface, orderHistoryHashMap)
 
 method setUserName*(this: OrderHistory, value: string) {.base.} =
@@ -300,7 +300,7 @@ method toXmlNode*(this: OrderHistory, document: Document): Node {.discardable.} 
         var keyArray: JArray[JObject] = keySet.toArray()
         var size: int32 = keyArray.length
         var node: Node = document.createElement(OrderHistoryData.ORDERHISTORY)
-        node.appendChild(procCall Order(this).toXmlNode(document))
+        node.appendChild(procCall(Order(this).toXmlNode(document)))
         var billingAddressNode: Node = document.createElement(BillingAddressData.BILLINGADDRESS)
         billingAddressNode.appendChild(this.billingAddress.toXmlNode(document))
         var shippingAddressNode: Node = document.createElement(ShippingAddressData.SHIPPINGADDRESS)
@@ -312,14 +312,14 @@ method toXmlNode*(this: OrderHistory, document: Document): Node {.discardable.} 
             var i: int32 = 0
             while i < size:
                 defer: i = i +% 1
-                var name: string = jstr(keyArray[i])
-                var value: string = jstr(hashMap.get(name))
+                var name: string = jCastString(keyArray[i])
+                var value: string = jCastString(hashMap.get(name))
                 value = StringUtil.getInstance().getNonNull(value)
                 node.appendChild(ModDomHelper.createNameValueNodes(document, name, value))
         return node
 
 method getPaymentMethod*(this: OrderHistory): string {.discardable.} =
-        return procCall Order(this).getPaymentMethod()
+        return procCall(Order(this).getPaymentMethod())
 
 when declared(newOrderHistoryHook1):
     newOrderHistoryHook1 = proc (basketInterface: BasketInterface): Order = newOrderHistory(basketInterface)

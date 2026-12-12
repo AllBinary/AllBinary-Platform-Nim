@@ -45,7 +45,7 @@ proc initVerticalItemIndexDx*(this: VerticalItemIndexDx, scrollCurrentSelectionF
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm
 
 proc newVerticalItemIndexDx*(scrollCurrentSelectionForm: ScrollCurrentSelectionForm): VerticalItemIndexDx =
-    result = VerticalItemIndexDx()
+    result = jnewNamed(VerticalItemIndexDx(), "org.allbinary.graphics.form.VerticalItemIndexDx")
     initVerticalItemIndexDx(result, scrollCurrentSelectionForm)
 
 method getDx*(this: VerticalItemIndexDx, index: int32, item: ABCustomItem, dx: int32, dy: int32): int32 {.discardable.} =

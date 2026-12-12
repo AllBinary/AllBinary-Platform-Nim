@@ -38,7 +38,7 @@ proc initNoGameGameNotificationHud*(this: NoGameGameNotificationHud) =
         this.updateMaxHeight = 14
 
 proc newNoGameGameNotificationHud*(): NoGameGameNotificationHud =
-    result = NoGameGameNotificationHud()
+    result = jnewNamed(NoGameGameNotificationHud(), "org.allbinary.game.ag.layer.hud.basic.notification.NoGameGameNotificationHud")
     initNoGameGameNotificationHud(result)
 
 when declared(newNoGameGameNotificationHudHook0):

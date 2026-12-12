@@ -54,7 +54,7 @@ proc initBasicBuildGameInitializerFactory*(this: BasicBuildGameInitializerFactor
     discard
 
 proc newBasicBuildGameInitializerFactory*(): BasicBuildGameInitializerFactory =
-    result = BasicBuildGameInitializerFactory()
+    result = jnewNamed(BasicBuildGameInitializerFactory(), "org.allbinary.game.init.BasicBuildGameInitializerFactory")
     initBasicBuildGameInitializerFactory(result)
 
 method getInstance*(this: BasicBuildGameInitializerFactory): GameInitializationInterface {.discardable.} =

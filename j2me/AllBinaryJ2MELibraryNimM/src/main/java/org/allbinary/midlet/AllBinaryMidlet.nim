@@ -128,7 +128,7 @@ proc initAllBinaryMidlet*(this: AllBinaryMidlet) =
         this.logUtil.putF(this.commonStrings.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet")
 
 proc newAllBinaryMidlet*(): AllBinaryMidlet =
-    result = AllBinaryMidlet()
+    result = jnewNamed(AllBinaryMidlet(), "org.allbinary.midlet.AllBinaryMidlet")
     initAllBinaryMidlet(result)
 
 method setDisplay*(this: AllBinaryMidlet, newDisplay: Displayable) {.base.} =

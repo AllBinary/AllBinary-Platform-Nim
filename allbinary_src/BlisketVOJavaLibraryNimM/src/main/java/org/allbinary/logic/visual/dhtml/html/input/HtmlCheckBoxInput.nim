@@ -31,6 +31,6 @@ proc initHtmlCheckBoxInput*(this: HtmlCheckBoxInput) =
         discard
 
 proc newHtmlCheckBoxInput*(): HtmlCheckBoxInput =
-    result = HtmlCheckBoxInput()
+    result = jnewNamed(HtmlCheckBoxInput(), "org.allbinary.logic.visual.dhtml.html.input.HtmlCheckBoxInput")
     initHtmlCheckBoxInput(result)
 

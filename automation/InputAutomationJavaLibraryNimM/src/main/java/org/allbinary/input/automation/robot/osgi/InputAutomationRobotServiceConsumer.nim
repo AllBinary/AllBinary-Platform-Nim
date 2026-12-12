@@ -38,7 +38,7 @@ proc initInputAutomationRobotServiceConsumer*(this: InputAutomationRobotServiceC
         initInputAutomationServiceConsumer(this, "InputAutomationRobotServiceInterface".getName(), bundleContext, newInputAutomationRobotOSGIServiceVisitor())
 
 proc newInputAutomationRobotServiceConsumer*(bundleContext: BundleContext): InputAutomationRobotServiceConsumer =
-    result = InputAutomationRobotServiceConsumer()
+    result = jnewNamed(InputAutomationRobotServiceConsumer(), "org.allbinary.input.automation.robot.osgi.InputAutomationRobotServiceConsumer")
     initInputAutomationRobotServiceConsumer(result, bundleContext)
 
 when declared(newInputAutomationRobotServiceConsumerHook1):

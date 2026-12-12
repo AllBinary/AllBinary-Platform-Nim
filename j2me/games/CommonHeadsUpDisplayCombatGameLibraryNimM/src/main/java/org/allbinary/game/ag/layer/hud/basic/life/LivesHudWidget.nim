@@ -68,11 +68,11 @@ proc initLivesHudWidget*(this: LivesHudWidget, animationInterface: Animation, li
         this.updateMaxHeight = 16
 
 proc newLivesHudWidget*(animationInterface: Animation, lifeInterface: Life, location: int32, direction: int32): LivesHudWidget =
-    result = LivesHudWidget()
+    result = jnewNamed(LivesHudWidget(), "org.allbinary.game.ag.layer.hud.basic.life.LivesHudWidget")
     initLivesHudWidget(result, animationInterface, lifeInterface, location, direction)
 
 method updateMeasurement*(this: LivesHudWidget, graphics: Graphics) =
-        jSuperStatement(procCall BasicHud(this).updateMeasurement(graphics))
+        jSuperStatement(procCall(BasicHud(this).updateMeasurement(graphics)))
         var maxLives: int32 = int32(this.getLifeInterface().getMaxlives())
         block:
             var index: int32 = 0
@@ -81,11 +81,11 @@ method updateMeasurement*(this: LivesHudWidget, graphics: Graphics) =
                 this.xArray[index] = this.getX() +% (index *% 16)
 
 method onDisplayChangeEvent*(this: LivesHudWidget, displayChangeEvent: DisplayChangeEvent) =
-        jSuperStatement(procCall BasicHud(this).onDisplayChangeEvent(displayChangeEvent))
+        jSuperStatement(procCall(BasicHud(this).onDisplayChangeEvent(displayChangeEvent)))
         this.myFontProcessor = this.updateMyFontProcessor
 
 method setX*(this: LivesHudWidget, x: int32) =
-        jSuperStatement(procCall BasicHud(this).setX(x))
+        jSuperStatement(procCall(BasicHud(this).setX(x)))
         this.myFontProcessor = this.updateMyFontProcessor
 
 method paint*(this: LivesHudWidget, graphics: Graphics) =

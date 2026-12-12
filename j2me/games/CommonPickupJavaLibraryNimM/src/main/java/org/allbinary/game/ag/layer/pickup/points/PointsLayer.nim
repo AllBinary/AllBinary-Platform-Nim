@@ -54,7 +54,7 @@ proc initPointsLayer*(this: PointsLayer, points: int32) =
         this.points = points
 
 proc newPointsLayer*(points: int32): PointsLayer =
-    result = PointsLayer()
+    result = jnewNamed(PointsLayer(), "org.allbinary.game.ag.layer.pickup.points.PointsLayer")
     initPointsLayer(result, points)
 
 method paint*(this: PointsLayer, graphics: Graphics) =

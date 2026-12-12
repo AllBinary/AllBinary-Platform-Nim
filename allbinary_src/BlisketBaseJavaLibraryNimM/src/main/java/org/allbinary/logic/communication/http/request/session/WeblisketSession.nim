@@ -98,7 +98,7 @@ proc initWeblisketSession*(this: WeblisketSession, hashMap: HashMap, pageContext
         initWeblisketSession(this, hashMap, HttpServletRequest(JObject(pageContext.getRequest())))
 
 proc newWeblisketSession*(hashMap: HashMap, pageContext: PageContext): WeblisketSession =
-    result = WeblisketSession()
+    result = jnewNamed(WeblisketSession(), "org.allbinary.logic.communication.http.request.session.WeblisketSession")
     initWeblisketSession(result, hashMap, pageContext)
 
 proc initWeblisketSession*(this: WeblisketSession, hashMap: HashMap, httpServletRequest: HttpServletRequest) =
@@ -107,10 +107,10 @@ proc initWeblisketSession*(this: WeblisketSession, hashMap: HashMap, httpServlet
         var request: HttpServletRequest = httpServletRequest
         this.session = request.getSession(true)
         if (jIsNil(this.getStoreName())):
-            this.setStoreName(jstr(propertiesHashMap.get(StoreFrontData.getInstance().NAME)))
+            this.setStoreName(jCastString(propertiesHashMap.get(StoreFrontData.getInstance().NAME)))
 
 proc newWeblisketSession*(hashMap: HashMap, httpServletRequest: HttpServletRequest): WeblisketSession =
-    result = WeblisketSession()
+    result = jnewNamed(WeblisketSession(), "org.allbinary.logic.communication.http.request.session.WeblisketSession")
     initWeblisketSession(result, hashMap, httpServletRequest)
 
 method getId*(this: WeblisketSession): string {.discardable.} =
@@ -141,28 +141,28 @@ method setStoreName*(this: WeblisketSession, value: string) =
         this.session.setAttribute(StoreFrontData.getInstance().NAME, value)
 
 method getWebAppPath*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(GLOBALS2.WEBAPPPATH))
+        return jCastString(this.session.getAttribute(GLOBALS2.WEBAPPPATH))
 
 method getUserName*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(UserData.USERNAME))
+        return jCastString(this.session.getAttribute(UserData.USERNAME))
 
 method getPassword*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(UserData.PASSWORD))
+        return jCastString(this.session.getAttribute(UserData.PASSWORD))
 
 method getPaymentMethod*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(PaymentGatewayData.NAME.toString()))
+        return jCastString(this.session.getAttribute(PaymentGatewayData.NAME.toString()))
 
 method getAuthentication*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(WeblisketSessionData.AUTHENTICATED))
+        return jCastString(this.session.getAttribute(WeblisketSessionData.AUTHENTICATED))
 
 method getAttempts*(this: WeblisketSession): int32 {.discardable.} =
         return jUnboxInteger(this.session.getAttribute(WeblisketSessionData.ATTEMPTS))
 
 method getTimeout*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(WeblisketSessionData.TIMEOUT))
+        return jCastString(this.session.getAttribute(WeblisketSessionData.TIMEOUT))
 
 method getStoreName*(this: WeblisketSession): string {.discardable.} =
-        return jstr(this.session.getAttribute(StoreFrontData.getInstance().NAME))
+        return jCastString(this.session.getAttribute(StoreFrontData.getInstance().NAME))
 
 method getRole*(this: WeblisketSession): UserRole {.discardable.} =
         var userRole: UserRole = UserRole(JObject(this.session.getAttribute(UserRoleData.NAME.toString())))

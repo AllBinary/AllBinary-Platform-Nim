@@ -140,7 +140,7 @@ proc initProductListing*(this: ProductListing, searchRequest: SearchRequest) =
         this.inventory = newInventoryEntity()
 
 proc newProductListing*(searchRequest: SearchRequest): ProductListing =
-    result = ProductListing()
+    result = jnewNamed(ProductListing(), "views.admin.inventory.listings.ProductListing")
     initProductListing(result, searchRequest)
 
 method getHashSet*(this: ProductListing, storeFront: StoreFrontInterface): HashSet {.base, discardable.} =
@@ -152,7 +152,7 @@ method getHashSet*(this: ProductListing, storeFront: StoreFrontInterface): HashS
             var index: int32 = 0
             while index < size:
                 defer: index = index +% 1
-                var subStore: string = jstr(subStoreVector.get(index))
+                var subStore: string = jCastString(subStoreVector.get(index))
                 var substoreKeywords: BasicArrayList = inventoryColumnUtil.getColumnWhereLike(this.inventory, jstr(AbPathData.getInstance().SEPARATOR) & jstr(subStore), this.basicItemData.CATEGORY)
                 keywords.addAllList(substoreKeywords)
         var uniqueTokens: UniqueTokens = newUniqueTokens()
@@ -221,8 +221,8 @@ method addStaticPageInfoToDatabase*(this: ProductListing, storeFront: StoreFront
             while index < size:
                 defer: index = index +% 1
                 var insertVector: BasicArrayList = newBasicArrayListD()
-                var keywordData: string = jstr(keywordArray[index])
-                var fileName: string = jstr(keywordFilenameHashMap.get(keywordData))
+                var keywordData: string = jCastString(keywordArray[index])
+                var fileName: string = jCastString(keywordFilenameHashMap.get(keywordData))
                 insertVector.add(storeFront.getName())
                 insertVector.add(keywordData)
                 insertVector.add(fileName)
@@ -255,7 +255,7 @@ method generateAll*(this: ProductListing): string {.discardable.} =
                 var index: int32 = 0
                 while index < size:
                     defer: index = index +% 1
-                    var keywordData: string = jstr(keywordArray[index])
+                    var keywordData: string = jCastString(keywordArray[index])
                     if jLength(keywordData) > 1:
                         this.create(keywordData, keywordFilenameHashMap, vector, staticPath)
             this.addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
@@ -287,7 +287,7 @@ method generateAll*(this: ProductListing, storeName: string): string {.discardab
                         var index: int32 = 0
                         while index < size:
                             defer: index = index +% 1
-                            storeName = jstr(storeFrontVector.get(index))
+                            storeName = jCastString(storeFrontVector.get(index))
                             this.searchRequest.setStoreFront(this.storeFronts.getStoreFrontInterface(storeName))
                             stringBuffer.append(this.generateAll())
                             stringBuffer.append("<br />")

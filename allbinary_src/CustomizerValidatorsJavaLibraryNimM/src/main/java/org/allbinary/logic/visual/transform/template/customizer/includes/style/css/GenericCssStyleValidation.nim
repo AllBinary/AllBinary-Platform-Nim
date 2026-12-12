@@ -79,7 +79,7 @@ proc initGenericCssStyleValidation*(this: GenericCssStyleValidation) =
         discard
 
 proc newGenericCssStyleValidation*(): GenericCssStyleValidation =
-    result = GenericCssStyleValidation()
+    result = jnewNamed(GenericCssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.GenericCssStyleValidation")
     initGenericCssStyleValidation(result)
 
 proc initGenericCssStyleValidation*(this: GenericCssStyleValidation, document: Document) =
@@ -88,7 +88,7 @@ proc initGenericCssStyleValidation*(this: GenericCssStyleValidation, document: D
         var nodeList: NodeList = document.getElementsByTagName(StylesData.getInstance().NAME)
 
 proc newGenericCssStyleValidation*(document: Document): GenericCssStyleValidation =
-    result = GenericCssStyleValidation()
+    result = jnewNamed(GenericCssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.GenericCssStyleValidation")
     initGenericCssStyleValidation(result, document)
 
 proc initGenericCssStyleValidation*(this: GenericCssStyleValidation, hashMap: HashMap) =
@@ -97,7 +97,7 @@ proc initGenericCssStyleValidation*(this: GenericCssStyleValidation, hashMap: Ha
         this.getFormData(hashMap)
 
 proc newGenericCssStyleValidation*(hashMap: HashMap): GenericCssStyleValidation =
-    result = GenericCssStyleValidation()
+    result = jnewNamed(GenericCssStyleValidation(), "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.GenericCssStyleValidation")
     initGenericCssStyleValidation(result, hashMap)
 
 method getFormData*(this: GenericCssStyleValidation, hashMap: HashMap) {.base.} =

@@ -36,14 +36,14 @@ proc initTimeCreated*(this: TimeCreated, time: string) =
         initTime(this, jParseLong(time))
 
 proc newTimeCreated*(time: string): TimeCreated =
-    result = TimeCreated()
+    result = jnewNamed(TimeCreated(), "org.allbinary.business.time.created.TimeCreated")
     initTimeCreated(result, time)
 
 proc initTimeCreated*(this: TimeCreated, time: int64) =
         initTime(this, time)
 
 proc newTimeCreated*(time: int64): TimeCreated =
-    result = TimeCreated()
+    result = jnewNamed(TimeCreated(), "org.allbinary.business.time.created.TimeCreated")
     initTimeCreated(result, time)
 
 when declared(newTimeCreatedHook1):

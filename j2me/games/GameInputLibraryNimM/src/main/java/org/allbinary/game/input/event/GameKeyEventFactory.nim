@@ -84,7 +84,7 @@ proc initGameKeyEventFactory*(this: GameKeyEventFactory) =
         discard
 
 proc newGameKeyEventFactory*(): GameKeyEventFactory =
-    result = GameKeyEventFactory()
+    result = jnewNamed(GameKeyEventFactory(), "org.allbinary.game.input.event.GameKeyEventFactory")
     initGameKeyEventFactory(result)
 
 method init*(this: GameKeyEventFactory) {.base.} =

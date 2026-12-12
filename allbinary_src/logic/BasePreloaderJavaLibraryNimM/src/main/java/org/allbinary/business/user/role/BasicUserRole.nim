@@ -56,7 +56,7 @@ proc initBasicUserRole*(this: BasicUserRole, aRole: string, a_int_RoleId: int32,
         initBasicUserRole(this, aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
 
 proc newBasicUserRole*(aRole: string, a_int_RoleId: int32, aSessionTimeout: int64, aSessionInactivityTimeout: int64): BasicUserRole =
-    result = BasicUserRole()
+    result = jnewNamed(BasicUserRole(), "org.allbinary.business.user.role.BasicUserRole")
     initBasicUserRole(result, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
 
 proc initBasicUserRole*(this: BasicUserRole, aRole: string, aDisplayValue: string, a_int_RoleId: int32, aSessionTimeout: int64, aSessionInactivityTimeout: int64) =
@@ -69,7 +69,7 @@ proc initBasicUserRole*(this: BasicUserRole, aRole: string, aDisplayValue: strin
         BasicUserRoles.getInstance().roleVector.add(this)
 
 proc newBasicUserRole*(aRole: string, aDisplayValue: string, a_int_RoleId: int32, aSessionTimeout: int64, aSessionInactivityTimeout: int64): BasicUserRole =
-    result = BasicUserRole()
+    result = jnewNamed(BasicUserRole(), "org.allbinary.business.user.role.BasicUserRole")
     initBasicUserRole(result, aRole, aDisplayValue, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout)
 
 method getRoleId*(this: BasicUserRole): int32 {.discardable.} =

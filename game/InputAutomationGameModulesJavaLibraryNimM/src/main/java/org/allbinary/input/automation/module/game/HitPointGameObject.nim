@@ -75,7 +75,7 @@ proc initHitPointGameObject*(this: HitPointGameObject, bufferedImage: JArray[Buf
             this.closeDeath = true
 
 proc newHitPointGameObject*(bufferedImage: JArray[BufferedImage], minX: int32, maxX: int32, y: int32): HitPointGameObject =
-    result = HitPointGameObject()
+    result = jnewNamed(HitPointGameObject(), "org.allbinary.input.automation.module.game.HitPointGameObject")
     initHitPointGameObject(result, bufferedImage, minX, maxX, y)
 
 method isMoreThan*(this: HitPointGameObject, aFloat: float32): bool {.base, discardable.} =
@@ -100,7 +100,7 @@ method toString*(this: HitPointGameObject): string {.discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
         let stringBuffer: StringMaker = newStringMaker()
         stringBuffer.append(this.HP_LABEL)
-        stringBuffer.append(procCall MeteredGameObject(this).toString())
+        stringBuffer.append(procCall(MeteredGameObject(this).toString()))
         stringBuffer.append(commonSeps.NEW_LINE)
         stringBuffer.append(this.IS_DAMAGED_LABEL)
         stringBuffer.appendboolean(this.isDamaged())

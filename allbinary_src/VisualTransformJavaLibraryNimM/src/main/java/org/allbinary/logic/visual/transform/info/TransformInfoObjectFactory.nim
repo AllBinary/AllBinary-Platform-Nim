@@ -77,7 +77,7 @@ proc initTransformInfoObjectFactory*(this: TransformInfoObjectFactory) =
         discard
 
 proc newTransformInfoObjectFactory*(): TransformInfoObjectFactory =
-    result = TransformInfoObjectFactory()
+    result = jnewNamed(TransformInfoObjectFactory(), "org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory")
     initTransformInfoObjectFactory(result)
 
 method getInstance*(this: TransformInfoObjectFactory, abeClientInformation: AbeClientInformationInterface, transformInfoInterface: TransformInfoInterface): TransformInterface {.base, discardable.} =

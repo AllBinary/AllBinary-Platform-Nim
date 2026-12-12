@@ -49,7 +49,7 @@ proc initMathVector*(this: MathVector, magnitudeBasicDecimal: BasicDecimal, dire
         this.direction = direction
 
 proc newMathVector*(magnitudeBasicDecimal: BasicDecimal, direction: int32): MathVector =
-    result = MathVector()
+    result = jnewNamed(MathVector(), "org.allbinary.logic.math.vector.MathVector")
     initMathVector(result, magnitudeBasicDecimal, direction)
 
 method getMagnitude*(this: MathVector): BasicDecimal {.discardable.} =

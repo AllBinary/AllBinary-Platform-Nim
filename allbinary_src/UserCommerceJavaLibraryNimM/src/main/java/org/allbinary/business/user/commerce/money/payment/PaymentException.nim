@@ -30,7 +30,7 @@ proc initPaymentException*(this: PaymentException, error: string) =
         initJException(this, error)
 
 proc newPaymentException*(error: string): PaymentException =
-    result = PaymentException()
+    result = jnewNamed(PaymentException(), "org.allbinary.business.user.commerce.money.payment.PaymentException")
     initPaymentException(result, error)
 
 when declared(newPaymentExceptionHook1):

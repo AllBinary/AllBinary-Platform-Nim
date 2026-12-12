@@ -64,7 +64,7 @@ proc initTrackingEventCircularStaticPool*(this: TrackingEventCircularStaticPool)
     this.initFieldsTrackingEventCircularStaticPool()
 
 proc newTrackingEventCircularStaticPool*(): TrackingEventCircularStaticPool =
-    result = TrackingEventCircularStaticPool()
+    result = jnewNamed(TrackingEventCircularStaticPool(), "org.allbinary.game.tracking.TrackingEventCircularStaticPool")
     initTrackingEventCircularStaticPool(result)
 
 proc getInstance*(t: typedesc[TrackingEventCircularStaticPool]): TrackingEventCircularStaticPool {.discardable.} =

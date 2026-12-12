@@ -95,7 +95,7 @@ proc initTerrainEventHandler*(this: TerrainEventHandler) =
         discard
 
 proc newTerrainEventHandler*(): TerrainEventHandler =
-    result = TerrainEventHandler()
+    result = jnewNamed(TerrainEventHandler(), "org.allbinary.game.terrain.TerrainEventHandler")
     initTerrainEventHandler(result)
 
 method addListener*(this: TerrainEventHandler, terrainEventListener: TerrainEventListener) {.base.} =
@@ -104,11 +104,11 @@ method addListener*(this: TerrainEventHandler, terrainEventListener: TerrainEven
 
 method removeAllListeners*(this: TerrainEventHandler) =
         this.list.clear()
-        jSuperStatement(procCall BasicEventHandler(this).removeAllListeners())
+        jSuperStatement(procCall(BasicEventHandler(this).removeAllListeners()))
 
 method removeListener*(this: TerrainEventHandler, eventListenerInterface: EventListenerInterface) =
         this.list.remove(eventListenerInterface)
-        jSuperStatement(procCall BasicEventHandler(this).removeListener(eventListenerInterface))
+        jSuperStatement(procCall(BasicEventHandler(this).removeListener(eventListenerInterface)))
 
 method fireEvent*(this: TerrainEventHandler, eventObject: AllBinaryEventObject) =
         block:
@@ -120,7 +120,7 @@ method fireEvent*(this: TerrainEventHandler, eventObject: AllBinaryEventObject) 
                 except CatchableError as jcaught:
                     let e = jToException(jcaught)
                     this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e)
-        jSuperStatement(procCall BasicEventHandler(this).fireEvent(eventObject))
+        jSuperStatement(procCall(BasicEventHandler(this).fireEvent(eventObject)))
 
 method process*(this: TerrainEventHandler, eventObject: AllBinaryEventObject, eventListenerInterface: EventListenerInterface) =
         let terrainEventListenerInterface: TerrainEventListenerInterface = TerrainEventListenerInterface(JObject(eventListenerInterface))

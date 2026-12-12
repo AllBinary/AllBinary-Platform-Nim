@@ -49,7 +49,7 @@ proc initPlatformImage*(this: PlatformImage) =
     discard
 
 proc newPlatformImage*(): PlatformImage =
-    result = PlatformImage()
+    result = jnewNamed(PlatformImage(), "javax.microedition.lcdui.PlatformImage")
     initPlatformImage(result)
 
 method getImage*(this: PlatformImage, graphicsSurface2: JObject): JObject {.base, discardable.} =

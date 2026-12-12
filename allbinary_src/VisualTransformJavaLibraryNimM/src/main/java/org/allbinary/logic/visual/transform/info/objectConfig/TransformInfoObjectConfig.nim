@@ -134,7 +134,7 @@ proc initTransformInfoObjectConfig*(this: TransformInfoObjectConfig, transformIn
             this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface)")
 
 proc newTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface): TransformInfoObjectConfig =
-    result = TransformInfoObjectConfig()
+    result = jnewNamed(TransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig")
     initTransformInfoObjectConfig(result, transformInfoInterface)
 
 proc initTransformInfoObjectConfig*(this: TransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, document: Document) =
@@ -157,7 +157,7 @@ proc initTransformInfoObjectConfig*(this: TransformInfoObjectConfig, transformIn
             this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface, Document)")
 
 proc newTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, document: Document): TransformInfoObjectConfig =
-    result = TransformInfoObjectConfig()
+    result = jnewNamed(TransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig")
     initTransformInfoObjectConfig(result, transformInfoInterface, document)
 
 proc initTransformInfoObjectConfig*(this: TransformInfoObjectConfig, transformInfoInterface: TransformInfoInterface, name: string, `type`: string) =
@@ -181,7 +181,7 @@ proc initTransformInfoObjectConfig*(this: TransformInfoObjectConfig, transformIn
             this.logUtil.putF(stringBuffer.toString(), this, "Constructor(TransformInfoInterface, name, type)")
 
 proc newTransformInfoObjectConfig*(transformInfoInterface: TransformInfoInterface, name: string, `type`: string): TransformInfoObjectConfig =
-    result = TransformInfoObjectConfig()
+    result = jnewNamed(TransformInfoObjectConfig(), "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig")
     initTransformInfoObjectConfig(result, transformInfoInterface, name, `type`)
 
 method createDocument*(this: TransformInfoObjectConfig) {.base.} =

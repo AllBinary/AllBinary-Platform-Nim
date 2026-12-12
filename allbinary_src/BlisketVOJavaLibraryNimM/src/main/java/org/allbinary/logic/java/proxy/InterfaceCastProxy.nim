@@ -46,7 +46,7 @@ proc initInterfaceCastProxy*(this: InterfaceCastProxy, anyType: JObject) =
         this.anyType = anyType
 
 proc newInterfaceCastProxy*(anyType: JObject): InterfaceCastProxy =
-    result = InterfaceCastProxy()
+    result = jnewNamed(InterfaceCastProxy(), "org.allbinary.logic.java.proxy.InterfaceCastProxy")
     initInterfaceCastProxy(result, anyType)
 
 proc newInstance*(t: typedesc[InterfaceCastProxy], anyType: JObject): JObject {.discardable.} =
