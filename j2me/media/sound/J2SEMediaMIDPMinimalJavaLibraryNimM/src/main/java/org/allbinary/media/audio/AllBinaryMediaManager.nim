@@ -137,7 +137,7 @@ proc shutdown*(t: typedesc[AllBinaryMediaManager], soundsFactoryInterface: Sound
         TsUtil.getInstance().gc()
 
 proc createPlayer*(t: typedesc[AllBinaryMediaManager], resource: string): Player {.discardable.} =
-        if jStartsWith(resource, Manager.TONE_DEVICE_LOCATOR):
+        if (not jIsNil(resource)) and (not jIsNil(Manager.TONE_DEVICE_LOCATOR)) and jStartsWith(resource, Manager.TONE_DEVICE_LOCATOR):
             return AllBinaryMediaManager.createPlayerFromInputStream(newByteArrayInputStream(NullUtil.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance().MIME_AUDIO_TONE.getName())
         elif Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND):
             try:

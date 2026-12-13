@@ -17,7 +17,10 @@
 
 {.warning[UnusedImport]: off.}
 import allbinary_java
-import java/lang/ClassLoader as ClassLoaderModule
+import java/lang/System as SystemModule
+export SystemModule
+import java/lang/Thread as ThreadModule
+export ThreadModule
 import java/io/ByteArrayOutputStream as ByteArrayOutputStreamModule
 export ByteArrayOutputStreamModule
 import java/io/File as FileModule
@@ -26,15 +29,29 @@ import java/io/OutputStream as OutputStreamModule
 export OutputStreamModule
 import java/io/StringBufferInputStream as StringBufferInputStreamModule
 export StringBufferInputStreamModule
+import java/util/Objects as ObjectsModule
+export ObjectsModule
+import java/util/concurrent/Callable as CallableModule
+export CallableModule
+import java/util/function/Supplier as SupplierModule
+export SupplierModule
 import org/w3c/dom/Document as DocumentModule
 export DocumentModule
+import org/allbinary/data/tree/dom/Processor as ProcessorModule
+export ProcessorModule
+import org/allbinary/data/tree/dom/TemplatesCache as TemplatesCacheModule
+export TemplatesCacheModule
 
 #import org.allbinary.data.tree.dom.document.DomDocumentHelper;
 type
     XslHelper* = ref object of JObject
+        processor*: Processor
 
 proc newXslHelper*(): XslHelper
 proc initXslHelper*(this: XslHelper)
+method getProcessor*(this: XslHelper): Processor {.base, discardable.}
+method setProcessor*(this: XslHelper, processor: Processor) {.base.}
+method newTransformerFactory*(this: XslHelper): TransformerFactory {.base, discardable.}
 proc getInstance*(t: typedesc[XslHelper]): XslHelper {.discardable.}
 method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.}
 method translate*(this: XslHelper, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.}
@@ -63,11 +80,25 @@ proc instance*(t: typedesc[XslHelper]): XslHelper =
     XslHelper_instanceValue
 
 
+# Java field initializers run after the base initializer
+proc initFieldsXslHelper(this: XslHelper) =
+    this.processor = Processor.JAXP
+    discard
+
+method getProcessor*(this: XslHelper): Processor {.base, discardable.} =
+        return this.processor
+
+method setProcessor*(this: XslHelper, processor: Processor) {.base.} =
+        this.processor = Objects.requireNonNull(processor)
+
+method newTransformerFactory*(this: XslHelper): TransformerFactory {.base, discardable.} =
+        return this.processor.newTransformerFactory()
+
 proc getInstance*(t: typedesc[XslHelper]): XslHelper {.discardable.} =
         return XslHelper.instance
 
 proc initXslHelper*(this: XslHelper) =
-        discard
+        this.initFieldsXslHelper()
         discard
 
 proc newXslHelper*(): XslHelper =
@@ -76,7 +107,7 @@ proc newXslHelper*(): XslHelper =
 
 method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.} =
         try:
-            let transformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            let transformerFactory: TransformerFactory = this.newTransformerFactory()
             let transformer: Transformer = transformerFactory.newTransformer(xsltStreamSource)
             transformer.transform(xmlStreamSource, streamResult)
             return streamResult.getOutputStream()
@@ -86,7 +117,7 @@ method translate*(this: XslHelper, xsltStreamSource: StreamSource, xmlStreamSour
 
 method translate*(this: XslHelper, resolver: URIResolver, xsltStreamSource: StreamSource, xmlStreamSource: StreamSource, streamResult: StreamResult): OutputStream {.base, discardable.} =
         try:
-            let tFactory: TransformerFactory = TransformerFactory.newInstance()
+            let tFactory: TransformerFactory = this.newTransformerFactory()
             tFactory.setURIResolver(resolver)
             let transformer: Transformer = tFactory.newTransformer(xsltStreamSource)
             transformer.transform(xmlStreamSource, streamResult)

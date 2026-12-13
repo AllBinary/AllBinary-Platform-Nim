@@ -205,6 +205,7 @@ method showGamePaintable*(this: DemoCanvas)
 method isReadyForStateChange*(this: DemoCanvas): bool {.base, discardable.}
 method processGame*(this: DemoCanvas) {.base.}
 method run*(this: DemoCanvas)
+method runCanvasLoop*(this: DemoCanvas) {.base.}
 method run3*(this: DemoCanvas) {.base.}
 method setRunning*(this: DemoCanvas, running: bool)
 method `end`*(this: DemoCanvas) {.base.}
@@ -857,13 +858,16 @@ method run*(this: DemoCanvas) =
                 currentDisplayableFactory.setMyCanvas(this)
                 discard
             else:
-                while this.isRunning():
-                    this.run3()
-                this.`end`()
+                this.runCanvasLoop()
         except CatchableError as jcaught:
             let e = jToException(jcaught)
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.RUN, e)
         this.logUtil.putF(this.commonStrings.END_RUNNABLE, this, this.commonStrings.RUN)
+
+method runCanvasLoop*(this: DemoCanvas) {.base.} =
+        while this.isRunning():
+            this.run3()
+        this.`end`()
 
 method run3*(this: DemoCanvas) {.base.} =
         this.loopTimeHelper.setStartTimeTNT()

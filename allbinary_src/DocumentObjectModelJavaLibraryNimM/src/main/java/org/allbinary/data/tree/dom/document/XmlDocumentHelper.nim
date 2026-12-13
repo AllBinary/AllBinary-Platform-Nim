@@ -52,6 +52,8 @@ import org/allbinary/logic/java/bool/BooleanFactory as BooleanFactoryModule
 export BooleanFactoryModule
 import org/allbinary/logic/java/characters/CharacterSetData as CharacterSetDataModule
 export CharacterSetDataModule
+import org/allbinary/data/tree/dom/XslHelper as XslHelperModule
+export XslHelperModule
 import org/xml/sax/InputSource as InputSourceModule
 export InputSourceModule
 
@@ -96,8 +98,16 @@ method init*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool) {.
 
 method createTransformer*(this: XmlDocumentHelper, indent: int32, ignoreDeclaration: bool): Transformer {.base, discardable.} =
         let booleanFactory: BooleanFactory = BooleanFactory.getInstance()
-        let transformerFactory: TransformerFactory = TransformerFactory.newInstance()
-        transformerFactory.setAttribute(this.INDENT_NUMBER, indent)
+        let transformerFactory: TransformerFactory = XslHelper.getInstance().newTransformerFactory()
+        try:
+            transformerFactory.setAttribute(this.INDENT_NUMBER, indent)
+        except CatchableError as jcaught:
+            let jexception = jToException(jcaught)
+            if jCatches(jexception, "IllegalArgumentException"):
+                let e = jexception
+                discard
+            else:
+                raise jcaught
         let transformer: Transformer = transformerFactory.newTransformer()
         transformer.setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
         transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (if ignoreDeclaration: booleanFactory.YES else: booleanFactory.NO))
@@ -127,7 +137,7 @@ proc toString*(t: typedesc[XmlDocumentHelper], document: Document): string {.dis
             let domSource: DOMSource = newDOMSource(document)
             let byteArrayOutputStream: ByteArrayOutputStream = newByteArrayOutputStream()
             let streamResult: StreamResult = newStreamResult(byteArrayOutputStream)
-            let copyTransformerFactory: TransformerFactory = TransformerFactory.newInstance()
+            let copyTransformerFactory: TransformerFactory = XslHelper.getInstance().newTransformerFactory()
             let copyTransformer: Transformer = copyTransformerFactory.newTransformer()
             copyTransformer.transform(domSource, streamResult)
             return byteArrayOutputStream.toString()
