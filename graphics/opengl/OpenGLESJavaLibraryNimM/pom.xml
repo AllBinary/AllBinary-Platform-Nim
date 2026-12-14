@@ -111,15 +111,16 @@
         </dependency>
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>J2MEOnlyJavaLibraryNim</artifactId>
+            <artifactId>TempBaseJavaLibraryNim</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
+        <!-- Nim c4 12-09 (LLM tools nim.NimPomDependencyAfter): J2MEOnlyJavaLibraryNim after TempBaseJavaLibraryNim so its superset modules win the last-wins unpack (C3 order) -->
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>TempBaseJavaLibraryNim</artifactId>
+            <artifactId>J2MEOnlyJavaLibraryNim</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
@@ -354,6 +355,17 @@
             <artifactId>microemu-midp-for-polyglotNim</artifactId>
             <version>2.0.4</version>
 <!--            <version>3.0.0-SNAPSHOT</version>-->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Nim check c8 (c6 OpenGLESFileConfiguration precedent): unpack is last-wins, so LogJ2SE's AbPathData (has
+             getNameFromPath for BasePreloaderFile's AbFilePath) must come after LogJ2ME's -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
 
