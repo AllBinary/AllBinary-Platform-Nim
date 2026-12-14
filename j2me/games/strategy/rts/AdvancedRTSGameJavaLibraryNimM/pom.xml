@@ -254,6 +254,13 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
+        <!-- Nim c9 (c4 NimPomDependencyAfter precedent, Nim unpack is last-wins): the Java program uses RTSGame's TouchButton
+             (TouchButtonsPaintable calls paintHint), so the real TouchButton comes after the NoTouchButton stub -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchButtonJavaLibraryNim</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+        </dependency>
         <dependency>
             <groupId>org.allbinary.media.image</groupId>
             <artifactId>ImageJ2MEJavaLibraryNim</artifactId>

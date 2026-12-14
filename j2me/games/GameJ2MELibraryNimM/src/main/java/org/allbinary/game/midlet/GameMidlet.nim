@@ -108,7 +108,7 @@ type
         thread*: JThread
         loadGameForm*: CommandForm
         isFullScreen*: bool
-        resized*: bool
+        resizedOfGameMidlet*: bool
         startedBefore*: bool
 
 converter jAsCommandListener*(value: GameMidlet): CommandListener = cast[CommandListener](value)
@@ -144,8 +144,8 @@ method save*(this: GameMidlet) {.base.}
 method getCurrentStateHashtable*(this: GameMidlet): ABHashtable {.discardable.}
 method setLoadGameForm*(this: GameMidlet, loadGameForm: LoadGameForm) {.base.}
 method getLoadGameForm*(this: GameMidlet): CommandForm {.base, discardable.}
-method setResized*(this: GameMidlet, resized: bool) {.base.}
-method isResized*(this: GameMidlet): bool {.base, discardable.}
+method setResized*(this: GameMidlet, resized: bool)
+method isResized*(this: GameMidlet): bool {.discardable.}
 method isDemoLoading*(this: GameMidlet): bool {.base, discardable.}
 
 import javax/microedition/lcdui/Canvas as CanvasModule
@@ -304,7 +304,7 @@ proc initFieldsGameMidlet(this: GameMidlet) =
     this.thread = NullThread.NULL_THREADStatic
     
     this.isFullScreen = false
-    this.resized = false
+    this.resizedOfGameMidlet = false
     this.startedBefore = false
     discard
 
@@ -748,11 +748,11 @@ method setLoadGameForm*(this: GameMidlet, loadGameForm: LoadGameForm) {.base.} =
 method getLoadGameForm*(this: GameMidlet): CommandForm {.base, discardable.} =
         return this.loadGameForm
 
-method setResized*(this: GameMidlet, resized: bool) {.base.} =
-        this.resized = resized
+method setResized*(this: GameMidlet, resized: bool) =
+        this.resizedOfGameMidlet = resized
 
-method isResized*(this: GameMidlet): bool {.base, discardable.} =
-        return this.resized
+method isResized*(this: GameMidlet): bool {.discardable.} =
+        return this.resizedOfGameMidlet
 
 method isDemoLoading*(this: GameMidlet): bool {.base, discardable.} =
         if this.startedBefore:

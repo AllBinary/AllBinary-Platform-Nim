@@ -462,13 +462,6 @@
             <optional>true</optional>
         </dependency>
 
-        <dependency>
-            <groupId>org.allbinary.media.graphics.geography.pathfinding</groupId>
-            <artifactId>PathFindingNodeCostPerformantJavaLibraryNim</artifactId>
-            <!-- AllBinary Platform Version Start -->
-            <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
-        </dependency>
 
         <dependency>
             <groupId>org.allbinary.media.graphics.geography.pathfinding</groupId>
@@ -489,6 +482,14 @@
         <dependency>
             <groupId>org.allbinary.media.graphics.geography.pathfinding</groupId>
             <artifactId>PathFindingNodeCostJavaLibraryNim</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+        <!-- Nim c4 12-09 (LLM tools nim.NimPomDependencyAfter): PathFindingNodeCostPerformantJavaLibraryNim after PathFindingNodeCostJavaLibraryNim so its superset modules win the last-wins unpack (C3 order) -->
+        <dependency>
+            <groupId>org.allbinary.media.graphics.geography.pathfinding</groupId>
+            <artifactId>PathFindingNodeCostPerformantJavaLibraryNim</artifactId>
             <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
