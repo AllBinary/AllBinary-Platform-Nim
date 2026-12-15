@@ -45,11 +45,11 @@ proc newBaseImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModul
 proc initBaseImageAnimationFactory*(this: BaseImageAnimationFactory, image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, dx: int32, dy: int32, animationBehaviorFactory: AnimationBehaviorFactory)
 proc createFactoryBase*(t: typedesc[BaseImageAnimationFactory], image: JQ_javax_microedition_lcdui_ImageModule.Image, sequenceArray: JArray[int32], width: int32, height: int32, animationBehaviorFactory: AnimationBehaviorFactory): BaseImageAnimationFactory {.discardable.}
 method getInstance*(this: BaseImageAnimationFactory, instanceId: int32): Animation {.discardable.}
-method getImage*(this: BaseImageAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.}
-method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.base, discardable.}
+method getImage*(this: BaseImageAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.}
+method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.discardable.}
 method setInitialScale*(this: BaseImageAnimationFactory, scaleProperties: ScaleProperties)
-method getAnimationFactoryInitializationVisitorP*(this: BaseImageAnimationFactory): AnimationFactoryInitializationVisitor {.base, discardable.}
-method getScalePropertiesP*(this: BaseImageAnimationFactory): ScaleProperties {.base, discardable.}
+method getAnimationFactoryInitializationVisitorP*(this: BaseImageAnimationFactory): AnimationFactoryInitializationVisitor {.discardable.}
+method getScalePropertiesP*(this: BaseImageAnimationFactory): ScaleProperties {.discardable.}
 method toString*(this: BaseImageAnimationFactory): string {.discardable.}
 
 import org/allbinary/animation/NullAnimationFactory as NullAnimationFactoryModule
@@ -93,32 +93,32 @@ proc newBaseImageAnimationFactory*(image: JQ_javax_microedition_lcdui_ImageModul
 method getInstance*(this: BaseImageAnimationFactory, instanceId: int32): Animation {.discardable.} =
         return NullAnimationFactory.getFactoryInstance().getInstance(instanceId)
 
-method getImage*(this: BaseImageAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.base, discardable.} =
+method getImage*(this: BaseImageAnimationFactory): JQ_javax_microedition_lcdui_ImageModule.Image {.discardable.} =
         return this.image
 
-method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.base, discardable.} =
+method getSequenceArray*(this: BaseImageAnimationFactory): JArray[int32] {.discardable.} =
         return this.sequenceArray
 
 method setInitialScale*(this: BaseImageAnimationFactory, scaleProperties: ScaleProperties) =
         this.scaleProperties = scaleProperties
         if this.scaleProperties.shouldScale:
-            this.scaleProperties.scaleWidth = jToInt32(float64((float32(float32(this.animationFactoryInitializationVisitor.width)) * this.scaleProperties.scaleX)))
-            this.scaleProperties.scaleHeight = jToInt32(float64((float32(float32(this.animationFactoryInitializationVisitor.height)) * this.scaleProperties.scaleY)))
+            this.scaleProperties.scaleWidth = int32((this.animationFactoryInitializationVisitor.width *% this.scaleProperties.scaleX))
+            this.scaleProperties.scaleHeight = int32((this.animationFactoryInitializationVisitor.height *% this.scaleProperties.scaleY))
             discard
         else:
             discard
 
-method getAnimationFactoryInitializationVisitorP*(this: BaseImageAnimationFactory): AnimationFactoryInitializationVisitor {.base, discardable.} =
+method getAnimationFactoryInitializationVisitorP*(this: BaseImageAnimationFactory): AnimationFactoryInitializationVisitor {.discardable.} =
         return this.animationFactoryInitializationVisitor
 
-method getScalePropertiesP*(this: BaseImageAnimationFactory): ScaleProperties {.base, discardable.} =
+method getScalePropertiesP*(this: BaseImageAnimationFactory): ScaleProperties {.discardable.} =
         return this.scaleProperties
 
 method toString*(this: BaseImageAnimationFactory): string {.discardable.} =
         let commonSeps: CommonSeps = CommonSeps.getInstance()
         let commonLabels: CommonLabels = CommonLabels.getInstance()
         let stringBuffer: StringMaker = newStringMaker()
-        stringBuffer.append(procCall((this).toString()))
+        stringBuffer.append(procCall(JObject(this).toString()))
         stringBuffer.append(commonLabels.HEIGHT_LABEL)
         stringBuffer.appendint(this.image.getHeight())
         stringBuffer.append(commonSeps.SPACE)
